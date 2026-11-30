@@ -374,6 +374,10 @@ def main() -> None:
     UNITS_JSON.write_text(json.dumps(data, indent=2) + "\n")
     sd = load_json(SYMBOLS_JSON)
     sd["symbols"].update({n: fmt_addr(a) for n, a in sorted(proposals.items())})
+    # a symbol that is now a matched function is defined by its unit instead
+    defined = {f["name"] for e in data["units"] for f in e["functions"]}
+    for n in [n for n in sd["symbols"] if n in defined]:
+        del sd["symbols"][n]
     sd["symbols"] = dict(sorted(sd["symbols"].items(), key=lambda kv: parse_addr(kv[1])))
     SYMBOLS_JSON.write_text(json.dumps(sd, indent=2) + "\n")
     print("wrote build/units.json and build/symbols.json; confirm with tools/build_and_match.py")
