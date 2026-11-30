@@ -46,7 +46,7 @@ python3 -m unittest discover -s tests     # tool tests (needs clang)
    * string literals and float constants must have identical contents at the address the original uses,
    * the function must be exactly as long as the original.
 4. `tools/diff_function.py` shows the original and your build side by side until they match.
-5. `tools/progress.py` turns results into the numbers on the progress page.
+5. `tools/progress.py` turns results into the numbers on the progress page (the Pages workflow runs it on every push; its output is not committed).
 
 The tools only **read** your executable. They never run it, patch it or unpack it. The Steam release wraps the exe in Steam's DRM stub (the `.bind` section), but its code sections are stored in plain form, so nothing needs to be removed.
 
