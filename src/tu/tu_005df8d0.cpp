@@ -3,12 +3,12 @@
 // 0x005df8d0 most likely belongs here.
 #include <game/ui_id.h>
 
-UI_DECLARE_ID(MenuMagic)
-UI_DECLARE_ID(MagicMenu_icons_list)
-UI_DECLARE_ID(MagicMenu_icons_list_inner)
-UI_DECLARE_ID(MagicMenu_t_icon_row_1)
-UI_DECLARE_ID(MagicMenu_t_icon_row_2)
-UI_DECLARE_ID(MagicMenu_t_icon_row_3)
+UI_DEFINE_ID(MenuMagic)
+UI_DEFINE_ID(MagicMenu_icons_list)
+UI_DEFINE_ID(MagicMenu_icons_list_inner)
+UI_DEFINE_ID(MagicMenu_t_icon_row_1)
+UI_DEFINE_ID(MagicMenu_t_icon_row_2)
+UI_DEFINE_ID(MagicMenu_t_icon_row_3)
 UI_DECLARE_ID(MagicMenu_spells_list)
 UI_DECLARE_ID(MagicMenu_power_names)
 UI_DECLARE_ID(MagicMenu_power_costs)

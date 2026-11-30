@@ -9,8 +9,8 @@
 #include <game/ui_id.h>
 
 NI_REGISTER_LOADER(NiParticleSystemController)
-UI_DECLARE_ID(MenuClassChoice)
-UI_DECLARE_ID(MenuClassChoice_Questionbutton)
-UI_DECLARE_ID(MenuClassChoice_PickClassbutton)
-UI_DECLARE_ID(MenuClassChoice_CreateClassbutton)
-UI_DECLARE_ID(MenuClassChoice_Backbutton)
+UI_DEFINE_ID(MenuClassChoice)
+UI_DEFINE_ID(MenuClassChoice_Questionbutton)
+UI_DEFINE_ID(MenuClassChoice_PickClassbutton)
+UI_DEFINE_ID(MenuClassChoice_CreateClassbutton)
+UI_DEFINE_ID(MenuClassChoice_Backbutton)

@@ -3,4 +3,4 @@
 // 0x00642510 most likely belongs here.
 #include <game/ui_id.h>
 
-UI_DECLARE_ID(PartNonDragMenu_main)
+UI_DEFINE_ID(PartNonDragMenu_main)

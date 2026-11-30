@@ -9,8 +9,8 @@
 #include <game/ui_id.h>
 
 NI_REGISTER_LOADER(NiParticleSystemController)
-UI_DECLARE_ID(MenuSkills)
-UI_DECLARE_ID(MenuSkills_Skills)
-UI_DECLARE_ID(MenuSkills_Cancelbutton)
-UI_DECLARE_ID(MenuSkills_Type)
-UI_DECLARE_ID(MenuSkills_skillnumber)
+UI_DEFINE_ID(MenuSkills)
+UI_DEFINE_ID(MenuSkills_Skills)
+UI_DEFINE_ID(MenuSkills_Cancelbutton)
+UI_DEFINE_ID(MenuSkills_Type)
+UI_DEFINE_ID(MenuSkills_skillnumber)

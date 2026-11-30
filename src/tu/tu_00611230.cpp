@@ -3,12 +3,12 @@
 // 0x00611230 most likely belongs here.
 #include <game/ui_id.h>
 
-UI_DECLARE_ID(MenuSave)
-UI_DECLARE_ID(MenuSave_title)
-UI_DECLARE_ID(MenuSave_Cancelbutton)
-UI_DECLARE_ID(MenuSave_SaveScroll)
-UI_DECLARE_ID(MenuSave_savegame)
-UI_DECLARE_ID(MenuSave_file)
-UI_DECLARE_ID(MenuSave_savelabel)
-UI_DECLARE_ID(MenuSave_mode)
-UI_DECLARE_ID(MenuSave_xboxdelete)
+UI_DEFINE_ID(MenuSave)
+UI_DEFINE_ID(MenuSave_title)
+UI_DEFINE_ID(MenuSave_Cancelbutton)
+UI_DEFINE_ID(MenuSave_SaveScroll)
+UI_DEFINE_ID(MenuSave_savegame)
+UI_DEFINE_ID(MenuSave_file)
+UI_DEFINE_ID(MenuSave_savelabel)
+UI_DEFINE_ID(MenuSave_mode)
+UI_DEFINE_ID(MenuSave_xboxdelete)

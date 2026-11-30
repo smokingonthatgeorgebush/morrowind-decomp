@@ -537,6 +537,28 @@
       ]
     },
     {
+      "source": "src/game/game_misc.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0041cd00",
+          "name": "?ClearTarget@Game@@QAEXXZ"
+        },
+        {
+          "address": "0x004a9e40",
+          "name": "?GetCastSoundID@MagicEffect@@QAEPBDXZ"
+        },
+        {
+          "address": "0x00583b60",
+          "name": "?TimingUpdate@UITimer@@QAEXXZ"
+        },
+        {
+          "address": "0x0058e9c0",
+          "name": "?FlushBufferedTextEvents@MenuInputController@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_object.cpp",
       "module": "game",
       "functions": [
@@ -932,6 +954,20 @@
       }
     },
     {
+      "source": "src/game/non_dynamic_data.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b8b60",
+          "name": "?ResolveObject@NonDynamicData@@QAEPAXPBD@Z"
+        },
+        {
+          "address": "0x004ba8d0",
+          "name": "?FindDialogue@NonDynamicData@@QAEPAXPBD@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/statistic.cpp",
       "module": "game",
       "functions": [
@@ -1016,12 +1052,26 @@
       ]
     },
     {
+      "source": "src/game/widget_scroll_pane.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00649ca0",
+          "name": "?WidgetScrollPane_GetContentPane@@YAPAVElement@@PAV1@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/world_controller.cpp",
       "module": "game",
       "functions": [
         {
           "address": "0x0040ff20",
           "name": "?GetMobilePlayer@WorldController@@QAEPAXXZ"
+        },
+        {
+          "address": "0x00453610",
+          "name": "?UpdateTiming@WorldController@@QAEXXZ"
         }
       ]
     },
@@ -46892,11 +46942,7 @@
         "_s_iNiParticleBombLoader": "0x007d203c",
         "_s_iNiColorDataLoader": "0x007d2040",
         "_s_iFUN_0071f7d0": "0x007d2044",
-        "_s_iFUN_00714190": "0x007d206c",
-        "_s_idInterfaceManager_west": "0x007d211c",
-        "_s_idInterfaceManager_south": "0x007d2128",
-        "_s_idInterfaceManager_east": "0x007d21b8",
-        "_s_idInterfaceManager_north": "0x007d21f0"
+        "_s_iFUN_00714190": "0x007d206c"
       }
     },
     {
@@ -47347,33 +47393,7 @@
         "_s_iNiTriShapeDataLoader": "0x007d2200",
         "_s_iNiTriShapeDynamicDataLoader": "0x007d2204",
         "_s_iNiLinesDataLoader": "0x007d2208",
-        "_s_iNiTriShapeLoader": "0x007d2210",
-        "_s_idMenuAlchemy_mortar_slot": "0x007d221c",
-        "_s_idMenuAlchemy_cancel_button": "0x007d2228",
-        "_s_idMenuAlchemy_ingredient_five": "0x007d2234",
-        "_s_idMenuAlchemy_extra": "0x007d2240",
-        "_s_idMenuAlchemy_create_button": "0x007d2248",
-        "_s_idMenuAlchemy": "0x007d225c",
-        "_s_idMenuAlchemy_ingredient_eight": "0x007d225e",
-        "_s_idMenuAlchemy_current_location": "0x007d2260",
-        "_s_idMenuAlchemy_alembic_slot": "0x007d2270",
-        "_s_idMenuAlchemy_location": "0x007d2288",
-        "_s_idMenuAlchemy_ingredient_six": "0x007d2290",
-        "_s_idMenuAlchemy_ingredient_four": "0x007d2292",
-        "_s_idMenuAlchemy_calcinator_slot": "0x007d2298",
-        "_s_idMenuAlchemy_count": "0x007d22b4",
-        "_s_idMenuAlchemy_potion_name": "0x007d22b6",
-        "_s_idMenuAlchemy_ingredient_three": "0x007d22c0",
-        "_s_idMenuAlchemy_effectarea": "0x007d22c2",
-        "_s_idMenuAlchemy_container": "0x007d22d4",
-        "_s_idMenuAlchemy_ingredient_one": "0x007d22f0",
-        "_s_idMenuAlchemy_ingredient_two": "0x007d22f2",
-        "_s_idMenuAlchemy_retort_slot": "0x007d2314",
-        "_s_idMenuAlchemy_ingredient_seven": "0x007d2316",
-        "_s_idMenuAlchemy_number_icons": "0x007d232c",
-        "_s_idMenuAlchemy_scrollpane": "0x007d2338",
-        "_s_idMenuAlchemy_object": "0x007d2344",
-        "_s_idMenuAlchemy_thing": "0x007d2354"
+        "_s_iNiTriShapeLoader": "0x007d2210"
       }
     },
     {
@@ -47728,11 +47748,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d234c",
         "_s_iNiLinesDataLoader": "0x007d2350",
         "_s_iNiAlphaAccumulatorLoader": "0x007d2358",
-        "_s_iNiTriShapeLoader": "0x007d235c",
-        "_s_idMenuAttributes": "0x007d2388",
-        "_s_idMenuAttributes_Cancelbutton": "0x007d239c",
-        "_s_idMenuAttributes_Attributes": "0x007d23ba",
-        "_s_idMenuAttributes_Type": "0x007d244c"
+        "_s_iNiTriShapeLoader": "0x007d235c"
       }
     },
     {
@@ -48082,13 +48098,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d2450",
         "_s_iNiLinesDataLoader": "0x007d2454",
         "_s_iNiAlphaAccumulatorLoader": "0x007d2458",
-        "_s_iNiTriShapeLoader": "0x007d245c",
-        "_s_idMenuAttributesList": "0x007d2478",
-        "_s_idMenuAttributesList_title": "0x007d24b4",
-        "_s_idMenuAttributesList_Okbutton": "0x007d24f0",
-        "_s_idMenuAttributesList_ListNumber": "0x007d2504",
-        "_s_idMenuAttributesList_Brick": "0x007d2510",
-        "_s_idMenuAttributesList_ServiceList": "0x007d2544"
+        "_s_iNiTriShapeLoader": "0x007d245c"
       }
     },
     {
@@ -48474,22 +48484,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d2558",
         "_s_iNiLinesDataLoader": "0x007d255c",
         "_s_iNiAlphaAccumulatorLoader": "0x007d2560",
-        "_s_iNiTriShapeLoader": "0x007d2564",
-        "_s_idMenuAudio_Controls": "0x007d2570",
-        "_s_idMenuAudio_3DButton": "0x007d2572",
-        "_s_idMenuAudio_MasterSlider": "0x007d259c",
-        "_s_idMenuAudio_Gamebutton": "0x007d25a8",
-        "_s_idMenuAudio_Videobutton": "0x007d25b0",
-        "_s_idMenuAudio_title": "0x007d25f8",
-        "_s_idMenuAudio_Prefsbutton": "0x007d2610",
-        "_s_idMenuAudio_MusicSlider": "0x007d2624",
-        "_s_idMenuAudio_VoiceSlider": "0x007d2640",
-        "_s_idMenuAudio": "0x007d265c",
-        "_s_idMenuAudio_Audiobutton": "0x007d2664",
-        "_s_idMenuAudio_EffectsSlider": "0x007d2666",
-        "_s_idMenuAudio_DetailSlider": "0x007d2674",
-        "_s_idMenuAudio_Okbutton": "0x007d2684",
-        "_s_idMenuAudio_3DSlider": "0x007d2686"
+        "_s_iNiTriShapeLoader": "0x007d2564"
       }
     },
     {
@@ -48948,39 +48943,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d267c",
         "_s_iNiLinesDataLoader": "0x007d2680",
         "_s_iNiAlphaAccumulatorLoader": "0x007d2688",
-        "_s_iNiTriShapeLoader": "0x007d268c",
-        "_s_idMenuBarter_Object": "0x007d26a0",
-        "_s_idMenuBarter_Goldbutton": "0x007d26a8",
-        "_s_idMenuBarter_pressed": "0x007d26aa",
-        "_s_idMenuBarter_MagicFilter": "0x007d26ac",
-        "_s_idMenuBarter_npcstolenfrom": "0x007d26ae",
-        "_s_idMenuBarter_location": "0x007d26b4",
-        "_s_idMenuBarter_bucket": "0x007d26b6",
-        "_s_idMenuBarter_WeaponFilter": "0x007d26c0",
-        "_s_idMenuBarter_arrowup": "0x007d26c2",
-        "_s_idMenuBarter_arrowdown": "0x007d26e0",
-        "_s_idMenuBarter_scrollpane": "0x007d26e2",
-        "_s_idMenuBarter": "0x007d2704",
-        "_s_idMenuBarter_ObjectContainer": "0x007d2710",
-        "_s_idMenuBarter_Price": "0x007d2724",
-        "_s_idMenuBarter_FilterOnOff": "0x007d274c",
-        "_s_idMenuBarter_stolenobject": "0x007d274e",
-        "_s_idMenuBarter_currentlocation": "0x007d2754",
-        "_s_idMenuBarter_count": "0x007d2764",
-        "_s_idMenuBarter_Offerbutton": "0x007d2774",
-        "_s_idMenuBarter_Wornfilter": "0x007d2780",
-        "_s_idMenuBarter_extra": "0x007d2794",
-        "_s_idMenuBarter_BarterGold": "0x007d27c8",
-        "_s_idMenuBarter_Actor": "0x007d27ec",
-        "_s_idMenuBarter_NumberIcons": "0x007d2808",
-        "_s_idMenuBarter_PickPocket": "0x007d2820",
-        "_s_idMenuBarter_Container": "0x007d2822",
-        "_s_idMenuBarter_Thing": "0x007d284c",
-        "_s_idMenuBarter_ObjectRefr": "0x007d284e",
-        "_s_idMenuBarter_MiscFilter": "0x007d2850",
-        "_s_idMenuBarter_ApparelFilter": "0x007d2852",
-        "_s_idMenuBarter_Cancelbutton": "0x007d2858",
-        "_s_idMenuBarter_yourgold": "0x007d2864"
+        "_s_iNiTriShapeLoader": "0x007d268c"
       }
     },
     {
@@ -49571,23 +49534,7 @@
         "_s_iNiParticleBombLoader": "0x007d2844",
         "_s_iNiColorDataLoader": "0x007d2848",
         "_s_iFUN_0071f7d0": "0x007d2854",
-        "_s_iFUN_00714190": "0x007d2868",
-        "_s_idMenuBirthSign_BirthSignScroll": "0x007d28a4",
-        "_s_idMenuBirthSign_NameSign": "0x007d28b0",
-        "_s_idMenuBirthSign_BirthSign": "0x007d28b2",
-        "_s_idMenuBirthSign_FavoriteText": "0x007d28bc",
-        "_s_idMenuBirthSign_SelectedText": "0x007d28c4",
-        "_s_idMenuBirthSign_Backbutton": "0x007d28c6",
-        "_s_idMenuBirthSign_Abilities": "0x007d28d8",
-        "_s_idMenuBirthSign_ClassMenuUsed": "0x007d28e0",
-        "_s_idMenuBirthSign_Description": "0x007d28e2",
-        "_s_idMenuBirthSign_Spells": "0x007d28f0",
-        "_s_idMenuBirthSign": "0x007d2908",
-        "_s_idMenuBirthSign_DescriptionLayout": "0x007d291c",
-        "_s_idMenuBirthSign_Okbutton": "0x007d2940",
-        "_s_idMenuBirthSign_text": "0x007d2958",
-        "_s_idMenuBirthSign_DescriptionText": "0x007d29a4",
-        "_s_idMenuBirthSign_MajorText": "0x007d29b0"
+        "_s_iFUN_00714190": "0x007d2868"
       }
     },
     {
@@ -50022,28 +49969,9 @@
         "_s_idMenuBook_button_take_idle": "0x007d29c8",
         "_s_idMenuBook_button_take_over": "0x007d29ca",
         "_s_idMenuBook_button_close_over": "0x007d29d4",
-        "_s_idMenuBook_page_timer": "0x007d29d6",
-        "_s_idMenuBook_button_prev_over": "0x007d29d8",
-        "_s_idMenuBook_button_prev": "0x007d29da",
         "_s_idMenuBook_button_take_pressed": "0x007d29e4",
-        "_s_idMenuBook_button_next_over": "0x007d29f4",
-        "_s_idMenuBook_button_next": "0x007d29f6",
-        "_s_idMenuBook_buttons_left": "0x007d2a00",
-        "_s_idMenuBook": "0x007d2a18",
-        "_s_idMenuBook_button_take": "0x007d2a1a",
-        "_s_idMenuBook_button_next_idle": "0x007d2a20",
-        "_s_idMenuBook_button_close": "0x007d2a48",
-        "_s_idMenuBook_page_1": "0x007d2a4a",
-        "_s_idMenuBook_page_2": "0x007d2a4c",
-        "_s_idMenuBook_page_number_2": "0x007d2a74",
         "_s_idMenuBook_button_close_pressed": "0x007d2a84",
-        "_s_idMenuBook_button_close_idle": "0x007d2aac",
-        "_s_idMenuBook_button_prev_idle": "0x007d2ab4",
-        "_s_idMenuBook_buttons_right": "0x007d2acc",
-        "_s_idMenuBook_button_next_pressed": "0x007d2ad4",
-        "_s_idMenuBook_hypertext": "0x007d2ae8",
-        "_s_idMenuBook_page_number_1": "0x007d2aea",
-        "_s_idMenuBook_button_prev_pressed": "0x007d2afc"
+        "_s_idMenuBook_button_close_idle": "0x007d2aac"
       }
     },
     {
@@ -50454,27 +50382,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d2b00",
         "_s_iNiLinesDataLoader": "0x007d2b04",
         "_s_iNiAlphaAccumulatorLoader": "0x007d2b08",
-        "_s_iNiTriShapeLoader": "0x007d2b0c",
-        "_s_idMenuChooseClass_Favorite": "0x007d2b48",
-        "_s_idMenuChooseClass": "0x007d2b58",
-        "_s_idMenuChooseClass_description": "0x007d2b5a",
-        "_s_idMenuChooseClass_Backbutton": "0x007d2b6c",
-        "_s_idMenuChooseClass_FavoriteText": "0x007d2b6e",
-        "_s_idMenuChooseClass_DescriptionText": "0x007d2b70",
-        "_s_idMenuChooseClass_MajorText": "0x007d2b9c",
-        "_s_idMenuChooseClass_Used": "0x007d2bbc",
-        "_s_idMenuChooseClass_ClassScroll": "0x007d2bbe",
-        "_s_idMenuChooseClass_MinorText": "0x007d2bc8",
-        "_s_idMenuChooseClass_Special": "0x007d2bd0",
-        "_s_idMenuChooseClass_Okbutton": "0x007d2bd2",
-        "_s_idMenuChooseClass_Major": "0x007d2bd4",
-        "_s_idMenuChooseClass_Minor": "0x007d2c04",
-        "_s_idMenuChooseClass_text": "0x007d2c30",
-        "_s_idMenuChooseClass_SelectedText": "0x007d2c38",
-        "_s_idMenuChooseClass_SpecialText": "0x007d2c3a",
-        "_s_idMenuChooseClass_Class": "0x007d2c4c",
-        "_s_idMenuChooseClass_DescriptionLayout": "0x007d2c4e",
-        "_s_idMenuChooseClass_title": "0x007d2c5c"
+        "_s_iNiTriShapeLoader": "0x007d2b0c"
       }
     },
     {
@@ -50833,12 +50741,7 @@
         }
       ],
       "data": {
-        "_s_iNiParticleSystemControllerLoader": "0x007d2b38",
-        "_s_idMenuClassChoice_CreateClassbutton": "0x007d2ca4",
-        "_s_idMenuClassChoice_Backbutton": "0x007d2cb8",
-        "_s_idMenuClassChoice": "0x007d2ce0",
-        "_s_idMenuClassChoice_Questionbutton": "0x007d2d20",
-        "_s_idMenuClassChoice_PickClassbutton": "0x007d2d4c"
+        "_s_iNiParticleSystemControllerLoader": "0x007d2b38"
       }
     },
     {
@@ -51192,14 +51095,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d2d60",
         "_s_iNiLinesDataLoader": "0x007d2d64",
         "_s_iNiAlphaAccumulatorLoader": "0x007d2d68",
-        "_s_iNiTriShapeLoader": "0x007d2d6c",
-        "_s_idMenuClassMessage_picture": "0x007d2d94",
-        "_s_idMenuClassMessage_cancel_button": "0x007d2dc0",
-        "_s_idMenuClassMessage": "0x007d2dcc",
-        "_s_idMenuClassMessage_label_text": "0x007d2df8",
-        "_s_idMenuClassMessage_untilhealed_button": "0x007d2e28",
-        "_s_idMenuClassMessage_class": "0x007d2e40",
-        "_s_idMenuClassMessage_class_text": "0x007d2e6c"
+        "_s_iNiTriShapeLoader": "0x007d2d6c"
       }
     },
     {
@@ -51550,12 +51446,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d2e70",
         "_s_iNiLinesDataLoader": "0x007d2e74",
         "_s_iNiAlphaAccumulatorLoader": "0x007d2e78",
-        "_s_iNiTriShapeLoader": "0x007d2e7c",
-        "_s_idMenuConsole_scroll_pane": "0x007d2eb4",
-        "_s_idMenuConsole": "0x007d2ecc",
-        "_s_idMenuConsole_was_in_menu_mode": "0x007d2ef0",
-        "_s_idMenuConsole_text_input": "0x007d2f64",
-        "_s_idMenuConsole_current_ref": "0x007d2f7c"
+        "_s_iNiTriShapeLoader": "0x007d2e7c"
       }
     },
     {
@@ -51981,30 +51872,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d2f8c",
         "_s_iNiLinesDataLoader": "0x007d2f90",
         "_s_iNiAlphaAccumulatorLoader": "0x007d2f94",
-        "_s_iNiTriShapeLoader": "0x007d2f98",
-        "_s_idMenuContents_containerweight": "0x007d2fac",
-        "_s_idMenuContents_currentweight": "0x007d2fbc",
-        "_s_idMenuContents_extra": "0x007d2fc4",
-        "_s_idMenuContents_scrollpane": "0x007d2fe4",
-        "_s_idMenuContents_NumberIcons": "0x007d3014",
-        "_s_idMenuContents_Actor": "0x007d3024",
-        "_s_idMenuContents_takeallbutton": "0x007d3030",
-        "_s_idMenuContents_ObjectRefr": "0x007d3048",
-        "_s_idMenuContents_EncumbranceBar": "0x007d304a",
-        "_s_idMenuContents_removebutton": "0x007d3070",
-        "_s_idMenuContents_Container": "0x007d3072",
-        "_s_idMenuContents_Thing": "0x007d308c",
-        "_s_idMenuContents": "0x007d3098",
-        "_s_idMenuContents_totalweight": "0x007d30b8",
-        "_s_idMenuContents_CompanionValue": "0x007d30c0",
-        "_s_idMenuContents_currentlocation": "0x007d30d0",
-        "_s_idMenuContents_closebutton": "0x007d30d8",
-        "_s_idMenuContents_PickPocket": "0x007d3120",
-        "_s_idMenuContents_location": "0x007d3128",
-        "_s_idMenuContents_ObjectContainer": "0x007d313c",
-        "_s_idMenuContents_Object": "0x007d3148",
-        "_s_idMenuContents_bucket": "0x007d3158",
-        "_s_idMenuContents_count": "0x007d3168"
+        "_s_iNiTriShapeLoader": "0x007d2f98"
       }
     },
     {
@@ -52619,31 +52487,7 @@
         "_s_iNiLinesDataLoader": "0x007d3164",
         "_s_iFUN_00714190": "0x007d316c",
         "_s_iNiAlphaAccumulatorLoader": "0x007d3170",
-        "_s_iNiTriShapeLoader": "0x007d3174",
-        "_s_idMenuCreateClass_MajorSkillTwo": "0x007d3198",
-        "_s_idMenuCreateClass_MajorSkillFive": "0x007d31a4",
-        "_s_idMenuCreateClass_skill": "0x007d31a6",
-        "_s_idMenuCreateClass_Special": "0x007d31a8",
-        "_s_idMenuCreateClass_AttributeTwo": "0x007d31e0",
-        "_s_idMenuCreateClass_MinorSkillFour": "0x007d31f0",
-        "_s_idMenuCreateClass_AttributeOne": "0x007d31f2",
-        "_s_idMenuCreateClass_DescriptionButton": "0x007d3200",
-        "_s_idMenuCreateClass_Backbutton": "0x007d3214",
-        "_s_idMenuCreateClass_MajorSkillFour": "0x007d3220",
-        "_s_idMenuCreateClass_MinorSkillTwo": "0x007d3222",
-        "_s_idMenuCreateClass_Used": "0x007d3224",
-        "_s_idMenuCreateClass_attriubte": "0x007d323c",
-        "_s_idMenuCreateClass_MinorSkillOne": "0x007d3260",
-        "_s_idMenuCreateClass_MinorSkillFive": "0x007d327c",
-        "_s_idMenuCreateClass_Okbutton": "0x007d327e",
-        "_s_idMenuCreateClass": "0x007d3288",
-        "_s_idMenuCreateClass_MajorSkillOne": "0x007d328a",
-        "_s_idMenuCreateClass_MajorSkillThree": "0x007d328c",
-        "_s_idMenuCreateClass_ListNumber": "0x007d3294",
-        "_s_idMenuCreateClass_Class": "0x007d32a4",
-        "_s_idMenuCreateClass_MinorSkillThree": "0x007d32a6",
-        "_s_idMenuCreateClass_Classname": "0x007d32a8",
-        "_s_idMenuCreateClass_NameSpace": "0x007d32b0"
+        "_s_iNiTriShapeLoader": "0x007d3174"
       }
     },
     {
@@ -53042,24 +52886,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d32c0",
         "_s_iNiLinesDataLoader": "0x007d32c4",
         "_s_iNiAlphaAccumulatorLoader": "0x007d32c8",
-        "_s_iNiTriShapeLoader": "0x007d32cc",
-        "_s_idMenuCtrls_controls_button": "0x007d32dc",
-        "_s_idMenuCtrls_audio_button": "0x007d32e8",
-        "_s_idMenuCtrls_enablejoystick_button": "0x007d32f8",
-        "_s_idMenuCtrls_xtrafe_button": "0x007d330c",
-        "_s_idMenuCtrls_MouseFlipbutton": "0x007d3320",
-        "_s_idMenuCtrls_title": "0x007d3322",
-        "_s_idMenuCtrls_verticalslider": "0x007d3334",
-        "_s_idMenuCtrls_game_button": "0x007d333c",
-        "_s_idMenuCtrls_controls_list": "0x007d3360",
-        "_s_idMenuCtrls_video_button": "0x007d336c",
-        "_s_idMenuCtrls_key": "0x007d3378",
-        "_s_idMenuCtrls_mouse_slider": "0x007d337a",
-        "_s_idMenuCtrls_prefs_button": "0x007d33bc",
-        "_s_idMenuCtrls_reset_button": "0x007d33c8",
-        "_s_idMenuCtrls_ok_button": "0x007d33d0",
-        "_s_idMenuCtrls_action_number": "0x007d33e0",
-        "_s_idMenuCtrls": "0x007d33e8"
+        "_s_iNiTriShapeLoader": "0x007d32cc"
       }
     },
     {
@@ -53521,41 +53348,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d33f8",
         "_s_iNiLinesDataLoader": "0x007d33fc",
         "_s_iNiAlphaAccumulatorLoader": "0x007d3400",
-        "_s_iNiTriShapeLoader": "0x007d3404",
-        "_s_idMenuDialog_service_travel": "0x007d3410",
-        "_s_idMenuDialog_notify_timer": "0x007d3418",
-        "_s_idMenuDialog_answer": "0x007d3420",
-        "_s_idMenuDialog_service_repair": "0x007d3422",
-        "_s_idMenuDialog_answer_block": "0x007d3430",
-        "_s_idMenuDialog_service_training": "0x007d3440",
-        "_s_idMenuDialog": "0x007d3442",
-        "_s_idMenuDialog_service_companion": "0x007d3448",
-        "_s_idMenuDialog_answer_mode": "0x007d3450",
-        "_s_idMenuDialog_a_topic": "0x007d3452",
-        "_s_idMenuDialog_hyper": "0x007d3468",
-        "_s_idMenuDialog_service_spells": "0x007d3474",
-        "_s_idMenuDialog_temp_disposition": "0x007d3480",
-        "_s_idMenuDialog_service_spellmaking": "0x007d3482",
-        "_s_idMenuDialog_start_disposition": "0x007d3486",
-        "_s_idMenuDialog_persuasion": "0x007d3488",
-        "_s_idMenuDialog_topics_pane": "0x007d3494",
-        "_s_idMenuDialog_last_width": "0x007d34a8",
-        "_s_idMenuDialog_service_barter": "0x007d34b0",
-        "_s_idMenuDialog_notify": "0x007d34c0",
-        "_s_idMenuDialog_button_bye": "0x007d34c2",
-        "_s_idMenuDialog_LastX": "0x007d34c4",
-        "_s_idMenuDialog_scroll_pane": "0x007d34d0",
-        "_s_idMenuDialog_button_services": "0x007d34ec",
-        "_s_idMenuDialog_LastY": "0x007d34ee",
-        "_s_idMenuDialog_title": "0x007d34f0",
-        "_s_idMenuDialog_perm_disposition": "0x007d34fc",
-        "_s_idMenuDialog_header": "0x007d34fe",
-        "_s_idMenuDialog_question": "0x007d3508",
-        "_s_idMenuDialog_button_topics": "0x007d3520",
-        "_s_idMenuDialog_button_persuasion": "0x007d3528",
-        "_s_idMenuDialog_divider": "0x007d3530",
-        "_s_idMenuDialog_disposition": "0x007d3544",
-        "_s_idMenuDialog_service_enchanting": "0x007d3560"
+        "_s_iNiTriShapeLoader": "0x007d3404"
       }
     },
     {
@@ -54054,49 +53847,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d3554",
         "_s_iNiLinesDataLoader": "0x007d3558",
         "_s_iNiAlphaAccumulatorLoader": "0x007d355c",
-        "_s_iNiTriShapeLoader": "0x007d3564",
-        "_s_idMenuEnchantment_last_menu_height": "0x007d3570",
-        "_s_idMenuEnchantment_Buybutton": "0x007d3578",
-        "_s_idMenuEnchantment_Cost": "0x007d3584",
-        "_s_idMenuEnchantment_MagHigh": "0x007d3586",
-        "_s_idMenuEnchantment_Item": "0x007d358c",
-        "_s_idMenuEnchantment_scroll": "0x007d358e",
-        "_s_idMenuEnchantment_list_text_layout": "0x007d35a4",
-        "_s_idMenuEnchantment_SoulGem": "0x007d35a6",
-        "_s_idMenuEnchantment_EffectsScroll": "0x007d35ac",
-        "_s_idMenuEnchantment_Duration": "0x007d35b4",
-        "_s_idMenuEnchantment_Start": "0x007d35b6",
-        "_s_idMenuEnchantment_Area": "0x007d35b8",
-        "_s_idMenuEnchantment_SoulInGem": "0x007d35c0",
-        "_s_idMenuEnchantment_MagLow": "0x007d35d0",
-        "_s_idMenuEnchantment_Mysticbutton": "0x007d35e0",
-        "_s_idMenuEnchantment_Restorationbutton": "0x007d35e2",
-        "_s_idMenuEnchantment_casttype": "0x007d35e4",
-        "_s_idMenuEnchantment_widthPanel": "0x007d35ec",
-        "_s_idMenuEnchantment_helptag": "0x007d3600",
-        "_s_idMenuEnchantment_Skill": "0x007d3602",
-        "_s_idMenuEnchantment_currentcharge": "0x007d3610",
-        "_s_idMenuEnchantment_EnchantmentCost": "0x007d3628",
-        "_s_idMenuEnchantment_Destructionbutton": "0x007d362a",
-        "_s_idMenuEnchantment_Icon": "0x007d3640",
-        "_s_idMenuEnchantment_Value": "0x007d3668",
-        "_s_idMenuEnchantment_Alterationbutton": "0x007d3670",
-        "_s_idMenuEnchantment_Illusionbutton": "0x007d3678",
-        "_s_idMenuEnchantment_last_menu_width": "0x007d367a",
-        "_s_idMenuEnchantment_Arrowdown": "0x007d3680",
-        "_s_idMenuEnchantment_SpellName": "0x007d36a0",
-        "_s_idMenuEnchantment_Cancelbutton": "0x007d36a8",
-        "_s_idMenuEnchantment_Attribute": "0x007d36b8",
-        "_s_idMenuEnchantment_Effect": "0x007d36ba",
-        "_s_idMenuEnchantment": "0x007d36bc",
-        "_s_idMenuEnchantment_Arrowup": "0x007d36be",
-        "_s_idMenuEnchantment_soulcharge": "0x007d36c4",
-        "_s_idMenuEnchantment_chance": "0x007d36c6",
-        "_s_idMenuEnchantment_EffectinList": "0x007d36d4",
-        "_s_idMenuEnchantment_EnchantmentCharge": "0x007d36d6",
-        "_s_idMenuEnchantment_Conjurationbutton": "0x007d36d8",
-        "_s_idMenuEnchantment_Range": "0x007d36e4",
-        "_s_idMenuEnchantment_FilterOnOff": "0x007d36e6"
+        "_s_iNiTriShapeLoader": "0x007d3564"
       }
     },
     {
@@ -54447,10 +54198,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d36dc",
         "_s_iNiLinesDataLoader": "0x007d36e0",
         "_s_iNiAlphaAccumulatorLoader": "0x007d36e8",
-        "_s_iNiTriShapeLoader": "0x007d36ec",
-        "_s_idMenuInput_button": "0x007d371c",
-        "_s_idMenuInput_text_input": "0x007d3724",
-        "_s_idMenuInput": "0x007d37e0"
+        "_s_iNiTriShapeLoader": "0x007d36ec"
       }
     },
     {
@@ -54796,12 +54544,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d37e4",
         "_s_iNiLinesDataLoader": "0x007d37e8",
         "_s_iNiAlphaAccumulatorLoader": "0x007d37ec",
-        "_s_iNiTriShapeLoader": "0x007d37f0",
-        "_s_idMenuInputSave": "0x007d381c",
-        "_s_idMenuInputSave_Cancelbutton": "0x007d3848",
-        "_s_idMenuInputSave_NameSpace": "0x007d386c",
-        "_s_idMenuInputSave_SaveGame": "0x007d38a4",
-        "_s_idMenuInputSave_OkNextbutton": "0x007d38b0"
+        "_s_iNiTriShapeLoader": "0x007d37f0"
       }
     },
     {
@@ -55255,38 +54998,7 @@
           "address": "0x005c9c40",
           "name": "_$E86"
         }
-      ],
-      "data": {
-        "_s_idMenuInventory_bucket": "0x007d3908",
-        "_s_idMenuInventory_misc_filter": "0x007d3914",
-        "_s_idMenuInventory_currentlocation": "0x007d3930",
-        "_s_idMenuInventory_weapon_filter": "0x007d394c",
-        "_s_idMenuInventory_count": "0x007d3966",
-        "_s_idMenuInventory_extra": "0x007d396c",
-        "_s_idMenuInventory_location": "0x007d396e",
-        "_s_idMenuInventory_barterprice": "0x007d3970",
-        "_s_idMenuInventory_Actor": "0x007d3972",
-        "_s_idMenuInventory_magic_filter": "0x007d3978",
-        "_s_idMenuInventory": "0x007d3988",
-        "_s_idMenuInventory_Container": "0x007d398a",
-        "_s_idMenuInventory_ObjectRefr": "0x007d39a0",
-        "_s_idMenuInventory_barterpart": "0x007d39c0",
-        "_s_idMenuInventory_Object": "0x007d39c8",
-        "_s_idMenuInventory_apparel_filter": "0x007d3a18",
-        "_s_idMenuInventory_NumberIcons": "0x007d3a34",
-        "_s_idMenuInventory_FilterOnOff": "0x007d3a58",
-        "_s_idMenuInventory_Weightbar": "0x007d3a64",
-        "_s_idMenuInventory_button_layout": "0x007d3a66",
-        "_s_idMenuInventory_Thing": "0x007d3a70",
-        "_s_idMenuInventory_last_click": "0x007d3a72",
-        "_s_idMenuInventory_CharacterImage": "0x007d3a9c",
-        "_s_idMenuInventory_worn_filter": "0x007d3a9e",
-        "_s_idMenuInventory_ObjectContainer": "0x007d3ab4",
-        "_s_idMenuInventory_PickPocket": "0x007d3ae4",
-        "_s_idMenuInventory_ArmorRating": "0x007d3b1c",
-        "_s_idMenuInventory_scrollpane": "0x007d3b44",
-        "_s_idMenuInventory_character_box": "0x007d3b5c"
-      }
+      ]
     },
     {
       "source": "src/tu/tu_005cda20.cpp",
@@ -55892,27 +55604,7 @@
         "_s_iNiLinesDataLoader": "0x007d3b50",
         "_s_iFUN_00714190": "0x007d3b54",
         "_s_iNiAlphaAccumulatorLoader": "0x007d3b58",
-        "_s_iNiTriShapeLoader": "0x007d3b60",
-        "_s_idMenuInventorySelect_equiped": "0x007d3b78",
-        "_s_idMenuInventorySelect_object": "0x007d3b7a",
-        "_s_idMenuInventorySelect_end_marker": "0x007d3b80",
-        "_s_idMenuInventorySelect_button_cancel": "0x007d3b82",
-        "_s_idMenuInventorySelect_scrollpane": "0x007d3b98",
-        "_s_idMenuInventorySelect_prompt": "0x007d3bac",
-        "_s_idMenuInventorySelect_icon_brick": "0x007d3bc0",
-        "_s_idMenuInventorySelect_count_brick": "0x007d3bcc",
-        "_s_idMenuInventorySelect_count": "0x007d3bce",
-        "_s_idMenuInventorySelect_actor": "0x007d3be2",
-        "_s_idMenuInventorySelect": "0x007d3c14",
-        "_s_idMenuInventorySelect_filter_extra": "0x007d3c16",
-        "_s_idMenuInventorySelect_item_brick": "0x007d3c30",
-        "_s_idMenuInventorySelect_container": "0x007d3c32",
-        "_s_idMenuInventorySelect_container_object": "0x007d3c3c",
-        "_s_idMenuInventorySelect_extra": "0x007d3c48",
-        "_s_idMenuInventorySelect_func": "0x007d3c68",
-        "_s_idMenuInventorySelect_filter_object": "0x007d3c88",
-        "_s_idMenuInventorySelect_shadow_brick": "0x007d3c94",
-        "_s_idMenuInventorySelect_object_refr": "0x007d3c96"
+        "_s_iNiTriShapeLoader": "0x007d3b60"
       }
     },
     {
@@ -56294,13 +55986,7 @@
         "_s_iFUN_0070c510": "0x007d3c00",
         "_s_iFUN_0070cf40": "0x007d3c28",
         "_s_iFUN_0070c940": "0x007d3c2c",
-        "_s_iNiKeyframeDataLoader": "0x007d3c4c",
-        "_s_idMenuJournal_topics_index_1": "0x007d3cdc",
-        "_s_idMenuJournal_bookmark_layout": "0x007d3cf4",
-        "_s_idMenuJournal_topics_index_2": "0x007d3d64",
-        "_s_idMenuJournal": "0x007d3dc0",
-        "_s_idMenuJournal_bookmark": "0x007d3dd4",
-        "_s_idMenuJournal_topics_list": "0x007d3dde"
+        "_s_iNiKeyframeDataLoader": "0x007d3c4c"
       }
     },
     {
@@ -56387,29 +56073,7 @@
           "address": "0x005d58b0",
           "name": "_$E59"
         }
-      ],
-      "data": {
-        "_s_idMenuJournal_button_bookmark_topics_over": "0x007d3cb4",
-        "_s_idMenuJournal_button_bookmark_quests_all_over": "0x007d3cde",
-        "_s_idMenuJournal_button_bookmark_quests_all_idle": "0x007d3ce2",
-        "_s_idMenuJournal_button_bookmark_cancel_over": "0x007d3ce4",
-        "_s_idMenuJournal_button_bookmark_quests": "0x007d3ce6",
-        "_s_idMenuJournal_button_bookmark_topics_idle": "0x007d3cee",
-        "_s_idMenuJournal_button_bookmark_quests_active": "0x007d3cf2",
-        "_s_idMenuJournal_button_bookmark_quests_pressed": "0x007d3d14",
-        "_s_idMenuJournal_button_bookmark_cancel_idle": "0x007d3d1e",
-        "_s_idMenuJournal_button_bookmark_quests_all": "0x007d3d20",
-        "_s_idMenuJournal_button_bookmark_cancel_pressed": "0x007d3d30",
-        "_s_idMenuJournal_button_bookmark_quests_active_pressed": "0x007d3d48",
-        "_s_idMenuJournal_button_bookmark_quests_idle": "0x007d3d50",
-        "_s_idMenuJournal_button_bookmark_topics": "0x007d3d58",
-        "_s_idMenuJournal_button_bookmark_quests_active_over": "0x007d3d7c",
-        "_s_idMenuJournal_button_bookmark_cancel": "0x007d3d8c",
-        "_s_idMenuJournal_button_bookmark_quests_over": "0x007d3d98",
-        "_s_idMenuJournal_button_bookmark_quests_all_pressed": "0x007d3de0",
-        "_s_idMenuJournal_button_bookmark_topics_pressed": "0x007d3dfa",
-        "_s_idMenuJournal_button_bookmark_quests_active_idle": "0x007d3dfc"
-      }
+      ]
     },
     {
       "source": "src/tu/tu_005d5910.cpp",
@@ -56439,15 +56103,7 @@
           "address": "0x005d59b0",
           "name": "_$E17"
         }
-      ],
-      "data": {
-        "_s_idMenuJournal_alltopics": "0x007d3cac",
-        "_s_idMenuJournal_text": "0x007d3cbc",
-        "_s_idMenuJournal_focus": "0x007d3ce0",
-        "_s_idMenuJournal_selecttopics": "0x007d3dc8",
-        "_s_idMenuJournal_topicscroll": "0x007d3ddc",
-        "_s_idMenuJournal_last_index": "0x007d3e0a"
-      }
+      ]
     },
     {
       "source": "src/tu/tu_005d8620.cpp",
@@ -56849,25 +56505,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d3e00",
         "_s_iNiLinesDataLoader": "0x007d3e04",
         "_s_iNiAlphaAccumulatorLoader": "0x007d3e0c",
-        "_s_iNiTriShapeLoader": "0x007d3e10",
-        "_s_idMenuLevelUp_FirstAttributes": "0x007d3e28",
-        "_s_idMenuLevelUp_SecondAttributes": "0x007d3e34",
-        "_s_idMenuLevelUp_Picture": "0x007d3e3c",
-        "_s_idMenuLevelUp_IconTwo": "0x007d3e3e",
-        "_s_idMenuLevelUp_Okbutton": "0x007d3e4c",
-        "_s_idMenuLevelUp_Message": "0x007d3e5c",
-        "_s_idMenuLevelUp_attributenumber": "0x007d3e68",
-        "_s_idMenuLevelUp_bonus": "0x007d3f84",
-        "_s_idMenuLevelUp_SecondNumberList": "0x007d3f8c",
-        "_s_idMenuLevelUp_IconOne": "0x007d3fb4",
-        "_s_idMenuLevelUp_IconList": "0x007d3fb6",
-        "_s_idMenuLevelUp_FirstIconList": "0x007d3fc0",
-        "_s_idMenuLevelUp_IconThree": "0x007d3fd4",
-        "_s_idMenuLevelUp_ListNumber": "0x007d3ff4",
-        "_s_idMenuLevelUp": "0x007d4010",
-        "_s_idMenuLevelUp_IconTop": "0x007d4040",
-        "_s_idMenuLevelUp_FirstNumberList": "0x007d4048",
-        "_s_idMenuLevelUp_SecondIconList": "0x007d404a"
+        "_s_iNiTriShapeLoader": "0x007d3e10"
       }
     },
     {
@@ -57272,27 +56910,7 @@
           "address": "0x005dce00",
           "name": "_$E53"
         }
-      ],
-      "data": {
-        "_s_idMenuLoad_Okbutton": "0x007d4068",
-        "_s_idMenuLoad_SaveScroll": "0x007d4070",
-        "_s_idMenuLoad": "0x007d4080",
-        "_s_idMenuLoad_file": "0x007d4090",
-        "_s_idMenuLoad_savelabel": "0x007d4098",
-        "_s_idMenuLoad_Optionsbutton": "0x007d40b4",
-        "_s_idMenuLoad_Controls": "0x007d40c8",
-        "_s_idMenuLoad_Loadbutton": "0x007d40ca",
-        "_s_idMenuLoad_Newbutton": "0x007d40ec",
-        "_s_idMenuLoad_title": "0x007d40f4",
-        "_s_idMenuLoad_Gamebutton": "0x007d4108",
-        "_s_idMenuLoad_Prefsbutton": "0x007d412c",
-        "_s_idMenuLoad_Savebutton": "0x007d4144",
-        "_s_idMenuLoad_mode": "0x007d4154",
-        "_s_idMenuLoad_Audiobutton": "0x007d416c",
-        "_s_idMenuLoad_Exitbutton": "0x007d416e",
-        "_s_idMenuLoad_Videobutton": "0x007d417c",
-        "_s_idMenuLoad_savegame": "0x007d4188"
-      }
+      ]
     },
     {
       "source": "src/tu/tu_005de320.cpp",
@@ -57634,10 +57252,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d4180",
         "_s_iNiLinesDataLoader": "0x007d4184",
         "_s_iNiAlphaAccumulatorLoader": "0x007d418c",
-        "_s_iNiTriShapeLoader": "0x007d4190",
-        "_s_idMenuLoading_fill": "0x007d41ea",
-        "_s_idMenuLoading_label": "0x007d4204",
-        "_s_idMenuLoading": "0x007d4238"
+        "_s_iNiTriShapeLoader": "0x007d4190"
       }
     },
     {
@@ -58068,28 +57683,22 @@
         }
       ],
       "data": {
-        "_s_idMagicMenu_t_icon_row_3": "0x007d4298",
         "_s_idMagicMenu_NumberIcons": "0x007d42d4",
         "_s_idMagicMenu_item_costs": "0x007d4300",
         "_s_idMagicMenu_ActiveExtra": "0x007d4310",
         "_s_idMagicMenu_power_names": "0x007d4318",
         "_s_idMagicMenu_spells_list": "0x007d431a",
         "_s_idMagicMenu_Spell": "0x007d431c",
-        "_s_idMenuMagic": "0x007d431e",
         "_s_idMagicMenu_Icons": "0x007d433c",
         "_s_idMagicMenu_CanDelete": "0x007d433e",
         "_s_idMagicMenu_spell_percents": "0x007d4354",
         "_s_idMagicMenu_object": "0x007d4360",
         "_s_idMagicMenu_item_percents": "0x007d4394",
-        "_s_idMagicMenu_icons_list": "0x007d43b4",
-        "_s_idMagicMenu_t_icon_row_1": "0x007d43b6",
-        "_s_idMagicMenu_t_icon_row_2": "0x007d43c8",
         "_s_idMagicMenu_spell_costs": "0x007d43d0",
         "_s_idMagicMenu_item_names": "0x007d43dc",
         "_s_idMagicMenu_spell_names": "0x007d43f4",
         "_s_idMagicMenu_power_percents": "0x007d4410",
         "_s_idMagicMenu_extra": "0x007d4420",
-        "_s_idMagicMenu_icons_list_inner": "0x007d4444",
         "_s_idMagicMenu_power_costs": "0x007d4446",
         "_s_idMagicMenu_ActiveItem": "0x007d4448"
       }
@@ -58519,12 +58128,10 @@
         "_s_idMagicMenu_NumberIcons": "0x007d4500",
         "_s_idMagicMenu_extra": "0x007d4518",
         "_s_idMagicMenu_object": "0x007d4524",
-        "_s_idMenuMagicSelect_button_cancel": "0x007d4526",
         "_s_idMagicMenu_Icons": "0x007d4534",
         "_s_idMagicMenu_item_names": "0x007d4540",
         "_s_idMagicMenu_spell_names": "0x007d4560",
         "_s_idMagicMenu_spells_list": "0x007d4568",
-        "_s_idMenuMagicSelect": "0x007d4570",
         "_s_idMagicMenu_ActiveExtra": "0x007d457c"
       }
     },
@@ -59007,45 +58614,7 @@
           "address": "0x005e8cf0",
           "name": "_$E107"
         }
-      ],
-      "data": {
-        "_s_idMenuMap_detect_type": "0x007d4590",
-        "_s_idMenuMap_first_world": "0x007d45ac",
-        "_s_idMenuMap_panel": "0x007d45ae",
-        "_s_idMenuMap_last_click_y": "0x007d45b8",
-        "_s_idMenuMap_uncovered": "0x007d45c0",
-        "_s_idMenuMap_object": "0x007d45dc",
-        "_s_idMenuMap_switch": "0x007d45de",
-        "_s_idMenuMap_world_panel": "0x007d45e0",
-        "_s_idMenuMap_can_delete": "0x007d45e2",
-        "_s_idMenuMap_note_marker_x": "0x007d45e8",
-        "_s_idMenuMap_map_pane": "0x007d45f0",
-        "_s_idMenuMap_drag_x": "0x007d45f4",
-        "_s_idMenuMap_last_click_time": "0x007d4638",
-        "_s_idMenuMap_world_pane": "0x007d463a",
-        "_s_idMenuMap_local": "0x007d4640",
-        "_s_idMenuMap_local_player": "0x007d4642",
-        "_s_idMenuMap_world_map_created": "0x007d4664",
-        "_s_idMenuMap_world_marker": "0x007d4684",
-        "_s_idMenuMap_last_click_x": "0x007d4698",
-        "_s_idMenuMap_first_local": "0x007d469a",
-        "_s_idMenuMap_note_marker": "0x007d469c",
-        "_s_idMenuMap_drag_y": "0x007d46b0",
-        "_s_idMenuMap_origin_top": "0x007d46c8",
-        "_s_idMenuMap_note_marker_y": "0x007d46d0",
-        "_s_idMenuMap_cell": "0x007d46d8",
-        "_s_idMenuMap_which_map": "0x007d46e4",
-        "_s_idMenuMap_active_door": "0x007d46f4",
-        "_s_idMenuMap_world_map": "0x007d4714",
-        "_s_idMenuMap_last_door": "0x007d472c",
-        "_s_idMenuMap_pane": "0x007d4750",
-        "_s_idMenuMap_map_cell": "0x007d4752",
-        "_s_idMenuMap_map_layout": "0x007d4758",
-        "_s_idMenuMap_origin_left": "0x007d475a",
-        "_s_idMenuMap_world": "0x007d476c",
-        "_s_idMenuMap_world_player": "0x007d4784",
-        "_s_idMenuMap_mark": "0x007d4786"
-      }
+      ]
     },
     {
       "source": "src/tu/tu_005eca20.cpp",
@@ -59615,20 +59184,7 @@
         "_s_iNiLinesDataLoader": "0x007d4780",
         "_s_iFUN_00714190": "0x007d4788",
         "_s_iNiAlphaAccumulatorLoader": "0x007d478c",
-        "_s_iNiTriShapeLoader": "0x007d4790",
-        "_s_idMenuMapNoteEdit_icon_blue": "0x007d47a4",
-        "_s_idMenuMapNoteEdit_click_y": "0x007d47b0",
-        "_s_idMenuMapNoteEdit_button_cancel": "0x007d47bc",
-        "_s_idMenuMapNoteEdit_icon_green": "0x007d47d8",
-        "_s_idMenuMapNoteEdit_cell": "0x007d47da",
-        "_s_idMenuMapNoteEdit_click_x": "0x007d47f4",
-        "_s_idMenuMapNoteEdit_icon_red": "0x007d47f6",
-        "_s_idMenuMapNoteEdit": "0x007d4800",
-        "_s_idMenuMapNoteEdit_icon_yellow": "0x007d480e",
-        "_s_idMenuMapNoteEdit_button_delete": "0x007d4814",
-        "_s_idMenuMapNoteEdit_text_input": "0x007d4878",
-        "_s_idMenuMapNoteEdit_button_ok": "0x007d48a4",
-        "_s_idMenuMapNoteEdit_markers": "0x007d48b4"
+        "_s_iNiTriShapeLoader": "0x007d4790"
       }
     },
     {
@@ -60018,23 +59574,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d48ac",
         "_s_iNiLinesDataLoader": "0x007d48b0",
         "_s_iNiAlphaAccumulatorLoader": "0x007d48b8",
-        "_s_iNiTriShapeLoader": "0x007d48bc",
-        "_s_idMenuMessage_imageframe": "0x007d48c0",
-        "_s_idMenuMessage_message": "0x007d48d0",
-        "_s_idMenuMessage_on_Xresult": "0x007d48d2",
-        "_s_idMenuMessage_button_num": "0x007d48d4",
-        "_s_idMenuMessage_brick_frame": "0x007d48e4",
-        "_s_idMenuMessage_on_Yresult": "0x007d48f4",
-        "_s_idMenuMessage_on_Aresult": "0x007d490c",
-        "_s_idMenuMessage_type": "0x007d491c",
-        "_s_idMenuMessage": "0x007d492c",
-        "_s_idMenuMessage_on_Whiteresult": "0x007d492e",
-        "_s_idMenuMessage_on_Blackresult": "0x007d494c",
-        "_s_idMenuMessage_on_result": "0x007d4964",
-        "_s_idMenuMessage_image": "0x007d496c",
-        "_s_idMenuMessage_button_layout": "0x007d4994",
-        "_s_idMenuMessage_button": "0x007d4996",
-        "_s_idMenuMessage_on_Bresult": "0x007d49d4"
+        "_s_iNiTriShapeLoader": "0x007d48bc"
       }
     },
     {
@@ -60560,55 +60100,7 @@
         "_s_iFUN_0070c510": "0x007d4954",
         "_s_iFUN_0070cf40": "0x007d4980",
         "_s_iFUN_0070c940": "0x007d4984",
-        "_s_iNiKeyframeDataLoader": "0x007d499c",
-        "_s_idMenuMulti_top_row": "0x007d49ec",
-        "_s_idMenuMulti_magic_icons_3": "0x007d49f4",
-        "_s_idMenuMulti_title_button_1": "0x007d49f6",
-        "_s_idMenuMulti_weapon_layout": "0x007d49fc",
-        "_s_idMenuMulti_sneak_icon": "0x007d4a0c",
-        "_s_idMenuMulti_title_button_2": "0x007d4a14",
-        "_s_idMenuMulti_magic_icons_layout": "0x007d4a28",
-        "_s_idMenuMulti_white_button": "0x007d4a2a",
-        "_s_idMenuMulti_a_button": "0x007d4a2c",
-        "_s_idMenuMulti_magic_icons_box": "0x007d4a34",
-        "_s_idMenuMulti_weapon_fill": "0x007d4a36",
-        "_s_idMenuMulti_bottom_row": "0x007d4a38",
-        "_s_idMenuMulti_last_click": "0x007d4a4c",
-        "_s_idMenuMulti_map_layout": "0x007d4a54",
-        "_s_idMenuMulti_help_box": "0x007d4a60",
-        "_s_idMenuMulti_left_help": "0x007d4a62",
-        "_s_idMenuMulti_button_info": "0x007d4a64",
-        "_s_idMenuMulti_buttons": "0x007d4a70",
-        "_s_idMenuMulti_last_menu": "0x007d4a72",
-        "_s_idMenuMulti_magic_layout": "0x007d4a74",
-        "_s_idMenuMulti_right_button": "0x007d4a76",
-        "_s_idMenuMulti_black_button": "0x007d4a78",
-        "_s_idMenuMulti_magic_icons_1": "0x007d4a7c",
-        "_s_idMenuMulti_magic_fill": "0x007d4a9c",
-        "_s_idMenuMulti_x_button": "0x007d4a9e",
-        "_s_idMenuMulti_weapon_icon": "0x007d4aa8",
-        "_s_idMenuMulti": "0x007d4ab0",
-        "_s_idMenuMulti_magic_icons_2": "0x007d4ab2",
-        "_s_idMenuMulti_map_notify": "0x007d4abc",
-        "_s_idMenuMulti_weapon_magic_timer": "0x007d4abe",
-        "_s_idMenuMulti_always_show_small_help": "0x007d4ae4",
-        "_s_idMenuMulti_map_timer": "0x007d4ae6",
-        "_s_idMenuMulti_uses_small_help": "0x007d4ae8",
-        "_s_idMenuMulti_weapon_magic_notify": "0x007d4aea",
-        "_s_idMenuMulti_center_help": "0x007d4af0",
-        "_s_idMenuMulti_compass": "0x007d4af2",
-        "_s_idMenuMulti_last_click_brick": "0x007d4b00",
-        "_s_idMenuMulti_main": "0x007d4b02",
-        "_s_idMenuMulti_b_button": "0x007d4b08",
-        "_s_idMenuMulti_right_help": "0x007d4b18",
-        "_s_idMenuMulti_npc_health_bar": "0x007d4b20",
-        "_s_idMenuMulti_left_button": "0x007d4b2c",
-        "_s_idMenuMulti_enchantment_icon": "0x007d4b2e",
-        "_s_idMenuMulti_hide_all_multimenu": "0x007d4b3c",
-        "_s_idMenuMulti_fillbars_layout": "0x007d4b3e",
-        "_s_idMenuMulti_max_row_size": "0x007d4b44",
-        "_s_idMenuMulti_y_button": "0x007d4b46",
-        "_s_idMenuMulti_magic_icon": "0x007d4b54"
+        "_s_iNiKeyframeDataLoader": "0x007d499c"
       }
     },
     {
@@ -60946,10 +60438,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d4b48",
         "_s_iNiLinesDataLoader": "0x007d4b4c",
         "_s_iNiAlphaAccumulatorLoader": "0x007d4b50",
-        "_s_iNiTriShapeLoader": "0x007d4b58",
-        "_s_idMenuName_OkNextbutton": "0x007d4ba8",
-        "_s_idMenuName_NameSpace": "0x007d4bd0",
-        "_s_idMenuName": "0x007d4c64"
+        "_s_iNiTriShapeLoader": "0x007d4b58"
       }
     },
     {
@@ -61299,13 +60788,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d4c68",
         "_s_iNiLinesDataLoader": "0x007d4c6c",
         "_s_iNiAlphaAccumulatorLoader": "0x007d4c70",
-        "_s_iNiTriShapeLoader": "0x007d4c74",
-        "_s_idMenuNotify_timestamp": "0x007d4ca4",
-        "_s_idMenuNotify2": "0x007d4cc8",
-        "_s_idMenuNotify_image": "0x007d4cf0",
-        "_s_idMenuNotify3": "0x007d4d10",
-        "_s_idMenuNotify1": "0x007d4d2c",
-        "_s_idMenuNotify_message": "0x007d4d64"
+        "_s_iNiTriShapeLoader": "0x007d4c74"
       }
     },
     {
@@ -61659,14 +61142,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d4d74",
         "_s_iNiLinesDataLoader": "0x007d4d78",
         "_s_iNiAlphaAccumulatorLoader": "0x007d4d7c",
-        "_s_iNiTriShapeLoader": "0x007d4d80",
-        "_s_idMenuOffer_Cancelbutton": "0x007d4dd6",
-        "_s_idMenuOffer": "0x007d4ddc",
-        "_s_idMenuOffer_arrowdown": "0x007d4dec",
-        "_s_idMenuOffer_Price": "0x007d4dfc",
-        "_s_idMenuOffer_arrowup": "0x007d4e30",
-        "_s_idMenuOffer_press": "0x007d4e68",
-        "_s_idMenuOffer_Offerbutton": "0x007d4e84"
+        "_s_iNiTriShapeLoader": "0x007d4d80"
       }
     },
     {
@@ -62163,50 +61639,7 @@
           "address": "0x005fae80",
           "name": "_$E122"
         }
-      ],
-      "data": {
-        "_s_idMenuOptions_Exitoverbutton": "0x007d4e90",
-        "_s_idMenuOptions_savegame": "0x007d4e9c",
-        "_s_idMenuOptions_SaveScroll": "0x007d4ea4",
-        "_s_idMenuOptions_Prefsbutton": "0x007d4eac",
-        "_s_idMenuOptions_mode": "0x007d4eae",
-        "_s_idMenuOptions_Exit_container": "0x007d4ebc",
-        "_s_idMenuOptions_Creditsidlebutton": "0x007d4ebe",
-        "_s_idMenuOptions_Exitidlebutton": "0x007d4ed0",
-        "_s_idMenuOptions_Save_container": "0x007d4ed8",
-        "_s_idMenuOptions_Gamebutton": "0x007d4eda",
-        "_s_idMenuOptions_Optionsoverbutton": "0x007d4edc",
-        "_s_idMenuOptions_Returnidlebutton": "0x007d4ef0",
-        "_s_idMenuOptions_Return_container": "0x007d4ef8",
-        "_s_idMenuOptions_Returnoverbutton": "0x007d4f08",
-        "_s_idMenuOptions_Credits_container": "0x007d4f0a",
-        "_s_idMenuOptions": "0x007d4f10",
-        "_s_idMenuOptions_Saveoverbutton": "0x007d4f12",
-        "_s_idMenuOptions_savelabel": "0x007d4f16",
-        "_s_idMenuOptions_Exitpressedbutton": "0x007d4f1c",
-        "_s_idMenuOptions_Newoverbutton": "0x007d4f28",
-        "_s_idMenuOptions_Loadoverbutton": "0x007d4f38",
-        "_s_idMenuOptions_New_container": "0x007d4f3a",
-        "_s_idMenuOptions_Options_container": "0x007d4f44",
-        "_s_idMenuOptions_file": "0x007d4f54",
-        "_s_idMenuOptions_title": "0x007d4f56",
-        "_s_idMenuOptions_Newpressedbutton": "0x007d4f5c",
-        "_s_idMenuOptions_Loadidlebutton": "0x007d4f64",
-        "_s_idMenuOptions_Controls": "0x007d4f66",
-        "_s_idMenuOptions_Videobutton": "0x007d4f6c",
-        "_s_idMenuOptions_Load_container": "0x007d4f8c",
-        "_s_idMenuOptions_Savepressedbutton": "0x007d4f8e",
-        "_s_idMenuOptions_Saveidlebutton": "0x007d4fac",
-        "_s_idMenuOptions_was_in_menu_mode": "0x007d4fb4",
-        "_s_idMenuOptions_Audiobutton": "0x007d4fb6",
-        "_s_idMenuOptions_Loadpressedbutton": "0x007d4fcc",
-        "_s_idMenuOptions_Optionsidlebutton": "0x007d4fd8",
-        "_s_idMenuOptions_Returnpressedbutton": "0x007d4fda",
-        "_s_idMenuOptions_Optionspressedbutton": "0x007d4fe0",
-        "_s_idMenuOptions_Creditspressedbutton": "0x007d4fe2",
-        "_s_idMenuOptions_Newidlebutton": "0x007d4fe6",
-        "_s_idMenuOptions_Creditsoverbutton": "0x007d4ff0"
-      }
+      ]
     },
     {
       "source": "src/tu/tu_005fe640.cpp",
@@ -62568,13 +62001,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d4fe8",
         "_s_iNiLinesDataLoader": "0x007d4fec",
         "_s_iNiAlphaAccumulatorLoader": "0x007d4ff4",
-        "_s_iNiTriShapeLoader": "0x007d4ff8",
-        "_s_idMenuPersuasion_Okbutton": "0x007d5014",
-        "_s_idMenuPersuasion": "0x007d5050",
-        "_s_idMenuPersuasion_title": "0x007d505c",
-        "_s_idMenuPersuasion_ServiceList": "0x007d506a",
-        "_s_idMenuPersuasion_Actor": "0x007d50b8",
-        "_s_idMenuPersuasion_ListNumber": "0x007d50cc"
+        "_s_iNiTriShapeLoader": "0x007d4ff8"
       }
     },
     {
@@ -62977,25 +62404,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d5104",
         "_s_iNiLinesDataLoader": "0x007d5108",
         "_s_iNiAlphaAccumulatorLoader": "0x007d510c",
-        "_s_iNiTriShapeLoader": "0x007d5110",
-        "_s_idMenuPrefs_Okbutton": "0x007d5118",
-        "_s_idMenuPrefs_Aislider": "0x007d512c",
-        "_s_idMenuPrefs_CursorOffbutton": "0x007d5140",
-        "_s_idMenuPrefs_Videobutton": "0x007d5148",
-        "_s_idMenuPrefs_QuickSavebutton": "0x007d514a",
-        "_s_idMenuPrefs_Prefsbutton": "0x007d5150",
-        "_s_idMenuPrefs_trans_slider": "0x007d5168",
-        "_s_idMenuPrefs_HelpSlider": "0x007d517c",
-        "_s_idMenuPrefs_title": "0x007d517e",
-        "_s_idMenuPrefs_Gamebutton": "0x007d518c",
-        "_s_idMenuPrefs_DifficultyText": "0x007d51a0",
-        "_s_idMenuPrefs_Attackbutton": "0x007d51a8",
-        "_s_idMenuPrefs_DifficultySlider": "0x007d51c0",
-        "_s_idMenuPrefs_Subtitlebutton": "0x007d51cc",
-        "_s_idMenuPrefs_Audiobutton": "0x007d51e0",
-        "_s_idMenuPrefs_Shadowbutton": "0x007d51ec",
-        "_s_idMenuPrefs": "0x007d522c",
-        "_s_idMenuPrefs_Controls": "0x007d5234"
+        "_s_iNiTriShapeLoader": "0x007d5110"
       }
     },
     {
@@ -63381,22 +62790,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d5238",
         "_s_iNiLinesDataLoader": "0x007d523c",
         "_s_iNiAlphaAccumulatorLoader": "0x007d5240",
-        "_s_iNiTriShapeLoader": "0x007d5244",
-        "_s_idMenuQuantity_func": "0x007d524c",
-        "_s_idMenuQuantity_is_new_inv": "0x007d5268",
-        "_s_idMenuQuantity_buttonok": "0x007d5274",
-        "_s_idMenuQuantity": "0x007d5280",
-        "_s_idMenuQuantity_menu": "0x007d5298",
-        "_s_idMenuQuantity_brick": "0x007d52b4",
-        "_s_idMenuQuantity_amount": "0x007d52c8",
-        "_s_idMenuQuantity_equip": "0x007d52e0",
-        "_s_idMenuQuantity_iamount": "0x007d52ec",
-        "_s_idMenuQuantity_scrollbar": "0x007d52ee",
-        "_s_idMenuQuantity_buttoncancel": "0x007d530c",
-        "_s_idMenuQuantity_object": "0x007d5318",
-        "_s_idMenuQuantity_type": "0x007d533c",
-        "_s_idMenuQuantity_message": "0x007d535c",
-        "_s_idMenuQuantity_title": "0x007d535e"
+        "_s_iNiTriShapeLoader": "0x007d5244"
       }
     },
     {
@@ -63742,12 +63136,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d5360",
         "_s_iNiLinesDataLoader": "0x007d5364",
         "_s_iNiAlphaAccumulatorLoader": "0x007d5368",
-        "_s_iNiTriShapeLoader": "0x007d536c",
-        "_s_idMenuQuestionAnswer_answertwo": "0x007d537c",
-        "_s_idMenuQuestionAnswer_question": "0x007d5504",
-        "_s_idMenuQuestionAnswer_answerone": "0x007d5544",
-        "_s_idMenuQuestionAnswer_answerthree": "0x007d554c",
-        "_s_idMenuQuestionAnswer": "0x007d5570"
+        "_s_iNiTriShapeLoader": "0x007d536c"
       }
     },
     {
@@ -64141,23 +63530,7 @@
           "address": "0x006065e0",
           "name": "_$E41"
         }
-      ],
-      "data": {
-        "_s_idMenuQuick_Quick_Four": "0x007d55b4",
-        "_s_idMenuQuick": "0x007d55cc",
-        "_s_idMenuQuick_Quick_Nine": "0x007d55d8",
-        "_s_idMenuQuick_Quick_One": "0x007d55e4",
-        "_s_idMenuQuick_quickobject": "0x007d55ec",
-        "_s_idMenuQuick_Quick_Six": "0x007d55f8",
-        "_s_idMenuQuick_selectedquickkey": "0x007d55fa",
-        "_s_idMenuQuick_Quick_Eight": "0x007d560c",
-        "_s_idMenuQuick_Quick_Five": "0x007d5628",
-        "_s_idMenuQuick_Quick_Three": "0x007d565c",
-        "_s_idMenuQuick_Quick_Zero": "0x007d5690",
-        "_s_idMenuQuick_button_cancel": "0x007d56ac",
-        "_s_idMenuQuick_Quick_Seven": "0x007d56ae",
-        "_s_idMenuQuick_Quick_Two": "0x007d5750"
-      }
+      ]
     },
     {
       "source": "src/tu/tu_00608ba0.cpp",
@@ -64563,26 +63936,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d5754",
         "_s_iNiLinesDataLoader": "0x007d5758",
         "_s_iNiAlphaAccumulatorLoader": "0x007d575c",
-        "_s_iNiTriShapeLoader": "0x007d5760",
-        "_s_idMenuRaceSex_Backbutton": "0x007d5774",
-        "_s_idMenuRaceSex_ChangeHairbuttonForward": "0x007d577c",
-        "_s_idMenuRaceSex_Skills": "0x007d577e",
-        "_s_idMenuRaceSex_RaceList": "0x007d5798",
-        "_s_idMenuRaceSex_ListNumber": "0x007d57b0",
-        "_s_idMenuRaceSex_SelectedText": "0x007d57bc",
-        "_s_idMenuRaceSex": "0x007d57c8",
-        "_s_idMenuRaceSex_Description": "0x007d57d4",
-        "_s_idMenuRaceSex_ChangeSexbuttonBack": "0x007d57f0",
-        "_s_idMenuRaceSex_Specials": "0x007d5804",
-        "_s_idMenuRaceSex_ChangeFacebuttonForward": "0x007d581c",
-        "_s_idMenuRaceSex_ChangeFacebuttonBack": "0x007d581e",
-        "_s_idMenuRaceSex_ChangeHairbuttonBack": "0x007d5820",
-        "_s_idMenuRaceSex_Okbutton": "0x007d5822",
-        "_s_idMenuRaceSex_Head": "0x007d5864",
-        "_s_idMenuRaceSex_ChangeSexbuttonForward": "0x007d588c",
-        "_s_idMenuRaceSex_Infopart": "0x007d588e",
-        "_s_idMenuRaceSex_Slider": "0x007d58a8",
-        "_s_idMenuRaceSex_text": "0x007d590c"
+        "_s_iNiTriShapeLoader": "0x007d5760"
       }
     },
     {
@@ -64957,18 +64311,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d5910",
         "_s_iNiLinesDataLoader": "0x007d5914",
         "_s_iNiAlphaAccumulatorLoader": "0x007d5918",
-        "_s_iNiTriShapeLoader": "0x007d591c",
-        "_s_idMenuRepair_uses": "0x007d592c",
-        "_s_idMenuRepair_Okbutton": "0x007d5940",
-        "_s_idMenuRepair_extra": "0x007d5942",
-        "_s_idMenuRepair": "0x007d596c",
-        "_s_idMenuRepair_Object": "0x007d5980",
-        "_s_idMenuRepair_fill": "0x007d59ac",
-        "_s_idMenuRepair_object_layout": "0x007d59ae",
-        "_s_idMenuRepair_ListNumber": "0x007d59bc",
-        "_s_idMenuRepair_quality": "0x007d59d4",
-        "_s_idMenuRepair_title": "0x007d59e4",
-        "_s_idMenuRepair_ServiceList": "0x007d59f8"
+        "_s_iNiTriShapeLoader": "0x007d591c"
       }
     },
     {
@@ -65343,18 +64686,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d5a28",
         "_s_iNiLinesDataLoader": "0x007d5a2c",
         "_s_iNiAlphaAccumulatorLoader": "0x007d5a30",
-        "_s_iNiTriShapeLoader": "0x007d5a34",
-        "_s_idMenuRestWait_scrollbar": "0x007d5a40",
-        "_s_idMenuRestWait_rest_button": "0x007d5a54",
-        "_s_idMenuRestWait_hours": "0x007d5a5c",
-        "_s_idMenuRestWait_untilhealed_button": "0x007d5a5e",
-        "_s_idMenuRestWait_hour_text": "0x007d5a64",
-        "_s_idMenuRestWait_label_text": "0x007d5a9c",
-        "_s_idMenuRestWait_cancel_button": "0x007d5b08",
-        "_s_idMenuRestWait_wait_button": "0x007d5b20",
-        "_s_idMenuRestWait_buttonlayout": "0x007d5b54",
-        "_s_idMenuRestWait": "0x007d5b90",
-        "_s_idMenuRestWait_boolrest": "0x007d5b98"
+        "_s_iNiTriShapeLoader": "0x007d5a34"
       }
     },
     {
@@ -65728,18 +65060,7 @@
           "address": "0x00611330",
           "name": "_$E26"
         }
-      ],
-      "data": {
-        "_s_idMenuSave_savelabel": "0x007d5bc8",
-        "_s_idMenuSave_mode": "0x007d5bd0",
-        "_s_idMenuSave_file": "0x007d5bd2",
-        "_s_idMenuSave_SaveScroll": "0x007d5c0c",
-        "_s_idMenuSave": "0x007d5c20",
-        "_s_idMenuSave_xboxdelete": "0x007d5c22",
-        "_s_idMenuSave_savegame": "0x007d5d94",
-        "_s_idMenuSave_Cancelbutton": "0x007d5da8",
-        "_s_idMenuSave_title": "0x007d5db0"
-      }
+      ]
     },
     {
       "source": "src/tu/tu_00612750.cpp",
@@ -66110,15 +65431,11 @@
         "_s_iNiLinesDataLoader": "0x007d5dc8",
         "_s_iNiAlphaAccumulatorLoader": "0x007d5dcc",
         "_s_iNiTriShapeLoader": "0x007d5dd0",
-        "_s_idMenuScroll_Scroll": "0x007d5e04",
         "_s_idMenuBook_button_take_over": "0x007d5e06",
         "_s_idMenuBook_button_take_pressed": "0x007d5e20",
         "_s_idMenuBook_button_take_idle": "0x007d5e30",
-        "_s_idMenuScroll": "0x007d5e38",
         "_s_idMenuBook_button_close_pressed": "0x007d5e3a",
         "_s_idMenuBook_button_close_over": "0x007d5e44",
-        "_s_idMenuBook_PickupButton": "0x007d5e70",
-        "_s_idMenuScroll_Close": "0x007d5eb8",
         "_s_idMenuBook_button_close_idle": "0x007d5ed0"
       }
     },
@@ -66474,13 +65791,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d5ee0",
         "_s_iNiLinesDataLoader": "0x007d5ee4",
         "_s_iNiAlphaAccumulatorLoader": "0x007d5ee8",
-        "_s_iNiTriShapeLoader": "0x007d5eec",
-        "_s_idMenuService_ServiceList": "0x007d5f70",
-        "_s_idMenuService_ListNumber": "0x007d5f90",
-        "_s_idMenuService": "0x007d5f92",
-        "_s_idMenuService_Actor": "0x007d5fd4",
-        "_s_idMenuService_title": "0x007d5fd6",
-        "_s_idMenuService_Okbutton": "0x007d5fdc"
+        "_s_iNiTriShapeLoader": "0x007d5eec"
       }
     },
     {
@@ -66839,14 +66150,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d5ff0",
         "_s_iNiLinesDataLoader": "0x007d5ff4",
         "_s_iNiAlphaAccumulatorLoader": "0x007d5ff8",
-        "_s_iNiTriShapeLoader": "0x007d5ffc",
-        "_s_idMenuServiceRepair_Okbutton": "0x007d6008",
-        "_s_idMenuServiceRepair_title": "0x007d6010",
-        "_s_idMenuServiceRepair_Actor": "0x007d6038",
-        "_s_idMenuServiceRepair_Object": "0x007d6048",
-        "_s_idMenuServiceRepair_ServiceList": "0x007d6054",
-        "_s_idMenuServiceRepair_ListNumber": "0x007d60d0",
-        "_s_idMenuServiceRepair": "0x007d6100"
+        "_s_iNiTriShapeLoader": "0x007d5ffc"
       }
     },
     {
@@ -67205,14 +66509,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d6104",
         "_s_iNiLinesDataLoader": "0x007d6108",
         "_s_iNiAlphaAccumulatorLoader": "0x007d610c",
-        "_s_iNiTriShapeLoader": "0x007d6110",
-        "_s_idMenuServiceSpells_Actor": "0x007d6194",
-        "_s_idMenuServiceSpells_title": "0x007d6196",
-        "_s_idMenuServiceSpells_Okbutton": "0x007d61b8",
-        "_s_idMenuServiceSpells_Spell": "0x007d61c0",
-        "_s_idMenuServiceSpells_ServiceList": "0x007d61c2",
-        "_s_idMenuServiceSpells": "0x007d6208",
-        "_s_idMenuServiceSpells_ListNumber": "0x007d620a"
+        "_s_iNiTriShapeLoader": "0x007d6110"
       }
     },
     {
@@ -67567,13 +66864,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d620c",
         "_s_iNiLinesDataLoader": "0x007d6210",
         "_s_iNiAlphaAccumulatorLoader": "0x007d6214",
-        "_s_iNiTriShapeLoader": "0x007d6218",
-        "_s_idMenuServiceTraining_ListNumber": "0x007d6258",
-        "_s_idMenuServiceTraining_ServiceList": "0x007d6260",
-        "_s_idMenuServiceTraining_Okbutton": "0x007d62c8",
-        "_s_idMenuServiceTraining_Actor": "0x007d62f0",
-        "_s_idMenuServiceTraining": "0x007d6300",
-        "_s_idMenuServiceTraining_title": "0x007d6308"
+        "_s_iNiTriShapeLoader": "0x007d6218"
       }
     },
     {
@@ -67928,13 +67219,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d631c",
         "_s_iNiLinesDataLoader": "0x007d6320",
         "_s_iNiAlphaAccumulatorLoader": "0x007d6324",
-        "_s_iNiTriShapeLoader": "0x007d6328",
-        "_s_idMenuServiceTravel": "0x007d6330",
-        "_s_idMenuServiceTravel_title": "0x007d6340",
-        "_s_idMenuServiceTravel_Actor": "0x007d6360",
-        "_s_idMenuServiceTravel_Okbutton": "0x007d638e",
-        "_s_idMenuServiceTravel_ListNumber": "0x007d639c",
-        "_s_idMenuServiceTravel_ServiceList": "0x007d63b0"
+        "_s_iNiTriShapeLoader": "0x007d6328"
       }
     },
     {
@@ -68353,29 +67638,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d6428",
         "_s_iNiLinesDataLoader": "0x007d642c",
         "_s_iNiAlphaAccumulatorLoader": "0x007d6430",
-        "_s_iNiTriShapeLoader": "0x007d6434",
-        "_s_idMenuSetValues_MagLowSlider": "0x007d6444",
-        "_s_idMenuSetValues_RangeLayout": "0x007d6446",
-        "_s_idMenuSetValues_area": "0x007d644c",
-        "_s_idMenuSetValues_Range": "0x007d6470",
-        "_s_idMenuSetValues_Cancelbutton": "0x007d6472",
-        "_s_idMenuSetValues": "0x007d6474",
-        "_s_idMenuSetValues_MagLow": "0x007d64a0",
-        "_s_idMenuSetValues_duration": "0x007d64a2",
-        "_s_idMenuSetValues_AreaSlider": "0x007d64a4",
-        "_s_idMenuSetValues_Skills": "0x007d64a6",
-        "_s_idMenuSetValues_MagnitudeLayout": "0x007d64b4",
-        "_s_idMenuSetValues_AreaLayout": "0x007d64cc",
-        "_s_idMenuSetValues_DurationLayout": "0x007d64ce",
-        "_s_idMenuSetValues_DurationSlider": "0x007d64d0",
-        "_s_idMenuSetValues_OkButton": "0x007d64d2",
-        "_s_idMenuSetValues_MagHighSlider": "0x007d64e8",
-        "_s_idMenuSetValues_Attribute": "0x007d64ea",
-        "_s_idMenuSetValues_effectBrick": "0x007d64ec",
-        "_s_idMenuSetValues_NameLayout": "0x007d64f4",
-        "_s_idMenuSetValues_MagHigh": "0x007d6554",
-        "_s_idMenuSetValues_Effect": "0x007d6556",
-        "_s_idMenuSetValues_Deletebutton": "0x007d6560"
+        "_s_iNiTriShapeLoader": "0x007d6434"
       }
     },
     {
@@ -68734,12 +67997,7 @@
         }
       ],
       "data": {
-        "_s_iNiParticleSystemControllerLoader": "0x007d643c",
-        "_s_idMenuSkills_Type": "0x007d658c",
-        "_s_idMenuSkills": "0x007d65bc",
-        "_s_idMenuSkills_skillnumber": "0x007d6618",
-        "_s_idMenuSkills_Cancelbutton": "0x007d6624",
-        "_s_idMenuSkills_Skills": "0x007d662c"
+        "_s_iNiParticleSystemControllerLoader": "0x007d643c"
       }
     },
     {
@@ -69094,13 +68352,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d666c",
         "_s_iNiLinesDataLoader": "0x007d6670",
         "_s_iNiAlphaAccumulatorLoader": "0x007d6674",
-        "_s_iNiTriShapeLoader": "0x007d6678",
-        "_s_idMenuSkillsList": "0x007d6688",
-        "_s_idMenuSkillsList_Okbutton": "0x007d6698",
-        "_s_idMenuSkillsList_ListNumber": "0x007d66a8",
-        "_s_idMenuSkillsList_title": "0x007d66d8",
-        "_s_idMenuSkillsList_ServiceList": "0x007d6704",
-        "_s_idMenuSkillsList_Brick": "0x007d6706"
+        "_s_iNiTriShapeLoader": "0x007d6678"
       }
     },
     {
@@ -69442,11 +68694,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d6770",
         "_s_iNiLinesDataLoader": "0x007d6774",
         "_s_iNiAlphaAccumulatorLoader": "0x007d6778",
-        "_s_iNiTriShapeLoader": "0x007d677c",
-        "_s_idMenuSpecialization_Number": "0x007d67f0",
-        "_s_idMenuSpecialization_Special": "0x007d6844",
-        "_s_idMenuSpecialization": "0x007d6878",
-        "_s_idMenuSpecialization_Cancelbutton": "0x007d6880"
+        "_s_iNiTriShapeLoader": "0x007d677c"
       }
     },
     {
@@ -69949,50 +69197,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d6870",
         "_s_iNiLinesDataLoader": "0x007d6874",
         "_s_iNiAlphaAccumulatorLoader": "0x007d687c",
-        "_s_iNiTriShapeLoader": "0x007d6884",
-        "_s_idMenuSpellmaking_Start": "0x007d6894",
-        "_s_idMenuSpellmaking_Scroll": "0x007d689c",
-        "_s_idMenuSpellmaking_Destructionbutton": "0x007d68ac",
-        "_s_idMenuSpellmaking_Buybutton": "0x007d68ae",
-        "_s_idMenuSpellmaking_EffectinList": "0x007d68b0",
-        "_s_idMenuSpellmaking_SpellName": "0x007d68b8",
-        "_s_idMenuSpellmaking_Restorationbutton": "0x007d68ba",
-        "_s_idMenuSpellmaking_EffectFive": "0x007d68c4",
-        "_s_idMenuSpellmaking_helptag": "0x007d68c6",
-        "_s_idMenuSpellmaking_EffectTwo": "0x007d68c8",
-        "_s_idMenuSpellmaking_last_menu_height": "0x007d68d0",
-        "_s_idMenuSpellmaking_MagHigh": "0x007d68d8",
-        "_s_idMenuSpellmaking_Duration": "0x007d68f0",
-        "_s_idMenuSpellmaking_Area": "0x007d68f2",
-        "_s_idMenuSpellmaking_MagLow": "0x007d68f4",
-        "_s_idMenuSpellmaking_Attribute": "0x007d68fc",
-        "_s_idMenuSpellmaking_EffectEight": "0x007d68fe",
-        "_s_idMenuSpellmaking_last_menu_width": "0x007d690c",
-        "_s_idMenuSpellmaking_SpellCost": "0x007d690e",
-        "_s_idMenuSpellmaking_Range": "0x007d6912",
-        "_s_idMenuSpellmaking_list_text_layout": "0x007d6918",
-        "_s_idMenuSpellmaking_Illusionbutton": "0x007d692c",
-        "_s_idMenuSpellmaking_EffectSix": "0x007d6938",
-        "_s_idMenuSpellmaking_EffectThree": "0x007d693a",
-        "_s_idMenuSpellmaking_SpellPointCost": "0x007d6944",
-        "_s_idMenuSpellmaking_Value": "0x007d694c",
-        "_s_idMenuSpellmaking_Arrowup": "0x007d694e",
-        "_s_idMenuSpellmaking_FilterOnOff": "0x007d6958",
-        "_s_idMenuSpellmaking_EffectFour": "0x007d695a",
-        "_s_idMenuSpellmaking_Alterationbutton": "0x007d695c",
-        "_s_idMenuSpellmaking_Conjurationbutton": "0x007d6978",
-        "_s_idMenuSpellmaking_Icon": "0x007d697a",
-        "_s_idMenuSpellmaking_Skill": "0x007d6984",
-        "_s_idMenuSpellmaking": "0x007d698c",
-        "_s_idMenuSpellmaking_Effect": "0x007d698e",
-        "_s_idMenuSpellmaking_EffectsScroll": "0x007d6990",
-        "_s_idMenuSpellmaking_Arrowdown": "0x007d69a4",
-        "_s_idMenuSpellmaking_EffectOne": "0x007d69ac",
-        "_s_idMenuSpellmaking_EffectSeven": "0x007d69b8",
-        "_s_idMenuSpellmaking_SpellChance": "0x007d69c4",
-        "_s_idMenuSpellmaking_Mysticbutton": "0x007d69d0",
-        "_s_idMenuSpellmaking_EffectName": "0x007d69e0",
-        "_s_idMenuSpellmaking_Cancelbutton": "0x007d69e8"
+        "_s_iNiTriShapeLoader": "0x007d6884"
       }
     },
     {
@@ -70503,52 +69708,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d69ec",
         "_s_iNiLinesDataLoader": "0x007d69f0",
         "_s_iNiAlphaAccumulatorLoader": "0x007d69f4",
-        "_s_iNiTriShapeLoader": "0x007d69f8",
-        "_s_idMenuStat_health_layout": "0x007d6a4c",
-        "_s_idMenuStat_class": "0x007d6a4e",
-        "_s_idMenuStat_attribute_agility": "0x007d6b58",
-        "_s_idMenuStat_level_layout": "0x007d6b5a",
-        "_s_idMenuStat_mini_frame": "0x007d6b74",
-        "_s_idMenuStat_xbox_type": "0x007d6b80",
-        "_s_idMenuStat_message": "0x007d6b82",
-        "_s_idMenuStat_attribute_personality": "0x007d6b94",
-        "_s_idMenuStat": "0x007d6b9c",
-        "_s_idMenuStat_attribute_layout_endurance": "0x007d6b9e",
-        "_s_idMenuStat_title": "0x007d6ba8",
-        "_s_idMenuStat_attribute_layout": "0x007d6bf4",
-        "_s_idMenuStat_fatigue_fillbar": "0x007d6bf6",
-        "_s_idMenuStat_race_layout": "0x007d6bfc",
-        "_s_idMenuStat_attribute_layout_personality": "0x007d6c08",
-        "_s_idMenuStat_attribute_layout_speed": "0x007d6c18",
-        "_s_idMenuStat_faction_layout": "0x007d6c20",
-        "_s_idMenuStat_attribute_layout_willpower": "0x007d6c22",
-        "_s_idMenuStat_minor_layout": "0x007d6d28",
-        "_s_idMenuStat_level": "0x007d6d30",
-        "_s_idMenuStat_attribute_layout_intellegence": "0x007d6d38",
-        "_s_idMenuStat_skills_flag": "0x007d6d40",
-        "_s_idMenuStat_misc_layout": "0x007d6d42",
-        "_s_idMenuStat_magic_fillbar": "0x007d6d44",
-        "_s_idMenuStat_attribute_intellegence": "0x007d6d46",
-        "_s_idMenuStat_birth_layout": "0x007d6d50",
-        "_s_idMenuStat_Bounty_layout": "0x007d6d52",
-        "_s_idMenuStat_attribute_layout_agility": "0x007d6d58",
-        "_s_idMenuStat_attribute_strength": "0x007d6d60",
-        "_s_idMenuStat_health_fillbar": "0x007d6d74",
-        "_s_idMenuStat_attribute_willpower": "0x007d6d80",
-        "_s_idMenuStat_scroll_pane": "0x007d6d88",
-        "_s_idMenuStat_race": "0x007d6d90",
-        "_s_idMenuStat_attribute_layout_luck": "0x007d6da0",
-        "_s_idMenuStat_attribute_luck": "0x007d6da8",
-        "_s_idMenuStat_attribute_endurance": "0x007d6daa",
-        "_s_idMenuStat_attribute_speed": "0x007d6db4",
-        "_s_idMenuStat_attribute_layout_strength": "0x007d6ec8",
-        "_s_idMenuStat_left_main": "0x007d6eca",
-        "_s_idMenuStat_leveltext": "0x007d6ed0",
-        "_s_idMenuStat_magica_layout": "0x007d6ed2",
-        "_s_idMenuStat_class_layout": "0x007d6ed4",
-        "_s_idMenuStat_fatigue_layout": "0x007d6edc",
-        "_s_idMenuStat_major_layout": "0x007d6ee8",
-        "_s_idMenuStat_name": "0x007d6ef4"
+        "_s_iNiTriShapeLoader": "0x007d69f8"
       }
     },
     {
@@ -71100,59 +70260,12 @@
         "_s_iNiLinesDataLoader": "0x007d6ef0",
         "_s_iNiAlphaAccumulatorLoader": "0x007d6ef8",
         "_s_iNiTriShapeLoader": "0x007d6efc",
-        "_s_idMenuStatReview_attribute_endurance": "0x007d6f00",
-        "_s_idMenuStatReview_fatigue_fillbar": "0x007d6f0c",
-        "_s_idMenuStatReview_attribute_layout_intellegence": "0x007d6f14",
-        "_s_idMenuStatReview_attribute_willpower": "0x007d6f1c",
-        "_s_idMenuStatReview": "0x007d6f1e",
-        "_s_idMenuStatReview_mini_frame": "0x007d6f20",
-        "_s_idMenuStatReview_spellslayout": "0x007d6f22",
-        "_s_idMenuStatReview_attribute_luck": "0x007d6f30",
-        "_s_idMenuStatReview_health_fillbar": "0x007d6f32",
-        "_s_idMenuStatReview_Spell": "0x007d6f40",
-        "_s_idMenuStatReview_minor_layout": "0x007d6f48",
-        "_s_idMenuStatReview_xbox_type": "0x007d6f50",
-        "_s_idMenuStatReview_attribute_intellegence": "0x007d6f52",
-        "_s_idMenuStatReview_race_layout": "0x007d6f9c",
         "_s_idMagicMenu_spell_costs": "0x007d6fa8",
         "_s_idMagicMenu_spell_names": "0x007d6fb4",
-        "_s_idMenuStatReview_attribute_layout_endurance": "0x007d6fbc",
-        "_s_idMenuStatReview_attribute_layout": "0x007d6fc4",
-        "_s_idMenuStatReview_misc_layout": "0x007d6fcc",
-        "_s_idMenuStatReview_major_layout": "0x007d6fce",
-        "_s_idMenuStatReview_health_layout": "0x007d6fd0",
-        "_s_idMenuStatReview_class": "0x007d6fd2",
-        "_s_idMenuStatReview_left_main": "0x007d6fd8",
-        "_s_idMenuStatReview_attribute_layout_luck": "0x007d6fdc",
-        "_s_idMenuStatReview_attribute_agility": "0x007d6fe4",
         "_s_idMagicMenu_power_names": "0x007d6ffc",
-        "_s_idMagicMenu_ability_names": "0x007d7004",
-        "_s_idMagicMenu_ability_costs": "0x007d7010",
-        "_s_idMenuStatReview_attribute_layout_personality": "0x007d7018",
-        "_s_idMenuStatReview_magic_fillbar": "0x007d7024",
         "_s_idMagicMenu_power_percents": "0x007d7026",
-        "_s_idMenuStatReview_skills_flag": "0x007d702c",
         "_s_idMagicMenu_power_costs": "0x007d7034",
-        "_s_idMenuStatReview_fatigue_layout": "0x007d7048",
-        "_s_idMenuStatReview_Okbutton": "0x007d7054",
-        "_s_idMenuStatReview_race": "0x007d705c",
-        "_s_idMenuStatReview_message": "0x007d705e",
-        "_s_idMenuStatReview_attribute_layout_agility": "0x007d7070",
-        "_s_idMenuStatReview_attribute_speed": "0x007d7072",
-        "_s_idMenuStatReview_attribute_layout_strength": "0x007d7080",
-        "_s_idMenuStatReview_attribute_strength": "0x007d7082",
-        "_s_idMenuStatReview_attribute_layout_speed": "0x007d7088",
-        "_s_idMagicMenu_spell_percents": "0x007d7090",
-        "_s_idMenuStatReview_magica_layout": "0x007d70dc",
-        "_s_idMenuStatReview_attribute_layout_willpower": "0x007d70e4",
-        "_s_idMenuStatReview_scroll_pane": "0x007d70e6",
-        "_s_idMenuStatReview_title": "0x007d70ec",
-        "_s_idMenuStatReview_birth": "0x007d70ee",
-        "_s_idMenuStatReview_class_layout": "0x007d70fc",
-        "_s_idMenuStatReview_BackButton": "0x007d70fe",
-        "_s_idMenuStatReview_bonuslayout": "0x007d7100",
-        "_s_idMenuStatReview_birth_layout": "0x007d7108",
-        "_s_idMenuStatReview_attribute_personality": "0x007d7114"
+        "_s_idMagicMenu_spell_percents": "0x007d7090"
       }
     },
     {
@@ -71511,12 +70624,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d7104",
         "_s_iNiLinesDataLoader": "0x007d710c",
         "_s_iNiAlphaAccumulatorLoader": "0x007d7110",
-        "_s_iNiTriShapeLoader": "0x007d7118",
-        "_s_idMenuSwimFillBar_pulse": "0x007d715c",
-        "_s_idMenuSwimFillBar_message": "0x007d7178",
-        "_s_idMenuSwimFillBar_fillbar": "0x007d718c",
-        "_s_idMenuSwimFillBar": "0x007d71d0",
-        "_s_idMenuSwimFillBar_title": "0x007d71d8"
+        "_s_iNiTriShapeLoader": "0x007d7118"
       }
     },
     {
@@ -71854,10 +70962,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d7214",
         "_s_iNiLinesDataLoader": "0x007d7218",
         "_s_iNiAlphaAccumulatorLoader": "0x007d721c",
-        "_s_iNiTriShapeLoader": "0x007d7220",
-        "_s_idMenuTest": "0x007d7250",
-        "_s_idMenuTest_text_input": "0x007d7268",
-        "_s_idMenuTest_button": "0x007d72a0"
+        "_s_iNiTriShapeLoader": "0x007d7220"
       }
     },
     {
@@ -72554,13 +71659,7 @@
         "_s_iNiSpecularPropertyLoader": "0x007d7404",
         "_s_iNiTriShapeDataLoader": "0x007d7408",
         "_s_iNiTriShapeDynamicDataLoader": "0x007d740c",
-        "_s_iNiTriShapeLoader": "0x007d7418",
-        "_s_idMenuTimePass": "0x007d7448",
-        "_s_idMenuTimePass_hour_text": "0x007d7490",
-        "_s_idMenuTimePass_scrollbar": "0x007d74a4",
-        "_s_idMenuTimePass_label_text": "0x007d74cc",
-        "_s_idMenuTimePass_typerest": "0x007d74f4",
-        "_s_idMenuTimePass_hours": "0x007d750c"
+        "_s_iNiTriShapeLoader": "0x007d7418"
       }
     },
     {
@@ -72911,12 +72010,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d751c",
         "_s_iNiLinesDataLoader": "0x007d7520",
         "_s_iNiAlphaAccumulatorLoader": "0x007d7524",
-        "_s_iNiTriShapeLoader": "0x007d7528",
-        "_s_idMenuTopic_bucket": "0x007d7568",
-        "_s_idMenuTopic_button_close": "0x007d75b0",
-        "_s_idMenuTopic": "0x007d75c4",
-        "_s_idMenuTopic_scroll_pane": "0x007d75d0",
-        "_s_idMenuTopic_last_width": "0x007d7640"
+        "_s_iNiTriShapeLoader": "0x007d7528"
       }
     },
     {
@@ -73310,24 +72404,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d7634",
         "_s_iNiLinesDataLoader": "0x007d7638",
         "_s_iNiAlphaAccumulatorLoader": "0x007d763c",
-        "_s_iNiTriShapeLoader": "0x007d7644",
-        "_s_idMenuVideo_Audiobutton": "0x007d7648",
-        "_s_idMenuVideo_title": "0x007d7654",
-        "_s_idMenuVideo_Gamebutton": "0x007d767c",
-        "_s_idMenuVideo_Controls": "0x007d767e",
-        "_s_idMenuVideo_ListNumber": "0x007d7680",
-        "_s_idMenuVideo_WaterReflectionUpdate_slider": "0x007d76a8",
-        "_s_idMenuVideo_savelistselection": "0x007d76b6",
-        "_s_idMenuVideo_Okbutton": "0x007d76b8",
-        "_s_idMenuVideo_Videobutton": "0x007d76ba",
-        "_s_idMenuVideo_RenderSlider": "0x007d76e4",
-        "_s_idMenuVideo_DisplayMesh": "0x007d76f0",
-        "_s_idMenuVideo_Prefsbutton": "0x007d76f2",
-        "_s_idMenuVideo_Modebutton": "0x007d76f8",
-        "_s_idMenuVideo": "0x007d7718",
-        "_s_idMenuVideo_WaterTerrainReflection_button": "0x007d7720",
-        "_s_idMenuVideo_GamaSlider": "0x007d7728",
-        "_s_idMenuVideo_ShadowSlider": "0x007d7764"
+        "_s_iNiTriShapeLoader": "0x007d7644"
       }
     },
     {
@@ -73874,58 +72951,7 @@
           "address": "0x006393f0",
           "name": "_$E146"
         }
-      ],
-      "data": {
-        "_s_idPartButton_active_over_color": "0x007d777c",
-        "_s_idPartButton_active_pressed_alpha": "0x007d778c",
-        "_s_idPartButton_disabled_green": "0x007d778e",
-        "_s_idPartButton_over_color": "0x007d779c",
-        "_s_idPartButton_active_pressed_color": "0x007d779e",
-        "_s_idPartButton_sounds": "0x007d77a0",
-        "_s_idPartButton_disabled_alpha": "0x007d77b0",
-        "_s_idPartButton_active_red": "0x007d77b8",
-        "_s_idPartButton_disabled_blue": "0x007d77ba",
-        "_s_idPartButton_pressed_color": "0x007d77bc",
-        "_s_idPartButton_disabled_pressed_alpha": "0x007d77be",
-        "_s_idPartButton_active_over_blue": "0x007d77c0",
-        "_s_idPartButton_disabled_over_color": "0x007d77c8",
-        "_s_idPartButton_active_alpha": "0x007d77ca",
-        "_s_idPartButton_idle_blue": "0x007d77e0",
-        "_s_idPartButton_over_red": "0x007d77e8",
-        "_s_idPartButton_over_alpha": "0x007d77f4",
-        "_s_idPartButton_disabled_pressed_blue": "0x007d77f6",
-        "_s_idPartButton_font": "0x007d77fe",
-        "_s_idPartButton_disabled_color": "0x007d780e",
-        "_s_idPartButton_disabled_pressed_red": "0x007d7818",
-        "_s_idPartButton_over_green": "0x007d781a",
-        "_s_idPartButton_active_over_alpha": "0x007d7820",
-        "_s_idPartButton_idle_alpha": "0x007d7830",
-        "_s_idPartButton_active_green": "0x007d7832",
-        "_s_idPartButton_text_ptr": "0x007d7838",
-        "_s_idPartButton_active_color": "0x007d783a",
-        "_s_idPartButton_disabled_over_blue": "0x007d783c",
-        "_s_idPartButton_disabled_over_red": "0x007d783e",
-        "_s_idPartButton_active_pressed_blue": "0x007d7840",
-        "_s_idPartButton_disabled_pressed_green": "0x007d7842",
-        "_s_idPartButton_pressed_blue": "0x007d784c",
-        "_s_idPartButton_disabled_pressed_color": "0x007d7868",
-        "_s_idPartButton_over_blue": "0x007d786a",
-        "_s_idPartButton_active_pressed_red": "0x007d786c",
-        "_s_idPartButton_disabled_over_green": "0x007d7874",
-        "_s_idPartButton_idle_red": "0x007d787c",
-        "_s_idPartButton_disabled_red": "0x007d7884",
-        "_s_idPartButton_pressed_red": "0x007d7898",
-        "_s_idPartButton_idle_green": "0x007d78ac",
-        "_s_idPartButton_idle_color": "0x007d78b8",
-        "_s_idPartButton_disabled_over_alpha": "0x007d78ba",
-        "_s_idPartButton_active_blue": "0x007d78c0",
-        "_s_idPartButton_state": "0x007d78c2",
-        "_s_idPartButton_pressed_green": "0x007d78c8",
-        "_s_idPartButton_active_pressed_green": "0x007d78d4",
-        "_s_idPartButton_active_over_green": "0x007d78dc",
-        "_s_idPartButton_active_over_red": "0x007d78de",
-        "_s_idPartButton_pressed_alpha": "0x007d78e8"
-      }
+      ]
     },
     {
       "source": "src/tu/tu_0063a730.cpp",
@@ -74389,40 +73415,7 @@
           "address": "0x0063b5b0",
           "name": "_$E92"
         }
-      ],
-      "data": {
-        "_s_idPartDragMenu_curr_x": "0x007d78f8",
-        "_s_idPartDragMenu_has_changed": "0x007d78fa",
-        "_s_idPartDragMenu_bottom_left_grow": "0x007d78fc",
-        "_s_idPartDragMenu_main": "0x007d7908",
-        "_s_idPartDragMenu_bottom_right_grow": "0x007d7910",
-        "_s_idPartDragMenu_title_blue": "0x007d7944",
-        "_s_idPartDragMenu_on_end_drag": "0x007d7946",
-        "_s_idPartDragMenu_drag_frame": "0x007d794c",
-        "_s_idPartDragMenu_top_frame": "0x007d795e",
-        "_s_idPartDragMenu_right_title_block": "0x007d7978",
-        "_s_idPartDragMenu_top_left_grow": "0x007d7980",
-        "_s_idPartDragMenu_bottom_frame": "0x007d7982",
-        "_s_idPartDragMenu_title": "0x007d7990",
-        "_s_idPartDragMenu_on_resizing": "0x007d7992",
-        "_s_idPartDragMenu_thick_border": "0x007d799c",
-        "_s_idPartDragMenu_bottom_center_grow": "0x007d799e",
-        "_s_idPartDragMenu_center_frame": "0x007d79a0",
-        "_s_idPartDragMenu_on_start_resize": "0x007d79ac",
-        "_s_idPartDragMenu_curr_y": "0x007d79c0",
-        "_s_idPartDragMenu_title_alpha": "0x007d79c2",
-        "_s_idPartDragMenu_top_center_grow": "0x007d79c8",
-        "_s_idPartDragMenu_left_grow": "0x007d79d0",
-        "_s_idPartDragMenu_on_start_drag": "0x007d79d2",
-        "_s_idPartDragMenu_top_right_grow": "0x007d79d4",
-        "_s_idPartDragMenu_title_green": "0x007d79f0",
-        "_s_idPartDragMenu_left_title_block": "0x007d7a00",
-        "_s_idPartDragMenu_title_red": "0x007d7a0c",
-        "_s_idPartDragMenu_title_tint": "0x007d7a14",
-        "_s_idPartDragMenu_last_click": "0x007d7a1c",
-        "_s_idPartDragMenu_right_grow": "0x007d7a1e",
-        "_s_idPartDragMenu_on_end_resize": "0x007d7a2c"
-      }
+      ]
     },
     {
       "source": "src/tu/tu_0063dcc0.cpp",
@@ -74802,19 +73795,7 @@
           "address": "0x0063e610",
           "name": "_$E29"
         }
-      ],
-      "data": {
-        "_s_idPartFillbar_blue": "0x007d7a6c",
-        "_s_idPartFillbar_colorbar_ptr": "0x007d7a80",
-        "_s_idPartFillbar_text_ptr": "0x007d7ac8",
-        "_s_idPartFillbar_green": "0x007d7ad4",
-        "_s_idPartFillbar_max": "0x007d7ad6",
-        "_s_idPartFillbar_current": "0x007d7ad8",
-        "_s_idPartFillbar_show_text": "0x007d7af4",
-        "_s_idPartFillbar_current_screen": "0x007d7b20",
-        "_s_idPartFillbar_alpha": "0x007d7b30",
-        "_s_idPartFillbar_red": "0x007d7b44"
-      }
+      ]
     },
     {
       "source": "src/tu/tu_0063ecf0.cpp",
@@ -75187,19 +74168,7 @@
         "_s_iNiTriShapeDynamicDataLoader": "0x007d7b4c",
         "_s_iNiLinesDataLoader": "0x007d7b50",
         "_s_iNiAlphaAccumulatorLoader": "0x007d7b54",
-        "_s_iNiTriShapeLoader": "0x007d7b58",
-        "_s_idPartHelpMenu_main": "0x007d7b60",
-        "_s_idPartHelpMenu_last_x": "0x007d7b6c",
-        "_s_idPartHelpMenu_lifespan": "0x007d7b8c",
-        "_s_idPartHelpMenu_count": "0x007d7b8e",
-        "_s_idPartHelpMenu_first_time": "0x007d7b98",
-        "_s_idPartHelpMenu_currentlocation": "0x007d7bbc",
-        "_s_idPartHelpMenu_originallocation": "0x007d7bc8",
-        "_s_idPartHelpMenu_last_y": "0x007d7be8",
-        "_s_idPartHelpMenu_extra": "0x007d7c30",
-        "_s_idPartHelpMenu_object": "0x007d7c50",
-        "_s_idPartHelpMenu_fillbar": "0x007d7c52",
-        "_s_idPartHelpMenu_brick": "0x007d7c60"
+        "_s_iNiTriShapeLoader": "0x007d7b58"
       }
     },
     {
@@ -75616,30 +74585,7 @@
           "address": "0x00640940",
           "name": "_$E62"
         }
-      ],
-      "data": {
-        "_s_idPartHyperText_actor": "0x007d7c78",
-        "_s_idPartHyperText_dialog": "0x007d7c80",
-        "_s_idPartHyperText_over_green": "0x007d7c88",
-        "_s_idPartHyperText_idle_color": "0x007d7c8a",
-        "_s_idPartHyperText_link": "0x007d7c8c",
-        "_s_idPartHyperText_over_red": "0x007d7cb0",
-        "_s_idPartHyperText_idle_alpha": "0x007d7cb8",
-        "_s_idPartHyperText_pressed_color": "0x007d7cba",
-        "_s_idPartHyperText_pressed_blue": "0x007d7cc8",
-        "_s_idPartHyperText_plain_text": "0x007d7ce0",
-        "_s_idPartHyperText_last_link": "0x007d7ce8",
-        "_s_idPartHyperText_idle_green": "0x007d7cea",
-        "_s_idPartHyperText_disabled": "0x007d7cf4",
-        "_s_idPartHyperText_idle_red": "0x007d7d14",
-        "_s_idPartHyperText_over_blue": "0x007d7d2c",
-        "_s_idPartHyperText_pressed_green": "0x007d7d4c",
-        "_s_idPartHyperText_pressed_alpha": "0x007d7d54",
-        "_s_idPartHyperText_pressed_red": "0x007d7d64",
-        "_s_idPartHyperText_over_color": "0x007d7d9c",
-        "_s_idPartHyperText_over_alpha": "0x007d7d9e",
-        "_s_idPartHyperText_idle_blue": "0x007d7da0"
-      }
+      ]
     },
     {
       "source": "src/tu/tu_00641d00.cpp",
@@ -75983,10 +74929,7 @@
           "address": "0x00642510",
           "name": "_$E2"
         }
-      ],
-      "data": {
-        "_s_idPartNonDragMenu_main": "0x007d7e50"
-      }
+      ]
     },
     {
       "source": "src/tu/tu_00642870.cpp",
@@ -76342,15 +75285,7 @@
           "address": "0x00643100",
           "name": "_$E17"
         }
-      ],
-      "data": {
-        "_s_idPartParagraphInput_last_width": "0x007d7ec8",
-        "_s_idPartParagraphInput_wrapped_text_holder": "0x007d7edc",
-        "_s_idPartParagraphInput_last_height": "0x007d7ede",
-        "_s_idPartParagraphInput_max_length": "0x007d7f28",
-        "_s_idPartParagraphInput_text_input": "0x007d7f60",
-        "_s_idPartParagraphInput_scroll_pane": "0x007d7f98"
-      }
+      ]
     },
     {
       "source": "src/tu/tu_00645150.cpp",
@@ -76802,39 +75737,7 @@
           "address": "0x00645ce0",
           "name": "_$E89"
         }
-      ],
-      "data": {
-        "_s_idPartScrollBar_acceltimer": "0x007d7fcc",
-        "_s_idPartScrollBar_elevator": "0x007d7fce",
-        "_s_idPartScrollBar_max": "0x007d7fe8",
-        "_s_idPartScrollBar_flow": "0x007d7ff0",
-        "_s_idPartScrollBar_jump_x": "0x007d7ff8",
-        "_s_idPartScrollBar_over_green": "0x007d7ffa",
-        "_s_idPartScrollBar_last_current": "0x007d7ffc",
-        "_s_idPartScrollBar_pressed_blue": "0x007d7ffe",
-        "_s_idPartScrollBar_over_red": "0x007d8000",
-        "_s_idPartScrollBar_align": "0x007d8008",
-        "_s_idPartScrollBar_pressed_alpha": "0x007d800a",
-        "_s_idPartScrollBar_sincelastpress": "0x007d8018",
-        "_s_idPartScrollBar_idle_alpha": "0x007d803c",
-        "_s_idPartScrollBar_image": "0x007d8044",
-        "_s_idPartScrollBar_changed": "0x007d8054",
-        "_s_idPartScrollBar_over_alpha": "0x007d8060",
-        "_s_idPartScrollBar_bar_back": "0x007d8062",
-        "_s_idPartScrollBar_idle_red": "0x007d8064",
-        "_s_idPartScrollBar_right_arrow": "0x007d8066",
-        "_s_idPartScrollBar_pressed_red": "0x007d8070",
-        "_s_idPartScrollBar_current": "0x007d8078",
-        "_s_idPartScrollBar_resolution": "0x007d807a",
-        "_s_idPartScrollBar_timer": "0x007d8088",
-        "_s_idPartScrollBar_left_arrow": "0x007d80a0",
-        "_s_idPartScrollBar_pressed_green": "0x007d80a2",
-        "_s_idPartScrollBar_step_x": "0x007d80a4",
-        "_s_idPartScrollBar_idle_green": "0x007d80b0",
-        "_s_idPartScrollBar_idle_blue": "0x007d80c8",
-        "_s_idPartScrollBar_over_blue": "0x007d80d0",
-        "_s_idPartScrollBar_curr_x": "0x007d80f0"
-      }
+      ]
     },
     {
       "source": "src/tu/tu_00647ce0.cpp",
@@ -77202,18 +76105,7 @@
           "address": "0x00648650",
           "name": "_$E26"
         }
-      ],
-      "data": {
-        "_s_idPartScrollPane_last_width": "0x007d811c",
-        "_s_idPartScrollPane_spacer": "0x007d814c",
-        "_s_idPartScrollPane_hor_scrollbar": "0x007d815c",
-        "_s_idPartScrollPane_hide_if_unneeded": "0x007d81a4",
-        "_s_idPartScrollPane_outer_frame": "0x007d81c0",
-        "_s_idPartScrollPane_vert_scrollbar": "0x007d81cc",
-        "_s_idPartScrollPane_last_height": "0x007d81d4",
-        "_s_idPartScrollPane_hor_layout": "0x007d8208",
-        "_s_idPartScrollPane_pane": "0x007d821c"
-      }
+      ]
     },
     {
       "source": "src/tu/tu_0064a060.cpp",
@@ -77561,13 +76453,7 @@
           "address": "0x0064a8b0",
           "name": "_$E11"
         }
-      ],
-      "data": {
-        "_s_idPartTextInput_erase_on_first_key": "0x007d8258",
-        "_s_idPartTextInput_no_limit": "0x007d8284",
-        "_s_idPartTextInput_on_enter": "0x007d82cc",
-        "_s_idPartTextInput_length_limit": "0x007d82dc"
-      }
+      ]
     },
     {
       "source": "src/tu/tu_0064b3c0.cpp",
@@ -78083,55 +76969,7 @@
           "address": "0x0064c150",
           "name": "_$E137"
         }
-      ],
-      "data": {
-        "_s_idPartTextSelect_active_over_alpha": "0x007d8348",
-        "_s_idPartTextSelect_idle_blue": "0x007d834a",
-        "_s_idPartTextSelect_over_color": "0x007d834c",
-        "_s_idPartTextSelect_over_green": "0x007d834e",
-        "_s_idPartTextSelect_active_green": "0x007d835c",
-        "_s_idPartTextSelect_active_alpha": "0x007d835e",
-        "_s_idPartTextSelect_active_pressed_blue": "0x007d8370",
-        "_s_idPartTextSelect_idle_alpha": "0x007d8372",
-        "_s_idPartTextSelect_disabled_over_red": "0x007d8374",
-        "_s_idPartTextSelect_idle_green": "0x007d837c",
-        "_s_idPartTextSelect_over_alpha": "0x007d837e",
-        "_s_idPartTextSelect_active_over_blue": "0x007d8380",
-        "_s_idPartTextSelect_state": "0x007d8382",
-        "_s_idPartTextSelect_idle_color": "0x007d8384",
-        "_s_idPartTextSelect_disabled_pressed_color": "0x007d8394",
-        "_s_idPartTextSelect_idle_red": "0x007d83a0",
-        "_s_idPartTextSelect_over_blue": "0x007d83ac",
-        "_s_idPartTextSelect_disabled_color": "0x007d83ae",
-        "_s_idPartTextSelect_pressed_green": "0x007d83b8",
-        "_s_idPartTextSelect_active_over_green": "0x007d83bc",
-        "_s_idPartTextSelect_disabled_alpha": "0x007d83be",
-        "_s_idPartTextSelect_active_pressed_color": "0x007d83c4",
-        "_s_idPartTextSelect_disabled_red": "0x007d83cc",
-        "_s_idPartTextSelect_active_over_red": "0x007d83e0",
-        "_s_idPartTextSelect_disabled_over_green": "0x007d83e2",
-        "_s_idPartTextSelect_disabled_blue": "0x007d83ec",
-        "_s_idPartTextSelect_disabled_over_color": "0x007d8400",
-        "_s_idPartTextSelect_over_red": "0x007d8402",
-        "_s_idPartTextSelect_active_pressed_green": "0x007d841c",
-        "_s_idPartTextSelect_pressed_alpha": "0x007d841e",
-        "_s_idPartTextSelect_disabled_pressed_alpha": "0x007d8428",
-        "_s_idPartTextSelect_disabled_green": "0x007d8430",
-        "_s_idPartTextSelect_active_blue": "0x007d8444",
-        "_s_idPartTextSelect_pressed_red": "0x007d8446",
-        "_s_idPartTextSelect_disabled_pressed_red": "0x007d8448",
-        "_s_idPartTextSelect_disabled_over_alpha": "0x007d8458",
-        "_s_idPartTextSelect_disabled_pressed_green": "0x007d846c",
-        "_s_idPartTextSelect_active_over_color": "0x007d8474",
-        "_s_idPartTextSelect_pressed_color": "0x007d8476",
-        "_s_idPartTextSelect_active_color": "0x007d8480",
-        "_s_idPartTextSelect_disabled_pressed_blue": "0x007d8488",
-        "_s_idPartTextSelect_disabled_over_blue": "0x007d848c",
-        "_s_idPartTextSelect_active_pressed_red": "0x007d848e",
-        "_s_idPartTextSelect_active_pressed_alpha": "0x007d8498",
-        "_s_idPartTextSelect_pressed_blue": "0x007d849a",
-        "_s_idPartTextSelect_active_red": "0x007d84a0"
-      }
+      ]
     },
     {
       "source": "src/tu/tu_0064d400.cpp",

@@ -88,8 +88,16 @@ public:
     float m_fSpeed;   // +0x60
 };
 
+extern int DAT_0078b0a8[];   // per animation group: 2 = creature attack
+
 class MobileActor : public MobileObject {
 public:
+    MW_VSLOT(34) MW_VSLOT(35) MW_VSLOT(36) MW_VSLOT(37) MW_VSLOT(38) MW_VSLOT(39) MW_VSLOT(40) MW_VSLOT(41)
+    MW_VSLOT(42) MW_VSLOT(43) MW_VSLOT(44) MW_VSLOT(45) MW_VSLOT(46) MW_VSLOT(47) MW_VSLOT(48) MW_VSLOT(49)
+    MW_VSLOT(50) MW_VSLOT(51) MW_VSLOT(52) MW_VSLOT(53) MW_VSLOT(54) MW_VSLOT(55) MW_VSLOT(56) MW_VSLOT(57)
+    MW_VSLOT(58)
+    virtual unsigned char V59();   // vtable +0xEC: current weapon animation group
+    bool IsWeaponAnimNotCreatureAttack();
     void* GetCombatSpellList();
     SpellListHolder* FUN_0052b3d0();
     float GetWeaponSpeed();
@@ -124,3 +132,6 @@ float ActorAnimationController::GetOpacity() {
     if (m_p44) return m_p44->m_fOpacity;
     return 1.0f;
 }
+
+// NOT MATCHING YET (0x00528050): the original ends with a bare setne al.
+bool MobileActor::IsWeaponAnimNotCreatureAttack() { return DAT_0078b0a8[V59()] != 2; }

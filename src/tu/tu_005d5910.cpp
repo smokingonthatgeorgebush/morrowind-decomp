@@ -3,9 +3,9 @@
 // 0x005d5910 most likely belongs here.
 #include <game/ui_id.h>
 
-UI_DECLARE_ID(MenuJournal_alltopics)
-UI_DECLARE_ID(MenuJournal_selecttopics)
-UI_DECLARE_ID(MenuJournal_text)
-UI_DECLARE_ID(MenuJournal_topicscroll)
-UI_DECLARE_ID(MenuJournal_focus)
-UI_DECLARE_ID(MenuJournal_last_index)
+UI_DEFINE_ID(MenuJournal_alltopics)
+UI_DEFINE_ID(MenuJournal_selecttopics)
+UI_DEFINE_ID(MenuJournal_text)
+UI_DEFINE_ID(MenuJournal_topicscroll)
+UI_DEFINE_ID(MenuJournal_focus)
+UI_DEFINE_ID(MenuJournal_last_index)
