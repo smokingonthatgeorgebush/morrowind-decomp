@@ -6,8 +6,15 @@
 // 0x005d5490 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 NI_REGISTER_LOADER(NiKeyframeData)
 NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
+UI_DECLARE_ID(MenuJournal)
+UI_DECLARE_ID(MenuJournal_bookmark)
+UI_DECLARE_ID(MenuJournal_bookmark_layout)
+UI_DECLARE_ID(MenuJournal_topics_index_1)
+UI_DECLARE_ID(MenuJournal_topics_index_2)
+UI_DECLARE_ID(MenuJournal_topics_list)

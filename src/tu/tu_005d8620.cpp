@@ -6,6 +6,7 @@
 // 0x005d84d0 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -69,3 +70,21 @@ NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
 NI_REGISTER_LOADER(NiParticleSystemController)
+UI_DECLARE_ID(MenuLevelUp)
+UI_DECLARE_ID(MenuLevelUp_attributenumber)
+UI_DECLARE_ID(MenuLevelUp_IconList)
+UI_DECLARE_ID(MenuLevelUp_FirstIconList)
+UI_DECLARE_ID(MenuLevelUp_IconOne)
+UI_DECLARE_ID(MenuLevelUp_IconThree)
+UI_DECLARE_ID(MenuLevelUp_IconTwo)
+UI_DECLARE_ID(MenuLevelUp_SecondIconList)
+UI_DECLARE_ID(MenuLevelUp_Okbutton)
+UI_DECLARE_ID(MenuLevelUp_ListNumber)
+UI_DECLARE_ID(MenuLevelUp_Message)
+UI_DECLARE_ID(MenuLevelUp_FirstNumberList)
+UI_DECLARE_ID(MenuLevelUp_SecondNumberList)
+UI_DECLARE_ID(MenuLevelUp_FirstAttributes)
+UI_DECLARE_ID(MenuLevelUp_SecondAttributes)
+UI_DECLARE_ID(MenuLevelUp_IconTop)
+UI_DECLARE_ID(MenuLevelUp_bonus)
+UI_DECLARE_ID(MenuLevelUp_Picture)

@@ -6,6 +6,7 @@
 // 0x00603b00 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -68,3 +69,8 @@ NI_REGISTER_LOADER(NiKeyframeData)
 NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
+UI_DECLARE_ID(MenuQuestionAnswer)
+UI_DECLARE_ID(MenuQuestionAnswer_question)
+UI_DECLARE_ID(MenuQuestionAnswer_answerone)
+UI_DECLARE_ID(MenuQuestionAnswer_answertwo)
+UI_DECLARE_ID(MenuQuestionAnswer_answerthree)

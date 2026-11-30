@@ -6,6 +6,7 @@
 // 0x005ef890 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 NI_REGISTER_LOADER(NiExtraData)
 NI_REGISTER_LOADER(NiSkinPartition)
@@ -104,3 +105,16 @@ NI_REGISTER_LOADER(NiUVData)
 NI_REGISTER_LOADER(NiUVController)
 NI_REGISTER_LOADER(NiVisData)
 NI_REGISTER_LOADER(NiVisController)
+UI_DECLARE_ID(MenuMapNoteEdit)
+UI_DECLARE_ID(MenuMapNoteEdit_text_input)
+UI_DECLARE_ID(MenuMapNoteEdit_button_delete)
+UI_DECLARE_ID(MenuMapNoteEdit_button_cancel)
+UI_DECLARE_ID(MenuMapNoteEdit_button_ok)
+UI_DECLARE_ID(MenuMapNoteEdit_icon_blue)
+UI_DECLARE_ID(MenuMapNoteEdit_icon_green)
+UI_DECLARE_ID(MenuMapNoteEdit_icon_yellow)
+UI_DECLARE_ID(MenuMapNoteEdit_icon_red)
+UI_DECLARE_ID(MenuMapNoteEdit_markers)
+UI_DECLARE_ID(MenuMapNoteEdit_cell)
+UI_DECLARE_ID(MenuMapNoteEdit_click_x)
+UI_DECLARE_ID(MenuMapNoteEdit_click_y)

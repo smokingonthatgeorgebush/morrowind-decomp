@@ -6,6 +6,7 @@
 // 0x005adb30 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -69,3 +70,23 @@ NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
 NI_REGISTER_LOADER(NiParticleSystemController)
+UI_DECLARE_ID(MenuChooseClass)
+UI_DECLARE_ID(MenuChooseClass_description)
+UI_DECLARE_ID(MenuChooseClass_title)
+UI_DECLARE_ID(MenuChooseClass_Class)
+UI_DECLARE_ID(MenuChooseClass_ClassScroll)
+UI_DECLARE_ID(MenuChooseClass_DescriptionLayout)
+UI_DECLARE_ID(MenuChooseClass_Favorite)
+UI_DECLARE_ID(MenuChooseClass_Major)
+UI_DECLARE_ID(MenuChooseClass_Minor)
+UI_DECLARE_ID(MenuChooseClass_Special)
+UI_DECLARE_ID(MenuChooseClass_text)
+UI_DECLARE_ID(MenuChooseClass_SelectedText)
+UI_DECLARE_ID(MenuChooseClass_Backbutton)
+UI_DECLARE_ID(MenuChooseClass_Okbutton)
+UI_DECLARE_ID(MenuChooseClass_FavoriteText)
+UI_DECLARE_ID(MenuChooseClass_MajorText)
+UI_DECLARE_ID(MenuChooseClass_DescriptionText)
+UI_DECLARE_ID(MenuChooseClass_MinorText)
+UI_DECLARE_ID(MenuChooseClass_SpecialText)
+UI_DECLARE_ID(MenuChooseClass_Used)

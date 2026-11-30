@@ -6,5 +6,11 @@
 // 0x005b03e0 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 NI_REGISTER_LOADER(NiParticleSystemController)
+UI_DECLARE_ID(MenuClassChoice)
+UI_DECLARE_ID(MenuClassChoice_Questionbutton)
+UI_DECLARE_ID(MenuClassChoice_PickClassbutton)
+UI_DECLARE_ID(MenuClassChoice_CreateClassbutton)
+UI_DECLARE_ID(MenuClassChoice_Backbutton)

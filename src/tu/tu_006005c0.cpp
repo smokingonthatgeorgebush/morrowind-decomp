@@ -6,6 +6,7 @@
 // 0x00600230 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -69,3 +70,21 @@ NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
 NI_REGISTER_LOADER(NiParticleSystemController)
+UI_DECLARE_ID(MenuPrefs)
+UI_DECLARE_ID(MenuPrefs_title)
+UI_DECLARE_ID(MenuPrefs_Gamebutton)
+UI_DECLARE_ID(MenuPrefs_Videobutton)
+UI_DECLARE_ID(MenuPrefs_Audiobutton)
+UI_DECLARE_ID(MenuPrefs_Prefsbutton)
+UI_DECLARE_ID(MenuPrefs_Controls)
+UI_DECLARE_ID(MenuPrefs_Okbutton)
+UI_DECLARE_ID(MenuPrefs_Subtitlebutton)
+UI_DECLARE_ID(MenuPrefs_DifficultyText)
+UI_DECLARE_ID(MenuPrefs_DifficultySlider)
+UI_DECLARE_ID(MenuPrefs_HelpSlider)
+UI_DECLARE_ID(MenuPrefs_trans_slider)
+UI_DECLARE_ID(MenuPrefs_QuickSavebutton)
+UI_DECLARE_ID(MenuPrefs_Attackbutton)
+UI_DECLARE_ID(MenuPrefs_CursorOffbutton)
+UI_DECLARE_ID(MenuPrefs_Shadowbutton)
+UI_DECLARE_ID(MenuPrefs_Aislider)

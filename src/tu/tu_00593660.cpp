@@ -6,6 +6,7 @@
 // 0x00593640 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 NI_REGISTER_LOADER(NiFloatData)
 NI_REGISTER_LOADER(NiAlphaController)
@@ -44,3 +45,7 @@ NI_REGISTER_LOADER(NiUVData)
 NI_REGISTER_LOADER(NiUVController)
 NI_REGISTER_LOADER(NiVisData)
 NI_REGISTER_LOADER(NiVisController)
+UI_DECLARE_ID(InterfaceManager_north)
+UI_DECLARE_ID(InterfaceManager_south)
+UI_DECLARE_ID(InterfaceManager_east)
+UI_DECLARE_ID(InterfaceManager_west)

@@ -6,6 +6,7 @@
 // 0x005d25b0 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 NI_REGISTER_LOADER(NiSkinPartition)
 NI_REGISTER_LOADER(NiNode)
@@ -103,3 +104,23 @@ NI_REGISTER_LOADER(NiUVData)
 NI_REGISTER_LOADER(NiUVController)
 NI_REGISTER_LOADER(NiVisData)
 NI_REGISTER_LOADER(NiVisController)
+UI_DECLARE_ID(MenuInventorySelect)
+UI_DECLARE_ID(MenuInventorySelect_prompt)
+UI_DECLARE_ID(MenuInventorySelect_scrollpane)
+UI_DECLARE_ID(MenuInventorySelect_button_cancel)
+UI_DECLARE_ID(MenuInventorySelect_end_marker)
+UI_DECLARE_ID(MenuInventorySelect_item_brick)
+UI_DECLARE_ID(MenuInventorySelect_shadow_brick)
+UI_DECLARE_ID(MenuInventorySelect_icon_brick)
+UI_DECLARE_ID(MenuInventorySelect_count_brick)
+UI_DECLARE_ID(MenuInventorySelect_func)
+UI_DECLARE_ID(MenuInventorySelect_container)
+UI_DECLARE_ID(MenuInventorySelect_container_object)
+UI_DECLARE_ID(MenuInventorySelect_object_refr)
+UI_DECLARE_ID(MenuInventorySelect_actor)
+UI_DECLARE_ID(MenuInventorySelect_object)
+UI_DECLARE_ID(MenuInventorySelect_extra)
+UI_DECLARE_ID(MenuInventorySelect_count)
+UI_DECLARE_ID(MenuInventorySelect_equiped)
+UI_DECLARE_ID(MenuInventorySelect_filter_object)
+UI_DECLARE_ID(MenuInventorySelect_filter_extra)

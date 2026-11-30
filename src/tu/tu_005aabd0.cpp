@@ -6,6 +6,7 @@
 // 0x005aaa20 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -69,3 +70,28 @@ NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
 NI_REGISTER_LOADER(NiParticleSystemController)
+UI_DECLARE_ID(MenuBook)
+UI_DECLARE_ID(MenuBook_button_take)
+UI_DECLARE_ID(MenuBook_buttons_left)
+UI_DECLARE_ID(MenuBook_buttons_right)
+UI_DECLARE_ID(MenuBook_button_take_idle)
+UI_DECLARE_ID(MenuBook_button_take_over)
+UI_DECLARE_ID(MenuBook_button_take_pressed)
+UI_DECLARE_ID(MenuBook_button_prev)
+UI_DECLARE_ID(MenuBook_button_prev_idle)
+UI_DECLARE_ID(MenuBook_button_prev_over)
+UI_DECLARE_ID(MenuBook_button_prev_pressed)
+UI_DECLARE_ID(MenuBook_button_next)
+UI_DECLARE_ID(MenuBook_button_next_idle)
+UI_DECLARE_ID(MenuBook_button_next_over)
+UI_DECLARE_ID(MenuBook_button_next_pressed)
+UI_DECLARE_ID(MenuBook_button_close)
+UI_DECLARE_ID(MenuBook_button_close_idle)
+UI_DECLARE_ID(MenuBook_button_close_over)
+UI_DECLARE_ID(MenuBook_button_close_pressed)
+UI_DECLARE_ID(MenuBook_page_number_1)
+UI_DECLARE_ID(MenuBook_page_number_2)
+UI_DECLARE_ID(MenuBook_page_1)
+UI_DECLARE_ID(MenuBook_page_2)
+UI_DECLARE_ID(MenuBook_hypertext)
+UI_DECLARE_ID(MenuBook_page_timer)

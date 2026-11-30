@@ -6,6 +6,7 @@
 // 0x0060c900 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -69,3 +70,14 @@ NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
 NI_REGISTER_LOADER(NiParticleSystemController)
+UI_DECLARE_ID(MenuRepair)
+UI_DECLARE_ID(MenuRepair_title)
+UI_DECLARE_ID(MenuRepair_ServiceList)
+UI_DECLARE_ID(MenuRepair_Okbutton)
+UI_DECLARE_ID(MenuRepair_uses)
+UI_DECLARE_ID(MenuRepair_Object)
+UI_DECLARE_ID(MenuRepair_ListNumber)
+UI_DECLARE_ID(MenuRepair_quality)
+UI_DECLARE_ID(MenuRepair_object_layout)
+UI_DECLARE_ID(MenuRepair_extra)
+UI_DECLARE_ID(MenuRepair_fill)

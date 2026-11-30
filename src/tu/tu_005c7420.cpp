@@ -6,6 +6,7 @@
 // 0x005c72e0 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 NI_REGISTER_LOADER(NiExtraData)
 NI_REGISTER_LOADER(NiSkinPartition)
@@ -68,3 +69,6 @@ NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
 NI_REGISTER_LOADER(NiParticleSystemController)
+UI_DECLARE_ID(MenuInput)
+UI_DECLARE_ID(MenuInput_button)
+UI_DECLARE_ID(MenuInput_text_input)

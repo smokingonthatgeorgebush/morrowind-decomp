@@ -6,6 +6,7 @@
 // 0x00608b30 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -69,3 +70,22 @@ NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
 NI_REGISTER_LOADER(NiParticleSystemController)
+UI_DECLARE_ID(MenuRaceSex)
+UI_DECLARE_ID(MenuRaceSex_ChangeSexbuttonForward)
+UI_DECLARE_ID(MenuRaceSex_ChangeSexbuttonBack)
+UI_DECLARE_ID(MenuRaceSex_ChangeFacebuttonForward)
+UI_DECLARE_ID(MenuRaceSex_ChangeFacebuttonBack)
+UI_DECLARE_ID(MenuRaceSex_ChangeHairbuttonForward)
+UI_DECLARE_ID(MenuRaceSex_ChangeHairbuttonBack)
+UI_DECLARE_ID(MenuRaceSex_Backbutton)
+UI_DECLARE_ID(MenuRaceSex_Okbutton)
+UI_DECLARE_ID(MenuRaceSex_Description)
+UI_DECLARE_ID(MenuRaceSex_Head)
+UI_DECLARE_ID(MenuRaceSex_ListNumber)
+UI_DECLARE_ID(MenuRaceSex_RaceList)
+UI_DECLARE_ID(MenuRaceSex_SelectedText)
+UI_DECLARE_ID(MenuRaceSex_text)
+UI_DECLARE_ID(MenuRaceSex_Slider)
+UI_DECLARE_ID(MenuRaceSex_Infopart)
+UI_DECLARE_ID(MenuRaceSex_Skills)
+UI_DECLARE_ID(MenuRaceSex_Specials)

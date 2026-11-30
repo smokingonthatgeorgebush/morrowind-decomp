@@ -6,6 +6,7 @@
 // 0x0062f560 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 NI_REGISTER_LOADER(NiExtraData)
 NI_REGISTER_LOADER(NiSkinPartition)
@@ -68,3 +69,8 @@ NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
 NI_REGISTER_LOADER(NiParticleSystemController)
+UI_DECLARE_ID(MenuSwimFillBar)
+UI_DECLARE_ID(MenuSwimFillBar_title)
+UI_DECLARE_ID(MenuSwimFillBar_message)
+UI_DECLARE_ID(MenuSwimFillBar_fillbar)
+UI_DECLARE_ID(MenuSwimFillBar_pulse)

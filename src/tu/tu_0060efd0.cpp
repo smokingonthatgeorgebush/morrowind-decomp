@@ -6,6 +6,7 @@
 // 0x0060efa0 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -69,3 +70,14 @@ NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
 NI_REGISTER_LOADER(NiParticleSystemController)
+UI_DECLARE_ID(MenuRestWait)
+UI_DECLARE_ID(MenuRestWait_label_text)
+UI_DECLARE_ID(MenuRestWait_hour_text)
+UI_DECLARE_ID(MenuRestWait_scrollbar)
+UI_DECLARE_ID(MenuRestWait_untilhealed_button)
+UI_DECLARE_ID(MenuRestWait_rest_button)
+UI_DECLARE_ID(MenuRestWait_wait_button)
+UI_DECLARE_ID(MenuRestWait_cancel_button)
+UI_DECLARE_ID(MenuRestWait_hours)
+UI_DECLARE_ID(MenuRestWait_boolrest)
+UI_DECLARE_ID(MenuRestWait_buttonlayout)

@@ -6,6 +6,7 @@
 // 0x00613c90 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -69,3 +70,9 @@ NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
 NI_REGISTER_LOADER(NiParticleSystemController)
+UI_DECLARE_ID(MenuService)
+UI_DECLARE_ID(MenuService_title)
+UI_DECLARE_ID(MenuService_ServiceList)
+UI_DECLARE_ID(MenuService_Okbutton)
+UI_DECLARE_ID(MenuService_Actor)
+UI_DECLARE_ID(MenuService_ListNumber)

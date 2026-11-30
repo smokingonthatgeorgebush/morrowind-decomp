@@ -6,6 +6,7 @@
 // 0x005a0610 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -68,3 +69,18 @@ NI_REGISTER_LOADER(NiKeyframeData)
 NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
+UI_DECLARE_ID(MenuAudio)
+UI_DECLARE_ID(MenuAudio_title)
+UI_DECLARE_ID(MenuAudio_Gamebutton)
+UI_DECLARE_ID(MenuAudio_Videobutton)
+UI_DECLARE_ID(MenuAudio_Audiobutton)
+UI_DECLARE_ID(MenuAudio_Prefsbutton)
+UI_DECLARE_ID(MenuAudio_Controls)
+UI_DECLARE_ID(MenuAudio_Okbutton)
+UI_DECLARE_ID(MenuAudio_MasterSlider)
+UI_DECLARE_ID(MenuAudio_EffectsSlider)
+UI_DECLARE_ID(MenuAudio_VoiceSlider)
+UI_DECLARE_ID(MenuAudio_DetailSlider)
+UI_DECLARE_ID(MenuAudio_MusicSlider)
+UI_DECLARE_ID(MenuAudio_3DSlider)
+UI_DECLARE_ID(MenuAudio_3DButton)

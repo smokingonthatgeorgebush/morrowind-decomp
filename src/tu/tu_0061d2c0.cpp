@@ -6,5 +6,11 @@
 // 0x0061d240 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 NI_REGISTER_LOADER(NiParticleSystemController)
+UI_DECLARE_ID(MenuSkills)
+UI_DECLARE_ID(MenuSkills_Skills)
+UI_DECLARE_ID(MenuSkills_Cancelbutton)
+UI_DECLARE_ID(MenuSkills_Type)
+UI_DECLARE_ID(MenuSkills_skillnumber)

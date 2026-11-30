@@ -6,6 +6,7 @@
 // 0x00614640 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -69,3 +70,10 @@ NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
 NI_REGISTER_LOADER(NiParticleSystemController)
+UI_DECLARE_ID(MenuServiceRepair)
+UI_DECLARE_ID(MenuServiceRepair_title)
+UI_DECLARE_ID(MenuServiceRepair_ServiceList)
+UI_DECLARE_ID(MenuServiceRepair_Okbutton)
+UI_DECLARE_ID(MenuServiceRepair_Actor)
+UI_DECLARE_ID(MenuServiceRepair_Object)
+UI_DECLARE_ID(MenuServiceRepair_ListNumber)

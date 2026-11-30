@@ -6,6 +6,7 @@
 // 0x0059eb90 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 NI_REGISTER_LOADER(NiExtraData)
 NI_REGISTER_LOADER(NiSkinPartition)
@@ -68,3 +69,7 @@ NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
 NI_REGISTER_LOADER(NiParticleSystemController)
+UI_DECLARE_ID(MenuAttributes_Attributes)
+UI_DECLARE_ID(MenuAttributes_Cancelbutton)
+UI_DECLARE_ID(MenuAttributes_Type)
+UI_DECLARE_ID(MenuAttributes)

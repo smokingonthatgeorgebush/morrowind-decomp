@@ -6,6 +6,7 @@
 // 0x005a83f0 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 NI_REGISTER_LOADER(NiKeyframeData)
 NI_REGISTER_LOADER(NiKeyframeController)
@@ -48,3 +49,19 @@ NI_REGISTER_LOADER(NiUVData)
 NI_REGISTER_LOADER(NiUVController)
 NI_REGISTER_LOADER(NiVisData)
 NI_REGISTER_LOADER(NiVisController)
+UI_DECLARE_ID(MenuBirthSign)
+UI_DECLARE_ID(MenuBirthSign_BirthSign)
+UI_DECLARE_ID(MenuBirthSign_BirthSignScroll)
+UI_DECLARE_ID(MenuBirthSign_DescriptionLayout)
+UI_DECLARE_ID(MenuBirthSign_Abilities)
+UI_DECLARE_ID(MenuBirthSign_Spells)
+UI_DECLARE_ID(MenuBirthSign_Description)
+UI_DECLARE_ID(MenuBirthSign_text)
+UI_DECLARE_ID(MenuBirthSign_SelectedText)
+UI_DECLARE_ID(MenuBirthSign_Backbutton)
+UI_DECLARE_ID(MenuBirthSign_Okbutton)
+UI_DECLARE_ID(MenuBirthSign_FavoriteText)
+UI_DECLARE_ID(MenuBirthSign_MajorText)
+UI_DECLARE_ID(MenuBirthSign_DescriptionText)
+UI_DECLARE_ID(MenuBirthSign_ClassMenuUsed)
+UI_DECLARE_ID(MenuBirthSign_NameSign)

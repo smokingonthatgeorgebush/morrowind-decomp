@@ -6,6 +6,7 @@
 // 0x0063e8f0 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -68,3 +69,15 @@ NI_REGISTER_LOADER(NiKeyframeData)
 NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
+UI_DECLARE_ID(PartHelpMenu_main)
+UI_DECLARE_ID(PartHelpMenu_object)
+UI_DECLARE_ID(PartHelpMenu_extra)
+UI_DECLARE_ID(PartHelpMenu_brick)
+UI_DECLARE_ID(PartHelpMenu_count)
+UI_DECLARE_ID(PartHelpMenu_currentlocation)
+UI_DECLARE_ID(PartHelpMenu_originallocation)
+UI_DECLARE_ID(PartHelpMenu_lifespan)
+UI_DECLARE_ID(PartHelpMenu_fillbar)
+UI_DECLARE_ID(PartHelpMenu_last_x)
+UI_DECLARE_ID(PartHelpMenu_last_y)
+UI_DECLARE_ID(PartHelpMenu_first_time)

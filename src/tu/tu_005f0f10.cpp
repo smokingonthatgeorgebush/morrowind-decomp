@@ -6,6 +6,7 @@
 // 0x005f0da0 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -68,3 +69,19 @@ NI_REGISTER_LOADER(NiKeyframeData)
 NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
+UI_DECLARE_ID(MenuMessage)
+UI_DECLARE_ID(MenuMessage_button_num)
+UI_DECLARE_ID(MenuMessage_on_result)
+UI_DECLARE_ID(MenuMessage_image)
+UI_DECLARE_ID(MenuMessage_imageframe)
+UI_DECLARE_ID(MenuMessage_message)
+UI_DECLARE_ID(MenuMessage_button_layout)
+UI_DECLARE_ID(MenuMessage_button)
+UI_DECLARE_ID(MenuMessage_type)
+UI_DECLARE_ID(MenuMessage_on_Aresult)
+UI_DECLARE_ID(MenuMessage_on_Bresult)
+UI_DECLARE_ID(MenuMessage_on_Xresult)
+UI_DECLARE_ID(MenuMessage_on_Yresult)
+UI_DECLARE_ID(MenuMessage_on_Blackresult)
+UI_DECLARE_ID(MenuMessage_on_Whiteresult)
+UI_DECLARE_ID(MenuMessage_brick_frame)

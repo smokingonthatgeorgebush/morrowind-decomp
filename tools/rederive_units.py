@@ -11,7 +11,7 @@ it again, within the address range the file already covers:
   python3 tools/rederive_units.py src/tu/*.cpp --apply    # rewrite the entries
 
 For each file the range is its current entries plus any range listed for it
-in build/tu_ranges.json or build/rtti_ranges.json. A file whose re-derived
+in build/tu_ranges.json, rtti_ranges.json or ui_ranges.json. A file whose re-derived
 match count would be lower than before keeps its old entries (and is
 reported), so nothing is lost silently.
 """
@@ -40,7 +40,7 @@ def main() -> None:
     entries = {e["source"]: e for e in data["units"]}
     index = load_index()
     extra = {}
-    for f in ("tu_ranges.json", "rtti_ranges.json"):
+    for f in ("tu_ranges.json", "rtti_ranges.json", "ui_ranges.json"):
         if (BUILD / f).exists():
             for k, (lo, hi) in load_json(BUILD / f).items():
                 lo, hi = parse_addr(lo), parse_addr(hi)

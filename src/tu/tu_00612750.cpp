@@ -6,6 +6,7 @@
 // 0x006122b0 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -69,3 +70,13 @@ NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
 NI_REGISTER_LOADER(NiParticleSystemController)
+UI_DECLARE_ID(MenuScroll)
+UI_DECLARE_ID(MenuScroll_Close)
+UI_DECLARE_ID(MenuScroll_Scroll)
+UI_DECLARE_ID(MenuBook_PickupButton)
+UI_DECLARE_ID(MenuBook_button_take_idle)
+UI_DECLARE_ID(MenuBook_button_take_over)
+UI_DECLARE_ID(MenuBook_button_take_pressed)
+UI_DECLARE_ID(MenuBook_button_close_idle)
+UI_DECLARE_ID(MenuBook_button_close_over)
+UI_DECLARE_ID(MenuBook_button_close_pressed)

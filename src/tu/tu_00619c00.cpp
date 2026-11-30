@@ -6,6 +6,7 @@
 // 0x006195f0 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -69,3 +70,25 @@ NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
 NI_REGISTER_LOADER(NiParticleSystemController)
+UI_DECLARE_ID(MenuSetValues)
+UI_DECLARE_ID(MenuSetValues_Skills)
+UI_DECLARE_ID(MenuSetValues_area)
+UI_DECLARE_ID(MenuSetValues_duration)
+UI_DECLARE_ID(MenuSetValues_MagHigh)
+UI_DECLARE_ID(MenuSetValues_MagLow)
+UI_DECLARE_ID(MenuSetValues_Range)
+UI_DECLARE_ID(MenuSetValues_Cancelbutton)
+UI_DECLARE_ID(MenuSetValues_OkButton)
+UI_DECLARE_ID(MenuSetValues_Deletebutton)
+UI_DECLARE_ID(MenuSetValues_Attribute)
+UI_DECLARE_ID(MenuSetValues_MagHighSlider)
+UI_DECLARE_ID(MenuSetValues_MagLowSlider)
+UI_DECLARE_ID(MenuSetValues_AreaSlider)
+UI_DECLARE_ID(MenuSetValues_DurationSlider)
+UI_DECLARE_ID(MenuSetValues_Effect)
+UI_DECLARE_ID(MenuSetValues_effectBrick)
+UI_DECLARE_ID(MenuSetValues_AreaLayout)
+UI_DECLARE_ID(MenuSetValues_DurationLayout)
+UI_DECLARE_ID(MenuSetValues_MagnitudeLayout)
+UI_DECLARE_ID(MenuSetValues_RangeLayout)
+UI_DECLARE_ID(MenuSetValues_NameLayout)

@@ -1,0 +1,25 @@
+// A menu source file (real name unknown) whose static initialisers register
+// 20 UI element ids, starting with 'MenuJournal_button_bookmark_topics'. The code just before
+// 0x005d5650 most likely belongs here.
+#include <game/ui_id.h>
+
+UI_DECLARE_ID(MenuJournal_button_bookmark_topics)
+UI_DECLARE_ID(MenuJournal_button_bookmark_topics_idle)
+UI_DECLARE_ID(MenuJournal_button_bookmark_topics_over)
+UI_DECLARE_ID(MenuJournal_button_bookmark_topics_pressed)
+UI_DECLARE_ID(MenuJournal_button_bookmark_quests)
+UI_DECLARE_ID(MenuJournal_button_bookmark_quests_idle)
+UI_DECLARE_ID(MenuJournal_button_bookmark_quests_over)
+UI_DECLARE_ID(MenuJournal_button_bookmark_quests_pressed)
+UI_DECLARE_ID(MenuJournal_button_bookmark_quests_all)
+UI_DECLARE_ID(MenuJournal_button_bookmark_quests_all_idle)
+UI_DECLARE_ID(MenuJournal_button_bookmark_quests_all_over)
+UI_DECLARE_ID(MenuJournal_button_bookmark_quests_all_pressed)
+UI_DECLARE_ID(MenuJournal_button_bookmark_quests_active)
+UI_DECLARE_ID(MenuJournal_button_bookmark_quests_active_idle)
+UI_DECLARE_ID(MenuJournal_button_bookmark_quests_active_over)
+UI_DECLARE_ID(MenuJournal_button_bookmark_quests_active_pressed)
+UI_DECLARE_ID(MenuJournal_button_bookmark_cancel)
+UI_DECLARE_ID(MenuJournal_button_bookmark_cancel_idle)
+UI_DECLARE_ID(MenuJournal_button_bookmark_cancel_over)
+UI_DECLARE_ID(MenuJournal_button_bookmark_cancel_pressed)

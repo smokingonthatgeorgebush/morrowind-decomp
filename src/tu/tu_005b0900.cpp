@@ -6,6 +6,7 @@
 // 0x005b0870 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -68,3 +69,10 @@ NI_REGISTER_LOADER(NiKeyframeData)
 NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
+UI_DECLARE_ID(MenuClassMessage)
+UI_DECLARE_ID(MenuClassMessage_label_text)
+UI_DECLARE_ID(MenuClassMessage_class_text)
+UI_DECLARE_ID(MenuClassMessage_picture)
+UI_DECLARE_ID(MenuClassMessage_untilhealed_button)
+UI_DECLARE_ID(MenuClassMessage_cancel_button)
+UI_DECLARE_ID(MenuClassMessage_class)

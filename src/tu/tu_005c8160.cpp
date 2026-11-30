@@ -6,6 +6,7 @@
 // 0x005c8130 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -68,3 +69,8 @@ NI_REGISTER_LOADER(NiKeyframeData)
 NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
+UI_DECLARE_ID(MenuInputSave)
+UI_DECLARE_ID(MenuInputSave_NameSpace)
+UI_DECLARE_ID(MenuInputSave_OkNextbutton)
+UI_DECLARE_ID(MenuInputSave_Cancelbutton)
+UI_DECLARE_ID(MenuInputSave_SaveGame)

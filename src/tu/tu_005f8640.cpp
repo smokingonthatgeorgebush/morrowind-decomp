@@ -6,6 +6,7 @@
 // 0x005f8490 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -68,3 +69,9 @@ NI_REGISTER_LOADER(NiKeyframeData)
 NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
+UI_DECLARE_ID(MenuNotify1)
+UI_DECLARE_ID(MenuNotify2)
+UI_DECLARE_ID(MenuNotify3)
+UI_DECLARE_ID(MenuNotify_message)
+UI_DECLARE_ID(MenuNotify_timestamp)
+UI_DECLARE_ID(MenuNotify_image)

@@ -6,6 +6,7 @@
 // 0x005baf70 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -69,3 +70,20 @@ NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
 NI_REGISTER_LOADER(NiParticleSystemController)
+UI_DECLARE_ID(MenuCtrls)
+UI_DECLARE_ID(MenuCtrls_title)
+UI_DECLARE_ID(MenuCtrls_game_button)
+UI_DECLARE_ID(MenuCtrls_video_button)
+UI_DECLARE_ID(MenuCtrls_audio_button)
+UI_DECLARE_ID(MenuCtrls_controls_button)
+UI_DECLARE_ID(MenuCtrls_prefs_button)
+UI_DECLARE_ID(MenuCtrls_ok_button)
+UI_DECLARE_ID(MenuCtrls_controls_list)
+UI_DECLARE_ID(MenuCtrls_reset_button)
+UI_DECLARE_ID(MenuCtrls_mouse_slider)
+UI_DECLARE_ID(MenuCtrls_MouseFlipbutton)
+UI_DECLARE_ID(MenuCtrls_action_number)
+UI_DECLARE_ID(MenuCtrls_key)
+UI_DECLARE_ID(MenuCtrls_verticalslider)
+UI_DECLARE_ID(MenuCtrls_xtrafe_button)
+UI_DECLARE_ID(MenuCtrls_enablejoystick_button)

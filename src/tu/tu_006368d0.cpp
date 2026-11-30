@@ -6,6 +6,7 @@
 // 0x00636660 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -68,3 +69,20 @@ NI_REGISTER_LOADER(NiKeyframeData)
 NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
+UI_DECLARE_ID(MenuVideo)
+UI_DECLARE_ID(MenuVideo_title)
+UI_DECLARE_ID(MenuVideo_Gamebutton)
+UI_DECLARE_ID(MenuVideo_Videobutton)
+UI_DECLARE_ID(MenuVideo_Audiobutton)
+UI_DECLARE_ID(MenuVideo_Prefsbutton)
+UI_DECLARE_ID(MenuVideo_Controls)
+UI_DECLARE_ID(MenuVideo_Okbutton)
+UI_DECLARE_ID(MenuVideo_DisplayMesh)
+UI_DECLARE_ID(MenuVideo_RenderSlider)
+UI_DECLARE_ID(MenuVideo_GamaSlider)
+UI_DECLARE_ID(MenuVideo_ShadowSlider)
+UI_DECLARE_ID(MenuVideo_Modebutton)
+UI_DECLARE_ID(MenuVideo_ListNumber)
+UI_DECLARE_ID(MenuVideo_WaterTerrainReflection_button)
+UI_DECLARE_ID(MenuVideo_WaterReflectionUpdate_slider)
+UI_DECLARE_ID(MenuVideo_savelistselection)

@@ -6,6 +6,7 @@
 // 0x005e6170 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 NI_REGISTER_LOADER(NiSkinPartition)
 NI_REGISTER_LOADER(NiNode)
@@ -67,3 +68,23 @@ NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
 NI_REGISTER_LOADER(NiParticleSystemController)
+UI_DECLARE_ID(MenuMagicSelect)
+UI_DECLARE_ID(MagicMenu_spells_list)
+UI_DECLARE_ID(MagicMenu_power_names)
+UI_DECLARE_ID(MagicMenu_power_costs)
+UI_DECLARE_ID(MagicMenu_power_percents)
+UI_DECLARE_ID(MenuMagicSelect_button_cancel)
+UI_DECLARE_ID(MagicMenu_spell_names)
+UI_DECLARE_ID(MagicMenu_spell_costs)
+UI_DECLARE_ID(MagicMenu_spell_percents)
+UI_DECLARE_ID(MagicMenu_item_names)
+UI_DECLARE_ID(MagicMenu_item_costs)
+UI_DECLARE_ID(MagicMenu_item_percents)
+UI_DECLARE_ID(MagicMenu_Spell)
+UI_DECLARE_ID(MagicMenu_ActiveItem)
+UI_DECLARE_ID(MagicMenu_object)
+UI_DECLARE_ID(MagicMenu_extra)
+UI_DECLARE_ID(MagicMenu_NumberIcons)
+UI_DECLARE_ID(MagicMenu_Icons)
+UI_DECLARE_ID(MagicMenu_ActiveExtra)
+UI_DECLARE_ID(MagicMenu_CanDelete)

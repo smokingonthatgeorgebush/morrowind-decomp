@@ -6,6 +6,7 @@
 // 0x006344d0 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <game/ui_id.h>
 
 NI_REGISTER_LOADER(NiRendererSpecificProperty)
 NI_REGISTER_LOADER(NiRotatingParticlesData)
@@ -36,3 +37,9 @@ NI_REGISTER_LOADER(NiKeyframeData)
 NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)
 NI_REGISTER_LOADER(NiKeyframeManager)
+UI_DECLARE_ID(MenuTimePass)
+UI_DECLARE_ID(MenuTimePass_label_text)
+UI_DECLARE_ID(MenuTimePass_hour_text)
+UI_DECLARE_ID(MenuTimePass_scrollbar)
+UI_DECLARE_ID(MenuTimePass_hours)
+UI_DECLARE_ID(MenuTimePass_typerest)
