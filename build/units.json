@@ -491,6 +491,10 @@
           "name": "?Reset@CameraHelper@@QAEXXZ"
         },
         {
+          "address": "0x004048f0",
+          "name": "?Shutdown@CameraHelper@@QAEXXZ"
+        },
+        {
           "address": "0x00404b90",
           "name": "?ReleaseUnknown@CameraHelper@@QAEXXZ"
         }
