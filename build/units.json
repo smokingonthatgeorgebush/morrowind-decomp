@@ -655,6 +655,28 @@
       ]
     },
     {
+      "source": "src/game/misc_objects10.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0040fb90",
+          "name": "?IsGlobalScriptRunning@WorldController@@QAE_NPAX@Z"
+        },
+        {
+          "address": "0x00411000",
+          "name": "?GetSimulationTimestamp@WorldController@@QAEMXZ"
+        },
+        {
+          "address": "0x004ac880",
+          "name": "?AddByObject@SpellList@@QAE_NPAVSpell@@@Z"
+        },
+        {
+          "address": "0x0056f730",
+          "name": "?CheckPlayerDist@ProcessManager@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/misc_objects2.cpp",
       "module": "game",
       "functions": [
@@ -711,6 +733,10 @@
           "name": "?IsActive@MobileActor@@QAE_NXZ"
         },
         {
+          "address": "0x005109f0",
+          "name": "?Release@Sound@@QAEXH@Z"
+        },
+        {
           "address": "0x00510b80",
           "name": "?IsPlaying@Sound@@QAE_NXZ"
         },
@@ -743,6 +769,10 @@
         {
           "address": "0x004efeb0",
           "name": "?GetStolenFlag@PhysicalObject@@QAE_NPAX@Z"
+        },
+        {
+          "address": "0x00527580",
+          "name": "?IsNotKnockedDownOrOut@MobileActor@@QAE_NXZ"
         },
         {
           "address": "0x005275d0",
@@ -959,6 +989,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00496e60",
+          "name": "?GetEquippedArmorBySlot@Actor@@QAEPAUEquipmentStack@@H@Z"
+        },
+        {
           "address": "0x00496eb0",
           "name": "?GetEquippedWeapon@Actor@@QAEPAUEquipmentStack@@XZ"
         },
@@ -995,6 +1029,10 @@
           "name": "?UI_FindMenu@@YAPAVElement@@F@Z"
         },
         {
+          "address": "0x00595400",
+          "name": "?UI_CreateMenu@@YAPAVElement@@F@Z"
+        },
+        {
           "address": "0x00633e40",
           "name": "?FindTileExact@InventoryData@@QAEPAVInventoryTile@@PAX0H@Z"
         }
@@ -1011,6 +1049,10 @@
         {
           "address": "0x004ba6b0",
           "name": "?FindClass@NonDynamicData@@QAEPAVNamedObject@@PBD@Z"
+        },
+        {
+          "address": "0x004ba750",
+          "name": "?FindFaction@NonDynamicData@@QAEPAVNamedObject@@PBD@Z"
         },
         {
           "address": "0x004ffb90",

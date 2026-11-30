@@ -8,6 +8,8 @@
 class Element {
 public:
     ~Element();
+    Element* CreateChild();
+    void FUN_00589680(UI_ID id);   // make this a menu with the given id
     char m_pad00[0x14];
     UI_ID m_id;                  // +0x14
     char m_pad16[0x1C - 0x16];
@@ -32,6 +34,13 @@ Element* UI_FindMenu(UI_ID id) {
         }
     }
     return 0;
+}
+
+Element* UI_CreateMenu(UI_ID id) {
+    UI_FindMenu(id);
+    Element* pMenu = DAT_007d1c28->CreateChild();
+    pMenu->FUN_00589680(id);
+    return pMenu;
 }
 
 class InventoryTile {
@@ -256,6 +265,11 @@ void MobileActor::UnreadyWeapon() {
 struct EquipmentStack {
     BaseObject* m_pObject;
 };
+class Armor : public BaseObject {
+public:
+    char m_pad08[0xA8 - 8];
+    int m_iSlot;   // +0xA8
+};
 class ListNode {
 public:
     char m_pad00[8];
@@ -269,6 +283,7 @@ public:
 class Actor {
 public:
     EquipmentStack* GetEquippedWeapon();
+    EquipmentStack* GetEquippedArmorBySlot(int iSlot);
     char m_pad00[0x58];
     StlList m_kEquipment;   // +0x58
 };
@@ -278,6 +293,14 @@ EquipmentStack* Actor::GetEquippedWeapon() {
         EquipmentStack* pStack = p->m_pData;
         unsigned int uiType = pStack->m_pObject->m_kType.FUN_004ee8b0();
         if (uiType == 0x424F5250 /* PROB */ || uiType == 0x4B434F4C /* LOCK */ || uiType == 0x50414557 /* WEAP */) return pStack;
+    }
+    return 0;
+}
+
+EquipmentStack* Actor::GetEquippedArmorBySlot(int iSlot) {
+    for (ListNode* p = m_kEquipment.FUN_0047e710(); p; p = m_kEquipment.FUN_0047e720()) {
+        EquipmentStack* pStack = p->m_pData;
+        if (pStack->m_pObject->m_kType.FUN_004ee8b0() == 0x4F4D5241 /* ARMO */ && ((Armor*)pStack->m_pObject)->m_iSlot == iSlot) return pStack;
     }
     return 0;
 }

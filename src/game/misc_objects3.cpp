@@ -10,16 +10,24 @@ struct MagicSourceCombo {
     
 };
 
+class StatisticV {
+public:
+    virtual float GetCurrent();
+};
+
 class MobileActor {
 public:
     bool IsKnockedDown();
     bool IsKnockedOut();
+    bool IsNotKnockedDownOrOut();
     void SetCurrentMagicFromSpell(void* pSpell);
     char m_pad000[0xDD];
     unsigned char m_ucAnimState;   // +0x0DD
     char m_pad0DE[0xE2 - 0xDE];
     unsigned char m_ucAnimGroup;   // +0x0E2
-    char m_pad0E3[0x378 - 0xE3];
+    char m_pad0E3[0x2D8 - 0xE3];
+    StatisticV m_kFatigue;              // +0x2D8
+    char m_pad2DC[0x378 - 0x2DC];
     MagicSourceCombo m_kCurrentMagic;   // +0x378
 };
 
@@ -33,6 +41,11 @@ bool MobileActor::IsKnockedOut() {
     if (m_ucAnimState == 15) return true;
     if (m_ucAnimState == 1 && m_ucAnimGroup == 0x23) return true;
     return false;
+}
+
+bool MobileActor::IsNotKnockedDownOrOut() {
+    if (m_kFatigue.GetCurrent() < 0.0f || IsKnockedDown() || IsKnockedOut()) return false;
+    return true;
 }
 
 void MobileActor::SetCurrentMagicFromSpell(void* pSpell) {

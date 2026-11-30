@@ -74,6 +74,7 @@ class AudioController {
 public:
     DWORD GetSoundBufferStatus(SoundBuffer* pBuffer);
     void StopSoundBuffer(SoundBuffer* pBuffer);
+    void ReleaseSoundBuffer(SoundBuffer* pBuffer);
 };
 class WorldController {
 public:
@@ -87,6 +88,7 @@ public:
     bool IsPlaying();
     bool IsLooping();
     void Stop();
+    void Release(int iUnused);
     char m_pad00[0x54];
     SoundBuffer* m_pSoundBuffer;   // +0x54
 };
@@ -108,6 +110,16 @@ bool Sound::IsLooping() {
 void Sound::Stop() {
     if (m_pSoundBuffer && (g_pWorldController->m_pAudioController->GetSoundBufferStatus(m_pSoundBuffer) & DSBSTATUS_PLAYING)) {
         g_pWorldController->m_pAudioController->StopSoundBuffer(m_pSoundBuffer);
+    }
+}
+
+void Sound::Release(int) {
+    if (m_pSoundBuffer) {
+        if (g_pWorldController->m_pAudioController->GetSoundBufferStatus(m_pSoundBuffer) & DSBSTATUS_PLAYING) {
+            g_pWorldController->m_pAudioController->StopSoundBuffer(m_pSoundBuffer);
+        }
+        g_pWorldController->m_pAudioController->ReleaseSoundBuffer(m_pSoundBuffer);
+        m_pSoundBuffer = 0;
     }
 }
 

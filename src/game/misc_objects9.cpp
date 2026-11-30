@@ -136,10 +136,12 @@ class NonDynamicData {
 public:
     NamedObject* FindRace(const char* pcId);
     NamedObject* FindClass(const char* pcId);
+    NamedObject* FindFaction(const char* pcId);
     char m_pad00[0x1C];
     ObjectList* m_pRaces;     // +0x1C
     char m_pad20[4];
     ObjectList* m_pClasses;   // +0x24
+    ObjectList* m_pFactions;  // +0x28
 };
 
 NamedObject* NonDynamicData::FindRace(const char* pcId) {
@@ -154,6 +156,14 @@ NamedObject* NonDynamicData::FindClass(const char* pcId) {
     for (ObjectList::Node* p = m_pClasses->FUN_0047e710(); p; p = m_pClasses->FUN_0047e720()) {
         NamedObject* pClass = p->m_pData;
         if (!_stricmp(pClass->m_szId, pcId)) return pClass;
+    }
+    return 0;
+}
+
+NamedObject* NonDynamicData::FindFaction(const char* pcId) {
+    for (ObjectList::Node* p = m_pFactions->FUN_0047e710(); p; p = m_pFactions->FUN_0047e720()) {
+        NamedObject* pFaction = p->m_pData;
+        if (!_stricmp(pFaction->m_szId, pcId)) return pFaction;
     }
     return 0;
 }
