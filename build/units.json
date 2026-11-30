@@ -607,6 +607,84 @@
       ]
     },
     {
+      "source": "src/game/item_destructors.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049ff10",
+          "name": "??_GApparatus@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x0049ff30",
+          "name": "??1Apparatus@@UAE@XZ"
+        },
+        {
+          "address": "0x004a5380",
+          "name": "??_GDoor@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004a53a0",
+          "name": "??1Door@@UAE@XZ"
+        },
+        {
+          "address": "0x004a58e0",
+          "name": "??_GIngredient@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004a5900",
+          "name": "??1Ingredient@@UAE@XZ"
+        },
+        {
+          "address": "0x004a5e80",
+          "name": "??_GLockpick@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004a5ea0",
+          "name": "??1Lockpick@@UAE@XZ"
+        },
+        {
+          "address": "0x004a63e0",
+          "name": "??_GMisc@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004a6400",
+          "name": "??1Misc@@UAE@XZ"
+        },
+        {
+          "address": "0x004a6990",
+          "name": "??_GProbe@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004a69b0",
+          "name": "??1Probe@@UAE@XZ"
+        },
+        {
+          "address": "0x004a6e80",
+          "name": "??_GRepairTool@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004a6ea0",
+          "name": "??1RepairTool@@UAE@XZ"
+        },
+        {
+          "address": "0x004abb50",
+          "name": "??_GAlchemy@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004abb70",
+          "name": "??1Alchemy@@UAE@XZ"
+        },
+        {
+          "address": "0x004d1c70",
+          "name": "??_GLight@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004d1c90",
+          "name": "??1Light@@UAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_loading.cpp",
       "module": "game",
       "functions": [
