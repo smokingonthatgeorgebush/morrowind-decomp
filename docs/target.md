@@ -47,3 +47,13 @@ The Steam copy's entry point is inside `.bind`, and its PE timestamp is scramble
 
 * Almost no C++ RTTI (6 type descriptors), so class names come from NetImmerse's own RTTI strings, debug and error strings, and community research.
 * Source paths left in the binary show the original tree: `D:\Projects\TES3\Morrowind\` (for example `NVWater\CA_Water3.h`, `NVWater\WaterCoupler.h`), and file names such as `TES3Container.cpp` and `TES3HandlerNew.cpp`.
+
+## Source-file map
+
+Every source file that includes the NetImmerse headers ends with static
+initialisers that register .nif loaders (`NiStream::RegisterLoader("NiNode",
+NiNode::CreateObject)`, one per class header, in include order), often
+followed by the `<iostream>` objects. 962 such blocks were found
+(`tools/scan_initializers.py`), so the exe holds at least that many source
+files, each ending right after its block. These initialisers are about
+15,000 functions (half of all functions, about 10% of the code bytes).

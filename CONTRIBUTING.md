@@ -93,6 +93,16 @@ The float constant `0.0f` does not need a name. The tool checks that the origina
 
 The whole file (16 functions) now matches; see `src/game/statistic.cpp` for the rest of the class. These four match with VC6 12.00.8168 and the default flags. The first attempt used an initializer list (`: m_base(value), m_current(value)`), which made VC6 store the fields before the vtable pointer. Moving the assignments into the constructor body fixed the order. `diff_function.py` shows this kind of difference at a glance.
 
+## Source files under src/tu/
+
+Most of Morrowind's source files include NetImmerse headers whose static
+initialisers register .nif loaders, so each file ends with a block of them
+(see `include/ni/NiRegisterLoaders.h`). `tools/scan_initializers.py` found
+962 such blocks; each became a file `src/tu/tu_<address>.cpp` holding just
+that block, already matched. The code right before a block belongs to the
+same original file: decompile it into that file, and rename the file once
+you know what it is (update its `source` in `build/units.json` too).
+
 ## Names
 
 * Classes and functions with a known name (from NetImmerse RTTI strings, debug text, or community research) use that name.

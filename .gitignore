@@ -29,3 +29,4 @@ vs6/
 
 # local settings
 .env.sh
+build/tu_match.log

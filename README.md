@@ -10,14 +10,15 @@ The game's C++ source is rebuilt one function at a time, and a function counts o
 
 ## Status
 
-The project is just starting. The tooling works and is tested, and the executable has been mapped:
+Early days, but moving fast. The compiler and flags are confirmed, the tooling is tested, and the executable has been mapped into source files:
 
 | | |
 |---|---|
 | Target | `Morrowind.exe` 1.6.1820 (GOTY), x86, linked with Visual C++ 6.0 |
 | Functions found | 29,786 (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE) |
 | Code in scope | 3,210,244 bytes |
-| Matched | 16 functions, 710 bytes: the whole `Statistic` source file (`src/game/statistic.cpp`). Compiler flags confirmed: `/O2 /Ob2 /G6 /GX /MD` |
+| Source files found | 962 so far: each one ends with a reconstructible block of static initialisers (`src/tu/`) |
+| Matched | **14,948 functions, 339,778 bytes (10.6%)** in 962 source files: the `Statistic` class plus every file's NetImmerse/`<iostream>` static initialisers |
 
 ## Quick start
 

@@ -24,6 +24,7 @@ Only functions that verify as matches are written (with --apply).
 from __future__ import annotations
 
 import argparse
+import bisect
 import json
 import struct
 import sys
@@ -33,7 +34,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mwtools.coff import REL_DIR32, SYM_CLASS_STATIC, CoffObject  # noqa: E402
-from mwtools.compare import _is_static_code, compare_function, function_bytes  # noqa: E402
+from mwtools.compare import _is_static_code, _literal_matches, compare_function, function_bytes  # noqa: E402
 from mwtools.msvc import Toolchain, ToolchainMissing, compile_unit  # noqa: E402
 from mwtools.project import (ROOT, SYMBOLS_JSON, UNITS_JSON, FunctionEntry, Resolver, Unit,  # noqa: E402
                              fmt_addr, load_index, load_json, load_units, open_checked_image,
@@ -75,6 +76,8 @@ def main() -> None:
     ap.add_argument("--range", nargs=2, metavar=("START", "END"),
                     help="only consider addresses in [START, END): where this file's code lies in the exe "
                          "(needed when its functions also exist, byte-identical, in other files)")
+    ap.add_argument("--ranges", metavar="JSON",
+                    help="per-source ranges: {\"src/x.cpp\": [\"0xSTART\", \"0xEND\"]} (like --range, per file)")
     ap.add_argument("--apply", action="store_true", help="write verified matches to units.json and symbols.json")
     ap.add_argument("--jobs", "-j", type=int, default=4)
     ap.add_argument("-v", "--verbose", action="store_true", help="list functions that were not found")
@@ -118,19 +121,47 @@ def main() -> None:
     print(f"image: {label}; compiled {len(objs)}/{len(work)} sources")
 
     # 2. candidates by size and masked bytes ---------------------------------
+    ranges: dict[str, tuple[int, int]] = {}
+    if args.ranges:
+        ranges = {rel_source(s): (parse_addr(lo), parse_addr(hi)) for s, (lo, hi) in load_json(Path(args.ranges)).items()}
+    for s in by_size.values():
+        s.sort()
+    base_resolver = Resolver(units, symbols, img.imports())
+
+    def consistent(obj, blob, a: int) -> bool:
+        """Cheap rejection: references whose target is already known (imports,
+        named symbols, literal contents) must agree with the original."""
+        for r in blob.relocs:
+            sym = obj.symbols[r.symbol]
+            if sym.is_defined and obj.section(sym.section).is_code:
+                continue
+            tgt = implied_target(img, blob, r, a)
+            if sym.name.startswith("__imp_") or (not sym.is_defined and sym.storage_class != SYM_CLASS_STATIC):
+                known = base_resolver.lookup(sym.name)
+                if known is not None and known != tgt:
+                    return False
+            elif sym.is_defined and not obj.section(sym.section).is_bss:
+                addend = struct.unpack_from("<i", blob.data, r.offset)[0]
+                if not _literal_matches(img, obj, sym, addend, (tgt + addend) & 0xFFFFFFFF)[0]:
+                    return False
+        return True
+
     cands: dict[tuple[str, str], list[int]] = {}
     for u in work:
         obj = objs.get(u.source)
         if obj is None:
             continue
+        lo, hi = ranges.get(u.source) or ((parse_addr(args.range[0]), parse_addr(args.range[1])) if args.range else (0, 1 << 32))
         for sym in obj.defined_functions():
             blob = obj.function(sym.name)
             data = function_bytes(blob)
             mask = {r.offset + k for r in blob.relocs for k in range(4)}
-            hits = [a for a in by_size.get(len(data), ())
-                    if (not args.range or parse_addr(args.range[0]) <= a < parse_addr(args.range[1]))
-                    and masked_equal(img.read(a, len(data)), data, mask)
-                    and claimed.get(a, (u.source, sym.name)) == (u.source, sym.name)]
+            pool = by_size.get(len(data), [])
+            pool = pool[bisect.bisect_left(pool, lo):bisect.bisect_left(pool, hi)]
+            hits = [a for a in pool
+                    if masked_equal(img.read(a, len(data)), data, mask)
+                    and claimed.get(a, (u.source, sym.name)) == (u.source, sym.name)
+                    and consistent(obj, blob, a)]
             cands[(u.source, sym.name)] = hits
 
     # tentative placement: unique candidates first

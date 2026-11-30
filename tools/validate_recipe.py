@@ -66,8 +66,9 @@ def main() -> None:
                 errors.append(f"{a:#010x} is claimed by both {seen_addr[a]} and {src}")
             if name in seen_name and seen_name[name] == src:
                 errors.append(f"{src}: {name} is listed twice")
-            elif name in seen_name:
-                # allowed for file-local (static) C functions; they resolve within their unit only
+            elif name in seen_name and not name.startswith("_$E"):
+                # allowed for file-local (static) functions; they resolve within their unit only.
+                # _$E... are compiler-generated static initialisers: always file-local, never reported.
                 warnings.append(f"{name} is listed in both {seen_name[name]} and {src} (fine if both are static)")
             seen_addr[a], seen_name[name] = src, src
             if index and a not in index:
