@@ -82,16 +82,19 @@ CrimeEvent::~CrimeEvent() {
 
 void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
 
-class PhysicalObject {
+// Working name. Its destructor (0x4f0140) is the base destructor of
+// Activator, the leveled lists and four others; item classes and Static use
+// a different one (0x4eef50). Both chain to 0x4f0ca0.
+class SceneObject {
 public:
-    virtual ~PhysicalObject();
+    virtual ~SceneObject();
     int m_iObjectType;        // +0x04
     unsigned int m_uiFlags;   // +0x08: bit 3 = strings owned elsewhere
     bool GetSharedStrings() { return (m_uiFlags >> 3) & 1; }
     char m_pad0C[0x34 - 0xC];
 };
 
-class Activator : public PhysicalObject {
+class Activator : public SceneObject {
 public:
     virtual ~Activator();
     char* m_pcModel;   // +0x34

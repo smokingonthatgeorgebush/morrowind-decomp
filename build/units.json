@@ -1035,6 +1035,14 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0049fa30",
+          "name": "??_GActivator@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x0049fa50",
+          "name": "??1Activator@@UAE@XZ"
+        },
+        {
           "address": "0x004edb70",
           "name": "??1MeshHolder@@QAE@XZ"
         },
