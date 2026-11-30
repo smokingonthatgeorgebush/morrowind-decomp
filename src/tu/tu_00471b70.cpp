@@ -7,6 +7,9 @@
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
 
+static int s_iFUN_0070c510 = FUN_0070c510();
+static int s_iFUN_0070c940 = FUN_0070c940();
+static int s_iFUN_0070cf40 = FUN_0070cf40();
 NI_REGISTER_LOADER(NiKeyframeData)
 NI_REGISTER_LOADER(NiKeyframeController)
 NI_REGISTER_LOADER(NiTextKeyExtraData)

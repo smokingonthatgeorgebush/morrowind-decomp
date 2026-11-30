@@ -7,6 +7,7 @@
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
 
+static int s_iFUN_0070cf40 = FUN_0070cf40();
 NI_REGISTER_LOADER(NiFloatData)
 NI_REGISTER_LOADER(NiAlphaController)
 static int s_iFUN_007135c0 = FUN_007135c0();

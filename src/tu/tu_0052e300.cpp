@@ -7,5 +7,7 @@
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
 
+static int s_iFUN_006a15e0 = FUN_006a15e0();
+static int s_iFUN_00694be0 = FUN_00694be0();
 NI_REGISTER_LOADER(RootCollisionNode)
 NI_REGISTER_LOADER(AvoidNode)

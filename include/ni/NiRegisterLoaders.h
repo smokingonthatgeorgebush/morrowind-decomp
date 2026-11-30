@@ -45,5 +45,7 @@ int FUN_0071a110();
 int FUN_0071f7d0();
 int FUN_00720490();
 int FUN_00720bb0();
+int FUN_0069ff10();
+int FUN_006a15e0();
 
 #endif // NI_REGISTER_LOADERS_H

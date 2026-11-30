@@ -8,6 +8,7 @@
 #include <ni/NiRegisterLoaders.h>
 #include <ni/NiRTTI.h>
 
+static int s_iFUN_0070cf40 = FUN_0070cf40();
 NI_REGISTER_LOADER(NiMorphData)
 NI_REGISTER_LOADER(NiUVData)
 NI_REGISTER_LOADER(NiUVController)

@@ -31,3 +31,4 @@ vs6/
 .env.sh
 build/tu_match.log
 build/rtti_match.log
+build/extended_files.txt
