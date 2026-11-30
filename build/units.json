@@ -501,6 +501,50 @@
       ]
     },
     {
+      "source": "src/game/cell.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004db9d0",
+          "name": "?GetExteriorGridX@Cell@@QAEHXZ"
+        },
+        {
+          "address": "0x004db9e0",
+          "name": "?SetGridX@Cell@@QAEXH@Z"
+        },
+        {
+          "address": "0x004db9f0",
+          "name": "?GetExteriorGridY@Cell@@QAEHXZ"
+        },
+        {
+          "address": "0x004dba00",
+          "name": "?SetGridY@Cell@@QAEXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_player.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00567990",
+          "name": "?GetVanityState@MobilePlayer@@QAEHXZ"
+        },
+        {
+          "address": "0x005688b0",
+          "name": "?GetBounty@MobilePlayer@@QAEHXZ"
+        },
+        {
+          "address": "0x005688d0",
+          "name": "?SetBounty@MobilePlayer@@QAEXH@Z"
+        },
+        {
+          "address": "0x005688f0",
+          "name": "?ModBounty@MobilePlayer@@QAEXH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ni_register_loaders_00401340.cpp",
       "module": "game",
       "functions": [
@@ -904,6 +948,16 @@
         "__Wios_init": "0x007c5e08",
         "__Ios_init": "0x007c5e09"
       }
+    },
+    {
+      "source": "src/game/world_controller.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0040ff20",
+          "name": "?GetMobilePlayer@WorldController@@QAEPAXXZ"
+        }
+      ]
     },
     {
       "source": "src/tu/tu_00404be0.cpp",
