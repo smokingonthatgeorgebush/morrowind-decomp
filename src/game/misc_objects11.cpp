@@ -26,6 +26,11 @@ public:
     NiNodeFlags* m_pCollisionBoxRoot;   // +0xAE5C
 };
 
+class Unknown51dab0 {
+public:
+    void FUN_0051dab0(int iUnknown);
+};
+
 class DataHandler {
 public:
     void SetActorCollisionBoxesDisplay(bool bShow, bool bCull);
@@ -36,6 +41,8 @@ public:
     void* m_p90;                         // +0x0090
     char m_pad0094[0xB4DC - 0x94];
     bool m_bShowCollisionBoxes;          // +0xB4DC
+    char m_padB4DD[0xB4EC - 0xB4DD];
+    Unknown51dab0* m_pB4EC;              // +0xB4EC
 };
 extern DataHandler* g_pDataHandler;
 
@@ -73,6 +80,7 @@ public:
 class WeatherController {
 public:
     void EnableSky();
+    void DisableSky();
     void SetBackgroundToFog(NiPointer<NiRenderer> spRenderer);
     char m_pad00[8];
     NiAVObject* m_pSkyRoot;          // +0x08
@@ -88,6 +96,17 @@ public:
     char m_padA8[0xD0 - 0xA8];
     float m_fSkyAlpha;               // +0xD0
 };
+
+void WeatherController::DisableSky() {
+    g_pWorldController->m_pMenuController->m_uiFlags |= 0x20;
+    m_pSkyNode4C->SetAppCulled(true);
+    m_pSkyNode5C->SetAppCulled(true);
+    m_pSkyNode60->SetAppCulled(true);
+    if (g_pDataHandler && g_pDataHandler->m_pB4EC) g_pDataHandler->m_pB4EC->FUN_0051dab0(0);
+    m_pSkyNode6C->SetAppCulled(true);
+    m_pSkyRoot->SetAppCulled(true);
+    m_fSkyAlpha = 0.0f;
+}
 
 void WeatherController::SetBackgroundToFog(NiPointer<NiRenderer> spRenderer) {
     spRenderer->SetBackgroundColor(m_kFogColor);

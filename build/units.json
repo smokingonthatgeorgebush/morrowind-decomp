@@ -697,6 +697,10 @@
           "name": "?EnableSky@WeatherController@@QAEXXZ"
         },
         {
+          "address": "0x00440870",
+          "name": "?DisableSky@WeatherController@@QAEXXZ"
+        },
+        {
           "address": "0x0048dcc0",
           "name": "?SetActorCollisionBoxesDisplay@DataHandler@@QAEX_N0@Z"
         },
@@ -833,6 +837,32 @@
         {
           "address": "0x0054db80",
           "name": "?IsDiseased@MobileActor@@QAE_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/misc_objects17.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0047b410",
+          "name": "?TES3_SetStringSlot@@YAXPAPADPBD@Z"
+        },
+        {
+          "address": "0x0048bcb0",
+          "name": "?AddSoundById@DataHandler@@QAEPAVSound@@PBDPAVReference@@HHHH@Z"
+        },
+        {
+          "address": "0x0048e0e0",
+          "name": "?SetDisplayCellBorders@DataHandler@@QAEX_N@Z"
+        },
+        {
+          "address": "0x004cfcc0",
+          "name": "?InsertEntry@LeveledCreature@@QAE_NPAXG@Z"
+        },
+        {
+          "address": "0x004d0ee0",
+          "name": "?InsertEntry@LeveledItem@@QAE_NPAXG@Z"
         }
       ]
     },
