@@ -146,7 +146,7 @@ summary { cursor: pointer; font-weight: 500; }
     <h2 id="h-how">How it works</h2>
     <div class="card">
       <ol class="steps">
-        <li><strong>Pick a function.</strong> <code>build/function_index.json</code> lists all ~29,700 functions by address and size.</li>
+        <li><strong>Pick a function.</strong> <code>build/function_index.json</code> lists all ~29,800 functions by address and size.</li>
         <li><strong>Write C++</strong> that does what the assembly does, in a source file under <code>src/</code>, and list it with its address in <code>build/units.json</code>.</li>
         <li><strong>Compile and compare.</strong> <code>tools/build_and_match.py</code> compiles it with Visual C++ 6.0 (natively or under Wine) and checks every byte and every call, data reference and import against your <code>Morrowind.exe</code>.</li>
         <li><strong>Iterate</strong> with <code>tools/diff_function.py</code> until the code is identical, then open a pull request.</li>

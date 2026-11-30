@@ -61,7 +61,7 @@ def ends_with_terminator(buf: bytes, end: int, code_lo: int, code_hi: int, base:
     return False
 
 
-def scan(img: PEImage) -> tuple[list[tuple[int, int]], dict]:
+def scan(img: PEImage, ghidra: set[int] | None = None) -> tuple[list[tuple[int, int]], dict]:
     code = img.code_sections()
     if not code:
         raise SystemExit("no code sections")
@@ -129,6 +129,44 @@ def scan(img: PEImage) -> tuple[list[tuple[int, int]], dict]:
             starts.add(va)
             why["referenced, unaligned"] += 1
 
+    if ghidra is not None:
+        # Ghidra found starts the heuristics merged into a neighbour: keep the
+        # ones with independent evidence (called, stored as a pointer, or
+        # right after a ret/jmp/padding).
+        for va in sorted(ghidra):
+            if va in starts or not in_code(va):
+                continue
+            s = img.section_for_va(va)
+            lo_va = max(s.va, va - 16)
+            buf = img.read(lo_va, va - lo_va + 1)
+            pos = va - lo_va
+            if buf[pos] in PAD:
+                continue
+            if call_refs[va] or ptr_refs[va] or (pos and (buf[pos - 1] in PAD or ends_with_terminator(buf, pos, lo, hi))):
+                starts.add(va)
+                why["added from Ghidra"] += 1
+        # Starts Ghidra could not turn into a function and nothing calls are
+        # data after padding (jump or lookup tables): fold them back into the
+        # function before them.
+        section_starts = {s.va for s in code}
+        for va in sorted(starts):
+            if va not in ghidra and call_refs[va] == 0 and va not in section_starts:
+                starts.discard(va)
+                why["dropped: data per Ghidra"] += 1
+
+    funcs = build_index(img, starts)
+    stats = {
+        "functions": len(funcs),
+        "bytes": sum(n for _, n in funcs),
+        "confirmed_by_call_or_pointer": sum(1 for va, _ in funcs if call_refs[va] or ptr_refs[va]),
+        "by_rule": dict(why),
+        "by_section": dict(Counter(img.section_for_va(va).name for va, _ in funcs)),
+    }
+    return funcs, stats
+
+
+def build_index(img: PEImage, starts: set[int]) -> list[tuple[int, int]]:
+    """Each function runs to the next start; trailing padding is not counted."""
     funcs: list[tuple[int, int]] = []
     ordered = sorted(starts)
     for k, va in enumerate(ordered):
@@ -144,41 +182,35 @@ def scan(img: PEImage) -> tuple[list[tuple[int, int]], dict]:
                 n -= 1
         if n:
             funcs.append((va, n))
-    stats = {
-        "functions": len(funcs),
-        "bytes": sum(n for _, n in funcs),
-        "confirmed_by_call_or_pointer": sum(1 for va, _ in funcs if call_refs[va] or ptr_refs[va]),
-        "by_rule": dict(why),
-        "by_section": dict(Counter(img.section_for_va(va).name for va, _ in funcs)),
-    }
-    return funcs, stats
+    return funcs
 
 
-def from_list(img: PEImage, path: str) -> list[tuple[int, int]]:
-    addrs = sorted({int(line.split()[0], 16) for line in open(path) if line.strip() and not line.startswith("#")})
-    out = []
-    for k, va in enumerate(addrs):
-        s = img.section_for_va(va)
-        end = s.va + s.vsize
-        nxt = addrs[k + 1] if k + 1 < len(addrs) and addrs[k + 1] < end else end
-        body = img.read(va, nxt - va)
-        n = len(body)
-        while n and body[n - 1] in PAD:
-            n -= 1
-        out.append((va, n))
+def read_addresses(path: str) -> set[int]:
+    """First column of a text/TSV file: one hex address per line."""
+    out = set()
+    for line in open(path):
+        if line.strip() and not line.startswith("#"):
+            out.add(int(line.split()[0], 16))
     return out
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--image", help="path to your Morrowind.exe (or set MW_IMAGE)")
-    ap.add_argument("--from-list", help="text file of function start addresses (e.g. a Ghidra export)")
+    ap.add_argument("--ghidra", metavar="TSV",
+                    help="merge a Ghidra function export (tools/ghidra_import.sh writes ghidra_functions.tsv)")
+    ap.add_argument("--from-list", help="use exactly these start addresses (one hex address per line)")
     ap.add_argument("--dry-run", action="store_true", help="print statistics without writing the index")
     args = ap.parse_args()
     img, label = open_checked_image(args.image)
     if args.from_list:
-        funcs, stats = from_list(img, args.from_list), {"source": args.from_list}
+        starts = {a for a in read_addresses(args.from_list) if img.section_for_va(a) and img.section_for_va(a).is_code}
+        funcs, stats = build_index(img, starts), {"source": args.from_list}
         method = f"imported from {Path(args.from_list).name}"
+    elif args.ghidra:
+        funcs, stats = scan(img, read_addresses(args.ghidra))
+        method = ("heuristic (16-byte aligned starts after nop padding, plus call/pointer targets), "
+                  "merged with a Ghidra 12 analysis")
     else:
         funcs, stats = scan(img)
         method = "heuristic: 16-byte aligned starts after nop padding, plus call/pointer targets"

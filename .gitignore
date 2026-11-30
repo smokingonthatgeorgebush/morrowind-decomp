@@ -26,3 +26,6 @@ vs6/
 .env
 .vscode/
 .idea/
+
+# local settings
+.env.sh

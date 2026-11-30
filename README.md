@@ -15,7 +15,7 @@ The project is just starting. The tooling works and is tested, and the executabl
 | | |
 |---|---|
 | Target | `Morrowind.exe` 1.6.1820 (GOTY), x86, linked with Visual C++ 6.0 |
-| Functions found | 29,662 (first-pass scan, `build/function_index.json`) |
+| Functions found | 29,786 (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE) |
 | Code in scope | 3,210,244 bytes |
 | Matched | 0. The first job is to confirm the compiler version and flags (see the [roadmap](#roadmap)) |
 
@@ -23,6 +23,7 @@ The project is just starting. The tooling works and is tested, and the executabl
 
 You need Python 3.10+, your own **Morrowind GOTY** install, and **Visual C++ 6.0**. VC6 is proprietary, so it is not included here; see [docs/toolchain.md](docs/toolchain.md).
 On Linux and macOS the compiler runs under Wine. `objdump` (GNU binutils) gives assembly diffs.
+The full list (Wine, Ghidra, reference material, and a `.env.sh` for your paths) is in **[docs/setup.md](docs/setup.md)**.
 
 ```sh
 export MW_IMAGE="$HOME/.local/share/Steam/steamapps/common/Morrowind/Morrowind.exe"
@@ -69,13 +70,13 @@ docs/                       toolchain and target notes
 
 1. **Toolchain.** Get VC6 compiling under Wine and pin the service pack and default flags by matching the first class at `0x00401000`-`0x0040105a` (see CONTRIBUTING.md).
 2. **Map the binary.** Refine function boundaries with Ghidra, then name classes from NetImmerse's own RTTI strings (130 `Ni*` class names are in the exe) and from existing community research.
-3. **Libraries.** zlib and libjpeg (IJG) are linked in with public source, so they are quick wins once their versions are pinned. NetImmerse 4.0 is a large, separate block.
+3. **Libraries.** zlib 1.1.3 and libjpeg 6a (IJG) are linked in, and their exact source is public, so they are quick wins. NetImmerse 4.0 is a large, separate block.
 4. **Game code.** Everything else, organised under the original source tree (`D:\Projects\TES3\Morrowind\...`, per paths left in the binary).
 
 ## Related projects
 
 * [OpenMW](https://openmw.org/) is a from-scratch reimplementation of the engine and a great reference for behaviour and file formats. It is not a decompilation.
-* MWSE (Morrowind Script Extender) has reverse-engineered many structures and function addresses for this exact executable. Check its license before copying anything.
+* [MWSE](https://github.com/MWSE/MWSE) (Morrowind Script Extender) has reverse-engineered many structures and function addresses for this exact executable. All 725 game functions it names line up with starts in `build/function_index.json`. It is GPL-2.0, so use it as a reference only and don't copy its code into this CC0 repository.
 * The [UESP](https://en.uesp.net/wiki/Morrowind_Mod:Mod_File_Format) documents Morrowind's file formats.
 * Inspired by the Fallout decompilations ([f3decomp.com](https://f3decomp.com/), fnvdecomp.com) and the N64/GameCube matching decomp community.
 

@@ -9,19 +9,24 @@ The exe carries no Rich header, so the compiler build cannot be read from the fi
 
 ## Getting the compiler
 
-Visual C++ 6.0 is proprietary and is **not distributed by this project**. Use your own Visual Studio 6.0 (or Visual C++ 6.0) install media.
-You need:
+Visual C++ 6.0 is proprietary and is **not distributed by this project**. Microsoft no longer sells it, and there is no free official download. Legitimate sources:
 
-* the `VC98` folder (`Bin/CL.EXE`, `Bin/C1XX.DLL`, `Bin/C2.DLL`, `Include/`, `Lib/`)
-* `MSPDB60.DLL`, normally in `Common/MSDev98/Bin` (the tools add that folder to the DLL path automatically)
+* your own Visual Studio 6.0 or Visual C++ 6.0 disc (Professional or Enterprise, any edition with the optimizing compiler, so **not** the Learning/Introductory edition),
+* a used boxed copy with its license (check that the license allows transfer),
+* a Visual Studio (MSDN) subscription, if its downloads still include it.
 
-Copying an installed `Microsoft Visual Studio` folder from a Windows machine or VM is the simplest route.
+Please don't link to copies from abandonware or mirror sites in this project.
 
-Point the tools at it:
+With the media in hand, one command extracts just the compiler, checks it under Wine, and reports its version:
 
 ```sh
-export MW_MSVC_ROOT=/path/to/Microsoft\ Visual\ Studio   # or the VC98 folder itself
+python3 tools/get_vc6.py /path/to/VS6_disc1.iso ~/vc6       # or a mounted disc / installed folder
+python3 tools/get_vc6.py --service-pack vs6sp5.exe ~/vc6    # optional: apply a service pack you have
+export MW_MSVC_ROOT=~/vc6/VC98
 ```
+
+It copies only `VC98/Bin`, `Include` and `Lib`, plus `MSPDB60.DLL` next to `CL.EXE`.
+If your disc stores the files compressed, install with its `SETUP.EXE` under Wine (`WINEPREFIX=~/.wine-vc6 wine SETUP.EXE`) and run the tool on the installed folder.
 
 ## Running under Wine (Linux and macOS)
 

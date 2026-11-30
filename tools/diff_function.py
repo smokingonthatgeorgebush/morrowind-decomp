@@ -14,6 +14,8 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import json
+import os
 import re
 import shutil
 import struct
@@ -65,6 +67,11 @@ def main() -> None:
     if size is None:
         raise SystemExit(f"{addr:#x} is not in build/function_index.json; pass --size")
     orig = disasm(img.read(addr, size), addr)
+    ref_names = os.environ.get("MW_REF_NAMES")      # optional local {address: name} JSON
+    if ref_names and Path(ref_names).is_file():
+        ref = json.loads(Path(ref_names).read_text()).get(f"0x{addr:08x}")
+        if ref:
+            print(f"reference name: {ref}\n")
 
     units = load_units()
     unit = next((u for u in units for f in u.functions if f.address == addr), None)
