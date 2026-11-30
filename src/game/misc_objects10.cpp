@@ -15,9 +15,19 @@ public:
     ListNode* m_pCursor;   // +0x10
 };
 
+class Reference;
+class Script {
+public:
+    void FUN_005028a0(Reference* pReference, int iUnknown1, int iUnknown2, int iUnknown3);   // run
+};
 struct GlobalScript {
-    char m_pad00[4];
-    void* m_pScript;   // +0x04
+    Reference* m_pReference;   // +0x00
+    Script* m_pScript;         // +0x04
+};
+class MenuController {
+public:
+    char m_pad00[0x24];
+    unsigned int m_uiFlags;   // +0x24
 };
 struct GlobalVariable {
     char m_pad00[0x34];
@@ -29,14 +39,18 @@ class WorldController {
 public:
     bool IsGlobalScriptRunning(void* pScript);
     float GetSimulationTimestamp();
+    void ProcessGlobalScripts();
     char m_pad000[0xA8];
     GlobalVariable* m_pGvarGameHour;   // +0x0A8
     GlobalVariable* m_pGvarYear;       // +0x0AC
     GlobalVariable* m_pGvarMonth;      // +0x0B0
     GlobalVariable* m_pGvarDay;        // +0x0B4
-    char m_pad0B8[0x338 - 0xB8];
+    char m_pad0B8[0x2E4 - 0xB8];
+    MenuController* m_pMenuController; // +0x2E4
+    char m_pad2E8[0x338 - 0x2E8];
     StlList* m_pGlobalScripts;         // +0x338
 };
+extern WorldController* g_pWorldController;
 
 bool WorldController::IsGlobalScriptRunning(void* pScript) {
     ListNode* pCursor = m_pGlobalScripts->m_pCursor;
@@ -48,6 +62,17 @@ bool WorldController::IsGlobalScriptRunning(void* pScript) {
     }
     m_pGlobalScripts->m_pCursor = pCursor;
     return false;
+}
+
+// NOT MATCHING YET (0x0040fbe0): the original keeps a branch that pushes
+// either the reference or 0; VC6 folds our "p ? p : 0".
+void WorldController::ProcessGlobalScripts() {
+    if (!(g_pWorldController->m_pMenuController->m_uiFlags & 0x400000)) {
+        for (ListNode* p = m_pGlobalScripts->FUN_0047e710(); p; p = m_pGlobalScripts->FUN_0047e720()) {
+            GlobalScript* pGlobal = (GlobalScript*)p->m_pData;
+            pGlobal->m_pScript->FUN_005028a0(pGlobal->m_pReference ? pGlobal->m_pReference : 0, 0, 0, 0);
+        }
+    }
 }
 
 float WorldController::GetSimulationTimestamp() {

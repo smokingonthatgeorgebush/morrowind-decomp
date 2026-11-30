@@ -81,6 +81,7 @@ void Reference::DetachDynamicLightFromAffectedNodes() {
 class Unknown51e150 {
 public:
     void FUN_0051e150();
+    void FUN_0051c1e0(void* pUnknown1, void* pUnknown2, float fUnknown1, float fUnknown2, int iUnknown);   // splash
 };
 class DataHandler {
 public:
@@ -112,7 +113,10 @@ void MobilePlayer::WakeUp() {
 
 #define MW_VSLOT(n) virtual void V##n();
 struct CollisionData {
-    char m_ac[0x40];
+    char m_pad00[0x14];
+    void* m_p14;   // +0x14
+    void* m_p18;   // +0x18
+    char m_pad1C[0x40 - 0x1C];
 };
 class MobileProjectile {
 public:
@@ -122,6 +126,7 @@ public:
     MW_VSLOT(24) MW_VSLOT(25) MW_VSLOT(26) MW_VSLOT(27)
     virtual void V28(int iUnknown);   // vtable +0x70
     bool OnTerrainCollision(int iCollision);
+    bool OnWaterCollision(int iCollision);
     void FUN_00573670(CollisionData* pCollision);
     char m_pad04[0x18 - 4];
     CollisionData* m_pCollisions;   // +0x18
@@ -131,6 +136,15 @@ public:
 
 bool MobileProjectile::OnTerrainCollision(int iCollision) {
     FUN_00573670(&m_pCollisions[iCollision]);
+    V28(0);
+    m_bExpire = true;
+    return true;
+}
+
+bool MobileProjectile::OnWaterCollision(int iCollision) {
+    CollisionData* pCollision = &m_pCollisions[iCollision];
+    FUN_00573670(pCollision);
+    g_pDataHandler->m_pB4EC->FUN_0051c1e0(pCollision->m_p14, pCollision->m_p18, 1.0f, 1.0f, 0);
     V28(0);
     m_bExpire = true;
     return true;

@@ -695,6 +695,32 @@
       ]
     },
     {
+      "source": "src/game/misc_objects12.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004091b0",
+          "name": "??0Fader@@QAE@HH@Z"
+        },
+        {
+          "address": "0x00527a60",
+          "name": "?ApplyJumpFatigueCost@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x0052d0e0",
+          "name": "?IsAffectedBySpell@MobileActorMagic@@QAE_NPAX@Z"
+        },
+        {
+          "address": "0x0052d140",
+          "name": "?IsAffectedByEnchantment@MobileActorMagic@@QAE_NPAX@Z"
+        },
+        {
+          "address": "0x0052d1a0",
+          "name": "?IsAffectedByAlchemy@MobileActorMagic@@QAE_NPAX@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/misc_objects2.cpp",
       "module": "game",
       "functions": [
@@ -837,6 +863,10 @@
         {
           "address": "0x0056bbb0",
           "name": "?WakeUp@MobilePlayer@@QAEXXZ"
+        },
+        {
+          "address": "0x00573790",
+          "name": "?OnWaterCollision@MobileProjectile@@QAE_NH@Z"
         },
         {
           "address": "0x005737f0",
