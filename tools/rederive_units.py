@@ -40,7 +40,7 @@ def main() -> None:
     entries = {e["source"]: e for e in data["units"]}
     index = load_index()
     extra = {}
-    for f in ("tu_ranges.json", "rtti_ranges.json", "ui_ranges.json"):
+    for f in ("tu_ranges.json", "rtti_ranges.json", "ui_ranges.json", "iostream_ranges.json"):
         if (BUILD / f).exists():
             for k, (lo, hi) in load_json(BUILD / f).items():
                 lo, hi = parse_addr(lo), parse_addr(hi)

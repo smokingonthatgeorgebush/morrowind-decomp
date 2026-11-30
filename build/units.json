@@ -1205,6 +1205,32 @@
       }
     },
     {
+      "source": "src/tu/tu_00405700.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00405700",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00405720",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00405730",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00405750",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007c60c8",
+        "__Ios_init": "0x007c60c9"
+      }
+    },
+    {
       "source": "src/tu/tu_00405820.cpp",
       "module": "game",
       "functions": [
@@ -3204,6 +3230,32 @@
         "_s_iNiLinesDataLoader": "0x007c663c",
         "_s_iNiAlphaAccumulatorLoader": "0x007c6640",
         "_s_iNiTriShapeLoader": "0x007c6644"
+      }
+    },
+    {
+      "source": "src/tu/tu_00410a10.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00410a10",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00410a30",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00410a40",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00410a60",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007c66d4",
+        "__Ios_init": "0x007c66d5"
       }
     },
     {
@@ -5214,6 +5266,32 @@
       }
     },
     {
+      "source": "src/tu/tu_00421290.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00421290",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x004212b0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x004212c0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x004212e0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007c6f38",
+        "__Ios_init": "0x007c6f39"
+      }
+    },
+    {
       "source": "src/tu/tu_00421d30.cpp",
       "module": "game",
       "functions": [
@@ -5919,6 +5997,32 @@
       }
     },
     {
+      "source": "src/tu/tu_004254a0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004254a0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x004254c0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x004254d0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x004254f0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007c710c",
+        "__Ios_init": "0x007c710d"
+      }
+    },
+    {
       "source": "src/tu/tu_00425660.cpp",
       "module": "game",
       "functions": [
@@ -6197,6 +6301,32 @@
         "_s_iNiLinesDataLoader": "0x007c7190",
         "_s_iNiAlphaAccumulatorLoader": "0x007c7194",
         "_s_iNiTriShapeLoader": "0x007c7198"
+      }
+    },
+    {
+      "source": "src/tu/tu_00427f10.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00427f10",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00427f30",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00427f40",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00427f60",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007c71e4",
+        "__Ios_init": "0x007c71e5"
       }
     },
     {
@@ -8217,6 +8347,32 @@
       }
     },
     {
+      "source": "src/tu/tu_00438200.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00438200",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00438220",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00438230",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00438250",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007c78c8",
+        "__Ios_init": "0x007c78c9"
+      }
+    },
+    {
       "source": "src/tu/tu_00438fb0.cpp",
       "module": "game",
       "functions": [
@@ -8850,6 +9006,32 @@
         "_s_iNiLinesDataLoader": "0x007c7a44",
         "_s_iNiAlphaAccumulatorLoader": "0x007c7a48",
         "_s_iNiTriShapeLoader": "0x007c7a4c"
+      }
+    },
+    {
+      "source": "src/tu/tu_0043dfa0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0043dfa0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0043dfc0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0043dfd0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0043dff0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007c7ab4",
+        "__Ios_init": "0x007c7ab5"
       }
     },
     {
@@ -12146,6 +12328,32 @@
       }
     },
     {
+      "source": "src/tu/tu_0046a090.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0046a090",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0046a0b0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0046a0c0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0046a0e0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007c84ac",
+        "__Ios_init": "0x007c84ad"
+      }
+    },
+    {
       "source": "src/tu/tu_0046a140.cpp",
       "module": "game",
       "functions": [
@@ -14354,6 +14562,32 @@
       }
     },
     {
+      "source": "src/tu/tu_004767c0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004767c0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x004767e0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x004767f0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00476810",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007c8ae9",
+        "__Ios_init": "0x007c8aea"
+      }
+    },
+    {
       "source": "src/tu/tu_00476850.cpp",
       "module": "game",
       "functions": [
@@ -14772,6 +15006,32 @@
         "_s_iFUN_0070cf40": "0x007c9008",
         "_s_iFUN_0070c940": "0x007c900c",
         "_s_iNiKeyframeDataLoader": "0x007c9020"
+      }
+    },
+    {
+      "source": "src/tu/tu_00479080.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00479080",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x004790a0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x004790b0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x004790d0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007c8fc4",
+        "__Ios_init": "0x007c8fc5"
       }
     },
     {
@@ -17786,6 +18046,32 @@
       }
     },
     {
+      "source": "src/tu/tu_00482c00.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00482c00",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00482c20",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00482c30",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00482c50",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007c99d4",
+        "__Ios_init": "0x007c99d5"
+      }
+    },
+    {
       "source": "src/tu/tu_00482c60.cpp",
       "module": "game",
       "functions": [
@@ -20137,6 +20423,32 @@
       }
     },
     {
+      "source": "src/tu/tu_0049a820.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049a820",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0049a840",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0049a850",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0049a870",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007ca120",
+        "__Ios_init": "0x007ca121"
+      }
+    },
+    {
       "source": "src/tu/tu_0049b920.cpp",
       "module": "game",
       "functions": [
@@ -20794,6 +21106,32 @@
       ],
       "data": {
         "_s_iNiParticleSystemControllerLoader": "0x007ca1c8"
+      }
+    },
+    {
+      "source": "src/tu/tu_004a2a30.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004a2a30",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x004a2a50",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x004a2a60",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x004a2a80",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007ca348",
+        "__Ios_init": "0x007ca349"
       }
     },
     {
@@ -21511,6 +21849,32 @@
         "_s_iNiColorDataLoader": "0x007ca430",
         "_s_iFUN_0071f7d0": "0x007ca434",
         "_s_iFUN_00714190": "0x007ca440"
+      }
+    },
+    {
+      "source": "src/tu/tu_004b19b0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b19b0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x004b19d0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x004b19e0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x004b1a00",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007ca504",
+        "__Ios_init": "0x007ca505"
       }
     },
     {
@@ -22546,6 +22910,32 @@
         "_s_iNiLinesDataLoader": "0x007ca7ac",
         "_s_iNiAlphaAccumulatorLoader": "0x007ca7b0",
         "_s_iNiTriShapeLoader": "0x007ca7b4"
+      }
+    },
+    {
+      "source": "src/tu/tu_004ba870.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ba870",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x004ba890",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x004ba8a0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x004ba8c0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007ca854",
+        "__Ios_init": "0x007ca855"
       }
     },
     {
@@ -25619,6 +26009,32 @@
       }
     },
     {
+      "source": "src/tu/tu_004d9610.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004d9610",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x004d9630",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x004d9640",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x004d9660",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007cddc0",
+        "__Ios_init": "0x007cddc1"
+      }
+    },
+    {
       "source": "src/tu/tu_004da620.cpp",
       "module": "game",
       "functions": [
@@ -26117,6 +26533,32 @@
         "_s_iNiColorDataLoader": "0x007cdea4",
         "_s_iFUN_0071f7d0": "0x007cdea8",
         "_s_iFUN_00714190": "0x007cdeb4"
+      }
+    },
+    {
+      "source": "src/tu/tu_004ddfd0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ddfd0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x004ddff0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x004de000",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x004de020",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007cdf50",
+        "__Ios_init": "0x007cdf51"
       }
     },
     {
@@ -26644,6 +27086,32 @@
         "_s_iFUN_00714190": "0x007ce048",
         "_s_iNiAlphaAccumulatorLoader": "0x007ce04c",
         "_s_iNiTriShapeLoader": "0x007ce050"
+      }
+    },
+    {
+      "source": "src/tu/tu_004e7550.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004e7550",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x004e7570",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x004e7580",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x004e75a0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007ce100",
+        "__Ios_init": "0x007ce101"
       }
     },
     {
@@ -30084,6 +30552,32 @@
       }
     },
     {
+      "source": "src/tu/tu_00516550.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00516550",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00516570",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00516580",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x005165a0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007cef8c",
+        "__Ios_init": "0x007cef8d"
+      }
+    },
+    {
       "source": "src/tu/tu_005190f0.cpp",
       "module": "game",
       "functions": [
@@ -30681,6 +31175,32 @@
         "_s_iNiColorDataLoader": "0x007cf0b0",
         "_s_iFUN_0071f7d0": "0x007cf0b4",
         "_s_iFUN_00714190": "0x007cf0c0"
+      }
+    },
+    {
+      "source": "src/tu/tu_0051af20.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0051af20",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0051af40",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0051af50",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0051af70",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007cf164",
+        "__Ios_init": "0x007cf165"
       }
     },
     {
@@ -32002,6 +32522,32 @@
       }
     },
     {
+      "source": "src/tu/tu_005320c0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005320c0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x005320e0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x005320f0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00532110",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007cf6c8",
+        "__Ios_init": "0x007cf6c9"
+      }
+    },
+    {
       "source": "src/tu/tu_005321d0.cpp",
       "module": "game",
       "functions": [
@@ -32508,6 +33054,32 @@
         "_s_iFUN_00714190": "0x007cf7bc",
         "_s_iNiAlphaAccumulatorLoader": "0x007cf7c0",
         "_s_iNiTriShapeLoader": "0x007cf7c4"
+      }
+    },
+    {
+      "source": "src/tu/tu_00536390.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00536390",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x005363b0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x005363c0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x005363e0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007cf850",
+        "__Ios_init": "0x007cf851"
       }
     },
     {
@@ -33536,6 +34108,32 @@
         "_s_iNiColorDataLoader": "0x007cfabc",
         "_s_iFUN_0071f7d0": "0x007cfac0",
         "_s_iFUN_00714190": "0x007cfacc"
+      }
+    },
+    {
+      "source": "src/tu/tu_0053a520.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053a520",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0053a540",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0053a550",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0053a570",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007cfb50",
+        "__Ios_init": "0x007cfb51"
       }
     },
     {
@@ -35355,6 +35953,32 @@
         "_s_iFUN_00714190": "0x007d00b8",
         "_s_iNiAlphaAccumulatorLoader": "0x007d00bc",
         "_s_iNiTriShapeLoader": "0x007d00c0"
+      }
+    },
+    {
+      "source": "src/tu/tu_00546740.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00546740",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00546760",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00546770",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00546790",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007d015c",
+        "__Ios_init": "0x007d015d"
       }
     },
     {
@@ -37924,6 +38548,32 @@
         "_s_iNiColorDataLoader": "0x007d0864",
         "_s_iFUN_0071f7d0": "0x007d0868",
         "_s_iFUN_00714190": "0x007d0874"
+      }
+    },
+    {
+      "source": "src/tu/tu_00553aa0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00553aa0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00553ac0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00553ad0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00553af0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007d0910",
+        "__Ios_init": "0x007d0911"
       }
     },
     {
@@ -40747,6 +41397,32 @@
       }
     },
     {
+      "source": "src/tu/tu_005622f0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005622f0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00562310",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00562320",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00562340",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007d1178",
+        "__Ios_init": "0x007d1179"
+      }
+    },
+    {
       "source": "src/tu/tu_00562610.cpp",
       "module": "game",
       "functions": [
@@ -42102,6 +42778,32 @@
         "_s_iNiLinesDataLoader": "0x007d1530",
         "_s_iNiAlphaAccumulatorLoader": "0x007d1534",
         "_s_iNiTriShapeLoader": "0x007d1538"
+      }
+    },
+    {
+      "source": "src/tu/tu_0056a0a0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0056a0a0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0056a0c0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0056a0d0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0056a0f0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007d15dc",
+        "__Ios_init": "0x007d15dd"
       }
     },
     {
@@ -44181,6 +44883,32 @@
       }
     },
     {
+      "source": "src/tu/tu_0057ae80.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0057ae80",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0057aea0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0057aeb0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0057aed0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007d1c24",
+        "__Ios_init": "0x007d1c25"
+      }
+    },
+    {
       "source": "src/tu/tu_0057ed00.cpp",
       "module": "game",
       "functions": [
@@ -44931,6 +45659,32 @@
       }
     },
     {
+      "source": "src/tu/tu_0058d140.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0058d140",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0058d160",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0058d170",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0058d190",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007d1e2c",
+        "__Ios_init": "0x007d1e2d"
+      }
+    },
+    {
       "source": "src/tu/tu_0058d210.cpp",
       "module": "game",
       "functions": [
@@ -45245,6 +45999,32 @@
         "_s_iNiKeyframeManagerLoader": "0x007d1dfc",
         "_s_iNiKeyframeControllerLoader": "0x007d1e44",
         "_s_iNiKeyframeDataLoader": "0x007d1e88"
+      }
+    },
+    {
+      "source": "src/tu/tu_0058f7b0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0058f7b0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0058f7d0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0058f7e0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0058f800",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007d1f5c",
+        "__Ios_init": "0x007d1f5d"
       }
     },
     {
@@ -45785,6 +46565,32 @@
       }
     },
     {
+      "source": "src/tu/tu_00597ec0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00597ec0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00597ee0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00597ef0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00597f10",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007d2168",
+        "__Ios_init": "0x007d2169"
+      }
+    },
+    {
       "source": "src/tu/tu_005984f0.cpp",
       "module": "game",
       "functions": [
@@ -46233,6 +47039,32 @@
         "_s_idMenuAlchemy_scrollpane": "0x007d2338",
         "_s_idMenuAlchemy_object": "0x007d2344",
         "_s_idMenuAlchemy_thing": "0x007d2354"
+      }
+    },
+    {
+      "source": "src/tu/tu_0059d5b0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0059d5b0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0059d5d0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0059d5e0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0059d600",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007d229a",
+        "__Ios_init": "0x007d229b"
       }
     },
     {
@@ -47814,6 +48646,32 @@
         "_s_idMenuBarter_ApparelFilter": "0x007d2852",
         "_s_idMenuBarter_Cancelbutton": "0x007d2858",
         "_s_idMenuBarter_yourgold": "0x007d2864"
+      }
+    },
+    {
+      "source": "src/tu/tu_005a6660.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a6660",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x005a6680",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x005a6690",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x005a66b0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007d273c",
+        "__Ios_init": "0x007d273d"
       }
     },
     {
@@ -50351,6 +51209,32 @@
       }
     },
     {
+      "source": "src/tu/tu_005b3270.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005b3270",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x005b3290",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x005b32a0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x005b32c0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007d2ef2",
+        "__Ios_init": "0x007d2ef3"
+      }
+    },
+    {
       "source": "src/tu/tu_005b32e0.cpp",
       "module": "game",
       "functions": [
@@ -50771,6 +51655,32 @@
         "_s_idMenuContents_Object": "0x007d3148",
         "_s_idMenuContents_bucket": "0x007d3158",
         "_s_idMenuContents_count": "0x007d3168"
+      }
+    },
+    {
+      "source": "src/tu/tu_005b77d0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005b77d0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x005b77f0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x005b7800",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x005b7820",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007d3040",
+        "__Ios_init": "0x007d3041"
       }
     },
     {
@@ -52840,6 +53750,32 @@
       }
     },
     {
+      "source": "src/tu/tu_005c5430.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c5430",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x005c5450",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x005c5460",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x005c5480",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007d3604",
+        "__Ios_init": "0x007d3605"
+      }
+    },
+    {
       "source": "src/tu/tu_005c7420.cpp",
       "module": "game",
       "functions": [
@@ -54000,6 +54936,32 @@
         "_s_idMenuInventory_ArmorRating": "0x007d3b1c",
         "_s_idMenuInventory_scrollpane": "0x007d3b44",
         "_s_idMenuInventory_character_box": "0x007d3b5c"
+      }
+    },
+    {
+      "source": "src/tu/tu_005cda20.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005cda20",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x005cda40",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x005cda50",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x005cda70",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007d3a10",
+        "__Ios_init": "0x007d3a11"
       }
     },
     {
@@ -56768,6 +57730,32 @@
       }
     },
     {
+      "source": "src/tu/tu_005e2c40.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e2c40",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x005e2c60",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x005e2c70",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x005e2c90",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007d4320",
+        "__Ios_init": "0x007d4321"
+      }
+    },
+    {
       "source": "src/tu/tu_005e63e0.cpp",
       "module": "game",
       "functions": [
@@ -57692,6 +58680,32 @@
         "_s_idMenuMap_world": "0x007d476c",
         "_s_idMenuMap_world_player": "0x007d4784",
         "_s_idMenuMap_mark": "0x007d4786"
+      }
+    },
+    {
+      "source": "src/tu/tu_005eca20.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005eca20",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x005eca40",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x005eca50",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x005eca70",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007d4654",
+        "__Ios_init": "0x007d4655"
       }
     },
     {
@@ -60812,6 +61826,32 @@
         "_s_idMenuOptions_Creditspressedbutton": "0x007d4fe2",
         "_s_idMenuOptions_Newidlebutton": "0x007d4fe6",
         "_s_idMenuOptions_Creditsoverbutton": "0x007d4ff0"
+      }
+    },
+    {
+      "source": "src/tu/tu_005fe640.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005fe640",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x005fe660",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x005fe670",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x005fe690",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007d4f14",
+        "__Ios_init": "0x007d4f15"
       }
     },
     {
@@ -69132,6 +70172,32 @@
       }
     },
     {
+      "source": "src/tu/tu_00628d80.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00628d80",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00628da0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00628db0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00628dd0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007d6bfe",
+        "__Ios_init": "0x007d6bff"
+      }
+    },
+    {
       "source": "src/tu/tu_0062a110.cpp",
       "module": "game",
       "functions": [
@@ -69707,6 +70773,32 @@
         "_s_idMenuStatReview_bonuslayout": "0x007d7100",
         "_s_idMenuStatReview_birth_layout": "0x007d7108",
         "_s_idMenuStatReview_attribute_personality": "0x007d7114"
+      }
+    },
+    {
+      "source": "src/tu/tu_0062ea60.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0062ea60",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0062ea80",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0062ea90",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0062eab0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007d6fda",
+        "__Ios_init": "0x007d6fdb"
       }
     },
     {
@@ -77282,6 +78374,32 @@
       }
     },
     {
+      "source": "src/tu/tu_00653b70.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00653b70",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00653b90",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00653ba0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00653bc0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007d8690",
+        "__Ios_init": "0x007d8691"
+      }
+    },
+    {
       "source": "src/tu/tu_00653cf0.cpp",
       "module": "game",
       "functions": [
@@ -80013,6 +81131,136 @@
       }
     },
     {
+      "source": "src/tu/tu_00693f20.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00693f20",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00693f40",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00693f50",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00693f70",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007dd504",
+        "__Ios_init": "0x007dd505"
+      }
+    },
+    {
+      "source": "src/tu/tu_006943c0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006943c0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006943e0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006943f0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00694410",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007dd508",
+        "__Ios_init": "0x007dd509"
+      }
+    },
+    {
+      "source": "src/tu/tu_00694490.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00694490",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006944b0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006944c0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006944e0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007dd510",
+        "__Ios_init": "0x007dd511"
+      }
+    },
+    {
+      "source": "src/tu/tu_00694970.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00694970",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00694990",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006949a0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006949c0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007dd6ac",
+        "__Ios_init": "0x007dd6ad"
+      }
+    },
+    {
+      "source": "src/tu/tu_00694ab0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00694ab0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00694ad0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00694ae0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00694b00",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007dd6b0",
+        "__Ios_init": "0x007dd6b1"
+      }
+    },
+    {
       "source": "src/tu/tu_006a13d0.cpp",
       "module": "game",
       "functions": [
@@ -80766,6 +82014,32 @@
       }
     },
     {
+      "source": "src/tu/tu_006b7540.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006b7540",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006b7560",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006b7570",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006b7590",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007dd94c",
+        "__Ios_init": "0x007dd94d"
+      }
+    },
+    {
       "source": "src/tu/tu_006b75a0.cpp",
       "module": "game",
       "functions": [
@@ -81417,6 +82691,32 @@
       }
     },
     {
+      "source": "src/tu/tu_006c0e00.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006c0e00",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006c0e20",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006c0e30",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006c0e50",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007ddb20",
+        "__Ios_init": "0x007ddb21"
+      }
+    },
+    {
       "source": "src/tu/tu_006c0e60.cpp",
       "module": "game",
       "functions": [
@@ -81638,6 +82938,32 @@
       }
     },
     {
+      "source": "src/tu/tu_006c2840.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006c2840",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006c2860",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006c2870",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006c2890",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007ddbfc",
+        "__Ios_init": "0x007ddbfd"
+      }
+    },
+    {
       "source": "src/tu/tu_006c28e0.cpp",
       "module": "game",
       "functions": [
@@ -81732,6 +83058,32 @@
       }
     },
     {
+      "source": "src/tu/tu_006c5fa0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006c5fa0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006c5fc0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006c5fd0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006c5ff0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007dde70",
+        "__Ios_init": "0x007dde71"
+      }
+    },
+    {
       "source": "src/tu/tu_006c6010.cpp",
       "module": "game",
       "functions": [
@@ -81751,6 +83103,32 @@
       "data": {
         "_s_iNiExtraDataLoader": "0x007dde74",
         "_$S115": "0x007dde7c"
+      }
+    },
+    {
+      "source": "src/tu/tu_006c7f00.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006c7f00",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006c7f20",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006c7f30",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006c7f50",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007dde90",
+        "__Ios_init": "0x007dde91"
       }
     },
     {
@@ -82478,6 +83856,32 @@
       }
     },
     {
+      "source": "src/tu/tu_006d2620.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006d2620",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006d2640",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006d2650",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006d2670",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007ddfe8",
+        "__Ios_init": "0x007ddfe9"
+      }
+    },
+    {
       "source": "src/tu/tu_006d26c0.cpp",
       "module": "game",
       "functions": [
@@ -82842,6 +84246,32 @@
         "_s_iNiNodeLoader": "0x007de0b4",
         "_s_iNiBillboardNodeLoader": "0x007de0b8",
         "_$S162": "0x007de0bc"
+      }
+    },
+    {
+      "source": "src/tu/tu_006d4cb0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006d4cb0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006d4cd0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006d4ce0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006d4d00",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007de0d0",
+        "__Ios_init": "0x007de0d1"
       }
     },
     {
@@ -83428,6 +84858,32 @@
         "_s_iNiExtraDataLoader": "0x007de200",
         "_s_iNiFogPropertyLoader": "0x007de204",
         "_$S150": "0x007de21c"
+      }
+    },
+    {
+      "source": "src/tu/tu_006da6c0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006da6c0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006da6e0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006da6f0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006da710",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007de214",
+        "__Ios_init": "0x007de215"
       }
     },
     {
@@ -84606,6 +86062,32 @@
       }
     },
     {
+      "source": "src/tu/tu_006e4cf0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006e4cf0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006e4d10",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006e4d20",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006e4d40",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007de498",
+        "__Ios_init": "0x007de499"
+      }
+    },
+    {
       "source": "src/tu/tu_006e4d60.cpp",
       "module": "game",
       "functions": [
@@ -84790,6 +86272,32 @@
       ],
       "data": {
         "_$S112": "0x007de57c"
+      }
+    },
+    {
+      "source": "src/tu/tu_006e5f90.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006e5f90",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006e5fb0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006e5fc0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006e5fe0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007de584",
+        "__Ios_init": "0x007de585"
       }
     },
     {
@@ -85090,6 +86598,84 @@
       }
     },
     {
+      "source": "src/tu/tu_006e8f70.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006e8f70",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006e8f90",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006e8fa0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006e8fc0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007de660",
+        "__Ios_init": "0x007de661"
+      }
+    },
+    {
+      "source": "src/tu/tu_006e9320.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006e9320",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006e9340",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006e9350",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006e9370",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007de6b6",
+        "__Ios_init": "0x007de6b7"
+      }
+    },
+    {
+      "source": "src/tu/tu_006e9520.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006e9520",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006e9540",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006e9550",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006e9570",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007de71c",
+        "__Ios_init": "0x007de71d"
+      }
+    },
+    {
       "source": "src/tu/tu_006e9580.cpp",
       "module": "game",
       "functions": [
@@ -85144,6 +86730,32 @@
         "__Ios_init": "0x007de729",
         "_s_iNiExtraDataLoader": "0x007de72c",
         "_$S147": "0x007de764"
+      }
+    },
+    {
+      "source": "src/tu/tu_006e9e30.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006e9e30",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006e9e50",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006e9e60",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006e9e80",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007de73c",
+        "__Ios_init": "0x007de73d"
       }
     },
     {
@@ -85311,6 +86923,32 @@
       }
     },
     {
+      "source": "src/tu/tu_006ed0a0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006ed0a0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006ed0c0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006ed0d0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006ed0f0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007de810",
+        "__Ios_init": "0x007de811"
+      }
+    },
+    {
       "source": "src/tu/tu_006ed4a0.cpp",
       "module": "game",
       "functions": [
@@ -85344,6 +86982,32 @@
         "__Ios_init": "0x007de829",
         "_s_iNiExtraDataLoader": "0x007de82c",
         "_s_iNiNodeLoader": "0x007de830"
+      }
+    },
+    {
+      "source": "src/tu/tu_006ee130.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006ee130",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006ee150",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006ee160",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006ee180",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007de8b4",
+        "__Ios_init": "0x007de8b5"
       }
     },
     {
@@ -85455,6 +87119,32 @@
         "_s_iNiSkinPartitionLoader": "0x007de90c",
         "_s_iNiScreenPolygonLoader": "0x007de924",
         "_$S121": "0x007de92c"
+      }
+    },
+    {
+      "source": "src/tu/tu_006efdb0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006efdb0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006efdd0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006efde0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006efe00",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007de934",
+        "__Ios_init": "0x007de935"
       }
     },
     {
@@ -86041,6 +87731,32 @@
       }
     },
     {
+      "source": "src/tu/tu_006f9200.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006f9200",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006f9220",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006f9230",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006f9250",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007decbc",
+        "__Ios_init": "0x007decbd"
+      }
+    },
+    {
       "source": "src/tu/tu_006f9790.cpp",
       "module": "game",
       "functions": [
@@ -86079,6 +87795,32 @@
         "_s_iNiTexturingPropertyLoader": "0x007decd0",
         "_s_iNiExtraDataLoader": "0x007decd4",
         "_s_iNiTextureEffectLoader": "0x007decd8"
+      }
+    },
+    {
+      "source": "src/tu/tu_006f98a0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006f98a0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006f98c0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006f98d0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006f98f0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007dece4",
+        "__Ios_init": "0x007dece5"
       }
     },
     {
@@ -86333,6 +88075,84 @@
       }
     },
     {
+      "source": "src/tu/tu_006fc1a0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006fc1a0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006fc1c0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006fc1d0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006fc1f0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007ded74",
+        "__Ios_init": "0x007ded75"
+      }
+    },
+    {
+      "source": "src/tu/tu_006fc2c0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006fc2c0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006fc2e0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006fc2f0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006fc310",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007ded88",
+        "__Ios_init": "0x007ded89"
+      }
+    },
+    {
+      "source": "src/tu/tu_006fc4a0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006fc4a0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006fc4c0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006fc4d0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006fc4f0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007deda8",
+        "__Ios_init": "0x007deda9"
+      }
+    },
+    {
       "source": "src/tu/tu_006fc500.cpp",
       "module": "game",
       "functions": [
@@ -86347,6 +88167,32 @@
       ],
       "data": {
         "_$S112": "0x007dedac"
+      }
+    },
+    {
+      "source": "src/tu/tu_006fcf20.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006fcf20",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006fcf40",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006fcf50",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006fcf70",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007dedad",
+        "__Ios_init": "0x007dedae"
       }
     },
     {
@@ -86365,6 +88211,32 @@
       "data": {
         "_s_iNiExtraDataLoader": "0x007dedb0",
         "_s_iNiNodeLoader": "0x007dedbc"
+      }
+    },
+    {
+      "source": "src/tu/tu_006fd2b0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006fd2b0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006fd2d0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006fd2e0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006fd300",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007dedc0",
+        "__Ios_init": "0x007dedc1"
       }
     },
     {
@@ -86396,6 +88268,84 @@
         "__Wios_init": "0x007dedc4",
         "__Ios_init": "0x007dedc5",
         "_s_iNiExtraDataLoader": "0x007dedc8"
+      }
+    },
+    {
+      "source": "src/tu/tu_006fda70.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006fda70",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006fda90",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006fdaa0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006fdac0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007dedcc",
+        "__Ios_init": "0x007dedcd"
+      }
+    },
+    {
+      "source": "src/tu/tu_006fdbe0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006fdbe0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006fdc00",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006fdc10",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006fdc30",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007dedd0",
+        "__Ios_init": "0x007dedd1"
+      }
+    },
+    {
+      "source": "src/tu/tu_006fdeb0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006fdeb0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006fded0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006fdee0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006fdf00",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007dedec",
+        "__Ios_init": "0x007deded"
       }
     },
     {
@@ -86454,6 +88404,32 @@
         "__Wios_init": "0x007dee1c",
         "__Ios_init": "0x007dee1d",
         "_s_iNiExtraDataLoader": "0x007dee20"
+      }
+    },
+    {
+      "source": "src/tu/tu_006fe180.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006fe180",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006fe1a0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006fe1b0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006fe1d0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007dee24",
+        "__Ios_init": "0x007dee25"
       }
     },
     {
@@ -86608,6 +88584,58 @@
       }
     },
     {
+      "source": "src/tu/tu_006ff390.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006ff390",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006ff3b0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006ff3c0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006ff3e0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007dee78",
+        "__Ios_init": "0x007dee79"
+      }
+    },
+    {
+      "source": "src/tu/tu_006ff940.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006ff940",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006ff960",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006ff970",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006ff990",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007dee89",
+        "__Ios_init": "0x007dee8a"
+      }
+    },
+    {
       "source": "src/tu/tu_006ff9d0.cpp",
       "module": "game",
       "functions": [
@@ -86706,6 +88734,32 @@
       }
     },
     {
+      "source": "src/tu/tu_00705990.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00705990",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x007059b0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x007059c0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x007059e0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007deeb4",
+        "__Ios_init": "0x007deeb5"
+      }
+    },
+    {
       "source": "src/tu/tu_00706150.cpp",
       "module": "game",
       "functions": [
@@ -86775,6 +88829,32 @@
         "_s_iNiPixelDataLoader": "0x007deec8",
         "__Wios_init": "0x007deecc",
         "__Ios_init": "0x007deecd"
+      }
+    },
+    {
+      "source": "src/tu/tu_007079e0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x007079e0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00707a00",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00707a10",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00707a30",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007deed8",
+        "__Ios_init": "0x007deed9"
       }
     },
     {
@@ -86901,6 +88981,84 @@
         "_s_iNiPixelDataLoader": "0x007def20",
         "__Wios_init": "0x007def24",
         "__Ios_init": "0x007def25"
+      }
+    },
+    {
+      "source": "src/tu/tu_00708c50.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00708c50",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00708c70",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00708c80",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00708ca0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007def28",
+        "__Ios_init": "0x007def29"
+      }
+    },
+    {
+      "source": "src/tu/tu_00709000.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00709000",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00709020",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00709030",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00709050",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007def2c",
+        "__Ios_init": "0x007def2d"
+      }
+    },
+    {
+      "source": "src/tu/tu_00709180.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00709180",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x007091a0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x007091b0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x007091d0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007def3c",
+        "__Ios_init": "0x007def3d"
       }
     },
     {
@@ -89371,6 +91529,32 @@
       ],
       "data": {
         "_s_iNiParticleSystemControllerLoader": "0x007dfa70"
+      }
+    },
+    {
+      "source": "src/tu/tu_00727c50.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00727c50",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00727c70",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00727c80",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00727ca0",
+          "name": "_$E29"
+        }
+      ],
+      "data": {
+        "__Wios_init": "0x007dfab8",
+        "__Ios_init": "0x007dfab9"
       }
     }
   ]
