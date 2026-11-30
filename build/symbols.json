@@ -3,7 +3,9 @@
   "symbols": {
     "?UpdateFrustum@CameraData@@QAEXXZ": "0x00404960",
     "?KillSounds@DataHandler@@QAEHH@Z": "0x0048ca60",
+    "??1BaseObject@@UAE@XZ": "0x004ee910",
     "??1ScriptVariables@@QAE@XZ": "0x004fd380",
+    "??1Element@@QAE@XZ": "0x00577fb0",
     "?UI_RegisterID@@YAFPBD@Z": "0x0058df10",
     "_DirectSoundCreate@12": "0x00667356",
     "?CreateObject@RootCollisionNode@@SAPAVNiObject@@XZ": "0x006a2d30",

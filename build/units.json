@@ -645,6 +645,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00409890",
+          "name": "?Activate@Fader@@QAEXXZ"
+        },
+        {
           "address": "0x004098d0",
           "name": "?Deactivate@Fader@@QAEXXZ"
         },
@@ -799,6 +803,10 @@
           "name": "??1ItemData@@QAE@XZ"
         },
         {
+          "address": "0x004e5520",
+          "name": "?TestActionFlag@Reference@@QAE_NI@Z"
+        },
+        {
           "address": "0x004e55e0",
           "name": "?ClearActionFlag@Reference@@QAEXI@Z"
         },
@@ -815,6 +823,10 @@
           "name": "?SetAutoWidth@UIElementLayout@@QAEX_N@Z"
         },
         {
+          "address": "0x00581400",
+          "name": "?SetAutoHeight@UIElementLayout@@QAEX_N@Z"
+        },
+        {
           "address": "0x00595290",
           "name": "?UI_GetMenuOnTop@@YAPAVElement@@XZ"
         },
@@ -825,6 +837,52 @@
         {
           "address": "0x00627320",
           "name": "?UI_FlagSkillUpdated@@YAXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/misc_objects6.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00496d90",
+          "name": "?GetEquippedItemExact@Actor@@QAEPAVEquipmentStack@@PAX0@Z"
+        },
+        {
+          "address": "0x004acb50",
+          "name": "?ContainsObject@SpellList@@QAE_NPAX@Z"
+        },
+        {
+          "address": "0x004acbe0",
+          "name": "?RemoveByObject@SpellList@@QAEXPAX@Z"
+        },
+        {
+          "address": "0x004b6e60",
+          "name": "??_GGameSetting@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004b6e80",
+          "name": "??1GameSetting@@UAE@XZ"
+        },
+        {
+          "address": "0x004b8b20",
+          "name": "?DeleteObject@NonDynamicData@@QAEXPAVObject@@@Z"
+        },
+        {
+          "address": "0x00573820",
+          "name": "?OnObjectCollision@MobileProjectile@@QAE_NH_N@Z"
+        },
+        {
+          "address": "0x00595230",
+          "name": "?UI_RequestMenuModeOn@@YA_NF@Z"
+        },
+        {
+          "address": "0x005e8040",
+          "name": "?MenuMagicSelect_OnCancel@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x00633e80",
+          "name": "?FindTile@InventoryData@@QAEPAVInventoryTile@@PAX@Z"
         }
       ]
     },
@@ -1322,6 +1380,16 @@
         {
           "address": "0x004b6280",
           "name": "?SetToLoad@TES3File@@QAEX_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_register_id.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0058df10",
+          "name": "?UI_RegisterID@@YAFPBD@Z"
         }
       ]
     },

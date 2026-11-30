@@ -118,16 +118,30 @@ public:
     MW_VSLOT(08) MW_VSLOT(09) MW_VSLOT(10) MW_VSLOT(11) MW_VSLOT(12) MW_VSLOT(13) MW_VSLOT(14) MW_VSLOT(15)
     MW_VSLOT(16) MW_VSLOT(17) MW_VSLOT(18) MW_VSLOT(19)
     virtual void SetAppCulled(bool bCulled);   // vtable +0x50
+    void FUN_006eb000(int iUnknown1, int iUnknown2, int iUnknown3);   // update
+    void FUN_006eb0e0();   // update properties
+    void FUN_006eb380();   // update effects
 };
 
 class Fader {
 public:
+    void Activate();
     void Deactivate();
     void FUN_004098f0(int iUnknown);
     bool m_bActive;          // +0x00
     char m_pad01[7];
     FaderNode* m_pNode;      // +0x08
 };
+
+void Fader::Activate() {
+    if (!m_bActive) {
+        m_pNode->SetAppCulled(false);
+        m_pNode->FUN_006eb000(0, 0, 1);
+        m_pNode->FUN_006eb0e0();
+        m_pNode->FUN_006eb380();
+        m_bActive = true;
+    }
+}
 
 void Fader::Deactivate() {
     if (m_bActive) {

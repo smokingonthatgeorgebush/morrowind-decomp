@@ -172,6 +172,7 @@ public:
     }
     ActionAttachment* FUN_004e5480();   // add an action attachment
     void ClearActionFlag(unsigned int uiFlag);
+    bool TestActionFlag(unsigned int uiFlag);
     char m_pad00[0x44];
     Attachment* m_pAttachments;   // +0x44
 };
@@ -180,6 +181,12 @@ void Reference::ClearActionFlag(unsigned int uiFlag) {
     ActionAttachment* p = (ActionAttachment*)GetAttachment(9);
     if (!p) p = FUN_004e5480();
     p->m_uiFlags &= ~uiFlag;
+}
+
+bool Reference::TestActionFlag(unsigned int uiFlag) {
+    ActionAttachment* p = (ActionAttachment*)GetAttachment(9);
+    unsigned int uiFlags = p ? p->m_uiFlags : 1;
+    return (uiFlags & uiFlag) ? true : false;
 }
 
 class StolenList {
@@ -207,14 +214,17 @@ void PhysicalObject::AddStolenFlag(void* pOwner) {
 class UIElementLayout {
 public:
     void SetAutoWidth(bool bAuto);
+    void SetAutoHeight(bool bAuto);
     char m_pad000[0x78];
     bool m_bLayoutDirty;    // +0x078
     char m_pad079;
     bool m_bSizeDirty;      // +0x07A
     char m_pad07B[0xF4 - 0x7B];
     int m_iWidth;           // +0x0F4
-    char m_pad0F8[0x114 - 0xF8];
+    int m_iHeight;          // +0x0F8
+    char m_pad0FC[0x114 - 0xFC];
     bool m_bAutoWidth;      // +0x114
+    bool m_bAutoHeight;     // +0x115
 };
 
 void UIElementLayout::SetAutoWidth(bool bAuto) {
@@ -225,5 +235,15 @@ void UIElementLayout::SetAutoWidth(bool bAuto) {
             m_bSizeDirty = true;
         }
         m_iWidth = 0;
+    }
+}
+
+void UIElementLayout::SetAutoHeight(bool bAuto) {
+    m_bAutoHeight = bAuto;
+    if (bAuto && m_iHeight != 0x7FFFFFFF) {
+        m_bLayoutDirty = true;
+        m_bSizeDirty = true;
+        m_iHeight = 0x7FFFFFFF;
+        m_bAutoHeight = false;
     }
 }
