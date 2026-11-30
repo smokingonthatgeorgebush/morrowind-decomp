@@ -4,12 +4,15 @@
 #include <dsound.h>
 #include <strmif.h>
 #include <control.h>
+#include <uuids.h>
+#include <io.h>
 #include <mw/common.h>
 #include <stdlib.h>
 #include <string.h>
 
 void FUN_006e9a00(const char* pcFormat, ...);   // log message
 void FUN_00476e20(const char* pcFormat, ...);   // report an error
+void FUN_00477400(const char* pcFormat, ...);   // report a missing file
 
 // Round with the FPU's current mode instead of the C runtime's truncation.
 inline int FloatToInt(float f) {
@@ -93,6 +96,7 @@ public:
     void UnpauseMusic();
     void ReleaseMusic();
     void StopMusic();
+    void LoadMusic(const char* pcPath);
     void FadeOutMusic(int iDurationMs);
     void PlayMusic();
     void SetMusicVolume(float fVolume);
@@ -109,8 +113,8 @@ public:
     unsigned char m_ucUnknown018;         // +0x018: 0..5
     char m_pad019[3];
     DSCAPS m_kCaps;                       // +0x01C
-    char m_szMusicTrack[MAX_PATH];        // +0x07C
-    char m_szUnknown180[MAX_PATH];        // +0x180
+    char m_szMusicTrack[MAX_PATH];        // +0x07C: next track (ChangeMusicTrack)
+    char m_szCurrentTrack[MAX_PATH];      // +0x180: track loaded by LoadMusic
     unsigned int m_uiMusicFadeStart;      // +0x284: ms
     unsigned int m_uiMusicFadeEnd;        // +0x288
     int m_iUnknown28C;                    // +0x28C
@@ -364,6 +368,30 @@ void AudioController::FadeOutMusic(int iDurationMs) {
         m_pMusicAudio->put_Volume(iVolume + DSBVOLUME_MIN);
     }
     ReleaseMusic();
+}
+
+void AudioController::LoadMusic(const char* pcPath) {
+    if (_stricmp(m_szCurrentTrack, pcPath) == 0 && (m_uiMusicFlags & 2) && (m_uiMusicFlags & 1)) {
+        return;   // already playing this track
+    }
+    strcpy(m_szCurrentTrack, pcPath);
+    ReleaseMusic();
+    if (_access(pcPath, 0) == -1) {
+        FUN_00477400("Music file not found: %s\r\n", pcPath);
+        return;
+    }
+    if (FAILED(CoCreateInstance(CLSID_FilterGraph, NULL, CLSCTX_INPROC_SERVER, IID_IGraphBuilder,
+                                (void**)&m_pMusicGraph))) {
+        FUN_00476e20("Music Error: Can not create filter graph.");
+    }
+    WCHAR wszPath[MAX_PATH];
+    MultiByteToWideChar(CP_ACP, 0, pcPath, -1, wszPath, MAX_PATH);
+    if (FAILED(m_pMusicGraph->RenderFile(wszPath, NULL))) {
+        FUN_00476e20("Music Error: Can not play file. %s", pcPath);
+    }
+    m_pMusicGraph->QueryInterface(IID_IBasicAudio, (void**)&m_pMusicAudio);
+    m_pMusicAudio->get_Volume(&m_lMusicVolumeBefore);
+    m_uiMusicFlags |= 1;
 }
 
 void AudioController::PlayMusic() {

@@ -99,6 +99,10 @@
           "name": "?CommitDeferredSettings@AudioController@@QAEXXZ"
         },
         {
+          "address": "0x00403270",
+          "name": "?LoadMusic@AudioController@@QAEXPBD@Z"
+        },
+        {
           "address": "0x00403420",
           "name": "?StopMusic@AudioController@@QAEXXZ"
         },

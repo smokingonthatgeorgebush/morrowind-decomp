@@ -97,8 +97,11 @@
     "?CreateObject@NiPathController@@SAPAVNiObject@@XZ": "0x007451c0",
     "??_7Statistic@@6B@": "0x00746464",
     "_IID_IDirectSound3DBuffer": "0x0074b788",
+    "_IID_IGraphBuilder": "0x0074b8e0",
+    "_IID_IBasicAudio": "0x0074b8f0",
     "_IID_IMediaPosition": "0x0074b900",
     "_IID_IMediaControl": "0x0074b920",
+    "_CLSID_FilterGraph": "0x0074b930",
     "?g_pWorldController@@3PAUWorldController@@A": "0x007c67dc",
     "?g_pDataHandler@@3PAVDataHandler@@A": "0x007c67e0"
   }
