@@ -6,6 +6,7 @@
 #include <control.h>
 #include <uuids.h>
 #include <io.h>
+#include <evcode.h>
 #include <math.h>
 #include <mw/common.h>
 #include <stdlib.h>
@@ -130,7 +131,9 @@ public:
     void FadeOutMusic(int iDurationMs);
     void PlayMusic();
     void SetMusicVolume(float fVolume);
-    void ChangeMusicTrack(const char* pcPath, int iFadeTime, int iUnknown);
+    void ChangeMusicTrack(const char* pcPath, int iFadeTime, float fVolume);
+    void UpdateMusic();
+    void StopMusicGraph();
 
     bool m_bListenerDirty;                // +0x000: deferred 3D settings to commit
     bool m_bUnknown001;                   // +0x001
@@ -147,7 +150,7 @@ public:
     char m_szCurrentTrack[MAX_PATH];      // +0x180: track loaded by LoadMusic
     unsigned int m_uiMusicFadeStart;      // +0x284: ms
     unsigned int m_uiMusicFadeEnd;        // +0x288
-    int m_iUnknown28C;                    // +0x28C
+    float m_fNextMusicVolume;             // +0x28C: volume for the track set by ChangeMusicTrack
     unsigned char m_ucUnknown290;         // +0x290
     char m_pad291[3];
     float m_fMusicVolume;                 // +0x294: 0-1
@@ -167,19 +170,23 @@ MW_ASSERT_SIZE(AudioController, 0x2D8);
 
 // Stop the music graph and release it. Always inlined: StopMusic, Shutdown and
 // FadeOutMusic each contain a full copy.
+__forceinline void AudioController::StopMusicGraph() {
+    if (m_uiMusicFlags & 2) {
+        FUN_006e9a00("Media Stop");
+        IMediaControl* pControl;
+        if (SUCCEEDED(m_pMusicGraph->QueryInterface(IID_IMediaControl, (void**)&pControl))) {
+            pControl->Stop();
+            pControl->Release();
+            m_uiMusicFlags &= ~2;
+        } else {
+            FUN_00476e20("Music Error: MediaStop died.");
+        }
+    }
+}
+
 __forceinline void AudioController::ReleaseMusic() {
     if (m_uiMusicFlags & 1) {
-        if (m_uiMusicFlags & 2) {
-            FUN_006e9a00("Media Stop");
-            IMediaControl* pControl;
-            if (SUCCEEDED(m_pMusicGraph->QueryInterface(IID_IMediaControl, (void**)&pControl))) {
-                pControl->Stop();
-                pControl->Release();
-                m_uiMusicFlags &= ~2;
-            } else {
-                FUN_00476e20("Music Error: MediaStop died.");
-            }
-        }
+        StopMusicGraph();
         m_pMusicAudio->put_Volume(m_lMusicVolumeBefore);
         m_pMusicAudio->Release();
         m_pMusicGraph->Release();
@@ -601,9 +608,124 @@ void AudioController::SetMusicVolume(float fVolume) {
     }
 }
 
-void AudioController::ChangeMusicTrack(const char* pcPath, int iFadeTime, int iUnknown) {
+void AudioController::UpdateMusic() {
+    IMediaEvent* pEvent;
+    long lEventCode, lParam1, lParam2;
+    if (m_szMusicTrack[0] != '\0') {
+        unsigned int uiNow = g_pWorldController->m_uiTimeMs;
+        if (uiNow <= m_uiMusicFadeEnd && (m_uiMusicFlags & 1) && (m_uiMusicFlags & 2)) {
+            float fLeft = 1.0f - (float)(uiNow - m_uiMusicFadeStart) / (float)(m_uiMusicFadeEnd - m_uiMusicFadeStart);
+            int iVolume = FloatToInt((fLeft * m_fMusicVolume * (1.0f - 0.6f) + 0.6f) * 10000.0f) + DSBVOLUME_MIN;
+            if (m_uiMusicFlags & 1) {
+                if (iVolume <= DSBVOLUME_MIN * (1.0f - 0.6f)) {
+                    m_pMusicAudio->put_Volume(DSBVOLUME_MIN);
+                } else {
+                    m_pMusicAudio->put_Volume(iVolume);
+                }
+            }
+        } else {
+            LoadMusic(m_szMusicTrack);
+            SetMusicVolume(m_fNextMusicVolume);
+            m_szMusicTrack[0] = '\0';
+            PlayMusic();
+        }
+    }
+    if (m_uiMusicFlags & 2) {
+        if (SUCCEEDED(m_pMusicGraph->QueryInterface(IID_IMediaEvent, (void**)&pEvent))) {
+            while (SUCCEEDED(pEvent->GetEvent(&lEventCode, &lParam1, &lParam2, 0))) {
+                switch (lEventCode) {
+                case EC_ACTIVATE:
+                    FUN_006e9a00("Music event EC_ACTIVATE");
+                    break;
+                case EC_BUFFERING_DATA:
+                    FUN_006e9a00("Music event EC_BUFFERING_DATA");
+                    break;
+                case EC_CLOCK_CHANGED:
+                    FUN_006e9a00("Music event EC_CLOCK_CHANGED");
+                    break;
+                case EC_COMPLETE:
+                    FUN_006e9a00("Music event EC_COMPLETE");
+                    break;
+                case EC_DISPLAY_CHANGED:
+                    FUN_006e9a00("Music event EC_DISPLAY_CHANGED");
+                    break;
+                case EC_END_OF_SEGMENT:
+                    FUN_006e9a00("Music event EC_END_OF_SEGMENT");
+                    break;
+                case EC_ERROR_STILLPLAYING:
+                    FUN_006e9a00("Music event EC_ERROR_STILLPLAYING");
+                    break;
+                case EC_ERRORABORT:
+                    FUN_006e9a00("Music event EC_ERRORABORT");
+                    break;
+                case EC_FULLSCREEN_LOST:
+                    FUN_006e9a00("Music event EC_FULLSCREEN_LOST");
+                    break;
+                case EC_NEED_RESTART:
+                    FUN_006e9a00("Music event EC_NEED_RESTART");
+                    break;
+                case EC_NOTIFY_WINDOW:
+                    FUN_006e9a00("Music event EC_NOTIFY_WINDOW");
+                    break;
+                case EC_OLE_EVENT:
+                    FUN_006e9a00("Music event EC_OLE_EVENT");
+                    break;
+                case EC_OPENING_FILE:
+                    FUN_006e9a00("Music event EC_OPENING_FILE");
+                    break;
+                case EC_PALETTE_CHANGED:
+                    FUN_006e9a00("Music event EC_PALETTE_CHANGED");
+                    break;
+                case EC_QUALITY_CHANGE:
+                    FUN_006e9a00("Music event EC_QUALITY_CHANGE");
+                    break;
+                case EC_REPAINT:
+                    FUN_006e9a00("Music event EC_REPAINT");
+                    break;
+                case EC_SEGMENT_STARTED:
+                    FUN_006e9a00("Music event EC_SEGMENT_STARTED");
+                    break;
+                case EC_SHUTTING_DOWN:
+                    FUN_006e9a00("Music event EC_SHUTTING_DOWN");
+                    break;
+                case EC_STARVATION:
+                    FUN_006e9a00("Music event EC_STARVATION");
+                    break;
+                case EC_STREAM_CONTROL_STARTED:
+                    FUN_006e9a00("Music event EC_STREAM_CONTROL_STARTED");
+                    break;
+                case EC_STREAM_CONTROL_STOPPED:
+                    FUN_006e9a00("Music event EC_STREAM_CONTROL_STOPPED");
+                    break;
+                case EC_STREAM_ERROR_STILLPLAYING:
+                    FUN_006e9a00("Music event EC_STREAM_ERROR_STILLPLAYING");
+                    break;
+                case EC_STREAM_ERROR_STOPPED:
+                    FUN_006e9a00("Music event EC_STREAM_ERROR_STOPPED");
+                    break;
+                case EC_USERABORT:
+                    FUN_006e9a00("Music event EC_USERABORT");
+                    break;
+                case EC_VIDEO_SIZE_CHANGED:
+                    FUN_006e9a00("Music event EC_VIDEO_SIZE_CHANGED");
+                    break;
+                case EC_WINDOW_DESTROYED:
+                    FUN_006e9a00("Music event EC_WINDOW_DESTROYED");
+                    break;
+                }
+                if (lEventCode > 0 && lEventCode <= EC_ERRORABORT) {
+                    StopMusicGraph();
+                }
+                pEvent->FreeEventParams(lEventCode, lParam1, lParam2);
+            }
+            pEvent->Release();
+        }
+    }
+}
+
+void AudioController::ChangeMusicTrack(const char* pcPath, int iFadeTime, float fVolume) {
     strcpy(m_szMusicTrack, pcPath);
-    m_iUnknown28C = iUnknown;
+    m_fNextMusicVolume = fVolume;
     m_uiMusicFadeStart = g_pWorldController->m_uiTimeMs;
     m_uiMusicFadeEnd = m_uiMusicFadeStart + iFadeTime;
 }

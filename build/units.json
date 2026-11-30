@@ -131,12 +131,16 @@
           "name": "?UnpauseMusic@AudioController@@QAEXXZ"
         },
         {
+          "address": "0x00403650",
+          "name": "?UpdateMusic@AudioController@@QAEXXZ"
+        },
+        {
           "address": "0x00403a10",
           "name": "?SetMusicVolume@AudioController@@QAEXM@Z"
         },
         {
           "address": "0x00403ac0",
-          "name": "?ChangeMusicTrack@AudioController@@QAEXPBDHH@Z"
+          "name": "?ChangeMusicTrack@AudioController@@QAEXPBDHM@Z"
         },
         {
           "address": "0x00403b20",
