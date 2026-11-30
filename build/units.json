@@ -873,12 +873,20 @@
           "name": "??1RepairTool@@UAE@XZ"
         },
         {
+          "address": "0x004aba40",
+          "name": "??0Alchemy@@QAE@XZ"
+        },
+        {
           "address": "0x004abb50",
           "name": "??_GAlchemy@@UAEPAXI@Z"
         },
         {
           "address": "0x004abb70",
           "name": "??1Alchemy@@UAE@XZ"
+        },
+        {
+          "address": "0x004cf1a0",
+          "name": "??0LeveledCreature@@QAE@XZ"
         },
         {
           "address": "0x004cf230",

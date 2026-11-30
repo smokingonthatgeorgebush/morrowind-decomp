@@ -134,6 +134,9 @@ Same logic, different bytes: these source shapes are what the original used.
 * **Float locals stay on the x87 stack.** `float fWalk = GetWalkSpeed();
   float fSpeed = fWalk * (...);` gives `fmul st,st(1)` and a later
   `fstp st(0)`; writing it as one expression gives `fmulp`.
+* **Setting a flag bit in memory.** `m_usFlags |= 1` on a 16-bit field gives
+  `or byte ptr [x],1`; the same on an 8-bit field gives a load, `or` and
+  store. Check the field width when a flag update doesn't match.
 * **Where a 0 is set.** Declaring `Cell* pCell = 0;` before or after a call
   moves the `xor esi,esi` accordingly.
 * **A function the original calls rather than inlines** must not be defined

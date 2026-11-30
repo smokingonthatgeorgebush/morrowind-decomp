@@ -21,6 +21,7 @@ public:
     PhysicalObject();     // 0x004eee80
     virtual ~PhysicalObject();
     void FUN_004eed40(int iUnknown);
+    void FUN_004ef880(int iUnknown);
     bool GetSharedStrings() { return (m_uiFlags >> 3) & 1; }
     int m_iObjectType;        // +0x04
     unsigned int m_uiFlags;   // +0x08: bit 3 = strings owned elsewhere
@@ -217,15 +218,59 @@ Misc::~Misc() {
     if (!GetSharedStrings() && m_pcScript) free(m_pcScript);
 }
 
+struct Effect {
+    Effect() {
+        m_sEffectID = -1;
+        m_cSkill = -1;
+        m_cAttribute = -1;
+        m_cRange = -1;
+        m_iArea = 0;
+        m_iDuration = 0;
+        m_iMin = 0;
+        m_iMax = 0;
+    }
+    short m_sEffectID;        // +0x00
+    signed char m_cSkill;     // +0x02
+    signed char m_cAttribute; // +0x03
+    signed char m_cRange;     // +0x04
+    int m_iArea;              // +0x08
+    int m_iDuration;          // +0x0C
+    int m_iMin;               // +0x10
+    int m_iMax;               // +0x14
+};
+
 class Alchemy : public PhysicalObject {
 public:
+    Alchemy();
     virtual ~Alchemy();
     StlList m_kStolenList;    // +0x30
     char* m_pcName;           // +0x44
     char* m_pcScript;         // +0x48
     char* m_pcModel;          // +0x4C
     char* m_pcIcon;           // +0x50
+    float m_fWeight;          // +0x54
+    int m_iValue;             // +0x58
+    Effect m_aEffects[8];     // +0x5C
+    unsigned short m_usAlchemyFlags; // +0x11C: bit 0 = auto-calculated value
+    char m_pad11E[2];
 };
+
+Alchemy::Alchemy() {
+    FUN_004ef880(0);
+    m_pcName = 0;
+    m_pcModel = 0;
+    m_pcScript = 0;
+    m_pcIcon = 0;
+    TES3_SetStringSlot(&m_pcName, 0);
+    TES3_SetStringSlot(&m_pcModel, 0);
+    m_pcScript = 0;
+    TES3_SetStringSlot(&m_pcIcon, 0);
+    memset(&m_fWeight, 0, 0xCC);
+    m_usAlchemyFlags |= 1;
+    for (int i = 0; i < 8; i++) m_aEffects[i].m_sEffectID = -1;
+    m_iObjectType = 0x48434C41;   // ALCH
+    FUN_004eed40(1);
+}
 
 Alchemy::~Alchemy() {
     TES3_SetStringSlot(&m_pcName, 0);
@@ -244,6 +289,7 @@ public:
     SceneObject();        // 0x004f0070
     virtual ~SceneObject();
     void FUN_004eed40(int iUnknown);
+    void FUN_004ef880(int iUnknown);
     bool GetSharedStrings() { return (m_uiFlags >> 3) & 1; }
     int m_iObjectType;        // +0x04
     unsigned int m_uiFlags;   // +0x08
@@ -474,18 +520,34 @@ public:
         char m_pad00[8];
         LeveledEntry* m_pData;   // +0x08
     };
+    LeveledList();                  // 0x0047e1e0 (TES3's list)
     virtual ~LeveledList();
     Node* FUN_0047e710();           // first
     Node* FUN_0047e720();           // next
     void FUN_0047e610(Node* pNode); // remove
     unsigned int m_uiCount;         // +0x04
+    char m_pad08[0x14 - 8];
 };
 
 class LeveledCreature : public SceneObject {
 public:
+    LeveledCreature();
     virtual ~LeveledCreature();
     LeveledList* m_pEntries;   // +0x34
+    int m_i38;                 // +0x38
+    int m_i3C;                 // +0x3C
+    unsigned char m_ucFlags;   // +0x40
 };
+
+LeveledCreature::LeveledCreature() {
+    FUN_004ef880(0);
+    m_iObjectType = 0x4356454C;   // LEVC
+    m_pEntries = new LeveledList;
+    m_i38 = 0;
+    m_i3C = 0;
+    m_ucFlags = 0;
+    FUN_004eed40(1);
+}
 
 LeveledCreature::~LeveledCreature() {
     if (GetSharedStrings()) {

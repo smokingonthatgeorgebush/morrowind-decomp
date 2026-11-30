@@ -6,18 +6,20 @@
 class NiNode : public NiRefObject {
 };
 
-// The base of Reference (constructor 0x004f0be0; working name).
-class ReferenceBase {
+// The common base of the object classes (constructor 0x004f0be0, destructor
+// 0x004f0ca0; working name).
+class Object {
 public:
-    ReferenceBase();
-    virtual ~ReferenceBase();
+    Object();
+    virtual ~Object();
     void FUN_004eed40(int iUnknown);
     int m_iObjectType;           // +0x04
     char m_pad08[0x24 - 8];
     NiPointer<NiNode> m_spSceneNode;   // +0x24
 };
 
-class Reference : public ReferenceBase {
+
+class Reference : public Object {
 public:
     Reference();
     float m_afOrientation[3];    // +0x28
@@ -40,13 +42,6 @@ Reference::Reference() {
 
 extern char DAT_007c6180[];   // an empty string
 void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
-
-// The common base of the object classes (destructor 0x004f0ca0; working name).
-class Object {
-public:
-    virtual ~Object();
-    char m_pad04[0x28 - 4];
-};
 
 class Enchantment : public Object {
 public:
