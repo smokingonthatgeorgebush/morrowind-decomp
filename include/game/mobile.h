@@ -4,19 +4,30 @@
 #define GAME_MOBILE_H
 
 #include <mw/common.h>
+#include <game/actor.h>
+#include <game/actor_animation_controller.h>
 #include <game/iterated_list.h>
+#include <game/magic.h>
 #include <game/statistic.h>
 
 class Reference;
 class TES3File;
 class NiNode;
+class NiPointLight;
 class AIPlanner;
+class Cell;
 class CollisionGroup;
-class SkillStatistic;
 class Weapon;
-struct AnimationData;
-struct EquipmentStack;
-struct LightData;
+class MobileActor;
+class MobileProjectile;
+class SpellList;
+class NiPoint3;
+
+// The light a mobile carries while a light effect is on it.
+struct LightData {
+    NiPointLight* m_pLight;    // +0x00 (an NiPointer)
+    unsigned int m_uiRadius;   // +0x04
+};
 
 // One collision result (0x40 bytes); a mobile keeps an array of 30.
 struct Collision {
@@ -68,18 +79,23 @@ public:
     virtual void SetActorFlag8(bool b);                        // 0x74
     virtual void SetActorFlag40(bool b);                       // 0x78
     virtual bool FindDropPointOnCollider(float f, NiNode* p, float* pf, float* pPoint);   // 0x7C
-    virtual bool OnActorCollision(int iCollision);             // 0x80
+    virtual void OnActorCollision(int iCollision);             // 0x80 (MWSE: bool; the base version returns nothing)
     virtual bool OnObjectCollision(int iCollision, bool b);    // 0x84
     virtual bool OnTerrainCollision(int iCollision);           // 0x88
     virtual bool OnWaterCollision(int iCollision);             // 0x8C
     virtual bool OnActivatorCollision(int iCollision);         // 0x90
     virtual void CreateSceneLight();                           // 0x94
 
+    void SetLightEffectDiffuseCol(float fRed, float fGreen, float fBlue);   // 0x00562350
+    void SetLightEffectFalloff(unsigned int uiRadius);         // 0x00562490
+    void FUN_00562510();                                       // removes the light
+    Inventory* GetInventory();                                 // 0x00521620
+
     int m_iObjectType;                     // +0x04
     unsigned short m_usMovementFlags;      // +0x08
     unsigned short m_usPrevMovementFlags;  // +0x0A
     int m_iUnknown0C;                      // +0x0C
-    unsigned int m_uiActorFlags;           // +0x10: bit 2 active
+    unsigned int m_uiActorFlags;           // +0x10 (MobileActorFlag)
     Reference* m_pReference;               // +0x14
     Collision* m_pCollisions;              // +0x18 (30 entries)
     short m_sCellX;                        // +0x1C
@@ -104,6 +120,110 @@ public:
 MW_ASSERT_OFFSET(MobileObject, m_uiActorFlags, 0x10);
 MW_ASSERT_OFFSET(MobileObject, m_pLightMagicEffectData, 0x78);
 MW_ASSERT_SIZE(MobileObject, 0x80);
+
+enum MobileActorFlag {
+    MOBILE_FLAG_ACTIVE_IN_SIMULATION = 0x4,
+    MOBILE_FLAG_AFFECTED_BY_GRAVITY = 0x10,
+    MOBILE_FLAG_COLLISION_ACTIVE = 0x20,
+    MOBILE_FLAG_WEREWOLF = 0x400,
+    MOBILE_FLAG_UNDERWATER = 0x800,
+    MOBILE_FLAG_TALKED_TO = 0x1000,
+    MOBILE_FLAG_WEAPON_DRAWN = 0x2000,
+    MOBILE_FLAG_SPELL_READIED = 0x4000,
+    MOBILE_FLAG_IN_COMBAT = 0x10000,
+    MOBILE_FLAG_ATTACKED = 0x20000
+};
+
+// Indices into MobileActor::m_aiEffectAttributes.
+enum EffectAttribute {
+    EFFECT_ATTRIBUTE_ATTACK_BONUS = 0,
+    EFFECT_ATTRIBUTE_SANCTUARY = 1,
+    EFFECT_ATTRIBUTE_RESIST_MAGICKA = 2,
+    EFFECT_ATTRIBUTE_RESIST_FIRE = 3,
+    EFFECT_ATTRIBUTE_RESIST_FROST = 4,
+    EFFECT_ATTRIBUTE_RESIST_SHOCK = 5,
+    EFFECT_ATTRIBUTE_RESIST_COMMON_DISEASE = 6,
+    EFFECT_ATTRIBUTE_RESIST_BLIGHT_DISEASE = 7,
+    EFFECT_ATTRIBUTE_RESIST_CORPRUS = 8,
+    EFFECT_ATTRIBUTE_RESIST_POISON = 9,
+    EFFECT_ATTRIBUTE_RESIST_PARALYSIS = 10,
+    EFFECT_ATTRIBUTE_CHAMELEON = 11,
+    EFFECT_ATTRIBUTE_RESIST_NORMAL_WEAPONS = 12,
+    EFFECT_ATTRIBUTE_WATER_BREATHING = 13,
+    EFFECT_ATTRIBUTE_WATER_WALKING = 14,
+    EFFECT_ATTRIBUTE_SWIFT_SWIM = 15,
+    EFFECT_ATTRIBUTE_JUMP = 16,
+    EFFECT_ATTRIBUTE_LEVITATE = 17,
+    EFFECT_ATTRIBUTE_SHIELD = 18,
+    EFFECT_ATTRIBUTE_SOUND = 19,
+    EFFECT_ATTRIBUTE_SILENCE = 20,
+    EFFECT_ATTRIBUTE_BLIND = 21,
+    EFFECT_ATTRIBUTE_PARALYZE = 22,
+    EFFECT_ATTRIBUTE_INVISIBILITY = 23
+};
+
+// What an actor is doing (MWSE ActionData), kept twice: now and before combat.
+struct ActionData {
+    short m_sFightAttrCombatChange;          // +0x00
+    short m_sDispositionCombatChange;        // +0x02
+    float m_fAttackSwing;                    // +0x04
+    float m_fSwingTimer;                     // +0x08
+    float m_fPhysicalDamage;                 // +0x0C
+    signed char m_cAIBehaviorState;          // +0x10
+    unsigned char m_ucAnimStateAttack;       // +0x11
+    unsigned char m_ucBlockingState;         // +0x12
+    unsigned char m_ucAnimGroupStunEffect;   // +0x13
+    unsigned char m_ucPhysicalAttackType;    // +0x14
+    unsigned char m_ucAnimSectionCurrentAction;   // +0x15
+    unsigned char m_ucAnimGroupCurrentAction;     // +0x16
+    unsigned char m_ucAnimGroupBlocking;     // +0x17
+    short m_asQuantizedHitAngle[3];          // +0x18
+    short m_sRescaledFacingBeforeCombat;     // +0x1E
+    MobileActor* m_pTarget;                  // +0x20
+    MobileActor* m_pHitTarget;               // +0x24
+    unsigned short m_usLastBarterHoursPassed;   // +0x28
+    char m_pad2A[2];
+    BaseObject* m_pStolenFromFactionOrNPC;   // +0x2C
+    bool m_bAttackWasBlocked;                // +0x30
+    char m_pad31[3];
+    MobileProjectile* m_pNockedProjectile;   // +0x34
+    short m_sCountAIPackages;                // +0x38
+    char m_pad3A[0x54 - 0x3A];
+    float m_afLastPositionBeforeCombat[3];   // +0x54
+    float m_afWalkDestination[3];            // +0x60
+    float m_fLastWitnessedCrimeTimestamp;    // +0x6C
+};
+MW_ASSERT_OFFSET(ActionData, m_ucAnimStateAttack, 0x11);
+MW_ASSERT_OFFSET(ActionData, m_pNockedProjectile, 0x34);
+MW_ASSERT_SIZE(ActionData, 0x70);
+
+// One magic effect on an actor (MWSE ActiveMagicEffect).
+struct ActiveMagicEffect {
+    unsigned int m_uiMagicInstanceSerial;    // +0x00
+    unsigned char m_ucMagicInstanceEffectIndex;   // +0x04
+    char m_pad05;
+    short m_sMagicEffectID;                  // +0x06
+    bool m_bIsHarmful;                       // +0x08
+    bool m_bIsIllegalSummon;                 // +0x09
+    unsigned short m_usDuration;             // +0x0A
+    unsigned short m_usUnresistedMagnitude;  // +0x0C
+    signed char m_cSkillOrAttributeID;       // +0x0E
+    char m_pad0F;
+};
+
+// The actor's active effects: a VC6 std::list (MWSE se::Deque) laid out as an
+// allocator, a sentinel node and a count.
+struct ActiveMagicEffectNode {
+    ActiveMagicEffectNode* m_pNext;          // +0x00
+    ActiveMagicEffectNode* m_pPrev;          // +0x04
+    ActiveMagicEffect m_kData;               // +0x08
+};
+struct ActiveMagicEffectList {
+    char m_cAllocator;                       // +0x00
+    char m_pad01[3];
+    ActiveMagicEffectNode* m_pHead;          // +0x04: the sentinel
+    unsigned int m_uiCount;                  // +0x08
+};
 
 class MobileActor : public MobileObject {
 public:
@@ -136,7 +256,33 @@ public:
     virtual void SetArrowBone();                               // 0x100
     virtual bool DropObjectRayTests();                         // 0x104
 
-    float GetFatigueTerm();
+    bool IsActive();                                           // 0x0050f5f0
+    Cell* GetCell();                                           // 0x00521630
+    float GetBootsWeight();                                    // 0x00526f30
+    float CalculateRunSpeed();                                 // 0x00527050
+    float CalculateSwimSpeed();                                // 0x005270b0
+    bool IsNotKnockedDownOrOut();                              // 0x00527580
+    int GetGoldHeld();                                         // 0x0052b450
+    bool IsKnockedDown();                                      // 0x005275d0
+    bool IsKnockedOut();                                       // 0x005275f0
+    float GetFatigueTerm();                                    // 0x00527610
+    void FUN_00527680(float fDelta, int iUnknown);             // changes the fatigue
+    void ApplyJumpFatigueCost();                               // 0x00527a60
+    void UnreadyWeapon();                                      // 0x00528000
+    bool IsWeaponAnimNotCreatureAttack();                      // 0x00528050
+    bool GetBasePositionIsUnderwater();                        // 0x00529540
+    void SetCurrentMagicFromSourceCombo(MagicSourceCombo kSource);   // 0x0052b220
+    void SetCurrentMagicFromSpell(Spell* pSpell);              // 0x0052b390
+    IteratedList* GetCombatSpellList();                        // 0x0052b3c0
+    SpellList* GetSpellList();                                 // 0x0052b3d0
+    void RetireMagic();                                        // 0x0052c990
+    void RemoveEquippedConstantEffectEnchs();                  // 0x0052d010
+    bool IsAffectedBySpell(Spell* pSpell);                     // 0x0052d0e0
+    bool IsAffectedByEnchantment(Enchantment* pEnchantment);   // 0x0052d140
+    bool IsAffectedByAlchemy(Alchemy* pAlchemy);               // 0x0052d1a0
+    bool IsDiseased();                                         // 0x0054db80
+    float GetWeaponSpeed();                                    // 0x00556580
+    int IsAttackingOrCasting();                                // 0x005567d0
 
     IteratedList m_kListTargetActors;      // +0x80
     IteratedList m_kListFriendlyActors;    // +0x94
@@ -145,11 +291,32 @@ public:
     float m_fGreetTimer;                   // +0xB0
     char m_padB4[0xC8 - 0xB4];
     AIPlanner* m_pAIPlanner;               // +0xC8
-    char m_aActionData[0x70];              // +0xCC (MWSE ActionData)
-    char m_aActionBeforeCombat[0x70];      // +0x13C
-    char m_pad1AC[0x228 - 0x1AC];
+    ActionData m_kActionData;              // +0xCC
+    ActionData m_kActionBeforeCombat;      // +0x13C
+    char m_aCommittedCrimes[0xC];          // +0x1AC: a list of CrimeEvent, laid out like ActiveMagicEffectList
+    int m_iUnknown1B8;                     // +0x1B8
+    int m_iUnknown1BC;                     // +0x1BC
+    void* m_pCombatSession;                // +0x1C0
+    ActiveMagicEffectList m_kActiveMagicEffects;   // +0x1C4
+    int m_iUnknown1D0;                     // +0x1D0
+    Collision m_kCollision1D4;             // +0x1D4
+    char m_aPowers[0x10];                  // +0x214: hash map of power -> time last used
+    char m_cUnknown224;                    // +0x224
+    signed char m_cPrevAIBehaviourState;   // +0x225
+    char m_cUnknown226;                    // +0x226
+    signed char m_cNextActionWeight;       // +0x227
     signed char m_cActorType;              // +0x228: 0 creature, 1 NPC, 2 player
-    char m_pad229[0x254 - 0x229];
+    char m_acUnknown229[3];                // +0x229
+    float m_fLastGroundZ;                  // +0x22C
+    int m_iUnknown230;                     // +0x230
+    Reference* m_pCollidingReference;      // +0x234
+    Reference* m_apMoreCollidingReferences[2];   // +0x238
+    int m_iUnknown240;                     // +0x240
+    union {
+        ActorAnimationController* m_pActorAnimationController;
+        PlayerAnimationController* m_pPlayerAnimationController;
+    };                                     // +0x244
+    char m_aWitnessedCrimes[0xC];          // +0x248: a list of CrimeEvent
     Statistic m_akAttributes[8];           // +0x254
     Statistic m_kHealth;                   // +0x2B4
     Statistic m_kMagicka;                  // +0x2C0
@@ -171,12 +338,13 @@ public:
     char m_pad36F;
     float m_fHoldBreathTime;               // +0x370
     char m_pad374[4];
-    char m_aCurrentSpell[8];               // +0x378 (MagicSourceCombo)
-    char m_aCurrentEnchantedItem[8];       // +0x380 (EquipmentStack)
+    MagicSourceCombo m_kCurrentSpell;      // +0x378
+    EquipmentStack m_kCurrentEnchantedItem;   // +0x380
     EquipmentStack* m_pReadiedWeapon;      // +0x388
     EquipmentStack* m_pReadiedAmmo;        // +0x38C
     EquipmentStack* m_pReadiedShield;      // +0x390
     EquipmentStack* m_pTorchSlot;          // +0x394
+    char m_pad398[0x3B0 - 0x398];          // not declared by MWSE either
 };
 MW_ASSERT_OFFSET(MobileActor, m_kListTargetActors, 0x80);
 MW_ASSERT_OFFSET(MobileActor, m_pAIPlanner, 0xC8);
@@ -185,14 +353,100 @@ MW_ASSERT_OFFSET(MobileActor, m_akAttributes, 0x254);
 MW_ASSERT_OFFSET(MobileActor, m_kEncumbrance, 0x2CC);
 MW_ASSERT_OFFSET(MobileActor, m_kFatigue, 0x2D8);
 MW_ASSERT_OFFSET(MobileActor, m_iFight, 0x350);
-MW_ASSERT_OFFSET(MobileActor, m_aCurrentSpell, 0x378);
+MW_ASSERT_OFFSET(MobileActor, m_kActionData, 0xCC);
+MW_ASSERT_OFFSET(MobileActor, m_kActiveMagicEffects, 0x1C4);
+MW_ASSERT_OFFSET(MobileActor, m_kCurrentSpell, 0x378);
 MW_ASSERT_OFFSET(MobileActor, m_pReadiedShield, 0x390);
+MW_ASSERT_SIZE(MobileActor, 0x3B0);
+
+class MobileNPC : public MobileActor {
+public:
+    SkillStatistic m_akSkills[27];         // +0x3B0
+    void* m_pNPCInstance;                  // +0x560
+    char m_cUnknown564;                    // +0x564
+    bool m_bFlagForceSneak;                // +0x565
+    bool m_bFlagForceRun;                  // +0x566
+    bool m_bFlagForceJump;                 // +0x567
+    bool m_bFlagForceMoveJump;             // +0x568
+    char m_pad569[3];
+};
+MW_ASSERT_OFFSET(MobileNPC, m_pNPCInstance, 0x560);
+MW_ASSERT_SIZE(MobileNPC, 0x56C);
+
+// The player's bounty and other crime statistics.
+class PlayerBounty {
+public:
+    int FUN_00532df0(const char* pcName);      // a value by name
+    void FUN_0055bbd0(int iDelta);             // changes the bounty
+    void FUN_0055bd90(int iValue);             // sets the bounty
+};
+
+class MobilePlayer : public MobileNPC {
+public:
+    void SetVanityState(int iState);                           // 0x00567960
+    int GetVanityState();                                      // 0x00567990
+    int GetBounty();                                           // 0x005688b0
+    void SetBounty(int iValue);                                // 0x005688d0
+    void ModBounty(int iDelta);                                // 0x005688f0
+    void ExerciseSkill(int iSkill, float fProgress);           // 0x0056a5d0
+    void WakeUp();                                             // 0x0056bbb0
+    void ProgressSkillLevelIfRequirementsMet(int iSkill);      // 0x0056bbe0
+
+    int m_aiLevelupPerAttributeCount[8];   // +0x56C
+    int m_aiLevelupPerSpecialization[3];   // +0x58C
+    PlayerBounty* m_pBounty;               // +0x598
+    void* m_pLastUsedMortar;               // +0x59C
+    void* m_pLastUsedAlembic;              // +0x5A0
+    void* m_pLastUsedCalcinator;           // +0x5A4
+    void* m_pLastUsedRetort;               // +0x5A8
+    void* m_pClawMultiplier;               // +0x5AC: a GlobalVariable
+    bool m_bControlsDisabled;              // +0x5B0
+    bool m_bJumpingDisabled;               // +0x5B1
+    bool m_bMouseLookDisabled;             // +0x5B2
+    bool m_bViewSwitchDisabled;            // +0x5B3
+    bool m_bVanityDisabled;                // +0x5B4
+    bool m_bAttackDisabled;                // +0x5B5
+    bool m_bMagicDisabled;                 // +0x5B6
+    bool m_bAlwaysRun;                     // +0x5B7
+    bool m_bAutoRun;                       // +0x5B8
+    bool m_bSleeping;                      // +0x5B9
+    char m_cUnknown5BA;                    // +0x5BA: resting related
+    bool m_bWaiting;                       // +0x5BB
+    char m_cUnknown5BC;                    // +0x5BC
+    bool m_bWeaponReady;                   // +0x5BD
+    bool m_bCastReady;                     // +0x5BE
+    char m_pad5BF[0x5EC - 0x5BF];
+    int m_iRestHoursRemaining;             // +0x5EC
+    int m_iLastUsedAmmoCount;              // +0x5F0
+    float m_afSkillProgress[27];           // +0x5F4
+    Reference* m_pFirstPersonReference;    // +0x660
+    void* m_pFirstPerson;                  // +0x664: the first-person NPC
+    bool m_bBountySuspended;               // +0x668
+    char m_acUnknown669[3];                // +0x669
+    void* m_pUnknown66C;                   // +0x66C
+    void* m_pBirthsign;                    // +0x670
+    IteratedList* m_pDialogueList;         // +0x674
+    void* m_pMarkLocation;                 // +0x678
+    float m_afLastPositionOfFogOfWarUpdate[3];   // +0x67C
+    int m_iInactivityTime;                 // +0x688: reset when vanity mode ends (MWSE: a float at 0x684)
+    float* m_pfHumanStatsBackup;           // +0x68C
+    void* m_pKnownWerewolf;                // +0x690: a GlobalVariable
+};
+MW_ASSERT_OFFSET(MobilePlayer, m_bSleeping, 0x5B9);
+MW_ASSERT_OFFSET(MobilePlayer, m_iRestHoursRemaining, 0x5EC);
+MW_ASSERT_OFFSET(MobilePlayer, m_afSkillProgress, 0x5F4);
+MW_ASSERT_OFFSET(MobilePlayer, m_iInactivityTime, 0x688);
 
 class MobileProjectile : public MobileObject {
 public:
     virtual void InitStats();                                  // 0x98
     virtual void InitPhysics();                                // 0x9C
     virtual void SerializeExtraData();                         // 0xA0
+    virtual bool OnObjectCollision(int iCollision, bool b);    // 0x84 (overrides)
+    virtual bool OnTerrainCollision(int iCollision);           // 0x88 (overrides)
+    virtual bool OnWaterCollision(int iCollision);             // 0x8C (overrides)
+
+    void FUN_00573670(Collision* pCollision);                  // moves to the collision point
 
     MobileActor* m_pFiringActor;           // +0x80
     Weapon* m_pFiringWeapon;               // +0x84

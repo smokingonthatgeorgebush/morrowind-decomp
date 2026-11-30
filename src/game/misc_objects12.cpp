@@ -1,4 +1,4 @@
-// Fader construction, jump fatigue, the player collider and active magic.
+// Fader construction and the player collider.
 #include <mw/common.h>
 #include <ni/NiRefObject.h>
 
@@ -23,33 +23,6 @@ Fader::Fader(int iUnknown1, int iUnknown2) {
 
 Fader::~Fader() {
     FUN_0040a0b0();
-}
-
-class WorldController {
-public:
-    float FUN_0040f950(int iIndex);   // a float setting by id
-};
-extern WorldController* g_pWorldController;
-
-class Statistic {
-public:
-    float GetNormalized();
-    char m_ac[0xC];
-};
-
-class MobileActor {
-public:
-    void ApplyJumpFatigueCost();
-    void FUN_00527680(float fDelta, int iUnknown);   // change fatigue
-    char m_pad000[0x2CC];
-    Statistic m_kEncumbrance;   // +0x2CC
-};
-
-void MobileActor::ApplyJumpFatigueCost() {
-    float fJumpBase = g_pWorldController->FUN_0040f950(0x3FB);   // fFatigueJumpBase
-    float fEncumbrance = m_kEncumbrance.GetNormalized();
-    float fCost = fJumpBase + g_pWorldController->FUN_0040f950(0x3FC) * fEncumbrance;   // fFatigueJumpMult
-    FUN_00527680(-fCost, 1);
 }
 
 class CriticalSection {
@@ -100,55 +73,3 @@ void MobManager::AddPlayerAsCollider() {
     }
 }
 
-struct MagicSourceInstance {
-    char m_pad00[0xA0];
-    void* m_pSource;                // +0xA0
-    unsigned char m_ucSourceType;   // +0xA4: 1 spell, 2 enchantment, 3 alchemy
-};
-class MagicInstanceController {
-public:
-    MagicSourceInstance* FUN_004553b0(unsigned int uiSerial);   // find by serial number
-};
-class WorldControllerMagic {
-public:
-    char m_pad00[0x70];
-    MagicInstanceController* m_pMagicInstances;   // +0x70
-};
-struct ActiveMagicNode {
-    ActiveMagicNode* m_pNext;   // +0x00
-    ActiveMagicNode* m_pPrev;   // +0x04
-    unsigned int m_uiSerial;    // +0x08
-};
-
-class MobileActorMagic {
-public:
-    bool IsAffectedBySpell(void* pSpell);
-    bool IsAffectedByEnchantment(void* pEnchantment);
-    bool IsAffectedByAlchemy(void* pAlchemy);
-    char m_pad000[0x1C8];
-    ActiveMagicNode* m_pActiveMagic;   // +0x1C8 (list head)
-};
-
-bool MobileActorMagic::IsAffectedBySpell(void* pSpell) {
-    for (ActiveMagicNode* p = m_pActiveMagic->m_pNext; p != m_pActiveMagic; p = p->m_pNext) {
-        MagicSourceInstance* pInstance = ((WorldControllerMagic*)g_pWorldController)->m_pMagicInstances->FUN_004553b0(p->m_uiSerial);
-        if (pInstance && pInstance->m_ucSourceType == 1 && pInstance->m_pSource == pSpell) return true;
-    }
-    return false;
-}
-
-bool MobileActorMagic::IsAffectedByEnchantment(void* pEnchantment) {
-    for (ActiveMagicNode* p = m_pActiveMagic->m_pNext; p != m_pActiveMagic; p = p->m_pNext) {
-        MagicSourceInstance* pInstance = ((WorldControllerMagic*)g_pWorldController)->m_pMagicInstances->FUN_004553b0(p->m_uiSerial);
-        if (pInstance && pInstance->m_ucSourceType == 2 && pInstance->m_pSource == pEnchantment) return true;
-    }
-    return false;
-}
-
-bool MobileActorMagic::IsAffectedByAlchemy(void* pAlchemy) {
-    for (ActiveMagicNode* p = m_pActiveMagic->m_pNext; p != m_pActiveMagic; p = p->m_pNext) {
-        MagicSourceInstance* pInstance = ((WorldControllerMagic*)g_pWorldController)->m_pMagicInstances->FUN_004553b0(p->m_uiSerial);
-        if (pInstance && pInstance->m_ucSourceType == 3 && pInstance->m_pSource == pAlchemy) return true;
-    }
-    return false;
-}

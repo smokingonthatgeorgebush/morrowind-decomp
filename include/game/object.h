@@ -17,6 +17,7 @@ class Faction;
 class Enchantment;
 class Reference;
 class IteratedList;
+class Inventory;
 
 // The type tag at +0x04 is read through a one-line getter that the linker
 // folded with every other "return the first field" function (0x004ee8b0).
@@ -114,6 +115,8 @@ public:
 
     // Bit 3 of the flags: the object's strings belong to someone else.
     bool GetSharedStrings() { return (m_uiObjectFlags >> 3) & 1; }
+
+    Inventory* FUN_004957e0();                      // the inventory (actors and containers)
 
     ObjectTypeTag m_kObjectType;     // +0x04
     unsigned int m_uiObjectFlags;    // +0x08: bit 1 modified, bit 3 shared strings, bit 5 deleted

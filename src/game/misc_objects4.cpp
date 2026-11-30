@@ -1,5 +1,5 @@
-// Body parts, references, the player, projectiles, the thread-safe string
-// buffer, equipment and dialogue lookup.
+// Body parts, references, the thread-safe string buffer, equipment and
+// dialogue lookup.
 #include <windows.h>
 #include <stdlib.h>
 #include <mw/common.h>
@@ -93,102 +93,6 @@ public:
     DWORD m_dwLoadingThreadId;       // +0xB4FC
 };
 extern DataHandler* g_pDataHandler;
-
-class MobilePlayer {
-public:
-    void WakeUp();
-    char m_pad000[0x5B9];
-    bool m_bSleeping;          // +0x5B9
-    bool m_bWaiting;           // +0x5BA
-    bool m_bRestingUnknown;    // +0x5BB
-    char m_pad5BC[0x5EC - 0x5BC];
-    int m_iRestHours;          // +0x5EC
-};
-
-void MobilePlayer::WakeUp() {
-    m_iRestHours = 0;
-    m_bSleeping = false;
-    m_bRestingUnknown = false;
-    m_bWaiting = false;
-    g_pDataHandler->m_pB4EC->FUN_0051e150();
-}
-
-#define MW_VSLOT(n) virtual void V##n();
-struct CollisionData {
-    char m_pad00[0x14];
-    void* m_p14;   // +0x14
-    void* m_p18;   // +0x18
-    char m_pad1C[0x40 - 0x1C];
-};
-class MobileProjectile {
-public:
-    MW_VSLOT(00) MW_VSLOT(01) MW_VSLOT(02) MW_VSLOT(03) MW_VSLOT(04) MW_VSLOT(05) MW_VSLOT(06) MW_VSLOT(07)
-    MW_VSLOT(08) MW_VSLOT(09) MW_VSLOT(10) MW_VSLOT(11) MW_VSLOT(12) MW_VSLOT(13) MW_VSLOT(14) MW_VSLOT(15)
-    MW_VSLOT(16) MW_VSLOT(17) MW_VSLOT(18) MW_VSLOT(19) MW_VSLOT(20) MW_VSLOT(21) MW_VSLOT(22) MW_VSLOT(23)
-    MW_VSLOT(24) MW_VSLOT(25) MW_VSLOT(26) MW_VSLOT(27)
-    virtual void V28(int iUnknown);   // vtable +0x70
-    bool OnTerrainCollision(int iCollision);
-    bool OnWaterCollision(int iCollision);
-    void FUN_00573670(CollisionData* pCollision);
-    char m_pad04[0x18 - 4];
-    CollisionData* m_pCollisions;   // +0x18
-    char m_pad1C[0x88 - 0x1C];
-    bool m_bExpire;                 // +0x88
-};
-
-bool MobileProjectile::OnTerrainCollision(int iCollision) {
-    FUN_00573670(&m_pCollisions[iCollision]);
-    V28(0);
-    m_bExpire = true;
-    return true;
-}
-
-bool MobileProjectile::OnWaterCollision(int iCollision) {
-    CollisionData* pCollision = &m_pCollisions[iCollision];
-    FUN_00573670(pCollision);
-    g_pDataHandler->m_pB4EC->FUN_0051c1e0(pCollision->m_p14, pCollision->m_p18, 1.0f, 1.0f, 0);
-    V28(0);
-    m_bExpire = true;
-    return true;
-}
-
-class ItemStack {
-public:
-    int m_iCount;   // +0x00
-};
-class Inventory {
-public:
-    ItemStack* FUN_0049a6c0(void* pObject);   // find the stack of an object
-};
-class ActorObject {
-public:
-    char m_pad00[0x3C];
-    Inventory m_kInventory;   // +0x3C
-};
-class ReferenceWithBase {
-public:
-    char m_pad00[0x28];
-    ActorObject* m_pBaseObject;   // +0x28
-};
-extern void* DAT_00791c60;   // the gold object
-
-class MobileActor {
-public:
-    int GetGoldHeld();
-    char m_pad00[0x14];
-    ReferenceWithBase* m_pReference;   // +0x14
-};
-
-// NOT MATCHING YET (0x0052b450): the original keeps the 0 result in esi.
-int MobileActor::GetGoldHeld() {
-    int iGold = 0;
-    Inventory* pInventory = &m_pReference->m_pBaseObject->m_kInventory;
-    if (pInventory) {
-        ItemStack* pStack = pInventory->FUN_0049a6c0(DAT_00791c60);
-        if (pStack) return abs(pStack->m_iCount);
-    }
-    return iGold;
-}
 
 class ThreadSafeStringBuffer {
 public:

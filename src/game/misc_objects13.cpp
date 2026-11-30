@@ -1,5 +1,4 @@
-// Mouse buttons, game files, statics, constant-effect enchantments and
-// active effects.
+// Mouse buttons, game files, statics and active effects.
 #include <windows.h>
 #include <string.h>
 #include <mw/common.h>
@@ -98,73 +97,6 @@ Static::Static() {
 
 Static::~Static() {
     FUN_0047b410(&m_pcModel, 0);
-}
-
-#define MW_VSLOT(n) virtual void V##n();
-#define MW_VSLOT8(a) MW_VSLOT(a##0) MW_VSLOT(a##1) MW_VSLOT(a##2) MW_VSLOT(a##3) MW_VSLOT(a##4) MW_VSLOT(a##5) MW_VSLOT(a##6) MW_VSLOT(a##7)
-struct Enchantment {
-    char m_pad00[0x2C];
-    unsigned char m_ucCastType;   // +0x2C: 3 = constant effect
-};
-class ItemObject {
-public:
-    MW_VSLOT8(0) MW_VSLOT8(1) MW_VSLOT8(2) MW_VSLOT8(3) MW_VSLOT8(4) MW_VSLOT8(5)
-    MW_VSLOT(60) MW_VSLOT(61) MW_VSLOT(62) MW_VSLOT(63)
-    virtual Enchantment* GetEnchantment();   // vtable +0xD0
-};
-struct EquipmentStack {
-    ItemObject* m_pObject;   // +0x00
-    void* m_pItemData;       // +0x04
-};
-class ListNode {
-public:
-    char m_pad00[8];
-    EquipmentStack* m_pData;   // +0x08
-};
-class StlList {
-public:
-    ListNode* FUN_0047e710();   // first
-    ListNode* FUN_0047e720();   // next
-};
-class ActorObject {
-public:
-    char m_pad00[0x58];
-    StlList m_kEquipment;   // +0x58
-};
-class Reference {
-public:
-    char m_pad00[0x28];
-    ActorObject* m_pBaseObject;   // +0x28
-};
-class MagicInstanceController {
-public:
-    void FUN_00454df0(void* pItemData);   // retire the item's constant effect
-};
-class WorldController {
-public:
-    char m_pad00[0x70];
-    MagicInstanceController* m_pMagicInstances;   // +0x70
-};
-extern WorldController* g_pWorldController;
-
-class MobileActor {
-public:
-    void RemoveEquippedConstantEffectEnchs();
-    char m_pad00[0x14];
-    Reference* m_pReference;   // +0x14
-};
-
-void MobileActor::RemoveEquippedConstantEffectEnchs() {
-    if (m_pReference && m_pReference->m_pBaseObject) {
-        StlList* pList = &m_pReference->m_pBaseObject->m_kEquipment;
-        for (ListNode* p = pList->FUN_0047e710(); p; p = pList->FUN_0047e720()) {
-            EquipmentStack* pStack = p->m_pData;
-            if (pStack) {
-                Enchantment* pEnchantment = pStack->m_pObject->GetEnchantment();
-                if (pEnchantment && pEnchantment->m_ucCastType == 3) g_pWorldController->m_pMagicInstances->FUN_00454df0(pStack->m_pItemData);
-            }
-        }
-    }
 }
 
 struct ActiveEffectNode {

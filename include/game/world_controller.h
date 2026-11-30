@@ -24,8 +24,14 @@ class NiNode;
 
 // Game setting (GMST) indices used by the decompiled code.
 enum GameSetting {
+    GMST_fBaseRunMultiplier = 0x3BE,
+    GMST_fAthleticsRunBonus = 0x3BF,
+    GMST_fSwimRunBase = 0x3C8,
+    GMST_fSwimRunAthleticsMult = 0x3CA,
     GMST_fFatigueBase = 0x3EE,
-    GMST_fFatigueMult = 0x3EF
+    GMST_fFatigueMult = 0x3EF,
+    GMST_fFatigueJumpBase = 0x3FB,
+    GMST_fFatigueJumpMult = 0x3FC
 };
 
 struct GlobalVariable {

@@ -1,6 +1,81 @@
-// TES3::MobileActor.
+// TES3::MobileActor: an actor's simulated state (movement, fatigue, the
+// readied weapon and spell, the magic effects on it).
+#include <stdlib.h>
+#include <string.h>
+#include <game/cell.h>
+#include <game/data_handler.h>
+#include <game/magic_instance.h>
 #include <game/mobile.h>
+#include <game/reference.h>
+#include <game/skill.h>
+#include <game/water_controller.h>
+#include <game/spell_list.h>
+#include <game/weapon.h>
 #include <game/world_controller.h>
+
+extern BaseObject* DAT_00791c60;   // the gold object (Gold_001)
+extern int DAT_0078b0a8[];         // per animation group: 2 = a creature attack
+
+// Active in the simulation, and its reference not disabled.
+bool MobileActor::IsActive() {
+    bool bActive = (m_uiActorFlags >> 2) & 1;
+    if (bActive && m_pReference) {
+        bool bDisabled = (m_pReference->m_uiObjectFlags >> 11) & 1;
+        if (bDisabled) bActive = false;
+    }
+    return bActive;
+}
+
+// The player falls back on the current cell.
+Cell* MobileActor::GetCell() {
+    ReferenceList* pList = m_pReference->FUN_004f0fb0();
+    Cell* pCell = 0;
+    if (pList) pCell = pList->m_pCell;
+    if (!pCell && this == g_pWorldController->GetMobilePlayer()) return g_pDataHandler->FUN_0048e350();
+    return pCell;
+}
+
+// NOT MATCHING YET (0x00526f30): right code, but the original places the
+// early "return 0.0f" block straight after the checks.
+float MobileActor::GetBootsWeight() {
+    float fWeight = 0.0f;
+    if (m_pReference == NULL || m_pReference->m_pBaseObject == NULL) return 0.0f;
+    EquipmentStack* pStack = ((Actor*)m_pReference->m_pBaseObject)->GetEquippedClothingBySlot(CLOTHING_SLOT_SHOES);
+    if (pStack) fWeight = pStack->m_pObject->GetWeight();
+    return fWeight;
+}
+
+float MobileActor::CalculateRunSpeed() {
+    float fWalkSpeed = CalculateWalkSpeed();
+    float fAthletics = GetSkillValue(SKILL_ATHLETICS);
+    float fBonus = g_pWorldController->GetFloatGameSetting(GMST_fAthleticsRunBonus) * fAthletics * 0.01f;
+    return (g_pWorldController->GetFloatGameSetting(GMST_fBaseRunMultiplier) + fBonus) * fWalkSpeed;
+}
+
+float MobileActor::CalculateSwimSpeed() {
+    float fWalk = CalculateWalkSpeed();
+    float fSpeed = fWalk * (m_aiEffectAttributes[EFFECT_ATTRIBUTE_SWIFT_SWIM] * 0.01f + 1.0f);
+    float fAthletics = GetSkillValue(SKILL_ATHLETICS);
+    float fBonus = g_pWorldController->GetFloatGameSetting(GMST_fSwimRunAthleticsMult) * fAthletics * 0.01f;
+    return (g_pWorldController->GetFloatGameSetting(GMST_fSwimRunBase) + fBonus) * fSpeed;
+}
+
+bool MobileActor::IsKnockedDown() {
+    if (m_kActionData.m_ucAnimStateAttack == 14) return true;
+    if (m_kActionData.m_ucAnimStateAttack == 1 && m_kActionData.m_ucAnimGroupCurrentAction == 0x22) return true;
+    return false;
+}
+
+bool MobileActor::IsKnockedOut() {
+    if (m_kActionData.m_ucAnimStateAttack == 15) return true;
+    if (m_kActionData.m_ucAnimStateAttack == 1 && m_kActionData.m_ucAnimGroupCurrentAction == 0x23) return true;
+    return false;
+}
+
+bool MobileActor::IsNotKnockedDownOrOut() {
+    if (m_kFatigue.GetCurrent() < 0.0f || IsKnockedDown() || IsKnockedOut()) return false;
+    return true;
+}
 
 float MobileActor::GetFatigueTerm() {
     float fMax = g_pWorldController->GetFloatGameSetting(GMST_fFatigueBase);
@@ -8,4 +83,149 @@ float MobileActor::GetFatigueTerm() {
     float fTerm = fMax - g_pWorldController->GetFloatGameSetting(GMST_fFatigueMult) * fFraction;
     if (fTerm < 0.0f) fTerm = 0.0f;
     return fTerm;
+}
+
+void MobileActor::ApplyJumpFatigueCost() {
+    float fJumpBase = g_pWorldController->GetFloatGameSetting(GMST_fFatigueJumpBase);
+    float fEncumbrance = m_kEncumbrance.GetNormalized();
+    float fCost = fJumpBase + g_pWorldController->GetFloatGameSetting(GMST_fFatigueJumpMult) * fEncumbrance;
+    FUN_00527680(-fCost, 1);
+}
+
+void MobileActor::UnreadyWeapon() {
+    if (m_kActionData.m_pNockedProjectile) {
+        delete m_kActionData.m_pNockedProjectile;
+        m_kActionData.m_pNockedProjectile = 0;
+    }
+    m_uiActorFlags &= ~MOBILE_FLAG_WEAPON_DRAWN;
+    if (m_pReference && !g_pDataHandler->m_pNonDynamicData->m_bIsSavingOrLoading) m_pReference->FUN_004e9080(1);
+}
+
+bool MobileActor::IsWeaponAnimNotCreatureAttack() { return DAT_0078b0a8[GetReadiedWeaponAnimationGroup()] != 2 ? true : false; }
+
+// NOT MATCHING YET (0x00529540): the first, inlined GetCell is only tested,
+// without keeping the cell in a register as ours does.
+bool MobileActor::GetBasePositionIsUnderwater() {
+    if (GetCell()) {
+        Cell* pCell = GetCell();
+        if ((pCell->m_uiCellFlags & 2) && FUN_0051d760() > m_pReference->m_afPosition[2]) return true;
+    }
+    return false;
+}
+
+// The combo's own type is ignored: it is worked out from the object.
+void MobileActor::SetCurrentMagicFromSourceCombo(MagicSourceCombo kSource) {
+    if (!kSource.m_pGeneric) {
+        memset(&m_kCurrentSpell, 0, sizeof(m_kCurrentSpell));
+        return;
+    }
+    switch (kSource.m_pGeneric->m_kObjectType.Get()) {
+    case 0x4C455053:   // SPEL
+        m_kCurrentSpell.Set(kSource.m_pGeneric, MAGIC_SOURCE_SPELL);
+        break;
+    case 0x48434E45:   // ENCH
+        m_kCurrentSpell.Set(kSource.m_pGeneric, MAGIC_SOURCE_ENCHANTMENT);
+        break;
+    case 0x48434C41:   // ALCH
+        m_kCurrentSpell.Set(kSource.m_pGeneric, MAGIC_SOURCE_ALCHEMY);
+        break;
+    }
+}
+
+void MobileActor::SetCurrentMagicFromSpell(Spell* pSpell) {
+    if (!pSpell) {
+        memset(&m_kCurrentSpell, 0, sizeof(m_kCurrentSpell));
+        return;
+    }
+    m_kCurrentSpell.m_ucSourceType = MAGIC_SOURCE_SPELL;
+    m_kCurrentSpell.m_pSpell = pSpell;
+}
+
+IteratedList* MobileActor::GetCombatSpellList() {
+    SpellList* pList = GetSpellList();
+    if (pList) return &pList->m_kList;
+    return 0;
+}
+
+// NOT MATCHING YET (0x0052b450): the original keeps the 0 result in esi.
+int MobileActor::GetGoldHeld() {
+    int iGold = 0;
+    Inventory* pInventory = &((Actor*)m_pReference->m_pBaseObject)->m_kInventory;
+    if (pInventory) {
+        ItemStack* pStack = pInventory->FindItemStack(DAT_00791c60);
+        if (pStack) return abs(pStack->m_iCount);
+    }
+    return iGold;
+}
+
+void MobileActor::RetireMagic() { g_pWorldController->m_pMagicInstanceController->FUN_00454f90(m_pReference); }
+
+void MobileActor::RemoveEquippedConstantEffectEnchs() {
+    if (m_pReference && m_pReference->m_pBaseObject) {
+        IteratedList* pList = &((Actor*)m_pReference->m_pBaseObject)->m_kEquipment;
+        for (IteratedList::Node* p = pList->GetFirst(); p; p = pList->GetNext()) {
+            EquipmentStack* pStack = (EquipmentStack*)p->m_pData;
+            if (pStack) {
+                Enchantment* pEnchantment = pStack->m_pObject->GetEnchantment();
+                if (pEnchantment && pEnchantment->m_ucCastType == ENCHANTMENT_CAST_CONSTANT) {
+                    g_pWorldController->m_pMagicInstanceController->FUN_00454df0(pStack->m_pItemData);
+                }
+            }
+        }
+    }
+}
+
+bool MobileActor::IsAffectedBySpell(Spell* pSpell) {
+    for (ActiveMagicEffectNode* p = m_kActiveMagicEffects.m_pHead->m_pNext; p != m_kActiveMagicEffects.m_pHead; p = p->m_pNext) {
+        MagicSourceInstance* pInstance = g_pWorldController->m_pMagicInstanceController->GetInstanceFromSerial(p->m_kData.m_uiMagicInstanceSerial);
+        if (pInstance && pInstance->m_kSourceCombo.m_ucSourceType == MAGIC_SOURCE_SPELL && pInstance->m_kSourceCombo.m_pSpell == pSpell) return true;
+    }
+    return false;
+}
+
+bool MobileActor::IsAffectedByEnchantment(Enchantment* pEnchantment) {
+    for (ActiveMagicEffectNode* p = m_kActiveMagicEffects.m_pHead->m_pNext; p != m_kActiveMagicEffects.m_pHead; p = p->m_pNext) {
+        MagicSourceInstance* pInstance = g_pWorldController->m_pMagicInstanceController->GetInstanceFromSerial(p->m_kData.m_uiMagicInstanceSerial);
+        if (pInstance && pInstance->m_kSourceCombo.m_ucSourceType == MAGIC_SOURCE_ENCHANTMENT && pInstance->m_kSourceCombo.m_pEnchantment == pEnchantment) return true;
+    }
+    return false;
+}
+
+bool MobileActor::IsAffectedByAlchemy(Alchemy* pAlchemy) {
+    for (ActiveMagicEffectNode* p = m_kActiveMagicEffects.m_pHead->m_pNext; p != m_kActiveMagicEffects.m_pHead; p = p->m_pNext) {
+        MagicSourceInstance* pInstance = g_pWorldController->m_pMagicInstanceController->GetInstanceFromSerial(p->m_kData.m_uiMagicInstanceSerial);
+        if (pInstance && pInstance->m_kSourceCombo.m_ucSourceType == MAGIC_SOURCE_ALCHEMY && pInstance->m_kSourceCombo.m_pAlchemy == pAlchemy) return true;
+    }
+    return false;
+}
+
+// Corprus (effect 0x84), or a blight or common disease spell.
+bool MobileActor::IsDiseased() {
+    bool bDiseased = false;
+    ActiveMagicEffectNode* p = m_kActiveMagicEffects.m_pHead->m_pNext;
+    if (p != m_kActiveMagicEffects.m_pHead) {
+        for (;;) {
+            if (p->m_kData.m_sMagicEffectID == 0x84) bDiseased = true;
+            MagicSourceInstance* pInstance = g_pWorldController->m_pMagicInstanceController->GetInstanceFromSerial(p->m_kData.m_uiMagicInstanceSerial);
+            if (pInstance && pInstance->m_kSourceCombo.m_ucSourceType == MAGIC_SOURCE_SPELL &&
+                pInstance->m_kSourceCombo.m_pSpell->m_cCastType >= SPELL_CAST_BLIGHT &&
+                pInstance->m_kSourceCombo.m_pSpell->m_cCastType <= SPELL_CAST_DISEASE) return true;
+            if (bDiseased) break;
+            p = p->m_pNext;
+            if (p == m_kActiveMagicEffects.m_pHead) break;
+        }
+    }
+    return bDiseased;
+}
+
+float MobileActor::GetWeaponSpeed() {
+    if (m_pReadiedWeapon) return ((Weapon*)m_pReadiedWeapon->m_pObject)->m_fSpeed;
+    return 1.0f;
+}
+
+int MobileActor::IsAttackingOrCasting() {
+    int iState = m_kActionData.m_ucAnimStateAttack;
+    if (iState == 2 || iState == 3 || iState == 4 || iState == 5 || iState == 6 || iState == 7 || iState == 10 ||
+        iState == 11 || iState == 16) return 1;
+    return 0;
 }

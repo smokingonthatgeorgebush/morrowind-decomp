@@ -68,17 +68,7 @@ public:
 #define NI_PI 3.1415926535897932f
 #define NI_HALF_PI (0.5f * NI_PI)
 
-// NetImmerse's NiPoint3 (only what this file needs).
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& kPt) {
-        x = kPt.x;
-        y = kPt.y;
-        z = kPt.z;
-        return *this;
-    }
-};
+#include <ni/NiPoint3.h>
 
 // A loaded sound: its DirectSound buffer, optional 3D interface and data.
 struct SoundBuffer {

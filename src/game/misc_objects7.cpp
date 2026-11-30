@@ -1,5 +1,4 @@
-// Spells, mobile actor cells/equipment/states, the random seed, base
-// animation files and kill counts.
+// Spells, the random seed, base animation files and kill counts.
 #include <stdlib.h>
 #include <time.h>
 #include <mw/common.h>
@@ -48,12 +47,6 @@ int Spell::GetLeastProficientSchool(MobileActor* pActor) {
     return -1;
 }
 
-class WorldController {
-public:
-    void* GetMobilePlayer();
-};
-extern WorldController* g_pWorldController;
-
 struct CellData {
     char m_pad00[0xC];
     Cell* m_pCell;   // +0x0C
@@ -82,7 +75,6 @@ public:
     char m_pad2C[0x38 - 0x2C];
     float m_afPosition[3];        // +0x38
 };
-float FUN_0051d760();   // the water level
 
 class MobileActor {
 public:
@@ -95,41 +87,6 @@ public:
     char m_pad018[0xDD - 0x18];
     unsigned char m_ucAnimState;   // +0xDD
 };
-
-Cell* MobileActor::GetCell() {
-    CellData* pData = m_pReference->FUN_004f0fb0();
-    Cell* pCell = 0;
-    if (pData) pCell = pData->m_pCell;
-    if (!pCell && this == g_pWorldController->GetMobilePlayer()) return g_pDataHandler->FUN_0048e350();
-    return pCell;
-}
-
-// NOT MATCHING YET (0x00529540): the first, inlined GetCell is only tested,
-// without keeping the cell in a register as ours does.
-bool MobileActor::GetBasePositionIsUnderwater() {
-    if (GetCell()) {
-        Cell* pCell = GetCell();
-        if ((pCell->m_ucFlags & 2) && FUN_0051d760() > m_pReference->m_afPosition[2]) return true;
-    }
-    return false;
-}
-
-// NOT MATCHING YET (0x00526f30): right code, but the original places the
-// early "return 0.0f" block straight after the checks.
-float MobileActor::GetBootsWeight() {
-    float fWeight = 0.0f;
-    if (m_pReference == NULL || m_pReference->m_pBaseObject == NULL) return 0.0f;
-    EquipmentStack* pStack = m_pReference->m_pBaseObject->FUN_00496e00(1);
-    if (pStack) fWeight = pStack->m_pObject->GetWeight();
-    return fWeight;
-}
-
-int MobileActor::IsAttackingOrCasting() {
-    int iState = m_ucAnimState;
-    if (iState == 2 || iState == 3 || iState == 4 || iState == 5 || iState == 6 || iState == 7 || iState == 10 ||
-        iState == 11 || iState == 16) return 1;
-    return 0;
-}
 
 extern bool DAT_00789cac;   // no seed set yet
 

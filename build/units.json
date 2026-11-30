@@ -15,6 +15,16 @@
   },
   "units": [
     {
+      "source": "src/game/actor_animation_controller.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00542130",
+          "name": "?GetOpacity@ActorAnimationController@@QAEMXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ai_planner.cpp",
       "module": "game",
       "functions": [
@@ -188,211 +198,211 @@
         },
         {
           "address": "0x00403c90",
-          "name": "_$E111"
+          "name": "_$E112"
         },
         {
           "address": "0x00403cb0",
-          "name": "_$E114"
+          "name": "_$E115"
         },
         {
           "address": "0x00403cd0",
-          "name": "_$E117"
+          "name": "_$E118"
         },
         {
           "address": "0x00403cf0",
-          "name": "_$E120"
+          "name": "_$E121"
         },
         {
           "address": "0x00403d10",
-          "name": "_$E123"
+          "name": "_$E124"
         },
         {
           "address": "0x00403d30",
-          "name": "_$E126"
+          "name": "_$E127"
         },
         {
           "address": "0x00403d50",
-          "name": "_$E129"
+          "name": "_$E130"
         },
         {
           "address": "0x00403d70",
-          "name": "_$E132"
+          "name": "_$E133"
         },
         {
           "address": "0x00403d90",
-          "name": "_$E135"
+          "name": "_$E136"
         },
         {
           "address": "0x00403db0",
-          "name": "_$E138"
+          "name": "_$E139"
         },
         {
           "address": "0x00403dd0",
-          "name": "_$E141"
+          "name": "_$E142"
         },
         {
           "address": "0x00403df0",
-          "name": "_$E144"
+          "name": "_$E145"
         },
         {
           "address": "0x00403e10",
-          "name": "_$E147"
+          "name": "_$E148"
         },
         {
           "address": "0x00403e30",
-          "name": "_$E150"
+          "name": "_$E151"
         },
         {
           "address": "0x00403e50",
-          "name": "_$E153"
+          "name": "_$E154"
         },
         {
           "address": "0x00403e70",
-          "name": "_$E156"
+          "name": "_$E157"
         },
         {
           "address": "0x00403e90",
-          "name": "_$E159"
+          "name": "_$E160"
         },
         {
           "address": "0x00403eb0",
-          "name": "_$E162"
+          "name": "_$E163"
         },
         {
           "address": "0x00403ed0",
-          "name": "_$E165"
+          "name": "_$E166"
         },
         {
           "address": "0x00403ef0",
-          "name": "_$E168"
+          "name": "_$E169"
         },
         {
           "address": "0x00403f10",
-          "name": "_$E171"
+          "name": "_$E172"
         },
         {
           "address": "0x00403f30",
-          "name": "_$E174"
+          "name": "_$E175"
         },
         {
           "address": "0x00403f50",
-          "name": "_$E177"
+          "name": "_$E178"
         },
         {
           "address": "0x00403f70",
-          "name": "_$E180"
+          "name": "_$E181"
         },
         {
           "address": "0x00403f90",
-          "name": "_$E183"
+          "name": "_$E184"
         },
         {
           "address": "0x00403fb0",
-          "name": "_$E186"
+          "name": "_$E187"
         },
         {
           "address": "0x00403fd0",
-          "name": "_$E189"
+          "name": "_$E190"
         },
         {
           "address": "0x00403ff0",
-          "name": "_$E192"
+          "name": "_$E193"
         },
         {
           "address": "0x00404010",
-          "name": "_$E195"
+          "name": "_$E196"
         },
         {
           "address": "0x00404030",
-          "name": "_$E198"
+          "name": "_$E199"
         },
         {
           "address": "0x00404050",
-          "name": "_$E201"
+          "name": "_$E202"
         },
         {
           "address": "0x00404070",
-          "name": "_$E204"
+          "name": "_$E205"
         },
         {
           "address": "0x00404090",
-          "name": "_$E207"
+          "name": "_$E208"
         },
         {
           "address": "0x004040b0",
-          "name": "_$E210"
+          "name": "_$E211"
         },
         {
           "address": "0x004040d0",
-          "name": "_$E213"
+          "name": "_$E214"
         },
         {
           "address": "0x004040f0",
-          "name": "_$E216"
+          "name": "_$E217"
         },
         {
           "address": "0x00404110",
-          "name": "_$E219"
+          "name": "_$E220"
         },
         {
           "address": "0x00404130",
-          "name": "_$E222"
+          "name": "_$E223"
         },
         {
           "address": "0x00404150",
-          "name": "_$E225"
+          "name": "_$E226"
         },
         {
           "address": "0x00404170",
-          "name": "_$E228"
+          "name": "_$E229"
         },
         {
           "address": "0x00404190",
-          "name": "_$E231"
+          "name": "_$E232"
         },
         {
           "address": "0x004041b0",
-          "name": "_$E234"
+          "name": "_$E235"
         },
         {
           "address": "0x004041d0",
-          "name": "_$E237"
+          "name": "_$E238"
         },
         {
           "address": "0x004041f0",
-          "name": "_$E240"
+          "name": "_$E241"
         },
         {
           "address": "0x00404210",
-          "name": "_$E243"
+          "name": "_$E244"
         },
         {
           "address": "0x00404230",
-          "name": "_$E246"
+          "name": "_$E247"
         },
         {
           "address": "0x00404250",
-          "name": "_$E249"
+          "name": "_$E250"
         },
         {
           "address": "0x00404270",
-          "name": "_$E252"
+          "name": "_$E253"
         },
         {
           "address": "0x00404290",
-          "name": "_$E255"
+          "name": "_$E256"
         },
         {
           "address": "0x004042b0",
-          "name": "_$E258"
+          "name": "_$E259"
         },
         {
           "address": "0x004042d0",
-          "name": "_$E261"
+          "name": "_$E262"
         },
         {
           "address": "0x004042f0",
-          "name": "_$E264"
+          "name": "_$E265"
         }
       ],
       "data": {
@@ -461,7 +471,7 @@
         },
         {
           "address": "0x00401cc0",
-          "name": "_$E111"
+          "name": "_$E112"
         }
       ],
       "data": {
@@ -1165,22 +1175,6 @@
         {
           "address": "0x00409210",
           "name": "??1Fader@@QAE@XZ"
-        },
-        {
-          "address": "0x00527a60",
-          "name": "?ApplyJumpFatigueCost@MobileActor@@QAEXXZ"
-        },
-        {
-          "address": "0x0052d0e0",
-          "name": "?IsAffectedBySpell@MobileActorMagic@@QAE_NPAX@Z"
-        },
-        {
-          "address": "0x0052d140",
-          "name": "?IsAffectedByEnchantment@MobileActorMagic@@QAE_NPAX@Z"
-        },
-        {
-          "address": "0x0052d1a0",
-          "name": "?IsAffectedByAlchemy@MobileActorMagic@@QAE_NPAX@Z"
         }
       ]
     },
@@ -1205,10 +1199,6 @@
           "name": "?GetGameFile@NonDynamicData@@QAEPAVTES3File@@PBD@Z"
         },
         {
-          "address": "0x0052d010",
-          "name": "?RemoveEquippedConstantEffectEnchs@MobileActor@@QAEXXZ"
-        },
-        {
           "address": "0x0055c9d0",
           "name": "?RemoveBySerial@MACTActiveEffects@@QAE_NIE@Z"
         }
@@ -1229,14 +1219,6 @@
         {
           "address": "0x004553b0",
           "name": "?GetInstanceFromSerial@MagicInstanceController@@QAEPAUMagicSourceInstance@@I@Z"
-        },
-        {
-          "address": "0x00527050",
-          "name": "?CalculateRunSpeed@MobileActor@@QAEMXZ"
-        },
-        {
-          "address": "0x005270b0",
-          "name": "?CalculateSwimSpeed@MobileActor@@QAEMXZ"
         }
       ]
     },
@@ -1251,14 +1233,6 @@
         {
           "address": "0x004ad650",
           "name": "?GetHighestJoinedReaction@Faction@@QAEHPAPAV1@@Z"
-        },
-        {
-          "address": "0x0054db80",
-          "name": "?IsDiseased@MobileActor@@QAE_NXZ"
-        },
-        {
-          "address": "0x00562490",
-          "name": "?SetLightEffectFalloff@MobileObject@@QAEXI@Z"
         }
       ]
     },
@@ -1389,10 +1363,6 @@
           "name": "?GetActionReference@Reference@@QAEPAXXZ"
         },
         {
-          "address": "0x0050f5f0",
-          "name": "?IsActive@MobileActor@@QAE_NXZ"
-        },
-        {
           "address": "0x005109f0",
           "name": "?Release@Sound@@QAEXH@Z"
         },
@@ -1513,26 +1483,6 @@
         {
           "address": "0x004efeb0",
           "name": "?GetStolenFlag@PhysicalObject@@QAE_NPAX@Z"
-        },
-        {
-          "address": "0x00527580",
-          "name": "?IsNotKnockedDownOrOut@MobileActor@@QAE_NXZ"
-        },
-        {
-          "address": "0x005275d0",
-          "name": "?IsKnockedDown@MobileActor@@QAE_NXZ"
-        },
-        {
-          "address": "0x005275f0",
-          "name": "?IsKnockedOut@MobileActor@@QAE_NXZ"
-        },
-        {
-          "address": "0x0052b220",
-          "name": "?SetCurrentMagicFromSourceCombo@MobileActor@@QAEXPAVMagicSource@@PAX@Z"
-        },
-        {
-          "address": "0x0052b390",
-          "name": "?SetCurrentMagicFromSpell@MobileActor@@QAEXPAX@Z"
         }
       ]
     },
@@ -1563,18 +1513,6 @@
         {
           "address": "0x004eba00",
           "name": "?DetachDynamicLightFromAffectedNodes@Reference@@QAEXXZ"
-        },
-        {
-          "address": "0x0056bbb0",
-          "name": "?WakeUp@MobilePlayer@@QAEXXZ"
-        },
-        {
-          "address": "0x00573790",
-          "name": "?OnWaterCollision@MobileProjectile@@QAE_NH@Z"
-        },
-        {
-          "address": "0x005737f0",
-          "name": "?OnTerrainCollision@MobileProjectile@@QAE_NH@Z"
         }
       ]
     },
@@ -1607,10 +1545,6 @@
           "name": "?DeleteObject@NonDynamicData@@QAEXPAVObject@@@Z"
         },
         {
-          "address": "0x00573820",
-          "name": "?OnObjectCollision@MobileProjectile@@QAE_NH_N@Z"
-        },
-        {
           "address": "0x00633e80",
           "name": "?FindTile@InventoryData@@QAEPAVInventoryTile@@PAX@Z"
         }
@@ -1631,14 +1565,6 @@
         {
           "address": "0x004c2720",
           "name": "?GetBaseAnimationFile@NonDynamicData@@QAEPBDHH@Z"
-        },
-        {
-          "address": "0x00521630",
-          "name": "?GetCell@MobileActor@@QAEPAVCell@@XZ"
-        },
-        {
-          "address": "0x005567d0",
-          "name": "?IsAttackingOrCasting@MobileActor@@QAEHXZ"
         },
         {
           "address": "0x0055d7d0",
@@ -1685,14 +1611,6 @@
         {
           "address": "0x004f19f0",
           "name": "?InsertAfter@ReferenceList@@QAEXPAVListedReference@@0@Z"
-        },
-        {
-          "address": "0x00528000",
-          "name": "?UnreadyWeapon@MobileActor@@QAEXXZ"
-        },
-        {
-          "address": "0x0056a5d0",
-          "name": "?ExerciseSkill@MobilePlayer@@QAEXHM@Z"
         },
         {
           "address": "0x00633e40",
@@ -1755,8 +1673,92 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0050f5f0",
+          "name": "?IsActive@MobileActor@@QAE_NXZ"
+        },
+        {
+          "address": "0x00521630",
+          "name": "?GetCell@MobileActor@@QAEPAVCell@@XZ"
+        },
+        {
+          "address": "0x00527050",
+          "name": "?CalculateRunSpeed@MobileActor@@QAEMXZ"
+        },
+        {
+          "address": "0x005270b0",
+          "name": "?CalculateSwimSpeed@MobileActor@@QAEMXZ"
+        },
+        {
+          "address": "0x00527580",
+          "name": "?IsNotKnockedDownOrOut@MobileActor@@QAE_NXZ"
+        },
+        {
+          "address": "0x005275d0",
+          "name": "?IsKnockedDown@MobileActor@@QAE_NXZ"
+        },
+        {
+          "address": "0x005275f0",
+          "name": "?IsKnockedOut@MobileActor@@QAE_NXZ"
+        },
+        {
           "address": "0x00527610",
           "name": "?GetFatigueTerm@MobileActor@@QAEMXZ"
+        },
+        {
+          "address": "0x00527a60",
+          "name": "?ApplyJumpFatigueCost@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x00528000",
+          "name": "?UnreadyWeapon@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x00528050",
+          "name": "?IsWeaponAnimNotCreatureAttack@MobileActor@@QAE_NXZ"
+        },
+        {
+          "address": "0x0052b220",
+          "name": "?SetCurrentMagicFromSourceCombo@MobileActor@@QAEXUMagicSourceCombo@@@Z"
+        },
+        {
+          "address": "0x0052b390",
+          "name": "?SetCurrentMagicFromSpell@MobileActor@@QAEXPAVSpell@@@Z"
+        },
+        {
+          "address": "0x0052b3c0",
+          "name": "?GetCombatSpellList@MobileActor@@QAEPAVIteratedList@@XZ"
+        },
+        {
+          "address": "0x0052c990",
+          "name": "?RetireMagic@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x0052d010",
+          "name": "?RemoveEquippedConstantEffectEnchs@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x0052d0e0",
+          "name": "?IsAffectedBySpell@MobileActor@@QAE_NPAVSpell@@@Z"
+        },
+        {
+          "address": "0x0052d140",
+          "name": "?IsAffectedByEnchantment@MobileActor@@QAE_NPAVEnchantment@@@Z"
+        },
+        {
+          "address": "0x0052d1a0",
+          "name": "?IsAffectedByAlchemy@MobileActor@@QAE_NPAVAlchemy@@@Z"
+        },
+        {
+          "address": "0x0054db80",
+          "name": "?IsDiseased@MobileActor@@QAE_NXZ"
+        },
+        {
+          "address": "0x00556580",
+          "name": "?GetWeaponSpeed@MobileActor@@QAEMXZ"
+        },
+        {
+          "address": "0x005567d0",
+          "name": "?IsAttackingOrCasting@MobileActor@@QAEHXZ"
         }
       ]
     },
@@ -1769,40 +1771,24 @@
           "name": "?GetInventory@MobileObject@@QAEPAVInventory@@XZ"
         },
         {
-          "address": "0x00528050",
-          "name": "?IsWeaponAnimNotCreatureAttack@MobileActor@@QAE_NXZ"
-        },
-        {
-          "address": "0x0052b3c0",
-          "name": "?GetCombatSpellList@MobileActor@@QAEPAXXZ"
-        },
-        {
-          "address": "0x0052c990",
-          "name": "?RetireMagic@MobileObject@@QAEXXZ"
-        },
-        {
-          "address": "0x00542130",
-          "name": "?GetOpacity@ActorAnimationController@@QAEMXZ"
-        },
-        {
-          "address": "0x00556580",
-          "name": "?GetWeaponSpeed@MobileActor@@QAEMXZ"
-        },
-        {
           "address": "0x005615a0",
-          "name": "?OnActorCollision@MobileObject@@QAEXH@Z"
+          "name": "?OnActorCollision@MobileObject@@UAEXH@Z"
         },
         {
           "address": "0x005615c0",
-          "name": "?OnObjectCollision@MobileObject@@QAE_NHH@Z"
+          "name": "?OnObjectCollision@MobileObject@@UAE_NH_N@Z"
         },
         {
           "address": "0x005615e0",
-          "name": "?OnTerrainCollision@MobileObject@@QAE_NH@Z"
+          "name": "?OnTerrainCollision@MobileObject@@UAE_NH@Z"
         },
         {
           "address": "0x00561600",
-          "name": "?OnActivatorCollision@MobileObject@@QAEHH@Z"
+          "name": "?OnActivatorCollision@MobileObject@@UAE_NH@Z"
+        },
+        {
+          "address": "0x00562490",
+          "name": "?SetLightEffectFalloff@MobileObject@@QAEXI@Z"
         }
       ]
     },
@@ -1829,6 +1815,32 @@
         {
           "address": "0x005688f0",
           "name": "?ModBounty@MobilePlayer@@QAEXH@Z"
+        },
+        {
+          "address": "0x0056a5d0",
+          "name": "?ExerciseSkill@MobilePlayer@@QAEXHM@Z"
+        },
+        {
+          "address": "0x0056bbb0",
+          "name": "?WakeUp@MobilePlayer@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_projectile.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00573790",
+          "name": "?OnWaterCollision@MobileProjectile@@UAE_NH@Z"
+        },
+        {
+          "address": "0x005737f0",
+          "name": "?OnTerrainCollision@MobileProjectile@@UAE_NH@Z"
+        },
+        {
+          "address": "0x00573820",
+          "name": "?OnObjectCollision@MobileProjectile@@UAE_NH_N@Z"
         }
       ]
     },

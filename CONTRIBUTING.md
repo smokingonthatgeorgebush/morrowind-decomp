@@ -182,6 +182,17 @@ Same logic, different bytes: these source shapes are what the original used.
   yet 25 functions (including that map's `erase`, 0x589a50) do lock.
 * **Odd loops.** `while (!pcName) pcName = " ";` compiles to a test of the
   literal's address against NULL, a loop the original really contains.
+* **Renumbered `_$E` functions.** VC6 numbers a file's compiler-generated
+  initialisers (`_$E111`, ...) itself, and some declarations in a header shift
+  the count: a static member of class type does (`static const NiPoint3 ZERO;`).
+  The code is unchanged, only the names move. Headers that just pass such a
+  type by reference forward-declare it. When a header change does renumber
+  files, `python3 tools/rederive_units.py <files> --apply` re-finds their
+  entries.
+* **A base-class virtual that returns nothing.** MWSE types some virtual slots
+  as `bool` where the base implementation leaves `eax` as the last call left
+  it (`MobileObject::OnActorCollision`). Declare the slot `void` so the bytes
+  match, and note MWSE's type beside it.
 
 ## Names
 

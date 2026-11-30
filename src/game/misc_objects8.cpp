@@ -1,5 +1,5 @@
-// Inventory tiles, skill exercise, race body parts, dialogue text, reference
-// lists, weapons and leveled references.
+// Inventory tiles, race body parts, dialogue text, reference lists, weapons
+// and leveled references.
 #include <stdlib.h>
 #include <mw/common.h>
 
@@ -24,25 +24,6 @@ InventoryTile* InventoryData::FindTileExact(void* pItem, void* pItemData, int iT
         if ((*pp)->m_pItem == pItem && (*pp)->m_pItemData == pItemData && (*pp)->m_iType == iType) return *pp;
     }
     return 0;
-}
-
-class MobilePlayer {
-public:
-    void ExerciseSkill(int iSkill, float fProgress);
-    void FUN_0056bbe0(int iSkill);   // raise the skill when it has progressed enough
-    char m_pad000[0x10];
-    unsigned int m_uiActorFlags;   // +0x10
-    char m_pad014[0x5F4 - 0x14];
-    float m_afSkillProgress[27];   // +0x5F4
-};
-
-void MobilePlayer::ExerciseSkill(int iSkill, float fProgress) {
-    bool bUnknown = (m_uiActorFlags >> 10) & 1;
-    if (!bUnknown) {
-        m_afSkillProgress[iSkill] += fProgress;
-        if (m_afSkillProgress[iSkill] < 0.0f) m_afSkillProgress[iSkill] = 0.0f;
-        FUN_0056bbe0(iSkill);
-    }
 }
 
 class BodyPart;
@@ -128,21 +109,6 @@ void ReferenceList::InsertAfter(ListedReference* pAfter, ListedReference* pRefer
     pReference->m_pList = this;
 }
 
-class Animation {
-public:
-    virtual ~Animation();
-};
-class NonDynamicData {
-public:
-    char m_pad0000[0xB375];
-    bool m_bB375;   // +0xB375
-};
-class DataHandler {
-public:
-    NonDynamicData* m_pNonDynamicData;
-};
-extern DataHandler* g_pDataHandler;
-
 class TypeTag {
 public:
     unsigned int FUN_004ee8b0();   // the object type
@@ -219,25 +185,6 @@ void Reference::DeleteDynamicLightAttachment() {
         if (pData) delete pData;
         RemoveAttachment(p);
     }
-}
-
-class MobileActor {
-public:
-    void UnreadyWeapon();
-    char m_pad000[0x10];
-    unsigned int m_uiActorFlags;   // +0x010
-    Reference* m_pReference;       // +0x014
-    char m_pad018[0x100 - 0x18];
-    Animation* m_pWeaponAnimation; // +0x100
-};
-
-void MobileActor::UnreadyWeapon() {
-    if (m_pWeaponAnimation) {
-        delete m_pWeaponAnimation;
-        m_pWeaponAnimation = 0;
-    }
-    m_uiActorFlags &= ~0x2000;
-    if (m_pReference && !g_pDataHandler->m_pNonDynamicData->m_bB375) m_pReference->FUN_004e9080(1);
 }
 
 struct EquipmentStack {

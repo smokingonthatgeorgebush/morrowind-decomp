@@ -188,6 +188,7 @@ const char* UI_GetIDName(UI_ID id);            // 0x0057b220
 void FUN_005958e0();                           // updates the menu focus
 void UI_SaveMenuPosition(Element* pMenu, int iUnknown);   // 0x00596fa0
 void UI_UpdateInventoryTiles();                // 0x005cc910
+void UI_UpdateStatsPane();                     // 0x006266d0
 void UI_ScrollPane_UpdateScrollBars(Element* pScrollPane);   // 0x00649e40
 bool FUN_00727b50(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // a folded "return true" event handler
 

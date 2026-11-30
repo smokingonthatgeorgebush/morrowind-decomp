@@ -6,10 +6,17 @@
 class NiObject;
 class NiRTTI;
 
+// Classes declared in full in headers of their own.
+#include <ni/NiAVObject.h>
+#include <ni/NiDynamicEffect.h>
+#include <ni/NiLight.h>
+#include <ni/NiMaterialProperty.h>
+#include <ni/NiNode.h>
+#include <ni/NiPointLight.h>
+
 class AvoidNode { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class BSMirroredNode { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class BrickNiExtraData { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
-class NiAVObject { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiAccumulator { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiAlphaAccumulator { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiAlphaController { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
@@ -31,7 +38,6 @@ class NiColorData { public: static NiObject* CreateObject(); static const NiRTTI
 class NiDX8Renderer { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiDirectionalLight { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiDitherProperty { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
-class NiDynamicEffect { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiExtraData { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiFlipController { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiFloatData { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
@@ -45,15 +51,12 @@ class NiKeyframeController { public: static NiObject* CreateObject(); static con
 class NiKeyframeData { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiKeyframeManager { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiLODNode { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
-class NiLight { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiLightColorController { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiLines { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiLinesData { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiLookAtController { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiMaterialColorController { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
-class NiMaterialProperty { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiMorphData { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
-class NiNode { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiObject { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiObjectNET { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiPalette { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
@@ -67,7 +70,6 @@ class NiParticlesData { public: static NiObject* CreateObject(); static const Ni
 class NiPathController { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiPixelData { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiPlanarCollider { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
-class NiPointLight { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiPosData { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiProperty { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiRenderedCubeMap { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };

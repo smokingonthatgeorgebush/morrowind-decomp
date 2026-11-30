@@ -1,5 +1,5 @@
-// Inventory tiles, game settings, spell lists, NonDynamicData::DeleteObject,
-// equipment and projectiles.
+// Inventory tiles, game settings, spell lists, NonDynamicData::DeleteObject
+// and equipment.
 #include <stdlib.h>
 #include <mw/common.h>
 
@@ -140,31 +140,5 @@ EquipmentStack* Actor::GetEquippedItemExact(void* pObject, void* pItemData) {
         if (pStack->m_pObject == pObject && pStack->m_pItemData == pItemData) return pStack;
     }
     return 0;
-}
-
-struct CollisionData {
-    char m_ac[0x40];
-};
-class MobileProjectile {
-public:
-    MW_VSLOT(00) MW_VSLOT(01) MW_VSLOT(02) MW_VSLOT(03) MW_VSLOT(04) MW_VSLOT(05) MW_VSLOT(06) MW_VSLOT(07)
-    MW_VSLOT(08) MW_VSLOT(09) MW_VSLOT(10) MW_VSLOT(11) MW_VSLOT(12) MW_VSLOT(13) MW_VSLOT(14) MW_VSLOT(15)
-    MW_VSLOT(16) MW_VSLOT(17) MW_VSLOT(18) MW_VSLOT(19) MW_VSLOT(20) MW_VSLOT(21) MW_VSLOT(22) MW_VSLOT(23)
-    MW_VSLOT(24) MW_VSLOT(25) MW_VSLOT(26) MW_VSLOT(27)
-    virtual void V28(int iUnknown);   // vtable +0x70
-    bool OnObjectCollision(int iCollision, bool bUnknown);
-    void FUN_00573670(CollisionData* pCollision);
-    char m_pad04[0x18 - 4];
-    CollisionData* m_pCollisions;   // +0x18
-    char m_pad1C[0x88 - 0x1C];
-    bool m_bExpire;                 // +0x88
-};
-
-bool MobileProjectile::OnObjectCollision(int iCollision, bool bUnknown) {
-    if (bUnknown) return false;
-    FUN_00573670(&m_pCollisions[iCollision]);
-    V28(0);
-    m_bExpire = true;
-    return true;
 }
 

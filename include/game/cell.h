@@ -4,6 +4,7 @@
 
 #include <game/object.h>
 
+class Cell;
 class Reference;
 
 class ReferenceList {
@@ -13,7 +14,7 @@ public:
     int m_iCount;            // +0x00
     Reference* m_pHead;      // +0x04
     Reference* m_pTail;      // +0x08
-    void* m_pUnknownC;       // +0x0C
+    Cell* m_pCell;           // +0x0C: the cell that owns the list
 };
 MW_ASSERT_SIZE(ReferenceList, 0x10);
 

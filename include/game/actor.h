@@ -1,0 +1,62 @@
+// Actor: the base object shared by NPCs, creatures and containers (MWSE
+// layout). MWSE derives it from PhysicalObject; the constructors in items.cpp
+// (SceneObject, 0x004f0070) suggest an intermediate class, still to be
+// reconciled. The fields from +0x30 are the same either way.
+#ifndef GAME_ACTOR_H
+#define GAME_ACTOR_H
+
+#include <game/object.h>
+#include <game/iterated_list.h>
+
+class ItemData;
+
+// An item and its instance data, as equipped or held in an inventory.
+struct EquipmentStack {
+    BaseObject* m_pObject;    // +0x00
+    ItemData* m_pItemData;    // +0x04
+};
+
+enum ClothingSlot {
+    CLOTHING_SLOT_PANTS = 0,
+    CLOTHING_SLOT_SHOES = 1,
+    CLOTHING_SLOT_SHIRT = 2,
+    CLOTHING_SLOT_BELT = 3,
+    CLOTHING_SLOT_ROBE = 4,
+    CLOTHING_SLOT_RIGHT_GLOVE = 5,
+    CLOTHING_SLOT_LEFT_GLOVE = 6,
+    CLOTHING_SLOT_SKIRT = 7,
+    CLOTHING_SLOT_RING = 8,
+    CLOTHING_SLOT_AMULET = 9
+};
+
+// A count of one object in an inventory, and the instances' data.
+struct ItemStack {
+    int m_iCount;                 // +0x00: negative for restocking merchant items
+    BaseObject* m_pObject;        // +0x04
+    void* m_pVariables;           // +0x08: an array of ItemData*
+};
+
+class Inventory {
+public:
+    ItemStack* FindItemStack(BaseObject* pObject);   // 0x0049a6c0
+
+    unsigned int m_uiFlags;       // +0x00
+    IteratedList m_kItemStacks;   // +0x04
+    void* m_pInternalLight;       // +0x18
+};
+MW_ASSERT_SIZE(Inventory, 0x1C);
+
+class Actor : public PhysicalObject {
+public:
+    EquipmentStack* GetEquippedClothingBySlot(int iSlot);   // 0x00496e00
+
+    void* m_pAnimationController;   // +0x30
+    unsigned int m_uiActorFlags;    // +0x34
+    int m_iCloneCount;              // +0x38
+    Inventory m_kInventory;         // +0x3C
+    IteratedList m_kEquipment;      // +0x58: EquipmentStack*
+};
+MW_ASSERT_OFFSET(Actor, m_kInventory, 0x3C);
+MW_ASSERT_OFFSET(Actor, m_kEquipment, 0x58);
+
+#endif // GAME_ACTOR_H
