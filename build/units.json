@@ -15,6 +15,24 @@
   },
   "units": [
     {
+      "source": "src/game/ai_planner.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00534d70",
+          "name": "?SetTargetActorAsFriend@AIPackage@@QAEXPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x00564e40",
+          "name": "?AssignMobileActor@AIPlanner@@QAEXPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x00565350",
+          "name": "?EnterLeaveSimulation@AIPlanner@@QAEX_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/armor.cpp",
       "module": "game",
       "functions": [
@@ -703,6 +721,48 @@
         {
           "address": "0x00582b50",
           "name": "?CreateChild@Element@@QAEPAV1@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/misc_objects4.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00472d70",
+          "name": "?RemoveEquippedLayers@BodyPartManager@@QAEXXZ"
+        },
+        {
+          "address": "0x00473030",
+          "name": "?GetActiveBodyPartBaseNode@BodyPartManager@@QAEPAXHH@Z"
+        },
+        {
+          "address": "0x00496dd0",
+          "name": "?GetEquippedItem@Actor@@QAEPAVEquipmentStack@@PAX@Z"
+        },
+        {
+          "address": "0x004b2c00",
+          "name": "?GetDialogue@@YAPAXHH@Z"
+        },
+        {
+          "address": "0x004eba00",
+          "name": "?DetachDynamicLightFromAffectedNodes@Reference@@QAEXXZ"
+        },
+        {
+          "address": "0x0056bbb0",
+          "name": "?WakeUp@MobilePlayer@@QAEXXZ"
+        },
+        {
+          "address": "0x005737f0",
+          "name": "?OnTerrainCollision@MobileProjectile@@QAE_NH@Z"
+        },
+        {
+          "address": "0x00582ef0",
+          "name": "?GetTopLevelParent@Element@@QAEPAV1@XZ"
+        },
+        {
+          "address": "0x005c00a0",
+          "name": "?ShowDialogueMessage@@YAXPBDHH@Z"
         }
       ]
     },
