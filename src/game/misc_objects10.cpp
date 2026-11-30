@@ -18,6 +18,12 @@ public:
 class Reference;
 class Script {
 public:
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual void V4();
+    virtual void V5(int iUnknown);   // vtable +0x14
     void FUN_005028a0(Reference* pReference, int iUnknown1, int iUnknown2, int iUnknown3);   // run
 };
 struct GlobalScript {
@@ -38,6 +44,7 @@ extern short DAT_00775e56[];   // days before each month
 class WorldController {
 public:
     bool IsGlobalScriptRunning(void* pScript);
+    void AddGlobalScript(Script* pScript, Reference* pReference);
     float GetSimulationTimestamp();
     void ProcessGlobalScripts();
     char m_pad000[0xA8];
@@ -73,6 +80,22 @@ void WorldController::ProcessGlobalScripts() {
             pGlobal->m_pScript->FUN_005028a0(pGlobal->m_pReference ? pGlobal->m_pReference : 0, 0, 0, 0);
         }
     }
+}
+
+void WorldController::AddGlobalScript(Script* pScript, Reference* pReference) {
+    ListNode* pCursor = m_pGlobalScripts->m_pCursor;
+    for (ListNode* p = m_pGlobalScripts->FUN_0047e710(); p; p = m_pGlobalScripts->FUN_0047e720()) {
+        if (((GlobalScript*)p->m_pData)->m_pScript == pScript) {
+            m_pGlobalScripts->m_pCursor = pCursor;
+            return;
+        }
+    }
+    m_pGlobalScripts->m_pCursor = pCursor;
+    GlobalScript* pGlobal = new GlobalScript;
+    pGlobal->m_pScript = pScript;
+    pGlobal->m_pReference = pReference;
+    m_pGlobalScripts->FUN_0047e360(pGlobal);
+    pScript->V5(1);
 }
 
 float WorldController::GetSimulationTimestamp() {

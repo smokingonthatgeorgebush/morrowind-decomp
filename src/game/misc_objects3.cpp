@@ -5,9 +5,12 @@
 #include <time.h>
 
 struct MagicSourceCombo {
-    void* m_pSource;   // +0x00
-    int m_iType;       // +0x04 (a byte in use)
-    
+    void Set(void* p, unsigned char ucType) {
+        m_ucType = ucType;
+        m_pSource = p;
+    }
+    void* m_pSource;          // +0x00
+    unsigned char m_ucType;   // +0x04: 1 spell, 2 enchantment, 3 alchemy
 };
 
 class StatisticV {
@@ -21,6 +24,7 @@ public:
     bool IsKnockedOut();
     bool IsNotKnockedDownOrOut();
     void SetCurrentMagicFromSpell(void* pSpell);
+    void SetCurrentMagicFromSourceCombo(class MagicSource* pSource, void* pUnused);
     char m_pad000[0xDD];
     unsigned char m_ucAnimState;   // +0x0DD
     char m_pad0DE[0xE2 - 0xDE];
@@ -53,8 +57,37 @@ void MobileActor::SetCurrentMagicFromSpell(void* pSpell) {
         memset(&m_kCurrentMagic, 0, sizeof(m_kCurrentMagic));
         return;
     }
-    *(unsigned char*)&m_kCurrentMagic.m_iType = 1;
+    m_kCurrentMagic.m_ucType = 1;
     m_kCurrentMagic.m_pSource = pSpell;
+}
+
+class TypeTag {
+public:
+    unsigned int FUN_004ee8b0();   // the object type
+    unsigned int m_uiType;
+};
+class MagicSource {
+public:
+    char m_pad00[4];
+    TypeTag m_kType;   // +0x04
+};
+
+void MobileActor::SetCurrentMagicFromSourceCombo(MagicSource* pSource, void*) {
+    if (!pSource) {
+        memset(&m_kCurrentMagic, 0, sizeof(m_kCurrentMagic));
+        return;
+    }
+    switch (pSource->m_kType.FUN_004ee8b0()) {
+    case 0x4C455053:   // SPEL
+        m_kCurrentMagic.Set(pSource, 1);
+        break;
+    case 0x48434E45:   // ENCH
+        m_kCurrentMagic.Set(pSource, 2);
+        break;
+    case 0x48434C41:   // ALCH
+        m_kCurrentMagic.Set(pSource, 3);
+        break;
+    }
 }
 
 class ItemData {

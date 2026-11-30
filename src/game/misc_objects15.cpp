@@ -1,4 +1,5 @@
 // Fatigue term, the rest menu, magic effects, cells and projectiles.
+#include <stdlib.h>
 #include <mw/common.h>
 #include <game/ui_id.h>
 
@@ -59,7 +60,9 @@ class BaseObject {
 public:
     BaseObject();
     virtual ~BaseObject();
-    char m_pad04[0x14 - 4];
+    int m_iObjectType;        // +0x04
+    unsigned int m_uiFlags;   // +0x08: bit 3 = strings owned elsewhere
+    char m_pad0C[0x14 - 0xC];
 };
 
 class MagicEffect : public BaseObject {
@@ -67,21 +70,32 @@ public:
     MagicEffect();
     virtual ~MagicEffect();
     void FUN_004a8d20();   // reset to defaults
-    int m_i14;             // +0x14
+    char* m_pcDescription; // +0x14
     char m_pad18[0xDC - 0x18];
-    int m_iDC;             // +0xDC
-    int m_iE0;             // +0xE0
-    int m_iE4;             // +0xE4
-    int m_iE8;             // +0xE8
+    char* m_pcDC;          // +0xDC
+    char* m_pcE0;          // +0xE0
+    char* m_pcE4;          // +0xE4
+    char* m_pcE8;          // +0xE8
 };
 
 MagicEffect::MagicEffect() {
-    m_i14 = 0;
-    m_iDC = 0;
-    m_iE0 = 0;
-    m_iE4 = 0;
-    m_iE8 = 0;
+    m_pcDescription = 0;
+    m_pcDC = 0;
+    m_pcE0 = 0;
+    m_pcE4 = 0;
+    m_pcE8 = 0;
     FUN_004a8d20();
+}
+
+MagicEffect::~MagicEffect() {
+    if (m_pcDescription) free(m_pcDescription);
+    bool bShared = (m_uiFlags >> 3) & 1;
+    if (!bShared) {
+        if (m_pcDC) free(m_pcDC);
+        if (m_pcE0) free(m_pcE0);
+        if (m_pcE4) free(m_pcE4);
+        if (m_pcE8) free(m_pcE8);
+    }
 }
 
 class TypeTag {

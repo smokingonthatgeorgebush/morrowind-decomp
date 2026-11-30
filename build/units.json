@@ -663,6 +663,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0040fa80",
+          "name": "?AddGlobalScript@WorldController@@QAEXPAVScript@@PAVReference@@@Z"
+        },
+        {
           "address": "0x0040fb90",
           "name": "?IsGlobalScriptRunning@WorldController@@QAE_NPAX@Z"
         },
@@ -805,6 +809,14 @@
           "name": "??0MagicEffect@@QAE@XZ"
         },
         {
+          "address": "0x004a8d00",
+          "name": "??_GMagicEffect@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004a8e70",
+          "name": "??1MagicEffect@@UAE@XZ"
+        },
+        {
           "address": "0x004dc030",
           "name": "?InsertReference@Cell@@QAEXPAVReference@@@Z"
         },
@@ -863,6 +875,20 @@
         {
           "address": "0x004d0ee0",
           "name": "?InsertEntry@LeveledItem@@QAE_NPAXG@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/misc_objects18.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049a080",
+          "name": "?CalculateContainedWeight@Inventory@@QAEMXZ"
+        },
+        {
+          "address": "0x004baa10",
+          "name": "?GetCellByGrid@NonDynamicData@@QAEPAVCell@@HH@Z"
         }
       ]
     },
@@ -975,6 +1001,10 @@
         {
           "address": "0x005275f0",
           "name": "?IsKnockedOut@MobileActor@@QAE_NXZ"
+        },
+        {
+          "address": "0x0052b220",
+          "name": "?SetCurrentMagicFromSourceCombo@MobileActor@@QAEXPAVMagicSource@@PAX@Z"
         },
         {
           "address": "0x0052b390",
