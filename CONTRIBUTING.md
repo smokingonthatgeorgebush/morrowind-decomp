@@ -44,7 +44,7 @@ The first functions in `.text` belong to a small class with a vtable at `0x00746
 00401040  virtual:       return this+8 < 0.0f ? 0.0f : this+8
 ```
 
-A first attempt (`Statistic` is a working name):
+The matching source, now in `src/game/statistic.cpp` (`Statistic` is a working name):
 
 ```cpp
 // src/game/statistic.cpp
@@ -62,7 +62,10 @@ private:
 };
 MW_ASSERT_SIZE(Statistic, 0xC);
 
-Statistic::Statistic(float value) : m_base(value), m_current(value) {}
+Statistic::Statistic(float value) {   // not an initializer list: VC6 then stores the vtable first
+    m_base = value;
+    m_current = value;
+}
 Statistic::~Statistic() {}
 float Statistic::GetBase() const { return m_base; }
 float Statistic::GetCurrent() const { return m_current < 0.0f ? 0.0f : m_current; }
@@ -87,7 +90,7 @@ float Statistic::GetCurrent() const { return m_current < 0.0f ? 0.0f : m_current
 
 The float constant `0.0f` does not need a name. The tool checks that the original's pointer leads to the same four bytes.
 
-This class has not been matched yet. Matching it is how we pin down the compiler's service pack and default flags (roadmap step 1).
+All four functions match with VC6 12.00.8168 and the default flags. The first attempt used an initializer list (`: m_base(value), m_current(value)`), which made VC6 store the fields before the vtable pointer. Moving the assignments into the constructor body fixed the order. `diff_function.py` shows this kind of difference at a glance.
 
 ## Names
 

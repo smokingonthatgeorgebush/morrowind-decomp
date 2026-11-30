@@ -4,7 +4,7 @@
 
 `Morrowind.exe` 1.6.1820 was linked with linker version 6.0 and imports the VC6 runtime DLLs (`MSVCRT.dll`, `MSVCP60.dll`). Byte-identical output needs the same compiler.
 
-The exact **service pack is not confirmed yet**. SP5 is the likely candidate for a 2002 release, and matching the first class (see CONTRIBUTING.md) will settle it.
+The first class (`src/game/statistic.cpp`) matches with **VC6 12.00.8168** (the original release, no service pack) and the default flags. Small functions often compile the same under every service pack, so the exact service pack is **not confirmed yet**. Watch for functions that only match with a service pack applied.
 The exe carries no Rich header, so the compiler build cannot be read from the file.
 
 ## Getting the compiler
