@@ -765,6 +765,10 @@
           "name": "??1Apparatus@@UAE@XZ"
         },
         {
+          "address": "0x004a0360",
+          "name": "??0Armor@@QAE@XZ"
+        },
+        {
           "address": "0x004a0430",
           "name": "??_GArmor@@UAEPAXI@Z"
         },
@@ -785,6 +789,10 @@
           "name": "??1Book@@UAE@XZ"
         },
         {
+          "address": "0x004a2c70",
+          "name": "??0Clothing@@QAE@XZ"
+        },
+        {
           "address": "0x004a2d40",
           "name": "??_GClothing@@UAEPAXI@Z"
         },
@@ -803,6 +811,10 @@
         {
           "address": "0x004a53a0",
           "name": "??1Door@@UAE@XZ"
+        },
+        {
+          "address": "0x004a57f0",
+          "name": "??0Ingredient@@QAE@XZ"
         },
         {
           "address": "0x004a58e0",
@@ -875,6 +887,10 @@
         {
           "address": "0x004cf250",
           "name": "??1LeveledCreature@@UAE@XZ"
+        },
+        {
+          "address": "0x004d1ba0",
+          "name": "??0Light@@QAE@XZ"
         },
         {
           "address": "0x004d1c70",

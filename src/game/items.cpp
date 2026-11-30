@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <mw/common.h>
+#include <ni/NiRefObject.h>
 
 // TES3's linked list; its destructor is 0x0047e280.
 class StlList {
@@ -26,8 +27,17 @@ public:
     char m_pad0C[0x30 - 0xC];
 };
 
+struct ItemData12 {
+    int m_ai[3];
+};
 struct ItemData16 {
     int m_ai[4];
+};
+struct ItemData20 {
+    int m_ai[5];
+};
+struct ItemData24 {
+    int m_ai[6];
 };
 
 class Apparatus : public PhysicalObject {
@@ -56,13 +66,39 @@ Apparatus::~Apparatus() {
     if (!GetSharedStrings() && m_pcScript) free(m_pcScript);
 }
 
+struct IngredientData {
+    float m_fWeight;
+    int m_iValue;
+    int m_aiEffects[4];
+    int m_aiSkills[4];
+    int m_aiAttributes[4];
+};
+
 class Ingredient : public PhysicalObject {
 public:
+    Ingredient();
     virtual ~Ingredient();
     StlList m_kStolenList;    // +0x30
-    char m_pad44[0x84 - 0x44];
+    char m_szName[32];        // +0x44
+    char m_szModel[32];       // +0x64
     char* m_pcScript;         // +0x84
+    char m_szIcon[32];        // +0x88
+    IngredientData m_kData;   // +0xA8
 };
+
+Ingredient::Ingredient() {
+    memset(m_szModel, 0, sizeof(m_szModel));
+    memset(m_szName, 0, sizeof(m_szName));
+    memset(m_szIcon, 0, sizeof(m_szIcon));
+    m_pcScript = 0;
+    memset(&m_kData, 0, sizeof(m_kData));
+    int i;
+    for (i = 0; i < 4; i++) m_kData.m_aiEffects[i] = -1;
+    for (i = 0; i < 4; i++) m_kData.m_aiSkills[i] = -1;
+    for (i = 0; i < 4; i++) m_kData.m_aiAttributes[i] = -1;
+    m_iObjectType = 0x52474E49;   // INGR
+    FUN_004eed40(1);
+}
 
 Ingredient::~Ingredient() {
     if (!GetSharedStrings() && m_pcScript) free(m_pcScript);
@@ -148,13 +184,6 @@ RepairTool::~RepairTool() {
 
 void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
 
-struct ItemData12 {
-    int m_ai[3];
-};
-struct ItemData20 {
-    int m_ai[5];
-};
-
 class Misc : public PhysicalObject {
 public:
     Misc();
@@ -207,6 +236,9 @@ Alchemy::~Alchemy() {
 
 // The base of Activator, Container, Door, Light and the leveled lists
 // (destructor 0x004f0140; working name, as in misc_objects21.cpp).
+class NiNode : public NiRefObject {
+};
+
 class SceneObject {
 public:
     SceneObject();        // 0x004f0070
@@ -215,7 +247,9 @@ public:
     bool GetSharedStrings() { return (m_uiFlags >> 3) & 1; }
     int m_iObjectType;        // +0x04
     unsigned int m_uiFlags;   // +0x08
-    char m_pad0C[0x34 - 0xC];
+    char m_pad0C[0x10 - 0xC];
+    NiPointer<NiNode> m_spSceneNode;   // +0x10
+    char m_pad14[0x34 - 0x14];
 };
 
 extern const char* DAT_007c952c;   // the door animation group list's name
@@ -248,15 +282,33 @@ Door::~Door() {
 
 class Light : public SceneObject {
 public:
+    Light();
     virtual ~Light();
     StlList m_kStolenList;    // +0x34
     char* m_pcName;           // +0x48
     char* m_pcScript;         // +0x4C
     char* m_pcModel;          // +0x50
     char* m_pcIcon;           // +0x54
-    char m_pad58[0x70 - 0x58];
+    ItemData24 m_kData;       // +0x58
     char* m_pcSound;          // +0x70
 };
+
+Light::Light() {
+    m_pcModel = 0;
+    m_pcName = 0;
+    m_pcScript = 0;
+    m_pcIcon = 0;
+    TES3_SetStringSlot(&m_pcModel, 0);
+    TES3_SetStringSlot(&m_pcName, 0);
+    m_pcScript = 0;
+    TES3_SetStringSlot(&m_pcIcon, 0);
+    m_pcSound = 0;
+    memset(&m_kData, 0, sizeof(m_kData));
+    DAT_007c952c = "objLIGH animGroup List";
+    m_iObjectType = 0x4847494C;   // LIGH
+    m_spSceneNode = 0;
+    FUN_004eed40(1);
+}
 
 Light::~Light() {
     TES3_SetStringSlot(&m_pcModel, 0);
@@ -278,6 +330,7 @@ struct WearablePart {
 
 class Armor : public PhysicalObject {
 public:
+    Armor();
     virtual ~Armor();
     StlList m_kStolenList;    // +0x30
     char* m_pcName;           // +0x44
@@ -285,9 +338,26 @@ public:
     char* m_pcScript;         // +0x4C
     char* m_pcIcon;           // +0x50
     WearablePart m_aParts[7]; // +0x54
-    char m_padA8[0xC0 - 0xA8];
+    ItemData24 m_kData;       // +0xA8
     char* m_pcEnchantment;    // +0xC0
 };
+
+Armor::Armor() {
+    m_pcModel = 0;
+    m_pcName = 0;
+    m_pcScript = 0;
+    m_pcIcon = 0;
+    TES3_SetStringSlot(&m_pcModel, 0);
+    TES3_SetStringSlot(&m_pcName, 0);
+    m_pcScript = 0;
+    TES3_SetStringSlot(&m_pcIcon, 0);
+    memset(m_aParts, 0, sizeof(m_aParts));
+    for (int i = 0; i < 7; i++) m_aParts[i].m_cPart = -1;
+    memset(&m_kData, 0, sizeof(m_kData));
+    m_iObjectType = 0x4F4D5241;   // ARMO
+    m_pcEnchantment = 0;
+    FUN_004eed40(1);
+}
 
 Armor::~Armor() {
     if (!GetSharedStrings()) {
@@ -307,6 +377,7 @@ Armor::~Armor() {
 
 class Clothing : public PhysicalObject {
 public:
+    Clothing();
     virtual ~Clothing();
     StlList m_kStolenList;    // +0x30
     char* m_pcName;           // +0x44
@@ -314,9 +385,26 @@ public:
     char* m_pcModel;          // +0x4C
     char* m_pcIcon;           // +0x50
     WearablePart m_aParts[7]; // +0x54
-    char m_padA8[0xB4 - 0xA8];
+    ItemData12 m_kData;       // +0xA8
     char* m_pcEnchantment;    // +0xB4
 };
+
+Clothing::Clothing() {
+    m_pcModel = 0;
+    m_pcName = 0;
+    m_pcScript = 0;
+    m_pcIcon = 0;
+    TES3_SetStringSlot(&m_pcModel, 0);
+    TES3_SetStringSlot(&m_pcName, 0);
+    m_pcScript = 0;
+    TES3_SetStringSlot(&m_pcIcon, 0);
+    memset(m_aParts, 0, sizeof(m_aParts));
+    for (int i = 0; i < 7; i++) m_aParts[i].m_cPart = -1;
+    memset(&m_kData, 0, sizeof(m_kData));
+    m_iObjectType = 0x544F4C43;   // CLOT
+    m_pcEnchantment = 0;
+    FUN_004eed40(1);
+}
 
 Clothing::~Clothing() {
     if (!GetSharedStrings()) {
