@@ -31,6 +31,8 @@ jobs:
           python-version: "3.12"
       - name: Progress, history and scoreboard from the recipe
         run: python3 tools/progress.py --from-recipe
+        env:
+          GITHUB_TOKEN: ${{ github.token }}   # resolves contributors' current logins from their account ids
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

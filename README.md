@@ -3,7 +3,7 @@
 A **matching decompilation of The Elder Scrolls III: Morrowind**, Game of the Year Edition (`Morrowind.exe` version **1.6.1820**, with Tribunal and Bloodmoon).
 The game's C++ source is rebuilt one function at a time, and a function counts only when **Visual C++ 6.0 compiles it to exactly the same bytes** as the original executable.
 
-**Progress page and scoreboard:** https://ntgata1-dotcom.github.io/morrowind-decomp/
+**Progress page and scoreboard:** https://smokingonthatgeorgebush.github.io/morrowind-decomp/
 
 > This repository contains no game files, assets or executables, and never will.
 > You need your own copy of Morrowind GOTY to check anything.

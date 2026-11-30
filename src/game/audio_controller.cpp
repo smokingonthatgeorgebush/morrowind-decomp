@@ -38,7 +38,9 @@ public:
 };
 extern DataHandler* g_pDataHandler;   // 0x007c67e0
 
-struct WorldController {
+class WorldController {
+public:
+    float FUN_0040f950(int iIndex);   // a float setting by id
     char m_pad00[0x20];
     unsigned int m_uiTimeMs;   // +0x20
 };
@@ -92,6 +94,7 @@ public:
     void SetSoundBufferFrequencyScale(SoundBuffer* pBuffer, float fScale);
     void SetSoundBufferMinMaxDistance(SoundBuffer* pBuffer, float fMin, float fMax);
     void SetSoundBufferVelocity(SoundBuffer* pBuffer, const NiPoint3& kVelocity);
+    void SetSoundBufferPosition(SoundBuffer* pBuffer, const NiPoint3& kPosition);
     DWORD GetSoundBufferStatus(SoundBuffer* pBuffer);
     void Unknown402eb0(int unused);
     void SetListenerDistanceFactor(float fFactor);
@@ -303,6 +306,58 @@ void AudioController::SetSoundBufferMinMaxDistance(SoundBuffer* pBuffer, float f
         pBuffer->m_fMinDistance = fMin;
         pBuffer->m_fMaxDistance = fMax;
     }
+}
+
+void AudioController::SetSoundBufferPosition(SoundBuffer* pBuffer, const NiPoint3& kPosition) {
+    if (pBuffer == NULL || !m_bUnknown001) return;
+    float fX = kPosition.x - m_kListenerPosition.x;
+    float fY = kPosition.y - m_kListenerPosition.y;
+    float fZ = kPosition.z - m_kListenerPosition.z;
+    float fDistance = sqrt(fX * fX + fY * fY + fZ * fZ);
+    float fAngle = 0.0f;
+    if (fX < 0.0f && fY < 0.0f) {
+        fY *= -1.0f;
+        if (fY != 0.0f) fAngle = atan(fX * -1.0f / fY);
+        fAngle = 3.14f - fAngle;
+    } else if (fX < 0.0f && fY > 0.0f) {
+        fAngle = atan(fX * -1.0f / fY);
+    } else if (fX > 0.0f && fY > 0.0f) {
+        float fAtan = atan(fX / fY);
+        fAngle = 6.28f - fAtan;
+    } else if (fX > 0.0f && fY < 0.0f) {
+        fY *= -1.0f;
+        if (fY != 0.0f) fAngle = atan(fX / fY);
+        fAngle += 3.14f;
+    }
+    if (pBuffer->m_dwFlags & DSBCAPS_CTRL3D) {
+        fAngle = m_fListenerAngle - fAngle;
+        float fCos = cos(fAngle) * fDistance;
+        float fSin = sin(fAngle) * fDistance;
+        pBuffer->m_p3DBuffer->SetPosition(fSin, fZ, fCos, DS3D_DEFERRED);
+        m_bListenerDirty = true;
+        return;
+    }
+    if (fDistance > 0.1) {
+        float fSin = sin(m_fListenerAngle - fAngle);
+        long lPan = (long)((fSin < 0.0f ? fSin * fSin * -1.0f : fSin * fSin) * 5000.0f);
+        pBuffer->m_pBuffer->SetPan(lPan);
+    } else {
+        pBuffer->m_pBuffer->SetPan(0);
+    }
+    float fRatio = pBuffer->m_fMaxDistance / g_pWorldController->FUN_0040f950(0x4D1);
+    if (fRatio > 200.0f) {
+        pBuffer->m_lVolumeOffset = 0;
+    } else if (fRatio > 99.0f) {
+        pBuffer->m_lVolumeOffset = (long)(fDistance * 0.5f);
+    } else if (fRatio < 10.0f) {
+        pBuffer->m_lVolumeOffset = (long)(fDistance * 6.0f);
+    } else if (fRatio < 50.0f) {
+        pBuffer->m_lVolumeOffset = (long)(fDistance * 4.0f);
+    } else {
+        pBuffer->m_lVolumeOffset = (long)(fDistance * 3.0f);
+    }
+    SetSoundBufferVolume(pBuffer, pBuffer->m_ucVolume);
+    m_bListenerDirty = true;
 }
 
 void AudioController::SetSoundBufferVelocity(SoundBuffer* pBuffer, const NiPoint3& kVelocity) {

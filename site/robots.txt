@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://ntgata1-dotcom.github.io/morrowind-decomp/sitemap.xml
+Sitemap: https://smokingonthatgeorgebush.github.io/morrowind-decomp/sitemap.xml

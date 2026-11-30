@@ -63,6 +63,10 @@
           "name": "?SetSoundBufferMinMaxDistance@AudioController@@QAEXPAUSoundBuffer@@MM@Z"
         },
         {
+          "address": "0x00402b50",
+          "name": "?SetSoundBufferPosition@AudioController@@QAEXPAUSoundBuffer@@ABVNiPoint3@@@Z"
+        },
+        {
           "address": "0x00402e50",
           "name": "?SetSoundBufferVelocity@AudioController@@QAEXPAUSoundBuffer@@ABVNiPoint3@@@Z"
         },

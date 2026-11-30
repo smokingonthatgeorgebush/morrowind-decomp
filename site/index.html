@@ -6,11 +6,11 @@
 <title>Morrowind Decompilation (TES3 decomp) - progress</title>
 <meta name="description" content="Matching decompilation of The Elder Scrolls III: Morrowind (Game of the Year Edition, Morrowind.exe 1.6.1820). C++ source rebuilt function by function until Visual C++ 6.0 produces byte-identical code. Bring your own copy of the game.">
 <meta name="keywords" content="Morrowind decompilation, Morrowind decomp, TES3 decomp, Elder Scrolls III decompilation, Morrowind source code, Morrowind reverse engineering, matching decompilation, MSVC 6, NetImmerse, game preservation">
-<link rel="canonical" href="https://ntgata1-dotcom.github.io/morrowind-decomp/">
+<link rel="canonical" href="https://smokingonthatgeorgebush.github.io/morrowind-decomp/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Morrowind Decompilation (TES3 decomp)">
 <meta property="og:description" content="A matching decompilation of The Elder Scrolls III: Morrowind GOTY (Morrowind.exe 1.6.1820), rebuilt function by function. Live progress.">
-<meta property="og:url" content="https://ntgata1-dotcom.github.io/morrowind-decomp/">
+<meta property="og:url" content="https://smokingonthatgeorgebush.github.io/morrowind-decomp/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
 {
@@ -19,7 +19,7 @@
   "name": "Morrowind Decompilation (morrowind-decomp)",
   "alternateName": ["TES3 decomp", "mw_decomp", "Elder Scrolls III Morrowind decompilation"],
   "description": "Matching decompilation of The Elder Scrolls III: Morrowind, Game of the Year Edition (Morrowind.exe 1.6.1820), rebuilt in C++ until Visual C++ 6.0 produces byte-identical code.",
-  "codeRepository": "https://github.com/ntgata1-dotcom/morrowind-decomp",
+  "codeRepository": "https://github.com/smokingonthatgeorgebush/morrowind-decomp",
   "programmingLanguage": ["C++", "Python"],
   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
   "keywords": "decompilation, reverse engineering, Morrowind, TES3, MSVC 6, game preservation"
@@ -110,8 +110,8 @@ summary { cursor: pointer; font-weight: 500; }
       Visual C++ 6.0 compiles it to exactly the same bytes as the original <code>Morrowind.exe</code>.
       No game files are included. You bring your own copy.</p>
     <div class="links">
-      <a class="btn primary" href="https://github.com/ntgata1-dotcom/morrowind-decomp">Source on GitHub</a>
-      <a class="btn" href="https://github.com/ntgata1-dotcom/morrowind-decomp/blob/main/CONTRIBUTING.md">How to contribute</a>
+      <a class="btn primary" href="https://github.com/smokingonthatgeorgebush/morrowind-decomp">Source on GitHub</a>
+      <a class="btn" href="https://github.com/smokingonthatgeorgebush/morrowind-decomp/blob/main/CONTRIBUTING.md">How to contribute</a>
     </div>
   </header>
 
@@ -231,7 +231,8 @@ function drawBoard(rows, totalMatched) {
   if (!rows.length) { document.getElementById("board-empty").style.display = "block"; return; }
   rows.forEach((r, i) => {
     const tr = document.createElement("tr");
-    const avatar = r.login ? `<img src="https://github.com/${encodeURIComponent(r.login)}.png?size=56" alt="" loading="lazy">` : "";
+    const src = r.avatar || (r.login ? `https://github.com/${encodeURIComponent(r.login)}.png?size=56` : "");
+    const avatar = src ? `<img src="${esc(src)}" alt="" loading="lazy">` : "";
     const who = r.login ? `<a href="https://github.com/${encodeURIComponent(r.login)}">${esc(r.name)}</a>` : esc(r.name);
     const withs = (r.with || []).map(w => `<span class="chip">${esc(w.name)}</span>`).join("");
     tr.innerHTML = `<td class="rank">${i + 1}</td><td><div class="who">${avatar}${who}</div></td>

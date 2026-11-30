@@ -103,6 +103,7 @@
     "_IID_IMediaControl": "0x0074b920",
     "_CLSID_FilterGraph": "0x0074b930",
     "?g_pWorldController@@3PAUWorldController@@A": "0x007c67dc",
+    "?g_pWorldController@@3PAVWorldController@@A": "0x007c67dc",
     "?g_pDataHandler@@3PAVDataHandler@@A": "0x007c67e0"
   }
 }

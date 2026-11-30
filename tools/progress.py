@@ -32,7 +32,26 @@ from mwtools.project import INDEX_JSON, ROOT, UNITS_JSON, load_json, load_units,
 
 DATA = ROOT / "site" / "data"
 ADDR_LINE = re.compile(r'"address":\s*"(0x[0-9a-fA-F]+)"')
-NOREPLY = re.compile(r"^(?:\d+\+)?([A-Za-z0-9-]+)@users\.noreply\.github\.com$")
+NOREPLY = re.compile(r"^(?:(\d+)\+)?([A-Za-z0-9-]+)@users\.noreply\.github\.com$")
+_LOGINS: dict[str, str | None] = {}
+
+
+def current_login(uid: str) -> str | None:
+    """The account's login today (accounts can be renamed; the numeric id never changes)."""
+    if uid not in _LOGINS:
+        import os
+        import urllib.request
+        req = urllib.request.Request(f"https://api.github.com/user/{uid}",
+                                     headers={"Accept": "application/vnd.github+json", "User-Agent": "mw-decomp-progress"})
+        token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+        if token:
+            req.add_header("Authorization", f"Bearer {token}")
+        try:
+            with urllib.request.urlopen(req, timeout=10) as r:
+                _LOGINS[uid] = json.loads(r.read()).get("login")
+        except Exception:
+            _LOGINS[uid] = None
+    return _LOGINS[uid]
 
 
 def git(*args: str) -> str:
@@ -49,8 +68,14 @@ def git_available() -> bool:
 
 def person(name: str, email: str) -> dict:
     m = NOREPLY.match(email or "")
-    login = m.group(1) if m else None
-    return {"name": login or name, "login": login}
+    if not m:
+        return {"name": name, "login": None, "avatar": None}
+    uid, login = m.group(1), m.group(2)
+    if uid:
+        login = current_login(uid) or login
+    avatar = (f"https://avatars.githubusercontent.com/u/{uid}?s=56" if uid
+              else f"https://github.com/{login}.png?size=56")
+    return {"name": login, "login": login, "avatar": avatar}
 
 
 def scoreboard(index: dict[int, int], matched: set[int]) -> list[dict]:
