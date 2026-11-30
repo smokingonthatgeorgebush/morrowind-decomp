@@ -619,6 +619,30 @@
           "name": "??1Apparatus@@UAE@XZ"
         },
         {
+          "address": "0x004a0430",
+          "name": "??_GArmor@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004a0450",
+          "name": "??1Armor@@UAE@XZ"
+        },
+        {
+          "address": "0x004a1f50",
+          "name": "??_GBook@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004a1f70",
+          "name": "??1Book@@UAE@XZ"
+        },
+        {
+          "address": "0x004a2d40",
+          "name": "??_GClothing@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004a2d60",
+          "name": "??1Clothing@@UAE@XZ"
+        },
+        {
           "address": "0x004a5380",
           "name": "??_GDoor@@UAEPAXI@Z"
         },
@@ -673,6 +697,14 @@
         {
           "address": "0x004abb70",
           "name": "??1Alchemy@@UAE@XZ"
+        },
+        {
+          "address": "0x004cf230",
+          "name": "??_GLeveledCreature@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004cf250",
+          "name": "??1LeveledCreature@@UAE@XZ"
         },
         {
           "address": "0x004d1c70",

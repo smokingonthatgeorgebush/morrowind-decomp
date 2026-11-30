@@ -161,3 +161,132 @@ Light::~Light() {
         free(m_pcSound);
     }
 }
+
+// Body parts of armour and clothing: ids (heap strings) until resolved.
+struct WearablePart {
+    signed char m_cPart;   // +0x00
+    char m_pad01[3];
+    char* m_pcMale;        // +0x04
+    char* m_pcFemale;      // +0x08
+};
+
+class Armor : public PhysicalObject {
+public:
+    virtual ~Armor();
+    StlList m_kStolenList;    // +0x30
+    char* m_pcName;           // +0x44
+    char* m_pcModel;          // +0x48
+    char* m_pcScript;         // +0x4C
+    char* m_pcIcon;           // +0x50
+    WearablePart m_aParts[7]; // +0x54
+    char m_padA8[0xC0 - 0xA8];
+    char* m_pcEnchantment;    // +0xC0
+};
+
+Armor::~Armor() {
+    if (!GetSharedStrings()) {
+        if (m_pcEnchantment) free(m_pcEnchantment);
+        for (int i = 0; i < 7; i++) {
+            if (m_aParts[i].m_pcMale) free(m_aParts[i].m_pcMale);
+            m_aParts[i].m_pcMale = 0;
+            if (m_aParts[i].m_pcFemale) free(m_aParts[i].m_pcFemale);
+            m_aParts[i].m_pcFemale = 0;
+        }
+    }
+    TES3_SetStringSlot(&m_pcModel, 0);
+    TES3_SetStringSlot(&m_pcName, 0);
+    TES3_SetStringSlot(&m_pcIcon, 0);
+    if (!GetSharedStrings() && m_pcScript) free(m_pcScript);
+}
+
+class Clothing : public PhysicalObject {
+public:
+    virtual ~Clothing();
+    StlList m_kStolenList;    // +0x30
+    char* m_pcName;           // +0x44
+    char* m_pcScript;         // +0x48
+    char* m_pcModel;          // +0x4C
+    char* m_pcIcon;           // +0x50
+    WearablePart m_aParts[7]; // +0x54
+    char m_padA8[0xB4 - 0xA8];
+    char* m_pcEnchantment;    // +0xB4
+};
+
+Clothing::~Clothing() {
+    if (!GetSharedStrings()) {
+        if (m_pcEnchantment) free(m_pcEnchantment);
+        for (int i = 0; i < 7; i++) {
+            if (m_aParts[i].m_pcMale) free(m_aParts[i].m_pcMale);
+            m_aParts[i].m_pcMale = 0;
+            if (m_aParts[i].m_pcFemale) free(m_aParts[i].m_pcFemale);
+            m_aParts[i].m_pcFemale = 0;
+        }
+    }
+    TES3_SetStringSlot(&m_pcModel, 0);
+    TES3_SetStringSlot(&m_pcName, 0);
+    TES3_SetStringSlot(&m_pcIcon, 0);
+    if (!GetSharedStrings() && m_pcScript) free(m_pcScript);
+}
+
+extern char* DAT_007ca44c;   // the text of the book being read
+
+class Book : public PhysicalObject {
+public:
+    virtual ~Book();
+    StlList m_kStolenList;    // +0x30
+    char* m_pcName;           // +0x44
+    char* m_pcScript;         // +0x48
+    char* m_pcModel;          // +0x4C
+    char* m_pcIcon;           // +0x50
+    char m_pad54[0x68 - 0x54];
+    char* m_pcEnchantment;    // +0x68
+};
+
+Book::~Book() {
+    delete DAT_007ca44c;
+    DAT_007ca44c = 0;
+    if (!GetSharedStrings() && m_pcEnchantment) free(m_pcEnchantment);
+    TES3_SetStringSlot(&m_pcModel, 0);
+    TES3_SetStringSlot(&m_pcName, 0);
+    TES3_SetStringSlot(&m_pcIcon, 0);
+    if (!GetSharedStrings() && m_pcScript) free(m_pcScript);
+}
+
+struct LeveledEntry {
+    void* m_pObject;
+    unsigned short m_usLevel;
+};
+class LeveledList {
+public:
+    struct Node {
+        char m_pad00[8];
+        LeveledEntry* m_pData;   // +0x08
+    };
+    virtual ~LeveledList();
+    Node* FUN_0047e710();           // first
+    Node* FUN_0047e720();           // next
+    void FUN_0047e610(Node* pNode); // remove
+    unsigned int m_uiCount;         // +0x04
+};
+
+class LeveledCreature : public SceneObject {
+public:
+    virtual ~LeveledCreature();
+    LeveledList* m_pEntries;   // +0x34
+};
+
+LeveledCreature::~LeveledCreature() {
+    if (GetSharedStrings()) {
+        if (m_pEntries->m_uiCount) {
+            for (LeveledList::Node* p = m_pEntries->FUN_0047e710(); p; p = m_pEntries->FUN_0047e720()) {
+                delete p->m_pData;
+                m_pEntries->FUN_0047e610(p);
+            }
+        }
+    } else {
+        void* p = m_pEntries;
+        free(p);
+        m_pEntries = 0;
+    }
+    delete m_pEntries;
+}
