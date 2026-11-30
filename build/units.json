@@ -563,12 +563,40 @@
           "name": "?ReturnZero@FoldedVirtuals@@QAEHXZ"
         },
         {
+          "address": "0x0040cde0",
+          "name": "?DoNothing@FoldedVirtuals@@QAEXXZ"
+        },
+        {
+          "address": "0x004195e0",
+          "name": "?GetAddress30@FoldedVirtuals@@QAEPADXZ"
+        },
+        {
           "address": "0x00432d80",
           "name": "?GetEmptyString@FoldedVirtuals@@QAEPBDXZ"
         },
         {
+          "address": "0x00442b10",
+          "name": "?SetAppCulled@FoldedVirtuals@@QAEX_N@Z"
+        },
+        {
+          "address": "0x00442b30",
+          "name": "?GetAppCulled@FoldedVirtuals@@QAEHXZ"
+        },
+        {
+          "address": "0x004430b0",
+          "name": "?GetAddress1C@FoldedVirtuals@@QAEPADXZ"
+        },
+        {
+          "address": "0x00482120",
+          "name": "?IsKeysEqual@FoldedVirtuals@@QAE_NHH@Z"
+        },
+        {
           "address": "0x004979d0",
           "name": "?ReturnZeroIgnoringArgument@FoldedVirtuals@@QAEHH@Z"
+        },
+        {
+          "address": "0x004979e0",
+          "name": "?ReturnZeroFloat@FoldedVirtuals@@QAEMXZ"
         },
         {
           "address": "0x0049f8e0",
@@ -595,12 +623,28 @@
           "name": "?GetAddress88@FoldedVirtuals@@QAEPADXZ"
         },
         {
+          "address": "0x004d3730",
+          "name": "?IgnoreThreeArguments@FoldedVirtuals@@QAEXHHH@Z"
+        },
+        {
+          "address": "0x004d3740",
+          "name": "?ReturnFalseIgnoring3@FoldedVirtuals@@QAE_NHHH@Z"
+        },
+        {
+          "address": "0x004d3750",
+          "name": "?ReturnZeroIgnoring3@FoldedVirtuals@@QAEHHHH@Z"
+        },
+        {
           "address": "0x004d37a0",
           "name": "?ReturnFalse@FoldedVirtuals@@QAE_NXZ"
         },
         {
           "address": "0x004dad80",
           "name": "?GetValueB4@FoldedVirtuals@@QAEHXZ"
+        },
+        {
+          "address": "0x004ee920",
+          "name": "?ReturnFalseIgnoringArgument@FoldedVirtuals@@QAE_NH@Z"
         },
         {
           "address": "0x004ee930",
@@ -611,8 +655,16 @@
           "name": "?SetFlag2@FoldedVirtuals@@QAEX_N@Z"
         },
         {
+          "address": "0x004ef830",
+          "name": "?ForwardToSlot61@FoldedVirtuals@@QAEXH@Z"
+        },
+        {
           "address": "0x004ef8c0",
           "name": "?GetString2COrEmpty@FoldedVirtuals@@QAEPBDXZ"
+        },
+        {
+          "address": "0x004f0fd0",
+          "name": "?GetPointer10UnlessFlag5@FoldedVirtuals@@QAEPAXXZ"
         },
         {
           "address": "0x004f1c50",
@@ -623,12 +675,24 @@
           "name": "?GetAddress64@FoldedVirtuals@@QAEPADXZ"
         },
         {
+          "address": "0x0051a440",
+          "name": "?KeyToHashIndex@FoldedVirtuals@@QAEII@Z"
+        },
+        {
           "address": "0x0069fc10",
           "name": "?ReturnMinusOne@FoldedVirtuals@@QAEHXZ"
         },
         {
           "address": "0x006d2ec0",
           "name": "?ReturnTrue@FoldedVirtuals@@QAE_NXZ"
+        },
+        {
+          "address": "0x006e99f0",
+          "name": "?ReturnThis@FoldedVirtuals@@QAEPAV1@XZ"
+        },
+        {
+          "address": "0x006e9a00",
+          "name": "?DoNothingToo@FoldedVirtuals@@QAEXXZ"
         }
       ]
     },
