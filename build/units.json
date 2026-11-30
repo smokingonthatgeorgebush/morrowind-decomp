@@ -677,6 +677,24 @@
       ]
     },
     {
+      "source": "src/game/misc_objects11.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00440820",
+          "name": "?EnableSky@WeatherController@@QAEXXZ"
+        },
+        {
+          "address": "0x0048dcc0",
+          "name": "?SetActorCollisionBoxesDisplay@DataHandler@@QAEX_N0@Z"
+        },
+        {
+          "address": "0x00587000",
+          "name": "?UpdateSceneGraph@Element@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/misc_objects2.cpp",
       "module": "game",
       "functions": [
@@ -989,6 +1007,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00496e00",
+          "name": "?GetEquippedClothingBySlot@Actor@@QAEPAUEquipmentStack@@H@Z"
+        },
+        {
           "address": "0x00496e60",
           "name": "?GetEquippedArmorBySlot@Actor@@QAEPAUEquipmentStack@@H@Z"
         },
@@ -1047,12 +1069,24 @@
           "name": "?FindRace@NonDynamicData@@QAEPAVNamedObject@@PBD@Z"
         },
         {
+          "address": "0x004ba610",
+          "name": "?GetRegionById@NonDynamicData@@QAEPAVIdentifiedObject@@PBD@Z"
+        },
+        {
           "address": "0x004ba6b0",
           "name": "?FindClass@NonDynamicData@@QAEPAVNamedObject@@PBD@Z"
         },
         {
+          "address": "0x004ba700",
+          "name": "?FindScriptByName@NonDynamicData@@QAEPAVIdentifiedObject@@PBD@Z"
+        },
+        {
           "address": "0x004ba750",
           "name": "?FindFaction@NonDynamicData@@QAEPAVNamedObject@@PBD@Z"
+        },
+        {
+          "address": "0x004ba820",
+          "name": "?FindGlobalVariable@NonDynamicData@@QAEPAVIdentifiedObject@@PBD@Z"
         },
         {
           "address": "0x004ffb90",

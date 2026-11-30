@@ -3,6 +3,8 @@
 #include <string.h>
 #include <mw/common.h>
 
+#define MW_VSLOT(n) virtual void V##n();
+
 class BaseObject {
 public:
     BaseObject();
@@ -87,7 +89,6 @@ float Script::GetFloatValue(unsigned int uiIndex, bool bUseReference) {
     return m_pfFloats[uiIndex];
 }
 
-#define MW_VSLOT(n) virtual void V##n();
 class Region {
 public:
     MW_VSLOT(0) MW_VSLOT(1) MW_VSLOT(2) MW_VSLOT(3) MW_VSLOT(4)
@@ -132,9 +133,27 @@ public:
     Node* FUN_0047e720();   // next
 };
 
+class IdentifiedObject {
+public:
+    MW_VSLOT(0) MW_VSLOT(1) MW_VSLOT(2) MW_VSLOT(3) MW_VSLOT(4) MW_VSLOT(5) MW_VSLOT(6) MW_VSLOT(7)
+    virtual const char* GetObjectID();   // vtable +0x20
+};
+class IdentifiedList {
+public:
+    struct Node {
+        char m_pad00[8];
+        IdentifiedObject* m_pData;   // +0x08
+    };
+    Node* FUN_0047e710();   // first
+    Node* FUN_0047e720();   // next
+};
+
 class NonDynamicData {
 public:
     NamedObject* FindRace(const char* pcId);
+    IdentifiedObject* FindScriptByName(const char* pcId);
+    IdentifiedObject* FindGlobalVariable(const char* pcId);
+    IdentifiedObject* GetRegionById(const char* pcId);
     NamedObject* FindClass(const char* pcId);
     NamedObject* FindFaction(const char* pcId);
     char m_pad00[0x1C];
@@ -142,6 +161,11 @@ public:
     char m_pad20[4];
     ObjectList* m_pClasses;   // +0x24
     ObjectList* m_pFactions;  // +0x28
+    IdentifiedList* m_pScripts;           // +0x2C
+    char m_pad30[0x38 - 0x30];
+    IdentifiedList* m_pGlobalVariables;   // +0x38
+    char m_pad3C[4];
+    IdentifiedList* m_pRegions;           // +0x40
 };
 
 NamedObject* NonDynamicData::FindRace(const char* pcId) {
@@ -164,6 +188,30 @@ NamedObject* NonDynamicData::FindFaction(const char* pcId) {
     for (ObjectList::Node* p = m_pFactions->FUN_0047e710(); p; p = m_pFactions->FUN_0047e720()) {
         NamedObject* pFaction = p->m_pData;
         if (!_stricmp(pFaction->m_szId, pcId)) return pFaction;
+    }
+    return 0;
+}
+
+IdentifiedObject* NonDynamicData::GetRegionById(const char* pcId) {
+    for (IdentifiedList::Node* p = m_pRegions->FUN_0047e710(); p; p = m_pRegions->FUN_0047e720()) {
+        IdentifiedObject* pRegion = p->m_pData;
+        if (!_stricmp(pRegion->GetObjectID(), pcId)) return pRegion;
+    }
+    return 0;
+}
+
+IdentifiedObject* NonDynamicData::FindScriptByName(const char* pcId) {
+    for (IdentifiedList::Node* p = m_pScripts->FUN_0047e710(); p; p = m_pScripts->FUN_0047e720()) {
+        IdentifiedObject* pScript = p->m_pData;
+        if (!_stricmp(pScript->GetObjectID(), pcId)) return pScript;
+    }
+    return 0;
+}
+
+IdentifiedObject* NonDynamicData::FindGlobalVariable(const char* pcId) {
+    for (IdentifiedList::Node* p = m_pGlobalVariables->FUN_0047e710(); p; p = m_pGlobalVariables->FUN_0047e720()) {
+        IdentifiedObject* pGlobal = p->m_pData;
+        if (!_stricmp(pGlobal->GetObjectID(), pcId)) return pGlobal;
     }
     return 0;
 }

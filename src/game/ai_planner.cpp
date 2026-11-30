@@ -1,6 +1,12 @@
 // TES3 AIPlanner and AIPackage: small methods.
 #include <mw/common.h>
 
+class Reference {
+public:
+    char m_pad00[8];
+    unsigned int m_uiFlags;   // +0x08: bit 11 = disabled
+};
+
 #define MW_VSLOT(n) virtual void V##n();
 class MobileActor {
 public:
@@ -12,6 +18,17 @@ public:
     virtual void EnterLeaveSimulation(bool bEnter);   // vtable +0x70
     void FUN_0052d2f0(int iUnknown);
     void FUN_00521b70(MobileActor* pFriend);   // add a friendly actor
+    bool IsActive() {
+        bool bActive = (m_uiActorFlags >> 2) & 1;
+        if (bActive && m_pReference) {
+            bool bDisabled = (m_pReference->m_uiFlags >> 11) & 1;
+            if (bDisabled) bActive = false;
+        }
+        return bActive;
+    }
+    char m_pad04[0x10 - 4];
+    unsigned int m_uiActorFlags;   // +0x10
+    Reference* m_pReference;       // +0x14
 };
 
 class AIPlanner {
@@ -48,6 +65,7 @@ public:
         m_pTargetActor = pActor;
     }
     void SetTargetActorAsFriend(MobileActor* pActor);
+    void SetTargetActorAsFriendIfActive(MobileActor* pActor);
     char m_pad00[0xC];
     MobileActor* m_pTargetActor;   // +0x0C
     char m_pad10[0x30 - 0x10];
@@ -59,5 +77,13 @@ public:
 void AIPackage::SetTargetActorAsFriend(MobileActor* pActor) {
     SetTargetActor(pActor);
     if (pActor) pActor->FUN_00521b70(m_pMobileActor);
+    else m_bDone = true;
+}
+
+// NOT MATCHING YET (0x00535730): the inlined IsActive differs (the original
+// shares one register holding 1 between the flag tests and the done flag).
+void AIPackage::SetTargetActorAsFriendIfActive(MobileActor* pActor) {
+    SetTargetActor(pActor);
+    if (pActor && pActor->IsActive()) pActor->FUN_00521b70(m_pMobileActor);
     else m_bDone = true;
 }
