@@ -1,0 +1,37 @@
+// TES3's linked list (MWSE: NI::IteratedList). One non-template set of
+// functions serves every element type, so a node's data is a void* here.
+#ifndef GAME_ITERATED_LIST_H
+#define GAME_ITERATED_LIST_H
+
+#include <mw/common.h>
+
+class IteratedList {
+public:
+    struct Node {
+        Node* m_pNext;   // +0x00
+        Node* m_pPrev;   // +0x04
+        void* m_pData;   // +0x08
+    };
+
+    IteratedList();                               // 0x0047e1e0
+    virtual ~IteratedList();                      // 0x0047e280
+    void AddTail(void* pData);                    // 0x0047e360
+    void FUN_0047e460(void* pData);               // adds pData (used for stolen-from owners)
+    void InsertAt(void* pData, int iIndex);       // 0x0047e4d0
+    void RemoveNode(Node* pNode);                 // 0x0047e610
+    void RemoveData(void* pData);                 // 0x0047e6a0
+    void RemoveAll();                             // 0x0047e6f0
+    Node* GetFirst();                             // 0x0047e710: also resets the cursor
+    Node* GetNext();                              // 0x0047e720: advances the cursor
+    void* FUN_0047e780(void* pData);              // finds pData
+
+    unsigned int m_uiCount;   // +0x04
+    Node* m_pHead;            // +0x08
+    Node* m_pTail;            // +0x0C
+    Node* m_pCursor;          // +0x10
+};
+MW_ASSERT_OFFSET(IteratedList, m_uiCount, 0x04);
+MW_ASSERT_OFFSET(IteratedList, m_pCursor, 0x10);
+MW_ASSERT_SIZE(IteratedList, 0x14);
+
+#endif // GAME_ITERATED_LIST_H

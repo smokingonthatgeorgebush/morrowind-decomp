@@ -1,0 +1,86 @@
+// TES3File: a master, plugin or save file (MWSE TES3::GameFile).
+#ifndef GAME_TES3_FILE_H
+#define GAME_TES3_FILE_H
+
+#include <mw/common.h>
+
+class Cell;
+
+struct RecordHeader {        // MWSE GameFile::Header
+    unsigned int m_uiTag;
+    unsigned int m_uiSize;
+    unsigned int m_uiUnknown;
+    unsigned int m_uiFlags;
+};
+
+struct SubrecordHeader {     // MWSE GameFile::ChunkHeader
+    unsigned int m_uiTag;
+    unsigned int m_uiSize;
+};
+
+class FileStream {
+public:
+    virtual void VirtualSlot0();
+    virtual void VirtualSlot4();
+    virtual int Read(void* pBuffer, unsigned int uiSize);                  // +0x08
+    virtual unsigned int Write(const void* pBuffer, unsigned int uiSize);  // +0x0C
+    virtual void Seek(unsigned int uiPosition, int iOrigin);              // +0x10
+    void FUN_00475850();   // flushes
+};
+
+// A list whose first field is its count; that count is read through the
+// folded "return the first field" getter (0x004ee8b0).
+class MasterNameList {
+public:
+    unsigned int GetCount();   // 0x004ee8b0
+};
+
+class TES3File {
+public:
+    unsigned int GetNextSubrecord();
+    unsigned int GetFirstSubrecord();
+    TES3File* GetMaster(unsigned int uiIndex);
+    unsigned char GetFlag20();
+    unsigned char GetToLoad();
+    void SetToLoad(bool bLoad);
+
+    int m_iErrorCode;                      // +0x000
+    FileStream* m_pIOObjectBeforeSave;     // +0x004
+    FileStream* m_pIOObject;               // +0x008
+    char m_szFileName[260];                // +0x00C
+    char m_szPath[260];                    // +0x110
+    char m_pad214[0x224 - 0x214];
+    Cell* m_pCell224;                      // +0x224
+    int m_i228;                            // +0x228
+    RecordHeader m_kCurrentFormHeader;     // +0x22C
+    SubrecordHeader m_kCurrentChunkHeader; // +0x23C
+    char m_pad244[4];
+    unsigned int m_uiFileOffsetNextForm;   // +0x248
+    unsigned int m_uiCountFormBytesRead;   // +0x24C
+    char m_pad250[0x254 - 0x250];
+    RecordHeader m_kWriteFormHeader;       // +0x254
+    unsigned int m_uiFileOffsetCurrentForm;// +0x264
+    unsigned int m_uiBytesWritten;         // +0x268
+    char m_aFindData[0x140];               // +0x26C: WIN32_FIND_DATAA
+    float m_fVersion;                      // +0x3AC
+    char m_pad3B0[4];
+    char m_szAuthor[32];                   // +0x3B4
+    char m_szDescription[256];             // +0x3D4
+    unsigned int m_uiCountRecords;         // +0x4D4
+    unsigned int m_uiFlags;                // +0x4D8: bit 2 to load, bit 5 unknown
+    int m_iLoadIndex;                      // +0x4DC
+    MasterNameList* m_pMasterNames;        // +0x4E0
+    void* m_pMasterFileSizes;              // +0x4E4
+    TES3File** m_ppMasters;                // +0x4E8
+};
+MW_ASSERT_OFFSET(TES3File, m_szPath, 0x110);
+MW_ASSERT_OFFSET(TES3File, m_kCurrentFormHeader, 0x22C);
+MW_ASSERT_OFFSET(TES3File, m_kCurrentChunkHeader, 0x23C);
+MW_ASSERT_OFFSET(TES3File, m_uiFileOffsetNextForm, 0x248);
+MW_ASSERT_OFFSET(TES3File, m_kWriteFormHeader, 0x254);
+MW_ASSERT_OFFSET(TES3File, m_fVersion, 0x3AC);
+MW_ASSERT_OFFSET(TES3File, m_uiCountRecords, 0x4D4);
+MW_ASSERT_OFFSET(TES3File, m_pMasterNames, 0x4E0);
+MW_ASSERT_OFFSET(TES3File, m_ppMasters, 0x4E8);
+
+#endif // GAME_TES3_FILE_H

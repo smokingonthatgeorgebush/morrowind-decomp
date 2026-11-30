@@ -1,0 +1,151 @@
+// TES3::WorldController: the game's main controller (MWSE layout).
+#ifndef GAME_WORLD_CONTROLLER_H
+#define GAME_WORLD_CONTROLLER_H
+
+#include <mw/common.h>
+
+class AudioController;
+class InputController;
+class MouseController;
+class Script;
+class WeatherController;
+class MobManager;
+class KillCounter;
+class MagicInstanceController;
+class MobilePlayer;
+class ItemData;
+class IteratedList;
+class InventoryData;
+class Cell;
+class Fader;
+class Sound;
+class NiNode;
+
+// Game setting (GMST) indices used by the decompiled code.
+enum GameSetting {
+    GMST_fFatigueBase = 0x3EE,
+    GMST_fFatigueMult = 0x3EF
+};
+
+struct GlobalVariable {
+    char m_pad00[0x34];
+    float m_fValue;   // +0x34
+};
+
+class MenuController {
+public:
+    char m_pad00[0x10];
+    void* m_pUnknown10;      // +0x10
+    char m_pad14[0x24 - 0x14];
+    unsigned int m_uiFlags;  // +0x24
+};
+
+class WorldController {
+public:
+    float GetFloatGameSetting(int iGameSetting);   // 0x0040f950
+    MobilePlayer* GetMobilePlayer();               // 0x0040ff20
+    void FUN_00410740(ItemData* pItemData);        // forgets references to an item data
+
+    int m_iFramesSinceLastFPSMeasure;        // +0x000
+    int m_iFramesPerFPSMeasure;              // +0x004
+    float m_fLightFlickerSimTickRate;        // +0x008
+    float m_fMinFPS;                         // +0x00C
+    float m_fMaxFPS;                         // +0x010
+    float m_fFramesPerSecond;                // +0x014
+    float m_fLightFlickerSimTicksToSimulate; // +0x018
+    float m_fLightFlickerSimTicksSmoothed;   // +0x01C
+    unsigned int m_uiSystemTimeMillis;       // +0x020
+    unsigned int m_uiLastFrameTimeMillis;    // +0x024
+    unsigned int m_uiLastFPSMeasureTimeMillis; // +0x028
+    float m_fDeltaTime;                      // +0x02C
+    void* m_pRenderer;                       // +0x030
+    AudioController* m_pAudioController;    // +0x034
+    char m_pad038[0x40 - 0x38];
+    void* m_apFonts[3];                      // +0x040
+    InputController* m_pInputController;    // +0x04C
+    MouseController* m_pMouseController;    // +0x050
+    Script* m_pScriptCompileAndRun;          // +0x054
+    WeatherController* m_pWeatherController; // +0x058
+    MobManager* m_pMobManager;               // +0x05C
+    KillCounter* m_pPlayerKills;             // +0x060
+    void* m_pJournalHTML;                    // +0x064
+    void* m_pSplashController;               // +0x068
+    IteratedList* m_pJournalController;      // +0x06C
+    MagicInstanceController* m_pMagicInstanceController;   // +0x070
+    void* m_pVFXManager;                     // +0x074
+    int m_iViewWidth;                        // +0x078
+    int m_iViewHeight;                       // +0x07C
+    int m_iBitDepth;                         // +0x080
+    int m_bShadows;                          // +0x084
+    float m_fHelpDelay;                      // +0x088
+    unsigned char m_ucHudStyle;              // +0x08C
+    float m_fMenuAlpha;                      // +0x090
+    bool m_bCursorOff;                       // +0x094
+    float m_fAIDistanceScale;                // +0x098
+    float m_fDifficulty;                     // +0x09C
+    int m_iWerewolfFOV;                      // +0x0A0
+    float m_fProjectionDistance;             // +0x0A4
+    GlobalVariable* m_pGvarGameHour;         // +0x0A8
+    GlobalVariable* m_pGvarYear;             // +0x0AC
+    GlobalVariable* m_pGvarMonth;            // +0x0B0
+    GlobalVariable* m_pGvarDay;              // +0x0B4
+    GlobalVariable* m_pGvarDaysPassed;       // +0x0B8
+    GlobalVariable* m_pGvarTimescale;        // +0x0BC
+    GlobalVariable* m_pGvarCharGenState;     // +0x0C0
+    GlobalVariable* m_pGvarMonthsToRespawn;  // +0x0C4
+    void* m_hWndParent;                      // +0x0C8
+    void* m_hWnd;                            // +0x0CC
+    void* m_hInstance;                       // +0x0D0
+    bool m_bFlagEventMenuModeOn;             // +0x0D4
+    bool m_bFlagEventMenuModeOff;            // +0x0D5
+    bool m_bFlagMenuMode;                    // +0x0D6
+    char m_pad0D7;
+    bool m_bCollisionEnabled;                // +0x0D8
+    bool m_bShowActorCollisionBoxes;         // +0x0D9
+    char m_cDisableAI;                       // +0x0DA
+    bool m_bStopGameLoop;                    // +0x0DB
+    char m_pad0DC[0xE0 - 0xDC];
+    bool m_bFlagTeleportingDisabled;         // +0x0E0
+    bool m_bFlagLevitationDisabled;          // +0x0E1
+    bool m_bUseBestAttack;                   // +0x0E2
+    bool m_bQuickSaveWhenResting;            // +0x0E3
+    char m_pad0E4[0xE7 - 0xE4];
+    bool m_bShaderWaterReflectsTerrain;      // +0x0E7
+    float m_fMouseSensitivity;               // +0x0E8
+    float m_fHorzSensitivity;                // +0x0EC
+    int m_iShaderWaterReflectUpdate;         // +0x0F0
+    NiNode* m_pNodeCursor;                   // +0x0F4
+    char m_aCameras[0x2DC - 0xF8];           // +0x0F8: render cameras and targets
+    void* m_pShadowManager;                  // +0x2DC
+    void* m_pMapController;                  // +0x2E0
+    MenuController* m_pMenuController;       // +0x2E4
+    InventoryData* m_pInventoryData;         // +0x2E8
+    Sound* m_apSounds[16];                   // +0x2EC: weapon swish ... item repair
+    Cell* m_pStartingCell;                   // +0x32C
+    float m_fDeadFloatScale;                 // +0x330
+    char m_pad334[4];
+    IteratedList* m_pGlobalScripts;          // +0x338
+    IteratedList* m_pAllMobileActors;        // +0x33C
+    IteratedList* m_pRechargingItems;        // +0x340
+    bool m_bShowSubtitles;                   // +0x344
+    int m_iCountMusicTracksBattle;           // +0x348
+    int m_iCountMusicTracksExplore;          // +0x34C
+    int m_iMusicSituation;                   // +0x350
+    Fader* m_pTransitionFader;               // +0x354
+    Fader* m_pBlindnessFader;                // +0x358
+    Fader* m_pSunglareFader;                 // +0x35C
+    Fader* m_pHitFader;                      // +0x360
+    Fader* m_pWerewolfFader;                 // +0x364
+};
+MW_ASSERT_OFFSET(WorldController, m_fDeltaTime, 0x2C);
+MW_ASSERT_OFFSET(WorldController, m_pInputController, 0x4C);
+MW_ASSERT_OFFSET(WorldController, m_pMagicInstanceController, 0x70);
+MW_ASSERT_OFFSET(WorldController, m_pGvarGameHour, 0xA8);
+MW_ASSERT_OFFSET(WorldController, m_bFlagMenuMode, 0xD6);
+MW_ASSERT_OFFSET(WorldController, m_pMenuController, 0x2E4);
+MW_ASSERT_OFFSET(WorldController, m_pGlobalScripts, 0x338);
+MW_ASSERT_OFFSET(WorldController, m_iMusicSituation, 0x350);
+
+extern WorldController* g_pWorldController;   // 0x007c67dc
+
+#endif // GAME_WORLD_CONTROLLER_H

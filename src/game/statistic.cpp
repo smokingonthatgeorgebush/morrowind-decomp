@@ -2,31 +2,7 @@
 // health, magicka and fatigue. 0x00401000-0x004012d5.
 #include <windows.h>   // min/max macros
 #include <iostream>    // the original file included it: its static init objects follow the code
-#include <mw/common.h>
-
-class Statistic {
-public:
-    Statistic(float value);
-    ~Statistic();
-    float GetBase() const;
-    virtual float GetCurrent() const;
-    void ModBaseWithCaps(float delta, bool capLow, bool capHigh);
-    void ModCurrentWithCaps(float delta, bool capLow, bool capAtBase, bool capHigh);
-    void SetBase(float value);
-    void SetCurrentCapped(float value, bool capped);
-    void SetBaseAndCurrent(float value);
-    void SetCurrentToBase();
-    float GetNormalized();
-protected:
-    float m_base;     // +0x04
-    float m_current;  // +0x08
-};
-MW_ASSERT_SIZE(Statistic, 0xC);
-
-class SkillStatistic : public Statistic {
-public:
-    void ModSkillCapped(float delta, bool capLow, bool capHigh);
-};
+#include <game/statistic.h>
 
 Statistic::Statistic(float value) {   // not an initializer list: VC6 then stores the vtable first
     m_base = value;

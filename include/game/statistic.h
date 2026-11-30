@@ -1,0 +1,33 @@
+// TES3::Statistic: a base/current value pair used for attributes, skills,
+// health, magicka and fatigue. Code 0x00401000-0x004012d5 (statistic.cpp).
+#ifndef GAME_STATISTIC_H
+#define GAME_STATISTIC_H
+
+#include <mw/common.h>
+
+class Statistic {
+public:
+    Statistic(float value);
+    ~Statistic();
+    float GetBase() const;
+    virtual float GetCurrent() const;   // vtable 0x00746464, slot 0
+    void ModBaseWithCaps(float delta, bool capLow, bool capHigh);
+    void ModCurrentWithCaps(float delta, bool capLow, bool capAtBase, bool capHigh);
+    void SetBase(float value);
+    void SetCurrentCapped(float value, bool capped);
+    void SetBaseAndCurrent(float value);
+    void SetCurrentToBase();
+    float GetNormalized();
+protected:
+    float m_base;     // +0x04
+    float m_current;  // +0x08
+};
+MW_ASSERT_SIZE(Statistic, 0xC);
+
+class SkillStatistic : public Statistic {
+public:
+    void ModSkillCapped(float delta, bool capLow, bool capHigh);
+    unsigned int m_uiSkillType;   // +0x0C
+};
+
+#endif // GAME_STATISTIC_H

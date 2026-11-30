@@ -1,20 +1,7 @@
-// TES3 Cell: grid coordinates of exterior cells (interior cells reuse the
-// memory, so the accessors check the interior flag first).
-#include <mw/common.h>
-
-class Cell {
-public:
-    int GetExteriorGridX();
-    void SetGridX(int iX);
-    int GetExteriorGridY();
-    void SetGridY(int iY);
-
-    char m_pad00[0x18];
-    unsigned int m_uiCellFlags;   // +0x18: bit 0 = interior
-    char m_pad1C[0x24 - 0x1C];
-    int m_iGridX;                 // +0x24 (exterior cells only)
-    int m_iGridY;                 // +0x28
-};
+// TES3::Cell: grid coordinates (interior cells reuse the memory, so the
+// accessors check the interior flag first) and adding references.
+#include <game/cell.h>
+#include <game/reference.h>
 
 int Cell::GetExteriorGridX() {
     if (m_uiCellFlags & 1) return 0;
@@ -32,4 +19,21 @@ int Cell::GetExteriorGridY() {
 
 void Cell::SetGridY(int iY) {
     if (!(m_uiCellFlags & 1)) m_iGridY = iY;
+}
+
+// Actors go to the actor list, everything else to the persistent list.
+void Cell::InsertReference(Reference* pReference) {
+    if (pReference && pReference->m_pBaseObject) {
+        switch (pReference->m_pBaseObject->m_kObjectType.Get()) {
+        case 0x41455243:   // CREA
+        case 0x43455243:   // CREC
+        case 0x4343504E:   // NPCC
+        case 0x5F43504E:   // NPC_
+            m_kActors.FUN_004f1a40(pReference);
+            break;
+        default:
+            m_kPersistentRefs.FUN_004f1a40(pReference);
+            break;
+        }
+    }
 }

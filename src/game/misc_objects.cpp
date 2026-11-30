@@ -166,7 +166,8 @@ public:
 };
 extern WorldController* g_pWorldController;
 
-bool UI_RequestMenuModeOff() {
+// The menu id the callers pass is unused (MWSE declares no parameter).
+bool UI_RequestMenuModeOff(short) {
     WorldController* pWC = g_pWorldController;
     if (pWC->m_bMenuMode) {
         pWC->m_bMenuModeOffRequested = true;

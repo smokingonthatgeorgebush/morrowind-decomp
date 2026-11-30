@@ -1,0 +1,157 @@
+// The TES3 object hierarchy: BaseObject -> Object -> PhysicalObject (MWSE
+// names). Virtual slot names follow MWSE's vtable definitions; slots MWSE
+// does not name are VirtualSlotXX (XX = byte offset in the vtable).
+#ifndef GAME_OBJECT_H
+#define GAME_OBJECT_H
+
+#include <mw/common.h>
+#include <ni/NiRefObject.h>
+
+class NiNode;
+class TES3File;
+class Script;
+class Sound;
+class Race;
+class Class;
+class Faction;
+class Enchantment;
+class Reference;
+class IteratedList;
+
+// The type tag at +0x04 is read through a one-line getter that the linker
+// folded with every other "return the first field" function (0x004ee8b0).
+class ObjectTypeTag {
+public:
+    int Get();       // 0x004ee8b0
+    int m_iType;     // a four-character code, e.g. 'ACTI' = 0x49544341
+};
+
+class BaseObject {
+public:
+    BaseObject();                                          // 0x004ee8d0
+    virtual ~BaseObject();                                 // 0x004ee910 (slot 0x00)
+    virtual bool LoadObjectSpecific(TES3File* pFile);      // 0x04
+    virtual bool SaveRecordSpecific(TES3File* pFile);      // 0x08
+    virtual bool LoadObject(TES3File* pFile);              // 0x0C
+    virtual bool SaveObject(TES3File* pFile);              // 0x10
+    virtual void SetObjectModified(bool bModified);        // 0x14
+    virtual void SetFlagMovedRef(bool bMoved);             // 0x18
+    virtual void VirtualSlot1C();
+    virtual const char* GetObjectID();                     // 0x20
+    virtual void Copy(BaseObject* pFrom);                  // 0x24
+    virtual void SetID(const char* pcID);                  // 0x28
+    virtual NiNode* GetSceneGraphNode();                   // 0x2C
+    virtual void VirtualSlot30();
+    virtual void VirtualSlot34();
+    virtual const char* GetName();                         // 0x38
+    virtual const char* GetIconPath();                     // 0x3C
+    virtual void VirtualSlot40();
+    virtual void VirtualSlot44();
+    virtual const char* GetModelPath();                    // 0x48
+    virtual Script* GetScript();                           // 0x4C
+    virtual Sound* GetSound();                             // 0x50
+    virtual const char* GetRaceID();                       // 0x54
+    virtual const char* GetClassID();                      // 0x58
+    virtual const char* GetFactionID();                    // 0x5C
+    virtual Race* GetRace();                               // 0x60
+    virtual Class* GetClass();                             // 0x64
+    virtual Faction* GetFaction();                         // 0x68
+    virtual bool IsFemale();                               // 0x6C
+    virtual int GetFactionRank();                          // 0x70
+    virtual int GetLevel();                                // 0x74
+    virtual void VirtualSlot78();
+    virtual void SetDispositionRaw(int iDisposition);      // 0x7C
+    virtual int ModDisposition(int iDelta);                // 0x80
+    virtual int GetReputation();                           // 0x84
+    virtual void SetReputation(int iReputation);           // 0x88
+    virtual int GetDispositionRaw();                       // 0x8C
+    virtual void ModReputation(int iDelta);                // 0x90
+    virtual int GetType();                                 // 0x94
+    virtual const char* GetTypeName();                     // 0x98
+    virtual float GetWeight();                             // 0x9C
+    virtual int GetValue();                                // 0xA0
+    virtual void SetDurability(int iDurability);           // 0xA4
+    virtual int GetDurability();                           // 0xA8
+    virtual int GetMagicka();                              // 0xAC
+    virtual int GetFatigue();                              // 0xB0
+    virtual float GetQuality();                            // 0xB4
+    virtual bool IsLeftPartOfPair();                       // 0xB8
+    virtual bool IsEssential();                            // 0xBC
+    virtual bool IsRespawn();                              // 0xC0
+    virtual void VirtualSlotC4();
+    virtual int GetUses();                                 // 0xC8
+    virtual int GetEnchantCapacity();                      // 0xCC
+    virtual Enchantment* GetEnchantment();                 // 0xD0
+    virtual Enchantment* SetEnchantment(Enchantment* p);   // 0xD4
+    virtual void* GetAIConfig();                           // 0xD8
+    virtual void* GetAIConfigsList();                      // 0xDC
+    virtual void ResolveInternalIDs();                     // 0xE0
+    virtual void VirtualSlotE4();
+    virtual bool GetAutoCalc();                            // 0xE8
+    virtual void SetAutoCalc(bool bAutoCalc);              // 0xEC
+    virtual void VirtualSlotF0();
+    virtual NiNode* CloneNewSceneNode();                   // 0xF4
+    virtual void ReleaseClone();                           // 0xF8
+    virtual void SetModelPath(const char* pcPath);         // 0xFC
+    virtual void VirtualSlot100();
+    virtual void VirtualSlot104();
+    virtual bool IsLocationMarker();                       // 0x108
+    virtual void SetName(const char* pcName);              // 0x10C
+    virtual void ReevaluateEquipment();                    // 0x110
+    virtual void VirtualSlot114();
+    virtual void VirtualSlot118();
+    virtual void ResetVisualNode();                        // 0x11C
+    virtual float GetScale();                              // 0x120
+    virtual void SetScale(float fScale);                   // 0x124
+    virtual void VirtualSlot128();
+    virtual int VirtualSlot12C();
+    virtual bool SaveStolenFlags(TES3File* pFile);         // 0x130
+    virtual bool LoadMesh();                               // 0x134
+    virtual void ApplyCollisionMode(NiNode* pNode, int i1, int i2);   // 0x138
+    virtual NiNode* CloneNewModelWithBodyParts(Reference* pReference); // 0x13C
+    virtual bool ReloadBaseModel(const char* pcPath);      // 0x140
+    virtual IteratedList* GetStolenList();                 // 0x144
+
+    // Bit 3 of the flags: the object's strings belong to someone else.
+    bool GetSharedStrings() { return (m_uiObjectFlags >> 3) & 1; }
+
+    ObjectTypeTag m_kObjectType;     // +0x04
+    unsigned int m_uiObjectFlags;    // +0x08: bit 1 modified, bit 3 shared strings, bit 5 deleted
+    TES3File* m_pSourceMod;          // +0x0C
+};
+MW_ASSERT_OFFSET(BaseObject, m_kObjectType, 0x04);
+MW_ASSERT_OFFSET(BaseObject, m_pSourceMod, 0x0C);
+
+class Object : public BaseObject {
+public:
+    Object();                                       // 0x004f0be0
+    virtual ~Object();                              // 0x004f0ca0
+
+    NiPointer<NiNode> m_spSceneNode;                // +0x10
+    void* m_pOwningCollection;                      // +0x14
+    void* m_pReferenceToThis;                       // +0x18
+    Object* m_pPreviousInCollection;                // +0x1C
+    Object* m_pNextInCollection;                    // +0x20
+    NiPointer<NiNode> m_spSceneCollisionRoot;       // +0x24
+};
+MW_ASSERT_OFFSET(Object, m_spSceneNode, 0x10);
+MW_ASSERT_OFFSET(Object, m_spSceneCollisionRoot, 0x24);
+MW_ASSERT_SIZE(Object, 0x28);
+
+class PhysicalObject : public Object {
+public:
+    PhysicalObject();                               // 0x004eee80
+    virtual ~PhysicalObject();                      // 0x004eef50
+    bool GetStolenFlag(BaseObject* pOwner);
+    void AddStolenFlag(BaseObject* pOwner);
+    void RemoveStolenFlag(BaseObject* pOwner);
+
+    void* m_pBoundingBox;                           // +0x28
+    char* m_pcObjectID;                             // +0x2C
+};
+MW_ASSERT_OFFSET(PhysicalObject, m_pBoundingBox, 0x28);
+MW_ASSERT_SIZE(PhysicalObject, 0x30);
+
+bool FUN_0049a7d0(PhysicalObject* pObject);         // the object can't be marked stolen
+
+#endif // GAME_OBJECT_H
