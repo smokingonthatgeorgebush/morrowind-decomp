@@ -1,5 +1,5 @@
-// A small holder of an NiCamera and its frustum settings (working name
-// CameraHelper). Code 0x004044d0-0x00404bda.
+// WorldControllerRenderCamera::CameraData (MWSE's name): an NiCamera and its
+// frustum settings. Code 0x004044d0-0x00404bda.
 #include <mw/common.h>
 #include <ni/NiRefObject.h>
 #include <math.h>
@@ -34,10 +34,10 @@ extern float DAT_007c47fc;   // largest far/near ratio
 // VC6 does not fold const floats: they are loaded from .rdata.
 static const float s_fZero = 0.0f;
 
-class CameraHelper {
+class CameraData {
 public:
-    CameraHelper();
-    ~CameraHelper();
+    CameraData();
+    ~CameraData();
     void Reset();
     void ReleaseUnknown();
     void Shutdown();
@@ -51,19 +51,19 @@ public:
     int m_iWidth;                         // +0x14
     int m_iHeight;                        // +0x18
 };
-MW_ASSERT_SIZE(CameraHelper, 0x1C);
+MW_ASSERT_SIZE(CameraData, 0x1C);
 
-CameraHelper::CameraHelper() {
+CameraData::CameraData() {
     Reset();
 }
 
-CameraHelper::~CameraHelper() {
+CameraData::~CameraData() {
     if (m_spCamera) {
         Reset();
     }
 }
 
-void CameraHelper::Reset() {
+void CameraData::Reset() {
     m_fFov = s_fZero;
     m_fNear = s_fZero;
     m_fFar = s_fZero;
@@ -73,7 +73,7 @@ void CameraHelper::Reset() {
     m_spUnknown = 0;
 }
 
-void CameraHelper::Shutdown() {
+void CameraData::Shutdown() {
     if (m_spCamera) {
         Reset();
     }
@@ -82,7 +82,7 @@ void CameraHelper::Shutdown() {
 // NOT MATCHING YET (0x00404960, 200 bytes; this version is 178). The logic is
 // right; the original spills the field of view and -tan to the stack and
 // computes bottom before top, which this source does not reproduce yet.
-void CameraHelper::UpdateFrustum() {
+void CameraData::UpdateFrustum() {
     float fFov = m_fFov * DEG_TO_RAD;
     NiFrustum kFrustum;
     kFrustum.m_fFar = m_fFar;
@@ -98,7 +98,7 @@ void CameraHelper::UpdateFrustum() {
     m_spCamera->SetViewFrustum(kFrustum);
 }
 
-void CameraHelper::ReleaseUnknown() {
+void CameraData::ReleaseUnknown() {
     m_spUnknown = 0;
     if (m_spCamera) {
         m_spCamera->m_spUnknown144 = 0;

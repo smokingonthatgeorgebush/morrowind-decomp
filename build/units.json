@@ -15,6 +15,20 @@
   },
   "units": [
     {
+      "source": "src/game/armor.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004a1270",
+          "name": "?GetSlotName@Armor@@QAEPBDXZ"
+        },
+        {
+          "address": "0x004a38e0",
+          "name": "?GetSlotName@Clothing@@QAEPBDXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/audio_controller.cpp",
       "module": "game",
       "functions": [
@@ -471,16 +485,16 @@
       ]
     },
     {
-      "source": "src/game/camera_helper.cpp",
+      "source": "src/game/camera_data.cpp",
       "module": "game",
       "functions": [
         {
           "address": "0x004044d0",
-          "name": "??0CameraHelper@@QAE@XZ"
+          "name": "??0CameraData@@QAE@XZ"
         },
         {
           "address": "0x00404570",
-          "name": "??1CameraHelper@@QAE@XZ"
+          "name": "??1CameraData@@QAE@XZ"
         },
         {
           "address": "0x00404630",
@@ -488,15 +502,15 @@
         },
         {
           "address": "0x00404640",
-          "name": "?Reset@CameraHelper@@QAEXXZ"
+          "name": "?Reset@CameraData@@QAEXXZ"
         },
         {
           "address": "0x004048f0",
-          "name": "?Shutdown@CameraHelper@@QAEXXZ"
+          "name": "?Shutdown@CameraData@@QAEXXZ"
         },
         {
           "address": "0x00404b90",
-          "name": "?ReleaseUnknown@CameraHelper@@QAEXXZ"
+          "name": "?ReleaseUnknown@CameraData@@QAEXXZ"
         }
       ]
     },
@@ -519,6 +533,48 @@
         {
           "address": "0x004dba00",
           "name": "?SetGridY@Cell@@QAEXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_object.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00521620",
+          "name": "?GetInventory@MobileObject@@QAEPAVInventory@@XZ"
+        },
+        {
+          "address": "0x0052b3c0",
+          "name": "?GetCombatSpellList@MobileActor@@QAEPAXXZ"
+        },
+        {
+          "address": "0x0052c990",
+          "name": "?RetireMagic@MobileObject@@QAEXXZ"
+        },
+        {
+          "address": "0x00542130",
+          "name": "?GetOpacity@ActorAnimationController@@QAEMXZ"
+        },
+        {
+          "address": "0x00556580",
+          "name": "?GetWeaponSpeed@MobileActor@@QAEMXZ"
+        },
+        {
+          "address": "0x005615a0",
+          "name": "?OnActorCollision@MobileObject@@QAEXH@Z"
+        },
+        {
+          "address": "0x005615c0",
+          "name": "?OnObjectCollision@MobileObject@@QAE_NHH@Z"
+        },
+        {
+          "address": "0x005615e0",
+          "name": "?OnTerrainCollision@MobileObject@@QAE_NH@Z"
+        },
+        {
+          "address": "0x00561600",
+          "name": "?OnActivatorCollision@MobileObject@@QAEHH@Z"
         }
       ]
     },
@@ -950,12 +1006,32 @@
       }
     },
     {
+      "source": "src/game/weather_controller.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004424e0",
+          "name": "?GetCurrentWeatherIndex@WeatherController@@QAEHXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/world_controller.cpp",
       "module": "game",
       "functions": [
         {
           "address": "0x0040ff20",
           "name": "?GetMobilePlayer@WorldController@@QAEPAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/world_controller_render_camera.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0050f8c0",
+          "name": "?SetFOV@CameraData@@QAEXM@Z"
         }
       ]
     },

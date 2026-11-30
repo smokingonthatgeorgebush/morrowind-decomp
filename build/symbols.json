@@ -1,6 +1,7 @@
 {
   "_comment": "Named addresses in Morrowind.exe: decorated name -> address. Global data, vtables (??_7Class@@6B@) and functions we reference but do not decompile (CRT stubs such as _atexit). File-local statics go in the unit's \"data\" in units.json. Imports (__imp_*) are resolved from the exe automatically.",
   "symbols": {
+    "?UpdateFrustum@CameraData@@QAEXXZ": "0x00404960",
     "?KillSounds@DataHandler@@QAEHH@Z": "0x0048ca60",
     "?UI_RegisterID@@YAFPBD@Z": "0x0058df10",
     "_DirectSoundCreate@12": "0x00667356",
