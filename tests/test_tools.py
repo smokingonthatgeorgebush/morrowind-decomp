@@ -1,0 +1,206 @@
+"""Tests for the COFF reader and the matcher.
+
+Objects are assembled with clang (target i686-pc-windows-msvc), so the exact
+bytes and relocations are under the test's control. The game is not needed:
+a small fake image stands in for Morrowind.exe. If MW_IMAGE points at a real
+Morrowind.exe 1.6.1820, an extra test runs against it (it reads the bytes at
+run time; no game data is stored in this repository).
+
+  python3 -m unittest discover -s tests -v
+"""
+from __future__ import annotations
+
+import os
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+from mwtools.coff import CoffObject  # noqa: E402
+from mwtools.compare import compare_function  # noqa: E402
+from mwtools.project import Resolver, Unit, FunctionEntry  # noqa: E402
+
+CLANG = shutil.which("clang")
+
+
+def p32(v: int) -> bytes:
+    return struct.pack("<I", v & 0xFFFFFFFF)
+
+
+def func(name: str, body: str) -> str:
+    return (f'.text\n.globl "{name}"\n.def "{name}"\n.scl 2\n.type 32\n.endef\n'
+            f'"{name}":\n{body}\n')
+
+
+class FakeImage:
+    """Just enough of PEImage for compare_function."""
+
+    def __init__(self, chunks: dict[int, bytes], imports: dict[int, tuple[str, str]] | None = None):
+        self.chunks = chunks
+        self._imports = imports or {}
+
+    def _find(self, va):
+        for base, data in self.chunks.items():
+            if base <= va < base + len(data):
+                return base, data
+        return None
+
+    def is_mapped(self, va: int) -> bool:
+        return self._find(va) is not None
+
+    def read(self, va: int, n: int) -> bytes:
+        hit = self._find(va)
+        if hit is None or va + n > hit[0] + len(hit[1]):
+            raise ValueError(f"unmapped read at {va:#x}")
+        return hit[1][va - hit[0]: va - hit[0] + n]
+
+    def imports(self):
+        return self._imports
+
+
+@unittest.skipUnless(CLANG, "clang is needed to assemble test objects")
+class MatcherTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def assemble(self, asm: str) -> CoffObject:
+        src = Path(self.tmp.name) / "t.s"
+        obj = Path(self.tmp.name) / "t.obj"
+        src.write_text(".intel_syntax noprefix\n" + asm)
+        subprocess.run([CLANG, "--target=i686-pc-windows-msvc", "-c", str(src), "-o", str(obj)],
+                       check=True, capture_output=True)
+        return CoffObject(str(obj))
+
+    def resolver(self, functions=(), symbols=None, imports=None):
+        unit = Unit("x.cpp", [], functions=[FunctionEntry(a, n) for n, a in functions])
+        return Resolver([unit], symbols or {}, imports or {})
+
+    # A constructor that stores a vtable pointer: mov eax,ecx; mov dword [eax], vtbl; ret
+    CTOR = func("??0Foo@@QAE@XZ", ".byte 0x8b, 0xc1, 0xc7, 0x00\n.long \"??_7Foo@@6B@\"\n.byte 0xc3")
+    CTOR_ORIG = b"\x8b\xc1\xc7\x00" + p32(0x00750010) + b"\xc3"
+
+    def test_coff_reader(self):
+        obj = self.assemble(self.CTOR)
+        fn = obj.function("??0Foo@@QAE@XZ")
+        self.assertEqual(len(fn.data), 9)
+        self.assertEqual(len(fn.relocs), 1)
+        self.assertEqual(fn.relocs[0].offset, 4)
+        self.assertEqual(obj.symbols[fn.relocs[0].symbol].name, "??_7Foo@@6B@")
+
+    def test_match_with_named_data(self):
+        obj = self.assemble(self.CTOR)
+        img = FakeImage({0x401000: self.CTOR_ORIG})
+        r = compare_function(img, obj, "??0Foo@@QAE@XZ", 0x401000,
+                             self.resolver(symbols={"??_7Foo@@6B@": 0x00750010}), {0x401000: 9})
+        self.assertEqual(r.status, "match", r.message)
+
+    def test_unnamed_data_is_unresolved_with_suggestion(self):
+        obj = self.assemble(self.CTOR)
+        img = FakeImage({0x401000: self.CTOR_ORIG, 0x750000: b"\0" * 64})
+        r = compare_function(img, obj, "??0Foo@@QAE@XZ", 0x401000, self.resolver(), {0x401000: 9})
+        self.assertEqual(r.status, "unresolved")
+        self.assertEqual(r.relocs[0].implied_target, 0x00750010)
+
+    def test_wrong_address_is_mismatch(self):
+        obj = self.assemble(self.CTOR)
+        img = FakeImage({0x401000: self.CTOR_ORIG})
+        r = compare_function(img, obj, "??0Foo@@QAE@XZ", 0x401000,
+                             self.resolver(symbols={"??_7Foo@@6B@": 0x00750020}))
+        self.assertEqual(r.status, "mismatch")
+
+    def test_byte_difference_is_mismatch(self):
+        obj = self.assemble(self.CTOR)
+        orig = bytearray(self.CTOR_ORIG)
+        orig[0] = 0x89
+        img = FakeImage({0x401000: bytes(orig)})
+        r = compare_function(img, obj, "??0Foo@@QAE@XZ", 0x401000,
+                             self.resolver(symbols={"??_7Foo@@6B@": 0x00750010}))
+        self.assertEqual(r.status, "mismatch")
+        self.assertEqual(r.first_diff, 0)
+
+    def test_size_must_match_index(self):
+        obj = self.assemble(self.CTOR)
+        img = FakeImage({0x401000: self.CTOR_ORIG + b"\x90" * 7})
+        r = compare_function(img, obj, "??0Foo@@QAE@XZ", 0x401000,
+                             self.resolver(symbols={"??_7Foo@@6B@": 0x00750010}), {0x401000: 12})
+        self.assertEqual(r.status, "mismatch")
+        self.assertIn("size", r.message)
+
+    def test_call_to_listed_function(self):
+        obj = self.assemble(func("_caller", "call _callee\nret"))
+        # original: call 0x401100 from 0x401000 -> rel32 = 0x401100 - 0x401005
+        img = FakeImage({0x401000: b"\xe8" + p32(0x401100 - 0x401005) + b"\xc3"})
+        ok = compare_function(img, obj, "_caller", 0x401000, self.resolver(functions=[("_callee", 0x401100)]))
+        self.assertEqual(ok.status, "match", ok.message)
+        bad = compare_function(img, obj, "_caller", 0x401000, self.resolver(functions=[("_callee", 0x401200)]))
+        self.assertEqual(bad.status, "mismatch")
+
+    def test_import_through_iat(self):
+        obj = self.assemble(func("_nap", 'push 1\n.byte 0xff, 0x15\n.long "__imp__Sleep@4"\nret'))
+        img = FakeImage({0x401000: b"\x6a\x01\xff\x15" + p32(0x746100) + b"\xc3"})
+        r = compare_function(img, obj, "_nap", 0x401000,
+                             self.resolver(imports={0x746100: ("KERNEL32.dll", "Sleep")}))
+        self.assertEqual(r.status, "match", r.message)
+
+    def test_string_literal_content(self):
+        asm = func("_greet", '.byte 0x68\n.long "$SG100"\n.byte 0xc3') + \
+            '.data\n"$SG100":\n.asciz "Vivec"\n'
+        obj = self.assemble(asm)
+        code = b"\x68" + p32(0x7700a0) + b"\xc3"
+        good = FakeImage({0x401000: code, 0x770000: b"\0" * 0xA0 + b"Vivec\0" + b"\0" * 10})
+        self.assertEqual(compare_function(good, obj, "_greet", 0x401000, self.resolver()).status, "match")
+        bad = FakeImage({0x401000: code, 0x770000: b"\0" * 0xA0 + b"Almal\0" + b"\0" * 10})
+        self.assertEqual(compare_function(bad, obj, "_greet", 0x401000, self.resolver()).status, "mismatch")
+
+    def test_jump_table_inside_function(self):
+        body = (".byte 0xff, 0x24, 0x85\n.long tbl\n"   # jmp [eax*4+tbl]
+                "c0:\n.byte 0xc3\nc1:\n.byte 0xc3\n.p2align 2, 0x90\n"
+                "tbl:\n.long c0\n.long c1")
+        obj = self.assemble(func("_sw", body))
+        base = 0x401000
+        orig = b"\xff\x24\x85" + p32(base + 12) + b"\xc3\xc3\x90\x90\x90" + p32(base + 7) + p32(base + 8)
+        r = compare_function(FakeImage({base: orig}), obj, "_sw", base, self.resolver())
+        self.assertEqual(r.status, "match", r.message)
+
+
+@unittest.skipUnless(CLANG and os.environ.get("MW_IMAGE"), "set MW_IMAGE to run against Morrowind.exe")
+class RealImageTests(unittest.TestCase):
+    def test_image_is_accepted_and_indexed(self):
+        from mwtools.pe import PEImage
+        from mwtools.project import check_image, load_index
+        img = PEImage(os.environ["MW_IMAGE"])
+        check_image(img)
+        index = load_index()
+        self.assertGreater(len(index), 25000)
+        self.assertIn(0x00401000, index)
+
+    def test_roundtrip_first_function(self):
+        """Rebuild the first function's bytes as an object (taken from the
+        image at run time) and check the whole pipeline reports a match."""
+        from mwtools.pe import PEImage
+        from mwtools.project import load_index
+        img = PEImage(os.environ["MW_IMAGE"])
+        index = load_index()
+        addr = 0x00401000
+        code = img.read(addr, index[addr])
+        asm = ".intel_syntax noprefix\n" + func("_f", ".byte " + ", ".join(hex(b) for b in code))
+        with tempfile.TemporaryDirectory() as t:
+            (Path(t) / "f.s").write_text(asm)
+            subprocess.run([CLANG, "--target=i686-pc-windows-msvc", "-c", f"{t}/f.s", "-o", f"{t}/f.obj"],
+                           check=True, capture_output=True)
+            obj = CoffObject(f"{t}/f.obj")
+            r = compare_function(img, obj, "_f", addr, Resolver([], {}, img.imports()), index)
+        self.assertEqual(r.status, "match", r.message)
+
+
+if __name__ == "__main__":
+    unittest.main()

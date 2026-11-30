@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morrowind Decompilation (TES3 decomp) - progress</title>
+<meta name="description" content="Matching decompilation of The Elder Scrolls III: Morrowind (Game of the Year Edition, Morrowind.exe 1.6.1820). C++ source rebuilt function by function until Visual C++ 6.0 produces byte-identical code. Bring your own copy of the game.">
+<meta name="keywords" content="Morrowind decompilation, Morrowind decomp, TES3 decomp, Elder Scrolls III decompilation, Morrowind source code, Morrowind reverse engineering, matching decompilation, MSVC 6, NetImmerse, game preservation">
+<link rel="canonical" href="https://ntgata1-dotcom.github.io/morrowind-decomp/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Morrowind Decompilation (TES3 decomp)">
+<meta property="og:description" content="A matching decompilation of The Elder Scrolls III: Morrowind GOTY (Morrowind.exe 1.6.1820), rebuilt function by function. Live progress.">
+<meta property="og:url" content="https://ntgata1-dotcom.github.io/morrowind-decomp/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Morrowind Decompilation (morrowind-decomp)",
+  "alternateName": ["TES3 decomp", "mw_decomp", "Elder Scrolls III Morrowind decompilation"],
+  "description": "Matching decompilation of The Elder Scrolls III: Morrowind, Game of the Year Edition (Morrowind.exe 1.6.1820), rebuilt in C++ until Visual C++ 6.0 produces byte-identical code.",
+  "codeRepository": "https://github.com/ntgata1-dotcom/morrowind-decomp",
+  "programmingLanguage": ["C++", "Python"],
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "keywords": "decompilation, reverse engineering, Morrowind, TES3, MSVC 6, game preservation"
+}
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f6f3ee;
+  --surface-1: #ffffff;
+  --border: #e2ddd4;
+  --text-primary: #191919;
+  --text-secondary: #5f5a52;
+  --accent: #8a5a1c;
+  --series-1: #257de0;
+  --grid: #ebe7e0;
+  --track: #ece7df;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #13110f;
+    --surface-1: #1c1a17;
+    --border: #322e29;
+    --text-primary: #efefef;
+    --text-secondary: #a39d94;
+    --accent: #d9a35b;
+    --series-1: #338ced;
+    --grid: #2a2723;
+    --track: #2c2925;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--page); color: var(--text-primary);
+  font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 960px; margin: 0 auto; padding: 48px 20px 64px; }
+header .eyebrow { color: var(--accent); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; }
+h1 { font: 600 clamp(30px, 5vw, 44px)/1.1 Georgia, "Times New Roman", serif; margin: 6px 0 10px; }
+header p { color: var(--text-secondary); max-width: 680px; margin: 0; }
+.links { margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface-1); color: var(--text-primary); text-decoration: none; font-weight: 500; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+section { margin-top: 40px; }
+h2 { font: 600 22px/1.2 Georgia, serif; margin: 0 0 14px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+.hero { display: grid; gap: 18px; }
+.hero-num { font: 600 56px/1 ui-sans-serif, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.hero-num small { font-size: 20px; color: var(--text-secondary); font-weight: 500; margin-left: 6px; }
+.meter { height: 10px; background: var(--track); border-radius: 5px; overflow: hidden; }
+.meter > div { height: 100%; background: var(--series-1); border-radius: 5px; min-width: 2px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.tile { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.tile .k { color: var(--text-secondary); font-size: 13px; }
+.tile .v { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+#chart { position: relative; }
+#chart svg { display: block; width: 100%; height: 260px; overflow: visible; }
+#chart .empty { color: var(--text-secondary); padding: 40px 0; text-align: center; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 13px; box-shadow: 0 4px 14px rgba(0,0,0,.12); display: none; white-space: nowrap; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+th { color: var(--text-secondary); font-weight: 500; font-size: 13px; }
+td.num, th.num { text-align: right; }
+ol.steps { padding-left: 20px; margin: 0; }
+ol.steps li { margin-bottom: 10px; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; }
+pre { background: var(--track); border-radius: 8px; padding: 14px; overflow-x: auto; margin: 0; }
+.muted { color: var(--text-secondary); }
+footer { margin-top: 48px; color: var(--text-secondary); font-size: 13.5px; border-top: 1px solid var(--border); padding-top: 18px; }
+a { color: var(--accent); }
+details { border-bottom: 1px solid var(--border); padding: 10px 0; }
+summary { cursor: pointer; font-weight: 500; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">The Elder Scrolls III &middot; Game of the Year Edition &middot; v1.6.1820</div>
+    <h1>Morrowind Decompilation</h1>
+    <p>A <strong>matching decompilation</strong> of Morrowind: its C++ is rebuilt one function at a time until
+      Visual C++ 6.0 compiles it to exactly the same bytes as the original <code>Morrowind.exe</code>.
+      No game files are included. You bring your own copy.</p>
+    <div class="links">
+      <a class="btn primary" href="https://github.com/ntgata1-dotcom/morrowind-decomp">Source on GitHub</a>
+      <a class="btn" href="https://github.com/ntgata1-dotcom/morrowind-decomp/blob/main/CONTRIBUTING.md">How to contribute</a>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-progress">
+    <h2 id="h-progress">Progress</h2>
+    <div class="card hero">
+      <div>
+        <div class="hero-num" id="pct">-</div>
+        <div class="muted" id="pct-sub">of the game's code matches the original, byte for byte</div>
+      </div>
+      <div class="meter" role="img" id="meter-label" aria-label="progress"><div id="meter" style="width:0"></div></div>
+      <div class="tiles">
+        <div class="tile"><div class="k">Functions matched</div><div class="v" id="t-fn">-</div></div>
+        <div class="tile"><div class="k">Bytes matched</div><div class="v" id="t-bytes">-</div></div>
+        <div class="tile"><div class="k">Source units</div><div class="v" id="t-units">-</div></div>
+        <div class="tile"><div class="k">Last updated</div><div class="v" id="t-date">-</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-trend">
+    <h2 id="h-trend">Matched code over time</h2>
+    <div class="card"><div id="chart"><div class="tip" id="tip"></div></div></div>
+  </section>
+
+  <section aria-labelledby="h-sections">
+    <h2 id="h-sections">By code section</h2>
+    <div class="card">
+      <table id="sections"><thead><tr><th>Section</th><th class="num">Functions</th><th class="num">Matched</th><th class="num">Bytes</th><th class="num">Matched bytes</th><th class="num">%</th></tr></thead><tbody></tbody></table>
+      <p class="muted" style="margin:12px 0 0;font-size:13.5px">Function boundaries come from a first-pass scan of the executable and will be refined as work proceeds.
+        Bytes are the honest measure: function counts flatter, because small functions are easy.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-how">
+    <h2 id="h-how">How it works</h2>
+    <div class="card">
+      <ol class="steps">
+        <li><strong>Pick a function.</strong> <code>build/function_index.json</code> lists all ~29,700 functions by address and size.</li>
+        <li><strong>Write C++</strong> that does what the assembly does, in a source file under <code>src/</code>, and list it with its address in <code>build/units.json</code>.</li>
+        <li><strong>Compile and compare.</strong> <code>tools/build_and_match.py</code> compiles it with Visual C++ 6.0 (natively or under Wine) and checks every byte and every call, data reference and import against your <code>Morrowind.exe</code>.</li>
+        <li><strong>Iterate</strong> with <code>tools/diff_function.py</code> until the code is identical, then open a pull request.</li>
+      </ol>
+      <pre style="margin-top:14px">export MW_IMAGE=/path/to/Morrowind.exe      # your own copy, v1.6.1820
+export MW_MSVC_ROOT=/path/to/VC98           # Visual C++ 6.0
+python3 tools/check_image.py
+python3 tools/diff_function.py 0x00401040
+python3 tools/build_and_match.py</pre>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-faq">
+    <h2 id="h-faq">Questions</h2>
+    <div class="card">
+      <details><summary>Is this OpenMW?</summary><p>No. <a href="https://openmw.org/">OpenMW</a> is a new engine written from scratch. This project reconstructs the original engine's own code so that it compiles to the original binary. The two complement each other.</p></details>
+      <details><summary>Can I play Morrowind from this?</summary><p>Not yet, and never without your own copy. The repository contains only new source code written by contributors, with no game data, assets or executables.</p></details>
+      <details><summary>Which copy of the game do I need?</summary><p>Morrowind.exe version 1.6.1820, the Game of the Year release (Tribunal and Bloodmoon). The Steam copy is accepted. Other copies are accepted once their fingerprint is verified; see <code>tools/check_image.py</code>.</p></details>
+      <details><summary>Why Visual C++ 6.0?</summary><p>Morrowind was built with it (linker 6.0, MSVCRT and MSVCP60 runtime). Byte-identical output is only possible with the original compiler.</p></details>
+    </div>
+  </section>
+
+  <footer>
+    Fan research and preservation project. Not affiliated with or endorsed by Bethesda Softworks, ZeniMax Media or Microsoft.
+    The Elder Scrolls and Morrowind are trademarks of their owners. This site shows progress figures only: no game code, assets or executables.
+    Contributors' own work is dedicated to the public domain under CC0 1.0.
+  </footer>
+</main>
+
+<script>
+const fmt = n => n.toLocaleString("en-US");
+const pct = (a, b) => b ? (100 * a / b) : 0;
+const pctText = v => v === 0 ? "0%" : v < 0.01 ? "<0.01%" : v.toFixed(v < 10 ? 2 : 1) + "%";
+
+async function load() {
+  const [p, h] = await Promise.all([
+    fetch("data/progress.json").then(r => r.json()),
+    fetch("data/history.json").then(r => r.json()).catch(() => []),
+  ]);
+  const share = pct(p.matched.bytes, p.total.bytes);
+  document.getElementById("pct").innerHTML = pctText(share) + "<small>of bytes</small>";
+  document.getElementById("pct-sub").textContent =
+    `${fmt(p.matched.bytes)} of ${fmt(p.total.bytes)} bytes of code match the original exactly`;
+  document.getElementById("meter").style.width = Math.min(100, share) + "%";
+  document.getElementById("meter-label").setAttribute("aria-label", pctText(share) + " of bytes matched");
+  document.getElementById("t-fn").textContent = `${fmt(p.matched.functions)} / ${fmt(p.total.functions)}`;
+  document.getElementById("t-bytes").textContent = fmt(p.matched.bytes);
+  document.getElementById("t-units").textContent = fmt(p.units);
+  document.getElementById("t-date").textContent = p.generated.slice(0, 10);
+
+  const tb = document.querySelector("#sections tbody");
+  for (const s of p.by_section) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><code>${s.section}</code></td><td class="num">${fmt(s.functions)}</td>
+      <td class="num">${fmt(s.matched_functions)}</td><td class="num">${fmt(s.bytes)}</td>
+      <td class="num">${fmt(s.matched_bytes)}</td><td class="num">${pctText(pct(s.matched_bytes, s.bytes))}</td>`;
+    tb.appendChild(tr);
+  }
+  drawChart(h, p.total.bytes);
+}
+
+function drawChart(hist, total) {
+  const box = document.getElementById("chart");
+  if (hist.length < 2) {
+    const d = document.createElement("div");
+    d.className = "empty";
+    d.textContent = "The chart starts once there are two days of results.";
+    box.appendChild(d);
+    return;
+  }
+  const W = 900, H = 260, L = 64, R = 16, T = 14, B = 30;
+  const t0 = Date.parse(hist[0].date), t1 = Date.parse(hist[hist.length - 1].date);
+  const ymaxRaw = Math.max(...hist.map(x => x.matched_bytes), 1);
+  const step = niceStep(ymaxRaw / 4), ymax = Math.ceil(ymaxRaw / step) * step;
+  const x = t => L + (W - L - R) * (t1 === t0 ? 0.5 : (t - t0) / (t1 - t0));
+  const y = v => T + (H - T - B) * (1 - v / ymax);
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Matched bytes over time; the same figures are in the table above.");
+  const el = (tag, attrs) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; };
+  for (let v = 0; v <= ymax; v += step) {
+    el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "var(--grid)", "stroke-width": 1 });
+    const t = el("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end", fill: "var(--text-secondary)", "font-size": 12 });
+    t.textContent = shortNum(v);
+  }
+  [hist[0], hist[hist.length - 1]].forEach((pt, i) => {
+    const t = el("text", { x: x(Date.parse(pt.date)), y: H - 8, "text-anchor": i ? "end" : "start", fill: "var(--text-secondary)", "font-size": 12 });
+    t.textContent = pt.date;
+  });
+  const pts = hist.map(pt => [x(Date.parse(pt.date)), y(pt.matched_bytes), pt]);
+  el("path", { d: "M" + pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join("L"),
+               fill: "none", stroke: "var(--series-1)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" });
+  const last = pts[pts.length - 1];
+  el("circle", { cx: last[0], cy: last[1], r: 4, fill: "var(--series-1)", stroke: "var(--surface-1)", "stroke-width": 2 });
+  const cross = el("line", { y1: T, y2: H - B, stroke: "var(--text-secondary)", "stroke-width": 1, "stroke-dasharray": "3 3", visibility: "hidden" });
+  const dot = el("circle", { r: 4, fill: "var(--series-1)", stroke: "var(--surface-1)", "stroke-width": 2, visibility: "hidden" });
+  const hit = el("rect", { x: L, y: T, width: W - L - R, height: H - T - B, fill: "transparent" });
+  box.appendChild(svg);
+  const tip = document.getElementById("tip");
+  const move = ev => {
+    const r = svg.getBoundingClientRect();
+    const sx = (ev.clientX - r.left) * W / r.width;
+    let best = pts[0];
+    for (const p of pts) if (Math.abs(p[0] - sx) < Math.abs(best[0] - sx)) best = p;
+    cross.setAttribute("x1", best[0]); cross.setAttribute("x2", best[0]);
+    dot.setAttribute("cx", best[0]); dot.setAttribute("cy", best[1]);
+    cross.setAttribute("visibility", "visible"); dot.setAttribute("visibility", "visible");
+    tip.innerHTML = `<strong>${best[2].date}</strong><br>${fmt(best[2].matched_bytes)} bytes (${pctText(pct(best[2].matched_bytes, total))})<br>${fmt(best[2].matched_functions)} functions`;
+    tip.style.display = "block";
+    const px = best[0] * r.width / W, py = best[1] * r.height / H;
+    tip.style.left = Math.min(px + 12, r.width - tip.offsetWidth - 4) + "px";
+    tip.style.top = Math.max(0, py - tip.offsetHeight - 10) + "px";
+  };
+  hit.addEventListener("pointermove", move);
+  hit.addEventListener("pointerleave", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); });
+}
+function niceStep(raw) {
+  const p = Math.pow(10, Math.floor(Math.log10(Math.max(raw, 1))));
+  for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= raw) return m * p;
+  return 10 * p;
+}
+function shortNum(v) {
+  return v >= 1e6 ? (v / 1e6).toFixed(v % 1e6 ? 1 : 0) + "M" : v >= 1e3 ? (v / 1e3).toFixed(v % 1e3 ? 1 : 0) + "k" : String(v);
+}
+load().catch(e => { document.getElementById("pct-sub").textContent = "Could not load progress data (" + e.message + ")."; });
+</script>
+</body>
+</html>

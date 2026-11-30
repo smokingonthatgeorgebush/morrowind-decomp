@@ -1,0 +1,28 @@
+# build output
+build/obj/
+build/results.json
+__pycache__/
+*.pyc
+
+# never commit game files, compilers or binaries
+*.exe
+*.dll
+*.bsa
+*.esm
+*.esp
+*.obj
+*.lib
+*.pdb
+*.iso
+VC98/
+vs6/
+
+# local analysis databases
+*.gpr
+*.rep/
+*.idb
+*.i64
+
+.env
+.vscode/
+.idea/

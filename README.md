@@ -1,0 +1,92 @@
+# Morrowind Decompilation (TES3 decomp)
+
+A **matching decompilation of The Elder Scrolls III: Morrowind**, Game of the Year Edition (`Morrowind.exe` version **1.6.1820**, with Tribunal and Bloodmoon).
+The game's C++ source is rebuilt one function at a time, and a function counts only when **Visual C++ 6.0 compiles it to exactly the same bytes** as the original executable.
+
+**Progress page:** https://ntgata1-dotcom.github.io/morrowind-decomp/
+
+> This repository contains no game files, assets or executables, and never will.
+> You need your own copy of Morrowind GOTY to check anything.
+
+## Status
+
+The project is just starting. The tooling works and is tested, and the executable has been mapped:
+
+| | |
+|---|---|
+| Target | `Morrowind.exe` 1.6.1820 (GOTY), x86, linked with Visual C++ 6.0 |
+| Functions found | 29,662 (first-pass scan, `build/function_index.json`) |
+| Code in scope | 3,210,244 bytes |
+| Matched | 0. The first job is to confirm the compiler version and flags (see the [roadmap](#roadmap)) |
+
+## Quick start
+
+You need Python 3.10+, your own **Morrowind GOTY** install, and **Visual C++ 6.0**. VC6 is proprietary, so it is not included here; see [docs/toolchain.md](docs/toolchain.md).
+On Linux and macOS the compiler runs under Wine. `objdump` (GNU binutils) gives assembly diffs.
+
+```sh
+export MW_IMAGE="$HOME/.local/share/Steam/steamapps/common/Morrowind/Morrowind.exe"
+export MW_MSVC_ROOT=/path/to/VC98        # holds Bin/CL.EXE
+
+python3 tools/check_image.py              # is this the right Morrowind.exe?
+python3 tools/diff_function.py 0x00401040 # original assembly of a function
+python3 tools/build_and_match.py          # compile every unit and compare
+python3 -m unittest discover -s tests     # tool tests (needs clang)
+```
+
+## How it works
+
+1. `build/function_index.json` lists every function in the executable by address and size, with no code.
+2. You write C++ under `src/` and add the function's address and decorated name to `build/units.json`.
+3. `tools/build_and_match.py` compiles each unit with VC6 and compares every function with your `Morrowind.exe`:
+   * every byte that is not an address must be identical,
+   * every call and data reference must point at the same place: other functions through `build/units.json`, named data through `build/symbols.json`, and DLL imports through the exe's import table,
+   * string literals and float constants must have identical contents at the address the original uses,
+   * the function must be exactly as long as the original.
+4. `tools/diff_function.py` shows the original and your build side by side until they match.
+5. `tools/progress.py` turns results into the numbers on the progress page.
+
+The tools only **read** your executable. They never run it, patch it or unpack it. The Steam release wraps the exe in Steam's DRM stub (the `.bind` section), but its code sections are stored in plain form, so nothing needs to be removed.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for a worked example.
+
+## Repository layout
+
+```
+build/units.json            the recipe: source files, compiler flags, functions they define
+build/symbols.json          named data (vtables, globals) -> address
+build/function_index.json   every function start and size (addresses only)
+build/image_check.json      fingerprints of accepted Morrowind.exe copies
+include/                    shared headers
+src/                        decompiled source
+tools/                      build, compare, diff, scan and progress tools (Python, no dependencies)
+tests/                      tool tests
+site/                       the progress page (GitHub Pages)
+docs/                       toolchain and target notes
+```
+
+## Roadmap
+
+1. **Toolchain.** Get VC6 compiling under Wine and pin the service pack and default flags by matching the first class at `0x00401000`-`0x0040105a` (see CONTRIBUTING.md).
+2. **Map the binary.** Refine function boundaries with Ghidra, then name classes from NetImmerse's own RTTI strings (130 `Ni*` class names are in the exe) and from existing community research.
+3. **Libraries.** zlib and libjpeg (IJG) are linked in with public source, so they are quick wins once their versions are pinned. NetImmerse 4.0 is a large, separate block.
+4. **Game code.** Everything else, organised under the original source tree (`D:\Projects\TES3\Morrowind\...`, per paths left in the binary).
+
+## Related projects
+
+* [OpenMW](https://openmw.org/) is a from-scratch reimplementation of the engine and a great reference for behaviour and file formats. It is not a decompilation.
+* MWSE (Morrowind Script Extender) has reverse-engineered many structures and function addresses for this exact executable. Check its license before copying anything.
+* The [UESP](https://en.uesp.net/wiki/Morrowind_Mod:Mod_File_Format) documents Morrowind's file formats.
+* Inspired by the Fallout decompilations ([f3decomp.com](https://f3decomp.com/), fnvdecomp.com) and the N64/GameCube matching decomp community.
+
+## Legal
+
+This is a fan research and preservation project. It is not affiliated with or endorsed by Bethesda Softworks, ZeniMax Media or Microsoft.
+The Elder Scrolls and Morrowind are trademarks of their respective owners.
+
+* Contributors' own work is dedicated to the public domain under [CC0 1.0](LICENSE). That covers only what contributors wrote: not the game, its assets, or the libraries it links (NetImmerse, zlib, libjpeg, Bink), which keep their own terms.
+* Pull requests that contain any part of the game (executables, data files, assets, or code bytes copied from the binary) will be closed.
+* The project does not provide or link to copy-protection circumvention tools.
+* Rights holders can reach the maintainer through GitHub issues.
+
+<!-- search terms: Morrowind decomp, Morrowind decompilation, TES3 decompilation, Elder Scrolls 3 decomp, Morrowind source code, Morrowind reverse engineering, Morrowind.exe, NetImmerse, Gamebryo, MSVC 6, Visual C++ 6.0, matching decompilation, game preservation -->

@@ -1,0 +1,99 @@
+# Contributing
+
+Thanks for helping. Every function matched is a small piece of Morrowind preserved for good.
+
+## Ground rules
+
+* You must own a legitimate copy of Morrowind GOTY (Morrowind.exe 1.6.1820).
+* Submit only code you wrote. Never commit game files, executables, assets, or bytes copied out of the binary. CI rejects `.exe`, `.dll`, `.bsa`, `.esm`, `.obj` and similar files.
+* A function counts only when `tools/build_and_match.py` reports `OK` for it. Mention that output in your pull request.
+* Keep to C++ that Visual C++ 6.0 accepts (C++98, pre-standard library).
+
+## Setup
+
+See [docs/toolchain.md](docs/toolchain.md) for Visual C++ 6.0 under Wine. Then:
+
+```sh
+export MW_IMAGE=/path/to/Morrowind.exe
+export MW_MSVC_ROOT=/path/to/VC98
+python3 tools/check_image.py
+```
+
+If `check_image.py` rejects a genuine 1.6.1820 copy (for example the GOG release), open an issue with the output of `python3 tools/check_image.py --print`. Those are hashes only, so they are safe to share.
+
+## The loop
+
+1. **Pick a function** from `build/function_index.json`, or open an issue to claim a whole class or file.
+2. **Read it:** `python3 tools/diff_function.py 0x00401040`
+3. **Write it** in a file under `src/` and add it to `build/units.json`.
+4. **Compare:** `python3 tools/build_and_match.py --only src/your/file.cpp -v`
+5. **Diff and iterate:** `python3 tools/diff_function.py 0x00401040`
+6. When the tool says `NAME`, the bytes already match but a reference (a vtable, global or string) needs a name. The tool prints the original address. Check that it makes sense, then add it to `build/symbols.json`.
+7. Open a pull request.
+
+Status codes: `OK` match · `DIFF` bytes differ · `NAME` matches but a reference is unnamed · `MISS` the symbol is not in the object (the tool lists the names it does define) · `ERR` build or tool error.
+
+## Worked example: the first class in the binary
+
+The first functions in `.text` belong to a small class with a vtable at `0x00746464` (one slot, pointing at `0x00401040`) and two floats:
+
+```
+00401000  ctor(float v): this->vtbl = 0x746464; this+4 = v; this+8 = v; ret 4
+00401020  dtor:          this->vtbl = 0x746464; ret
+00401030  getter:        return this+4
+00401040  virtual:       return this+8 < 0.0f ? 0.0f : this+8
+```
+
+A first attempt (`Statistic` is a working name):
+
+```cpp
+// src/game/statistic.cpp
+#include <mw/common.h>
+
+class Statistic {
+public:
+    Statistic(float value);
+    ~Statistic();
+    float GetBase() const;
+    virtual float GetCurrent() const;
+private:
+    float m_base;     // +0x04
+    float m_current;  // +0x08
+};
+MW_ASSERT_SIZE(Statistic, 0xC);
+
+Statistic::Statistic(float value) : m_base(value), m_current(value) {}
+Statistic::~Statistic() {}
+float Statistic::GetBase() const { return m_base; }
+float Statistic::GetCurrent() const { return m_current < 0.0f ? 0.0f : m_current; }
+```
+
+`build/units.json`:
+
+```json
+{
+  "source": "src/game/statistic.cpp",
+  "module": "game",
+  "functions": [
+    {"address": "0x00401000", "name": "??0Statistic@@QAE@M@Z"},
+    {"address": "0x00401020", "name": "??1Statistic@@QAE@XZ"},
+    {"address": "0x00401030", "name": "?GetBase@Statistic@@QBEMXZ"},
+    {"address": "0x00401040", "name": "?GetCurrent@Statistic@@UBEMXZ"}
+  ]
+}
+```
+
+`build/symbols.json`: `"??_7Statistic@@6B@": "0x00746464"`
+
+The float constant `0.0f` does not need a name. The tool checks that the original's pointer leads to the same four bytes.
+
+This class has not been matched yet. Matching it is how we pin down the compiler's service pack and default flags (roadmap step 1).
+
+## Names
+
+* Classes and functions with a known name (from NetImmerse RTTI strings, debug text, or community research) use that name.
+* Otherwise use a descriptive working name, or `FUN_00xxxxxx` / `DAT_00xxxxxx` until one is known. Renaming later just means updating the decorated name in `units.json`.
+
+## Function boundaries
+
+`build/function_index.json` comes from a heuristic scan (`tools/scan_functions.py`). If you find a wrong boundary, fix it in a pull request, or regenerate the index from a Ghidra export with `--from-list`.

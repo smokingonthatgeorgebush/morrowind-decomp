@@ -1,0 +1,7 @@
+{
+  "defaults": {
+    "compiler": "vc6",
+    "flags": ["/O2", "/GX", "/MD", "/W3", "/DWIN32", "/DNDEBUG", "/D_WINDOWS"]
+  },
+  "units": []
+}
