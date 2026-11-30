@@ -75,7 +75,9 @@ public:
     void SetUnknown18(unsigned char ucValue);
     void PauseMusic();
     void UnpauseMusic();
+    void ReleaseMusic();
     void StopMusic();
+    void FadeOutMusic(int iDurationMs);
     void PlayMusic();
     void SetMusicVolume(float fVolume);
     void ChangeMusicTrack(const char* pcPath, int iFadeTime, int iUnknown);
@@ -107,26 +109,31 @@ public:
 };
 MW_ASSERT_SIZE(AudioController, 0x2D8);
 
+// Stop the music graph and release it. Always inlined: StopMusic, Shutdown and
+// FadeOutMusic each contain a full copy.
+__forceinline void AudioController::ReleaseMusic() {
+    if (m_uiMusicFlags & 1) {
+        if (m_uiMusicFlags & 2) {
+            FUN_006e9a00("Media Stop");
+            IMediaControl* pControl;
+            if (SUCCEEDED(m_pMusicGraph->QueryInterface(IID_IMediaControl, (void**)&pControl))) {
+                pControl->Stop();
+                pControl->Release();
+                m_uiMusicFlags &= ~2;
+            } else {
+                FUN_00476e20("Music Error: MediaStop died.");
+            }
+        }
+        m_pMusicAudio->put_Volume(m_lMusicVolumeBefore);
+        m_pMusicAudio->Release();
+        m_pMusicGraph->Release();
+        m_uiMusicFlags = 0;
+    }
+}
+
 void AudioController::Shutdown() {
     if (!(m_uiFlags & 2)) {
-        // the same code as StopMusic(), written out again (VC6 does not inline the call)
-        if (m_uiMusicFlags & 1) {
-            if (m_uiMusicFlags & 2) {
-                FUN_006e9a00("Media Stop");
-                IMediaControl* pControl;
-                if (SUCCEEDED(m_pMusicGraph->QueryInterface(IID_IMediaControl, (void**)&pControl))) {
-                    pControl->Stop();
-                    pControl->Release();
-                    m_uiMusicFlags &= ~2;
-                } else {
-                    FUN_00476e20("Music Error: MediaStop died.");
-                }
-            }
-            m_pMusicAudio->put_Volume(m_lMusicVolumeBefore);
-            m_pMusicAudio->Release();
-            m_pMusicGraph->Release();
-            m_uiMusicFlags = 0;
-        }
+        ReleaseMusic();
         m_pListener->Release();
         m_pPrimaryBuffer->Release();
         m_pDirectSound->Release();
@@ -285,23 +292,20 @@ void AudioController::SetUnknown18(unsigned char ucValue) {
 }
 
 void AudioController::StopMusic() {
-    if (m_uiMusicFlags & 1) {
-        if (m_uiMusicFlags & 2) {
-            FUN_006e9a00("Media Stop");
-            IMediaControl* pControl;
-            if (SUCCEEDED(m_pMusicGraph->QueryInterface(IID_IMediaControl, (void**)&pControl))) {
-                pControl->Stop();
-                pControl->Release();
-                m_uiMusicFlags &= ~2;
-            } else {
-                FUN_00476e20("Music Error: MediaStop died.");
-            }
-        }
-        m_pMusicAudio->put_Volume(m_lMusicVolumeBefore);
-        m_pMusicAudio->Release();
-        m_pMusicGraph->Release();
-        m_uiMusicFlags = 0;
+    ReleaseMusic();
+}
+
+void AudioController::FadeOutMusic(int iDurationMs) {
+    m_uiMusicFadeStart = g_pWorldController->m_uiTimeMs;
+    m_uiMusicFadeEnd = m_uiMusicFadeStart + iDurationMs;
+    DWORD dwNow = m_uiMusicFadeStart;
+    while (dwNow <= m_uiMusicFadeEnd && (m_uiMusicFlags & 1) && (m_uiMusicFlags & 2)) {
+        dwNow = timeGetTime();
+        float fLeft = 1.0f - (float)(dwNow - m_uiMusicFadeStart) / (float)(m_uiMusicFadeEnd - m_uiMusicFadeStart);
+        int iVolume = FloatToInt((fLeft * m_fMusicVolume * (1.0f - 0.6f) + 0.6f) * 10000.0f);
+        m_pMusicAudio->put_Volume(iVolume + DSBVOLUME_MIN);
     }
+    ReleaseMusic();
 }
 
 void AudioController::PlayMusic() {

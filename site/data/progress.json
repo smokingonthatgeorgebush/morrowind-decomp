@@ -1,13 +1,13 @@
 {
-  "generated": "2026-11-30T10:12:01Z",
+  "generated": "2026-11-30T10:14:13Z",
   "target": "Morrowind.exe 1.6.1820",
   "total": {
     "functions": 29786,
     "bytes": 3210244
   },
   "matched": {
-    "functions": 14975,
-    "bytes": 341764
+    "functions": 14976,
+    "bytes": 342088
   },
   "units": 962,
   "by_section": [
@@ -15,8 +15,8 @@
       "section": ".text",
       "functions": 29619,
       "bytes": 3152254,
-      "matched_functions": 14975,
-      "matched_bytes": 341764
+      "matched_functions": 14976,
+      "matched_bytes": 342088
     },
     {
       "section": "TAKEOUT_",
@@ -29,8 +29,8 @@
   "by_module": [
     {
       "module": "game",
-      "functions": 14975,
-      "bytes": 341764
+      "functions": 14976,
+      "bytes": 342088
     }
   ]
 }

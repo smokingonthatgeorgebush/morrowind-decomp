@@ -119,6 +119,10 @@
           "name": "?ChangeMusicTrack@AudioController@@QAEXPBDHH@Z"
         },
         {
+          "address": "0x00403b20",
+          "name": "?FadeOutMusic@AudioController@@QAEXH@Z"
+        },
+        {
           "address": "0x00403c70",
           "name": "?GetUnknown18@AudioController@@QAEEXZ"
         },
