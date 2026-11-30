@@ -96,6 +96,7 @@
     "?CreateObject@NiPathController@@SAPAVNiObject@@XZ": "0x007451c0",
     "??_7Statistic@@6B@": "0x00746464",
     "_IID_IDirectSound3DBuffer": "0x0074b788",
+    "_IID_IMediaPosition": "0x0074b900",
     "_IID_IMediaControl": "0x0074b920",
     "?g_pWorldController@@3PAUWorldController@@A": "0x007c67dc"
   }

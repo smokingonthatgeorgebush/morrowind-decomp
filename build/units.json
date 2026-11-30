@@ -19,6 +19,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00401ce0",
+          "name": "?Shutdown@AudioController@@QAEXXZ"
+        },
+        {
           "address": "0x00401da0",
           "name": "?IsDirectSoundAvailable@AudioController@@QAE_NXZ"
         },
@@ -89,6 +93,14 @@
         {
           "address": "0x00403250",
           "name": "?CommitDeferredSettings@AudioController@@QAEXXZ"
+        },
+        {
+          "address": "0x00403420",
+          "name": "?StopMusic@AudioController@@QAEXXZ"
+        },
+        {
+          "address": "0x004034c0",
+          "name": "?PlayMusic@AudioController@@QAEXXZ"
         },
         {
           "address": "0x00403570",
