@@ -555,6 +555,84 @@
       ]
     },
     {
+      "source": "src/game/folded_virtuals.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00432d80",
+          "name": "?GetEmptyString@FoldedVirtuals@@QAEPBDXZ"
+        },
+        {
+          "address": "0x004979d0",
+          "name": "?ReturnZeroIgnoringArgument@FoldedVirtuals@@QAEHH@Z"
+        },
+        {
+          "address": "0x0049f8e0",
+          "name": "?GetValueA8@FoldedVirtuals@@QAEHXZ"
+        },
+        {
+          "address": "0x004adf10",
+          "name": "?GetPointer84@FoldedVirtuals@@QAEPAXXZ"
+        },
+        {
+          "address": "0x004adf30",
+          "name": "?GetApparatusTypeName@FoldedVirtuals@@QAEPBDXZ"
+        },
+        {
+          "address": "0x004ae080",
+          "name": "?GetFloatB0@FoldedVirtuals@@QAEMXZ"
+        },
+        {
+          "address": "0x004ae0d0",
+          "name": "?GetAddress44@FoldedVirtuals@@QAEPADXZ"
+        },
+        {
+          "address": "0x004ae0e0",
+          "name": "?GetAddress88@FoldedVirtuals@@QAEPADXZ"
+        },
+        {
+          "address": "0x004d37a0",
+          "name": "?ReturnFalse@FoldedVirtuals@@QAE_NXZ"
+        },
+        {
+          "address": "0x004dad80",
+          "name": "?GetValueB4@FoldedVirtuals@@QAEHXZ"
+        },
+        {
+          "address": "0x004ee930",
+          "name": "?ForwardToSlot1@FoldedVirtuals@@QAEXH@Z"
+        },
+        {
+          "address": "0x004eecf0",
+          "name": "?SetFlag2@FoldedVirtuals@@QAEX_N@Z"
+        },
+        {
+          "address": "0x004ef8c0",
+          "name": "?GetString2COrEmpty@FoldedVirtuals@@QAEPBDXZ"
+        },
+        {
+          "address": "0x004f1c50",
+          "name": "?IgnoreArgument@FoldedVirtuals@@QAEXH@Z"
+        },
+        {
+          "address": "0x005199a0",
+          "name": "?GetAddress64@FoldedVirtuals@@QAEPADXZ"
+        },
+        {
+          "address": "0x006896ae",
+          "name": "?ReturnZero@FoldedVirtuals@@QAEHXZ"
+        },
+        {
+          "address": "0x0069fc10",
+          "name": "?ReturnMinusOne@FoldedVirtuals@@QAEHXZ"
+        },
+        {
+          "address": "0x006d2ec0",
+          "name": "?ReturnTrue@FoldedVirtuals@@QAE_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/game_misc.cpp",
       "module": "game",
       "functions": [
