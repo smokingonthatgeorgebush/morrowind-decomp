@@ -549,12 +549,68 @@
           "name": "?GetCastSoundID@MagicEffect@@QAEPBDXZ"
         },
         {
+          "address": "0x004a9e60",
+          "name": "?GetBoltSoundID@MagicEffect@@QAEPBDXZ"
+        },
+        {
           "address": "0x00583b60",
           "name": "?TimingUpdate@UITimer@@QAEXXZ"
         },
         {
           "address": "0x0058e9c0",
           "name": "?FlushBufferedTextEvents@MenuInputController@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/hud_fill_bars.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0050fbb0",
+          "name": "?UpdateHealthFillBar@@YAXHH@Z"
+        },
+        {
+          "address": "0x0050fbd0",
+          "name": "?UpdateMagickaFillBar@@YAXHH@Z"
+        },
+        {
+          "address": "0x0050fbf0",
+          "name": "?UpdateFatigueFillBar@@YAXHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/misc_objects.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b4510",
+          "name": "?Reopen@TES3File@@QAEHHH@Z"
+        },
+        {
+          "address": "0x004eee60",
+          "name": "?WriteFileHeader@BaseObject@@QAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004eff10",
+          "name": "?RemoveStolenFlag@PhysicalObject@@QAEXPAX@Z"
+        },
+        {
+          "address": "0x004f72c0",
+          "name": "??1ScriptCompiler@@QAE@XZ"
+        },
+        {
+          "address": "0x0051ad20",
+          "name": "??0Stream@TES3@@QAE@XZ"
+        },
+        {
+          "address": "0x00564df0",
+          "name": "?GetActivePackage@AIPlanner@@QAEPAVAIPackage@@XZ"
+        },
+        {
+          "address": "0x00595270",
+          "name": "?UI_RequestMenuModeOff@@YA_NXZ"
         }
       ]
     },

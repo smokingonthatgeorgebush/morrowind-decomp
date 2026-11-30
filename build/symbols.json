@@ -7,6 +7,7 @@
     "_DirectSoundCreate@12": "0x00667356",
     "?CreateObject@RootCollisionNode@@SAPAVNiObject@@XZ": "0x006a2d30",
     "?CreateObject@AvoidNode@@SAPAVNiObject@@XZ": "0x006a3390",
+    "??0NiStream@@QAE@XZ": "0x006c2b60",
     "?RegisterLoader@NiStream@@SAHPBDP6APAVNiObject@@XZ@Z": "0x006c4460",
     "?CreateObject@NiExtraData@@SAPAVNiObject@@XZ": "0x006c5a20",
     "?CreateObject@NiSkinPartition@@SAPAVNiObject@@XZ": "0x006c7bd0",
