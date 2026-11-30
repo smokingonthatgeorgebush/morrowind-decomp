@@ -6,14 +6,15 @@
 
 typedef short Property;
 struct PropertyValue {
-    int m_iValue;
-    int m_iType;
+    int m_iValue;            // +0x00
+    unsigned char m_ucType;  // +0x04 (low 7 bits)
 };
 
 class Element {
 public:
     ~Element();
     void RemoveProperty(Property eProperty);
+    short GetPropertyType(Property eProperty);
     void DestroyChildren();
     char m_pad00[0x18];
     std::vector<Element*> m_vChildren;                     // +0x18
@@ -35,4 +36,13 @@ void Element::DestroyChildren() {
         m_vChildren.erase(it);
         delete pChild;
     }
+}
+
+// NOT MATCHING YET (0x00582ad0): checked after RemoveProperty's register swap
+// is understood.
+short Element::GetPropertyType(Property eProperty) {
+    char cType = 0;
+    std::map<Property, PropertyValue>::iterator it = m_mapProperties.find(eProperty);
+    if (it != m_mapProperties.end()) return (char)(it->second.m_ucType & 0x7F);
+    return cType;
 }

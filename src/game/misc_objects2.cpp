@@ -69,9 +69,12 @@ bool MobileActor::IsActive() {
     return bActive;
 }
 
-struct SoundBuffer;
+struct SoundBuffer {
+    IDirectSoundBuffer* m_pBuffer;
+};
 class AudioController {
 public:
+    void SetSoundBufferVolume(SoundBuffer* pBuffer, unsigned char ucVolume);
     DWORD GetSoundBufferStatus(SoundBuffer* pBuffer);
     void StopSoundBuffer(SoundBuffer* pBuffer);
     void ReleaseSoundBuffer(SoundBuffer* pBuffer);
@@ -89,9 +92,19 @@ public:
     bool IsLooping();
     void Stop();
     void Release(int iUnused);
-    char m_pad00[0x54];
+    void SetVolumeRaw(unsigned char ucVolume);
+    char m_pad00[0x51];
+    unsigned char m_ucVolume;      // +0x51
+    char m_pad52[2];
     SoundBuffer* m_pSoundBuffer;   // +0x54
 };
+
+inline int FloatToInt(float f) {
+    int i;
+    __asm fld f
+    __asm fistp i
+    return i;
+}
 
 bool Sound::IsPlaying() {
     if (m_pSoundBuffer) {
@@ -120,6 +133,13 @@ void Sound::Release(int) {
         }
         g_pWorldController->m_pAudioController->ReleaseSoundBuffer(m_pSoundBuffer);
         m_pSoundBuffer = 0;
+    }
+}
+
+void Sound::SetVolumeRaw(unsigned char ucVolume) {
+    if (g_pWorldController && g_pWorldController->m_pAudioController && m_pSoundBuffer && m_pSoundBuffer->m_pBuffer) {
+        float fVolume = (float)m_ucVolume * ucVolume * 0.004f;
+        g_pWorldController->m_pAudioController->SetSoundBufferVolume(m_pSoundBuffer, FloatToInt(fVolume));
     }
 }
 
