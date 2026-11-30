@@ -137,7 +137,9 @@ Same logic, different bytes: these source shapes are what the original used.
   `std::map` keyed by a 16-bit property id; using the real containers
   reproduces the inlined `erase`/`find` code (see `src/game/ui_element.cpp`).
   TES3's own linked list (head at +4, an iteration cursor at +0x10) is not
-  the STL one.
+  the STL one. Open question: most of the exe's `_Tree` helpers (e.g.
+  `_Lbound` at 0x58bf60) contain no `_Lockit`, as if built without `_MT`,
+  yet 25 functions (including that map's `erase`, 0x589a50) do lock.
 * **Odd loops.** `while (!pcName) pcName = " ";` compiles to a test of the
   literal's address against NULL, a loop the original really contains.
 
