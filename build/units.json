@@ -637,6 +637,10 @@
           "name": "?RemoveStolenFlag@PhysicalObject@@QAEXPAX@Z"
         },
         {
+          "address": "0x004f7260",
+          "name": "??0ScriptCompiler@@QAE@XZ"
+        },
+        {
           "address": "0x004f72c0",
           "name": "??1ScriptCompiler@@QAE@XZ"
         },
@@ -680,6 +684,14 @@
       "source": "src/game/misc_objects11.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x0040a880",
+          "name": "??1?$NiPointer@VNiRenderer@@@@QAE@XZ"
+        },
+        {
+          "address": "0x0043eb20",
+          "name": "?SetBackgroundToFog@WeatherController@@QAEXV?$NiPointer@VNiRenderer@@@@@Z"
+        },
         {
           "address": "0x00440820",
           "name": "?EnableSky@WeatherController@@QAEXXZ"
@@ -725,6 +737,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004a72d0",
+          "name": "??0Static@@QAE@XZ"
+        },
+        {
           "address": "0x004a7330",
           "name": "??_GStatic@@UAEPAXI@Z"
         },
@@ -747,6 +763,32 @@
         {
           "address": "0x005e7580",
           "name": "?UI_ShowMagicSelectMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/misc_objects14.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00410790",
+          "name": "?RechargerAddItem@WorldController@@QAEXPAX00@Z"
+        },
+        {
+          "address": "0x00410fa0",
+          "name": "?PlayEventMusic@WorldController@@QAEXPBD_N@Z"
+        },
+        {
+          "address": "0x004553b0",
+          "name": "?GetInstanceFromSerial@MagicInstanceController@@QAEPAUMagicSourceInstance@@I@Z"
+        },
+        {
+          "address": "0x00527050",
+          "name": "?CalculateRunSpeed@MobileActor@@QAEMXZ"
+        },
+        {
+          "address": "0x005be5b0",
+          "name": "?CloseDialogueMenu@@YAXXZ"
         }
       ]
     },

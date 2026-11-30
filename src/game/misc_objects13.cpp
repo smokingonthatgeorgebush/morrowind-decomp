@@ -102,15 +102,24 @@ void FUN_0047b410(char** ppcString, const char* pcValue);   // replace a heap st
 
 class PhysicalObject {
 public:
+    PhysicalObject();
     virtual ~PhysicalObject();
-    char m_pad04[0x30 - 4];
+    int m_iObjectType;   // +0x04
+    char m_pad08[0x30 - 8];
 };
 
 class Static : public PhysicalObject {
 public:
+    Static();
     virtual ~Static();
     char* m_pcModel;   // +0x30
 };
+
+Static::Static() {
+    m_pcModel = 0;
+    FUN_0047b410(&m_pcModel, 0);
+    m_iObjectType = 0x54415453;   // STAT
+}
 
 Static::~Static() {
     FUN_0047b410(&m_pcModel, 0);

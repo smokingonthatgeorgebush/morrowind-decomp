@@ -64,12 +64,37 @@ void PhysicalObject::RemoveStolenFlag(void* pOwner) {
 
 class ScriptCompiler {
 public:
+    ScriptCompiler();
     ~ScriptCompiler();
-    char m_pad00[0x4C];
+    int m_i00;           // +0x00
+    int m_i04;           // +0x04
+    int m_i08;           // +0x08
+    char m_pad0C[0x40 - 0xC];
+    int m_i40;           // +0x40
+    int m_i44;           // +0x44
+    int m_i48;           // +0x48
     void* m_pBuffer4C;   // +0x4C
     char m_pad50[0x58 - 0x50];
     void* m_pBuffer58;   // +0x58
+    char m_pad5C[0x478 - 0x5C];
+    int m_i478;          // +0x478
 };
+
+void FUN_00476e20(const char* pcFormat, ...);   // report an error
+extern int DAT_007aaa24;   // number of script functions with names (0x11BD)
+
+ScriptCompiler::ScriptCompiler() {
+    m_pBuffer4C = calloc(1, 0x1000);
+    m_pBuffer58 = calloc(1, 0x4000);
+    m_i478 = 0;
+    m_i00 = 0;
+    m_i04 = 0;
+    m_i08 = 0;
+    m_i40 = 0;
+    m_i44 = 0;
+    m_i48 = 0;
+    if (DAT_007aaa24 != 0x11BD) FUN_00476e20("The script function list doesn't have all the names filled in.\r\n");
+}
 
 ScriptCompiler::~ScriptCompiler() {
     free(m_pBuffer4C);
