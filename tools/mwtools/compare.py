@@ -145,6 +145,13 @@ def compare_blob(img: PEImage, obj: CoffObject, blob: FunctionBlob, address: int
         elif (named := (local or {}).get(sym.name) if _is_static_code(obj, sym)
                          else resolver.lookup(sym.name, local)) is not None:
             target = named
+        elif sym.is_defined and not sym.is_function and obj.section(sym.section).is_code and not in_own_section:
+            # a code label in another section, e.g. the C++ exception-handler stub
+            # VC6 puts in .text$x: compare its bytes at the address the original uses
+            ok, note = _literal_matches(img, obj, sym, addend, (implied + addend) & 0xFFFFFFFF)
+            status = "literal" if ok else "literal-bad"
+            if not ok:
+                bad_bytes.update(range(r.offset, r.offset + 4))
         elif sym.is_defined and not obj.section(sym.section).is_code and not obj.section(sym.section).is_bss:
             ok, note = _literal_matches(img, obj, sym, addend, (implied + addend) & 0xFFFFFFFF)
             status = "literal" if ok else "literal-bad"

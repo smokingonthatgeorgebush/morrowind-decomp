@@ -134,6 +134,8 @@ def open_checked_image(arg: str | None) -> tuple[PEImage, str]:
 # ------------------------------------------------------------ symbol resolver
 _STDCALL_SUFFIX = re.compile(r"@\d+$")
 # Placeholder names carry their own address: FUN_0070c510, DAT_007c5f0c (C or C++ decorated).
+# Absolute symbols the C runtime defines (no address in the image).
+ABSOLUTE_SYMBOLS = {"__except_list": 0}   # fs:[0], head of the SEH chain
 _PLACEHOLDER = re.compile(r"^(?:\?|_)?(?:FUN|DAT)_([0-9a-fA-F]{8})(?:@|$)")
 
 
@@ -174,6 +176,8 @@ class Resolver:
             return local[name]
         if name in self.addr:
             return self.addr[name]
+        if name in ABSOLUTE_SYMBOLS:
+            return ABSOLUTE_SYMBOLS[name]
         if m := _PLACEHOLDER.match(name):
             return int(m.group(1), 16)
         if name.startswith("__imp_"):

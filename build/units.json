@@ -471,6 +471,32 @@
       ]
     },
     {
+      "source": "src/game/camera_helper.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004044d0",
+          "name": "??0CameraHelper@@QAE@XZ"
+        },
+        {
+          "address": "0x00404570",
+          "name": "??1CameraHelper@@QAE@XZ"
+        },
+        {
+          "address": "0x00404630",
+          "name": "?DecRefCount@NiRefObject@@QAEXXZ"
+        },
+        {
+          "address": "0x00404640",
+          "name": "?Reset@CameraHelper@@QAEXXZ"
+        },
+        {
+          "address": "0x00404b90",
+          "name": "?ReleaseUnknown@CameraHelper@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ni_register_loaders_00401340.cpp",
       "module": "game",
       "functions": [

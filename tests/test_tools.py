@@ -166,6 +166,17 @@ class MatcherTests(unittest.TestCase):
         self.assertEqual(r.lookup("_DAT_007c5f0c"), 0x007C5F0C)
         self.assertIsNone(r.lookup("?FUNNY_0070c510@@YAHXZ"))
 
+    def test_except_list_and_eh_stub(self):
+        # mov eax, fs:[__except_list]; push offset $Lstub; ret   +   a stub in .text$x
+        asm = func("_f", '.byte 0x64, 0xa1\n.long __except_list\n.byte 0x68\n.long "$Lstub"\n.byte 0xc3') + \
+            '.section .text$x,"xr"\n"$Lstub":\n.byte 0xb8, 0x11, 0x22, 0x33, 0x44\n'
+        obj = self.assemble(asm)
+        code = b"\x64\xa1" + p32(0) + b"\x68" + p32(0x727cf3) + b"\xc3"
+        good = FakeImage({0x401000: code, 0x727cf3: b"\xb8\x11\x22\x33\x44"})
+        self.assertEqual(compare_function(good, obj, "_f", 0x401000, self.resolver()).status, "match")
+        bad = FakeImage({0x401000: code, 0x727cf3: b"\xb8\x11\x22\x33\x45"})
+        self.assertEqual(compare_function(bad, obj, "_f", 0x401000, self.resolver()).status, "mismatch")
+
     def test_import_through_iat(self):
         obj = self.assemble(func("_nap", 'push 1\n.byte 0xff, 0x15\n.long "__imp__Sleep@4"\nret'))
         img = FakeImage({0x401000: b"\x6a\x01\xff\x15" + p32(0x746100) + b"\xc3"})
