@@ -87,11 +87,16 @@
     "?CreateObject@NiBSPArrayController@@SAPAVNiObject@@XZ": "0x007249f0",
     "??3@YAXPAX@Z": "0x00727530",
     "_atexit": "0x0072758c",
+    "??2@YAPAXI@Z": "0x00727692",
+    "__ftol": "0x0072769e",
     "?CreateObject@NiLODNode@@SAPAVNiObject@@XZ": "0x00741730",
     "?CreateObject@NiTriStripsData@@SAPAVNiObject@@XZ": "0x00741fa0",
     "?CreateObject@NiTriStrips@@SAPAVNiObject@@XZ": "0x007427a0",
     "?CreateObject@NiLookAtController@@SAPAVNiObject@@XZ": "0x00743b00",
     "?CreateObject@NiPathController@@SAPAVNiObject@@XZ": "0x007451c0",
-    "??_7Statistic@@6B@": "0x00746464"
+    "??_7Statistic@@6B@": "0x00746464",
+    "_IID_IDirectSound3DBuffer": "0x0074b788",
+    "_IID_IMediaControl": "0x0074b920",
+    "?g_pWorldController@@3PAUWorldController@@A": "0x007c67dc"
   }
 }

@@ -2,7 +2,30 @@
 // Code 0x00401ce0-0x00403c80, static initialisers 0x00403c90-0x00404308.
 #include <windows.h>
 #include <dsound.h>
+#include <strmif.h>
+#include <control.h>
 #include <mw/common.h>
+#include <stdlib.h>
+#include <string.h>
+
+void FUN_006e9a00(const char* pcFormat, ...);   // log message
+void FUN_00476e20(const char* pcFormat, ...);   // report an error
+
+// Round with the FPU's current mode instead of the C runtime's truncation.
+inline int FloatToInt(float f) {
+    int i;
+    __asm fld f
+    __asm fistp i
+    return i;
+}
+
+struct WorldController {
+    char m_pad00[0x20];
+    unsigned int m_uiTimeMs;   // +0x20
+};
+extern WorldController* g_pWorldController;
+
+static DWORD s_dwSoundBufferPosition;   // last position set by SetSoundBufferCurrentPosition
 
 struct NiPoint3 {
     float x, y, z;
@@ -12,16 +35,34 @@ struct NiPoint3 {
 struct SoundBuffer {
     IDirectSoundBuffer* m_pBuffer;        // +0x00
     IDirectSound3DBuffer* m_p3DBuffer;    // +0x04
-    char m_unknown08[0x3C];
+    char m_unknown08[0x18];
+    DWORD m_dwFlags;                      // +0x20: DSBCAPS_* the buffer was created with
+    DWORD m_dwSize;                       // +0x24: buffer size in bytes
+    char m_unknown28[4];
+    WAVEFORMATEX* m_pFormat;              // +0x2C
+    char m_unknown30[0x14];
     void* m_pData;                        // +0x44
+    long m_lVolumeOffset;                 // +0x48: subtracted from the volume, in hundredths of dB
+    unsigned char m_ucVolume;             // +0x4C: 0-255
+    char m_pad4D[3];
+    float m_fMinDistance;                 // +0x50: kept when there is no 3D buffer
+    float m_fMaxDistance;                 // +0x54
 };
+MW_ASSERT_SIZE(SoundBuffer, 0x58);
 
 class AudioController {
 public:
     bool IsDirectSoundAvailable();
     void ReleaseSoundBuffer(SoundBuffer* pBuffer);
-    float GetUnknown294();
+    float GetMusicVolume();
+    SoundBuffer* DuplicateSoundBuffer(SoundBuffer* pSource);
+    float GetSoundBufferAmplitude(SoundBuffer* pBuffer);
     void StopSoundBuffer(SoundBuffer* pBuffer);
+    void SetSoundBufferCurrentPosition(SoundBuffer* pBuffer, float fFraction);
+    void SetSoundBufferVolume(SoundBuffer* pBuffer, unsigned char ucVolume);
+    void SetSoundBufferFrequencyScale(SoundBuffer* pBuffer, float fScale);
+    void SetSoundBufferMinMaxDistance(SoundBuffer* pBuffer, float fMin, float fMax);
+    void SetSoundBufferVelocity(SoundBuffer* pBuffer, const NiPoint3& kVelocity);
     DWORD GetSoundBufferStatus(SoundBuffer* pBuffer);
     void Unknown402eb0(int unused);
     void SetListenerDistanceFactor(float fFactor);
@@ -31,19 +72,34 @@ public:
     void CommitDeferredSettings();
     unsigned char GetUnknown18();
     void SetUnknown18(unsigned char ucValue);
+    void PauseMusic();
+    void UnpauseMusic();
+    void SetMusicVolume(float fVolume);
+    void ChangeMusicTrack(const char* pcPath, int iFadeTime, int iUnknown);
 
     bool m_bListenerDirty;                // +0x000: deferred 3D settings to commit
     bool m_bUnknown001;                   // +0x001
     char m_pad002[2];
     unsigned int m_uiFlags;               // +0x004: bit 1 = DirectSound unavailable
-    char m_pad008[4];
+    unsigned int m_uiMusicFlags;          // +0x008: bit 1 = music playing, bit 2 = paused
     IDirectSound* m_pDirectSound;         // +0x00C
     IDirectSoundBuffer* m_pPrimaryBuffer; // +0x010
     IDirectSound3DListener* m_pListener;  // +0x014
     unsigned char m_ucUnknown018;         // +0x018: 0..5
-    char m_pad019[0x294 - 0x19];
-    float m_fUnknown294;                  // +0x294
-    char m_pad298[0x2D8 - 0x298];
+    char m_pad019[3];
+    DSCAPS m_kCaps;                       // +0x01C
+    char m_szMusicTrack[MAX_PATH];        // +0x07C
+    char m_szUnknown180[MAX_PATH];        // +0x180
+    unsigned int m_uiMusicFadeStart;      // +0x284: ms
+    unsigned int m_uiMusicFadeEnd;        // +0x288
+    int m_iUnknown28C;                    // +0x28C
+    unsigned char m_ucUnknown290;         // +0x290
+    char m_pad291[3];
+    float m_fMusicVolume;                 // +0x294: 0-1
+    char m_pad298[0x2A0 - 0x298];
+    IGraphBuilder* m_pMusicGraph;         // +0x2A0: DirectShow graph playing the music
+    IBasicAudio* m_pMusicAudio;           // +0x2A4
+    char m_pad2A8[0x2D8 - 0x2A8];
 };
 MW_ASSERT_SIZE(AudioController, 0x2D8);
 
@@ -58,10 +114,87 @@ void AudioController::ReleaseSoundBuffer(SoundBuffer* pBuffer) {
     }
 }
 
-float AudioController::GetUnknown294() { return m_fUnknown294; }
+SoundBuffer* AudioController::DuplicateSoundBuffer(SoundBuffer* pSource) {
+    if (!pSource) return NULL;
+    SoundBuffer* pCopy = new SoundBuffer;
+    *pCopy = *pSource;
+    if (FAILED(m_pDirectSound->DuplicateSoundBuffer(pSource->m_pBuffer, &pCopy->m_pBuffer))) {
+        FUN_006e9a00("DirectSound DuplicateSoundBuffer failed.");
+        delete pCopy;
+        return NULL;
+    }
+    if (pCopy->m_dwFlags & DSBCAPS_CTRL3D) {
+        if (FAILED(pCopy->m_pBuffer->QueryInterface(IID_IDirectSound3DBuffer, (void**)&pCopy->m_p3DBuffer))) {
+            FUN_00476e20("DirectSound QueryInterface (DirectSound3DBuffer) failed.\r\n");
+        }
+    }
+    return pCopy;
+}
+
+float AudioController::GetMusicVolume() { return m_fMusicVolume; }
 
 void AudioController::StopSoundBuffer(SoundBuffer* pBuffer) {
     if (pBuffer) pBuffer->m_pBuffer->Stop();
+}
+
+void AudioController::SetSoundBufferCurrentPosition(SoundBuffer* pBuffer, float fFraction) {
+    if (fFraction >= 0.0) {
+        s_dwSoundBufferPosition = FloatToInt(pBuffer->m_dwSize * fFraction) & ~3;
+        pBuffer->m_pBuffer->SetCurrentPosition(s_dwSoundBufferPosition);
+    }
+}
+
+void AudioController::SetSoundBufferVolume(SoundBuffer* pBuffer, unsigned char ucVolume) {
+    if (pBuffer) {
+        long lVolume;
+        if (ucVolume == 0) {
+            lVolume = DSBVOLUME_MIN;
+        } else {
+            lVolume = DSBVOLUME_MIN / 3 - (long)(ucVolume * ((DSBVOLUME_MIN / 3) / 255.0f));
+        }
+        pBuffer->m_ucVolume = ucVolume;
+        if (ucVolume < 253) {
+            lVolume -= pBuffer->m_lVolumeOffset;
+        }
+        lVolume = min(lVolume, 0);
+        lVolume = max(lVolume, DSBVOLUME_MIN);
+        if (pBuffer->m_pBuffer) {
+            pBuffer->m_pBuffer->SetVolume(lVolume);
+        }
+    }
+}
+
+void AudioController::SetSoundBufferFrequencyScale(SoundBuffer* pBuffer, float fScale) {
+    if (pBuffer) {
+        DWORD dwFrequency = pBuffer->m_pFormat->nSamplesPerSec;
+        if (dwFrequency >= DSBFREQUENCY_MIN && dwFrequency <= DSBFREQUENCY_MAX) {
+            int iFrequency = FloatToInt(dwFrequency * fScale);
+            if (iFrequency > DSBFREQUENCY_MIN && iFrequency < DSBFREQUENCY_MAX) {
+                pBuffer->m_pBuffer->SetFrequency(iFrequency);
+            }
+        }
+    }
+}
+
+void AudioController::SetSoundBufferMinMaxDistance(SoundBuffer* pBuffer, float fMin, float fMax) {
+    if (fMin < 1.0f) fMin = 1.0f;
+    if (fMax < fMin) fMax = fMin + 10.0f;
+    if (pBuffer && pBuffer->m_p3DBuffer) {
+        pBuffer->m_p3DBuffer->SetMinDistance(fMin, DS3D_DEFERRED);
+        pBuffer->m_p3DBuffer->SetMaxDistance(fMax, DS3D_DEFERRED);
+        m_bListenerDirty = true;
+    } else {
+        // original bug: reached with pBuffer == NULL too
+        pBuffer->m_fMinDistance = fMin;
+        pBuffer->m_fMaxDistance = fMax;
+    }
+}
+
+void AudioController::SetSoundBufferVelocity(SoundBuffer* pBuffer, const NiPoint3& kVelocity) {
+    if (pBuffer && pBuffer->m_p3DBuffer && m_bUnknown001) {
+        pBuffer->m_p3DBuffer->SetVelocity(kVelocity.x, kVelocity.z, kVelocity.y, DS3D_DEFERRED);
+        m_bListenerDirty = true;
+    }
 }
 
 DWORD AudioController::GetSoundBufferStatus(SoundBuffer* pBuffer) {
@@ -71,6 +204,17 @@ DWORD AudioController::GetSoundBufferStatus(SoundBuffer* pBuffer) {
 }
 
 void AudioController::Unknown402eb0(int) {}
+
+// Loudness of the sample being played, for lip sync.
+float AudioController::GetSoundBufferAmplitude(SoundBuffer* pBuffer) {
+    if (pBuffer->m_pData == NULL) return 0.5f;
+    DWORD dwStatus;
+    pBuffer->m_pBuffer->GetStatus(&dwStatus);
+    if (!(dwStatus & (DSBSTATUS_PLAYING | DSBSTATUS_LOOPING))) return 0.0f;
+    DWORD dwPlay;
+    if (FAILED(pBuffer->m_pBuffer->GetCurrentPosition(&dwPlay, NULL))) return 0.5f;
+    return abs(((short*)pBuffer->m_pData)[dwPlay / 2304]) * (1.0f / 32768.0f);
+}
 
 void AudioController::SetListenerDistanceFactor(float fFactor) {
     m_pListener->SetDistanceFactor(fFactor, DS3D_DEFERRED);
@@ -108,6 +252,60 @@ unsigned char AudioController::GetUnknown18() { return m_ucUnknown018; }
 
 void AudioController::SetUnknown18(unsigned char ucValue) {
     if (ucValue <= 5) m_ucUnknown018 = ucValue;
+}
+
+void AudioController::PauseMusic() {
+    FUN_006e9a00("MediaPause");
+    m_uiMusicFlags |= 4;
+    if (m_uiMusicFlags & 2) {
+        IMediaControl* pControl;
+        if (SUCCEEDED(m_pMusicGraph->QueryInterface(IID_IMediaControl, (void**)&pControl))) {
+            pControl->Pause();
+            pControl->Release();
+            m_uiMusicFlags |= 4;
+            return;
+        }
+        FUN_00476e20("Music Error: MediaPause died.");
+    }
+}
+
+void AudioController::UnpauseMusic() {
+    FUN_006e9a00("Media UnPause");
+    m_uiMusicFlags &= ~4;
+    if (m_uiMusicFlags & 2) {
+        IMediaControl* pControl;
+        if (SUCCEEDED(m_pMusicGraph->QueryInterface(IID_IMediaControl, (void**)&pControl))) {
+            pControl->Run();
+            pControl->Release();
+            m_uiMusicFlags &= ~4;
+            return;
+        }
+        FUN_00476e20("Music Error: MediaUnPause died.");
+    }
+}
+
+void AudioController::SetMusicVolume(float fVolume) {
+    m_fMusicVolume = fVolume;
+    if (fVolume < 0.0f) {
+        m_fMusicVolume = 0.0f;
+    } else if (fVolume > 1.0f) {
+        m_fMusicVolume = 1.0f;
+    }
+    int iVolume = FloatToInt((m_fMusicVolume * (1.0f - 0.6f) + 0.6f) * 10000.0f);
+    if (m_uiMusicFlags & 1) {
+        if (m_fMusicVolume < 0.001f) {
+            m_pMusicAudio->put_Volume(DSBVOLUME_MIN);
+        } else {
+            m_pMusicAudio->put_Volume(iVolume + DSBVOLUME_MIN);
+        }
+    }
+}
+
+void AudioController::ChangeMusicTrack(const char* pcPath, int iFadeTime, int iUnknown) {
+    strcpy(m_szMusicTrack, pcPath);
+    m_iUnknown28C = iUnknown;
+    m_uiMusicFadeStart = g_pWorldController->m_uiTimeMs;
+    m_uiMusicFadeEnd = m_uiMusicFadeStart + iFadeTime;
 }
 
 #include <ni/NiRegisterLoaders.h>

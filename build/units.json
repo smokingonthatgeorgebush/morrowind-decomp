@@ -23,8 +23,12 @@
           "name": "?IsDirectSoundAvailable@AudioController@@QAE_NXZ"
         },
         {
+          "address": "0x00402730",
+          "name": "?DuplicateSoundBuffer@AudioController@@QAEPAUSoundBuffer@@PAU2@@Z"
+        },
+        {
           "address": "0x004027d0",
-          "name": "?GetUnknown294@AudioController@@QAEMXZ"
+          "name": "?GetMusicVolume@AudioController@@QAEMXZ"
         },
         {
           "address": "0x004027e0",
@@ -35,12 +39,36 @@
           "name": "?StopSoundBuffer@AudioController@@QAEXPAUSoundBuffer@@@Z"
         },
         {
+          "address": "0x004029a0",
+          "name": "?SetSoundBufferCurrentPosition@AudioController@@QAEXPAUSoundBuffer@@M@Z"
+        },
+        {
+          "address": "0x004029f0",
+          "name": "?SetSoundBufferVolume@AudioController@@QAEXPAUSoundBuffer@@E@Z"
+        },
+        {
+          "address": "0x00402a60",
+          "name": "?SetSoundBufferFrequencyScale@AudioController@@QAEXPAUSoundBuffer@@M@Z"
+        },
+        {
+          "address": "0x00402ac0",
+          "name": "?SetSoundBufferMinMaxDistance@AudioController@@QAEXPAUSoundBuffer@@MM@Z"
+        },
+        {
+          "address": "0x00402e50",
+          "name": "?SetSoundBufferVelocity@AudioController@@QAEXPAUSoundBuffer@@ABUNiPoint3@@@Z"
+        },
+        {
           "address": "0x00402e90",
           "name": "?GetSoundBufferStatus@AudioController@@QAEKPAUSoundBuffer@@@Z"
         },
         {
           "address": "0x00402eb0",
           "name": "?Unknown402eb0@AudioController@@QAEXH@Z"
+        },
+        {
+          "address": "0x00402ec0",
+          "name": "?GetSoundBufferAmplitude@AudioController@@QAEMPAUSoundBuffer@@@Z"
         },
         {
           "address": "0x00402f40",
@@ -61,6 +89,22 @@
         {
           "address": "0x00403250",
           "name": "?CommitDeferredSettings@AudioController@@QAEXXZ"
+        },
+        {
+          "address": "0x00403570",
+          "name": "?PauseMusic@AudioController@@QAEXXZ"
+        },
+        {
+          "address": "0x004035e0",
+          "name": "?UnpauseMusic@AudioController@@QAEXXZ"
+        },
+        {
+          "address": "0x00403a10",
+          "name": "?SetMusicVolume@AudioController@@QAEXM@Z"
+        },
+        {
+          "address": "0x00403ac0",
+          "name": "?ChangeMusicTrack@AudioController@@QAEXPBDHH@Z"
         },
         {
           "address": "0x00403c70",
@@ -307,6 +351,7 @@
         "_s_iNiAutoNormalParticlesDataLoader": "0x007c5f14",
         "_s_iNiRotatingParticlesDataLoader": "0x007c5f18",
         "_s_iNiRendererSpecificPropertyLoader": "0x007c5f1c",
+        "_s_dwSoundBufferPosition": "0x007c5f20",
         "_s_iNiAmbientLightLoader": "0x007c5f24",
         "_s_iNiStringExtraDataLoader": "0x007c5f28",
         "_s_iNiDirectionalLightLoader": "0x007c5f2c",
