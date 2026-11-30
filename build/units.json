@@ -721,6 +721,36 @@
       ]
     },
     {
+      "source": "src/game/misc_objects13.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004a7330",
+          "name": "??_GStatic@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004a7350",
+          "name": "??1Static@@UAE@XZ"
+        },
+        {
+          "address": "0x004baf80",
+          "name": "?GetGameFile@NonDynamicData@@QAEPAVTES3File@@PBD@Z"
+        },
+        {
+          "address": "0x0052d010",
+          "name": "?RemoveEquippedConstantEffectEnchs@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x0055c9d0",
+          "name": "?RemoveBySerial@MACTActiveEffects@@QAE_NIE@Z"
+        },
+        {
+          "address": "0x005e7580",
+          "name": "?UI_ShowMagicSelectMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/misc_objects2.cpp",
       "module": "game",
       "functions": [
@@ -1634,6 +1664,16 @@
         {
           "address": "0x004b6280",
           "name": "?SetToLoad@TES3File@@QAEX_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_element.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00578820",
+          "name": "?DestroyChildren@Element@@QAEXXZ"
         }
       ]
     },

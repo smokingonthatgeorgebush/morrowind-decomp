@@ -132,6 +132,12 @@ Same logic, different bytes: these source shapes are what the original used.
 * **A function the original calls rather than inlines** must not be defined
   in the same file as its caller: VC6 /Ob2 inlines anything small that it
   can see.
+* **VC6's STL.** The UI keeps an element's children in a `std::vector`
+  (`+0x18`: allocator, then first/last/end) and its properties in a
+  `std::map` keyed by a 16-bit property id; using the real containers
+  reproduces the inlined `erase`/`find` code (see `src/game/ui_element.cpp`).
+  TES3's own linked list (head at +4, an iteration cursor at +0x10) is not
+  the STL one.
 * **Odd loops.** `while (!pcName) pcName = " ";` compiles to a test of the
   literal's address against NULL, a loop the original really contains.
 
