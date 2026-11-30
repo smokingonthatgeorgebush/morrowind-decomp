@@ -733,14 +733,6 @@
         {
           "address": "0x004a9ea0",
           "name": "?GetAreaSoundID@MagicEffect@@QAEPBDXZ"
-        },
-        {
-          "address": "0x00583b60",
-          "name": "?TimingUpdate@UITimer@@QAEXXZ"
-        },
-        {
-          "address": "0x0058e9c0",
-          "name": "?FlushBufferedTextEvents@MenuInputController@@QAEXXZ"
         }
       ]
     },
@@ -981,12 +973,84 @@
       ]
     },
     {
+      "source": "src/game/menu_alchemy.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0059b9f0",
+          "name": "?UI_CloseAlchemyMenu@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_dialog.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005be5b0",
+          "name": "?CloseDialogueMenu@@YAXXZ"
+        },
+        {
+          "address": "0x005bfea0",
+          "name": "?UI_GetServiceActor@@YAPAVMobileActor@@XZ"
+        },
+        {
+          "address": "0x005c00a0",
+          "name": "?ShowDialogueMessage@@YAXPBDHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_input_controller.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0058e9c0",
+          "name": "?FlushBufferedTextEvents@MenuInputController@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_loading.cpp",
       "module": "game",
       "functions": [
         {
           "address": "0x005deea0",
           "name": "?UI_DestroyLoadingMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_select.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e7580",
+          "name": "?UI_ShowMagicSelectMenu@@YAXXZ"
+        },
+        {
+          "address": "0x005e8040",
+          "name": "?MenuMagicSelect_OnCancel@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_rest_wait.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00610420",
+          "name": "?UI_CloseRestMenu@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_spellmaking.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00621c60",
+          "name": "?UI_CloseSpellmakingMenu@@YA_NH@Z"
         }
       ]
     },
@@ -1035,10 +1099,6 @@
         {
           "address": "0x00564df0",
           "name": "?GetActivePackage@AIPlanner@@QAEPAVAIPackage@@XZ"
-        },
-        {
-          "address": "0x00595270",
-          "name": "?UI_RequestMenuModeOff@@YA_NF@Z"
         }
       ]
     },
@@ -1091,14 +1151,6 @@
         {
           "address": "0x0048dcc0",
           "name": "?SetActorCollisionBoxesDisplay@DataHandler@@QAEX_N0@Z"
-        },
-        {
-          "address": "0x00583760",
-          "name": "?UpdateLayoutContent@Element@@QAEXXZ"
-        },
-        {
-          "address": "0x00587000",
-          "name": "?UpdateSceneGraph@Element@@QAEXXZ"
         }
       ]
     },
@@ -1159,10 +1211,6 @@
         {
           "address": "0x0055c9d0",
           "name": "?RemoveBySerial@MACTActiveEffects@@QAE_NIE@Z"
-        },
-        {
-          "address": "0x005e7580",
-          "name": "?UI_ShowMagicSelectMenu@@YAXXZ"
         }
       ]
     },
@@ -1189,10 +1237,6 @@
         {
           "address": "0x005270b0",
           "name": "?CalculateSwimSpeed@MobileActor@@QAEMXZ"
-        },
-        {
-          "address": "0x005be5b0",
-          "name": "?CloseDialogueMenu@@YAXXZ"
         }
       ]
     },
@@ -1281,10 +1325,6 @@
         {
           "address": "0x004f1380",
           "name": "?LoadMesh@Object@@QAE_NXZ"
-        },
-        {
-          "address": "0x0059b9f0",
-          "name": "?UI_CloseAlchemyMenu@@YA_NXZ"
         }
       ]
     },
@@ -1385,10 +1425,6 @@
         {
           "address": "0x0049a750",
           "name": "?Misc_GetGoldStackCount@@YAHPAVMisc@@@Z"
-        },
-        {
-          "address": "0x00582de0",
-          "name": "?FindChild@Element@@QAEPAV1@F@Z"
         }
       ]
     },
@@ -1423,10 +1459,6 @@
         {
           "address": "0x0051f580",
           "name": "??1CrimeEvent@@QAE@XZ"
-        },
-        {
-          "address": "0x00621c60",
-          "name": "?UI_CloseSpellmakingMenu@@YA_NH@Z"
         }
       ]
     },
@@ -1501,10 +1533,6 @@
         {
           "address": "0x0052b390",
           "name": "?SetCurrentMagicFromSpell@MobileActor@@QAEXPAX@Z"
-        },
-        {
-          "address": "0x00582b50",
-          "name": "?CreateChild@Element@@QAEPAV1@XZ"
         }
       ]
     },
@@ -1547,14 +1575,6 @@
         {
           "address": "0x005737f0",
           "name": "?OnTerrainCollision@MobileProjectile@@QAE_NH@Z"
-        },
-        {
-          "address": "0x00582ef0",
-          "name": "?GetTopLevelParent@Element@@QAEPAV1@XZ"
-        },
-        {
-          "address": "0x005c00a0",
-          "name": "?ShowDialogueMessage@@YAXPBDHH@Z"
         }
       ]
     },
@@ -1589,14 +1609,6 @@
         {
           "address": "0x00573820",
           "name": "?OnObjectCollision@MobileProjectile@@QAE_NH_N@Z"
-        },
-        {
-          "address": "0x00595230",
-          "name": "?UI_RequestMenuModeOn@@YA_NF@Z"
-        },
-        {
-          "address": "0x005e8040",
-          "name": "?MenuMagicSelect_OnCancel@@YA_NPAVElement@@HHH0@Z"
         },
         {
           "address": "0x00633e80",
@@ -1635,10 +1647,6 @@
         {
           "address": "0x0055dbd0",
           "name": "?Clear@KillCounter@@QAEXXZ"
-        },
-        {
-          "address": "0x005bfea0",
-          "name": "?UI_GetServiceActor@@YAPAXXZ"
         }
       ]
     },
@@ -1685,14 +1693,6 @@
         {
           "address": "0x0056a5d0",
           "name": "?ExerciseSkill@MobilePlayer@@QAEXHM@Z"
-        },
-        {
-          "address": "0x00595370",
-          "name": "?UI_FindMenu@@YAPAVElement@@F@Z"
-        },
-        {
-          "address": "0x00595400",
-          "name": "?UI_CreateMenu@@YAPAVElement@@F@Z"
         },
         {
           "address": "0x00633e40",
@@ -2334,6 +2334,30 @@
         {
           "address": "0x00581400",
           "name": "?SetAutoHeight@Element@@QAEX_N@Z"
+        },
+        {
+          "address": "0x00582b50",
+          "name": "?CreateChild@Element@@QAEPAV1@XZ"
+        },
+        {
+          "address": "0x00582de0",
+          "name": "?FindChild@Element@@QAEPAV1@F@Z"
+        },
+        {
+          "address": "0x00582ef0",
+          "name": "?GetTopLevelParent@Element@@QAEPAV1@XZ"
+        },
+        {
+          "address": "0x00583760",
+          "name": "?UpdateLayoutContent@Element@@QAEXXZ"
+        },
+        {
+          "address": "0x00583b60",
+          "name": "?TimingUpdate@Element@@QAEXXZ"
+        },
+        {
+          "address": "0x00587000",
+          "name": "?UpdateSceneGraph@Element@@QAEXXZ"
         }
       ]
     },
@@ -2342,8 +2366,24 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00595230",
+          "name": "?UI_RequestMenuModeOn@@YA_NF@Z"
+        },
+        {
+          "address": "0x00595270",
+          "name": "?UI_RequestMenuModeOff@@YA_NF@Z"
+        },
+        {
           "address": "0x00595290",
           "name": "?UI_GetMenuOnTop@@YAPAVElement@@XZ"
+        },
+        {
+          "address": "0x00595370",
+          "name": "?UI_FindMenu@@YAPAVElement@@F@Z"
+        },
+        {
+          "address": "0x00595400",
+          "name": "?UI_CreateMenu@@YAPAVElement@@F@Z"
         },
         {
           "address": "0x00595870",
@@ -2352,16 +2392,6 @@
         {
           "address": "0x00595a10",
           "name": "?UI_FindHelpLayerMenu@@YAPAVElement@@F@Z"
-        }
-      ]
-    },
-    {
-      "source": "src/game/ui_menus.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x00610420",
-          "name": "?UI_CloseRestMenu@@YA_NXZ"
         }
       ]
     },

@@ -1,8 +1,7 @@
-// MobileActor states, ItemData, TES3::Stream, LoadScreenManager, UI elements,
+// MobileActor states, ItemData, TES3::Stream, LoadScreenManager,
 // Reference script variables and PhysicalObject stolen flags.
 #include <mw/common.h>
 #include <string.h>
-#include <time.h>
 
 struct MagicSourceCombo {
     void Set(void* p, unsigned char ucType) {
@@ -127,22 +126,6 @@ void LoadScreenManager::ClearMovieState(int iUnknown) {
     FUN_004596c0();
     m_bMoviePlaying = false;
     m_iState = 3;
-}
-
-class Element {
-public:
-    Element* CreateChild();
-    Element* FUN_0057b390();   // allocate a child
-    void FUN_0057b740(Element* pChild, int iUnknown);
-    char m_pad00[0x70];
-    clock_t m_tCreated;   // +0x70
-};
-
-Element* Element::CreateChild() {
-    Element* pChild = FUN_0057b390();
-    FUN_0057b740(pChild, 0);
-    pChild->m_tCreated = clock();
-    return pChild;
 }
 
 class Attachment {

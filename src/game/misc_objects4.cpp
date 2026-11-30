@@ -1,19 +1,8 @@
-// Dialogue messages, body parts, references, the player, projectiles, UI
-// parents, the thread-safe string buffer, equipment and dialogue lookup.
+// Body parts, references, the player, projectiles, the thread-safe string
+// buffer, equipment and dialogue lookup.
 #include <windows.h>
 #include <stdlib.h>
 #include <mw/common.h>
-#include <game/ui_id.h>
-
-extern UI_ID g_idMenuDialog;
-class Element;
-Element* FUN_00595370(UI_ID id);   // find a menu
-void FUN_005c00d0(Element* pMenu, const char* pcText, int iUnknown1, int iUnknown2);
-
-void ShowDialogueMessage(const char* pcText, int iUnknown1, int iUnknown2) {
-    Element* pMenu = FUN_00595370(g_idMenuDialog);
-    FUN_005c00d0(pMenu, pcText, iUnknown1, iUnknown2);
-}
 
 class BodyPartObject {
 public:
@@ -161,23 +150,6 @@ bool MobileProjectile::OnWaterCollision(int iCollision) {
     V28(0);
     m_bExpire = true;
     return true;
-}
-
-class Element;
-extern Element* DAT_007d1c28;   // the main menu root
-extern Element* DAT_007d1c74;   // the help-menu root
-
-class Element {
-public:
-    Element* GetTopLevelParent();
-    char m_pad00[0x28];
-    Element* m_pParent;   // +0x28
-};
-
-Element* Element::GetTopLevelParent() {
-    Element* p = this;
-    while (p && p->m_pParent && p->m_pParent != DAT_007d1c28 && p->m_pParent != DAT_007d1c74) p = p->m_pParent;
-    return p;
 }
 
 class ItemStack {

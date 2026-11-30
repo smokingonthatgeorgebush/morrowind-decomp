@@ -1,8 +1,6 @@
-// Event music, recharging items, magic instances by serial, run speed and
-// closing the dialogue menu.
+// Event music, recharging items, magic instances by serial and run speed.
 #include <map>
 #include <mw/common.h>
-#include <game/ui_id.h>
 
 class AudioController {
 public:
@@ -114,24 +112,3 @@ float MobileActor::CalculateSwimSpeed() {
     return (g_pWorldController->FUN_0040f950(0x3C8) + fBonus) * fSpeed;             // fSwimRunBase
 }
 
-class Element {
-public:
-    ~Element();
-};
-extern UI_ID g_idMenuDialog;
-Element* UI_FindMenu(UI_ID id);
-void FUN_00596fa0(Element* pMenu, int iUnknown);   // save the menu's position
-bool FUN_00595270(UI_ID id);                       // request menu mode off
-const char* FUN_0057b220(UI_ID id);                // the name of an id
-void FUN_006e9a00(...);                            // an empty (release build) debug hook
-
-void CloseDialogueMenu() {
-    Element* pMenu = UI_FindMenu(g_idMenuDialog);
-    if (pMenu) {
-        FUN_00596fa0(pMenu, 0);
-        FUN_00595270(g_idMenuDialog);
-        FUN_006e9a00();
-        FUN_006e9a00(pMenu, FUN_0057b220(g_idMenuDialog));
-        delete pMenu;
-    }
-}

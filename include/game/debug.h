@@ -6,4 +6,6 @@
 
 void DebugTrace(...);   // 0x006e9a00
 
+void FUN_00476e20(const char* pcFormat, ...);   // reports an error
+
 #endif // GAME_DEBUG_H

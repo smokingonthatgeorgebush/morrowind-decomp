@@ -1,4 +1,4 @@
-// Opening and closing individual menus.
+// The rest/wait menu (MenuRestWait).
 #include <game/debug.h>
 #include <game/game.h>
 #include <game/ui.h>

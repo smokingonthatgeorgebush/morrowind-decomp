@@ -1,0 +1,50 @@
+// The dialogue menu (MenuDialog, 0x005be5b0-0x005c0956).
+#include <game/debug.h>
+#include <game/ui.h>
+
+extern UI_ID g_idMenuDialog;
+extern UI_ID g_idPartHyperText_actor;
+extern UI_ID g_idMenuDialog_perm_disposition;
+void UI_CreateResponseText(Element* pMenu, const char* pcText, int iUnknown1, int iUnknown2);   // 0x005c00d0
+void UI_UpdateDialogDisposition();   // 0x005c0780
+
+void CloseDialogueMenu() {
+    Element* pMenu = UI_FindMenu(g_idMenuDialog);
+    if (pMenu) {
+        UI_SaveMenuPosition(pMenu, 0);
+        UI_RequestMenuModeOff(g_idMenuDialog);
+        DebugTrace();
+        DebugTrace(pMenu, UI_GetIDName(g_idMenuDialog));
+        delete pMenu;
+    }
+}
+
+// The actor the player is talking to.
+MobileActor* UI_GetServiceActor() {
+    Element* pMenu = UI_FindMenu(g_idMenuDialog);
+    if (!pMenu) return 0;
+    PropertyKey kProperty;
+    kProperty.m_id = g_idPartHyperText_actor;
+    return (MobileActor*)pMenu->GetProperty(kProperty, 8, 0, 0).m_pPointer;
+}
+
+void ShowDialogueMessage(const char* pcText, int iUnknown1, int iUnknown2) {
+    Element* pMenu = UI_FindMenu(g_idMenuDialog);
+    UI_CreateResponseText(pMenu, pcText, iUnknown1, iUnknown2);
+}
+
+// NOT MATCHING YET (0x005c0860): the original lays out the clamp with the
+// "> 100" case out of line and adds the delta later.
+int UI_PermanentDispositionMod(int iDelta) {
+    Element* pMenu = UI_FindMenu(g_idMenuDialog);
+    if (!pMenu) return 0x80000001;
+    PropertyKey kProperty;
+    kProperty.m_id = g_idMenuDialog_perm_disposition;
+    int iValue = pMenu->GetProperty(kProperty, 1, 0, 0).m_iInteger;
+    if (iDelta > 100) iDelta = 100;
+    else if (iDelta < -100) iDelta = -100;
+    iValue += iDelta;
+    pMenu->SetProperty(g_idMenuDialog_perm_disposition, iValue, 1);
+    UI_UpdateDialogDisposition();
+    return iValue;
+}

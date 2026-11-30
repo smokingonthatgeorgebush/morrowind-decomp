@@ -1,0 +1,23 @@
+// The magic selection menu (MenuMagicSelect).
+#include <game/ui.h>
+
+extern UI_ID g_idMenuMagicSelect;
+void FUN_005e6db0(Element* pMenu);   // fills the menu
+
+void UI_ShowMagicSelectMenu() {
+    Element* pMenu = UI_FindMenu(g_idMenuMagicSelect);
+    if (!pMenu) {
+        pMenu = UI_CreateMenu(g_idMenuMagicSelect);
+        FUN_005e6db0(pMenu);
+        pMenu->FUN_0057f270(1);
+    }
+    pMenu->TimingUpdate();
+    pMenu->PerformLayout(1);
+    UI_ScrollPane_UpdateScrollBars(pMenu);
+}
+
+bool MenuMagicSelect_OnCancel(Element* pWidget, int iEvent, int iData0, int iData1, Element* pSource) {
+    Element* pMenu = UI_FindMenu(g_idMenuMagicSelect);
+    if (pMenu && pSource) delete pMenu;
+    return true;
+}

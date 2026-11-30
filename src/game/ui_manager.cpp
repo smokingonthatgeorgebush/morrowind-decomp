@@ -1,14 +1,29 @@
-// Menu management: finding menus on the main and help layers and bringing a
-// menu to the front.
+// Menu management (0x00595230-0x00595a3c): menu mode requests, finding and
+// creating menus on the main and help layers, bringing a menu to the front.
 #include <game/debug.h>
 #include <game/ui.h>
+#include <game/world_controller.h>
 
-Element* UI_FindHelpLayerMenu(UI_ID id) {
-    Element* pRoot = g_pUIHelpRoot;
-    for (Element** pp = pRoot->m_vChildren.begin(); pp != pRoot->m_vChildren.end(); pp++) {
-        if ((*pp)->m_id == id) return *pp;
+// A zero id stands for the generic request id 0x80B4.
+bool UI_RequestMenuModeOn(UI_ID idMenu) {
+    if (!idMenu) idMenu = (UI_ID)0x80B4;
+    g_pWorldController->m_pMenuController->m_idMenuModeRequest = idMenu;
+    WorldController* pWC = g_pWorldController;
+    if (!pWC->m_bFlagMenuMode) {
+        pWC->m_bFlagEventMenuModeOn = true;
+        return true;
     }
-    return 0;
+    return false;
+}
+
+// The menu id the callers pass is unused (MWSE declares no parameter).
+bool UI_RequestMenuModeOff(UI_ID) {
+    WorldController* pWC = g_pWorldController;
+    if (pWC->m_bFlagMenuMode) {
+        pWC->m_bFlagEventMenuModeOff = true;
+        return true;
+    }
+    return false;
 }
 
 // The last visible menu of the main layer.
@@ -24,6 +39,24 @@ Element* UI_GetMenuOnTop() {
     return pResult;
 }
 
+Element* UI_FindMenu(UI_ID id) {
+    if (g_pWorldController && g_pWorldController->m_pMenuController) {
+        Element* pRoot = g_pUIMainRoot;
+        for (Element** pp = pRoot->m_vChildren.begin(); pp != pRoot->m_vChildren.end(); pp++) {
+            if ((*pp)->m_id == id) return *pp;
+        }
+    }
+    return 0;
+}
+
+// Inlines UI_FindMenu and ignores the result.
+Element* UI_CreateMenu(UI_ID id) {
+    UI_FindMenu(id);
+    Element* pMenu = g_pUIMainRoot->CreateChild();
+    pMenu->FUN_00589680(id);
+    return pMenu;
+}
+
 // Inlines UI_GetMenuOnTop.
 void UI_MoveMenuToFront(Element* pElement) {
     Element* pMenu = pElement->GetTopLevelParent();
@@ -32,4 +65,12 @@ void UI_MoveMenuToFront(Element* pElement) {
         else DebugTrace("@#$ MoveToTop: NO PARENT!!!");
         FUN_005958e0();
     }
+}
+
+Element* UI_FindHelpLayerMenu(UI_ID id) {
+    Element* pRoot = g_pUIHelpRoot;
+    for (Element** pp = pRoot->m_vChildren.begin(); pp != pRoot->m_vChildren.end(); pp++) {
+        if ((*pp)->m_id == id) return *pp;
+    }
+    return 0;
 }

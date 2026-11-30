@@ -1,25 +1,9 @@
-// The loading menu.
-#include <mw/common.h>
-#include <game/ui_id.h>
-
-class Element {
-public:
-    ~Element();
-};
-class MenuController {
-public:
-    void FUN_00596790();
-};
-class WorldController {
-public:
-    char m_pad000[0x2E4];
-    MenuController* m_pMenuController;   // +0x2E4
-};
-extern WorldController* g_pWorldController;
+// The loading menu (MenuLoading).
+#include <game/ui.h>
+#include <game/world_controller.h>
 
 extern UI_ID g_idMenuLoading;
 extern bool DAT_007d4294;   // the loading menu is up
-Element* UI_FindMenu(UI_ID id);
 
 void UI_DestroyLoadingMenu() {
     DAT_007d4294 = false;

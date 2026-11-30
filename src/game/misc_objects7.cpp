@@ -1,5 +1,5 @@
 // Spells, mobile actor cells/equipment/states, the random seed, base
-// animation files, kill counts and the dialogue service actor.
+// animation files and kill counts.
 #include <stdlib.h>
 #include <time.h>
 #include <mw/common.h>
@@ -203,25 +203,3 @@ KillCounter::~KillCounter() {
     delete m_pKills;
 }
 
-struct PropertyValue {
-    PropertyValue();
-    void* m_pValue;
-};
-struct PropertyID {
-    UI_ID m_id;
-};
-class Element {
-public:
-    PropertyValue FUN_00581440(PropertyID kProperty, int iType, int iUnknown1, int iUnknown2);   // get a property
-};
-extern UI_ID g_idMenuDialog;
-extern UI_ID g_idPartHyperText_actor;
-Element* FUN_00595370(UI_ID id);   // find a menu
-
-void* UI_GetServiceActor() {
-    Element* pMenu = FUN_00595370(g_idMenuDialog);
-    if (!pMenu) return 0;
-    PropertyID kProperty;
-    kProperty.m_id = g_idPartHyperText_actor;
-    return pMenu->FUN_00581440(kProperty, 8, 0, 0).m_pValue;
-}

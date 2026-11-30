@@ -1,21 +1,7 @@
-// Magic-select menu, inventory tiles, game settings, spell lists,
-// NonDynamicData::DeleteObject, equipment, projectiles and menu mode.
+// Inventory tiles, game settings, spell lists, NonDynamicData::DeleteObject,
+// equipment and projectiles.
 #include <stdlib.h>
 #include <mw/common.h>
-#include <game/ui_id.h>
-
-class Element {
-public:
-    ~Element();
-};
-extern UI_ID g_idMenuMagicSelect;
-Element* FUN_00595370(UI_ID id);   // find a menu
-
-bool MenuMagicSelect_OnCancel(Element* pWidget, int iEvent, int iData0, int iData1, Element* pSource) {
-    Element* pMenu = FUN_00595370(g_idMenuMagicSelect);
-    if (pMenu && pSource) delete pMenu;
-    return true;
-}
 
 class InventoryTile {
 public:
@@ -182,29 +168,3 @@ bool MobileProjectile::OnObjectCollision(int iCollision, bool bUnknown) {
     return true;
 }
 
-class MenuController {
-public:
-    char m_pad00[0x3C];
-    UI_ID m_idTopMenu;   // +0x3C
-};
-class WorldController {
-public:
-    char m_pad000[0xD4];
-    bool m_bMenuModeOnRequested;   // +0x0D4
-    char m_pad0D5;
-    bool m_bMenuMode;              // +0x0D6
-    char m_pad0D7[0x2E4 - 0xD7];
-    MenuController* m_pMenuController;   // +0x2E4
-};
-extern WorldController* g_pWorldController;
-
-bool UI_RequestMenuModeOn(UI_ID id) {
-    if (!id) id = (UI_ID)0x80B4;
-    g_pWorldController->m_pMenuController->m_idTopMenu = id;
-    WorldController* pWC = g_pWorldController;
-    if (!pWC->m_bMenuMode) {
-        pWC->m_bMenuModeOnRequested = true;
-        return true;
-    }
-    return false;
-}

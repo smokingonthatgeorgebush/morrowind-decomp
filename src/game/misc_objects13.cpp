@@ -1,33 +1,8 @@
-// The magic-select menu, mouse buttons, game files, statics, constant-effect
-// enchantments and active effects.
+// Mouse buttons, game files, statics, constant-effect enchantments and
+// active effects.
 #include <windows.h>
 #include <string.h>
 #include <mw/common.h>
-#include <game/ui_id.h>
-
-class Element {
-public:
-    void TimingUpdate();
-    void FUN_0057f270(int iUnknown);
-    void FUN_00583b70(int iUnknown);
-};
-extern UI_ID g_idMenuMagicSelect;
-Element* UI_FindMenu(UI_ID id);
-Element* UI_CreateMenu(UI_ID id);
-void FUN_005e6db0(Element* pMenu);   // build the magic-select menu
-void FUN_00649e40(Element* pMenu);   // enter menu mode with it
-
-void UI_ShowMagicSelectMenu() {
-    Element* pMenu = UI_FindMenu(g_idMenuMagicSelect);
-    if (!pMenu) {
-        pMenu = UI_CreateMenu(g_idMenuMagicSelect);
-        FUN_005e6db0(pMenu);
-        pMenu->FUN_0057f270(1);
-    }
-    pMenu->TimingUpdate();
-    pMenu->FUN_00583b70(1);
-    FUN_00649e40(pMenu);
-}
 
 struct DeviceObjectData8 {   // DirectInput 8's DIDEVICEOBJECTDATA
     DWORD dwOfs;

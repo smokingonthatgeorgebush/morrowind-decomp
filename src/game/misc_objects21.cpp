@@ -1,10 +1,8 @@
-// A mesh holder's destructor, closing the spellmaking menu, crime events
-// and activators.
+// A mesh holder's destructor, crime events and activators.
 #include <string>
 #include <stdlib.h>
 #include <mw/common.h>
 #include <ni/NiRefObject.h>
-#include <game/ui_id.h>
 
 class MeshHolder {
 public:
@@ -16,45 +14,6 @@ public:
 MeshHolder::~MeshHolder() {
     m_spMesh = 0;
     delete m_pBuffer;
-}
-
-class Element {
-public:
-    ~Element();
-};
-struct MenuState {
-    char m_pad00[0x88];
-    int m_i88;   // +0x88
-};
-class MenuController {
-public:
-    char m_pad00[0x10];
-    MenuState* m_p10;   // +0x10
-};
-class WorldController {
-public:
-    char m_pad000[0x2E4];
-    MenuController* m_pMenuController;   // +0x2E4
-};
-extern WorldController* g_pWorldController;
-extern UI_ID g_idMenuSpellmaking;
-extern UI_ID g_idMenuDialog;
-Element* UI_FindMenu(UI_ID id);
-void FUN_00596fa0(Element* pMenu, int iUnknown);   // save the menu's position
-bool FUN_00727b50(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // a "return true" event handler
-
-bool UI_CloseSpellmakingMenu(int bClose) {
-    if (bClose) {
-        Element* pMenu = UI_FindMenu(g_idMenuSpellmaking);
-        if (pMenu) {
-            g_pWorldController->m_pMenuController->m_p10->m_i88 = 0;
-            FUN_00596fa0(pMenu, 0);
-            delete pMenu;
-            Element* pDialog = UI_FindMenu(g_idMenuDialog);
-            if (pDialog) FUN_00727b50(pDialog, 0, 0, 0, pDialog);
-        }
-    }
-    return true;
 }
 
 class WitnessList {

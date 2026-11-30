@@ -1,47 +1,7 @@
-// UI menu lookup, inventory tiles, skill exercise,
-// race body parts, dialogue text, reference lists, weapons and leveled
-// references.
+// Inventory tiles, skill exercise, race body parts, dialogue text, reference
+// lists, weapons and leveled references.
 #include <stdlib.h>
 #include <mw/common.h>
-#include <game/ui_id.h>
-
-class Element {
-public:
-    ~Element();
-    Element* CreateChild();
-    void FUN_00589680(UI_ID id);   // make this a menu with the given id
-    char m_pad00[0x14];
-    UI_ID m_id;                  // +0x14
-    char m_pad16[0x1C - 0x16];
-    Element** m_ppChildrenBegin; // +0x1C
-    Element** m_ppChildrenEnd;   // +0x20
-};
-extern Element* DAT_007d1c28;   // the main menu root
-
-class MenuController;
-class WorldController {
-public:
-    char m_pad000[0x2E4];
-    MenuController* m_pMenuController;   // +0x2E4
-};
-extern WorldController* g_pWorldController;
-
-Element* UI_FindMenu(UI_ID id) {
-    if (g_pWorldController && g_pWorldController->m_pMenuController) {
-        Element* pRoot = DAT_007d1c28;
-        for (Element** pp = pRoot->m_ppChildrenBegin; pp != pRoot->m_ppChildrenEnd; pp++) {
-            if ((*pp)->m_id == id) return *pp;
-        }
-    }
-    return 0;
-}
-
-Element* UI_CreateMenu(UI_ID id) {
-    UI_FindMenu(id);
-    Element* pMenu = DAT_007d1c28->CreateChild();
-    pMenu->FUN_00589680(id);
-    return pMenu;
-}
 
 class InventoryTile {
 public:

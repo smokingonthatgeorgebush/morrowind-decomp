@@ -16,6 +16,7 @@ class MobilePlayer;
 class ItemData;
 class IteratedList;
 class InventoryData;
+class MenuController;
 class Cell;
 class Fader;
 class Sound;
@@ -30,14 +31,6 @@ enum GameSetting {
 struct GlobalVariable {
     char m_pad00[0x34];
     float m_fValue;   // +0x34
-};
-
-class MenuController {
-public:
-    char m_pad00[0x10];
-    void* m_pUnknown10;      // +0x10
-    char m_pad14[0x24 - 0x14];
-    unsigned int m_uiFlags;  // +0x24
 };
 
 class WorldController {

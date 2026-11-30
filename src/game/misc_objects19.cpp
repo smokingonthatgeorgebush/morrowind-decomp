@@ -1,76 +1,10 @@
-// The alchemy menu, mouse hit-testing of menus, ending a record in a TES
-// file, loading an object's mesh and an actor's spell list.
+// Ending a record in a TES file, loading an object's mesh and an actor's
+// spell list.
 #include <windows.h>
 #include <errno.h>
 #include <stdio.h>
 #include <mw/common.h>
 #include <ni/NiRefObject.h>
-#include <game/ui_id.h>
-
-class Element {
-public:
-    ~Element();
-    bool FUN_00587730(int iX, int iY);   // contains the point
-    char m_pad00[0x1C];
-    Element** m_ppChildrenBegin;   // +0x1C
-    Element** m_ppChildrenEnd;     // +0x20
-    char m_pad24[0x75 - 0x24];
-    bool m_bVisible;               // +0x75
-    char m_pad76[0x7F - 0x76];
-    bool m_bConsumeMouseEvents;    // +0x7F
-};
-struct AlchemyState {
-    char m_pad00[0x88];
-    int m_i88;   // +0x88
-};
-class MenuController {
-public:
-    char m_pad00[0x10];
-    AlchemyState* m_p10;   // +0x10
-};
-class WorldController {
-public:
-    char m_pad000[0x2E4];
-    MenuController* m_pMenuController;   // +0x2E4
-};
-extern WorldController* g_pWorldController;
-
-extern UI_ID g_idMenuAlchemy;
-Element* UI_FindMenu(UI_ID id);
-bool FUN_00595270(UI_ID id);   // request menu mode off
-void FUN_0059ba70();           // clear the alchemy selection
-void FUN_005d1ad0(int iUnknown1, UI_ID id, int iUnknown2, int iUnknown3, int iUnknown4);
-void FUN_005cc910();
-
-bool UI_CloseAlchemyMenu() {
-    FUN_0059ba70();
-    Element* pMenu = UI_FindMenu(g_idMenuAlchemy);
-    g_pWorldController->m_pMenuController->m_p10->m_i88 = 0;
-    if (pMenu) delete pMenu;
-    FUN_005d1ad0(0, (UI_ID)0x80C4, 0, 0, 0);
-    FUN_00595270(g_idMenuAlchemy);
-    FUN_005cc910();
-    return true;
-}
-
-class MenuInputController {
-public:
-    Element* CheckMouseEventInChildren(Element* pParent, int iX, int iY);
-};
-
-// NOT MATCHING YET (0x0058ede0): 3 bytes; the original reads the first
-// visibility flag into al (we use cl), so it reloads the parent before looping.
-Element* MenuInputController::CheckMouseEventInChildren(Element* pParent, int iX, int iY) {
-    for (Element** pp = pParent->m_ppChildrenEnd; pp != pParent->m_ppChildrenBegin; pp--) {
-        Element* pChild = pp[-1];
-        if (pChild->m_bVisible) {
-            Element* pHit = CheckMouseEventInChildren(pChild, iX, iY);
-            if (pHit) return pHit;
-            if (pChild->m_bVisible && pChild->m_bConsumeMouseEvents && pChild->FUN_00587730(iX, iY)) return pChild;
-        }
-    }
-    return 0;
-}
 
 #define MW_VSLOT(n) virtual void V##n();
 class FileStream {

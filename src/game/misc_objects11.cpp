@@ -1,4 +1,4 @@
-// Collision-box display, the sky and UI scene-graph updates.
+// Collision-box display and the sky.
 #include <mw/common.h>
 #include <ni/NiRefObject.h>
 
@@ -122,59 +122,3 @@ void WeatherController::EnableSky() {
     m_fSkyAlpha = 1.0f;
 }
 
-class Element {
-public:
-    void UpdateSceneGraph();
-    void UpdateLayoutContent();
-    void FUN_0057b880();
-    void FUN_0057c3e0(int iUnknown);
-    void FUN_0057d170();
-    void FUN_0057dca0();
-    void FUN_005837e0(Element* pElement);
-    void FUN_00587050();   // update the layout
-    void FUN_005871b0();
-    char m_pad00[0x1C];
-    Element** m_ppChildrenBegin;   // +0x1C
-    Element** m_ppChildrenEnd;     // +0x20
-    char m_pad24[0x75 - 0x24];
-    bool m_bVisible;               // +0x75
-    char m_pad76[2];
-    bool m_bLayoutDirty;           // +0x78
-    bool m_bFlag79;                // +0x79
-    bool m_bSizeDirty;             // +0x7A
-    char m_pad7B[0x7C - 0x7B];
-    bool m_bContentDirty;          // +0x7C
-    char m_pad7D[0x88 - 0x7D];
-    void* m_p88;                   // +0x88
-    char m_pad8C[0x160 - 0x8C];
-    int m_iLayoutType;             // +0x160
-};
-
-void Element::UpdateSceneGraph() {
-    if (m_bVisible) {
-        if (m_bLayoutDirty) FUN_00587050();
-        if (m_p88) FUN_005871b0();
-        for (Element** pp = m_ppChildrenBegin; pp != m_ppChildrenEnd; ) (*pp++)->UpdateSceneGraph();
-        m_bLayoutDirty = false;
-        m_bFlag79 = false;
-        m_bSizeDirty = false;
-    }
-}
-
-void Element::UpdateLayoutContent() {
-    int iType = m_iLayoutType;
-    if (iType == (short)0x80B5) {
-        FUN_0057b880();
-        FUN_005837e0(this);
-    } else if (iType == (short)0x80B6) {
-        FUN_0057c3e0(0);
-        FUN_005837e0(this);
-    } else if (iType == (short)0x80B8) {
-        FUN_0057dca0();
-        FUN_005837e0(this);
-    } else if (iType == (short)0x80B7) {
-        FUN_0057d170();
-        FUN_005837e0(this);
-    }
-    m_bContentDirty = false;
-}

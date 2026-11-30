@@ -1,13 +1,9 @@
-// UI element: properties (a std::map keyed by property id), children (a
-// std::vector), reattaching and automatic sizing.
+// UI elements (0x00578820-0x00587050): children (a std::vector), properties
+// (a std::map keyed by property id), reattaching, automatic sizing, lookup and
+// scene-graph updates.
+#include <time.h>
+#include <game/debug.h>
 #include <game/ui.h>
-
-// NOT MATCHING YET (0x00582a70): identical apart from this/esi and the
-// map/edi being swapped.
-void Element::RemoveProperty(Property eProperty) {
-    std::map<Property, PropertyValue>::iterator it = m_mapProperties.find(eProperty);
-    if (it != m_mapProperties.end()) m_mapProperties.erase(it);
-}
 
 void Element::DestroyChildren() {
     std::vector<Element*>::iterator it = m_vChildren.begin();
@@ -16,15 +12,6 @@ void Element::DestroyChildren() {
         m_vChildren.erase(it);
         delete pChild;
     }
-}
-
-// NOT MATCHING YET (0x00582ad0): checked after RemoveProperty's register swap
-// is understood.
-short Element::GetPropertyType(Property eProperty) {
-    char cType = 0;
-    std::map<Property, PropertyValue>::iterator it = m_mapProperties.find(eProperty);
-    if (it != m_mapProperties.end()) return (char)(it->second.m_ucType & 0x7F);
-    return cType;
 }
 
 void Element::ReattachToParent(Element* pParent) {
@@ -53,5 +40,84 @@ void Element::SetAutoHeight(bool bAuto) {
         m_bFlagVisibilityChanged = true;
         m_iChildOffsetY = 0x7FFFFFFF;
         m_bFlagAutoHeight = false;
+    }
+}
+
+// NOT MATCHING YET (0x00582a70): identical apart from this/esi and the
+// map/edi being swapped.
+void Element::RemoveProperty(Property eProperty) {
+    std::map<Property, PropertyEntry>::iterator it = m_mapProperties.find(eProperty);
+    if (it != m_mapProperties.end()) m_mapProperties.erase(it);
+}
+
+// NOT MATCHING YET (0x00582ad0): checked after RemoveProperty's register swap
+// is understood.
+short Element::GetPropertyType(Property eProperty) {
+    char cType = 0;
+    std::map<Property, PropertyEntry>::iterator it = m_mapProperties.find(eProperty);
+    if (it != m_mapProperties.end()) return (char)(it->second.m_ucType & 0x7F);
+    return cType;
+}
+
+Element* Element::CreateChild() {
+    Element* pChild = FUN_0057b390();
+    FUN_0057b740(pChild, 0);
+    pChild->m_iUpdateReqTimestamp = clock();
+    return pChild;
+}
+
+// Registered ids are negative; FindChild accepts either sign, negates its own
+// parameter and recurses with the positive id.
+Element* Element::FindChild(UI_ID id) {
+    if (!this || m_cTag == 'x') return 0;
+    if (m_cTag != 'X') FUN_00476e20("Menu Error: Bad memory pointer.");
+    UI_ID idPositive = id;
+    if (id < 0) idPositive = -idPositive;
+    else id = -id;
+    if (m_id == id) return this;
+    for (Element** pp = m_vChildren.begin(); pp != m_vChildren.end(); pp++) {
+        Element* pChild = *pp;
+        if (pChild->m_id == id) return pChild;
+        Element* pFound = pChild->FindChild(idPositive);
+        if (pFound && pFound->m_id == id) return pFound;
+    }
+    return 0;
+}
+
+// The topmost ancestor below the main or help root.
+Element* Element::GetTopLevelParent() {
+    Element* p = this;
+    while (p && p->m_pParent && p->m_pParent != g_pUIMainRoot && p->m_pParent != g_pUIHelpRoot) p = p->m_pParent;
+    return p;
+}
+
+void Element::UpdateLayoutContent() {
+    int iType = m_iContentType;
+    if (iType == (short)0x80B5) {
+        FUN_0057b880();
+        FUN_005837e0(this);
+    } else if (iType == (short)0x80B6) {
+        FUN_0057c3e0(0);
+        FUN_005837e0(this);
+    } else if (iType == (short)0x80B8) {
+        FUN_0057dca0();
+        FUN_005837e0(this);
+    } else if (iType == (short)0x80B7) {
+        FUN_0057d170();
+        FUN_005837e0(this);
+    }
+    m_bFlagContentChanged = false;
+}
+
+void Element::TimingUpdate() { m_iUpdateReqTimestamp = clock(); }
+
+void Element::UpdateSceneGraph() {
+    if (m_bVisible) {
+        if (m_bFlagPosChanged) FUN_00587050();
+        if (m_pSceneNode) FUN_005871b0();
+        for (Element** pp = m_vChildren.begin(); pp != m_vChildren.end(); ) (*pp++)->UpdateSceneGraph();
+        m_bFlagPosChanged = false;
+        m_bFlagSizeChanged = false;
+        m_bFlagVisibilityChanged = false;
     }
 }
