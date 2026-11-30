@@ -559,6 +559,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00408b30",
+          "name": "?ReturnZero@FoldedVirtuals@@QAEHXZ"
+        },
+        {
           "address": "0x00432d80",
           "name": "?GetEmptyString@FoldedVirtuals@@QAEPBDXZ"
         },
@@ -617,10 +621,6 @@
         {
           "address": "0x005199a0",
           "name": "?GetAddress64@FoldedVirtuals@@QAEPADXZ"
-        },
-        {
-          "address": "0x006896ae",
-          "name": "?ReturnZero@FoldedVirtuals@@QAEHXZ"
         },
         {
           "address": "0x0069fc10",
