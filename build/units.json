@@ -793,6 +793,32 @@
       ]
     },
     {
+      "source": "src/game/misc_objects15.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004a8c90",
+          "name": "??0MagicEffect@@QAE@XZ"
+        },
+        {
+          "address": "0x004dc030",
+          "name": "?InsertReference@Cell@@QAEXPAVReference@@@Z"
+        },
+        {
+          "address": "0x00527610",
+          "name": "?GetFatigueTerm@MobileActor@@QAEMXZ"
+        },
+        {
+          "address": "0x005753a0",
+          "name": "?ResolveCollisions@ProjectileManager@@QAEXM@Z"
+        },
+        {
+          "address": "0x00610420",
+          "name": "?UI_CloseRestMenu@@YA_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/misc_objects2.cpp",
       "module": "game",
       "functions": [
@@ -967,6 +993,10 @@
           "name": "?GetMaster@TES3File@@QAEPAV1@I@Z"
         },
         {
+          "address": "0x004b6750",
+          "name": "?GetFirstSubrecord@TES3File@@QAEIXZ"
+        },
+        {
           "address": "0x004b67c0",
           "name": "?GetNextSubrecord@TES3File@@QAEIXZ"
         },
@@ -1009,6 +1039,10 @@
         {
           "address": "0x00595290",
           "name": "?UI_GetMenuOnTop@@YAPAVElement@@XZ"
+        },
+        {
+          "address": "0x00595870",
+          "name": "?UI_MoveMenuToFront@@YAXPAVElement@@@Z"
         },
         {
           "address": "0x00595a10",

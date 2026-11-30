@@ -20,13 +20,22 @@ public:
     unsigned int FUN_004ee8b0();   // number of masters
 };
 
+struct RecordHeader {
+    unsigned int m_uiTag;
+    unsigned int m_uiSize;
+    unsigned int m_uiUnknown;
+    unsigned int m_uiFlags;
+};
+
 class TES3File {
 public:
     unsigned int GetNextSubrecord();
+    unsigned int GetFirstSubrecord();
     TES3File* GetMaster(unsigned int uiIndex);
     char m_pad000[8];
     FileStream* m_pStream;              // +0x008
-    char m_pad00C[0x23C - 0xC];
+    char m_pad00C[0x22C - 0xC];
+    RecordHeader m_kRecord;             // +0x22C
     SubrecordHeader m_kSubrecord;       // +0x23C
     char m_pad244[0x4E0 - 0x244];
     MasterList* m_pMasterList;          // +0x4E0
@@ -44,6 +53,18 @@ unsigned int TES3File::GetNextSubrecord() {
     return m_kSubrecord.m_uiTag;
 }
 
+unsigned int TES3File::GetFirstSubrecord() {
+    if (!m_kRecord.m_uiTag) {
+        if (!m_pStream->Read(&m_kRecord, sizeof(m_kRecord))) {
+            memset(&m_kRecord, 0, sizeof(m_kRecord));
+            return 0;
+        }
+        memset(&m_kSubrecord, 0, sizeof(m_kSubrecord));
+        GetNextSubrecord();
+    }
+    return m_kRecord.m_uiTag;
+}
+
 TES3File* TES3File::GetMaster(unsigned int uiIndex) {
     if (uiIndex <= m_pMasterList->FUN_004ee8b0()) {
         if (uiIndex == 0) return this;
@@ -54,6 +75,8 @@ TES3File* TES3File::GetMaster(unsigned int uiIndex) {
 
 class Element {
 public:
+    Element* GetTopLevelParent();
+    void FUN_00583300(Element* pParent, int iUnknown);   // move to the end of the parent's children
     void ReattachToParent(Element* pParent);
     void FUN_0057b740(Element* pChild, int iUnknown);
     void FUN_00581f30(UI_ID id, int iValue, int iUnknown);
@@ -88,6 +111,18 @@ Element* UI_GetMenuOnTop() {
         }
     }
     return pResult;
+}
+
+void FUN_006e9a00(...);   // an empty (release build) debug hook
+void FUN_005958e0();        // update the menu focus
+
+void UI_MoveMenuToFront(Element* pElement) {
+    Element* pMenu = pElement->GetTopLevelParent();
+    if (UI_GetMenuOnTop() != pMenu) {
+        if (pMenu->m_pParent) pMenu->FUN_00583300(pMenu->m_pParent, 0);
+        else FUN_006e9a00("@#$ MoveToTop: NO PARENT!!!");
+        FUN_005958e0();
+    }
 }
 
 void Element::ReattachToParent(Element* pParent) {
