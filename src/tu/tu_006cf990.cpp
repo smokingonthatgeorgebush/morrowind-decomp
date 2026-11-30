@@ -6,6 +6,7 @@
 // 0x006cf970 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <ni/NiRTTI.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -16,3 +17,4 @@ NI_REGISTER_LOADER(NiCamera)
 NI_REGISTER_LOADER(NiClusterAccumulator)
 NI_REGISTER_LOADER(NiAlphaAccumulator)
 NI_REGISTER_LOADER(NiAlphaProperty)
+NiImplementRTTI(NiAlphaProperty, NiProperty)

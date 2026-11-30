@@ -6,5 +6,7 @@
 // 0x006d0980 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <ni/NiRTTI.h>
 
 NI_REGISTER_LOADER(NiAmbientLight)
+NiImplementRTTI(NiSkinData, NiObject)

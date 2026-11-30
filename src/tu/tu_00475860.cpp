@@ -6,6 +6,7 @@
 // 0x00475850 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <ni/NiRTTI.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -61,3 +62,4 @@ NI_REGISTER_LOADER(NiVertexColorProperty)
 NI_REGISTER_LOADER(NiVertWeightsExtraData)
 NI_REGISTER_LOADER(NiWireframeProperty)
 NI_REGISTER_LOADER(NiZBufferProperty)
+NiImplementRTTI(BSMirroredNode, NiNode)

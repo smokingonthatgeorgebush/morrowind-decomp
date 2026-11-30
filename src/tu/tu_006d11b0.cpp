@@ -6,7 +6,9 @@
 // 0x006d1190 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <ni/NiRTTI.h>
 
 NI_REGISTER_LOADER(NiExtraData)
 NI_REGISTER_LOADER(NiSkinInstance)
 NI_REGISTER_LOADER(NiNode)
+NiImplementRTTI(NiSkinInstance, NiObject)

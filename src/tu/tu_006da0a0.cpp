@@ -6,7 +6,9 @@
 // 0x006d9e60 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <ni/NiRTTI.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
 NI_REGISTER_LOADER(NiFogProperty)
+NiImplementRTTI(NiLinesData, NiGeometryData)

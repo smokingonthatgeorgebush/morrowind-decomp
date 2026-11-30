@@ -6,6 +6,7 @@
 // 0x006a92e0 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <ni/NiRTTI.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiSkinPartition)
@@ -33,3 +34,4 @@ NI_REGISTER_LOADER(NiTriStripsData)
 NI_REGISTER_LOADER(NiTriStrips)
 NI_REGISTER_LOADER(NiParticlesData)
 NI_REGISTER_LOADER(NiLinesData)
+NiImplementRTTI(NiDX8Renderer, NiRenderer)

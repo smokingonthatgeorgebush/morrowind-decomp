@@ -6,6 +6,7 @@
 // 0x006fede0 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <ni/NiRTTI.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
@@ -13,3 +14,4 @@ NI_REGISTER_LOADER(NiSkinPartition)
 NI_REGISTER_LOADER(NiNode)
 NI_REGISTER_LOADER(NiScreenPolygon)
 NI_REGISTER_LOADER(NiCamera)
+NiImplementRTTI(NiTriBasedGeomData, NiGeometryData)

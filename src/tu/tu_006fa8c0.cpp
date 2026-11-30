@@ -6,9 +6,11 @@
 // 0x006fa000 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <ni/NiRTTI.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
 NI_REGISTER_LOADER(NiSkinPartition)
 NI_REGISTER_LOADER(NiSkinData)
 NI_REGISTER_LOADER(NiSkinInstance)
+NiImplementRTTI(NiBSParticleNode, NiBSAnimationNode)

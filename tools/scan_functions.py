@@ -154,6 +154,30 @@ def scan(img: PEImage, ghidra: set[int] | None = None) -> tuple[list[tuple[int, 
                 starts.discard(va)
                 why["dropped: data per Ghidra"] += 1
 
+    # Addresses pushed by code (push offset fn; call _atexit, callbacks) that
+    # sit right after a ret/jmp start a function even without padding, e.g.
+    # the destructor wrapper of a static object directly after its initialiser.
+    pushed: Counter[int] = Counter()
+    for s in code:
+        buf = img.read(s.va, s.vsize)
+        i = buf.find(b"\x68")
+        while i != -1 and i + 5 <= len(buf):
+            v = struct.unpack_from("<I", buf, i + 1)[0]
+            if in_code(v):
+                pushed[v] += 1
+            i = buf.find(b"\x68", i + 1)
+    for va in pushed:
+        if va in starts:
+            continue
+        s = img.section_for_va(va)
+        lo_va = max(s.va, va - 16)
+        b2 = img.read(lo_va, va - lo_va + 1)
+        pos = va - lo_va
+        if pos and b2[pos] not in PAD and (b2[pos - 1] == 0xC3 or (pos >= 3 and b2[pos - 3] == 0xC2)
+                                           or (pos >= 5 and b2[pos - 5] == 0xE9)):
+            starts.add(va)
+            why["pushed address after ret/jmp"] += 1
+
     funcs = build_index(img, starts)
     stats = {
         "functions": len(funcs),

@@ -6,7 +6,9 @@
 // 0x006d7c90 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <ni/NiRTTI.h>
 
 #include <iostream>
 NI_REGISTER_LOADER(NiExtraData)
 NI_REGISTER_LOADER(NiDitherProperty)
+NiImplementRTTI(NiSwitchNode, NiNode)

@@ -6,6 +6,8 @@
 // 0x006efe10 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <ni/NiRTTI.h>
 
 NI_REGISTER_LOADER(NiExtraData)
 NI_REGISTER_LOADER(NiSkinPartition)
+NiImplementRTTI(NiTriBasedGeom, NiGeometry)

@@ -6,6 +6,8 @@
 // 0x006db8b0 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <ni/NiRTTI.h>
 
 NI_REGISTER_LOADER(NiMaterialProperty)
 NI_REGISTER_LOADER(NiSkinPartition)
+NiImplementRTTI(NiPointLight, NiLight)

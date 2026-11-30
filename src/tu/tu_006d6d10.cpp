@@ -6,8 +6,10 @@
 // 0x006d6d00 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <ni/NiRTTI.h>
 
 NI_REGISTER_LOADER(NiBSPNode)
 NI_REGISTER_LOADER(NiSkinPartition)
 NI_REGISTER_LOADER(NiScreenPolygon)
 NI_REGISTER_LOADER(NiCamera)
+NiImplementRTTI(NiCollisionSwitch, NiNode)

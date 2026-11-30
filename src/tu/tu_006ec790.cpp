@@ -6,6 +6,8 @@
 // 0x006ec770 most likely belongs to this file too; add it here
 // as it is decompiled.
 #include <ni/NiRegisterLoaders.h>
+#include <ni/NiRTTI.h>
 
 NI_REGISTER_LOADER(NiScreenPolygon)
 NI_REGISTER_LOADER(NiCamera)
+NiImplementRTTI(NiTexture, NiObjectNET)

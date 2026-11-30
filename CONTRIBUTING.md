@@ -103,6 +103,15 @@ that block, already matched. The code right before a block belongs to the
 same original file: decompile it into that file, and rename the file once
 you know what it is (update its `source` in `build/units.json` too).
 
+## Changing a shared header
+
+VC6 numbers compiler-generated functions (static initialisers such as
+`_$E123`) per file, so editing a header that many files include can renumber
+them although the code is unchanged. Afterwards run
+`python3 tools/rederive_units.py <files> --apply`: it re-finds and re-verifies
+every function of those files and keeps the old entries of any file that
+would lose a match.
+
 ## Names
 
 * Classes and functions with a known name (from NetImmerse RTTI strings, debug text, or community research) use that name.
