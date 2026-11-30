@@ -420,6 +420,23 @@
       }
     },
     {
+      "source": "src/game/audio_controller_create.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00401b10",
+          "name": "??0AudioController@@QAE@PAUHWND__@@@Z"
+        },
+        {
+          "address": "0x00401cc0",
+          "name": "_$E2"
+        }
+      ],
+      "data": {
+        "_s_iNiExtraDataLoader": "0x007c5efc"
+      }
+    },
+    {
       "source": "src/game/ni_register_loaders_00401340.cpp",
       "module": "game",
       "functions": [
@@ -822,19 +839,6 @@
       "data": {
         "__Wios_init": "0x007c5e08",
         "__Ios_init": "0x007c5e09"
-      }
-    },
-    {
-      "source": "src/tu/tu_00401cc0.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x00401cc0",
-          "name": "_$E2"
-        }
-      ],
-      "data": {
-        "_s_iNiExtraDataLoader": "0x007c5efc"
       }
     },
     {

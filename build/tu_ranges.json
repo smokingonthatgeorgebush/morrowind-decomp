@@ -3,10 +3,6 @@
   "0x00401340",
   "0x00401b0b"
  ],
- "src/tu/tu_00401cc0.cpp": [
-  "0x00401cc0",
-  "0x00401cd8"
- ],
  "src/tu/tu_00404be0.cpp": [
   "0x00404be0",
   "0x00404cd8"
@@ -3842,5 +3838,9 @@
  "src/game/audio_controller.cpp": [
   "0x00403c90",
   "0x00404308"
+ ],
+ "src/game/audio_controller_create.cpp": [
+  "0x00401cc0",
+  "0x00401cd8"
  ]
 }
