@@ -437,6 +437,40 @@
       }
     },
     {
+      "source": "src/game/bit_reserve.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00404310",
+          "name": "??0Bit_Reserve@@QAE@XZ"
+        },
+        {
+          "address": "0x00404380",
+          "name": "??1Bit_Reserve@@QAE@XZ"
+        },
+        {
+          "address": "0x004043a0",
+          "name": "?hgetbits@Bit_Reserve@@QAEII@Z"
+        },
+        {
+          "address": "0x00404410",
+          "name": "?hget1bit@Bit_Reserve@@QAEIXZ"
+        },
+        {
+          "address": "0x00404450",
+          "name": "?hputbuf@Bit_Reserve@@QAEXI@Z"
+        },
+        {
+          "address": "0x00404470",
+          "name": "?rewindNbits@Bit_Reserve@@QAEXI@Z"
+        },
+        {
+          "address": "0x004044b0",
+          "name": "?rewindNbytes@Bit_Reserve@@QAEXI@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ni_register_loaders_00401340.cpp",
       "module": "game",
       "functions": [
