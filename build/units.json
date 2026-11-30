@@ -709,6 +709,10 @@
           "name": "?SetActorCollisionBoxesDisplay@DataHandler@@QAEX_N0@Z"
         },
         {
+          "address": "0x00583760",
+          "name": "?UpdateLayoutContent@Element@@QAEXXZ"
+        },
+        {
           "address": "0x00587000",
           "name": "?UpdateSceneGraph@Element@@QAEXXZ"
         }
@@ -1077,6 +1081,10 @@
           "name": "?RemoveEquippedLayers@BodyPartManager@@QAEXXZ"
         },
         {
+          "address": "0x00472da0",
+          "name": "?GetActiveBodyPartForItem@BodyPartManager@@QAEPAUActiveBodyPart@@PAX@Z"
+        },
+        {
           "address": "0x00473030",
           "name": "?GetActiveBodyPartBaseNode@BodyPartManager@@QAEPAXHH@Z"
         },
@@ -1353,6 +1361,10 @@
         {
           "address": "0x004ba750",
           "name": "?FindFaction@NonDynamicData@@QAEPAVNamedObject@@PBD@Z"
+        },
+        {
+          "address": "0x004ba7a0",
+          "name": "?FindSound@NonDynamicData@@QAEPAVSoundObject@@PBD@Z"
         },
         {
           "address": "0x004ba820",

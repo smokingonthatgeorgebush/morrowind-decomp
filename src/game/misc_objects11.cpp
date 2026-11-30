@@ -125,6 +125,12 @@ void WeatherController::EnableSky() {
 class Element {
 public:
     void UpdateSceneGraph();
+    void UpdateLayoutContent();
+    void FUN_0057b880();
+    void FUN_0057c3e0(int iUnknown);
+    void FUN_0057d170();
+    void FUN_0057dca0();
+    void FUN_005837e0(Element* pElement);
     void FUN_00587050();   // update the layout
     void FUN_005871b0();
     char m_pad00[0x1C];
@@ -136,8 +142,12 @@ public:
     bool m_bLayoutDirty;           // +0x78
     bool m_bFlag79;                // +0x79
     bool m_bSizeDirty;             // +0x7A
-    char m_pad7B[0x88 - 0x7B];
+    char m_pad7B[0x7C - 0x7B];
+    bool m_bContentDirty;          // +0x7C
+    char m_pad7D[0x88 - 0x7D];
     void* m_p88;                   // +0x88
+    char m_pad8C[0x160 - 0x8C];
+    int m_iLayoutType;             // +0x160
 };
 
 void Element::UpdateSceneGraph() {
@@ -149,4 +159,22 @@ void Element::UpdateSceneGraph() {
         m_bFlag79 = false;
         m_bSizeDirty = false;
     }
+}
+
+void Element::UpdateLayoutContent() {
+    int iType = m_iLayoutType;
+    if (iType == (short)0x80B5) {
+        FUN_0057b880();
+        FUN_005837e0(this);
+    } else if (iType == (short)0x80B6) {
+        FUN_0057c3e0(0);
+        FUN_005837e0(this);
+    } else if (iType == (short)0x80B8) {
+        FUN_0057dca0();
+        FUN_005837e0(this);
+    } else if (iType == (short)0x80B7) {
+        FUN_0057d170();
+        FUN_005837e0(this);
+    }
+    m_bContentDirty = false;
 }

@@ -210,6 +210,7 @@ public:
     void FUN_004e9080(int iUnknown);
     void* GetLeveledBaseReference();
     void RemoveAttachment(Attachment* pAttachment);
+    void DeleteDynamicLightAttachment();
     char m_pad00[0x28];
     BaseObject* m_pBaseObject;    // +0x28
     char m_pad2C[0x44 - 0x2C];
@@ -242,6 +243,22 @@ void Reference::RemoveAttachment(Attachment* pAttachment) {
     }
     m_pAttachments = pAttachment->m_pNext;
     delete pAttachment;
+}
+
+struct LightAttachmentData {
+    ~LightAttachmentData();   // 0x0040a880 (folded with an NiPointer destructor)
+    void* m_spLight;
+};
+
+// NOT MATCHING YET (0x004e50f0): inlines RemoveAttachment; the original saves
+// edi only on the found path and loads the type before the loop.
+void Reference::DeleteDynamicLightAttachment() {
+    Attachment* p = GetAttachment(2);
+    if (p) {
+        LightAttachmentData* pData = (LightAttachmentData*)p->m_pData;
+        if (pData) delete pData;
+        RemoveAttachment(p);
+    }
 }
 
 class MobileActor {

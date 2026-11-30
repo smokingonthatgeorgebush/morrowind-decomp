@@ -21,8 +21,9 @@ public:
     void* m_pBaseNode;   // +0x10
 };
 struct ActiveBodyPart {
-    BodyPartObject* m_pBodyPart;   // +0x00
-    char m_pad04[0xC];
+    void* m_pItem;                 // +0x00
+    BodyPartObject* m_pBodyPart;   // +0x04
+    char m_pad08[8];
 };
 
 class BodyPartManager {
@@ -30,8 +31,9 @@ public:
     void RemoveEquippedLayers();
     void FUN_00472ea0(int iLayer, int iPart, int iUnknown1, int iUnknown2);
     void* GetActiveBodyPartBaseNode(int iLayer, int iPart);
-    char m_pad000[0x580];
-    ActiveBodyPart m_aActive[3][27];   // +0x580
+    ActiveBodyPart* GetActiveBodyPartForItem(void* pItem);
+    char m_pad000[0x57C];
+    ActiveBodyPart m_aActive[3][27];   // +0x57C
 };
 
 void BodyPartManager::RemoveEquippedLayers() {
@@ -43,6 +45,17 @@ void BodyPartManager::RemoveEquippedLayers() {
 void* BodyPartManager::GetActiveBodyPartBaseNode(int iLayer, int iPart) {
     BodyPartObject* p = m_aActive[iLayer][iPart].m_pBodyPart;
     if (p && p != (BodyPartObject*)-1) return p->m_pBaseNode;
+    return 0;
+}
+
+ActiveBodyPart* BodyPartManager::GetActiveBodyPartForItem(void* pItem) {
+    if (pItem) {
+        for (int iLayer = 1; iLayer < 3; iLayer++) {
+            for (int iPart = 0; iPart < 27; iPart++) {
+                if (m_aActive[iLayer][iPart].m_pItem == pItem || (void*)m_aActive[iLayer][iPart].m_pBodyPart == pItem) return &m_aActive[iLayer][iPart];
+            }
+        }
+    }
     return 0;
 }
 

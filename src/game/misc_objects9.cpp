@@ -148,8 +148,29 @@ public:
     Node* FUN_0047e720();   // next
 };
 
+class SoundObject {
+public:
+    char m_pad00[0x11];
+    char m_szId[32];   // +0x11
+};
+class SoundList {
+public:
+    struct Node {
+        char m_pad00[8];
+        SoundObject* m_pData;   // +0x08
+    };
+    Node* FUN_0047e710();   // first
+    Node* FUN_0047e720();   // next
+};
+class CriticalSection {
+public:
+    void FUN_00693f00(const char* pcOwner);   // enter
+    void FUN_00693f10();                       // leave
+};
+
 class NonDynamicData {
 public:
+    SoundObject* FindSound(const char* pcId);
     NamedObject* FindRace(const char* pcId);
     IdentifiedObject* FindScriptByName(const char* pcId);
     IdentifiedObject* FindGlobalVariable(const char* pcId);
@@ -162,11 +183,27 @@ public:
     ObjectList* m_pClasses;   // +0x24
     ObjectList* m_pFactions;  // +0x28
     IdentifiedList* m_pScripts;           // +0x2C
-    char m_pad30[0x38 - 0x30];
+    SoundList* m_pSounds;                 // +0x30
+    char m_pad34[0x38 - 0x34];
     IdentifiedList* m_pGlobalVariables;   // +0x38
     char m_pad3C[4];
     IdentifiedList* m_pRegions;           // +0x40
+    char m_pad44[0xB388 - 0x44];
+    CriticalSection m_kSoundCS;           // +0xB388
 };
+
+SoundObject* NonDynamicData::FindSound(const char* pcId) {
+    m_kSoundCS.FUN_00693f00("GetSound");
+    for (SoundList::Node* p = m_pSounds->FUN_0047e710(); p; p = m_pSounds->FUN_0047e720()) {
+        SoundObject* pSound = p->m_pData;
+        if (!_stricmp(pSound->m_szId, pcId)) {
+            m_kSoundCS.FUN_00693f10();
+            return pSound;
+        }
+    }
+    m_kSoundCS.FUN_00693f10();
+    return 0;
+}
 
 NamedObject* NonDynamicData::FindRace(const char* pcId) {
     for (ObjectList::Node* p = m_pRaces->FUN_0047e710(); p; p = m_pRaces->FUN_0047e720()) {
