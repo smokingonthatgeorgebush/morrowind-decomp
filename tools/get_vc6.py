@@ -74,6 +74,27 @@ def find_file(root: Path, name: str) -> Path | None:
     return next((p for p in root.rglob("*") if p.name.lower() == name.lower() and p.is_file()), None)
 
 
+INF_RENAME = re.compile(r"vc98\\((?:[^,<>\\]+\\)*)([^,<>\\]+)<([^>]+)>", re.IGNORECASE)
+
+
+def restore_long_names(media: Path, vc98: Path) -> int:
+    """VC6 discs store headers under 8.3 names (STREAMBF for <streambuf>);
+    the setup INF maps them back ("vc98\\include\\streambf<streambuf>")."""
+    renamed = 0
+    for inf in media.rglob("*"):
+        if inf.suffix.lower() != ".inf" or not inf.is_file():
+            continue
+        for m in INF_RENAME.finditer(inf.read_text(errors="replace")):
+            folder = vc98
+            for part in filter(None, m.group(1).split("\\")):
+                folder = ci_child(folder, part) or folder / part.upper()
+            short = ci_child(folder, m.group(2))
+            if short is not None and short.name != m.group(3) and not (folder / m.group(3)).exists():
+                short.rename(folder / m.group(3))
+                renamed += 1
+    return renamed
+
+
 def wine_env() -> dict:
     env = dict(os.environ, WINEDEBUG="-all")
     if os.environ.get("MW_WINEPREFIX"):
@@ -139,6 +160,9 @@ def main() -> None:
             if pdb is None:
                 raise SystemExit("error: MSPDB60.DLL not found on the media (normally Common/MSDev98/Bin)")
             shutil.copy2(pdb, target / "BIN" / "MSPDB60.DLL")
+            n = restore_long_names(src, target)
+            if n:
+                print(f"restored {n} long file names from the setup INF")
         elif not (target / "BIN").exists():
             raise SystemExit("error: give the install media, or an existing dest to apply a service pack to")
 

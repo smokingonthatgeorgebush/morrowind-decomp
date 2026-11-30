@@ -3,6 +3,8 @@
     "compiler": "vc6",
     "flags": [
       "/O2",
+      "/Ob2",
+      "/G6",
       "/GX",
       "/MD",
       "/W3",
@@ -31,8 +33,60 @@
         {
           "address": "0x00401040",
           "name": "?GetCurrent@Statistic@@UBEMXZ"
+        },
+        {
+          "address": "0x00401060",
+          "name": "?ModSkillCapped@SkillStatistic@@QAEXM_N0@Z"
+        },
+        {
+          "address": "0x00401100",
+          "name": "?ModBaseWithCaps@Statistic@@QAEXM_N0@Z"
+        },
+        {
+          "address": "0x00401150",
+          "name": "?ModCurrentWithCaps@Statistic@@QAEXM_N00@Z"
+        },
+        {
+          "address": "0x00401240",
+          "name": "?SetBase@Statistic@@QAEXM@Z"
+        },
+        {
+          "address": "0x00401250",
+          "name": "?SetCurrentCapped@Statistic@@QAEXM_N@Z"
+        },
+        {
+          "address": "0x00401290",
+          "name": "?SetBaseAndCurrent@Statistic@@QAEXM@Z"
+        },
+        {
+          "address": "0x004012a0",
+          "name": "?SetCurrentToBase@Statistic@@QAEXXZ"
+        },
+        {
+          "address": "0x004012b0",
+          "name": "?GetNormalized@Statistic@@QAEMXZ"
+        },
+        {
+          "address": "0x004012e0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00401300",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00401310",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00401330",
+          "name": "_$E29"
         }
-      ]
+      ],
+      "data": {
+        "__Wios_init": "0x007c5e08",
+        "__Ios_init": "0x007c5e09"
+      }
     }
   ]
 }

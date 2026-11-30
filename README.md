@@ -17,7 +17,7 @@ The project is just starting. The tooling works and is tested, and the executabl
 | Target | `Morrowind.exe` 1.6.1820 (GOTY), x86, linked with Visual C++ 6.0 |
 | Functions found | 29,786 (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE) |
 | Code in scope | 3,210,244 bytes |
-| Matched | 4 functions (the first class, `src/game/statistic.cpp`). The default flags are confirmed |
+| Matched | 16 functions, 710 bytes: the whole `Statistic` source file (`src/game/statistic.cpp`). Compiler flags confirmed: `/O2 /Ob2 /G6 /GX /MD` |
 
 ## Quick start
 

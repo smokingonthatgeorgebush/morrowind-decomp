@@ -4,7 +4,7 @@
 
 `Morrowind.exe` 1.6.1820 was linked with linker version 6.0 and imports the VC6 runtime DLLs (`MSVCRT.dll`, `MSVCP60.dll`). Byte-identical output needs the same compiler.
 
-The first class (`src/game/statistic.cpp`) matches with **VC6 12.00.8168** (the original release, no service pack) and the default flags. Small functions often compile the same under every service pack, so the exact service pack is **not confirmed yet**. Watch for functions that only match with a service pack applied.
+The game code matches with **VC6 12.00.8168** (the original release, no service pack) and **`/O2 /Ob2 /G6 /GX /MD`**: `/Ob2` (inline any suitable function) and `/G6` (Pentium Pro scheduling) were confirmed by the Statistic class, where both change the generated code. Third-party libraries were built differently: zlib does not match this compiler with any flags tried, which points to a VC6 service pack (see below).
 The exe carries no Rich header, so the compiler build cannot be read from the file.
 
 ## Getting the compiler
@@ -46,9 +46,11 @@ The defaults are a hypothesis based on the binary:
 
 | Flag | Evidence |
 |---|---|
-| `/MD` | imports MSVCRT.dll and MSVCP60.dll (shared runtime) |
+| `/O2` | frame pointers are rare (only about 490 `push ebp; mov ebp, esp` in 3.2 MB); confirmed by matches |
+| `/Ob2` | `ModBaseWithCaps` is inlined into `ModSkillCapped` although not declared inline; the `<iostream>` initializers have the `/Ob2` shape |
+| `/G6` | `ModCurrentWithCaps` only matches with Pentium Pro scheduling |
 | `/GX` | about 1,000 C++ exception-handling frames (`push -1; push <handler>; mov eax, fs:[0]`) |
-| `/O2` | frame pointers are rare (only about 490 `push ebp; mov ebp, esp` in 3.2 MB) |
+| `/MD` | imports MSVCRT.dll and MSVCP60.dll (shared runtime) |
 | no `/GR` | only 6 RTTI type descriptors in the whole exe (two game classes, `Attribute` and `Skill`, plus standard exceptions) |
 
-Some code is built differently. The region around `0x00667000`-`0x0067a000` uses frame pointers and no 16-byte alignment, which suggests a library or C code compiled with other settings. The `TAKEOUT_` section is a separate code section of about 58 KB.
+Library code is built differently. zlib 1.1.3 lives around `0x00679000`-`0x00694000` without 16-byte alignment; its code uses size-optimization idioms (`push -5; pop edi`) but no frame pointer, which VC6 12.00.8168 does not produce with any flags. A VC6 service pack (SP5: 12.00.8804) is the next thing to try. The `TAKEOUT_` section is a separate code section of about 58 KB.

@@ -48,6 +48,11 @@ def main() -> None:
         for key in ("flags", "extra_flags"):
             if key in u and not all(isinstance(f, str) for f in u[key]):
                 errors.append(f"{src}: {key} must be a list of strings")
+        for k, v in u.get("data", {}).items():
+            try:
+                parse_addr(v)
+            except ValueError:
+                errors.append(f"{src}: data {k} has a bad address {v!r}")
         for f in u.get("functions", []):
             try:
                 a = parse_addr(f["address"])
@@ -59,8 +64,11 @@ def main() -> None:
                 errors.append(f"{src}: function at {a:#x} has no name")
             if a in seen_addr:
                 errors.append(f"{a:#010x} is claimed by both {seen_addr[a]} and {src}")
-            if name in seen_name:
-                errors.append(f"{name} is listed in both {seen_name[name]} and {src}")
+            if name in seen_name and seen_name[name] == src:
+                errors.append(f"{src}: {name} is listed twice")
+            elif name in seen_name:
+                # allowed for file-local (static) C functions; they resolve within their unit only
+                warnings.append(f"{name} is listed in both {seen_name[name]} and {src} (fine if both are static)")
             seen_addr[a], seen_name[name] = src, src
             if index and a not in index:
                 warnings.append(f"{src}: {a:#010x} is not a start in function_index.json")

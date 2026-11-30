@@ -17,7 +17,7 @@ from __future__ import annotations
 import struct
 from dataclasses import asdict, dataclass, field
 
-from .coff import REL_DIR32, REL_REL32, RELOC_NAMES, CoffObject, FunctionBlob
+from .coff import REL_DIR32, REL_REL32, RELOC_NAMES, SYM_CLASS_STATIC, CoffObject, FunctionBlob
 from .pe import PEImage
 from .project import Resolver, fmt_addr
 
@@ -66,6 +66,14 @@ def _trim_padding(b: bytes) -> bytes:
     return b[:n]
 
 
+def function_bytes(blob: FunctionBlob) -> bytes:
+    """The function's bytes without trailing padding (kept if a relocation reaches into it)."""
+    trimmed = _trim_padding(blob.data)
+    if any(r.offset + 4 > len(trimmed) for r in blob.relocs):
+        return blob.data
+    return trimmed
+
+
 def _literal_matches(img: PEImage, obj: CoffObject, sym, addend: int, target: int) -> tuple[bool, str]:
     sec = obj.section(sym.section)
     start, end = obj.symbol_extent(sym)
@@ -91,15 +99,18 @@ def _literal_matches(img: PEImage, obj: CoffObject, sym, addend: int, target: in
     return True, note
 
 
+def _is_static_code(obj: CoffObject, sym) -> bool:
+    """A file-local function: it may only resolve within its own unit."""
+    return (sym.is_defined and sym.storage_class == SYM_CLASS_STATIC
+            and obj.section(sym.section).is_code)
+
+
 def compare_blob(img: PEImage, obj: CoffObject, blob: FunctionBlob, address: int,
-                 resolver: Resolver, index: dict[int, int] | None = None) -> Result:
-    data = blob.data
-    reloc_offsets = {r.offset for r in blob.relocs}
-    # strip trailing padding the compiler may have emitted, unless it is a reloc site
-    trimmed = _trim_padding(data)
-    if any(o + 4 > len(trimmed) for o in reloc_offsets):
-        trimmed = data
-    data = trimmed
+                 resolver: Resolver, index: dict[int, int] | None = None,
+                 local: dict[str, int] | None = None) -> Result:
+    """local: this unit's own functions (name -> address). File-local
+    (static) symbols resolve only through it."""
+    data = function_bytes(blob)
     res = Result(blob.name, address, "match", size=len(data))
     try:
         orig = img.read(address, len(data))
@@ -131,7 +142,8 @@ def compare_blob(img: PEImage, obj: CoffObject, blob: FunctionBlob, address: int
         inside = in_own_section and blob.start <= sym.value < blob.start + len(blob.data)
         if inside and not (sym.is_function and sym.value != blob.start):
             target = address + (sym.value - blob.start)          # jump table / label / self
-        elif (named := resolver.lookup(sym.name)) is not None:
+        elif (named := (local or {}).get(sym.name) if _is_static_code(obj, sym)
+                         else resolver.lookup(sym.name, local)) is not None:
             target = named
         elif sym.is_defined and not obj.section(sym.section).is_code and not obj.section(sym.section).is_bss:
             ok, note = _literal_matches(img, obj, sym, addend, (implied + addend) & 0xFFFFFFFF)
@@ -184,10 +196,11 @@ def compare_blob(img: PEImage, obj: CoffObject, blob: FunctionBlob, address: int
 
 
 def compare_function(img: PEImage, obj: CoffObject, name: str, address: int,
-                     resolver: Resolver, index: dict[int, int] | None = None) -> Result:
+                     resolver: Resolver, index: dict[int, int] | None = None,
+                     local: dict[str, int] | None = None) -> Result:
     blob = obj.function(name)
     if blob is None:
         defined = ", ".join(s.name for s in obj.defined_functions()) or "none"
         return Result(name, address, "missing",
                       message=f"symbol not defined in {obj.path}; it defines: {defined}")
-    return compare_blob(img, obj, blob, address, resolver, index)
+    return compare_blob(img, obj, blob, address, resolver, index, local)

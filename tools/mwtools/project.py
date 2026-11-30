@@ -54,6 +54,7 @@ class Unit:
     flags: list[str]
     module: str = "game"
     functions: list[FunctionEntry] = field(default_factory=list)
+    data: dict[str, int] = field(default_factory=dict)   # file-local (static) data: name -> address
 
     @property
     def obj_path(self) -> Path:
@@ -69,7 +70,8 @@ def load_units(path: Path = UNITS_JSON) -> list[Unit]:
     for u in data.get("units", []):
         flags = list(u["flags"]) if "flags" in u else base_flags + list(u.get("extra_flags", []))
         fns = [FunctionEntry(parse_addr(f["address"]), f["name"]) for f in u.get("functions", [])]
-        units.append(Unit(u["source"], flags, u.get("module", "game"), fns))
+        data = {k: parse_addr(v) for k, v in u.get("data", {}).items()}
+        units.append(Unit(u["source"], flags, u.get("module", "game"), fns, data))
     return units
 
 
@@ -137,10 +139,16 @@ class Resolver:
     """Maps object-file symbol names to addresses in the original image."""
 
     def __init__(self, units: list[Unit], symbols: dict[str, int], imports: dict[int, tuple[str, str]]):
-        self.addr: dict[str, int] = {}
+        # File-local (static) C functions may share a name across units
+        # (libjpeg has many "start_pass"), so a function name listed in more
+        # than one unit is ambiguous program-wide: it resolves only through
+        # its own unit (see unit_local()).
+        seen: dict[str, set[int]] = {}
         for u in units:
             for f in u.functions:
-                self.addr[f.name] = f.address
+                seen.setdefault(f.name, set()).add(f.address)
+        self.addr: dict[str, int] = {n: next(iter(a)) for n, a in seen.items() if len(a) == 1}
+        self.ambiguous = {n for n, a in seen.items() if len(a) > 1}
         self.addr.update(symbols)
         self.import_slot: dict[str, int] = {}
         for slot, (_dll, name) in imports.items():
@@ -154,7 +162,14 @@ class Resolver:
             syms = {k: parse_addr(v) for k, v in load_json(SYMBOLS_JSON).get("symbols", {}).items()}
         return cls(units, syms, img.imports())
 
-    def lookup(self, name: str) -> int | None:
+    @staticmethod
+    def unit_local(unit: Unit) -> dict[str, int]:
+        """Names private to one source file: its functions and its static data."""
+        return {**unit.data, **{f.name: f.address for f in unit.functions}}
+
+    def lookup(self, name: str, local: dict[str, int] | None = None) -> int | None:
+        if local and name in local:
+            return local[name]
         if name in self.addr:
             return self.addr[name]
         if name.startswith("__imp_"):

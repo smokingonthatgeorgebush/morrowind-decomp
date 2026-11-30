@@ -144,6 +144,22 @@ class MatcherTests(unittest.TestCase):
         bad = compare_function(img, obj, "_caller", 0x401000, self.resolver(functions=[("_callee", 0x401200)]))
         self.assertEqual(bad.status, "mismatch")
 
+    def test_static_function_resolves_within_its_unit(self):
+        # two units each have a static "_helper"; the caller's must win
+        asm = func("_caller", "call _helper\nret") + \
+            '.def "_helper"\n.scl 3\n.type 32\n.endef\n"_helper":\n.byte 0xc3\n'
+        obj = self.assemble(asm)
+        img = FakeImage({0x401000: b"\xe8" + p32(0x401100 - 0x401005) + b"\xc3", 0x401100: b"\xc3"})
+        units = [Unit("a.c", [], functions=[FunctionEntry(0x401000, "_caller"), FunctionEntry(0x401100, "_helper")]),
+                 Unit("b.c", [], functions=[FunctionEntry(0x402000, "_helper")])]
+        resolver = Resolver(units, {}, {})
+        local = Resolver.unit_local(units[0])
+        r = compare_function(img, obj, "_caller", 0x401000, resolver, None, local)
+        self.assertEqual(r.status, "match", r.message)
+        # without the unit's own map the name is ambiguous: unresolved, never a wrong match
+        r = compare_function(img, obj, "_caller", 0x401000, resolver, None, None)
+        self.assertEqual(r.status, "unresolved")
+
     def test_import_through_iat(self):
         obj = self.assemble(func("_nap", 'push 1\n.byte 0xff, 0x15\n.long "__imp__Sleep@4"\nret'))
         img = FakeImage({0x401000: b"\x6a\x01\xff\x15" + p32(0x746100) + b"\xc3"})

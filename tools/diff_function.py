@@ -58,6 +58,8 @@ def main() -> None:
     ap.add_argument("--size", type=int, help="bytes to show if the address is not in the index")
     ap.add_argument("--no-compile", action="store_true")
     ap.add_argument("--bytes", action="store_true", help="also show instruction bytes")
+    ap.add_argument("--source", help="diff against this source file even if it is not in units.json yet")
+    ap.add_argument("--name", help="with --source: the function's decorated name in that object")
     args = ap.parse_args()
 
     img, _ = open_checked_image(args.image)
@@ -75,13 +77,20 @@ def main() -> None:
 
     units = load_units()
     unit = next((u for u in units for f in u.functions if f.address == addr), None)
+    if args.source:
+        from mwtools.project import FunctionEntry, Unit, UNITS_JSON, load_json
+        src = Path(args.source).resolve().relative_to(ROOT).as_posix()
+        base = next((u for u in units if u.source == src), None)
+        flags = base.flags if base else load_json(UNITS_JSON).get("defaults", {}).get("flags", [])
+        unit = Unit(src, flags, base.module if base else "game",
+                    (base.functions if base else []) + [FunctionEntry(addr, args.name)])
     if unit is None:
         for a, hx, ins in orig:
             print(f"{a:08x}  {hx:24s} {ins}" if args.bytes else f"{a:08x}  {ins}")
         print(f"\n({size} bytes; not listed in any unit yet)")
         return
 
-    name = next(f.name for f in unit.functions if f.address == addr)
+    name = args.name or next(f.name for f in unit.functions if f.address == addr)
     if not args.no_compile:
         try:
             ok, out = compile_unit(Toolchain.locate(), ROOT / unit.source, unit.obj_path, unit.flags)
@@ -91,7 +100,7 @@ def main() -> None:
             raise SystemExit(out)
     obj = CoffObject(str(unit.obj_path))
     resolver = Resolver.from_project(img, units)
-    res = compare_function(img, obj, name, addr, resolver, index)
+    res = compare_function(img, obj, name, addr, resolver, index, Resolver.unit_local(unit))
     if res.status == "missing":
         raise SystemExit(res.message)
     blob = bytearray(obj.function(name).data[:res.size])

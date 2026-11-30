@@ -81,7 +81,7 @@ def main() -> None:
                 results.append((unit, Result(f.name, f.address, "error", message="build failed")))
             continue
         for f in unit.functions:
-            r = compare_function(img, obj, f.name, f.address, resolver, index)
+            r = compare_function(img, obj, f.name, f.address, resolver, index, Resolver.unit_local(unit))
             results.append((unit, r))
             print(f"  {ICON[r.status]} {fmt_addr(f.address)} {f.name}  ({r.size} bytes)"
                   + (f" - {r.message}" if r.message else ""))

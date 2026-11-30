@@ -27,7 +27,8 @@ If `check_image.py` rejects a genuine 1.6.1820 copy (for example the GOG release
 2. **Read it:** `python3 tools/diff_function.py 0x00401040`
 3. **Write it** in a file under `src/` and add it to `build/units.json`.
 4. **Compare:** `python3 tools/build_and_match.py --only src/your/file.cpp -v`
-5. **Diff and iterate:** `python3 tools/diff_function.py 0x00401040`
+5. **Diff and iterate:** `python3 tools/diff_function.py 0x00401040` (add `--source src/x.cpp --name <decorated name>` before the function is in units.json)
+   Or let `python3 tools/find_matches.py src/your/file.cpp --apply` find and verify every function of a file at once.
 6. When the tool says `NAME`, the bytes already match but a reference (a vtable, global or string) needs a name. The tool prints the original address. Check that it makes sense, then add it to `build/symbols.json`.
 7. Open a pull request.
 
@@ -90,7 +91,7 @@ float Statistic::GetCurrent() const { return m_current < 0.0f ? 0.0f : m_current
 
 The float constant `0.0f` does not need a name. The tool checks that the original's pointer leads to the same four bytes.
 
-All four functions match with VC6 12.00.8168 and the default flags. The first attempt used an initializer list (`: m_base(value), m_current(value)`), which made VC6 store the fields before the vtable pointer. Moving the assignments into the constructor body fixed the order. `diff_function.py` shows this kind of difference at a glance.
+The whole file (16 functions) now matches; see `src/game/statistic.cpp` for the rest of the class. These four match with VC6 12.00.8168 and the default flags. The first attempt used an initializer list (`: m_base(value), m_current(value)`), which made VC6 store the fields before the vtable pointer. Moving the assignments into the constructor body fixed the order. `diff_function.py` shows this kind of difference at a glance.
 
 ## Names
 

@@ -1,6 +1,7 @@
 {
-  "_comment": "Named data in Morrowind.exe: decorated name -> address. Vtables (??_7Class@@6B@), globals and statics go here. Functions go in units.json. Imports (__imp_*) are resolved from the exe automatically.",
+  "_comment": "Named addresses in Morrowind.exe: decorated name -> address. Global data, vtables (??_7Class@@6B@) and functions we reference but do not decompile (CRT stubs such as _atexit). File-local statics go in the unit's \"data\" in units.json. Imports (__imp_*) are resolved from the exe automatically.",
   "symbols": {
+    "_atexit": "0x0072758c",
     "??_7Statistic@@6B@": "0x00746464"
   }
 }
