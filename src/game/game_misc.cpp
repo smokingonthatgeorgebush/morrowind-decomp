@@ -47,10 +47,12 @@ public:
     const char* GetCastSoundID();
     const char* GetBoltSoundID();
     const char* GetHitSoundID();
+    const char* GetAreaSoundID();
     char m_pad00[0x5C];
     char m_szCastSound[0x7C - 0x5C];   // +0x5C
     char m_szBoltSound[0x9C - 0x7C];   // +0x7C
-    char m_szHitSound[0xEC - 0x9C];    // +0x9C
+    char m_szHitSound[0xBC - 0x9C];    // +0x9C
+    char m_szAreaSound[0xEC - 0xBC];   // +0xBC
     int m_iSchool;                     // +0xEC
 };
 
@@ -67,6 +69,11 @@ const char* MagicEffect::GetBoltSoundID() {
 const char* MagicEffect::GetHitSoundID() {
     if (m_szHitSound[0]) return m_szHitSound;
     return DAT_0079259c[m_iSchool * 4 + 2];
+}
+
+const char* MagicEffect::GetAreaSoundID() {
+    if (m_szAreaSound[0]) return m_szAreaSound;
+    return DAT_0079259c[m_iSchool * 4 + 3];
 }
 
 class UITimer {

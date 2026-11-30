@@ -77,10 +77,13 @@ class Stream : public NiStream {
 public:
     Stream();
     virtual ~Stream();
-    int m_iUnknownAC;   // +0xAC
+    char* m_pcBuffer;   // +0xAC
 };
 
-Stream::Stream() { m_iUnknownAC = 0; }
+Stream::Stream() { m_pcBuffer = 0; }
+// NOT MATCHING YET (0x0051ad60): ours gets an exception frame that the
+// original destructor does not have.
+Stream::~Stream() { delete m_pcBuffer; }
 }
 
 class MagicSourceCombo {

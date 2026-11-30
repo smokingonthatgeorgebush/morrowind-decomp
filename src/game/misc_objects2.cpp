@@ -45,12 +45,10 @@ public:
     Attachment* m_pAttachments;   // +0x44
 };
 
-// NOT MATCHING YET (0x004e5650): the original re-tests the found node and
-// has two separate return-0 paths.
 void* Reference::GetActionReference() {
     Attachment* p = GetAttachment(9);
-    if (p) return p->m_pData;
-    return 0;
+    if (!p) return 0;
+    return p->m_pData;
 }
 
 class MobileActor {
@@ -61,11 +59,12 @@ public:
     Reference* m_pReference;       // +0x14
 };
 
-// NOT MATCHING YET (0x0050f5f0): the original shifts the reference flags
-// (shr ecx,0xb; test cl,1) instead of testing bit 11 directly.
 bool MobileActor::IsActive() {
     bool bActive = (m_uiActorFlags >> 2) & 1;
-    if (bActive && m_pReference && ((m_pReference->m_uiFlags >> 11) & 1)) bActive = false;
+    if (bActive && m_pReference) {
+        bool bDisabled = (m_pReference->m_uiFlags >> 11) & 1;
+        if (bDisabled) bActive = false;
+    }
     return bActive;
 }
 
@@ -152,5 +151,31 @@ public:
 
 const char* Skill::LoadDescription() {
     if (!g_pDataHandler->m_pNonDynamicData->m_bDescriptionsLoaded) FUN_004a8a80();
+    return m_pcDescription;
+}
+
+class Race {
+public:
+    const char* LoadDescription();
+    void FUN_004a7ac0();
+    char m_pad00[0xE0];
+    const char* m_pcDescription;   // +0xE0
+};
+
+const char* Race::LoadDescription() {
+    if (!g_pDataHandler->m_pNonDynamicData->m_bDescriptionsLoaded) FUN_004a7ac0();
+    return m_pcDescription;
+}
+
+class Class {
+public:
+    const char* LoadDescription();
+    void FUN_004a8280();
+    char m_pad00[0x8C];
+    const char* m_pcDescription;   // +0x8C
+};
+
+const char* Class::LoadDescription() {
+    if (!g_pDataHandler->m_pNonDynamicData->m_bDescriptionsLoaded) FUN_004a8280();
     return m_pcDescription;
 }
