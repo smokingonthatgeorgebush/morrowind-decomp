@@ -160,6 +160,12 @@ class MatcherTests(unittest.TestCase):
         r = compare_function(img, obj, "_caller", 0x401000, resolver, None, None)
         self.assertEqual(r.status, "unresolved")
 
+    def test_placeholder_names_carry_their_address(self):
+        r = Resolver([], {}, {})
+        self.assertEqual(r.lookup("?FUN_0070c510@@YAHXZ"), 0x0070C510)
+        self.assertEqual(r.lookup("_DAT_007c5f0c"), 0x007C5F0C)
+        self.assertIsNone(r.lookup("?FUNNY_0070c510@@YAHXZ"))
+
     def test_import_through_iat(self):
         obj = self.assemble(func("_nap", 'push 1\n.byte 0xff, 0x15\n.long "__imp__Sleep@4"\nret'))
         img = FakeImage({0x401000: b"\x6a\x01\xff\x15" + p32(0x746100) + b"\xc3"})

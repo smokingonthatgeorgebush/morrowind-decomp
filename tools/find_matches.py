@@ -72,6 +72,9 @@ def main() -> None:
     ap.add_argument("--image", help="path to your Morrowind.exe (or set MW_IMAGE)")
     ap.add_argument("--module", default="game", help="module name for new units (game, zlib, libjpeg...)")
     ap.add_argument("--flags", nargs=argparse.REMAINDER, help="compiler flags for these units (must be last)")
+    ap.add_argument("--range", nargs=2, metavar=("START", "END"),
+                    help="only consider addresses in [START, END): where this file's code lies in the exe "
+                         "(needed when its functions also exist, byte-identical, in other files)")
     ap.add_argument("--apply", action="store_true", help="write verified matches to units.json and symbols.json")
     ap.add_argument("--jobs", "-j", type=int, default=4)
     ap.add_argument("-v", "--verbose", action="store_true", help="list functions that were not found")
@@ -125,7 +128,8 @@ def main() -> None:
             data = function_bytes(blob)
             mask = {r.offset + k for r in blob.relocs for k in range(4)}
             hits = [a for a in by_size.get(len(data), ())
-                    if masked_equal(img.read(a, len(data)), data, mask)
+                    if (not args.range or parse_addr(args.range[0]) <= a < parse_addr(args.range[1]))
+                    and masked_equal(img.read(a, len(data)), data, mask)
                     and claimed.get(a, (u.source, sym.name)) == (u.source, sym.name)]
             cands[(u.source, sym.name)] = hits
 
@@ -244,6 +248,8 @@ def main() -> None:
                     viable.append((a, r.status))
             matches = [a for a, s in viable if s == "match"]
             pick = matches[0] if len(matches) == 1 else None
+            if pick is None and len(viable) == 1:
+                pick = viable[0][0]               # the only candidate the evidence allows
             if pick is None and viable:
                 mine = [a for (s, _), a in placed.items() if s == src]
                 if mine:

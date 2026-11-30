@@ -15,6 +15,337 @@
   },
   "units": [
     {
+      "source": "src/game/ni_register_loaders_00401340.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00401340",
+          "name": "_$E2"
+        },
+        {
+          "address": "0x00401360",
+          "name": "_$E5"
+        },
+        {
+          "address": "0x00401380",
+          "name": "_$E8"
+        },
+        {
+          "address": "0x004013a0",
+          "name": "_$E11"
+        },
+        {
+          "address": "0x004013c0",
+          "name": "_$E14"
+        },
+        {
+          "address": "0x004013e0",
+          "name": "_$E17"
+        },
+        {
+          "address": "0x00401400",
+          "name": "_$E20"
+        },
+        {
+          "address": "0x00401420",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00401440",
+          "name": "_$E26"
+        },
+        {
+          "address": "0x00401460",
+          "name": "_$E29"
+        },
+        {
+          "address": "0x00401480",
+          "name": "_$E32"
+        },
+        {
+          "address": "0x004014a0",
+          "name": "_$E35"
+        },
+        {
+          "address": "0x004014c0",
+          "name": "_$E38"
+        },
+        {
+          "address": "0x004014e0",
+          "name": "_$E41"
+        },
+        {
+          "address": "0x00401500",
+          "name": "_$E44"
+        },
+        {
+          "address": "0x00401520",
+          "name": "_$E47"
+        },
+        {
+          "address": "0x00401540",
+          "name": "_$E50"
+        },
+        {
+          "address": "0x00401560",
+          "name": "_$E53"
+        },
+        {
+          "address": "0x00401580",
+          "name": "_$E56"
+        },
+        {
+          "address": "0x004015a0",
+          "name": "_$E59"
+        },
+        {
+          "address": "0x004015c0",
+          "name": "_$E62"
+        },
+        {
+          "address": "0x004015e0",
+          "name": "_$E65"
+        },
+        {
+          "address": "0x00401600",
+          "name": "_$E68"
+        },
+        {
+          "address": "0x00401620",
+          "name": "_$E71"
+        },
+        {
+          "address": "0x00401640",
+          "name": "_$E74"
+        },
+        {
+          "address": "0x00401660",
+          "name": "_$E77"
+        },
+        {
+          "address": "0x00401680",
+          "name": "_$E80"
+        },
+        {
+          "address": "0x004016a0",
+          "name": "_$E83"
+        },
+        {
+          "address": "0x004016c0",
+          "name": "_$E86"
+        },
+        {
+          "address": "0x004016e0",
+          "name": "_$E89"
+        },
+        {
+          "address": "0x00401700",
+          "name": "_$E92"
+        },
+        {
+          "address": "0x00401720",
+          "name": "_$E95"
+        },
+        {
+          "address": "0x00401740",
+          "name": "_$E98"
+        },
+        {
+          "address": "0x00401760",
+          "name": "_$E101"
+        },
+        {
+          "address": "0x00401780",
+          "name": "_$E104"
+        },
+        {
+          "address": "0x004017a0",
+          "name": "_$E107"
+        },
+        {
+          "address": "0x004017c0",
+          "name": "_$E110"
+        },
+        {
+          "address": "0x004017e0",
+          "name": "_$E113"
+        },
+        {
+          "address": "0x00401800",
+          "name": "_$E116"
+        },
+        {
+          "address": "0x00401820",
+          "name": "_$E119"
+        },
+        {
+          "address": "0x00401840",
+          "name": "_$E122"
+        },
+        {
+          "address": "0x00401860",
+          "name": "_$E125"
+        },
+        {
+          "address": "0x00401880",
+          "name": "_$E128"
+        },
+        {
+          "address": "0x004018a0",
+          "name": "_$E131"
+        },
+        {
+          "address": "0x004018c0",
+          "name": "_$E134"
+        },
+        {
+          "address": "0x004018e0",
+          "name": "_$E137"
+        },
+        {
+          "address": "0x00401900",
+          "name": "_$E140"
+        },
+        {
+          "address": "0x00401920",
+          "name": "_$E143"
+        },
+        {
+          "address": "0x00401940",
+          "name": "_$E146"
+        },
+        {
+          "address": "0x00401960",
+          "name": "_$E149"
+        },
+        {
+          "address": "0x00401980",
+          "name": "_$E152"
+        },
+        {
+          "address": "0x004019a0",
+          "name": "_$E155"
+        },
+        {
+          "address": "0x004019c0",
+          "name": "_$E158"
+        },
+        {
+          "address": "0x004019e0",
+          "name": "_$E161"
+        },
+        {
+          "address": "0x00401a00",
+          "name": "_$E164"
+        },
+        {
+          "address": "0x00401a10",
+          "name": "_$E167"
+        },
+        {
+          "address": "0x00401a20",
+          "name": "_$E170"
+        },
+        {
+          "address": "0x00401a30",
+          "name": "_$E173"
+        },
+        {
+          "address": "0x00401a50",
+          "name": "_$E176"
+        },
+        {
+          "address": "0x00401a70",
+          "name": "_$E179"
+        },
+        {
+          "address": "0x00401a90",
+          "name": "_$E182"
+        },
+        {
+          "address": "0x00401ab0",
+          "name": "_$E208"
+        },
+        {
+          "address": "0x00401ad0",
+          "name": "_$E206"
+        },
+        {
+          "address": "0x00401ae0",
+          "name": "_$E214"
+        },
+        {
+          "address": "0x00401b00",
+          "name": "_$E212"
+        }
+      ],
+      "data": {
+        "_s_iNiTriStripsDataLoader": "0x007c5dc0",
+        "_s_iNiSkinDataLoader": "0x007c5dc4",
+        "_s_iNiSpotLightLoader": "0x007c5dc8",
+        "_s_iNiRenderedTextureLoader": "0x007c5dcc",
+        "_s_iNiCameraLoader": "0x007c5dd0",
+        "_s_iNiTriStripsLoader": "0x007c5dd4",
+        "_s_iNiPaletteLoader": "0x007c5dd8",
+        "_s_iNiSwitchNodeLoader": "0x007c5ddc",
+        "_s_iNiSourceTextureLoader": "0x007c5de0",
+        "_s_iNiSkinPartitionLoader": "0x007c5de4",
+        "_s_iNiParticlesDataLoader": "0x007c5de8",
+        "_s_iNiShadePropertyLoader": "0x007c5dec",
+        "_s_iNiVertWeightsExtraDataLoader": "0x007c5df0",
+        "_s_iNiZBufferPropertyLoader": "0x007c5df4",
+        "_s_iNiAlphaPropertyLoader": "0x007c5df8",
+        "_s_iNiPixelDataLoader": "0x007c5dfc",
+        "_s_iNiPointLightLoader": "0x007c5e00",
+        "_s_iNiBSPNodeLoader": "0x007c5e04",
+        "_s_iNiStencilPropertyLoader": "0x007c5e0c",
+        "_s_iNiTexturingPropertyLoader": "0x007c5e10",
+        "_s_iNiSortAdjustNodeLoader": "0x007c5e14",
+        "_s_iNiExtraDataLoader": "0x007c5e18",
+        "_s_iNiBltSourceLoader": "0x007c5e1c",
+        "_s_iNiCollisionSwitchLoader": "0x007c5e20",
+        "_s_iNiMaterialPropertyLoader": "0x007c5e24",
+        "_s_iNiAutoNormalParticlesDataLoader": "0x007c5e28",
+        "_s_iNiRotatingParticlesDataLoader": "0x007c5e2c",
+        "_s_iNiRendererSpecificPropertyLoader": "0x007c5e30",
+        "_s_iNiAmbientLightLoader": "0x007c5e34",
+        "_s_iNiStringExtraDataLoader": "0x007c5e38",
+        "_s_iNiDirectionalLightLoader": "0x007c5e3c",
+        "_s_iNiAutoNormalParticlesLoader": "0x007c5e40",
+        "_s_iNiDitherPropertyLoader": "0x007c5e44",
+        "_s_iNiSkinInstanceLoader": "0x007c5e48",
+        "_s_iNiFogPropertyLoader": "0x007c5e4c",
+        "_s_iNiClusterAccumulatorLoader": "0x007c5e50",
+        "_s_iNiLODNodeLoader": "0x007c5e54",
+        "_s_iNiLinesLoader": "0x007c5e58",
+        "_s_iNiWireframePropertyLoader": "0x007c5e5c",
+        "_s_iNiFltAnimationNodeLoader": "0x007c5e60",
+        "_s_iNiTextureEffectLoader": "0x007c5e64",
+        "_s_iNiScreenPolygonLoader": "0x007c5e68",
+        "_s_iNiParticlesLoader": "0x007c5e6c",
+        "_s_iNiVertexColorPropertyLoader": "0x007c5e70",
+        "_s_iNiRotatingParticlesLoader": "0x007c5e74",
+        "_s_iNiNodeLoader": "0x007c5e78",
+        "_s_iNiBillboardNodeLoader": "0x007c5e7c",
+        "_s_iNiSpecularPropertyLoader": "0x007c5e80",
+        "_s_iNiTriShapeDataLoader": "0x007c5e84",
+        "_s_iNiTriShapeDynamicDataLoader": "0x007c5e88",
+        "_s_iNiLinesDataLoader": "0x007c5e8c",
+        "_s_iNiAlphaAccumulatorLoader": "0x007c5e90",
+        "_s_iNiTriShapeLoader": "0x007c5e94",
+        "_s_iNiParticleSystemControllerLoader": "0x007c5e98",
+        "_s_iNiTextKeyExtraDataLoader": "0x007c5eb8",
+        "_s_iNiKeyframeManagerLoader": "0x007c5ebc",
+        "__Wios_init": "0x007c5eec",
+        "__Ios_init": "0x007c5eed",
+        "_s_iNiKeyframeControllerLoader": "0x007c5f04",
+        "_s_iFUN_0070c510": "0x007c5f0c",
+        "_s_iFUN_0070cf40": "0x007c5f34",
+        "_s_iFUN_0070c940": "0x007c5f38",
+        "_s_iNiKeyframeDataLoader": "0x007c5f4c"
+      }
+    },
+    {
       "source": "src/game/statistic.cpp",
       "module": "game",
       "functions": [
