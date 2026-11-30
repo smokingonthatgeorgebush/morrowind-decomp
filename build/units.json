@@ -553,6 +553,10 @@
           "name": "?GetBoltSoundID@MagicEffect@@QAEPBDXZ"
         },
         {
+          "address": "0x004a9e80",
+          "name": "?GetHitSoundID@MagicEffect@@QAEPBDXZ"
+        },
+        {
           "address": "0x00583b60",
           "name": "?TimingUpdate@UITimer@@QAEXXZ"
         },
@@ -611,6 +615,36 @@
         {
           "address": "0x00595270",
           "name": "?UI_RequestMenuModeOff@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/misc_objects2.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004098d0",
+          "name": "?Deactivate@Fader@@QAEXXZ"
+        },
+        {
+          "address": "0x00474990",
+          "name": "?GetDescription@Birthsign@@QAEPBDXZ"
+        },
+        {
+          "address": "0x0048ed70",
+          "name": "?IncrementLoadedRecords@DataHandler@@QAEXH@Z"
+        },
+        {
+          "address": "0x004a8990",
+          "name": "?LoadDescription@Skill@@QAEPBDXZ"
+        },
+        {
+          "address": "0x00510b80",
+          "name": "?IsPlaying@Sound@@QAE_NXZ"
+        },
+        {
+          "address": "0x00510ba0",
+          "name": "?IsLooping@Sound@@QAE_NXZ"
         }
       ]
     },

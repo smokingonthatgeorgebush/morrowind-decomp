@@ -1,0 +1,156 @@
+// DataHandler, Reference, MobileActor, Sound, Fader, Birthsign and Skill accessors.
+#include <windows.h>
+#include <dsound.h>
+#include <mw/common.h>
+
+class NonDynamicData {
+public:
+    char m_pad0000[0xB376];
+    bool m_bDescriptionsLoaded;   // +0xB376
+};
+class DataHandler {
+public:
+    void IncrementLoadedRecords(int iCount);
+    NonDynamicData* m_pNonDynamicData;   // +0x0000
+    char m_pad0004[0xB4F4 - 4];
+    int m_iLoadedRecords;                // +0xB4F4
+    bool m_bLoadingDone;                 // +0xB4F8
+};
+extern DataHandler* g_pDataHandler;
+
+void DataHandler::IncrementLoadedRecords(int iCount) {
+    if (!m_bLoadingDone) m_iLoadedRecords += iCount;
+}
+
+class Attachment {
+public:
+    int m_iType;               // +0x00
+    Attachment* m_pNext;       // +0x04
+    char m_pad08[4];
+    void* m_pData;             // +0x0C
+};
+
+class Reference {
+public:
+    Attachment* GetAttachment(int iType) {
+        for (Attachment* p = m_pAttachments; p; p = p->m_pNext) {
+            if (p->m_iType == iType) return p;
+        }
+        return 0;
+    }
+    void* GetActionReference();
+    char m_pad00[8];
+    unsigned int m_uiFlags;    // +0x08: bit 11 = disabled
+    char m_pad0C[0x44 - 0xC];
+    Attachment* m_pAttachments;   // +0x44
+};
+
+// NOT MATCHING YET (0x004e5650): the original re-tests the found node and
+// has two separate return-0 paths.
+void* Reference::GetActionReference() {
+    Attachment* p = GetAttachment(9);
+    if (p) return p->m_pData;
+    return 0;
+}
+
+class MobileActor {
+public:
+    bool IsActive();
+    char m_pad00[0x10];
+    unsigned int m_uiActorFlags;   // +0x10: bit 2 = active
+    Reference* m_pReference;       // +0x14
+};
+
+// NOT MATCHING YET (0x0050f5f0): the original shifts the reference flags
+// (shr ecx,0xb; test cl,1) instead of testing bit 11 directly.
+bool MobileActor::IsActive() {
+    bool bActive = (m_uiActorFlags >> 2) & 1;
+    if (bActive && m_pReference && ((m_pReference->m_uiFlags >> 11) & 1)) bActive = false;
+    return bActive;
+}
+
+struct SoundBuffer;
+class AudioController {
+public:
+    DWORD GetSoundBufferStatus(SoundBuffer* pBuffer);
+};
+class WorldController {
+public:
+    char m_pad00[0x34];
+    AudioController* m_pAudioController;   // +0x34
+};
+extern WorldController* g_pWorldController;
+
+class Sound {
+public:
+    bool IsPlaying();
+    bool IsLooping();
+    char m_pad00[0x54];
+    SoundBuffer* m_pSoundBuffer;   // +0x54
+};
+
+bool Sound::IsPlaying() {
+    if (m_pSoundBuffer) {
+        if (g_pWorldController->m_pAudioController->GetSoundBufferStatus(m_pSoundBuffer) & DSBSTATUS_PLAYING) return true;
+    }
+    return false;
+}
+
+bool Sound::IsLooping() {
+    if (m_pSoundBuffer) {
+        if (g_pWorldController->m_pAudioController->GetSoundBufferStatus(m_pSoundBuffer) & DSBSTATUS_LOOPING) return true;
+    }
+    return false;
+}
+
+#define MW_VSLOT(n) virtual void V##n();
+class FaderNode {
+public:
+    MW_VSLOT(00) MW_VSLOT(01) MW_VSLOT(02) MW_VSLOT(03) MW_VSLOT(04) MW_VSLOT(05) MW_VSLOT(06) MW_VSLOT(07)
+    MW_VSLOT(08) MW_VSLOT(09) MW_VSLOT(10) MW_VSLOT(11) MW_VSLOT(12) MW_VSLOT(13) MW_VSLOT(14) MW_VSLOT(15)
+    MW_VSLOT(16) MW_VSLOT(17) MW_VSLOT(18) MW_VSLOT(19)
+    virtual void SetAppCulled(bool bCulled);   // vtable +0x50
+};
+
+class Fader {
+public:
+    void Deactivate();
+    void FUN_004098f0(int iUnknown);
+    bool m_bActive;          // +0x00
+    char m_pad01[7];
+    FaderNode* m_pNode;      // +0x08
+};
+
+void Fader::Deactivate() {
+    if (m_bActive) {
+        m_pNode->SetAppCulled(true);
+        FUN_004098f0(0);
+        m_bActive = false;
+    }
+}
+
+class Birthsign {
+public:
+    const char* GetDescription();
+    void FUN_004749b0();   // load the description
+    char m_pad00[0x38];
+    const char* m_pcDescription;   // +0x38
+};
+
+const char* Birthsign::GetDescription() {
+    if (!g_pDataHandler->m_pNonDynamicData->m_bDescriptionsLoaded) FUN_004749b0();
+    return m_pcDescription;
+}
+
+class Skill {
+public:
+    const char* LoadDescription();
+    void FUN_004a8a80();
+    char m_pad00[0x2C];
+    const char* m_pcDescription;   // +0x2C
+};
+
+const char* Skill::LoadDescription() {
+    if (!g_pDataHandler->m_pNonDynamicData->m_bDescriptionsLoaded) FUN_004a8a80();
+    return m_pcDescription;
+}
