@@ -1163,6 +1163,10 @@
           "name": "?CalculateContainedWeight@Inventory@@QAEMXZ"
         },
         {
+          "address": "0x0049a6c0",
+          "name": "?FindItemStack@Inventory@@QAEPAUItemStack@@PAVItemObject@@@Z"
+        },
+        {
           "address": "0x004baa10",
           "name": "?GetCellByGrid@NonDynamicData@@QAEPAVCell@@HH@Z"
         }
@@ -1331,6 +1335,24 @@
         {
           "address": "0x00496680",
           "name": "?UnequipAllItems@Actor@@QAEXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/misc_objects23.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004aae80",
+          "name": "??_GEnchantment@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004aaea0",
+          "name": "??1Enchantment@@UAE@XZ"
+        },
+        {
+          "address": "0x004e4510",
+          "name": "??0Reference@@QAE@XZ"
         }
       ]
     },

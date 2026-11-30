@@ -15,7 +15,11 @@ public:
     MagicEffect* FUN_004ba590(int iEffectID);   // get a magic effect
     const char* GetBaseAnimationFile(int iType, int iFemale);
 };
-class Cell;
+class Cell {
+public:
+    char m_pad00[0x18];
+    unsigned char m_ucFlags;   // +0x18: bit 1 = has water
+};
 class DataHandler {
 public:
     NonDynamicData* m_pNonDynamicData;
@@ -75,11 +79,15 @@ public:
     CellData* FUN_004f0fb0();
     char m_pad00[0x28];
     ActorObject* m_pBaseObject;   // +0x28
+    char m_pad2C[0x38 - 0x2C];
+    float m_afPosition[3];        // +0x38
 };
+float FUN_0051d760();   // the water level
 
 class MobileActor {
 public:
     Cell* GetCell();
+    bool GetBasePositionIsUnderwater();
     float GetBootsWeight();
     int IsAttackingOrCasting();
     char m_pad000[0x14];
@@ -94,6 +102,16 @@ Cell* MobileActor::GetCell() {
     if (pData) pCell = pData->m_pCell;
     if (!pCell && this == g_pWorldController->GetMobilePlayer()) return g_pDataHandler->FUN_0048e350();
     return pCell;
+}
+
+// NOT MATCHING YET (0x00529540): the first, inlined GetCell is only tested,
+// without keeping the cell in a register as ours does.
+bool MobileActor::GetBasePositionIsUnderwater() {
+    if (GetCell()) {
+        Cell* pCell = GetCell();
+        if ((pCell->m_ucFlags & 2) && FUN_0051d760() > m_pReference->m_afPosition[2]) return true;
+    }
+    return false;
 }
 
 // NOT MATCHING YET (0x00526f30): right code, but the original places the

@@ -1,5 +1,6 @@
 // Cells by grid, inventory weight and armour body parts.
 #include <stdlib.h>
+#include <string.h>
 #include <mw/common.h>
 
 class Cell {
@@ -55,7 +56,10 @@ void* NonDynamicData::ResolveReferenceBySourceID(unsigned int uiSourceID) {
 #define MW_VSLOT8(a) MW_VSLOT(a##0) MW_VSLOT(a##1) MW_VSLOT(a##2) MW_VSLOT(a##3) MW_VSLOT(a##4) MW_VSLOT(a##5) MW_VSLOT(a##6) MW_VSLOT(a##7)
 class ItemObject {
 public:
-    MW_VSLOT8(0) MW_VSLOT8(1) MW_VSLOT8(2) MW_VSLOT8(3)
+    MW_VSLOT8(0)
+    virtual const char* GetObjectID();   // vtable +0x20
+    MW_VSLOT(11) MW_VSLOT(12) MW_VSLOT(13) MW_VSLOT(14) MW_VSLOT(15) MW_VSLOT(16) MW_VSLOT(17)
+    MW_VSLOT8(2) MW_VSLOT8(3)
     MW_VSLOT(40) MW_VSLOT(41) MW_VSLOT(42) MW_VSLOT(43) MW_VSLOT(44) MW_VSLOT(45) MW_VSLOT(46)
     virtual float GetWeight();   // vtable +0x9C
     char m_pad04[4];
@@ -79,7 +83,8 @@ public:
 class Inventory {
 public:
     float CalculateContainedWeight();
-    unsigned int m_uiFlags;   // +0x00
+    ItemStack* FindItemStack(ItemObject* pObject);
+    unsigned int m_uiFlags;   // +0x00: bit 0 = objects resolved (else ids)
     StlList m_kItems;         // +0x04
 };
 
@@ -93,6 +98,21 @@ float Inventory::CalculateContainedWeight() {
         if (!bUnknown) fWeight += pObject->GetWeight() * abs(pStack->m_iCount);
     }
     return fWeight;
+}
+
+ItemStack* Inventory::FindItemStack(ItemObject* pObject) {
+    if (m_uiFlags & 1) {
+        for (ListNode* p = m_kItems.FUN_0047e710(); p; p = m_kItems.FUN_0047e720()) {
+            ItemStack* pStack = p->m_pData;
+            if (pStack->m_pObject == pObject) return pStack;
+        }
+        return 0;
+    }
+    for (ListNode* p = m_kItems.FUN_0047e710(); p; p = m_kItems.FUN_0047e720()) {
+        ItemStack* pStack = p->m_pData;
+        if (!_stricmp((const char*)pStack->m_pObject, pObject->GetObjectID())) return pStack;
+    }
+    return 0;
 }
 
 class BodyPartManager {
