@@ -564,3 +564,43 @@ LeveledCreature::~LeveledCreature() {
     }
     delete m_pEntries;
 }
+
+struct ItemData32 {
+    int m_ai[8];
+};
+
+class Weapon : public PhysicalObject {
+public:
+    Weapon();
+    virtual ~Weapon();
+    StlList m_kStolenList;    // +0x30
+    char* m_pcName;           // +0x44
+    char* m_pcScript;         // +0x48
+    char* m_pcModel;          // +0x4C
+    char* m_pcIcon;           // +0x50
+    ItemData32 m_kData;       // +0x54
+    char* m_pcEnchantment;    // +0x74
+};
+
+Weapon::Weapon() {
+    m_pcModel = 0;
+    m_pcName = 0;
+    m_pcScript = 0;
+    m_pcIcon = 0;
+    TES3_SetStringSlot(&m_pcModel, 0);
+    TES3_SetStringSlot(&m_pcName, 0);
+    m_pcScript = 0;
+    TES3_SetStringSlot(&m_pcIcon, 0);
+    memset(&m_kData, 0, sizeof(m_kData));
+    m_iObjectType = 0x50414557;   // WEAP
+    m_pcEnchantment = 0;
+    FUN_004eed40(1);
+}
+
+Weapon::~Weapon() {
+    if (!GetSharedStrings() && m_pcEnchantment) free(m_pcEnchantment);
+    TES3_SetStringSlot(&m_pcModel, 0);
+    TES3_SetStringSlot(&m_pcName, 0);
+    TES3_SetStringSlot(&m_pcIcon, 0);
+    if (!GetSharedStrings() && m_pcScript) free(m_pcScript);
+}

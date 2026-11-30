@@ -87,20 +87,37 @@ void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
 // a different one (0x4eef50). Both chain to 0x4f0ca0.
 class SceneObject {
 public:
+    SceneObject();        // 0x004f0070
     virtual ~SceneObject();
+    void FUN_004eed40(int iUnknown);
     int m_iObjectType;        // +0x04
     unsigned int m_uiFlags;   // +0x08: bit 3 = strings owned elsewhere
     bool GetSharedStrings() { return (m_uiFlags >> 3) & 1; }
     char m_pad0C[0x34 - 0xC];
 };
 
+extern const char* DAT_007c952c;   // the animation group list's name
+
 class Activator : public SceneObject {
 public:
+    Activator();
     virtual ~Activator();
     char* m_pcModel;   // +0x34
     char* m_pcName;    // +0x38
     char* m_pcScript;  // +0x3C
 };
+
+Activator::Activator() {
+    m_pcModel = 0;
+    m_pcName = 0;
+    m_pcScript = 0;
+    TES3_SetStringSlot(&m_pcModel, 0);
+    TES3_SetStringSlot(&m_pcName, 0);
+    m_pcScript = 0;
+    DAT_007c952c = "objACTI animGroup List";
+    m_iObjectType = 0x49544341;   // ACTI
+    FUN_004eed40(1);
+}
 
 Activator::~Activator() {
     TES3_SetStringSlot(&m_pcModel, 0);
