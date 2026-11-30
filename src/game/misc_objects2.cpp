@@ -1,6 +1,7 @@
 // DataHandler, Reference, MobileActor, Sound, Fader, Birthsign and Skill accessors.
 #include <windows.h>
 #include <dsound.h>
+#include <stdlib.h>
 #include <mw/common.h>
 
 class NonDynamicData {
@@ -72,6 +73,7 @@ struct SoundBuffer;
 class AudioController {
 public:
     DWORD GetSoundBufferStatus(SoundBuffer* pBuffer);
+    void StopSoundBuffer(SoundBuffer* pBuffer);
 };
 class WorldController {
 public:
@@ -84,6 +86,7 @@ class Sound {
 public:
     bool IsPlaying();
     bool IsLooping();
+    void Stop();
     char m_pad00[0x54];
     SoundBuffer* m_pSoundBuffer;   // +0x54
 };
@@ -100,6 +103,12 @@ bool Sound::IsLooping() {
         if (g_pWorldController->m_pAudioController->GetSoundBufferStatus(m_pSoundBuffer) & DSBSTATUS_LOOPING) return true;
     }
     return false;
+}
+
+void Sound::Stop() {
+    if (m_pSoundBuffer && (g_pWorldController->m_pAudioController->GetSoundBufferStatus(m_pSoundBuffer) & DSBSTATUS_PLAYING)) {
+        g_pWorldController->m_pAudioController->StopSoundBuffer(m_pSoundBuffer);
+    }
 }
 
 #define MW_VSLOT(n) virtual void V##n();
@@ -128,26 +137,50 @@ void Fader::Deactivate() {
     }
 }
 
-class Birthsign {
+class BaseObject {
+public:
+    int FUN_004eee40();   // the object came from a file that can be reread
+};
+
+class Birthsign : public BaseObject {
 public:
     const char* GetDescription();
+    void FreeDescription();
     void FUN_004749b0();   // load the description
     char m_pad00[0x38];
-    const char* m_pcDescription;   // +0x38
+    char* m_pcDescription;   // +0x38
+    char m_pad3C[0x54 - 0x3C];
+    void* m_pSourceFile;     // +0x54
 };
+
+void Birthsign::FreeDescription() {
+    if (m_pcDescription && FUN_004eee40() && m_pSourceFile) {
+        free(m_pcDescription);
+        m_pcDescription = 0;
+    }
+}
 
 const char* Birthsign::GetDescription() {
     if (!g_pDataHandler->m_pNonDynamicData->m_bDescriptionsLoaded) FUN_004749b0();
     return m_pcDescription;
 }
 
-class Skill {
+class Skill : public BaseObject {
 public:
     const char* LoadDescription();
+    void FreeDescription();
     void FUN_004a8a80();
     char m_pad00[0x2C];
-    const char* m_pcDescription;   // +0x2C
+    char* m_pcDescription;   // +0x2C
+    void* m_pSourceFile;     // +0x30
 };
+
+void Skill::FreeDescription() {
+    if (m_pcDescription && FUN_004eee40() && m_pSourceFile) {
+        free(m_pcDescription);
+        m_pcDescription = 0;
+    }
+}
 
 const char* Skill::LoadDescription() {
     if (!g_pDataHandler->m_pNonDynamicData->m_bDescriptionsLoaded) FUN_004a8a80();

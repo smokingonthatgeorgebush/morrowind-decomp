@@ -653,6 +653,10 @@
           "name": "?GetDescription@Birthsign@@QAEPBDXZ"
         },
         {
+          "address": "0x00474b70",
+          "name": "?FreeDescription@Birthsign@@QAEXXZ"
+        },
+        {
           "address": "0x0048ed70",
           "name": "?IncrementLoadedRecords@DataHandler@@QAEXH@Z"
         },
@@ -669,6 +673,10 @@
           "name": "?LoadDescription@Skill@@QAEPBDXZ"
         },
         {
+          "address": "0x004a8c60",
+          "name": "?FreeDescription@Skill@@QAEXXZ"
+        },
+        {
           "address": "0x004e5650",
           "name": "?GetActionReference@Reference@@QAEPAXXZ"
         },
@@ -683,6 +691,10 @@
         {
           "address": "0x00510ba0",
           "name": "?IsLooping@Sound@@QAE_NXZ"
+        },
+        {
+          "address": "0x00510bc0",
+          "name": "?Stop@Sound@@QAEXXZ"
         }
       ]
     },
@@ -763,6 +775,56 @@
         {
           "address": "0x005c00a0",
           "name": "?ShowDialogueMessage@@YAXPBDHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/misc_objects5.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00473c80",
+          "name": "?SetBodyPartByIdForItem@BodyPartManager@@QAEXHHPBDH@Z"
+        },
+        {
+          "address": "0x004b5cf0",
+          "name": "?GetMaster@TES3File@@QAEPAV1@I@Z"
+        },
+        {
+          "address": "0x004b67c0",
+          "name": "?GetNextSubrecord@TES3File@@QAEIXZ"
+        },
+        {
+          "address": "0x004e44e0",
+          "name": "??1ItemData@@QAE@XZ"
+        },
+        {
+          "address": "0x004e55e0",
+          "name": "?ClearActionFlag@Reference@@QAEXI@Z"
+        },
+        {
+          "address": "0x004efee0",
+          "name": "?AddStolenFlag@PhysicalObject@@QAEXPAX@Z"
+        },
+        {
+          "address": "0x0057b850",
+          "name": "?ReattachToParent@Element@@QAEXPAV1@@Z"
+        },
+        {
+          "address": "0x005813c0",
+          "name": "?SetAutoWidth@UIElementLayout@@QAEX_N@Z"
+        },
+        {
+          "address": "0x00595290",
+          "name": "?UI_GetMenuOnTop@@YAPAVElement@@XZ"
+        },
+        {
+          "address": "0x00595a10",
+          "name": "?UI_FindHelpLayerMenu@@YAPAVElement@@F@Z"
+        },
+        {
+          "address": "0x00627320",
+          "name": "?UI_FlagSkillUpdated@@YAXH@Z"
         }
       ]
     },
