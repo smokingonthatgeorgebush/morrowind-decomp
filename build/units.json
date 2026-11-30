@@ -857,6 +857,10 @@
         {
           "address": "0x0054db80",
           "name": "?IsDiseased@MobileActor@@QAE_NXZ"
+        },
+        {
+          "address": "0x00562490",
+          "name": "?SetLightEffectFalloff@MobileObject@@QAEXI@Z"
         }
       ]
     },
@@ -997,6 +1001,24 @@
         {
           "address": "0x00510c30",
           "name": "?SetVolumeRaw@Sound@@QAEXE@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/misc_objects20.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004360f0",
+          "name": "?SetUseRealtimeShadows@ShadowManager@@QAEX_N@Z"
+        },
+        {
+          "address": "0x0049a750",
+          "name": "?Misc_GetGoldStackCount@@YAHPAVMisc@@@Z"
+        },
+        {
+          "address": "0x00582de0",
+          "name": "?FindChild@Element@@QAEPAV1@F@Z"
         }
       ]
     },

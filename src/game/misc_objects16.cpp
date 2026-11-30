@@ -14,9 +14,12 @@ public:
     unsigned int m_uiRevision;   // +0x9C
     char m_padA0[0xB8 - 0xA0];
     NiColor m_kDiffuse;          // +0xB8
+    char m_padC4[0xD4 - 0xC4];
+    float m_fQuadratic;          // +0xD4
 };
 struct LightAttachment {
-    NiLight* m_pLight;
+    NiLight* m_pLight;        // +0x00
+    unsigned int m_uiRadius;  // +0x04
 };
 
 class MobileObject {
@@ -25,6 +28,7 @@ public:
     MW_VSLOT(40) MW_VSLOT(41) MW_VSLOT(42) MW_VSLOT(43) MW_VSLOT(44)
     virtual void CreateLight();   // vtable +0x94
     void SetLightEffectDiffuseCol(float fRed, float fGreen, float fBlue);
+    void SetLightEffectFalloff(unsigned int uiRadius);
     void FUN_00562510();          // remove the light
     char m_pad04[0x78 - 4];
     LightAttachment* m_pLight;    // +0x78
@@ -44,6 +48,22 @@ void MobileObject::SetLightEffectDiffuseCol(float fRed, float fGreen, float fBlu
         pLight->m_kDiffuse.g = fGreen;
         pLight->m_kDiffuse.b = fBlue;
         pLight->m_uiRevision++;
+    }
+}
+
+void MobileObject::SetLightEffectFalloff(unsigned int uiRadius) {
+    CreateLight();
+    if (m_pLight) {
+        m_pLight->m_uiRadius = uiRadius;
+        if (uiRadius) {
+            NiLight* pLight = m_pLight->m_pLight;
+            pLight->m_fQuadratic = 1.0f / uiRadius * 3.0f;
+            pLight->m_uiRevision++;
+        } else {
+            NiLight* pLight = m_pLight->m_pLight;
+            pLight->m_fQuadratic = 0.1f;
+            pLight->m_uiRevision++;
+        }
     }
 }
 
