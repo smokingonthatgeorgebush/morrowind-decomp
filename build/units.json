@@ -749,9 +749,13 @@
       ]
     },
     {
-      "source": "src/game/item_destructors.cpp",
+      "source": "src/game/items.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x0049fe70",
+          "name": "??0Apparatus@@QAE@XZ"
+        },
         {
           "address": "0x0049ff10",
           "name": "??_GApparatus@@UAEPAXI@Z"
@@ -767,6 +771,10 @@
         {
           "address": "0x004a0450",
           "name": "??1Armor@@UAE@XZ"
+        },
+        {
+          "address": "0x004a1e90",
+          "name": "??0Book@@QAE@XZ"
         },
         {
           "address": "0x004a1f50",
@@ -785,6 +793,10 @@
           "name": "??1Clothing@@UAE@XZ"
         },
         {
+          "address": "0x004a5300",
+          "name": "??0Door@@QAE@XZ"
+        },
+        {
           "address": "0x004a5380",
           "name": "??_GDoor@@UAEPAXI@Z"
         },
@@ -801,12 +813,20 @@
           "name": "??1Ingredient@@UAE@XZ"
         },
         {
+          "address": "0x004a5de0",
+          "name": "??0Lockpick@@QAE@XZ"
+        },
+        {
           "address": "0x004a5e80",
           "name": "??_GLockpick@@UAEPAXI@Z"
         },
         {
           "address": "0x004a5ea0",
           "name": "??1Lockpick@@UAE@XZ"
+        },
+        {
+          "address": "0x004a6320",
+          "name": "??0Misc@@QAE@XZ"
         },
         {
           "address": "0x004a63e0",
@@ -817,12 +837,20 @@
           "name": "??1Misc@@UAE@XZ"
         },
         {
+          "address": "0x004a68f0",
+          "name": "??0Probe@@QAE@XZ"
+        },
+        {
           "address": "0x004a6990",
           "name": "??_GProbe@@UAEPAXI@Z"
         },
         {
           "address": "0x004a69b0",
           "name": "??1Probe@@UAE@XZ"
+        },
+        {
+          "address": "0x004a6de0",
+          "name": "??0RepairTool@@QAE@XZ"
         },
         {
           "address": "0x004a6e80",
