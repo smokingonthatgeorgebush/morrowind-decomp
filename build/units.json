@@ -95,6 +95,10 @@
           "name": "?SetListenerRolloffFactor@AudioController@@QAEXM@Z"
         },
         {
+          "address": "0x00402fa0",
+          "name": "?SetListenerOrientation@AudioController@@QAEXABVNiMatrix3@@@Z"
+        },
+        {
           "address": "0x00403040",
           "name": "?SetListenerPosition@AudioController@@QAEXABVNiPoint3@@@Z"
         },

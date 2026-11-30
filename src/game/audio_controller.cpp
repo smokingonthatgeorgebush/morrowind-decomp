@@ -48,6 +48,22 @@ extern WorldController* g_pWorldController;
 
 static DWORD s_dwSoundBufferPosition;   // last position set by SetSoundBufferCurrentPosition
 
+// NetImmerse's NiMatrix3 (only what this file needs).
+class NiMatrix3 {
+public:
+    NiMatrix3() {}
+    NiMatrix3(const NiMatrix3& kMat);
+    void MakeXRotation(float fAngle);
+    NiMatrix3 operator*(const NiMatrix3& kMat) const;
+    float GetEntry(unsigned int uiRow, unsigned int uiCol) const { return m_pEntry[uiRow][uiCol]; }
+    float m_pEntry[3][3];
+};
+
+// Macros, not const floats: a const float computed from another becomes a
+// run-time static initialiser in VC6.
+#define NI_PI 3.1415926535897932f
+#define NI_HALF_PI (0.5f * NI_PI)
+
 // NetImmerse's NiPoint3 (only what this file needs).
 class NiPoint3 {
 public:
@@ -102,6 +118,7 @@ public:
     void SetListenerRolloffFactor(float fFactor);
     void SetListenerVelocity(const NiPoint3& kVelocity);
     void SetListenerPosition(const NiPoint3& kPosition);
+    void SetListenerOrientation(const NiMatrix3& kRotation);
     void CommitDeferredSettings();
     unsigned char GetUnknown18();
     void SetUnknown18(unsigned char ucValue);
@@ -141,9 +158,9 @@ public:
     unsigned char m_ucUnknown2A8;         // +0x2A8
     char m_pad2A9[3];
     NiPoint3 m_kListenerPosition;         // +0x2AC
-    NiPoint3 m_kListenerFront;            // +0x2B8
-    NiPoint3 m_kListenerTop;              // +0x2C4
-    float m_fListenerAngle;               // +0x2D0: radians, from m_kListenerTop.x/z
+    NiPoint3 m_kListenerTop;            // +0x2B8
+    NiPoint3 m_kListenerFront;              // +0x2C4
+    float m_fListenerAngle;               // +0x2D0: radians, from m_kListenerFront.x/z
     float m_fUnknown2D4;                  // +0x2D4
 };
 MW_ASSERT_SIZE(AudioController, 0x2D8);
@@ -409,30 +426,46 @@ void AudioController::SetListenerVelocity(const NiPoint3& kVelocity) {
     }
 }
 
+void AudioController::SetListenerOrientation(const NiMatrix3& kRotation) {
+    if (m_bUnknown001) {
+        NiMatrix3 kRot;
+        kRot.MakeXRotation(-NI_HALF_PI);
+        NiMatrix3 kM = kRotation * kRot;
+        m_kListenerFront.x = -kM.GetEntry(1, 0);
+        m_bListenerDirty = true;
+        m_kListenerFront.y = kM.GetEntry(1, 1);
+        m_kListenerFront.z = -kM.GetEntry(1, 2);
+        m_kListenerTop.x = -kM.GetEntry(2, 0);
+        m_kListenerTop.y = kM.GetEntry(2, 1);
+        m_kListenerTop.z = -kM.GetEntry(2, 2);
+        m_fUnknown2D4 = kM.GetEntry(2, 2) * 1.57f;
+    }
+}
+
 void AudioController::SetListenerPosition(const NiPoint3& kPosition) {
     if (m_bUnknown001) {
         m_kListenerPosition.x = kPosition.x;
         m_kListenerPosition.y = kPosition.y;
         m_kListenerPosition.z = kPosition.z;
         m_fListenerAngle = 0.0f;
-        if (m_kListenerTop.x < 0.0f && m_kListenerTop.z < 0.0f) {
-            m_kListenerTop.x *= -1.0f;
-            m_kListenerTop.z *= -1.0f;
-            if (m_kListenerTop.z != 0.0f) {
-                float fAngle = atan(m_kListenerTop.x / m_kListenerTop.z);
+        if (m_kListenerFront.x < 0.0f && m_kListenerFront.z < 0.0f) {
+            m_kListenerFront.x *= -1.0f;
+            m_kListenerFront.z *= -1.0f;
+            if (m_kListenerFront.z != 0.0f) {
+                float fAngle = atan(m_kListenerFront.x / m_kListenerFront.z);
                 m_fListenerAngle = fAngle;
             }
             m_fListenerAngle = 3.1415f - m_fListenerAngle;
-        } else if (m_kListenerTop.x < 0.0f && m_kListenerTop.z > 0.0f) {
-            m_kListenerTop.x *= -1.0f;
-            m_fListenerAngle = atan(m_kListenerTop.x / m_kListenerTop.z);
-        } else if (m_kListenerTop.x > 0.0f && m_kListenerTop.z > 0.0f) {
-            float fAngle = atan(m_kListenerTop.x / m_kListenerTop.z);
+        } else if (m_kListenerFront.x < 0.0f && m_kListenerFront.z > 0.0f) {
+            m_kListenerFront.x *= -1.0f;
+            m_fListenerAngle = atan(m_kListenerFront.x / m_kListenerFront.z);
+        } else if (m_kListenerFront.x > 0.0f && m_kListenerFront.z > 0.0f) {
+            float fAngle = atan(m_kListenerFront.x / m_kListenerFront.z);
             m_fListenerAngle = 6.28f - fAngle;
-        } else if (m_kListenerTop.x > 0.0f && m_kListenerTop.z < 0.0f) {
-            m_kListenerTop.z *= -1.0f;
-            if (m_kListenerTop.z != 0.0f) {
-                float fAngle = atan(m_kListenerTop.x / m_kListenerTop.z);
+        } else if (m_kListenerFront.x > 0.0f && m_kListenerFront.z < 0.0f) {
+            m_kListenerFront.z *= -1.0f;
+            if (m_kListenerFront.z != 0.0f) {
+                float fAngle = atan(m_kListenerFront.x / m_kListenerFront.z);
                 m_fListenerAngle = fAngle;
             }
             m_fListenerAngle += 3.14f;
