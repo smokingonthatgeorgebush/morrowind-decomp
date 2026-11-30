@@ -4,7 +4,9 @@
 
 #include <game/object.h>
 
+class MobileObject;
 class ReferenceList;
+class ScriptVariables;
 
 // Attachment types (MWSE AttachmentType).
 enum {
@@ -38,6 +40,8 @@ public:
     ActionAttachment* FUN_004e5480();   // adds an action attachment
     ReferenceList* FUN_004f0fb0();      // the reference list (and so the cell) the reference is in
     void FUN_004e9080(int iUnknown);
+    MobileObject* FUN_004e5750();       // the attached mobile, if any
+    ScriptVariables* GetScriptVariables();   // 0x004e7020
     void ClearActionFlag(unsigned int uiFlag);
     void SetActionFlag(unsigned int uiFlag);
     bool TestActionFlag(unsigned int uiFlag);

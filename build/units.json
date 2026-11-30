@@ -579,6 +579,42 @@
       ]
     },
     {
+      "source": "src/game/faction.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ad5e0",
+          "name": "?GetLowestJoinedReaction@Faction@@QAEHPAPAV1@@Z"
+        },
+        {
+          "address": "0x004ad650",
+          "name": "?GetHighestJoinedReaction@Faction@@QAEHPAPAV1@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/fader.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004091b0",
+          "name": "??0Fader@@QAE@HH@Z"
+        },
+        {
+          "address": "0x00409210",
+          "name": "??1Fader@@QAE@XZ"
+        },
+        {
+          "address": "0x00409890",
+          "name": "?Activate@Fader@@QAEXXZ"
+        },
+        {
+          "address": "0x004098d0",
+          "name": "?Deactivate@Fader@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/folded_virtuals.cpp",
       "module": "game",
       "functions": [
@@ -768,6 +804,10 @@
       "source": "src/game/item_data.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x004e44b0",
+          "name": "??0ItemData@@QAE@XZ"
+        },
         {
           "address": "0x004e44e0",
           "name": "??1ItemData@@QAE@XZ"
@@ -961,6 +1001,16 @@
         {
           "address": "0x004f1fa0",
           "name": "??1Weapon@@UAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/load_screen_manager.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004599e0",
+          "name": "?ClearMovieState@LoadScreenManager@@QAEXH@Z"
         }
       ]
     },
@@ -1165,20 +1215,6 @@
       ]
     },
     {
-      "source": "src/game/misc_objects12.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x004091b0",
-          "name": "??0Fader@@QAE@HH@Z"
-        },
-        {
-          "address": "0x00409210",
-          "name": "??1Fader@@QAE@XZ"
-        }
-      ]
-    },
-    {
       "source": "src/game/misc_objects13.cpp",
       "module": "game",
       "functions": [
@@ -1219,20 +1255,6 @@
         {
           "address": "0x004553b0",
           "name": "?GetInstanceFromSerial@MagicInstanceController@@QAEPAUMagicSourceInstance@@I@Z"
-        }
-      ]
-    },
-    {
-      "source": "src/game/misc_objects16.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x004ad5e0",
-          "name": "?GetLowestJoinedReaction@Faction@@QAEHPAPAV1@@Z"
-        },
-        {
-          "address": "0x004ad650",
-          "name": "?GetHighestJoinedReaction@Faction@@QAEHPAPAV1@@Z"
         }
       ]
     },
@@ -1306,14 +1328,6 @@
       "source": "src/game/misc_objects2.cpp",
       "module": "game",
       "functions": [
-        {
-          "address": "0x00409890",
-          "name": "?Activate@Fader@@QAEXXZ"
-        },
-        {
-          "address": "0x004098d0",
-          "name": "?Deactivate@Fader@@QAEXXZ"
-        },
         {
           "address": "0x00474990",
           "name": "?GetDescription@Birthsign@@QAEPBDXZ"
@@ -1461,28 +1475,6 @@
         {
           "address": "0x004e4510",
           "name": "??0Reference@@QAE@XZ"
-        }
-      ]
-    },
-    {
-      "source": "src/game/misc_objects3.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x004599e0",
-          "name": "?ClearMovieState@LoadScreenManager@@QAEXH@Z"
-        },
-        {
-          "address": "0x004e44b0",
-          "name": "??0ItemData@@QAE@XZ"
-        },
-        {
-          "address": "0x004e7020",
-          "name": "?GetScriptVariables@Reference@@QAEPAXXZ"
-        },
-        {
-          "address": "0x004efeb0",
-          "name": "?GetStolenFlag@PhysicalObject@@QAE_NPAX@Z"
         }
       ]
     },
@@ -2194,6 +2186,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004efeb0",
+          "name": "?GetStolenFlag@PhysicalObject@@QAE_NPAVBaseObject@@@Z"
+        },
+        {
           "address": "0x004efee0",
           "name": "?AddStolenFlag@PhysicalObject@@QAEXPAVBaseObject@@@Z"
         }
@@ -2228,6 +2224,10 @@
         {
           "address": "0x004e5610",
           "name": "?SetActionReference@Reference@@QAEXPAV1@@Z"
+        },
+        {
+          "address": "0x004e7020",
+          "name": "?GetScriptVariables@Reference@@QAEPAVScriptVariables@@XZ"
         }
       ]
     },

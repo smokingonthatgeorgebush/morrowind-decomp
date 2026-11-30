@@ -1,4 +1,4 @@
-// DataHandler, Reference, Sound, Fader, Birthsign and Skill accessors.
+// DataHandler, Reference, Sound, Birthsign and Skill accessors.
 #include <windows.h>
 #include <dsound.h>
 #include <stdlib.h>
@@ -62,14 +62,6 @@ void* Reference::GetActionReference() {
     if (!p) return 0;
     return p->m_pData;
 }
-
-class MobileActor {
-public:
-    bool IsActive();
-    char m_pad00[0x10];
-    unsigned int m_uiActorFlags;   // +0x10: bit 2 = active
-    Reference* m_pReference;       // +0x14
-};
 
 struct SoundBuffer {
     IDirectSoundBuffer* m_pBuffer;
@@ -166,24 +158,6 @@ public:
     char m_pad01[7];
     FaderNode* m_pNode;      // +0x08
 };
-
-void Fader::Activate() {
-    if (!m_bActive) {
-        m_pNode->SetAppCulled(false);
-        m_pNode->FUN_006eb000(0, 0, 1);
-        m_pNode->FUN_006eb0e0();
-        m_pNode->FUN_006eb380();
-        m_bActive = true;
-    }
-}
-
-void Fader::Deactivate() {
-    if (m_bActive) {
-        m_pNode->SetAppCulled(true);
-        FUN_004098f0(0);
-        m_bActive = false;
-    }
-}
 
 class BaseObject {
 public:

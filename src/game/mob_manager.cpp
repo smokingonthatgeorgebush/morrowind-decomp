@@ -1,0 +1,39 @@
+// The mob manager: adding and removing actors from the simulation.
+#include <game/mob_manager.h>
+#include <game/mobile.h>
+#include <game/reference.h>
+#include <ni/NiCollisionGroup.h>
+#include <ni/NiNode.h>
+
+// NOT MATCHING YET (0x00563640): same code, different registers for the
+// player pointer chain.
+void MobManager::AddPlayerAsCollider() {
+    if (m_pProcessManager->m_pMobilePlayer) {
+        m_kCriticalSectionMobs.Enter("MobManager::AddPlayerAsCollider");
+        if (!m_pMobCollisionGroup->ContainsCollider(m_pProcessManager->m_pMobilePlayer->m_pReference->GetSceneGraphNode())) {
+            m_pMobCollisionGroup->AddCollider(m_pProcessManager->m_pMobilePlayer->m_pReference->m_spSceneNode, -1, 1);
+        }
+        m_kCriticalSectionMobs.Leave();
+    }
+}
+
+// NOT MATCHING YET (0x005637f0): the reference and the mobile object are in
+// swapped registers (edi/esi).
+void MobManager::RemoveMob(Reference* pReference) {
+    if (pReference) {
+        MobileObject* pMobile = pReference->FUN_004e5750();
+        if (pMobile) {
+            pMobile->EnterLeaveSimulation(false);
+            switch (pReference->m_pBaseObject->m_kObjectType.Get()) {
+            case 0x41455243:   // CREA
+            case 0x5F43504E:   // NPC_
+                m_pProcessManager->FUN_0056f040(pReference);
+                break;
+            }
+            m_kCriticalSectionMobs.Enter("MobManager::RemoveMob");
+            if (m_pMobCollisionGroup && pReference->m_spSceneNode) m_pMobCollisionGroup->RemoveCollider(pReference->m_spSceneNode);
+            m_kCriticalSectionMobs.Leave();
+            pMobile->SetActorFlag40(true);
+        }
+    }
+}

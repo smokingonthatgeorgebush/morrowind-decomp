@@ -16,7 +16,7 @@ class NiNode;
 class NiPointLight;
 class AIPlanner;
 class Cell;
-class CollisionGroup;
+class NiCollisionGroup;
 class Weapon;
 class MobileActor;
 class MobileProjectile;
@@ -110,7 +110,7 @@ public:
     float m_afVelocity[3];                 // +0x3C
     float m_afImpulseVelocity[3];          // +0x48
     float m_afPositionAtLastLightUpdate[3];// +0x54
-    CollisionGroup* m_pCollisionGroup;     // +0x60
+    NiCollisionGroup* m_pCollisionGroup;   // +0x60
     float m_fThisFrameDistanceMoved;       // +0x64
     float m_afThisFrameDeltaPosition[3];   // +0x68
     float m_fLastCollidePointZ;            // +0x74
