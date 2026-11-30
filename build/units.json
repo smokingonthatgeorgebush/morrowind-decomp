@@ -1395,6 +1395,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004aada0",
+          "name": "??0Enchantment@@QAE@XZ"
+        },
+        {
           "address": "0x004aae80",
           "name": "??_GEnchantment@@UAEPAXI@Z"
         },
