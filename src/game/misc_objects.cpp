@@ -1,20 +1,31 @@
 // Small methods of BaseObject, PhysicalObject, ScriptCompiler, TES3::Stream,
 // MagicSourceCombo, TES3File, AIPlanner and the menu-mode request.
+#include <windows.h>
 #include <mw/common.h>
 #include <stdlib.h>
 
 class TES3File {
 public:
     void FUN_004b6b00(int iType, unsigned int uiFlags);   // write a record header
-    int FUN_004b4530(char* pcName, char* pcPath, int iUnknown1, int iUnknown2);
+    int FUN_004b4530(char* pcDirectory, char* pcFileName, int iUnknown1, int iUnknown2);
     int Reopen(int iUnknown1, int iUnknown2);
+    bool Delete();
+    void FUN_004b47c0();   // close
     char m_pad000[0xC];
-    char m_szPath[0x110 - 0xC];   // +0x00C
-    char m_szName[4];             // +0x110
+    char m_szFileName[0x110 - 0xC];   // +0x00C
+    char m_szDirectory[0x104];        // +0x110
 };
 
 int TES3File::Reopen(int iUnknown1, int iUnknown2) {
-    return FUN_004b4530(m_szName, m_szPath, iUnknown1, iUnknown2);
+    return FUN_004b4530(m_szDirectory, m_szFileName, iUnknown1, iUnknown2);
+}
+
+bool TES3File::Delete() {
+    char szPath[MAX_PATH];
+    FUN_004b47c0();
+    lstrcpyA(szPath, m_szDirectory);
+    lstrcatA(szPath, m_szFileName);
+    return DeleteFileA(szPath) ? true : false;
 }
 
 class BaseObject {

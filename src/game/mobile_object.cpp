@@ -133,5 +133,4 @@ float ActorAnimationController::GetOpacity() {
     return 1.0f;
 }
 
-// NOT MATCHING YET (0x00528050): the original ends with a bare setne al.
-bool MobileActor::IsWeaponAnimNotCreatureAttack() { return DAT_0078b0a8[V59()] != 2; }
+bool MobileActor::IsWeaponAnimNotCreatureAttack() { return DAT_0078b0a8[V59()] != 2 ? true : false; }

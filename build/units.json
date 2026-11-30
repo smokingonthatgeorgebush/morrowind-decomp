@@ -607,12 +607,26 @@
       ]
     },
     {
+      "source": "src/game/menu_loading.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005deea0",
+          "name": "?UI_DestroyLoadingMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/misc_objects.cpp",
       "module": "game",
       "functions": [
         {
           "address": "0x004b4510",
           "name": "?Reopen@TES3File@@QAEHHH@Z"
+        },
+        {
+          "address": "0x004b48f0",
+          "name": "?Delete@TES3File@@QAE_NXZ"
         },
         {
           "address": "0x004eee60",
@@ -937,12 +951,58 @@
       ]
     },
     {
+      "source": "src/game/misc_objects8.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00496eb0",
+          "name": "?GetEquippedWeapon@Actor@@QAEPAUEquipmentStack@@XZ"
+        },
+        {
+          "address": "0x004a7790",
+          "name": "?GetBodyPart@Race@@QAEPAVBodyPart@@HHH@Z"
+        },
+        {
+          "address": "0x004af3a0",
+          "name": "?UnloadId@DialogueInfo@@QAEXXZ"
+        },
+        {
+          "address": "0x004e7ee0",
+          "name": "?GetLeveledBaseReference@Reference@@QAEPAXXZ"
+        },
+        {
+          "address": "0x004f19a0",
+          "name": "?Remove@ReferenceList@@QAEXPAVListedReference@@@Z"
+        },
+        {
+          "address": "0x00528000",
+          "name": "?UnreadyWeapon@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x0056a5d0",
+          "name": "?ExerciseSkill@MobilePlayer@@QAEXHM@Z"
+        },
+        {
+          "address": "0x00595370",
+          "name": "?UI_FindMenu@@YAPAVElement@@F@Z"
+        },
+        {
+          "address": "0x00633e40",
+          "name": "?FindTileExact@InventoryData@@QAEPAVInventoryTile@@PAX0H@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_object.cpp",
       "module": "game",
       "functions": [
         {
           "address": "0x00521620",
           "name": "?GetInventory@MobileObject@@QAEPAVInventory@@XZ"
+        },
+        {
+          "address": "0x00528050",
+          "name": "?IsWeaponAnimNotCreatureAttack@MobileActor@@QAE_NXZ"
         },
         {
           "address": "0x0052b3c0",

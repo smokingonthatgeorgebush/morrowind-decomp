@@ -112,6 +112,29 @@ them although the code is unchanged. Afterwards run
 every function of those files and keeps the old entries of any file that
 would lose a match.
 
+## VC6 idioms that decide a match
+
+Same logic, different bytes: these source shapes are what the original used.
+
+* **bool results.** `return x ? true : false;` gives a bare `setne al`;
+  `return x != 0;` gives `neg/sbb/neg` or `xor` + `setne`.
+* **Testing one flag bit.** `bool b = (m_uiFlags >> 11) & 1; if (b)` gives
+  `shr; test cl,1`; testing `(m_uiFlags & 0x800)` directly gives `test dh,8`.
+* **Clearing a small struct.** `memset(&s, 0, sizeof(s))` gives
+  `add ecx,offset` followed by stores through ecx.
+* **A search that preloads 0.** `T* pResult = 0; for (...) { if (...) { pResult = p; break; } } return pResult;`
+  (a `return` inside the loop reloads the element instead).
+* **Keeping a value in a register across a call.** Hold it in a local
+  (`NonDynamicData* pNDD = g_pDataHandler->m_pNonDynamicData;`), or VC6
+  evaluates the call's arguments first and reloads afterwards.
+* **Where a 0 is set.** Declaring `Cell* pCell = 0;` before or after a call
+  moves the `xor esi,esi` accordingly.
+* **A function the original calls rather than inlines** must not be defined
+  in the same file as its caller: VC6 /Ob2 inlines anything small that it
+  can see.
+* **Odd loops.** `while (!pcName) pcName = " ";` compiles to a test of the
+  literal's address against NULL, a loop the original really contains.
+
 ## Names
 
 * Classes and functions with a known name (from NetImmerse RTTI strings, debug text, or community research) use that name.
