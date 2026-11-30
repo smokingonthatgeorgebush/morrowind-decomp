@@ -129,6 +129,7 @@ public:
 class ReferenceList {
 public:
     void Remove(ListedReference* pReference);
+    void InsertAfter(ListedReference* pAfter, ListedReference* pReference);
     int m_iCount;                // +0x00
     ListedReference* m_pHead;    // +0x04
     ListedReference* m_pTail;    // +0x08
@@ -141,6 +142,21 @@ void ReferenceList::Remove(ListedReference* pReference) {
     if (pReference->m_pNext) pReference->m_pNext->m_pPrev = pReference->m_pPrev;
     pReference->m_pList = 0;
     m_iCount--;
+}
+
+void ReferenceList::InsertAfter(ListedReference* pAfter, ListedReference* pReference) {
+    pReference->m_pPrev = pAfter;
+    if (pAfter) {
+        pReference->m_pNext = pAfter->m_pNext;
+        if (pAfter->m_pNext) pAfter->m_pNext->m_pPrev = pReference;
+        pAfter->m_pNext = pReference;
+    } else {
+        pReference->m_pNext = 0;
+    }
+    if (!pReference->m_pNext) m_pTail = pReference;
+    if (!pReference->m_pPrev) m_pHead = pReference;
+    m_iCount++;
+    pReference->m_pList = this;
 }
 
 class Animation {
@@ -183,6 +199,7 @@ public:
     }
     void FUN_004e9080(int iUnknown);
     void* GetLeveledBaseReference();
+    void RemoveAttachment(Attachment* pAttachment);
     char m_pad00[0x28];
     BaseObject* m_pBaseObject;    // +0x28
     char m_pad2C[0x44 - 0x2C];
@@ -196,6 +213,25 @@ void* Reference::GetLeveledBaseReference() {
         return p->m_pData;
     }
     return 0;
+}
+
+// NOT MATCHING YET (0x004e4c10): right shape; the original keeps the
+// attachment in edi and its type in esi (ours swaps them).
+void Reference::RemoveAttachment(Attachment* pAttachment) {
+    Attachment* pPrev = 0;
+    for (Attachment* p = m_pAttachments; p; p = p->m_pNext) {
+        if (p->m_iType == pAttachment->m_iType) {
+            if (pPrev) {
+                pPrev->m_pNext = pAttachment->m_pNext;
+                delete pAttachment;
+                return;
+            }
+            break;
+        }
+        pPrev = p;
+    }
+    m_pAttachments = pAttachment->m_pNext;
+    delete pAttachment;
 }
 
 class MobileActor {

@@ -941,6 +941,10 @@
           "name": "?IsAttackingOrCasting@MobileActor@@QAEHXZ"
         },
         {
+          "address": "0x0055d7d0",
+          "name": "??1KillCounter@@QAE@XZ"
+        },
+        {
           "address": "0x0055dbd0",
           "name": "?Clear@KillCounter@@QAEXXZ"
         },
@@ -975,6 +979,10 @@
           "name": "?Remove@ReferenceList@@QAEXPAVListedReference@@@Z"
         },
         {
+          "address": "0x004f19f0",
+          "name": "?InsertAfter@ReferenceList@@QAEXPAVListedReference@@0@Z"
+        },
+        {
           "address": "0x00528000",
           "name": "?UnreadyWeapon@MobileActor@@QAEXXZ"
         },
@@ -989,6 +997,36 @@
         {
           "address": "0x00633e40",
           "name": "?FindTileExact@InventoryData@@QAEPAVInventoryTile@@PAX0H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/misc_objects9.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ba5c0",
+          "name": "?FindRace@NonDynamicData@@QAEPAVNamedObject@@PBD@Z"
+        },
+        {
+          "address": "0x004ba6b0",
+          "name": "?FindClass@NonDynamicData@@QAEPAVNamedObject@@PBD@Z"
+        },
+        {
+          "address": "0x004ffb90",
+          "name": "?GetShortValue@Script@@QAEFI_N@Z"
+        },
+        {
+          "address": "0x004ffc00",
+          "name": "?GetLongValue@Script@@QAEJI_N@Z"
+        },
+        {
+          "address": "0x004ffc70",
+          "name": "?GetFloatValue@Script@@QAEMI_N@Z"
+        },
+        {
+          "address": "0x00510490",
+          "name": "??0Sound@@QAE@XZ"
         }
       ]
     },

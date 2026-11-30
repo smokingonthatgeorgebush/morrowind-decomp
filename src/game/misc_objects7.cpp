@@ -143,6 +143,7 @@ struct KillCount {
 };
 class KillList {
 public:
+    virtual ~KillList();
     struct Node {
         char m_pad00[8];
         KillCount* m_pData;   // +0x08
@@ -154,6 +155,7 @@ public:
 
 class KillCounter {
 public:
+    ~KillCounter();
     void Clear();
     char m_pad00[8];
     KillList* m_pKills;   // +0x08
@@ -164,6 +166,11 @@ void KillCounter::Clear() {
         if (p->m_pData) delete p->m_pData;
         m_pKills->FUN_0047e610(p);
     }
+}
+
+KillCounter::~KillCounter() {
+    Clear();
+    delete m_pKills;
 }
 
 struct PropertyValue {
