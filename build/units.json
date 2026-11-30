@@ -39,6 +39,10 @@
           "name": "?ReleaseSoundBuffer@AudioController@@QAEXPAUSoundBuffer@@@Z"
         },
         {
+          "address": "0x00402820",
+          "name": "?PlaySoundBuffer@AudioController@@QAEXPAUSoundBuffer@@K@Z"
+        },
+        {
           "address": "0x00402980",
           "name": "?StopSoundBuffer@AudioController@@QAEXPAUSoundBuffer@@@Z"
         },

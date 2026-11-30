@@ -19,6 +19,21 @@ inline int FloatToInt(float f) {
     return i;
 }
 
+// DirectX 7 values; VC6's own dsound.h predates them.
+#ifndef DSBCAPS_LOCDEFER
+#define DSBCAPS_LOCDEFER 0x00040000
+#endif
+#ifndef DSBPLAY_TERMINATEBY_TIME
+#define DSBPLAY_TERMINATEBY_TIME 0x00000008
+#define DSBPLAY_TERMINATEBY_DISTANCE 0x00000010
+#endif
+
+class DataHandler {
+public:
+    int KillSounds(int iLevel);   // stop sounds to free channels; 1 = least important
+};
+extern DataHandler* g_pDataHandler;   // 0x007c67e0
+
 struct WorldController {
     char m_pad00[0x20];
     unsigned int m_uiTimeMs;   // +0x20
@@ -58,6 +73,7 @@ public:
     float GetMusicVolume();
     SoundBuffer* DuplicateSoundBuffer(SoundBuffer* pSource);
     float GetSoundBufferAmplitude(SoundBuffer* pBuffer);
+    void PlaySoundBuffer(SoundBuffer* pBuffer, DWORD dwFlags);
     void StopSoundBuffer(SoundBuffer* pBuffer);
     void SetSoundBufferCurrentPosition(SoundBuffer* pBuffer, float fFraction);
     void SetSoundBufferVolume(SoundBuffer* pBuffer, unsigned char ucVolume);
@@ -169,6 +185,48 @@ SoundBuffer* AudioController::DuplicateSoundBuffer(SoundBuffer* pSource) {
 }
 
 float AudioController::GetMusicVolume() { return m_fMusicVolume; }
+
+void AudioController::PlaySoundBuffer(SoundBuffer* pBuffer, DWORD dwFlags) {
+    if (pBuffer == NULL || pBuffer->m_pBuffer == NULL) return;
+    HRESULT hr;
+    if (pBuffer->m_dwFlags & DSBCAPS_LOCDEFER) {
+        if (SUCCEEDED(pBuffer->m_pBuffer->Play(0, 0, dwFlags | DSBPLAY_TERMINATEBY_DISTANCE))) return;
+        hr = pBuffer->m_pBuffer->Play(0, 0, dwFlags | DSBPLAY_TERMINATEBY_TIME);
+    } else {
+        if (!(m_uiFlags & 4)) {
+            m_kCaps.dwSize = sizeof(DSCAPS);
+            if (SUCCEEDED(m_pDirectSound->GetCaps(&m_kCaps))) {
+                if (pBuffer->m_dwFlags & DSBCAPS_CTRL3D) {
+                    if (m_kCaps.dwMaxHw3DAllBuffers > 0 && m_kCaps.dwFreeHw3DAllBuffers == 0) {
+                        if (!g_pDataHandler->KillSounds(2)) g_pDataHandler->KillSounds(3);
+                        return;
+                    }
+                } else if (m_kCaps.dwMaxHw3DAllBuffers > 0 && m_kCaps.dwFreeHwMixingAllBuffers == 0) {
+                    if (!g_pDataHandler->KillSounds(2)) g_pDataHandler->KillSounds(3);
+                    return;
+                }
+            }
+        }
+        hr = pBuffer->m_pBuffer->Play(0, 0, dwFlags);
+    }
+    if (SUCCEEDED(hr)) return;
+    FUN_006e9a00("Play Failed: Level 3");
+    if (g_pDataHandler) {
+        FUN_006e9a00("Play Failed: KillSounds 1");
+        if (!g_pDataHandler->KillSounds(1)) {
+            FUN_006e9a00("Play Failed: KillSounds 2");
+            if (!g_pDataHandler->KillSounds(2)) {
+                FUN_006e9a00("Play Failed: KillSounds 3");
+                g_pDataHandler->KillSounds(3);
+            }
+        }
+    }
+    if (hr != DSERR_BUFFERLOST) {
+        FUN_006e9a00("DirectSound Play() failed, unknown cause");
+    } else {
+        FUN_006e9a00("DirectSound Play() failed: SoundBuffer Lost");
+    }
+}
 
 void AudioController::StopSoundBuffer(SoundBuffer* pBuffer) {
     if (pBuffer) pBuffer->m_pBuffer->Stop();
