@@ -901,6 +901,24 @@
       ]
     },
     {
+      "source": "src/game/misc_objects19.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b6c50",
+          "name": "?EndRecord@TES3File@@QAEHXZ"
+        },
+        {
+          "address": "0x004f1380",
+          "name": "?LoadMesh@Object@@QAE_NXZ"
+        },
+        {
+          "address": "0x0059b9f0",
+          "name": "?UI_CloseAlchemyMenu@@YA_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/misc_objects2.cpp",
       "module": "game",
       "functions": [
