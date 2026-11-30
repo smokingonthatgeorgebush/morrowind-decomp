@@ -723,6 +723,10 @@
           "name": "??0Fader@@QAE@HH@Z"
         },
         {
+          "address": "0x00409210",
+          "name": "??1Fader@@QAE@XZ"
+        },
+        {
           "address": "0x00527a60",
           "name": "?ApplyJumpFatigueCost@MobileActor@@QAEXXZ"
         },
@@ -793,6 +797,10 @@
         {
           "address": "0x00527050",
           "name": "?CalculateRunSpeed@MobileActor@@QAEMXZ"
+        },
+        {
+          "address": "0x005270b0",
+          "name": "?CalculateSwimSpeed@MobileActor@@QAEMXZ"
         },
         {
           "address": "0x005be5b0",
@@ -915,6 +923,10 @@
         {
           "address": "0x0048ed70",
           "name": "?IncrementLoadedRecords@DataHandler@@QAEXH@Z"
+        },
+        {
+          "address": "0x0048ed90",
+          "name": "?GetTotalLoadedRecordsFraction@DataHandler@@QAEMXZ"
         },
         {
           "address": "0x004a7a90",

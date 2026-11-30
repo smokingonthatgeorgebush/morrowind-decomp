@@ -8,7 +8,9 @@ class FaderNode : public NiRefObject {
 class Fader {
 public:
     Fader(int iUnknown1, int iUnknown2);
+    ~Fader();
     void FUN_00409ae0(int iUnknown1, int iUnknown2);   // set up
+    void FUN_0040a0b0();                               // detach from the scene
     bool m_bActive;                    // +0x00
     char m_pad01[7];
     NiPointer<FaderNode> m_spNode;     // +0x08
@@ -17,6 +19,10 @@ public:
 
 Fader::Fader(int iUnknown1, int iUnknown2) {
     FUN_00409ae0(iUnknown1, iUnknown2);
+}
+
+Fader::~Fader() {
+    FUN_0040a0b0();
 }
 
 class WorldController {

@@ -94,6 +94,9 @@ public:
     MW_VSLOT(60) MW_VSLOT(61) MW_VSLOT(62) MW_VSLOT(63) MW_VSLOT(64) MW_VSLOT(65) MW_VSLOT(66)
     virtual float GetSkillValue(int iSkill);  // vtable +0xD4
     float CalculateRunSpeed();
+    float CalculateSwimSpeed();
+    char m_pad004[0x32C - 4];
+    int m_iSwiftSwim;                         // +0x32C
 };
 
 float MobileActor::CalculateRunSpeed() {
@@ -101,6 +104,14 @@ float MobileActor::CalculateRunSpeed() {
     float fAthletics = GetSkillValue(8);
     float fBonus = g_pWorldController->FUN_0040f950(0x3BF) * fAthletics * 0.01f;   // fAthleticsRunBonus
     return (g_pWorldController->FUN_0040f950(0x3BE) + fBonus) * fWalkSpeed;          // fBaseRunMultiplier
+}
+
+float MobileActor::CalculateSwimSpeed() {
+    float fWalk = GetWalkSpeed();
+    float fSpeed = fWalk * (m_iSwiftSwim * 0.01f + 1.0f);
+    float fAthletics = GetSkillValue(8);
+    float fBonus = g_pWorldController->FUN_0040f950(0x3CA) * fAthletics * 0.01f;   // fSwimRunAthleticsMult
+    return (g_pWorldController->FUN_0040f950(0x3C8) + fBonus) * fSpeed;             // fSwimRunBase
 }
 
 class Element {

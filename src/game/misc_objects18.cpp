@@ -5,6 +5,7 @@
 class Cell {
 public:
     bool FUN_004e22f0();        // is interior
+    void* FUN_004dbab0(unsigned int uiSourceID, int iUnknown);   // find a reference by source id
     int GetExteriorGridX();
     int GetExteriorGridY();
 };
@@ -20,6 +21,7 @@ public:
 class NonDynamicData {
 public:
     Cell* GetCellByGrid(int iX, int iY);
+    void* ResolveReferenceBySourceID(unsigned int uiSourceID);
     char m_pad0000[0xB264];
     CellList* m_pCells;   // +0xB264
 };
@@ -31,6 +33,21 @@ Cell* NonDynamicData::GetCellByGrid(int iX, int iY) {
         if (!pCell->FUN_004e22f0() && pCell->GetExteriorGridX() == iX && pCell->GetExteriorGridY() == iY) break;
     }
     if (p && p->m_pCell) return p->m_pCell;
+    return 0;
+}
+
+// NOT MATCHING YET (0x004b9180): this and the id are in swapped registers
+// (ebx/edi).
+void* NonDynamicData::ResolveReferenceBySourceID(unsigned int uiSourceID) {
+    CellListNode* p;
+    for (p = m_pCells->FUN_004f1ab0(); p; p = m_pCells->FUN_004d4270(p)) {
+        void* pReference = p->m_pCell->FUN_004dbab0(uiSourceID, 1);
+        if (pReference) return pReference;
+    }
+    for (p = m_pCells->FUN_004f1ab0(); p; p = m_pCells->FUN_004d4270(p)) {
+        void* pReference = p->m_pCell->FUN_004dbab0(uiSourceID, 0);
+        if (pReference) return pReference;
+    }
     return 0;
 }
 

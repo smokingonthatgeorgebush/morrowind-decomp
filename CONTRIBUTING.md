@@ -127,6 +127,9 @@ Same logic, different bytes: these source shapes are what the original used.
 * **Keeping a value in a register across a call.** Hold it in a local
   (`NonDynamicData* pNDD = g_pDataHandler->m_pNonDynamicData;`), or VC6
   evaluates the call's arguments first and reloads afterwards.
+* **Float locals stay on the x87 stack.** `float fWalk = GetWalkSpeed();
+  float fSpeed = fWalk * (...);` gives `fmul st,st(1)` and a later
+  `fstp st(0)`; writing it as one expression gives `fmulp`.
 * **Where a 0 is set.** Declaring `Cell* pCell = 0;` before or after a call
   moves the `xor esi,esi` accordingly.
 * **A function the original calls rather than inlines** must not be defined
