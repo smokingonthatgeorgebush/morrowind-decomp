@@ -55,9 +55,54 @@ def main() -> None:
             i += 4
         else:
             i += 1
-    print(f"image: {label}\n{len(groups)} unclaimed <iostream> groups")
+    # The same two objects compiled without /Ob2 (no automatic inlining): four
+    # functions each, a wrapper (call ctor-stub; jmp atexit-stub), the
+    # constructor stub, the atexit registration and the destructor stub.
+    def wrapper(a: int):
+        b = img.read(a, index[a])
+        if index[a] != 10 or b[0] != 0xE8 or b[5] != 0xE9:
+            return None
+        return ((a + 5 + struct.unpack_from("<i", b, 1)[0]) & 0xFFFFFFFF,
+                (a + 10 + struct.unpack_from("<i", b, 6)[0]) & 0xFFFFFFFF)
+
+    def ctor_stub(a: int):
+        b = img.read(a, index[a])
+        if index[a] == 11 and b[0] == 0xB9 and b[5:7] == b"\xFF\x25":
+            return imports.get(struct.unpack_from("<I", b, 7)[0], ("", ""))[1]
+        return None
+
+    def atexit_stub(a: int):
+        b = img.read(a, index[a])
+        return index[a] == 12 and b[0] == 0x68 and b[5] == 0xE8 and b[10:12] == b"\x59\xC3"
+
+    ob1 = []
+    i = 0
+    while i + 8 <= len(order):
+        addrs = order[i:i + 8]
+        ok = not any(a in claimed for a in addrs)
+        if ok:
+            for k, (ctor, dtor) in enumerate((("??0Init@ios_base@std@@QAE@XZ", "??1Init@ios_base@std@@QAE@XZ"),
+                                              ("??0_Winit@std@@QAE@XZ", "??1_Winit@std@@QAE@XZ"))):
+                w, c, x, d = addrs[4 * k:4 * k + 4]
+                ok = ok and wrapper(w) == (c, x) and ctor_stub(c) == ctor and atexit_stub(x) and ctor_stub(d) == dtor
+        if ok:
+            ob1.append(addrs)
+            i += 8
+        else:
+            i += 1
+    print(f"image: {label}\n{len(groups)} unclaimed <iostream> groups, {len(ob1)} more compiled without /Ob2")
     if not args.write:
         return
+    ranges_ob1 = {}
+    for g in ob1:
+        src = f"src/tu/tu_{g[0]:08x}.cpp"
+        (ROOT / src).write_text(
+            "// Source file (real name unknown) that includes <iostream>, compiled without\n"
+            "// /Ob2: each static object gets separate constructor, atexit and destructor\n"
+            f"// functions. The code just before {fmt_addr(g[0])} most likely belongs here.\n#include <iostream>\n")
+        ranges_ob1[src] = [fmt_addr(g[0]), fmt_addr(g[7] + index[g[7]])]
+    if ranges_ob1:
+        (BUILD / "iostream_ob1_ranges.json").write_text(json.dumps(ranges_ob1, indent=1) + "\n")
     ranges = {}
     for g in groups:
         src = f"src/tu/tu_{g[0]:08x}.cpp"
@@ -66,7 +111,8 @@ def main() -> None:
             "// headers: its static initialisers are the two <iostream> objects. The code\n"
             f"// just before {fmt_addr(g[0])} most likely belongs here.\n#include <iostream>\n")
         ranges[src] = [fmt_addr(g[0]), fmt_addr(g[3] + index[g[3]])]
-    (BUILD / "iostream_ranges.json").write_text(json.dumps(ranges, indent=1) + "\n")
+    if ranges:
+        (BUILD / "iostream_ranges.json").write_text(json.dumps(ranges, indent=1) + "\n")
     print(f"wrote {len(groups)} sources and build/iostream_ranges.json")
 
 

@@ -81556,6 +81556,214 @@
       }
     },
     {
+      "source": "src/tu/tu_0069b580.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0069b580",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0069b590",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x0069b5a0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x0069b5b0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0069b5c0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0069b5d0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x0069b5e0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x0069b5f0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd6c4",
+        "__Ios_init": "0x007dd6c5"
+      }
+    },
+    {
+      "source": "src/tu/tu_0069ff40.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0069ff40",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0069ff50",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x0069ff60",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x0069ff70",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0069ff80",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0069ff90",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x0069ffa0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x0069ffb0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd6dc",
+        "__Ios_init": "0x007dd6dd"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a0050.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a0050",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a0060",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a0070",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a0080",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a0090",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a00a0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a00b0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a00c0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd6ec",
+        "__Ios_init": "0x007dd6ed"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a1340.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a1340",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a1350",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a1360",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a1370",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a1380",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a1390",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a13a0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a13b0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd704",
+        "__Ios_init": "0x007dd705"
+      }
+    },
+    {
       "source": "src/tu/tu_006a13d0.cpp",
       "module": "game",
       "functions": [
@@ -81673,6 +81881,110 @@
       }
     },
     {
+      "source": "src/tu/tu_006a2170.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a2170",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a2180",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a2190",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a21a0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a21b0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a21c0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a21d0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a21e0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd730",
+        "__Ios_init": "0x007dd731"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a2280.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a2280",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a2290",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a22a0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a22b0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a22c0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a22d0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a22e0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a22f0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd73c",
+        "__Ios_init": "0x007dd73d"
+      }
+    },
+    {
       "source": "src/tu/tu_006a2500.cpp",
       "module": "game",
       "functions": [
@@ -81686,6 +81998,58 @@
       }
     },
     {
+      "source": "src/tu/tu_006a2520.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a2520",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a2530",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a2540",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a2550",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a2560",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a2570",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a2580",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a2590",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd774",
+        "__Ios_init": "0x007dd775"
+      }
+    },
+    {
       "source": "src/tu/tu_006a2ab0.cpp",
       "module": "game",
       "functions": [
@@ -81696,6 +82060,58 @@
       ],
       "data": {
         "_s_iNiStringExtraDataLoader": "0x007dd7b4"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a37e0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a37e0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a37f0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a3800",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a3810",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a3820",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a3830",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a3840",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a3850",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd7a4",
+        "__Ios_init": "0x007dd7a5"
       }
     },
     {
@@ -81748,6 +82164,58 @@
       ],
       "data": {
         "_s_iAvoidNodeLoader": "0x007dd7a0"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a5ec0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a5ec0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a5ed0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a5ee0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a5ef0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a5f00",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a5f10",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a5f20",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a5f30",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd7cc",
+        "__Ios_init": "0x007dd7cd"
       }
     },
     {
@@ -81891,6 +82359,942 @@
       ],
       "data": {
         "_s_iNiWireframePropertyLoader": "0x007dd7ec"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a66e0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a66e0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a66f0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a6700",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a6710",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a6720",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a6730",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a6740",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a6750",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd804",
+        "__Ios_init": "0x007dd805"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a6760.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a6760",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a6770",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a6780",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a6790",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a67a0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a67b0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a67c0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a67d0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd808",
+        "__Ios_init": "0x007dd809"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a67e0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a67e0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a67f0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a6800",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a6810",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a6820",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a6830",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a6840",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a6850",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd80c",
+        "__Ios_init": "0x007dd80d"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a6a40.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a6a40",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a6a50",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a6a60",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a6a70",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a6a80",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a6a90",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a6aa0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a6ab0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd810",
+        "__Ios_init": "0x007dd811"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a6ac0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a6ac0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a6ad0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a6ae0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a6af0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a6b00",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a6b10",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a6b20",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a6b30",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd814",
+        "__Ios_init": "0x007dd815"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a6b40.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a6b40",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a6b50",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a6b60",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a6b70",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a6b80",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a6b90",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a6ba0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a6bb0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd818",
+        "__Ios_init": "0x007dd819"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a6bc0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a6bc0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a6bd0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a6be0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a6bf0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a6c00",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a6c10",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a6c20",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a6c30",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd81c",
+        "__Ios_init": "0x007dd81d"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a6c40.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a6c40",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a6c50",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a6c60",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a6c70",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a6c80",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a6c90",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a6ca0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a6cb0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd820",
+        "__Ios_init": "0x007dd821"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a6cc0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a6cc0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a6cd0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a6ce0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a6cf0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a6d00",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a6d10",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a6d20",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a6d30",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd824",
+        "__Ios_init": "0x007dd825"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a6d40.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a6d40",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a6d50",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a6d60",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a6d70",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a6d80",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a6d90",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a6da0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a6db0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd828",
+        "__Ios_init": "0x007dd829"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a6dc0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a6dc0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a6dd0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a6de0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a6df0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a6e00",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a6e10",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a6e20",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a6e30",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd82c",
+        "__Ios_init": "0x007dd82d"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a6e40.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a6e40",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a6e50",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a6e60",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a6e70",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a6e80",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a6e90",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a6ea0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a6eb0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd830",
+        "__Ios_init": "0x007dd831"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a7000.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a7000",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a7010",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a7020",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a7030",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a7040",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a7050",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a7060",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a7070",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd834",
+        "__Ios_init": "0x007dd835"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a70d0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a70d0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a70e0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a70f0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a7100",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a7110",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a7120",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a7130",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a7140",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd838",
+        "__Ios_init": "0x007dd839"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a7630.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a7630",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a7640",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a7650",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a7660",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a7670",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a7680",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a7690",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a76a0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd83c",
+        "__Ios_init": "0x007dd83d"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a88f0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a88f0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a8900",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a8910",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a8920",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a8930",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a8940",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a8950",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a8960",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd840",
+        "__Ios_init": "0x007dd841"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a8a60.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a8a60",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a8a70",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a8a80",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a8a90",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a8aa0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a8ab0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a8ac0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a8ad0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd844",
+        "__Ios_init": "0x007dd845"
+      }
+    },
+    {
+      "source": "src/tu/tu_006a9280.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006a9280",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x006a9290",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x006a92a0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x006a92b0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x006a92c0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006a92d0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x006a92e0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x006a92f0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dd848",
+        "__Ios_init": "0x007dd849"
       }
     },
     {
@@ -89362,6 +90766,58 @@
       }
     },
     {
+      "source": "src/tu/tu_0070c160.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0070c160",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0070c170",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x0070c180",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x0070c190",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0070c1a0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0070c1b0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x0070c1c0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x0070c1d0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007def58",
+        "__Ios_init": "0x007def59"
+      }
+    },
+    {
       "source": "src/tu/tu_0070c1f0.cpp",
       "module": "game",
       "functions": [
@@ -89544,6 +91000,214 @@
       }
     },
     {
+      "source": "src/tu/tu_0070c8a0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0070c8a0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0070c8b0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x0070c8c0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x0070c8d0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0070c8e0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0070c8f0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x0070c900",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x0070c910",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007def8c",
+        "__Ios_init": "0x007def8d"
+      }
+    },
+    {
+      "source": "src/tu/tu_0070ce70.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0070ce70",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0070ce80",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x0070ce90",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x0070cea0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0070ceb0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0070cec0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x0070ced0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x0070cee0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007def98",
+        "__Ios_init": "0x007def99"
+      }
+    },
+    {
+      "source": "src/tu/tu_0070d180.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0070d180",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0070d190",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x0070d1a0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x0070d1b0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0070d1c0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0070d1d0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x0070d1e0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x0070d1f0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007defa8",
+        "__Ios_init": "0x007defa9"
+      }
+    },
+    {
+      "source": "src/tu/tu_0070dd70.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0070dd70",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0070dd80",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x0070dd90",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x0070dda0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0070ddb0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0070ddc0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x0070ddd0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x0070dde0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007defd4",
+        "__Ios_init": "0x007defd5"
+      }
+    },
+    {
       "source": "src/tu/tu_0070df90.cpp",
       "module": "game",
       "functions": [
@@ -89554,6 +91218,58 @@
       ],
       "data": {
         "_s_iNiKeyframeDataLoader": "0x007defec"
+      }
+    },
+    {
+      "source": "src/tu/tu_0070e9b0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0070e9b0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0070e9c0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x0070e9d0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x0070e9e0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0070e9f0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0070ea00",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x0070ea10",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x0070ea20",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df00c",
+        "__Ios_init": "0x007df00d"
       }
     },
     {
@@ -89609,6 +91325,58 @@
       }
     },
     {
+      "source": "src/tu/tu_0070f280.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0070f280",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0070f290",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x0070f2a0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x0070f2b0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0070f2c0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0070f2d0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x0070f2e0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x0070f2f0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df030",
+        "__Ios_init": "0x007df031"
+      }
+    },
+    {
       "source": "src/tu/tu_0070f310.cpp",
       "module": "game",
       "functions": [
@@ -89632,6 +91400,58 @@
       ],
       "data": {
         "_s_iNiTextKeyExtraDataLoader": "0x007df02c"
+      }
+    },
+    {
+      "source": "src/tu/tu_007122b0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x007122b0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x007122c0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x007122d0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x007122e0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x007122f0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00712300",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00712310",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00712320",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df060",
+        "__Ios_init": "0x007df061"
       }
     },
     {
@@ -89739,6 +91559,58 @@
       }
     },
     {
+      "source": "src/tu/tu_00712f70.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00712f70",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00712f80",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00712f90",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00712fa0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00712fb0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00712fc0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00712fd0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00712fe0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df08c",
+        "__Ios_init": "0x007df08d"
+      }
+    },
+    {
       "source": "src/tu/tu_00713020.cpp",
       "module": "game",
       "functions": [
@@ -89749,6 +91621,58 @@
       ],
       "data": {
         "_s_iNiFloatDataLoader": "0x007df094"
+      }
+    },
+    {
+      "source": "src/tu/tu_00713460.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00713460",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00713470",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00713480",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00713490",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x007134a0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x007134b0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x007134c0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x007134d0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df0ac",
+        "__Ios_init": "0x007df0ad"
       }
     },
     {
@@ -89804,6 +91728,266 @@
       }
     },
     {
+      "source": "src/tu/tu_00713860.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00713860",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00713870",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00713880",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00713890",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x007138a0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x007138b0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x007138c0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x007138d0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df0c4",
+        "__Ios_init": "0x007df0c5"
+      }
+    },
+    {
+      "source": "src/tu/tu_007140d0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x007140d0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x007140e0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x007140f0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00714100",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00714110",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00714120",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00714130",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00714140",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df0d4",
+        "__Ios_init": "0x007df0d5"
+      }
+    },
+    {
+      "source": "src/tu/tu_007144f0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x007144f0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00714500",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00714510",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00714520",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00714530",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00714540",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00714550",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00714560",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df0e0",
+        "__Ios_init": "0x007df0e1"
+      }
+    },
+    {
+      "source": "src/tu/tu_00714830.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00714830",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00714840",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00714850",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00714860",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00714870",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00714880",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00714890",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x007148a0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df0f4",
+        "__Ios_init": "0x007df0f5"
+      }
+    },
+    {
+      "source": "src/tu/tu_00714f60.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00714f60",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00714f70",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00714f80",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00714f90",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00714fa0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00714fb0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00714fc0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00714fd0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df0fc",
+        "__Ios_init": "0x007df0fd"
+      }
+    },
+    {
       "source": "src/tu/tu_00715020.cpp",
       "module": "game",
       "functions": [
@@ -89814,6 +91998,110 @@
       ],
       "data": {
         "_s_iNiColorDataLoader": "0x007df108"
+      }
+    },
+    {
+      "source": "src/tu/tu_00715580.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00715580",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00715590",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x007155a0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x007155b0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x007155c0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x007155d0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x007155e0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x007155f0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df114",
+        "__Ios_init": "0x007df115"
+      }
+    },
+    {
+      "source": "src/tu/tu_00716410.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00716410",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00716420",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00716430",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00716440",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00716450",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00716460",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00716470",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00716480",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df128",
+        "__Ios_init": "0x007df129"
       }
     },
     {
@@ -89856,6 +92144,58 @@
       }
     },
     {
+      "source": "src/tu/tu_007170f0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x007170f0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00717100",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00717110",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00717120",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00717130",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00717140",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00717150",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00717160",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df158",
+        "__Ios_init": "0x007df159"
+      }
+    },
+    {
       "source": "src/tu/tu_00717210.cpp",
       "module": "game",
       "functions": [
@@ -89866,6 +92206,58 @@
       ],
       "data": {
         "_s_iNiMorphDataLoader": "0x007df154"
+      }
+    },
+    {
+      "source": "src/tu/tu_00717770.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00717770",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00717780",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00717790",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x007177a0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x007177b0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x007177c0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x007177d0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x007177e0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df174",
+        "__Ios_init": "0x007df175"
       }
     },
     {
@@ -89944,6 +92336,58 @@
       ],
       "data": {
         "_s_iNiGeomMorpherControllerLoader": "0x007df18c"
+      }
+    },
+    {
+      "source": "src/tu/tu_007182a0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x007182a0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x007182b0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x007182c0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x007182d0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x007182e0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x007182f0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00718300",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00718310",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df1a8",
+        "__Ios_init": "0x007df1a9"
       }
     },
     {
@@ -90077,6 +92521,58 @@
       }
     },
     {
+      "source": "src/tu/tu_00718c40.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00718c40",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00718c50",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00718c60",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00718c70",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00718c80",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00718c90",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00718ca0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00718cb0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df1cc",
+        "__Ios_init": "0x007df1cd"
+      }
+    },
+    {
       "source": "src/tu/tu_00718d00.cpp",
       "module": "game",
       "functions": [
@@ -90087,6 +92583,58 @@
       ],
       "data": {
         "_s_iNiPosDataLoader": "0x007df1c8"
+      }
+    },
+    {
+      "source": "src/tu/tu_00719470.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00719470",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00719480",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00719490",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x007194a0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x007194b0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x007194c0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x007194d0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x007194e0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df1e8",
+        "__Ios_init": "0x007df1e9"
       }
     },
     {
@@ -90129,6 +92677,266 @@
       }
     },
     {
+      "source": "src/tu/tu_00719a10.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00719a10",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00719a20",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00719a30",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00719a40",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00719a50",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00719a60",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00719a70",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00719a80",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df204",
+        "__Ios_init": "0x007df205"
+      }
+    },
+    {
+      "source": "src/tu/tu_00719d30.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00719d30",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00719d40",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00719d50",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00719d60",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00719d70",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00719d80",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00719d90",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00719da0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df214",
+        "__Ios_init": "0x007df215"
+      }
+    },
+    {
+      "source": "src/tu/tu_0071a040.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0071a040",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0071a050",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x0071a060",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x0071a070",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0071a080",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0071a090",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x0071a0a0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x0071a0b0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df220",
+        "__Ios_init": "0x007df221"
+      }
+    },
+    {
+      "source": "src/tu/tu_0071a300.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0071a300",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0071a310",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x0071a320",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x0071a330",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0071a340",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0071a350",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x0071a360",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x0071a370",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df230",
+        "__Ios_init": "0x007df231"
+      }
+    },
+    {
+      "source": "src/tu/tu_0071a430.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0071a430",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0071a440",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x0071a450",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x0071a460",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0071a470",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0071a480",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x0071a490",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x0071a4a0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df24c",
+        "__Ios_init": "0x007df24d"
+      }
+    },
+    {
       "source": "src/tu/tu_0071a4c0.cpp",
       "module": "game",
       "functions": [
@@ -90165,6 +92973,58 @@
       ],
       "data": {
         "_s_iNiNodeLoader": "0x007df258"
+      }
+    },
+    {
+      "source": "src/tu/tu_0071ac20.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0071ac20",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0071ac30",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x0071ac40",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x0071ac50",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0071ac60",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0071ac70",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x0071ac80",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x0071ac90",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df268",
+        "__Ios_init": "0x007df269"
       }
     },
     {
@@ -90217,6 +93077,58 @@
       ],
       "data": {
         "_s_iNiMaterialColorControllerLoader": "0x007df264"
+      }
+    },
+    {
+      "source": "src/tu/tu_0071b6c0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0071b6c0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0071b6d0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x0071b6e0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x0071b6f0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0071b700",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0071b710",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x0071b720",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x0071b730",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df294",
+        "__Ios_init": "0x007df295"
       }
     },
     {
@@ -90347,6 +93259,58 @@
       ],
       "data": {
         "_s_iNiParticleSystemControllerLoader": "0x007df280"
+      }
+    },
+    {
+      "source": "src/tu/tu_0071bee0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0071bee0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0071bef0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x0071bf00",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x0071bf10",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0071bf20",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0071bf30",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x0071bf40",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x0071bf50",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df2d0",
+        "__Ios_init": "0x007df2d1"
       }
     },
     {
@@ -90493,6 +93457,58 @@
       }
     },
     {
+      "source": "src/tu/tu_0071c6f0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0071c6f0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0071c700",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x0071c710",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x0071c720",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0071c730",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0071c740",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x0071c750",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x0071c760",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df314",
+        "__Ios_init": "0x007df315"
+      }
+    },
+    {
       "source": "src/tu/tu_0071c780.cpp",
       "module": "game",
       "functions": [
@@ -90620,6 +93636,58 @@
       ],
       "data": {
         "_s_iNiParticleSystemControllerLoader": "0x007df2f8"
+      }
+    },
+    {
+      "source": "src/tu/tu_0071d090.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0071d090",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0071d0a0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x0071d0b0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x0071d0c0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0071d0d0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0071d0e0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x0071d0f0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x0071d100",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df351",
+        "__Ios_init": "0x007df352"
       }
     },
     {
@@ -90766,6 +93834,58 @@
       }
     },
     {
+      "source": "src/tu/tu_0071d390.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0071d390",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0071d3a0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x0071d3b0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x0071d3c0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0071d3d0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0071d3e0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x0071d3f0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x0071d400",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df378",
+        "__Ios_init": "0x007df379"
+      }
+    },
+    {
       "source": "src/tu/tu_0071d420.cpp",
       "module": "game",
       "functions": [
@@ -90815,6 +93935,58 @@
       ],
       "data": {
         "_s_iNiPathControllerLoader": "0x007df380"
+      }
+    },
+    {
+      "source": "src/tu/tu_0071e170.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0071e170",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0071e180",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x0071e190",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x0071e1a0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0071e1b0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0071e1c0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x0071e1d0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x0071e1e0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df3b4",
+        "__Ios_init": "0x007df3b5"
       }
     },
     {
@@ -90948,6 +94120,58 @@
       }
     },
     {
+      "source": "src/tu/tu_0071e8c0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0071e8c0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0071e8d0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x0071e8e0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x0071e8f0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0071e900",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0071e910",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x0071e920",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x0071e930",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df3d9",
+        "__Ios_init": "0x007df3da"
+      }
+    },
+    {
       "source": "src/tu/tu_0071e950.cpp",
       "module": "game",
       "functions": [
@@ -90987,6 +94211,58 @@
       }
     },
     {
+      "source": "src/tu/tu_0071ec80.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0071ec80",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0071ec90",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x0071eca0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x0071ecb0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0071ecc0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0071ecd0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x0071ece0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x0071ecf0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df400",
+        "__Ios_init": "0x007df401"
+      }
+    },
+    {
       "source": "src/tu/tu_0071ed10.cpp",
       "module": "game",
       "functions": [
@@ -91010,6 +94286,58 @@
       ],
       "data": {
         "_s_iNiSequenceStreamHelperLoader": "0x007df3f4"
+      }
+    },
+    {
+      "source": "src/tu/tu_0071f560.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0071f560",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x0071f570",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x0071f580",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x0071f590",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x0071f5a0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x0071f5b0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x0071f5c0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x0071f5d0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df428",
+        "__Ios_init": "0x007df429"
       }
     },
     {
@@ -91143,6 +94471,214 @@
       }
     },
     {
+      "source": "src/tu/tu_007203d0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x007203d0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x007203e0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x007203f0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00720400",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00720410",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00720420",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00720430",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00720440",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df444",
+        "__Ios_init": "0x007df445"
+      }
+    },
+    {
+      "source": "src/tu/tu_00720ad0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00720ad0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00720ae0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00720af0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00720b00",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00720b10",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00720b20",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00720b30",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00720b40",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df458",
+        "__Ios_init": "0x007df459"
+      }
+    },
+    {
+      "source": "src/tu/tu_00721010.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00721010",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00721020",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00721030",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00721040",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00721050",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00721060",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00721070",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00721080",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df464",
+        "__Ios_init": "0x007df465"
+      }
+    },
+    {
+      "source": "src/tu/tu_00721d30.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00721d30",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00721d40",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00721d50",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00721d60",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00721d70",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00721d80",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00721d90",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00721da0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df474",
+        "__Ios_init": "0x007df475"
+      }
+    },
+    {
       "source": "src/tu/tu_00721df0.cpp",
       "module": "game",
       "functions": [
@@ -91153,6 +94689,58 @@
       ],
       "data": {
         "_s_iNiUVDataLoader": "0x007df484"
+      }
+    },
+    {
+      "source": "src/tu/tu_007227c0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x007227c0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x007227d0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x007227e0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x007227f0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00722800",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00722810",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00722820",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00722830",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df498",
+        "__Ios_init": "0x007df499"
       }
     },
     {
@@ -91234,6 +94822,58 @@
       }
     },
     {
+      "source": "src/tu/tu_00722f30.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00722f30",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00722f40",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00722f50",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00722f60",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00722f70",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00722f80",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00722f90",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00722fa0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df4b8",
+        "__Ios_init": "0x007df4b9"
+      }
+    },
+    {
       "source": "src/tu/tu_00722fd0.cpp",
       "module": "game",
       "functions": [
@@ -91244,6 +94884,58 @@
       ],
       "data": {
         "_s_iNiVisDataLoader": "0x007df4bc"
+      }
+    },
+    {
+      "source": "src/tu/tu_00723610.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00723610",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00723620",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00723630",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00723640",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00723650",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00723660",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00723670",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00723680",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df4cd",
+        "__Ios_init": "0x007df4ce"
       }
     },
     {
@@ -91283,6 +94975,110 @@
       ],
       "data": {
         "_s_iNiVisControllerLoader": "0x007df4d4"
+      }
+    },
+    {
+      "source": "src/tu/tu_00723810.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00723810",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00723820",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00723830",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00723840",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00723850",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00723860",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00723870",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00723880",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df664",
+        "__Ios_init": "0x007df665"
+      }
+    },
+    {
+      "source": "src/tu/tu_00725490.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00725490",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x007254a0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x007254b0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x007254c0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x007254d0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x007254e0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x007254f0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00725500",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df980",
+        "__Ios_init": "0x007df981"
       }
     },
     {
@@ -91481,6 +95277,58 @@
       }
     },
     {
+      "source": "src/tu/tu_00725b60.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00725b60",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00725b70",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00725b80",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00725b90",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00725ba0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00725bb0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00725bc0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00725bd0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df9b0",
+        "__Ios_init": "0x007df9b1"
+      }
+    },
+    {
       "source": "src/tu/tu_00725c10.cpp",
       "module": "game",
       "functions": [
@@ -91504,6 +95352,58 @@
       ],
       "data": {
         "_s_iNiExtraDataLoader": "0x007df9b4"
+      }
+    },
+    {
+      "source": "src/tu/tu_00726180.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00726180",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00726190",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x007261a0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x007261b0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x007261c0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x007261d0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x007261e0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x007261f0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007df9f4",
+        "__Ios_init": "0x007df9f5"
       }
     },
     {
@@ -91595,6 +95495,110 @@
       ],
       "data": {
         "_s_iNiTriShapeLoader": "0x007dfa30"
+      }
+    },
+    {
+      "source": "src/tu/tu_00726600.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00726600",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00726610",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00726620",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00726630",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00726640",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00726650",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00726660",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00726670",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dfa38",
+        "__Ios_init": "0x007dfa39"
+      }
+    },
+    {
+      "source": "src/tu/tu_00726b50.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00726b50",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00726b60",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00726b70",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00726b80",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00726b90",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00726ba0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00726bb0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00726bc0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dfa50",
+        "__Ios_init": "0x007dfa51"
       }
     },
     {
@@ -91715,6 +95719,58 @@
       }
     },
     {
+      "source": "src/tu/tu_00727160.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00727160",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00727170",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x00727180",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x00727190",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x007271a0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x007271b0",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x007271c0",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x007271d0",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dfa84",
+        "__Ios_init": "0x007dfa85"
+      }
+    },
+    {
       "source": "src/tu/tu_007271f0.cpp",
       "module": "game",
       "functions": [
@@ -91829,6 +95885,58 @@
       ],
       "data": {
         "_s_iNiParticleSystemControllerLoader": "0x007dfa70"
+      }
+    },
+    {
+      "source": "src/tu/tu_007274b0.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x007274b0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x007274c0",
+          "name": "_$E22"
+        },
+        {
+          "address": "0x007274d0",
+          "name": "_$E24"
+        },
+        {
+          "address": "0x007274e0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x007274f0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00727500",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00727510",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00727520",
+          "name": "_$E29"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "__Wios_init": "0x007dfaa4",
+        "__Ios_init": "0x007dfaa5"
       }
     },
     {

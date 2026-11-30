@@ -53,4 +53,6 @@ The defaults are a hypothesis based on the binary:
 | `/MD` | imports MSVCRT.dll and MSVCP60.dll (shared runtime) |
 | no `/GR` | only 6 RTTI type descriptors in the whole exe (two game classes, `Attribute` and `Skill`, plus standard exceptions) |
 
+Some library code (79 source files around `0x00694000`-`0x006a2000` so far) was built **without `/Ob2`**: VC6 then emits each static object's initialiser as four separate functions. Those units carry their own `flags` in `build/units.json`.
+
 Library code is built differently. zlib 1.1.3 lives around `0x00679000`-`0x00694000` without 16-byte alignment; its code uses size-optimization idioms (`push -5; pop edi`) but no frame pointer, which VC6 12.00.8168 does not produce with any flags. VC6 SP5 (12.00.8804 / C2 12.0.8966, installed with `get_vc6.py --service-pack vs6sp5.exe`) gives the same result, so zlib was most likely built with an older compiler (VC5?) by whoever built the libraries. Both the original VC6 release and SP5 match all game code so far; larger functions will decide which one Morrowind used. The `TAKEOUT_` section is a separate code section of about 58 KB.
