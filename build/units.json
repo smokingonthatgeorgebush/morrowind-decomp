@@ -777,6 +777,10 @@
           "name": "??1Armor@@UAE@XZ"
         },
         {
+          "address": "0x004a1340",
+          "name": "??0BodyPart@@QAE@XZ"
+        },
+        {
           "address": "0x004a1e90",
           "name": "??0Book@@QAE@XZ"
         },
@@ -895,6 +899,18 @@
         {
           "address": "0x004cf250",
           "name": "??1LeveledCreature@@UAE@XZ"
+        },
+        {
+          "address": "0x004d0500",
+          "name": "??0LeveledItem@@QAE@XZ"
+        },
+        {
+          "address": "0x004d0590",
+          "name": "??_GLeveledItem@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004d05b0",
+          "name": "??1LeveledItem@@UAE@XZ"
         },
         {
           "address": "0x004d1ba0",

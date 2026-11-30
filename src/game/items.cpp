@@ -604,3 +604,58 @@ Weapon::~Weapon() {
     TES3_SetStringSlot(&m_pcIcon, 0);
     if (!GetSharedStrings() && m_pcScript) free(m_pcScript);
 }
+
+class LeveledItem : public PhysicalObject {
+public:
+    LeveledItem();
+    virtual ~LeveledItem();
+    LeveledList* m_pEntries;   // +0x30
+    int m_i34;                 // +0x34
+    int m_i38;                 // +0x38
+    unsigned char m_ucFlags;   // +0x3C
+};
+
+LeveledItem::LeveledItem() {
+    FUN_004ef880(0);
+    m_iObjectType = 0x4956454C;   // LEVI
+    m_pEntries = new LeveledList;
+    FUN_004eed40(1);
+    m_i34 = 0;
+    m_i38 = 0;
+    m_ucFlags = 0;
+}
+
+LeveledItem::~LeveledItem() {
+    if (GetSharedStrings()) {
+        if (m_pEntries->m_uiCount) {
+            for (LeveledList::Node* p = m_pEntries->FUN_0047e710(); p; p = m_pEntries->FUN_0047e720()) {
+                delete p->m_pData;
+                m_pEntries->FUN_0047e610(p);
+            }
+        }
+    } else {
+        void* p = m_pEntries;
+        free(p);
+        m_pEntries = 0;
+    }
+    delete m_pEntries;
+}
+
+class BodyPart : public PhysicalObject {
+public:
+    BodyPart();
+    char* m_pcModel;                // +0x30
+    char* m_pcName;                 // +0x34
+    int m_i38;                      // +0x38
+    NiPointer<NiNode> m_spMesh;     // +0x3C
+};
+
+BodyPart::BodyPart() {
+    m_pcModel = 0;
+    m_pcName = 0;
+    TES3_SetStringSlot(&m_pcModel, 0);
+    TES3_SetStringSlot(&m_pcName, 0);
+    memset(&m_i38, 0, sizeof(m_i38));
+    m_spMesh = 0;
+    m_iObjectType = 0x59444F42;   // BODY
+}
