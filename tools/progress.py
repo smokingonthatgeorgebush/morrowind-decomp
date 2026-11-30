@@ -1,46 +1,146 @@
 #!/usr/bin/env python3
-"""Turn match results into the numbers the website shows.
+"""Compute the numbers the website shows: progress, history and the scoreboard.
 
-  python3 tools/build_and_match.py --image ... --out build/results.json
-  python3 tools/progress.py --results build/results.json
+  python3 tools/progress.py --from-recipe          # CI / website: no game needed
+  python3 tools/progress.py --results build/results.json   # from a local build_and_match run
 
-Writes site/data/progress.json and adds today's point to site/data/history.json.
-Only addresses, sizes and counts are written; never code bytes.
-Without --results it writes the totals with zero matches.
+--from-recipe counts every function listed in build/units.json as matched.
+That holds because only verified functions are added to the recipe
+(find_matches.py writes only matches; build_and_match.py must pass before a
+pull request is merged).
+
+Writes site/data/progress.json, site/data/history.json and
+site/data/scoreboard.json. History and scoreboard come from git: the history
+replays build/units.json commit by commit, and each function is credited to
+the author of the commit that added its line (git blame), plus any
+Co-Authored-By trailers in that commit. Only addresses, sizes and counts are
+written, never code bytes.
 """
 from __future__ import annotations
 
 import argparse
+import json
+import re
+import subprocess
 import sys
 import time
 from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mwtools.project import INDEX_JSON, ROOT, load_json, load_units, parse_addr, save_json  # noqa: E402
+from mwtools.project import INDEX_JSON, ROOT, UNITS_JSON, load_json, load_units, parse_addr, save_json  # noqa: E402
 
 DATA = ROOT / "site" / "data"
+ADDR_LINE = re.compile(r'"address":\s*"(0x[0-9a-fA-F]+)"')
+NOREPLY = re.compile(r"^(?:\d+\+)?([A-Za-z0-9-]+)@users\.noreply\.github\.com$")
+
+
+def git(*args: str) -> str:
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+
+
+def git_available() -> bool:
+    try:
+        git("rev-parse", "--git-dir")
+        return True
+    except (OSError, subprocess.CalledProcessError):
+        return False
+
+
+def person(name: str, email: str) -> dict:
+    m = NOREPLY.match(email or "")
+    login = m.group(1) if m else None
+    return {"name": login or name, "login": login}
+
+
+def scoreboard(index: dict[int, int], matched: set[int]) -> list[dict]:
+    """Credit each matched function to the commit that added its units.json line."""
+    if not git_available():
+        return []
+    try:
+        blame = git("blame", "--line-porcelain", "--", str(UNITS_JSON.relative_to(ROOT)))
+    except subprocess.CalledProcessError:
+        return []
+    commits: dict[str, dict] = {}
+    credit: list[tuple[str, int]] = []
+    sha = None
+    for line in blame.splitlines():
+        if re.match(r"^[0-9a-f]{40} ", line):
+            sha = line.split()[0]
+            commits.setdefault(sha, {})
+        elif line.startswith("author "):
+            commits[sha]["name"] = line[7:]
+        elif line.startswith("author-mail "):
+            commits[sha]["email"] = line[12:].strip("<>")
+        elif line.startswith("\t"):
+            m = ADDR_LINE.search(line)
+            if m and sha and not sha.startswith("0000000"):
+                a = parse_addr(m.group(1))
+                if a in matched:
+                    credit.append((sha, a))
+    board: dict[str, dict] = {}
+    trailers_cache: dict[str, list[str]] = {}
+    for sha, a in credit:
+        c = commits[sha]
+        p = person(c.get("name", "?"), c.get("email", ""))
+        e = board.setdefault(p["name"], {**p, "functions": 0, "bytes": 0, "with": defaultdict(int)})
+        e["functions"] += 1
+        e["bytes"] += index.get(a, 0)
+        if sha not in trailers_cache:
+            out = git("show", "-s", "--format=%(trailers:key=Co-Authored-By,valueonly,separator=%x1f)", sha).strip()
+            trailers_cache[sha] = [re.sub(r"\s*<[^>]*>\s*$", "", t).strip() for t in out.split("\x1f") if t.strip()]
+        for co in trailers_cache[sha]:
+            e["with"][co] += index.get(a, 0)
+    rows = sorted(board.values(), key=lambda e: (-e["bytes"], -e["functions"], e["name"]))
+    for e in rows:
+        e["with"] = [{"name": k, "bytes": v} for k, v in sorted(e["with"].items(), key=lambda kv: -kv[1])]
+    return rows
+
+
+def history_from_git(index: dict[int, int]) -> list[dict]:
+    """Matched functions and bytes after every commit that changed the recipe (last per day)."""
+    if not git_available():
+        return []
+    rel = str(UNITS_JSON.relative_to(ROOT))
+    try:
+        log = git("log", "--reverse", "--format=%H %cs", "--", rel)
+    except subprocess.CalledProcessError:
+        return []
+    per_day: dict[str, dict] = {}
+    for line in log.splitlines():
+        sha, day = line.split()
+        try:
+            data = json.loads(git("show", f"{sha}:{rel}"))
+        except (subprocess.CalledProcessError, json.JSONDecodeError):
+            continue
+        addrs = {parse_addr(f["address"]) for u in data.get("units", []) for f in u.get("functions", [])}
+        addrs &= set(index)
+        per_day[day] = {"date": day, "matched_functions": len(addrs),
+                        "matched_bytes": sum(index[a] for a in addrs)}
+    return list(per_day.values())
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--results", help="JSON written by build_and_match.py --out")
-    ap.add_argument("--no-history", action="store_true", help="do not add a point to history.json")
+    src = ap.add_mutually_exclusive_group()
+    src.add_argument("--from-recipe", action="store_true", help="count every function in units.json as matched")
+    src.add_argument("--results", help="JSON written by build_and_match.py --out")
     args = ap.parse_args()
 
     index_doc = load_json(INDEX_JSON)
     index = {parse_addr(a): n for a, n in index_doc["functions"]}
     sections = {name: (parse_addr(lo), parse_addr(hi)) for name, (lo, hi) in index_doc.get("sections", {}).items()}
+    units = load_units()
+    module_of = {f.address: u.module for u in units for f in u.functions}
+
+    if args.results:
+        matched = {parse_addr(f["address"]) for f in load_json(Path(args.results))["functions"]
+                   if f["status"] == "match"} & set(index)
+    else:
+        matched = set(module_of) & set(index)
 
     def section_of(a: int) -> str:
         return next((n for n, (lo, hi) in sections.items() if lo <= a < hi), "?")
-
-    matched: dict[int, dict] = {}
-    if args.results:
-        for f in load_json(Path(args.results))["functions"]:
-            a = parse_addr(f["address"])
-            if f["status"] == "match" and a in index:
-                matched[a] = f
 
     by_section = defaultdict(lambda: {"functions": 0, "bytes": 0, "matched_functions": 0, "matched_bytes": 0})
     for a, n in index.items():
@@ -51,9 +151,9 @@ def main() -> None:
             s["matched_functions"] += 1
             s["matched_bytes"] += n
     by_module = defaultdict(lambda: {"functions": 0, "bytes": 0})
-    for a, f in matched.items():
-        by_module[f.get("module", "game")]["functions"] += 1
-        by_module[f.get("module", "game")]["bytes"] += index[a]
+    for a in matched:
+        by_module[module_of.get(a, "game")]["functions"] += 1
+        by_module[module_of.get(a, "game")]["bytes"] += index[a]
 
     now = time.gmtime()
     progress = {
@@ -61,26 +161,25 @@ def main() -> None:
         "target": index_doc.get("target", "Morrowind.exe 1.6.1820"),
         "total": {"functions": len(index), "bytes": sum(index.values())},
         "matched": {"functions": len(matched), "bytes": sum(index[a] for a in matched)},
-        "units": len(load_units()),
+        "units": len(units),
         "by_section": [{"section": k, **v} for k, v in sorted(by_section.items())],
         "by_module": [{"module": k, **v} for k, v in sorted(by_module.items(), key=lambda kv: -kv[1]["bytes"])],
     }
     DATA.mkdir(parents=True, exist_ok=True)
     save_json(DATA / "progress.json", progress)
-
-    if not args.no_history:
-        hist_path = DATA / "history.json"
-        history = load_json(hist_path) if hist_path.exists() else []
-        day = time.strftime("%Y-%m-%d", now)
-        history = [h for h in history if h["date"] != day]
-        history.append({"date": day, "matched_bytes": progress["matched"]["bytes"],
-                        "matched_functions": progress["matched"]["functions"]})
-        history.sort(key=lambda h: h["date"])
-        save_json(hist_path, history)
+    history = history_from_git(index)
+    if history:
+        save_json(DATA / "history.json", history)
+    board = scoreboard(index, matched)
+    save_json(DATA / "scoreboard.json", board)
 
     t, m = progress["total"], progress["matched"]
     print(f"{m['functions']}/{t['functions']} functions, {m['bytes']}/{t['bytes']} bytes "
-          f"({100 * m['bytes'] / max(1, t['bytes']):.3f}%)")
+          f"({100 * m['bytes'] / max(1, t['bytes']):.3f}%); {len(history)} history points; "
+          f"{len(board)} contributors")
+    for e in board:
+        print(f"  {e['name']}: {e['functions']} functions, {e['bytes']} bytes"
+              + (f" (with {', '.join(w['name'] for w in e['with'])})" if e["with"] else ""))
 
 
 if __name__ == "__main__":

@@ -94,6 +94,10 @@ pre { background: var(--track); border-radius: 8px; padding: 14px; overflow-x: a
 footer { margin-top: 48px; color: var(--text-secondary); font-size: 13.5px; border-top: 1px solid var(--border); padding-top: 18px; }
 a { color: var(--accent); }
 details { border-bottom: 1px solid var(--border); padding: 10px 0; }
+.who { display: flex; align-items: center; gap: 10px; }
+.who img { width: 28px; height: 28px; border-radius: 50%; background: var(--track); }
+.rank { color: var(--text-secondary); width: 2em; }
+.chip { display: inline-block; font-size: 12.5px; padding: 2px 8px; border-radius: 999px; background: var(--track); margin: 1px 4px 1px 0; white-space: nowrap; }
 summary { cursor: pointer; font-weight: 500; }
 </style>
 </head>
@@ -125,6 +129,16 @@ summary { cursor: pointer; font-weight: 500; }
         <div class="tile"><div class="k">Source units</div><div class="v" id="t-units">-</div></div>
         <div class="tile"><div class="k">Last updated</div><div class="v" id="t-date">-</div></div>
       </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-board">
+    <h2 id="h-board">Scoreboard</h2>
+    <div class="card">
+      <table id="board"><thead><tr><th>#</th><th>Contributor</th><th class="num">Functions</th><th class="num">Bytes</th><th class="num">Share</th><th>Assisted by</th></tr></thead><tbody></tbody></table>
+      <p class="muted" id="board-empty" style="display:none;margin:12px 0 0">No matches yet: be the first.</p>
+      <p class="muted" style="margin:12px 0 0;font-size:13.5px">Verified matches only. Each function is credited to whoever committed its entry in
+        <code>build/units.json</code>; AI assistance comes from <code>Co-Authored-By</code> lines in those commits. Updated on every push.</p>
     </div>
   </section>
 
@@ -206,6 +220,25 @@ async function load() {
     tb.appendChild(tr);
   }
   drawChart(h, p.total.bytes);
+  const board = await fetch("data/scoreboard.json").then(r => r.json()).catch(() => []);
+  drawBoard(board, p.matched.bytes);
+}
+
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]); }
+
+function drawBoard(rows, totalMatched) {
+  const tb = document.querySelector("#board tbody");
+  if (!rows.length) { document.getElementById("board-empty").style.display = "block"; return; }
+  rows.forEach((r, i) => {
+    const tr = document.createElement("tr");
+    const avatar = r.login ? `<img src="https://github.com/${encodeURIComponent(r.login)}.png?size=56" alt="" loading="lazy">` : "";
+    const who = r.login ? `<a href="https://github.com/${encodeURIComponent(r.login)}">${esc(r.name)}</a>` : esc(r.name);
+    const withs = (r.with || []).map(w => `<span class="chip">${esc(w.name)}</span>`).join("");
+    tr.innerHTML = `<td class="rank">${i + 1}</td><td><div class="who">${avatar}${who}</div></td>
+      <td class="num">${fmt(r.functions)}</td><td class="num">${fmt(r.bytes)}</td>
+      <td class="num">${pctText(pct(r.bytes, totalMatched))}</td><td>${withs || '<span class="muted">-</span>'}</td>`;
+    tb.appendChild(tr);
+  });
 }
 
 function drawChart(hist, total) {

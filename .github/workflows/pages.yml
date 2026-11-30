@@ -4,7 +4,7 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "build/**", "tools/progress.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -24,6 +24,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # full history: the scoreboard and chart come from git
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Progress, history and scoreboard from the recipe
+        run: python3 tools/progress.py --from-recipe
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
