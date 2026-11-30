@@ -2,6 +2,7 @@
 #include <windows.h>
 #include <dsound.h>
 #include <stdlib.h>
+#include <string.h>
 #include <mw/common.h>
 
 class NonDynamicData {
@@ -269,11 +270,22 @@ class Class : public BaseObject {
 public:
     const char* LoadDescription();
     void FreeDescription();
+    void SetDescription(const char* pcDescription);
     void FUN_004a8280();
     char m_pad00[0x8C];
     char* m_pcDescription;   // +0x8C
     void* m_pSourceFile;     // +0x90
 };
+
+void Class::SetDescription(const char* pcDescription) {
+    if (m_pcDescription) free(m_pcDescription);
+    m_pcDescription = 0;
+    m_pSourceFile = 0;
+    if (pcDescription && strlen(pcDescription)) {
+        m_pcDescription = (char*)malloc(strlen(pcDescription) + 1);
+        strcpy(m_pcDescription, pcDescription);
+    }
+}
 
 void Class::FreeDescription() {
     if (m_pcDescription && FUN_004eee40() && m_pSourceFile) {

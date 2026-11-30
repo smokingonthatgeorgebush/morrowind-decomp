@@ -967,6 +967,10 @@
           "name": "?LoadDescription@Class@@QAEPBDXZ"
         },
         {
+          "address": "0x004a8200",
+          "name": "?SetDescription@Class@@QAEXPBD@Z"
+        },
+        {
           "address": "0x004a8450",
           "name": "?FreeDescription@Class@@QAEXXZ"
         },
@@ -1023,6 +1027,24 @@
         {
           "address": "0x00582de0",
           "name": "?FindChild@Element@@QAEPAV1@F@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/misc_objects21.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004edb70",
+          "name": "??1MeshHolder@@QAE@XZ"
+        },
+        {
+          "address": "0x0051f580",
+          "name": "??1CrimeEvent@@QAE@XZ"
+        },
+        {
+          "address": "0x00621c60",
+          "name": "?UI_CloseSpellmakingMenu@@YA_NH@Z"
         }
       ]
     },

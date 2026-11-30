@@ -120,6 +120,10 @@ Same logic, different bytes: these source shapes are what the original used.
   `return x != 0;` gives `neg/sbb/neg` or `xor` + `setne`.
 * **Testing one flag bit.** `bool b = (m_uiFlags >> 11) & 1; if (b)` gives
   `shr; test cl,1`; testing `(m_uiFlags & 0x800)` directly gives `test dh,8`.
+  In a function with an exception frame (or when the bool must live long),
+  a bool local gets spilled to the stack; an inline getter such as
+  `bool GetSharedStrings() { return (m_uiFlags >> 3) & 1; }` keeps the
+  `shr; test dl,1` without the spill.
 * **Clearing a small struct.** `memset(&s, 0, sizeof(s))` gives
   `add ecx,offset` followed by stores through ecx.
 * **A search that preloads 0.** `T* pResult = 0; for (...) { if (...) { pResult = p; break; } } return pResult;`
