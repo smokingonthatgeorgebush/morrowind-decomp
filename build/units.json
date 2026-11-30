@@ -885,8 +885,16 @@
           "name": "?SetDisplayCellBorders@DataHandler@@QAEX_N@Z"
         },
         {
+          "address": "0x004cfc40",
+          "name": "?RemoveEntry@LeveledCreature@@QAE_NPAXG@Z"
+        },
+        {
           "address": "0x004cfcc0",
           "name": "?InsertEntry@LeveledCreature@@QAE_NPAXG@Z"
+        },
+        {
+          "address": "0x004d0e60",
+          "name": "?RemoveEntry@LeveledItem@@QAE_NPAXG@Z"
         },
         {
           "address": "0x004d0ee0",
@@ -1043,6 +1051,14 @@
           "name": "??1Activator@@UAE@XZ"
         },
         {
+          "address": "0x004a3c80",
+          "name": "??_GContainer@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004a3ca0",
+          "name": "??1Container@@UAE@XZ"
+        },
+        {
           "address": "0x004edb70",
           "name": "??1MeshHolder@@QAE@XZ"
         },
@@ -1053,6 +1069,16 @@
         {
           "address": "0x00621c60",
           "name": "?UI_CloseSpellmakingMenu@@YA_NH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/misc_objects22.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00496680",
+          "name": "?UnequipAllItems@Actor@@QAEXH@Z"
         }
       ]
     },

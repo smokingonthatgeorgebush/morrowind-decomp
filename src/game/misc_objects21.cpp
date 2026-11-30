@@ -107,3 +107,24 @@ Activator::~Activator() {
     TES3_SetStringSlot(&m_pcName, 0);
     if (!GetSharedStrings() && m_pcScript) free(m_pcScript);
 }
+
+// The base of Container, NPC and Creature (working name; destructor 0x494be0).
+class Actor : public SceneObject {
+public:
+    virtual ~Actor();
+    char m_pad34[0x6C - 0x34];
+};
+
+class Container : public Actor {
+public:
+    virtual ~Container();
+    char* m_pcName;    // +0x6C
+    char* m_pcModel;   // +0x70
+    char* m_pcScript;  // +0x74
+};
+
+Container::~Container() {
+    TES3_SetStringSlot(&m_pcModel, 0);
+    TES3_SetStringSlot(&m_pcName, 0);
+    if (!GetSharedStrings() && m_pcScript) free(m_pcScript);
+}

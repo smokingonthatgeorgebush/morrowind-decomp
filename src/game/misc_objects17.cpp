@@ -100,14 +100,31 @@ public:
     ListNode* FUN_0047e710();   // first
     ListNode* FUN_0047e720();   // next
     void FUN_0047e4d0(LeveledEntry* pEntry, int iIndex);   // insert at
+    void FUN_0047e610(ListNode* pNode);   // remove
 };
 
 class LeveledCreature {
 public:
     bool InsertEntry(void* pCreature, unsigned short usLevel);
+    bool RemoveEntry(void* pCreature, unsigned short usLevel);
     char m_pad00[0x34];
     StlList* m_pEntries;   // +0x34
 };
+
+bool LeveledCreature::RemoveEntry(void* pCreature, unsigned short usLevel) {
+    bool bRemoved = false;
+    bool bAnyLevel = (usLevel == 0xFFFF);
+    for (ListNode* p = m_pEntries->FUN_0047e710(); p; p = m_pEntries->FUN_0047e720()) {
+        LeveledEntry* pEntry = p->m_pData;
+        if ((pEntry->m_usLevel == usLevel || bAnyLevel) && pEntry->m_pObject == pCreature) {
+            delete pEntry;
+            m_pEntries->FUN_0047e610(p);
+            bRemoved = true;
+        }
+        if (pEntry->m_usLevel > usLevel && !bAnyLevel) break;
+    }
+    return bRemoved;
+}
 
 bool LeveledCreature::InsertEntry(void* pCreature, unsigned short usLevel) {
     int iIndex = 0;
@@ -127,9 +144,25 @@ bool LeveledCreature::InsertEntry(void* pCreature, unsigned short usLevel) {
 class LeveledItem {
 public:
     bool InsertEntry(void* pItem, unsigned short usLevel);
+    bool RemoveEntry(void* pItem, unsigned short usLevel);
     char m_pad00[0x30];
     StlList* m_pEntries;   // +0x30
 };
+
+bool LeveledItem::RemoveEntry(void* pItem, unsigned short usLevel) {
+    bool bRemoved = false;
+    bool bAnyLevel = (usLevel == 0xFFFF);
+    for (ListNode* p = m_pEntries->FUN_0047e710(); p; p = m_pEntries->FUN_0047e720()) {
+        LeveledEntry* pEntry = p->m_pData;
+        if ((pEntry->m_usLevel == usLevel || bAnyLevel) && pEntry->m_pObject == pItem) {
+            delete pEntry;
+            m_pEntries->FUN_0047e610(p);
+            bRemoved = true;
+        }
+        if (pEntry->m_usLevel > usLevel && !bAnyLevel) break;
+    }
+    return bRemoved;
+}
 
 bool LeveledItem::InsertEntry(void* pItem, unsigned short usLevel) {
     int iIndex = 0;
