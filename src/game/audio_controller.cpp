@@ -6,6 +6,7 @@
 #include <control.h>
 #include <uuids.h>
 #include <io.h>
+#include <math.h>
 #include <mw/common.h>
 #include <stdlib.h>
 #include <string.h>
@@ -45,8 +46,16 @@ extern WorldController* g_pWorldController;
 
 static DWORD s_dwSoundBufferPosition;   // last position set by SetSoundBufferCurrentPosition
 
-struct NiPoint3 {
+// NetImmerse's NiPoint3 (only what this file needs).
+class NiPoint3 {
+public:
     float x, y, z;
+    NiPoint3& operator=(const NiPoint3& kPt) {
+        x = kPt.x;
+        y = kPt.y;
+        z = kPt.z;
+        return *this;
+    }
 };
 
 // A loaded sound: its DirectSound buffer, optional 3D interface and data.
@@ -89,6 +98,7 @@ public:
     void SetListenerDopplerFactor(float fFactor);
     void SetListenerRolloffFactor(float fFactor);
     void SetListenerVelocity(const NiPoint3& kVelocity);
+    void SetListenerPosition(const NiPoint3& kPosition);
     void CommitDeferredSettings();
     unsigned char GetUnknown18();
     void SetUnknown18(unsigned char ucValue);
@@ -125,7 +135,13 @@ public:
     long m_lMusicVolumeBefore;            // +0x29C: restored when the music stops
     IGraphBuilder* m_pMusicGraph;         // +0x2A0: DirectShow graph playing the music
     IBasicAudio* m_pMusicAudio;           // +0x2A4
-    char m_pad2A8[0x2D8 - 0x2A8];
+    unsigned char m_ucUnknown2A8;         // +0x2A8
+    char m_pad2A9[3];
+    NiPoint3 m_kListenerPosition;         // +0x2AC
+    NiPoint3 m_kListenerFront;            // +0x2B8
+    NiPoint3 m_kListenerTop;              // +0x2C4
+    float m_fListenerAngle;               // +0x2D0: radians, from m_kListenerTop.x/z
+    float m_fUnknown2D4;                  // +0x2D4
 };
 MW_ASSERT_SIZE(AudioController, 0x2D8);
 
@@ -334,6 +350,38 @@ void AudioController::SetListenerVelocity(const NiPoint3& kVelocity) {
     if (m_bUnknown001) {
         // Morrowind is Z-up, DirectSound is Y-up
         m_pListener->SetVelocity(kVelocity.x, kVelocity.z, kVelocity.y, DS3D_DEFERRED);
+        m_bListenerDirty = true;
+    }
+}
+
+void AudioController::SetListenerPosition(const NiPoint3& kPosition) {
+    if (m_bUnknown001) {
+        m_kListenerPosition.x = kPosition.x;
+        m_kListenerPosition.y = kPosition.y;
+        m_kListenerPosition.z = kPosition.z;
+        m_fListenerAngle = 0.0f;
+        if (m_kListenerTop.x < 0.0f && m_kListenerTop.z < 0.0f) {
+            m_kListenerTop.x *= -1.0f;
+            m_kListenerTop.z *= -1.0f;
+            if (m_kListenerTop.z != 0.0f) {
+                float fAngle = atan(m_kListenerTop.x / m_kListenerTop.z);
+                m_fListenerAngle = fAngle;
+            }
+            m_fListenerAngle = 3.1415f - m_fListenerAngle;
+        } else if (m_kListenerTop.x < 0.0f && m_kListenerTop.z > 0.0f) {
+            m_kListenerTop.x *= -1.0f;
+            m_fListenerAngle = atan(m_kListenerTop.x / m_kListenerTop.z);
+        } else if (m_kListenerTop.x > 0.0f && m_kListenerTop.z > 0.0f) {
+            float fAngle = atan(m_kListenerTop.x / m_kListenerTop.z);
+            m_fListenerAngle = 6.28f - fAngle;
+        } else if (m_kListenerTop.x > 0.0f && m_kListenerTop.z < 0.0f) {
+            m_kListenerTop.z *= -1.0f;
+            if (m_kListenerTop.z != 0.0f) {
+                float fAngle = atan(m_kListenerTop.x / m_kListenerTop.z);
+                m_fListenerAngle = fAngle;
+            }
+            m_fListenerAngle += 3.14f;
+        }
         m_bListenerDirty = true;
     }
 }
