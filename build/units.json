@@ -669,8 +669,16 @@
           "name": "?LoadDescription@Race@@QAEPBDXZ"
         },
         {
+          "address": "0x004a7c90",
+          "name": "?FreeDescription@Race@@QAEXXZ"
+        },
+        {
           "address": "0x004a81d0",
           "name": "?LoadDescription@Class@@QAEPBDXZ"
+        },
+        {
+          "address": "0x004a8450",
+          "name": "?FreeDescription@Class@@QAEXXZ"
         },
         {
           "address": "0x004a8990",
@@ -807,8 +815,16 @@
           "name": "?TestActionFlag@Reference@@QAE_NI@Z"
         },
         {
+          "address": "0x004e55a0",
+          "name": "?SetActionFlag@Reference@@QAEXI@Z"
+        },
+        {
           "address": "0x004e55e0",
           "name": "?ClearActionFlag@Reference@@QAEXI@Z"
+        },
+        {
+          "address": "0x004e5610",
+          "name": "?SetActionReference@Reference@@QAEXPAX@Z"
         },
         {
           "address": "0x004efee0",
@@ -883,6 +899,40 @@
         {
           "address": "0x00633e80",
           "name": "?FindTile@InventoryData@@QAEPAVInventoryTile@@PAX@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/misc_objects7.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0047b3b0",
+          "name": "?TES3_Rand@@YAHI@Z"
+        },
+        {
+          "address": "0x004aa910",
+          "name": "?GetLeastProficientSchool@Spell@@QAEHPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x004c2720",
+          "name": "?GetBaseAnimationFile@NonDynamicData@@QAEPBDHH@Z"
+        },
+        {
+          "address": "0x00521630",
+          "name": "?GetCell@MobileActor@@QAEPAVCell@@XZ"
+        },
+        {
+          "address": "0x005567d0",
+          "name": "?IsAttackingOrCasting@MobileActor@@QAEHXZ"
+        },
+        {
+          "address": "0x0055dbd0",
+          "name": "?Clear@KillCounter@@QAEXXZ"
+        },
+        {
+          "address": "0x005bfea0",
+          "name": "?UI_GetServiceActor@@YAPAXXZ"
         }
       ]
     },

@@ -173,6 +173,8 @@ public:
     ActionAttachment* FUN_004e5480();   // add an action attachment
     void ClearActionFlag(unsigned int uiFlag);
     bool TestActionFlag(unsigned int uiFlag);
+    void SetActionFlag(unsigned int uiFlag);
+    void SetActionReference(void* pReference);
     char m_pad00[0x44];
     Attachment* m_pAttachments;   // +0x44
 };
@@ -181,6 +183,18 @@ void Reference::ClearActionFlag(unsigned int uiFlag) {
     ActionAttachment* p = (ActionAttachment*)GetAttachment(9);
     if (!p) p = FUN_004e5480();
     p->m_uiFlags &= ~uiFlag;
+}
+
+void Reference::SetActionFlag(unsigned int uiFlag) {
+    ActionAttachment* p = (ActionAttachment*)GetAttachment(9);
+    if (!p) p = FUN_004e5480();
+    p->m_uiFlags |= uiFlag;
+}
+
+void Reference::SetActionReference(void* pReference) {
+    ActionAttachment* p = (ActionAttachment*)GetAttachment(9);
+    if (!p) p = FUN_004e5480();
+    p->m_pReference = pReference;
 }
 
 bool Reference::TestActionFlag(unsigned int uiFlag) {

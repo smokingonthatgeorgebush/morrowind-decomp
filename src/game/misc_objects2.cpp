@@ -201,26 +201,44 @@ const char* Skill::LoadDescription() {
     return m_pcDescription;
 }
 
-class Race {
+class Race : public BaseObject {
 public:
     const char* LoadDescription();
+    void FreeDescription();
     void FUN_004a7ac0();
     char m_pad00[0xE0];
-    const char* m_pcDescription;   // +0xE0
+    char* m_pcDescription;   // +0xE0
+    void* m_pSourceFile;     // +0xE4
 };
+
+void Race::FreeDescription() {
+    if (m_pcDescription && FUN_004eee40() && m_pSourceFile) {
+        free(m_pcDescription);
+        m_pcDescription = 0;
+    }
+}
 
 const char* Race::LoadDescription() {
     if (!g_pDataHandler->m_pNonDynamicData->m_bDescriptionsLoaded) FUN_004a7ac0();
     return m_pcDescription;
 }
 
-class Class {
+class Class : public BaseObject {
 public:
     const char* LoadDescription();
+    void FreeDescription();
     void FUN_004a8280();
     char m_pad00[0x8C];
-    const char* m_pcDescription;   // +0x8C
+    char* m_pcDescription;   // +0x8C
+    void* m_pSourceFile;     // +0x90
 };
+
+void Class::FreeDescription() {
+    if (m_pcDescription && FUN_004eee40() && m_pSourceFile) {
+        free(m_pcDescription);
+        m_pcDescription = 0;
+    }
+}
 
 const char* Class::LoadDescription() {
     if (!g_pDataHandler->m_pNonDynamicData->m_bDescriptionsLoaded) FUN_004a8280();
