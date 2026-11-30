@@ -2262,6 +2262,312 @@
       ]
     },
     {
+      "source": "src/ni/ni_getrtti.cpp",
+      "module": "netimmerse",
+      "functions": [
+        {
+          "address": "0x004059b0",
+          "name": "?GetRTTI@NiProperty@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x00405ad0",
+          "name": "?GetRTTI@NiZBufferProperty@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x00405b10",
+          "name": "?GetRTTI@NiVertexColorProperty@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x00408b00",
+          "name": "?GetRTTI@NiAlphaProperty@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x004195f0",
+          "name": "?GetRTTI@NiFogProperty@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x00419630",
+          "name": "?GetRTTI@NiWireframeProperty@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x00429b50",
+          "name": "?GetRTTI@NiAlphaAccumulator@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x0042db90",
+          "name": "?GetRTTI@MasterPropertyAccumulator@OffscreenSceneGraph@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x0042dbd0",
+          "name": "?GetRTTI@NiAccumulator@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x00433b90",
+          "name": "?GetRTTI@NiDitherProperty@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x004394b0",
+          "name": "?GetRTTI@NiStencilProperty@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x00449760",
+          "name": "?GetRTTI@NiBillboardNode@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x00476920",
+          "name": "?GetRTTI@BSMirroredNode@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x004d3b30",
+          "name": "?GetRTTI@NiPointLight@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x004f1b30",
+          "name": "?GetRTTI@TES3ObjectExtraData@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x00589630",
+          "name": "?GetRTTI@BrickNiExtraData@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006a5fd0",
+          "name": "?GetRTTI@NiCollisionSwitch@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006a9c50",
+          "name": "?GetRTTI@NiDX8Renderer@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006bedf0",
+          "name": "?GetRTTI@NiObject@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006c6000",
+          "name": "?GetRTTI@NiExtraData@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006c7f60",
+          "name": "?GetRTTI@NiSkinPartition@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006cafe0",
+          "name": "?GetRTTI@NiNode@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006cc150",
+          "name": "?GetRTTI@NiScreenPolygon@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006ced90",
+          "name": "?GetRTTI@NiCamera@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006cf6a0",
+          "name": "?GetRTTI@NiClusterAccumulator@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006d0980",
+          "name": "?GetRTTI@NiAmbientLight@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006d1160",
+          "name": "?GetRTTI@NiSkinData@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006d1e40",
+          "name": "?GetRTTI@NiSkinInstance@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006d26b0",
+          "name": "?GetRTTI@NiParticlesData@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006d2fb0",
+          "name": "?GetRTTI@NiParticles@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006d34d0",
+          "name": "?GetRTTI@NiAutoNormalParticlesData@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006d3b90",
+          "name": "?GetRTTI@NiAutoNormalParticles@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006d4d10",
+          "name": "?GetRTTI@NiPalette@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006d59d0",
+          "name": "?GetRTTI@NiPixelData@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006d5ff0",
+          "name": "?GetRTTI@NiBltSource@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006d6d00",
+          "name": "?GetRTTI@NiBSPNode@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006d78b0",
+          "name": "?GetRTTI@NiDirectionalLight@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006d8f80",
+          "name": "?GetRTTI@NiSwitchNode@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006d96c0",
+          "name": "?GetRTTI@NiFltAnimationNode@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006da720",
+          "name": "?GetRTTI@NiLinesData@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006dad70",
+          "name": "?GetRTTI@NiLines@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006daf00",
+          "name": "?GetRTTI@NiLODNode@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006db8b0",
+          "name": "?GetRTTI@NiMaterialProperty@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006dc480",
+          "name": "?GetRTTI@NiTexture@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006dc550",
+          "name": "?GetRTTI@NiRenderedTexture@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006dcca0",
+          "name": "?GetRTTI@NiRendererSpecificProperty@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006dd360",
+          "name": "?GetRTTI@NiRotatingParticlesData@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006dd990",
+          "name": "?GetRTTI@NiRotatingParticles@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006ddfb0",
+          "name": "?GetRTTI@NiShadeProperty@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006de6d0",
+          "name": "?GetRTTI@NiSortAdjustNode@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006df450",
+          "name": "?GetRTTI@NiSourceTexture@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006dfb50",
+          "name": "?GetRTTI@NiSpecularProperty@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006e02a0",
+          "name": "?GetRTTI@NiSpotLight@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006e14e0",
+          "name": "?GetRTTI@NiStringExtraData@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006e3450",
+          "name": "?GetRTTI@NiTexturingProperty@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006e4620",
+          "name": "?GetRTTI@NiTextureEffect@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006e4d50",
+          "name": "?GetRTTI@NiTriShapeData@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006e5970",
+          "name": "?GetRTTI@NiTriShape@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006e5f00",
+          "name": "?GetRTTI@NiTriShapeDynamicData@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006e5ff0",
+          "name": "?GetRTTI@NiTriStripsData@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006e6160",
+          "name": "?GetRTTI@NiTriStrips@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006e6e60",
+          "name": "?GetRTTI@NiVertWeightsExtraData@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006ea9b0",
+          "name": "?GetRTTI@NiObjectNET@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006eef30",
+          "name": "?GetRTTI@NiBSAnimationManager@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006efe10",
+          "name": "?GetRTTI@NiGeometryData@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006f1a70",
+          "name": "?GetRTTI@NiTriBasedGeom@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006f24e0",
+          "name": "?GetRTTI@NiBSAnimationNode@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006f3c20",
+          "name": "?GetRTTI@NiDynamicEffect@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006f4c90",
+          "name": "?GetRTTI@NiGeometry@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006f5630",
+          "name": "?GetRTTI@NiRenderer@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006f9f40",
+          "name": "?GetRTTI@NiLight@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006fb220",
+          "name": "?GetRTTI@NiBSParticleNode@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006fcf80",
+          "name": "?GetRTTI@NiTimeController@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x006ff3f0",
+          "name": "?GetRTTI@NiTriBasedGeomData@@UBEPBVNiRTTI@@XZ"
+        },
+        {
+          "address": "0x007124e0",
+          "name": "?GetRTTI@NiAVObject@@UBEPBVNiRTTI@@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/tu/tu_00404be0.cpp",
       "module": "game",
       "functions": [
