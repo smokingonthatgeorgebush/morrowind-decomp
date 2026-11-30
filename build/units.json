@@ -15,6 +15,326 @@
   },
   "units": [
     {
+      "source": "src/game/audio_controller.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00401da0",
+          "name": "?IsDirectSoundAvailable@AudioController@@QAE_NXZ"
+        },
+        {
+          "address": "0x004027d0",
+          "name": "?GetUnknown294@AudioController@@QAEMXZ"
+        },
+        {
+          "address": "0x004027e0",
+          "name": "?ReleaseSoundBuffer@AudioController@@QAEXPAUSoundBuffer@@@Z"
+        },
+        {
+          "address": "0x00402980",
+          "name": "?StopSoundBuffer@AudioController@@QAEXPAUSoundBuffer@@@Z"
+        },
+        {
+          "address": "0x00402e90",
+          "name": "?GetSoundBufferStatus@AudioController@@QAEKPAUSoundBuffer@@@Z"
+        },
+        {
+          "address": "0x00402eb0",
+          "name": "?Unknown402eb0@AudioController@@QAEXH@Z"
+        },
+        {
+          "address": "0x00402f40",
+          "name": "?SetListenerDistanceFactor@AudioController@@QAEXM@Z"
+        },
+        {
+          "address": "0x00402f60",
+          "name": "?SetListenerDopplerFactor@AudioController@@QAEXM@Z"
+        },
+        {
+          "address": "0x00402f80",
+          "name": "?SetListenerRolloffFactor@AudioController@@QAEXM@Z"
+        },
+        {
+          "address": "0x00403220",
+          "name": "?SetListenerVelocity@AudioController@@QAEXABUNiPoint3@@@Z"
+        },
+        {
+          "address": "0x00403250",
+          "name": "?CommitDeferredSettings@AudioController@@QAEXXZ"
+        },
+        {
+          "address": "0x00403c70",
+          "name": "?GetUnknown18@AudioController@@QAEEXZ"
+        },
+        {
+          "address": "0x00403c80",
+          "name": "?SetUnknown18@AudioController@@QAEXE@Z"
+        },
+        {
+          "address": "0x00403c90",
+          "name": "_$E2"
+        },
+        {
+          "address": "0x00403cb0",
+          "name": "_$E5"
+        },
+        {
+          "address": "0x00403cd0",
+          "name": "_$E8"
+        },
+        {
+          "address": "0x00403cf0",
+          "name": "_$E11"
+        },
+        {
+          "address": "0x00403d10",
+          "name": "_$E14"
+        },
+        {
+          "address": "0x00403d30",
+          "name": "_$E17"
+        },
+        {
+          "address": "0x00403d50",
+          "name": "_$E20"
+        },
+        {
+          "address": "0x00403d70",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00403d90",
+          "name": "_$E26"
+        },
+        {
+          "address": "0x00403db0",
+          "name": "_$E29"
+        },
+        {
+          "address": "0x00403dd0",
+          "name": "_$E32"
+        },
+        {
+          "address": "0x00403df0",
+          "name": "_$E35"
+        },
+        {
+          "address": "0x00403e10",
+          "name": "_$E38"
+        },
+        {
+          "address": "0x00403e30",
+          "name": "_$E41"
+        },
+        {
+          "address": "0x00403e50",
+          "name": "_$E44"
+        },
+        {
+          "address": "0x00403e70",
+          "name": "_$E47"
+        },
+        {
+          "address": "0x00403e90",
+          "name": "_$E50"
+        },
+        {
+          "address": "0x00403eb0",
+          "name": "_$E53"
+        },
+        {
+          "address": "0x00403ed0",
+          "name": "_$E56"
+        },
+        {
+          "address": "0x00403ef0",
+          "name": "_$E59"
+        },
+        {
+          "address": "0x00403f10",
+          "name": "_$E62"
+        },
+        {
+          "address": "0x00403f30",
+          "name": "_$E65"
+        },
+        {
+          "address": "0x00403f50",
+          "name": "_$E68"
+        },
+        {
+          "address": "0x00403f70",
+          "name": "_$E71"
+        },
+        {
+          "address": "0x00403f90",
+          "name": "_$E74"
+        },
+        {
+          "address": "0x00403fb0",
+          "name": "_$E77"
+        },
+        {
+          "address": "0x00403fd0",
+          "name": "_$E80"
+        },
+        {
+          "address": "0x00403ff0",
+          "name": "_$E83"
+        },
+        {
+          "address": "0x00404010",
+          "name": "_$E86"
+        },
+        {
+          "address": "0x00404030",
+          "name": "_$E89"
+        },
+        {
+          "address": "0x00404050",
+          "name": "_$E92"
+        },
+        {
+          "address": "0x00404070",
+          "name": "_$E95"
+        },
+        {
+          "address": "0x00404090",
+          "name": "_$E98"
+        },
+        {
+          "address": "0x004040b0",
+          "name": "_$E101"
+        },
+        {
+          "address": "0x004040d0",
+          "name": "_$E104"
+        },
+        {
+          "address": "0x004040f0",
+          "name": "_$E107"
+        },
+        {
+          "address": "0x00404110",
+          "name": "_$E110"
+        },
+        {
+          "address": "0x00404130",
+          "name": "_$E113"
+        },
+        {
+          "address": "0x00404150",
+          "name": "_$E116"
+        },
+        {
+          "address": "0x00404170",
+          "name": "_$E119"
+        },
+        {
+          "address": "0x00404190",
+          "name": "_$E122"
+        },
+        {
+          "address": "0x004041b0",
+          "name": "_$E125"
+        },
+        {
+          "address": "0x004041d0",
+          "name": "_$E128"
+        },
+        {
+          "address": "0x004041f0",
+          "name": "_$E131"
+        },
+        {
+          "address": "0x00404210",
+          "name": "_$E134"
+        },
+        {
+          "address": "0x00404230",
+          "name": "_$E137"
+        },
+        {
+          "address": "0x00404250",
+          "name": "_$E140"
+        },
+        {
+          "address": "0x00404270",
+          "name": "_$E143"
+        },
+        {
+          "address": "0x00404290",
+          "name": "_$E146"
+        },
+        {
+          "address": "0x004042b0",
+          "name": "_$E149"
+        },
+        {
+          "address": "0x004042d0",
+          "name": "_$E152"
+        },
+        {
+          "address": "0x004042f0",
+          "name": "_$E155"
+        }
+      ],
+      "data": {
+        "_s_iNiTriStripsDataLoader": "0x007c5e9c",
+        "_s_iNiSkinDataLoader": "0x007c5ea0",
+        "_s_iNiSpotLightLoader": "0x007c5ea4",
+        "_s_iNiRenderedTextureLoader": "0x007c5ea8",
+        "_s_iNiCameraLoader": "0x007c5eac",
+        "_s_iNiTriStripsLoader": "0x007c5eb0",
+        "_s_iNiPaletteLoader": "0x007c5eb4",
+        "_s_iNiSwitchNodeLoader": "0x007c5ec0",
+        "_s_iNiSourceTextureLoader": "0x007c5ec4",
+        "_s_iNiSkinPartitionLoader": "0x007c5ec8",
+        "_s_iNiParticlesDataLoader": "0x007c5ecc",
+        "_s_iNiShadePropertyLoader": "0x007c5ed0",
+        "_s_iNiVertWeightsExtraDataLoader": "0x007c5ed4",
+        "_s_iNiZBufferPropertyLoader": "0x007c5ed8",
+        "_s_iNiAlphaPropertyLoader": "0x007c5edc",
+        "_s_iNiPixelDataLoader": "0x007c5ee0",
+        "_s_iNiPointLightLoader": "0x007c5ee4",
+        "_s_iNiBSPNodeLoader": "0x007c5ee8",
+        "_s_iNiStencilPropertyLoader": "0x007c5ef0",
+        "_s_iNiTexturingPropertyLoader": "0x007c5ef4",
+        "_s_iNiSortAdjustNodeLoader": "0x007c5ef8",
+        "_s_iNiBltSourceLoader": "0x007c5f00",
+        "_s_iNiCollisionSwitchLoader": "0x007c5f08",
+        "_s_iNiMaterialPropertyLoader": "0x007c5f10",
+        "_s_iNiAutoNormalParticlesDataLoader": "0x007c5f14",
+        "_s_iNiRotatingParticlesDataLoader": "0x007c5f18",
+        "_s_iNiRendererSpecificPropertyLoader": "0x007c5f1c",
+        "_s_iNiAmbientLightLoader": "0x007c5f24",
+        "_s_iNiStringExtraDataLoader": "0x007c5f28",
+        "_s_iNiDirectionalLightLoader": "0x007c5f2c",
+        "_s_iNiAutoNormalParticlesLoader": "0x007c5f30",
+        "_s_iNiDitherPropertyLoader": "0x007c5f3c",
+        "_s_iNiSkinInstanceLoader": "0x007c5f40",
+        "_s_iNiFogPropertyLoader": "0x007c5f44",
+        "_s_iNiClusterAccumulatorLoader": "0x007c5f48",
+        "_s_iNiLODNodeLoader": "0x007c5f50",
+        "_s_iNiLinesLoader": "0x007c5f54",
+        "_s_iNiWireframePropertyLoader": "0x007c5f58",
+        "_s_iNiFltAnimationNodeLoader": "0x007c5f5c",
+        "_s_iNiTextureEffectLoader": "0x007c5f60",
+        "_s_iNiScreenPolygonLoader": "0x007c5f64",
+        "_s_iNiParticlesLoader": "0x007c5f68",
+        "_s_iNiVertexColorPropertyLoader": "0x007c5f6c",
+        "_s_iNiRotatingParticlesLoader": "0x007c5f70",
+        "_s_iNiNodeLoader": "0x007c5f74",
+        "_s_iNiBillboardNodeLoader": "0x007c5f78",
+        "_s_iNiSpecularPropertyLoader": "0x007c5f7c",
+        "_s_iNiTriShapeDataLoader": "0x007c5f80",
+        "_s_iNiTriShapeDynamicDataLoader": "0x007c5f84",
+        "_s_iNiLinesDataLoader": "0x007c5f88",
+        "_s_iNiAlphaAccumulatorLoader": "0x007c5f8c",
+        "_s_iNiTriShapeLoader": "0x007c5f90"
+      }
+    },
+    {
       "source": "src/game/ni_register_loaders_00401340.cpp",
       "module": "game",
       "functions": [
@@ -430,274 +750,6 @@
       ],
       "data": {
         "_s_iNiExtraDataLoader": "0x007c5efc"
-      }
-    },
-    {
-      "source": "src/tu/tu_00403c90.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x00403c90",
-          "name": "_$E2"
-        },
-        {
-          "address": "0x00403cb0",
-          "name": "_$E5"
-        },
-        {
-          "address": "0x00403cd0",
-          "name": "_$E8"
-        },
-        {
-          "address": "0x00403cf0",
-          "name": "_$E11"
-        },
-        {
-          "address": "0x00403d10",
-          "name": "_$E14"
-        },
-        {
-          "address": "0x00403d30",
-          "name": "_$E17"
-        },
-        {
-          "address": "0x00403d50",
-          "name": "_$E20"
-        },
-        {
-          "address": "0x00403d70",
-          "name": "_$E23"
-        },
-        {
-          "address": "0x00403d90",
-          "name": "_$E26"
-        },
-        {
-          "address": "0x00403db0",
-          "name": "_$E29"
-        },
-        {
-          "address": "0x00403dd0",
-          "name": "_$E32"
-        },
-        {
-          "address": "0x00403df0",
-          "name": "_$E35"
-        },
-        {
-          "address": "0x00403e10",
-          "name": "_$E38"
-        },
-        {
-          "address": "0x00403e30",
-          "name": "_$E41"
-        },
-        {
-          "address": "0x00403e50",
-          "name": "_$E44"
-        },
-        {
-          "address": "0x00403e70",
-          "name": "_$E47"
-        },
-        {
-          "address": "0x00403e90",
-          "name": "_$E50"
-        },
-        {
-          "address": "0x00403eb0",
-          "name": "_$E53"
-        },
-        {
-          "address": "0x00403ed0",
-          "name": "_$E56"
-        },
-        {
-          "address": "0x00403ef0",
-          "name": "_$E59"
-        },
-        {
-          "address": "0x00403f10",
-          "name": "_$E62"
-        },
-        {
-          "address": "0x00403f30",
-          "name": "_$E65"
-        },
-        {
-          "address": "0x00403f50",
-          "name": "_$E68"
-        },
-        {
-          "address": "0x00403f70",
-          "name": "_$E71"
-        },
-        {
-          "address": "0x00403f90",
-          "name": "_$E74"
-        },
-        {
-          "address": "0x00403fb0",
-          "name": "_$E77"
-        },
-        {
-          "address": "0x00403fd0",
-          "name": "_$E80"
-        },
-        {
-          "address": "0x00403ff0",
-          "name": "_$E83"
-        },
-        {
-          "address": "0x00404010",
-          "name": "_$E86"
-        },
-        {
-          "address": "0x00404030",
-          "name": "_$E89"
-        },
-        {
-          "address": "0x00404050",
-          "name": "_$E92"
-        },
-        {
-          "address": "0x00404070",
-          "name": "_$E95"
-        },
-        {
-          "address": "0x00404090",
-          "name": "_$E98"
-        },
-        {
-          "address": "0x004040b0",
-          "name": "_$E101"
-        },
-        {
-          "address": "0x004040d0",
-          "name": "_$E104"
-        },
-        {
-          "address": "0x004040f0",
-          "name": "_$E107"
-        },
-        {
-          "address": "0x00404110",
-          "name": "_$E110"
-        },
-        {
-          "address": "0x00404130",
-          "name": "_$E113"
-        },
-        {
-          "address": "0x00404150",
-          "name": "_$E116"
-        },
-        {
-          "address": "0x00404170",
-          "name": "_$E119"
-        },
-        {
-          "address": "0x00404190",
-          "name": "_$E122"
-        },
-        {
-          "address": "0x004041b0",
-          "name": "_$E125"
-        },
-        {
-          "address": "0x004041d0",
-          "name": "_$E128"
-        },
-        {
-          "address": "0x004041f0",
-          "name": "_$E131"
-        },
-        {
-          "address": "0x00404210",
-          "name": "_$E134"
-        },
-        {
-          "address": "0x00404230",
-          "name": "_$E137"
-        },
-        {
-          "address": "0x00404250",
-          "name": "_$E140"
-        },
-        {
-          "address": "0x00404270",
-          "name": "_$E143"
-        },
-        {
-          "address": "0x00404290",
-          "name": "_$E146"
-        },
-        {
-          "address": "0x004042b0",
-          "name": "_$E149"
-        },
-        {
-          "address": "0x004042d0",
-          "name": "_$E152"
-        },
-        {
-          "address": "0x004042f0",
-          "name": "_$E155"
-        }
-      ],
-      "data": {
-        "_s_iNiTriStripsDataLoader": "0x007c5e9c",
-        "_s_iNiSkinDataLoader": "0x007c5ea0",
-        "_s_iNiSpotLightLoader": "0x007c5ea4",
-        "_s_iNiRenderedTextureLoader": "0x007c5ea8",
-        "_s_iNiCameraLoader": "0x007c5eac",
-        "_s_iNiTriStripsLoader": "0x007c5eb0",
-        "_s_iNiPaletteLoader": "0x007c5eb4",
-        "_s_iNiSwitchNodeLoader": "0x007c5ec0",
-        "_s_iNiSourceTextureLoader": "0x007c5ec4",
-        "_s_iNiSkinPartitionLoader": "0x007c5ec8",
-        "_s_iNiParticlesDataLoader": "0x007c5ecc",
-        "_s_iNiShadePropertyLoader": "0x007c5ed0",
-        "_s_iNiVertWeightsExtraDataLoader": "0x007c5ed4",
-        "_s_iNiZBufferPropertyLoader": "0x007c5ed8",
-        "_s_iNiAlphaPropertyLoader": "0x007c5edc",
-        "_s_iNiPixelDataLoader": "0x007c5ee0",
-        "_s_iNiPointLightLoader": "0x007c5ee4",
-        "_s_iNiBSPNodeLoader": "0x007c5ee8",
-        "_s_iNiStencilPropertyLoader": "0x007c5ef0",
-        "_s_iNiTexturingPropertyLoader": "0x007c5ef4",
-        "_s_iNiSortAdjustNodeLoader": "0x007c5ef8",
-        "_s_iNiBltSourceLoader": "0x007c5f00",
-        "_s_iNiCollisionSwitchLoader": "0x007c5f08",
-        "_s_iNiMaterialPropertyLoader": "0x007c5f10",
-        "_s_iNiAutoNormalParticlesDataLoader": "0x007c5f14",
-        "_s_iNiRotatingParticlesDataLoader": "0x007c5f18",
-        "_s_iNiRendererSpecificPropertyLoader": "0x007c5f1c",
-        "_s_iNiAmbientLightLoader": "0x007c5f24",
-        "_s_iNiStringExtraDataLoader": "0x007c5f28",
-        "_s_iNiDirectionalLightLoader": "0x007c5f2c",
-        "_s_iNiAutoNormalParticlesLoader": "0x007c5f30",
-        "_s_iNiDitherPropertyLoader": "0x007c5f3c",
-        "_s_iNiSkinInstanceLoader": "0x007c5f40",
-        "_s_iNiFogPropertyLoader": "0x007c5f44",
-        "_s_iNiClusterAccumulatorLoader": "0x007c5f48",
-        "_s_iNiLODNodeLoader": "0x007c5f50",
-        "_s_iNiLinesLoader": "0x007c5f54",
-        "_s_iNiWireframePropertyLoader": "0x007c5f58",
-        "_s_iNiFltAnimationNodeLoader": "0x007c5f5c",
-        "_s_iNiTextureEffectLoader": "0x007c5f60",
-        "_s_iNiScreenPolygonLoader": "0x007c5f64",
-        "_s_iNiParticlesLoader": "0x007c5f68",
-        "_s_iNiVertexColorPropertyLoader": "0x007c5f6c",
-        "_s_iNiRotatingParticlesLoader": "0x007c5f70",
-        "_s_iNiNodeLoader": "0x007c5f74",
-        "_s_iNiBillboardNodeLoader": "0x007c5f78",
-        "_s_iNiSpecularPropertyLoader": "0x007c5f7c",
-        "_s_iNiTriShapeDataLoader": "0x007c5f80",
-        "_s_iNiTriShapeDynamicDataLoader": "0x007c5f84",
-        "_s_iNiLinesDataLoader": "0x007c5f88",
-        "_s_iNiAlphaAccumulatorLoader": "0x007c5f8c",
-        "_s_iNiTriShapeLoader": "0x007c5f90"
       }
     },
     {

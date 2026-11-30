@@ -2,12 +2,12 @@
   {
     "name": "ntgata1-dotcom",
     "login": "ntgata1-dotcom",
-    "functions": 81,
-    "bytes": 2203,
+    "functions": 14831,
+    "bytes": 337037,
     "with": [
       {
         "name": "Claude Opus 5.5",
-        "bytes": 2203
+        "bytes": 337037
       }
     ]
   }

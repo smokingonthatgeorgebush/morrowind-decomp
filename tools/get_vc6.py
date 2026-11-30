@@ -25,6 +25,7 @@ import argparse
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -46,15 +47,59 @@ def run_7z(archive: Path, out: Path) -> None:
         raise SystemExit(f"error: 7z could not extract {archive}:\n{r.stdout[-800:]}{r.stderr[-800:]}")
 
 
+def cab_links(cab: Path) -> tuple[bool, list[str]]:
+    """(is a continuation volume, names of the volumes it refers to) from a CAB header."""
+    d = cab.read_bytes()[:512]
+    if d[:4] != b"MSCF":
+        return False, []
+    flags, _set_id, _index = struct.unpack_from("<HHH", d, 30)
+    pos = 36
+    if flags & 4:                                  # cfhdrRESERVE_PRESENT
+        cb_header = struct.unpack_from("<H", d, pos)[0]
+        pos += 4 + cb_header
+    names = []
+
+    def cstr():
+        nonlocal pos
+        end = d.index(0, pos)
+        s = d[pos:end].decode("latin1")
+        pos = end + 1
+        return s
+
+    if flags & 1:                                  # cfhdrPREV_CABINET
+        names.append(cstr())
+        cstr()
+    if flags & 2:                                  # cfhdrNEXT_CABINET
+        names.append(cstr())
+        cstr()
+    return bool(flags & 1), names
+
+
 def extract_nested(root: Path, depth: int = 2) -> None:
-    """Expand .cab files found under root (service packs nest them)."""
+    """Expand .cab files under root. Spanned sets (a service pack's
+    VS6sp6B1/B2/B3.cab) are opened from their first volume only, with links
+    added so the next volume's name resolves despite case differences."""
     for _ in range(depth):
-        cabs = [p for p in root.rglob("*") if p.suffix.lower() == ".cab" and p.is_file()]
+        cabs = [p for p in root.rglob("*") if p.suffix.lower() == ".cab" and p.is_file() and not p.is_symlink()]
         if not cabs:
             return
+        firsts = []
         for cab in cabs:
+            continuation, names = cab_links(cab)
+            for n in names:
+                target = cab.parent / n
+                if not target.exists():
+                    real = ci_child(cab.parent, n)
+                    if real is not None:
+                        target.symlink_to(real.name)
+            if not continuation:
+                firsts.append(cab)
+        for cab in firsts:
             run_7z(cab, cab.with_suffix(".cab.d"))
+        for cab in cabs:
             cab.unlink()
+        for link in [p for p in root.rglob("*") if p.is_symlink() and p.suffix.lower() == ".cab"]:
+            link.unlink()
 
 
 def ci_child(d: Path, name: str) -> Path | None:
@@ -176,6 +221,24 @@ def main() -> None:
                     existing = ci_child(target / "BIN", f.name)
                     shutil.copy2(f, existing or target / "BIN" / f.name.upper())
                     replaced.append(f.name.upper())
+            # SP5 ships C2.DLL once per edition under disguised names, e.g.
+            # "os\system\msvcep.dll<c2.dll>" with version 12.0.8966.0 for
+            # Professional/Enterprise; the 11.x ones are the no-optimizer editions.
+            for inf in (tmp / "sp").rglob("*"):
+                if inf.suffix.lower() != ".inf" or not inf.is_file():
+                    continue
+                for line in inf.read_text(errors="replace").splitlines():
+                    m = re.search(r"=\s*\d+,([^,<>]+)<c2\.dll>", line, re.IGNORECASE)
+                    if not m:
+                        continue
+                    version = next((f for f in line.split(",") if re.fullmatch(r"\d+\.\d+\.\d+\.\d+", f.strip())), "")
+                    if not version.startswith("12."):
+                        continue
+                    src_name = m.group(1).replace("\\", "/").split("/")[-1]
+                    hit = find_file(tmp / "sp", src_name)
+                    if hit is not None:
+                        shutil.copy2(hit, target / "BIN" / "C2.DLL")
+                        replaced.append(f"C2.DLL (from {src_name}, {version})")
             if not replaced:
                 raise SystemExit("error: no compiler files found in that service pack")
             print(f"updated: {', '.join(sorted(set(replaced)))}")

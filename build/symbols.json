@@ -85,6 +85,7 @@
     "?CreateObject@NiVisData@@SAPAVNiObject@@XZ": "0x00722a70",
     "?CreateObject@NiVisController@@SAPAVNiObject@@XZ": "0x00723280",
     "?CreateObject@NiBSPArrayController@@SAPAVNiObject@@XZ": "0x007249f0",
+    "??3@YAXPAX@Z": "0x00727530",
     "_atexit": "0x0072758c",
     "?CreateObject@NiLODNode@@SAPAVNiObject@@XZ": "0x00741730",
     "?CreateObject@NiTriStripsData@@SAPAVNiObject@@XZ": "0x00741fa0",
