@@ -26,6 +26,7 @@ MW_ASSERT_OFFSET(ProcessManager, m_kCriticalSection, 0x1C);
 
 class MobManager {
 public:
+    MobilePlayer* GetMobilePlayer();      // 0x00563cc0
     void AddPlayerAsCollider();           // 0x00563640
     void RemoveMob(Reference* pReference);   // 0x005637f0
 

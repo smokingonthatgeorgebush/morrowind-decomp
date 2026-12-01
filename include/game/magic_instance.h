@@ -3,6 +3,7 @@
 #ifndef GAME_MAGIC_INSTANCE_H
 #define GAME_MAGIC_INSTANCE_H
 
+#include <map>
 #include <game/magic.h>
 
 class ItemData;
@@ -27,6 +28,15 @@ public:
     void FUN_00454df0(ItemData* pItemData);   // retires an item's constant effect
     void FUN_00454f90(Reference* pReference);   // retires the magic a reference cast
     MagicSourceInstance* GetInstanceFromSerial(unsigned int uiSerial);   // 0x004553b0
+
+    NiNode* m_pWorldSpellRoot;                                       // +0x00
+    bool m_bFlagNoProcess;                                           // +0x04
+    char m_pad05[3];
+    std::map<unsigned int, MagicSourceInstance*> m_mapSerialToInstance;   // +0x08
+    std::map<ItemData*, unsigned int> m_mapItemDataToSerial;         // +0x18
+    std::map<Reference*, unsigned int> m_mapReferenceToSerial;       // +0x28
 };
+MW_ASSERT_OFFSET(MagicInstanceController, m_mapSerialToInstance, 0x08);
+MW_ASSERT_SIZE(MagicInstanceController, 0x38);
 
 #endif // GAME_MAGIC_INSTANCE_H

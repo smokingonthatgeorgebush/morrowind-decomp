@@ -1,4 +1,4 @@
-// WorldController global scripts and timestamp, process manager.
+// ProcessManager::CheckPlayerDist.
 #include <mw/common.h>
 
 class ListNode {

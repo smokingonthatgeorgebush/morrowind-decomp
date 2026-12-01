@@ -5,6 +5,7 @@
 
 #include <game/object.h>
 
+class DialogueInfo;
 class Reference;
 
 struct ScriptHeader {
@@ -36,6 +37,7 @@ extern ScriptVariables* g_pScriptLocalVariables;   // 0x007cebf8
 
 class Script : public BaseObject {
 public:
+    void Execute(Reference* pReference, ScriptVariables* pVariables, DialogueInfo* pInfo, Reference* pReference2);   // 0x005028a0
     short GetShortValue(unsigned int uiIndex, bool bUseLocalVars);   // 0x004ffb90
     long GetLongValue(unsigned int uiIndex, bool bUseLocalVars);     // 0x004ffc00
     float GetFloatValue(unsigned int uiIndex, bool bUseLocalVars);   // 0x004ffc70
@@ -52,6 +54,14 @@ public:
 MW_ASSERT_OFFSET(Script, m_kHeader, 0x10);
 MW_ASSERT_OFFSET(Script, m_kVarValues, 0x5C);
 MW_ASSERT_SIZE(Script, 0x70);
+
+// A script the WorldController runs every frame, and the reference it runs
+// for (if any).
+struct GlobalScript {
+    Reference* m_pReference;           // +0x00
+    Script* m_pScript;                 // +0x04
+};
+MW_ASSERT_SIZE(GlobalScript, 0x08);
 
 // How many script functions have names; the compiler checks the table is
 // complete (0x11BD) when it starts.

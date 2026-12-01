@@ -1,32 +1,91 @@
-// TES3 WorldController (global at 0x007c67dc).
-#include <windows.h>
-#include <mw/common.h>
+// TES3::WorldController (global at 0x007c67dc): global scripts, the
+// recharger, event music, the calendar and frame timing.
+#include <game/audio_controller.h>
+#include <game/global_variable.h>
+#include <game/iterated_list.h>
+#include <game/mob_manager.h>
+#include <game/script.h>
+#include <game/ui.h>
+#include <game/world_controller.h>
 
-class MobManager {
-public:
-    void* FUN_00563cc0();   // the mobile player
-};
+// The list's cursor is restored, so callers can be iterating it.
+void WorldController::AddGlobalScript(Script* pScript, Reference* pReference) {
+    IteratedList::Node* pCursor = m_pGlobalScripts->m_pCursor;
+    for (IteratedList::Node* p = m_pGlobalScripts->GetFirst(); p; p = m_pGlobalScripts->GetNext()) {
+        if (((GlobalScript*)p->m_pData)->m_pScript == pScript) {
+            m_pGlobalScripts->m_pCursor = pCursor;
+            return;
+        }
+    }
+    m_pGlobalScripts->m_pCursor = pCursor;
+    GlobalScript* pGlobal = new GlobalScript;
+    pGlobal->m_pScript = pScript;
+    pGlobal->m_pReference = pReference;
+    m_pGlobalScripts->AddTail(pGlobal);
+    pScript->SetObjectModified(true);
+}
 
-class WorldController {
-public:
-    void* GetMobilePlayer();
-    void UpdateTiming();
-    char m_pad00[0x20];
-    DWORD m_uiTimeMs;            // +0x20
-    DWORD m_uiLastTimeMs;        // +0x24
-    DWORD m_uiFrameStartMs;      // +0x28
-    char m_pad2C[0x5C - 0x2C];
-    MobManager* m_pMobManager;   // +0x5C
-};
+bool WorldController::IsGlobalScriptRunning(Script* pScript) {
+    IteratedList::Node* pCursor = m_pGlobalScripts->m_pCursor;
+    for (IteratedList::Node* p = m_pGlobalScripts->GetFirst(); p; p = m_pGlobalScripts->GetNext()) {
+        if (((GlobalScript*)p->m_pData)->m_pScript == pScript) {
+            m_pGlobalScripts->m_pCursor = pCursor;
+            return true;
+        }
+    }
+    m_pGlobalScripts->m_pCursor = pCursor;
+    return false;
+}
 
-void* WorldController::GetMobilePlayer() {
+// NOT MATCHING YET (0x0040fbe0): the original keeps a branch that pushes
+// either the reference or 0; VC6 folds our "p ? p : 0".
+void WorldController::ProcessGlobalScripts() {
+    if (!(g_pWorldController->m_pMenuController->m_uiGameplayFlags & 0x400000)) {
+        for (IteratedList::Node* p = m_pGlobalScripts->GetFirst(); p; p = m_pGlobalScripts->GetNext()) {
+            GlobalScript* pGlobal = (GlobalScript*)p->m_pData;
+            pGlobal->m_pScript->Execute(pGlobal->m_pReference ? pGlobal->m_pReference : 0, 0, 0, 0);
+        }
+    }
+}
+
+MobilePlayer* WorldController::GetMobilePlayer() {
     if (m_pMobManager == NULL) return NULL;
-    return m_pMobManager->FUN_00563cc0();
+    return m_pMobManager->GetMobilePlayer();
+}
+
+// An item is recharged once per enchantment and item data.
+void WorldController::RechargerAddItem(Object* pItem, Enchantment* pEnchantment, ItemData* pItemData) {
+    for (IteratedList::Node* p = m_pRechargingItems->GetFirst(); p; p = m_pRechargingItems->GetNext()) {
+        RechargingItem* pRecharging = (RechargingItem*)p->m_pData;
+        if (pRecharging->m_pEnchantment == pEnchantment && pRecharging->m_pItemData == pItemData) return;
+    }
+    RechargingItem* pRecharging = new RechargingItem;
+    pRecharging->m_pEnchantment = pEnchantment;
+    pRecharging->m_pItemData = pItemData;
+    pRecharging->m_pItem = pItem;
+    m_pRechargingItems->AddTail(pRecharging);
+}
+
+void WorldController::PlayEventMusic(const char* pcPath, bool bCrossfade) {
+    if (m_pAudioController) {
+        if (bCrossfade) {
+            m_pAudioController->ChangeMusicTrack(pcPath, 1000, m_pAudioController->GetMusicVolume());
+        } else {
+            m_pAudioController->LoadMusic(pcPath);
+            m_pAudioController->PlayMusic();
+        }
+        m_iMusicSituation = 2;
+    }
+}
+
+float WorldController::GetSimulationTimestamp() {
+    return (g_asCumulativeMonthDays[(int)m_pGvarMonth->m_fValue] + m_pGvarYear->m_fValue * 365.0 + m_pGvarDay->m_fValue) * 24.0 +
+           m_pGvarGameHour->m_fValue;
 }
 
 void WorldController::UpdateTiming() {
     DWORD uiNow = timeGetTime();
-    m_uiTimeMs = uiNow;
-    m_uiLastTimeMs = uiNow;
-    m_uiFrameStartMs = uiNow;
+    m_uiSystemTimeMillis = uiNow;
+    m_uiLastFrameTimeMillis = uiNow;
+    m_uiLastFPSMeasureTimeMillis = uiNow;
 }

@@ -21,6 +21,9 @@ class Cell;
 class Fader;
 class GlobalVariable;
 class Sound;
+class Object;
+class Enchantment;
+class Reference;
 class NiNode;
 
 // Game setting (GMST) indices used by the decompiled code.
@@ -36,11 +39,29 @@ enum GameSettingID {
     GMST_fAudioMaxDistanceMult = 0x4D1
 };
 
+// An enchanted item regaining charge.
+struct RechargingItem {
+    Object* m_pItem;                 // +0x00
+    Enchantment* m_pEnchantment;     // +0x04
+    ItemData* m_pItemData;           // +0x08
+};
+MW_ASSERT_SIZE(RechargingItem, 0x0C);
+
+// Days in the year before each month starts.
+extern short g_asCumulativeMonthDays[];   // 0x00775e56
+
 class WorldController {
 public:
     float GetFloatGameSetting(int iGameSetting);   // 0x0040f950
+    void AddGlobalScript(Script* pScript, Reference* pReference);   // 0x0040fa80
+    bool IsGlobalScriptRunning(Script* pScript);   // 0x0040fb90
+    void ProcessGlobalScripts();                   // 0x0040fbe0
     MobilePlayer* GetMobilePlayer();               // 0x0040ff20
     void FUN_00410740(ItemData* pItemData);        // forgets references to an item data
+    void RechargerAddItem(Object* pItem, Enchantment* pEnchantment, ItemData* pItemData);   // 0x00410790
+    void PlayEventMusic(const char* pcPath, bool bCrossfade);   // 0x00410fa0
+    float GetSimulationTimestamp();                // 0x00411000: hours since the start of year 0
+    void UpdateTiming();                           // 0x00453610
 
     int m_iFramesSinceLastFPSMeasure;        // +0x000
     int m_iFramesPerFPSMeasure;              // +0x004

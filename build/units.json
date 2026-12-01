@@ -1145,6 +1145,16 @@
       ]
     },
     {
+      "source": "src/game/magic_instance.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004553b0",
+          "name": "?GetInstanceFromSerial@MagicInstanceController@@QAEPAVMagicSourceInstance@@I@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_alchemy.cpp",
       "module": "game",
       "functions": [
@@ -1271,18 +1281,6 @@
       "module": "game",
       "functions": [
         {
-          "address": "0x0040fa80",
-          "name": "?AddGlobalScript@WorldController@@QAEXPAVScript@@PAVReference@@@Z"
-        },
-        {
-          "address": "0x0040fb90",
-          "name": "?IsGlobalScriptRunning@WorldController@@QAE_NPAX@Z"
-        },
-        {
-          "address": "0x00411000",
-          "name": "?GetSimulationTimestamp@WorldController@@QAEMXZ"
-        },
-        {
           "address": "0x0056f730",
           "name": "?CheckPlayerDist@ProcessManager@@QAEXXZ"
         }
@@ -1333,24 +1331,6 @@
         {
           "address": "0x0055c9d0",
           "name": "?RemoveBySerial@MACTActiveEffects@@QAE_NIE@Z"
-        }
-      ]
-    },
-    {
-      "source": "src/game/misc_objects14.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x00410790",
-          "name": "?RechargerAddItem@WorldController@@QAEXPAX00@Z"
-        },
-        {
-          "address": "0x00410fa0",
-          "name": "?PlayEventMusic@WorldController@@QAEXPBD_N@Z"
-        },
-        {
-          "address": "0x004553b0",
-          "name": "?GetInstanceFromSerial@MagicInstanceController@@QAEPAUMagicSourceInstance@@I@Z"
         }
       ]
     },
@@ -2538,8 +2518,28 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0040fa80",
+          "name": "?AddGlobalScript@WorldController@@QAEXPAVScript@@PAVReference@@@Z"
+        },
+        {
+          "address": "0x0040fb90",
+          "name": "?IsGlobalScriptRunning@WorldController@@QAE_NPAVScript@@@Z"
+        },
+        {
           "address": "0x0040ff20",
-          "name": "?GetMobilePlayer@WorldController@@QAEPAXXZ"
+          "name": "?GetMobilePlayer@WorldController@@QAEPAVMobilePlayer@@XZ"
+        },
+        {
+          "address": "0x00410790",
+          "name": "?RechargerAddItem@WorldController@@QAEXPAVObject@@PAVEnchantment@@PAVItemData@@@Z"
+        },
+        {
+          "address": "0x00410fa0",
+          "name": "?PlayEventMusic@WorldController@@QAEXPBD_N@Z"
+        },
+        {
+          "address": "0x00411000",
+          "name": "?GetSimulationTimestamp@WorldController@@QAEMXZ"
         },
         {
           "address": "0x00453610",
