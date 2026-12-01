@@ -2242,6 +2242,32 @@
       ]
     },
     {
+      "source": "src/game/object_map.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00481d10",
+          "name": "??1ObjectMapContainer@@QAE@XZ"
+        },
+        {
+          "address": "0x00481d80",
+          "name": "?Add@ObjectMapContainer@@QAEXPBDPAVBaseObject@@@Z"
+        },
+        {
+          "address": "0x00481e10",
+          "name": "?Remove@ObjectMapContainer@@QAEXPBD@Z"
+        },
+        {
+          "address": "0x00481eb0",
+          "name": "?Find@ObjectMapContainer@@QAEPAVBaseObject@@PBD@Z"
+        },
+        {
+          "address": "0x00481f00",
+          "name": "?Clear@ObjectMapContainer@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/physical_object.cpp",
       "module": "game",
       "functions": [

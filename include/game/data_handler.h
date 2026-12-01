@@ -6,6 +6,7 @@
 #include <game/iterated_list.h>
 #include <game/magic_effect.h>
 #include <game/skill.h>
+#include <ni/NiTMap.h>
 
 class Cell;
 class Class;
@@ -46,10 +47,13 @@ public:
 // MWSE ObjectMapContainer: a NetImmerse hash map from id to object.
 class ObjectMapContainer {
 public:
+    ~ObjectMapContainer();                  // 0x00481d10
+    void Add(const char* pcID, BaseObject* pObject);   // 0x00481d80
     void Remove(const char* pcID);          // 0x00481e10
     BaseObject* Find(const char* pcID);     // 0x00481eb0
+    void Clear();                           // 0x00481f00
 
-    void* m_pMap;                           // +0x00
+    NiTMapBase<const char*, BaseObject*>* m_pMap;   // +0x00
 };
 
 // The loaded game data (MWSE layout). Most lists hold the records of one
