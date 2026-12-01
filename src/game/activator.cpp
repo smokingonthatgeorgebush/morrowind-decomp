@@ -1,6 +1,9 @@
 // TES3::Activator: construction and destruction.
 #include <stdlib.h>
+#include <windows.h>
 #include <game/activator.h>
+#include <game/script.h>
+#include <game/tes3_file.h>
 #include <game/util.h>
 
 Activator::Activator() {
@@ -19,4 +22,15 @@ Activator::~Activator() {
     TES3_SetStringSlot(&m_pcModel, 0);
     TES3_SetStringSlot(&m_pcName, 0);
     if (!GetSharedStrings() && m_pcScript) free(m_pcScript);
+}
+
+// By the time it is saved the script is resolved.
+bool Activator::SaveRecordSpecific(TES3File* pFile) {
+    WriteFileHeader(pFile);
+    pFile->WriteChunkData('EMAN', PhysicalObject::GetObjectID(), lstrlenA(PhysicalObject::GetObjectID()) + 1);
+    pFile->WriteChunkData('LDOM', GetModelPath(), lstrlenA(GetModelPath()) + 1);
+    pFile->WriteChunkData('MANF', GetName(), lstrlenA(GetName()) + 1);
+    if (m_pcScript) pFile->WriteChunkData('IRCS', ((Script*)m_pcScript)->GetObjectID(), lstrlenA(((Script*)m_pcScript)->GetObjectID()) + 1);
+    pFile->EndRecord();
+    return true;
 }

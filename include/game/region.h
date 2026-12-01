@@ -13,6 +13,7 @@ public:
         if (iWeather >= 0 && iWeather < 10) m_iCurrentWeatherIndex = iWeather;
     }
     void RandomizeWeather();                   // 0x004812a0
+    virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x00481310
 
     char m_szID[32];                           // +0x10
     char m_szName[32];                         // +0x30

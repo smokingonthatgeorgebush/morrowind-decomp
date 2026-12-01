@@ -29,6 +29,10 @@
         {
           "address": "0x0049fa50",
           "name": "??1Activator@@UAE@XZ"
+        },
+        {
+          "address": "0x0049fc70",
+          "name": "?SaveRecordSpecific@Activator@@UAE_NPAVTES3File@@@Z"
         }
       ]
     },
@@ -165,6 +169,10 @@
         {
           "address": "0x0049ff30",
           "name": "??1Apparatus@@UAE@XZ"
+        },
+        {
+          "address": "0x004a00f0",
+          "name": "?SaveRecordSpecific@Apparatus@@UAE_NPAVTES3File@@@Z"
         }
       ]
     },
@@ -967,6 +975,10 @@
         {
           "address": "0x004aaea0",
           "name": "??1Enchantment@@UAE@XZ"
+        },
+        {
+          "address": "0x004aaf40",
+          "name": "?SaveRecordSpecific@Enchantment@@UAE_NPAVTES3File@@@Z"
         }
       ]
     },
@@ -2633,6 +2645,16 @@
         "/DWIN32",
         "/DNDEBUG",
         "/D_WINDOWS"
+      ]
+    },
+    {
+      "source": "src/game/region.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00481310",
+          "name": "?SaveRecordSpecific@Region@@UAE_NPAVTES3File@@@Z"
+        }
       ]
     },
     {

@@ -85,10 +85,19 @@ public:
 MW_ASSERT_OFFSET(Spell, m_cCastType, 0x30);
 MW_ASSERT_SIZE(Spell, 0xF8);
 
+// An enchantment's ENDT subrecord.
+struct EnchantmentData {
+    int m_iCastType;                   // +0x00
+    int m_iChargeCost;                 // +0x04
+    int m_iMaxCharge;                  // +0x08
+    int m_iFlags;                      // +0x0C
+};
+
 class Enchantment : public Object {
 public:
     Enchantment();                // 0x004aada0
     virtual ~Enchantment();       // 0x004aaea0
+    virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004aaf40
     char* m_pcObjectID;           // +0x28
     unsigned char m_ucCastType;   // +0x2C (EnchantmentCastType)
     char m_pad2D;

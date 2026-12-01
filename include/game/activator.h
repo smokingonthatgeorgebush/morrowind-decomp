@@ -8,6 +8,7 @@ class Activator : public SceneObject {
 public:
     Activator();                 // 0x0049f990
     virtual ~Activator();        // 0x0049fa50
+    virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x0049fc70
 
     char* m_pcModel;             // +0x34
     char* m_pcName;              // +0x38

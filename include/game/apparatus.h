@@ -9,6 +9,7 @@ class Apparatus : public PhysicalObject {
 public:
     Apparatus();                   // 0x0049fe70
     virtual ~Apparatus();          // 0x0049ff30
+    virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a00f0
 
     IteratedList m_kStolenList;        // +0x30
     char m_szModel[32];                // +0x44
