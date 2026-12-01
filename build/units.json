@@ -2606,6 +2606,16 @@
       ]
     },
     {
+      "source": "src/game/ui_cursor.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005966f0",
+          "name": "?HideCursor@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_element.cpp",
       "module": "game",
       "functions": [

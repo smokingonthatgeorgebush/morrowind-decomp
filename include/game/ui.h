@@ -53,6 +53,12 @@ public:
     PropertyValue GetProperty(PropertyKey kProperty, int iType, int iUnknown1, int iUnknown2);   // 0x00581440
     void SetProperty(Property eProperty, int iValue, int iType);   // 0x00581f30
     void PerformLayout(int bUpdateTimestamp);       // 0x00583b70
+    // Hides the element (flagging the change) unless bVisible is true; it
+    // never shows one.
+    void SetVisibleUnlessTrue(bool bVisible);       // 0x0057f270
+    // Refreshes the element's menu and, with bFireEvent, sends it the hide
+    // event.
+    void HideWithEvent(bool bFireEvent);            // 0x00582fb0
     bool CheckMouseEventInElement(int iX, int iY);  // 0x00587730
     void FUN_00587050();                            // updates the position
     void FUN_005871b0();                            // updates the scene node
@@ -264,6 +270,14 @@ enum UIPaletteProperty {
     UI_PROPERTY_NEGATIVE_COLOR = -0x7F00,
     UI_PROPERTY_COUNT_COLOR = -0x7EFF,
 };
+
+// The help menu's fixed id (MWSE Property HelpMenu).
+const UI_ID UI_ID_HELP_MENU = -0x7EFB;
+
+// Hides the 3D cursor and every menu, and the help menu with its event.
+void HideCursor();                                  // 0x005966f0
+
+extern bool g_bCursorHidden;                        // 0x007d2218
 
 class NiPoint3;
 // The colour of a palette property, 0-1 per component; (0.5, 0.5, 0.5) for
