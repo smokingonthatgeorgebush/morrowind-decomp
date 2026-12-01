@@ -17,3 +17,12 @@ AnimationData::AnimationData() {
     m_fLipsyncLevel = -1.0f;
     m_fHeadLookClosestDistance = FLT_MAX;
 }
+
+// -1 is kept; anything else is clamped to 0..1.
+void AnimationData::SetLipsyncLevel(float fLevel) {
+    m_fLipsyncLevel = fLevel;
+    if (fLevel != -1.0f) {
+        if (fLevel > 1.0f) m_fLipsyncLevel = 1.0f;
+        else if (fLevel < 0.0f) m_fLipsyncLevel = 0.0f;
+    }
+}

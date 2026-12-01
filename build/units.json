@@ -135,6 +135,10 @@
         {
           "address": "0x0046b7a0",
           "name": "??0AnimationData@@QAE@XZ"
+        },
+        {
+          "address": "0x004706a0",
+          "name": "?SetLipsyncLevel@AnimationData@@QAEXM@Z"
         }
       ]
     },
@@ -2226,6 +2230,16 @@
         {
           "address": "0x004c2720",
           "name": "?GetBaseAnimationFile@NonDynamicData@@QAEPBDHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/npc.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004da5e0",
+          "name": "?IsGuard@NPC@@QAE_NXZ"
         }
       ]
     },

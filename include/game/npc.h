@@ -32,6 +32,8 @@ MW_ASSERT_SIZE(AIConfig, 0x10);
 
 class NPC : public Actor {
 public:
+    bool IsGuard();                    // 0x004da5e0
+
     char* m_pcModel;                   // +0x6C
     char* m_pcName;                    // +0x70
     Script* m_pScript;                 // +0x74
@@ -60,5 +62,8 @@ public:
 MW_ASSERT_OFFSET(NPC, m_aucSkills, 0x86);
 MW_ASSERT_OFFSET(NPC, m_kSpellList, 0xC4);
 MW_ASSERT_SIZE(NPC, 0xF0);
+
+// The 'guard' class, looked up the first time it is needed.
+extern Class* g_pGuardClass;   // 0x007cdec0
 
 #endif // GAME_NPC_H
