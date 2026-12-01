@@ -837,6 +837,10 @@
           "name": "?GetGameSetting@DataHandler@@QAEPAVGameSetting@@H@Z"
         },
         {
+          "address": "0x0048bbd0",
+          "name": "?GetSoundPlaying@DataHandler@@QAEPAUSoundEvent@@PAVSound@@PAVReference@@@Z"
+        },
+        {
           "address": "0x0048bcb0",
           "name": "?AddSoundById@DataHandler@@QAEPAVSound@@PBDPAVReference@@HEMH@Z"
         },

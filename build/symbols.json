@@ -26,7 +26,6 @@
     "?GetNext@IteratedList@@QAEPAUNode@1@XZ": "0x0047e720",
     "?Remove@ObjectMapContainer@@QAEXPBD@Z": "0x00481e10",
     "?Find@ObjectMapContainer@@QAEPAVBaseObject@@PBD@Z": "0x00481eb0",
-    "?GetSoundPlaying@DataHandler@@QAEPAXPAVSound@@PAVReference@@@Z": "0x0048bbd0",
     "?AddSound@DataHandler@@QAEXPAVSound@@PAVReference@@HEM_NH@Z": "0x0048bd40",
     "?KillSounds@DataHandler@@QAEHH@Z": "0x0048ca60",
     "??0Actor@@QAE@XZ": "0x00494b50",

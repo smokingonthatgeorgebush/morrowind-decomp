@@ -57,3 +57,25 @@ float DataHandler::GetTotalLoadedRecordsFraction() {
     if (fFraction > 1.0f) return 1.0f;
     return fFraction;
 }
+
+SoundEvent* DataHandler::GetSoundPlaying(Sound* pSound, Reference* pReference) {
+    if (!pSound) return 0;
+    m_pCriticalSectionAudioEvents->Enter("TES::GetSoundPlaying");
+    IteratedList::Node* p;
+    for (p = m_pSoundEvents->GetFirst(); p; p = m_pSoundEvents->GetNext()) {
+        SoundEvent* pEvent = (SoundEvent*)p->m_pData;
+        if (pEvent && pEvent->m_pSound == pSound && (!pReference || pEvent->m_pReference == pReference)) {
+            m_pCriticalSectionAudioEvents->Leave();
+            return pEvent;
+        }
+    }
+    for (p = m_pTempSoundEvents->GetFirst(); p; p = m_pTempSoundEvents->GetNext()) {
+        SoundEvent* pEvent = (SoundEvent*)p->m_pData;
+        if (pEvent && pEvent->m_pSound == pSound && (!pReference || pEvent->m_pReference == pReference)) {
+            m_pCriticalSectionAudioEvents->Leave();
+            return pEvent;
+        }
+    }
+    m_pCriticalSectionAudioEvents->Leave();
+    return 0;
+}
