@@ -2784,6 +2784,10 @@
           "name": "?IsGlobalScriptRunning@WorldController@@QAE_NPAVScript@@@Z"
         },
         {
+          "address": "0x0040fbe0",
+          "name": "?ProcessGlobalScripts@WorldController@@QAEXXZ"
+        },
+        {
           "address": "0x0040ff20",
           "name": "?GetMobilePlayer@WorldController@@QAEPAVMobilePlayer@@XZ"
         },

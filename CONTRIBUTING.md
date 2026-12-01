@@ -183,6 +183,14 @@ Same logic, different bytes: these source shapes are what the original used.
   switch happens in the same place. `UI_GetPaletteColour`
   (`src/game/ui_palette.cpp`) inlines the colour constructor in 36 cases and
   calls it in the last 13.
+* **Folded branches and constants.** When the original keeps something VC6
+  folds for us, try spelling it out:
+  * A branch that pushes either a value or 0 comes from two calls in an
+    `if`/`else` that VC6 merges (`WorldController::ProcessGlobalScripts`).
+  * A 0 result kept in a register across a call comes from assigning the
+    result to the local and returning once (`MobileActor::GetGoldHeld`).
+  * An early `return` placed right after the checks can come from taking the
+    object into a local through a ternary first (`MobileActor::GetBootsWeight`).
 * **Leaving a search loop.** `break` and one statement after the loop can
   give a different exit layout from `return` inside the loop; try both
   (`WorldController::RemoveGlobalScript` needs `break`).
