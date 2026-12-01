@@ -51,9 +51,9 @@ void Reference::AppendAttachment(Attachment* pAttachment) {
     }
 }
 
-void* Reference::GetAttachedAnimationData() {
+AnimationData* Reference::GetAttachedAnimationData() {
     Attachment* p = GetAttachment(ATTACHMENT_ANIMATION);
-    if (p) return (void*)p->m_pData;
+    if (p) return (AnimationData*)p->m_pData;
     return 0;
 }
 

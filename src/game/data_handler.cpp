@@ -1,6 +1,10 @@
 // TES3::DataHandler: temporary sounds, debug displays and load progress.
 #include <game/cell.h>
 #include <game/data_handler.h>
+#include <game/world_controller.h>
+#include <game/sound.h>
+#include <game/audio_controller.h>
+#include <game/animation_data.h>
 #include <game/debug.h>
 #include <game/reference.h>
 #include <ni/NiWireframeProperty.h>
@@ -78,4 +82,51 @@ SoundEvent* DataHandler::GetSoundPlaying(Sound* pSound, Reference* pReference) {
     }
     m_pCriticalSectionAudioEvents->Leave();
     return 0;
+}
+
+void DataHandler::RemoveSound(Sound* pSound, Reference* pReference) {
+    m_pCriticalSectionAudioEvents->Enter("TES::RemoveSound");
+    IteratedList::Node* p;
+    for (p = m_pLightSoundEvents->GetFirst(); p; p = m_pLightSoundEvents->GetNext()) {
+        SoundEvent* pEvent = (SoundEvent*)p->m_pData;
+        if (pEvent->m_pReference == pReference && (!pSound || pEvent->m_pSound == pSound)) {
+            if (pEvent->m_pSoundBuffer) {
+                g_pWorldController->m_pAudioController->StopSoundBuffer(pEvent->m_pSoundBuffer);
+                m_pLightSoundEvents->RemoveData(pEvent);
+                g_pWorldController->m_pAudioController->ReleaseSoundBuffer(pEvent->m_pSoundBuffer);
+            } else if (pEvent->m_pSound) {
+                m_pLightSoundEvents->RemoveData(pEvent);
+                pEvent->m_pSound->Release(0);
+            } else {
+                m_pLightSoundEvents->RemoveData(pEvent);
+            }
+            delete pEvent;
+        }
+    }
+    for (p = m_pSoundEvents->GetFirst(); p; p = m_pSoundEvents->GetNext()) {
+        SoundEvent* pEvent = (SoundEvent*)p->m_pData;
+        if ((!pSound || pEvent->m_pSound == pSound) && pEvent->m_pReference == pReference) {
+            if (pEvent->m_pReference && pEvent->m_pReference->GetAttachedAnimationData()) {
+                pEvent->m_pReference->GetAttachedAnimationData()->SetLipsyncLevel(-1.0f);
+            }
+            pEvent->m_pSound->Stop();
+            m_pSoundEvents->RemoveData(pEvent);
+            delete pEvent;
+        }
+    }
+    for (p = m_pTempSoundEvents->GetFirst(); p; p = m_pTempSoundEvents->GetNext()) {
+        SoundEvent* pEvent = (SoundEvent*)p->m_pData;
+        if (pEvent->m_pReference == pReference) {
+            if (pEvent->m_pReference && pEvent->m_pReference->GetAttachedAnimationData()) {
+                pEvent->m_pReference->GetAttachedAnimationData()->SetLipsyncLevel(-1.0f);
+            }
+            if (pEvent->m_pSoundBuffer && (g_pWorldController->m_pAudioController->GetSoundBufferStatus(pEvent->m_pSoundBuffer) & 1)) {
+                g_pWorldController->m_pAudioController->StopSoundBuffer(pEvent->m_pSoundBuffer);
+            }
+            m_pTempSoundEvents->RemoveData(pEvent);
+            g_pWorldController->m_pAudioController->ReleaseSoundBuffer(pEvent->m_pSoundBuffer);
+            delete pEvent;
+        }
+    }
+    m_pCriticalSectionAudioEvents->Leave();
 }

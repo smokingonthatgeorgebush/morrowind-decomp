@@ -7,6 +7,7 @@
     "?GetFloatGameSetting@WorldController@@QAEMH@Z": "0x0040f950",
     "?RenderNextFrame@Game@@QAEXH@Z": "0x0041be90",
     "?_Lbound@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@IBEPAU_Node@12@ABI@Z": "0x00457f80",
+    "?SetLipsyncLevel@AnimationData@@QAEXM@Z": "0x004706a0",
     "?RemoveActiveBodyPart@BodyPartManager@@QAEXHH_NH@Z": "0x00472ea0",
     "?SetBodyPartForItem@BodyPartManager@@QAEXPAVBaseObject@@HPAVBodyPart@@_N@Z": "0x00473cb0",
     "?ReadDescription@Birthsign@@QAEXXZ": "0x004749b0",

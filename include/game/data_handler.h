@@ -139,10 +139,13 @@ struct ExteriorCellData {
     void* m_pLandRenderData;                 // +0x08
 };
 
+struct SoundBuffer;
+
 // A sound playing on a reference (MWSE SoundEvent; only the start declared).
 struct SoundEvent {
     Reference* m_pReference;   // +0x00
     Sound* m_pSound;           // +0x04
+    SoundBuffer* m_pSoundBuffer;   // +0x08
 };
 
 class DataHandler {
@@ -151,6 +154,9 @@ public:
     // The playing event for a sound (on pReference, or on any reference when
     // it is 0), from the sound events and then the temporary ones.
     SoundEvent* GetSoundPlaying(Sound* pSound, Reference* pReference);   // 0x0048bbd0
+    // Stops and removes a reference's sound events: light sounds and sounds
+    // matching pSound (any when 0), and every temporary sound.
+    void RemoveSound(Sound* pSound, Reference* pReference);   // 0x0048c0d0
     void AddSound(Sound* pSound, Reference* pReference, int iPlaybackFlags, unsigned char ucVolume, float fPitch, bool bIsVoiceover, int iUnknown);   // 0x0048bd40
     int KillSounds(int iLevel);              // stops sounds to free channels; 1 = least important
     GameSetting* GetGameSetting(int iID);    // 0x00488810: 0 before the data is loaded

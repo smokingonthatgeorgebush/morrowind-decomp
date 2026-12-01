@@ -845,6 +845,10 @@
           "name": "?AddSoundById@DataHandler@@QAEPAVSound@@PBDPAVReference@@HEMH@Z"
         },
         {
+          "address": "0x0048c0d0",
+          "name": "?RemoveSound@DataHandler@@QAEXPAVSound@@PAVReference@@@Z"
+        },
+        {
           "address": "0x0048dcc0",
           "name": "?SetActorCollisionBoxesDisplay@DataHandler@@QAEX_N0@Z"
         },
@@ -2311,7 +2315,7 @@
         },
         {
           "address": "0x004e4ce0",
-          "name": "?GetAttachedAnimationData@Reference@@QAEPAXXZ"
+          "name": "?GetAttachedAnimationData@Reference@@QAEPAVAnimationData@@XZ"
         },
         {
           "address": "0x004e50c0",

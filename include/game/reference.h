@@ -6,6 +6,7 @@
 #include <game/object.h>
 
 class ItemData;
+class AnimationData;
 class MobileObject;
 class NiLight;
 class ReferenceList;
@@ -95,7 +96,7 @@ public:
     Attachment* GetAttachment(int iType);           // 0x004e4bc0 (also inlined)
     void AppendAttachment(Attachment* pAttachment); // 0x004e4be0 (also inlined)
     // The data of the first attachment of a type (MWSE AttachmentType).
-    void* GetAttachedAnimationData();               // 0x004e4ce0
+    AnimationData* GetAttachedAnimationData();      // 0x004e4ce0
     void* GetAttachedBodyPartManager();             // 0x004e50c0
     LightAttachmentData* GetAttachedLightData();    // 0x004e5170
     void* GetAttachedLockData();                    // 0x004e5220
