@@ -70,6 +70,7 @@
     "?UI_SaveMenuPosition@@YAXPAVElement@@H@Z": "0x00596fa0",
     "?UI_CreateResponseText@@YAXPAVElement@@PBDHH@Z": "0x005c00d0",
     "?UI_UpdateInventoryTiles@@YAXXZ": "0x005cc910",
+    "?UI_UpdateFillBar@@YAXFMM@Z": "0x006262d0",
     "?UI_UpdateStatsPane@@YAXXZ": "0x006266d0",
     "?UI_ScrollPane_UpdateScrollBars@@YAXPAVElement@@@Z": "0x00649e40",
     "_DirectSoundCreate@12": "0x00667356",

@@ -30,7 +30,7 @@ bool MobileObject::OnActivatorCollision(int iCollision) { return OnObjectCollisi
 // argument first and increments the revision in memory.
 void MobileObject::SetLightEffectDiffuseCol(float fRed, float fGreen, float fBlue) {
     if (fBlue + fGreen + fRed == 0.0f) {
-        FUN_00562510();
+        RemoveLight();
         return;
     }
     CreateSceneLight();

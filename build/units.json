@@ -1098,15 +1098,15 @@
       "functions": [
         {
           "address": "0x0050fbb0",
-          "name": "?UpdateHealthFillBar@@YAXHH@Z"
+          "name": "?UpdateHealthFillBar@@YAXMM@Z"
         },
         {
           "address": "0x0050fbd0",
-          "name": "?UpdateMagickaFillBar@@YAXHH@Z"
+          "name": "?UpdateMagickaFillBar@@YAXMM@Z"
         },
         {
           "address": "0x0050fbf0",
-          "name": "?UpdateFatigueFillBar@@YAXHH@Z"
+          "name": "?UpdateFatigueFillBar@@YAXMM@Z"
         }
       ]
     },

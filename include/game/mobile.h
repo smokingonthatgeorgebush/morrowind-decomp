@@ -88,7 +88,7 @@ public:
 
     void SetLightEffectDiffuseCol(float fRed, float fGreen, float fBlue);   // 0x00562350
     void SetLightEffectFalloff(unsigned int uiRadius);         // 0x00562490
-    void FUN_00562510();                                       // removes the light
+    void RemoveLight();                                        // 0x00562510
     Inventory* GetInventory();                                 // 0x00521620
 
     int m_iObjectType;                     // +0x04
