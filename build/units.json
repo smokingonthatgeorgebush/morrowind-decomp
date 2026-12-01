@@ -2236,6 +2236,34 @@
           "name": "??0Reference@@QAE@XZ"
         },
         {
+          "address": "0x004e4bc0",
+          "name": "?GetAttachment@Reference@@QAEPAUAttachment@@H@Z"
+        },
+        {
+          "address": "0x004e4be0",
+          "name": "?AppendAttachment@Reference@@QAEXPAUAttachment@@@Z"
+        },
+        {
+          "address": "0x004e4ce0",
+          "name": "?GetAttachedAnimationData@Reference@@QAEPAXXZ"
+        },
+        {
+          "address": "0x004e50c0",
+          "name": "?GetAttachedBodyPartManager@Reference@@QAEPAXXZ"
+        },
+        {
+          "address": "0x004e5170",
+          "name": "?GetAttachedLightData@Reference@@QAEPAULightAttachmentData@@XZ"
+        },
+        {
+          "address": "0x004e5220",
+          "name": "?GetAttachedLockData@Reference@@QAEPAXXZ"
+        },
+        {
+          "address": "0x004e5340",
+          "name": "?GetAttachedTravelDestination@Reference@@QAEPAXXZ"
+        },
+        {
           "address": "0x004e5360",
           "name": "?SetAttachedItemData@Reference@@QAEPAUAttachment@@PAVItemData@@@Z"
         },

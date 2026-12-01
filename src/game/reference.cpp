@@ -32,6 +32,53 @@ Reference::Reference() {
     SetSharedStrings(true);
 }
 
+Attachment* Reference::GetAttachment(int iType) {
+    for (Attachment* p = m_pAttachments; p; p = p->m_pNext) {
+        if (p->m_iType == iType) return p;
+    }
+    return 0;
+}
+
+void Reference::AppendAttachment(Attachment* pAttachment) {
+    Attachment* pLast = m_pAttachments;
+    if (pLast) {
+        while (pLast->m_pNext) pLast = pLast->m_pNext;
+        pLast->m_pNext = pAttachment;
+    } else {
+        m_pAttachments = pAttachment;
+    }
+}
+
+void* Reference::GetAttachedAnimationData() {
+    Attachment* p = GetAttachment(ATTACHMENT_ANIMATION);
+    if (p) return (void*)p->m_pData;
+    return 0;
+}
+
+void* Reference::GetAttachedBodyPartManager() {
+    Attachment* p = GetAttachment(ATTACHMENT_BODY_PART_MANAGER);
+    if (p) return (void*)p->m_pData;
+    return 0;
+}
+
+LightAttachmentData* Reference::GetAttachedLightData() {
+    Attachment* p = GetAttachment(ATTACHMENT_LIGHT);
+    if (p) return (LightAttachmentData*)p->m_pData;
+    return 0;
+}
+
+void* Reference::GetAttachedLockData() {
+    Attachment* p = GetAttachment(ATTACHMENT_LOCK);
+    if (p) return (void*)p->m_pData;
+    return 0;
+}
+
+void* Reference::GetAttachedTravelDestination() {
+    Attachment* p = GetAttachment(ATTACHMENT_TRAVEL_DESTINATION);
+    if (p) return (void*)p->m_pData;
+    return 0;
+}
+
 // NOT MATCHING YET (0x004e4c10): right shape; the original keeps the
 // attachment in edi and its type in esi (ours swaps them).
 void Reference::RemoveAttachment(Attachment* pAttachment) {

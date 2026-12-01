@@ -12,10 +12,16 @@ class ScriptVariables;
 
 // Attachment types (MWSE AttachmentType).
 enum {
+    ATTACHMENT_ANIMATION = 0,
+    ATTACHMENT_BODY_PART_MANAGER = 1,
     ATTACHMENT_LIGHT = 2,
+    ATTACHMENT_LOCK = 3,
     ATTACHMENT_LEVELED_BASE = 4,
+    ATTACHMENT_TRAVEL_DESTINATION = 5,
     ATTACHMENT_VARIABLES = 6,
-    ATTACHMENT_ACTION = 9
+    ATTACHMENT_ACTOR_DATA = 8,
+    ATTACHMENT_ACTION = 9,
+    ATTACHMENT_NEW_ORIENTATION = 10
 };
 
 struct Attachment {
@@ -64,24 +70,17 @@ public:
     Reference* GetActionReference();                // 0x004e5650
     Reference* GetLeveledBaseReference();           // 0x004e7ee0: actors placed by a leveled list
     void DetachDynamicLightFromAffectedNodes();     // 0x004eba00
-    Attachment* GetAttachment(int iType) {
-        for (Attachment* p = m_pAttachments; p; p = p->m_pNext) {
-            if (p->m_iType == iType) return p;
-        }
-        return 0;
-    }
+    Attachment* GetAttachment(int iType);           // 0x004e4bc0 (also inlined)
+    void AppendAttachment(Attachment* pAttachment); // 0x004e4be0 (also inlined)
+    // The data of the first attachment of a type (MWSE AttachmentType).
+    void* GetAttachedAnimationData();               // 0x004e4ce0
+    void* GetAttachedBodyPartManager();             // 0x004e50c0
+    LightAttachmentData* GetAttachedLightData();    // 0x004e5170
+    void* GetAttachedLockData();                    // 0x004e5220
+    void* GetAttachedTravelDestination();           // 0x004e5340
     // The action attachment, added (flags 1, no reference) if missing.
     ActionAttachment* GetOrAddActionAttachment();   // 0x004e5480
-    // Appends an attachment to the list.
-    void AppendAttachment(Attachment* pAttachment) {
-        if (m_pAttachments) {
-            Attachment* pLast = m_pAttachments;
-            while (pLast->m_pNext) pLast = pLast->m_pNext;
-            pLast->m_pNext = pAttachment;
-        } else {
-            m_pAttachments = pAttachment;
-        }
-    }
+
     void FUN_004e9080(int iUnknown);
     MobileObject* FUN_004e5750();       // the attached mobile, if any
     ScriptVariables* GetScriptVariables();   // 0x004e7020
