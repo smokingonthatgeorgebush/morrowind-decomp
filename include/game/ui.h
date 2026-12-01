@@ -364,6 +364,9 @@ void UI_UpdateEncumbrance();                    // 0x005cd1b0
 void UI_UpdateInventoryWindowTitle();           // 0x005ce080
 bool MenuInventory_OnUpdate(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // 0x005cadd0
 extern UI_ID g_idMenuInventory;                 // 0x007d3988
+extern UI_ID g_idMenuStat_health_fillbar;
+extern UI_ID g_idMenuStat_magic_fillbar;        // 0x007d6d44
+extern UI_ID g_idMenuStat_fatigue_fillbar;
 extern bool g_bMenuInventoryUpdateRequested;    // 0x007d3b65: set before the inventory menu's update event
 Element* UI_ShowMessageBox(const char* pcMessage, const char* pcImage, bool bShowInDialog);   // 0x005f90c0
 void FUN_005f73d0(Statistic* pHealth);          // updates the HUD's enemy health bar

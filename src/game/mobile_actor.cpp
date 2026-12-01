@@ -15,9 +15,6 @@
 #include <game/world_controller.h>
 #include <game/ui.h>
 
-extern UI_ID g_idMenuStat_magic_fillbar;
-extern UI_ID g_idMenuStat_fatigue_fillbar;
-
 extern int DAT_0078b0a8[];         // per animation group: 2 = a creature attack
 
 // Active in the simulation, and its reference not disabled.

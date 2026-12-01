@@ -18,7 +18,6 @@
 #include <game/world_controller.h>
 
 extern UI_ID g_idMenuStat;
-extern UI_ID g_idMenuStat_health_fillbar;
 
 // Dead (0x13) or dying (0x12).
 static inline bool IsDeadOrDying(MobileActor* pMobile) {

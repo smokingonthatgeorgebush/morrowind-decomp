@@ -9,10 +9,14 @@
 struct Collision;
 class ItemData;
 class MobileProjectile;
+class MobileActor;
 
 class MagicSourceInstance : public BaseObject {
 public:
     void ProjectileHit(Collision* pCollision);   // 0x005175c0
+    // A spell absorbed by Spell Absorption: the caster's magicka cost (or the
+    // enchantment's charge cost) goes to the absorbing actor's magicka.
+    void OnAbsorbedMagic(MobileActor* pMobile);  // 0x00519900
     float m_fOverrideCastChance;            // +0x10
     Reference* m_pTarget;                   // +0x14
     bool m_bBypassResistances;              // +0x18

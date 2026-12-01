@@ -1387,6 +1387,10 @@
         {
           "address": "0x004553b0",
           "name": "?GetInstanceFromSerial@MagicInstanceController@@QAEPAVMagicSourceInstance@@I@Z"
+        },
+        {
+          "address": "0x00519900",
+          "name": "?OnAbsorbedMagic@MagicSourceInstance@@QAEXPAVMobileActor@@@Z"
         }
       ]
     },
