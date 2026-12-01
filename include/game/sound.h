@@ -10,7 +10,7 @@ struct SoundBuffer;
 class Sound : public BaseObject {
 public:
     Sound();                                     // 0x00510490
-    virtual ~Sound();
+    virtual ~Sound();                            // 0x00510500
     void Release(int iUnused);                   // 0x005109f0
     bool IsPlaying();                            // 0x00510b80
     bool IsLooping();                            // 0x00510ba0

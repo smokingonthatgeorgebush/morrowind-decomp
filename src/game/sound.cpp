@@ -13,6 +13,10 @@ Sound::Sound() {
     m_pSoundBuffer = 0;
 }
 
+Sound::~Sound() {
+    Release(0);
+}
+
 void Sound::Release(int) {
     if (m_pSoundBuffer) {
         if (g_pWorldController->m_pAudioController->GetSoundBufferStatus(m_pSoundBuffer) & DSBSTATUS_PLAYING) {
