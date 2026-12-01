@@ -31,17 +31,37 @@ enum EnchantmentCastType {
 };
 
 // MWSE Spell. The effects (8 x 0x18 bytes from +0x34) are not declared yet.
+// One effect of a spell, enchantment or potion (MWSE Effect).
+struct Effect {
+    short m_sEffectID;            // +0x00: -1 unused
+    signed char m_cSkillID;       // +0x02
+    signed char m_cAttributeID;   // +0x03
+    int m_iRangeType;             // +0x04: self, touch, target
+    int m_iRadius;                // +0x08
+    int m_iDuration;              // +0x0C
+    int m_iMagnitudeMin;          // +0x10
+    int m_iMagnitudeMax;          // +0x14
+};
+MW_ASSERT_SIZE(Effect, 0x18);
+
+class MobileActor;
+
 class Spell : public Object {
 public:
+    Effect* GetLeastProficientEffect(MobileActor* pMobile);   // 0x004aa850
+    int GetLeastProficientSchool(MobileActor* pMobile);       // 0x004aa910
+
     char* m_pcObjectID;           // +0x28
     char* m_pcName;               // +0x2C
     signed char m_cCastType;      // +0x30 (SpellCastType)
     char m_pad31;
     unsigned short m_usMagickaCost;   // +0x32
+    Effect m_akEffects[8];        // +0x34
+    unsigned int m_uiSpellFlags;  // +0xF4
 };
 MW_ASSERT_OFFSET(Spell, m_cCastType, 0x30);
+MW_ASSERT_SIZE(Spell, 0xF8);
 
-// MWSE Enchantment. The effects (from +0x34) are not declared yet.
 class Enchantment : public Object {
 public:
     char* m_pcObjectID;           // +0x28
@@ -49,8 +69,12 @@ public:
     char m_pad2D;
     unsigned short m_usChargeCost;    // +0x2E
     unsigned short m_usMaxCharge;     // +0x30
+    char m_pad32[2];
+    Effect m_akEffects[8];        // +0x34
+    unsigned int m_uiFlags;       // +0xF4
 };
 MW_ASSERT_OFFSET(Enchantment, m_ucCastType, 0x2C);
+MW_ASSERT_SIZE(Enchantment, 0xF8);
 
 struct MagicSourceCombo {
     void Set(BaseObject* pSource, unsigned char ucType) {

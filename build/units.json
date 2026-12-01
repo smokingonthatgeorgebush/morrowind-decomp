@@ -1233,10 +1233,6 @@
           "name": "?GetSimulationTimestamp@WorldController@@QAEMXZ"
         },
         {
-          "address": "0x004ac880",
-          "name": "?AddByObject@SpellList@@QAE_NPAVSpell@@@Z"
-        },
-        {
           "address": "0x0056f730",
           "name": "?CheckPlayerDist@ProcessManager@@QAEXXZ"
         }
@@ -1489,14 +1485,6 @@
       "module": "game",
       "functions": [
         {
-          "address": "0x004acb50",
-          "name": "?ContainsObject@SpellList@@QAE_NPAX@Z"
-        },
-        {
-          "address": "0x004acbe0",
-          "name": "?RemoveByObject@SpellList@@QAEXPAX@Z"
-        },
-        {
           "address": "0x004b6e60",
           "name": "??_GGameSetting@@UAEPAXI@Z"
         },
@@ -1517,10 +1505,6 @@
         {
           "address": "0x0047b3b0",
           "name": "?TES3_Rand@@YAHI@Z"
-        },
-        {
-          "address": "0x004aa910",
-          "name": "?GetLeastProficientSchool@Spell@@QAEHPAVMobileActor@@@Z"
         },
         {
           "address": "0x0055d7d0",
@@ -2300,6 +2284,34 @@
         {
           "address": "0x00510c30",
           "name": "?SetVolumeRaw@Sound@@QAEXE@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/spell.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004aa910",
+          "name": "?GetLeastProficientSchool@Spell@@QAEHPAVMobileActor@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/spell_list.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ac880",
+          "name": "?AddByObject@SpellList@@QAE_NPAVSpell@@@Z"
+        },
+        {
+          "address": "0x004acb50",
+          "name": "?ContainsObject@SpellList@@QAE_NPAVSpell@@@Z"
+        },
+        {
+          "address": "0x004acbe0",
+          "name": "?RemoveByObject@SpellList@@QAEXPAVSpell@@@Z"
         }
       ]
     },

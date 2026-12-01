@@ -1,4 +1,4 @@
-// WorldController global scripts and timestamp, spell lists, process manager.
+// WorldController global scripts and timestamp, process manager.
 #include <mw/common.h>
 
 class ListNode {
@@ -101,34 +101,6 @@ void WorldController::AddGlobalScript(Script* pScript, Reference* pReference) {
 float WorldController::GetSimulationTimestamp() {
     return (DAT_00775e56[(int)m_pGvarMonth->m_fValue] + m_pGvarYear->m_fValue * 365.0 + m_pGvarDay->m_fValue) * 24.0 +
            m_pGvarGameHour->m_fValue;
-}
-
-class TypeTag {
-public:
-    unsigned int FUN_004ee8b0();   // the object type
-};
-class Spell {
-public:
-    char m_pad00[4];
-    TypeTag m_kType;   // +0x04
-};
-
-class SpellList {
-public:
-    bool AddByObject(Spell* pSpell);
-    bool m_bHasSpells;   // +0x00
-    char m_pad01[3];
-    StlList m_kList;     // +0x04
-};
-
-bool SpellList::AddByObject(Spell* pSpell) {
-    if (pSpell->m_kType.FUN_004ee8b0() != 0x4C455053 /* SPEL */) return false;
-    m_bHasSpells = true;
-    for (ListNode* p = m_kList.FUN_0047e710(); p; p = m_kList.FUN_0047e720()) {
-        if (p->m_pData == pSpell) return false;
-    }
-    m_kList.FUN_0047e360(pSpell);
-    return true;
 }
 
 class CriticalSection {

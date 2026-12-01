@@ -4,9 +4,18 @@
 
 #include <game/iterated_list.h>
 
+class Spell;
+
 class SpellList {
 public:
-    int m_iUnknown00;        // +0x00
+    bool AddByObject(Spell* pSpell);        // 0x004ac880: only SPEL records; false if already there
+    bool ContainsObject(Spell* pSpell);     // 0x004acb50
+    void RemoveByObject(Spell* pSpell);     // 0x004acbe0
+
+    // MWSE has an int here; the code reads and writes one byte. Adding a
+    // spell sets it, and ContainsObject does not search while it is clear.
+    bool m_bHasSpells;       // +0x00
+    char m_pad01[3];
     IteratedList m_kList;    // +0x04: Spell*
 };
 MW_ASSERT_OFFSET(SpellList, m_kList, 0x04);

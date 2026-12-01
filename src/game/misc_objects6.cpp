@@ -1,4 +1,4 @@
-// Inventory tiles, game settings and spell lists.
+// Inventory tiles and game settings.
 #include <stdlib.h>
 #include <mw/common.h>
 
@@ -49,41 +49,3 @@ GameSetting::~GameSetting() {
     if (DAT_00794800[m_iIndex].m_pcName[0] == 's' && m_pcValue) free(m_pcValue);
 }
 
-class ListNode {
-public:
-    char m_pad00[8];
-    void* m_pData;   // +0x08
-};
-class StlList {
-public:
-    ListNode* FUN_0047e710();   // first
-    ListNode* FUN_0047e720();   // next
-    void FUN_0047e610(ListNode* pNode);   // remove
-};
-
-class SpellList {
-public:
-    bool ContainsObject(void* pSpell);
-    void RemoveByObject(void* pSpell);
-    bool m_bHasSpells;   // +0x00
-    char m_pad01[3];
-    StlList m_kList;     // +0x04
-};
-
-bool SpellList::ContainsObject(void* pSpell) {
-    if (m_bHasSpells) {
-        for (ListNode* p = m_kList.FUN_0047e710(); p; p = m_kList.FUN_0047e720()) {
-            if (p->m_pData == pSpell) return true;
-        }
-    }
-    return false;
-}
-
-void SpellList::RemoveByObject(void* pSpell) {
-    for (ListNode* p = m_kList.FUN_0047e710(); p; p = m_kList.FUN_0047e720()) {
-        if (p->m_pData == pSpell) {
-            m_kList.FUN_0047e610(p);
-            return;
-        }
-    }
-}
