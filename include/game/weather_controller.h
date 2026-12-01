@@ -8,6 +8,7 @@
 #include <ni/NiRefObject.h>
 
 class DataHandler;
+class NiFogProperty;
 class NiNode;
 class NiRenderer;
 class Region;
@@ -27,6 +28,7 @@ class WeatherController {
 public:
     int GetCurrentWeatherIndex();          // 0x004424e0: -1 without a weather
     void SetBackgroundToFog(NiPointer<NiRenderer> spRenderer);   // 0x0043eb20
+    void SetFogColour(NiPointer<NiFogProperty> spFog);           // 0x0043eb80
     void EnableSky();                      // 0x00440820
     void DisableSky();                     // 0x00440870
 

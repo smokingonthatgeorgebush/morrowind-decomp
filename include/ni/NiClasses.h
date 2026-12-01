@@ -10,6 +10,7 @@ class NiRTTI;
 #include <ni/NiAVObject.h>
 #include <ni/NiCamera.h>
 #include <ni/NiDynamicEffect.h>
+#include <ni/NiFogProperty.h>
 #include <ni/NiLight.h>
 #include <ni/NiMaterialProperty.h>
 #include <ni/NiNode.h>
@@ -44,7 +45,6 @@ class NiExtraData { public: static NiObject* CreateObject(); static const NiRTTI
 class NiFlipController { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiFloatData { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiFltAnimationNode { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
-class NiFogProperty { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiGeomMorpherController { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiGeometry { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiGeometryData { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };

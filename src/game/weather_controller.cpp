@@ -1,15 +1,32 @@
 // TES3::WeatherController: the fog colour as the renderer's background,
 // showing and hiding the sky, and the current weather.
 #include <game/data_handler.h>
+#include <game/util.h>
 #include <game/ui.h>
 #include <game/water_controller.h>
 #include <game/weather_controller.h>
 #include <game/world_controller.h>
+#include <ni/NiFogProperty.h>
 #include <ni/NiNode.h>
 #include <ni/NiRenderer.h>
 
 void WeatherController::SetBackgroundToFog(NiPointer<NiRenderer> spRenderer) {
     spRenderer->SetBackgroundColor(m_kCurrentFogColor);
+}
+
+// Packs the current fog colour (opaque) into the property.
+// NOT MATCHING YET (0x0043eb80): the original builds the packed colour in
+// eax and loads the property's vtable into edx when releasing the pointer;
+// ours swaps the two registers.
+void WeatherController::SetFogColour(NiPointer<NiFogProperty> spFog) {
+    float fB = m_kCurrentFogColor.b;
+    float fG = m_kCurrentFogColor.g;
+    float fR = m_kCurrentFogColor.r;
+    int iA = FloatToInt(255.0f);
+    int iR = FloatToInt(fR * 255.0f);
+    int iG = FloatToInt(fG * 255.0f);
+    int iB = FloatToInt(fB * 255.0f);
+    spFog->m_uiColor = (((iA << 8 | iR) << 8 | iG) << 8) | iB;
 }
 
 void WeatherController::EnableSky() {

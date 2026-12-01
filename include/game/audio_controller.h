@@ -16,6 +16,7 @@
 
 #include <game/data_handler.h>
 #include <game/debug.h>
+#include <game/util.h>
 #include <game/world_controller.h>
 
 // DirectX 7 values; VC6's own dsound.h predates them.
@@ -55,14 +56,6 @@ public:
 #define NI_HALF_PI (0.5f * NI_PI)
 
 #include <ni/NiPoint3.h>
-
-// Round with the FPU's current mode instead of the C runtime's truncation.
-inline int FloatToInt(float f) {
-    int i;
-    __asm fld f
-    __asm fistp i
-    return i;
-}
 
 
 // A loaded sound: its DirectSound buffer, optional 3D interface and data.
