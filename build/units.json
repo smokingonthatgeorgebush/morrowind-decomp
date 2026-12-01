@@ -953,6 +953,20 @@
       ]
     },
     {
+      "source": "src/game/game_setting.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b6e60",
+          "name": "??_GGameSetting@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004b6e80",
+          "name": "??1GameSetting@@UAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/hud_fill_bars.cpp",
       "module": "game",
       "functions": [
@@ -1417,20 +1431,6 @@
         {
           "address": "0x004b2c00",
           "name": "?GetDialogue@@YAPAXHH@Z"
-        }
-      ]
-    },
-    {
-      "source": "src/game/misc_objects6.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x004b6e60",
-          "name": "??_GGameSetting@@UAEPAXI@Z"
-        },
-        {
-          "address": "0x004b6e80",
-          "name": "??1GameSetting@@UAE@XZ"
         }
       ]
     },

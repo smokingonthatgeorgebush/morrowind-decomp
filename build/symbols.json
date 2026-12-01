@@ -209,6 +209,7 @@
     "?g_apcMagicSchoolSounds@@3PAY03PBDA": "0x0079259c",
     "?g_apcArmorSlotNames@@3PAPBDA": "0x007944f8",
     "?g_apcClothingSlotNames@@3PAPBDA": "0x00794524",
+    "?g_akGameSettingInfo@@3PAUGameSettingInfo@@A": "0x00794800",
     "?g_iScriptFunctionNameCount@@3HA": "0x007aaa24",
     "?g_szEmptyString@@3PADA": "0x007c6180",
     "?g_pWorldController@@3PAUWorldController@@A": "0x007c67dc",
