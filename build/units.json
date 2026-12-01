@@ -747,6 +747,26 @@
       ]
     },
     {
+      "source": "src/game/dialogue.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b2c00",
+          "name": "?GetDialogue@@YAPAVDialogue@@HH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/dialogue_info.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004af3a0",
+          "name": "?UnloadId@DialogueInfo@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/enchantment.cpp",
       "module": "game",
       "functions": [
@@ -1425,16 +1445,6 @@
       ]
     },
     {
-      "source": "src/game/misc_objects4.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x004b2c00",
-          "name": "?GetDialogue@@YAPAXHH@Z"
-        }
-      ]
-    },
-    {
       "source": "src/game/misc_objects7.cpp",
       "module": "game",
       "functions": [
@@ -1445,16 +1455,6 @@
         {
           "address": "0x0055dbd0",
           "name": "?Clear@KillCounter@@QAEXXZ"
-        }
-      ]
-    },
-    {
-      "source": "src/game/misc_objects8.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x004af3a0",
-          "name": "?UnloadId@DialogueInfo@@QAEXXZ"
         }
       ]
     },

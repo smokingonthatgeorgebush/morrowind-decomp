@@ -1,0 +1,17 @@
+// A string buffer for the main thread and one for the loading thread (MWSE:
+// TES3_getThreadSafeStringBuffer).
+#ifndef GAME_STRING_BUFFER_H
+#define GAME_STRING_BUFFER_H
+
+#include <windows.h>
+#include <mw/common.h>
+
+class ThreadSafeStringBuffer {
+public:
+    char* Get();                       // 0x004d51b0
+
+    char m_acMain[0x1400];             // +0x0000
+    char m_acLoading[0x1400];          // +0x1400
+};
+
+#endif // GAME_STRING_BUFFER_H

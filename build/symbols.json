@@ -207,6 +207,8 @@
     "?g_asCumulativeMonthDays@@3PAFA": "0x00775e56",
     "?g_bRandNotSeeded@@3_NA": "0x00789cac",
     "?g_apcMagicSchoolSounds@@3PAY03PBDA": "0x0079259c",
+    "?g_aiDialogueEntryCounts@@3PAHA": "0x0079331c",
+    "?g_apDialogueEntries@@3PAPAUDialogueEntry@@A": "0x00793328",
     "?g_apcArmorSlotNames@@3PAPBDA": "0x007944f8",
     "?g_apcClothingSlotNames@@3PAPBDA": "0x00794524",
     "?g_akGameSettingInfo@@3PAUGameSettingInfo@@A": "0x00794800",
