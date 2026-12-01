@@ -1,4 +1,6 @@
 // TES3::BodyPart: construction.
+#include <windows.h>
+#include <game/tes3_file.h>
 #include <string.h>
 #include <game/body_part.h>
 #include <game/util.h>
@@ -12,4 +14,15 @@ BodyPart::BodyPart() {
     memset(&m_cPart, 0, 4);   // part, vampiric, flags, part type
     m_spMirroredNode = 0;
     m_kObjectType.m_iType = 0x59444F42;   // BODY
+}
+
+// BYDT is the part, vampire flag, flags and part type.
+bool BodyPart::SaveRecordSpecific(TES3File* pFile) {
+    WriteFileHeader(pFile);
+    pFile->WriteChunkData('EMAN', PhysicalObject::GetObjectID(), lstrlenA(PhysicalObject::GetObjectID()) + 1);
+    pFile->WriteChunkData('LDOM', GetModelPath(), lstrlenA(GetModelPath()) + 1);
+    pFile->WriteChunkData('MANF', GetRaceID(), lstrlenA(GetRaceID()) + 1);
+    pFile->WriteChunkData('TDYB', &m_cPart, 4);
+    pFile->EndRecord();
+    return true;
 }

@@ -1,7 +1,9 @@
 // TES3::Skill: the description, read from the source file on demand.
 #include <stdlib.h>
+#include <string.h>
 #include <game/data_handler.h>
 #include <game/skill.h>
+#include <game/tes3_file.h>
 
 const char* Skill::LoadDescription() {
     if (!g_pDataHandler->m_pNonDynamicData->m_bIsModifyingMasters) ReadDescription();
@@ -13,4 +15,20 @@ void Skill::FreeDescription() {
         free(m_pcDescription);
         m_pcDescription = 0;
     }
+}
+
+bool Skill::SaveRecordSpecific(TES3File* pFile) {
+    WriteFileHeader(pFile);
+    pFile->WriteChunkData('XDNI', &m_iSkill, 4);
+    SkillData kData;
+    kData.m_iGoverningAttribute = m_iGoverningAttribute;
+    kData.m_iSpecialization = m_iSpecialization;
+    kData.m_afProgressActions[0] = m_afProgressActions[0];
+    kData.m_afProgressActions[1] = m_afProgressActions[1];
+    kData.m_afProgressActions[2] = m_afProgressActions[2];
+    kData.m_afProgressActions[3] = m_afProgressActions[3];
+    pFile->WriteChunkData('TDKS', &kData, sizeof(kData));
+    if (m_pcDescription) pFile->WriteChunkData('CSED', m_pcDescription, strlen(m_pcDescription));
+    pFile->EndRecord();
+    return true;
 }

@@ -8,6 +8,7 @@ class Static : public PhysicalObject {
 public:
     Static();                // 0x004a72d0
     virtual ~Static();       // 0x004a7350
+    virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a7460
 
     char* m_pcModel;         // +0x30
 };

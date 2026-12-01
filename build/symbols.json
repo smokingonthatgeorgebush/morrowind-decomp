@@ -61,6 +61,7 @@
     "?GetSkillType@SkillStatistic@@QAEIXZ": "0x004eee40",
     "??0PhysicalObject@@QAE@XZ": "0x004eee80",
     "??1PhysicalObject@@UAE@XZ": "0x004eef50",
+    "?GetObjectID@PhysicalObject@@UAEPBDXZ": "0x004ef8c0",
     "??0SceneObject@@QAE@XZ": "0x004f0070",
     "??1SceneObject@@UAE@XZ": "0x004f0140",
     "??0Object@@QAE@XZ": "0x004f0be0",

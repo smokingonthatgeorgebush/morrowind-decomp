@@ -36,8 +36,16 @@ enum SkillID {
     SKILL_COUNT = 27
 };
 
+// A skill's SKDT subrecord.
+struct SkillData {
+    int m_iGoverningAttribute;                 // +0x00
+    int m_iSpecialization;                     // +0x04
+    float m_afProgressActions[4];              // +0x08
+};
+
 class Skill : public BaseObject {
 public:
+    virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a87d0
     const char* LoadDescription();             // 0x004a8990
     void ReadDescription();                    // 0x004a8a80: from the source file
     void FreeDescription();                    // 0x004a8c60

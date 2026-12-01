@@ -679,6 +679,10 @@
         {
           "address": "0x004a1340",
           "name": "??0BodyPart@@QAE@XZ"
+        },
+        {
+          "address": "0x004a1670",
+          "name": "?SaveRecordSpecific@BodyPart@@UAE_NPAVTES3File@@@Z"
         }
       ]
     },
@@ -790,6 +794,10 @@
       "source": "src/game/class.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x004a7fc0",
+          "name": "?SaveRecordSpecific@Class@@UAE_NPAVTES3File@@@Z"
+        },
         {
           "address": "0x004a81d0",
           "name": "?LoadDescription@Class@@QAEPBDXZ"
@@ -1191,6 +1199,16 @@
         {
           "address": "0x004b6e80",
           "name": "??1GameSetting@@UAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/global_variable.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ada00",
+          "name": "?SaveRecordSpecific@GlobalVariable@@UAE_NPAVTES3File@@@Z"
         }
       ]
     },
@@ -2702,6 +2720,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004a87d0",
+          "name": "?SaveRecordSpecific@Skill@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004a8990",
           "name": "?LoadDescription@Skill@@QAEPBDXZ"
         },
@@ -2816,6 +2838,10 @@
         {
           "address": "0x004a7350",
           "name": "??1Static@@UAE@XZ"
+        },
+        {
+          "address": "0x004a7460",
+          "name": "?SaveRecordSpecific@Static@@UAE_NPAVTES3File@@@Z"
         }
       ]
     },

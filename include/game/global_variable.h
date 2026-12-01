@@ -6,6 +6,8 @@
 
 class GlobalVariable : public BaseObject {
 public:
+    virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004ada00
+
     char m_szName[32];        // +0x10
     char m_cValueType;        // +0x30: 's', 'l' or 'f'
     char m_pad31[3];
