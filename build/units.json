@@ -1239,6 +1239,16 @@
       ]
     },
     {
+      "source": "src/game/language.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00467850",
+          "name": "?LoadLanguageFromINI@@YAHXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/leveled_creature.cpp",
       "module": "game",
       "functions": [

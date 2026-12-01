@@ -247,6 +247,7 @@
     "?g_pDataHandler@@3PAVDataHandler@@A": "0x007c67e0",
     "?g_pGame@@3PAVGame@@A": "0x007c6cdc",
     "?m_RTTI@MasterPropertyAccumulator@OffscreenSceneGraph@@2VNiRTTI@@B": "0x007c7438",
+    "?g_iLanguage@@3HA": "0x007c8420",
     "?m_RTTI@BSMirroredNode@@2VNiRTTI@@B": "0x007c8af8",
     "?g_bSuppressWarningDialog@@3_NA": "0x007c8f71",
     "?g_pcAnimGroupListName@@3PBDB": "0x007c952c",
