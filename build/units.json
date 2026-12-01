@@ -1419,6 +1419,10 @@
         {
           "address": "0x005c00a0",
           "name": "?ShowDialogueMessage@@YAXPBDHH@Z"
+        },
+        {
+          "address": "0x005c0b60",
+          "name": "?UI_ReenableMenuDialog@@YAXXZ"
         }
       ]
     },

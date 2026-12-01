@@ -81,7 +81,6 @@
     "?SetText@Element@@QAEXPBD@Z": "0x0058ad30",
     "?UI_SaveMenuPosition@@YAXPAVElement@@H@Z": "0x00596fa0",
     "?UI_CreateResponseText@@YAXPAVElement@@PBDHH@Z": "0x005c00d0",
-    "?UI_ReenableMenuDialog@@YAXXZ": "0x005c0b60",
     "?MenuInventory_OnUpdate@@YA_NPAVElement@@HHH0@Z": "0x005cadd0",
     "?UI_UpdateInventoryTiles@@YAXXZ": "0x005cc910",
     "?UI_UpdateEncumbrance@@YAXXZ": "0x005cd1b0",

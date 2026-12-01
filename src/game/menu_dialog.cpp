@@ -1,6 +1,7 @@
 // The dialogue menu (MenuDialog, 0x005be5b0-0x005c0956).
 #include <game/debug.h>
 #include <game/ui.h>
+#include <game/world_controller.h>
 
 extern UI_ID g_idPartHyperText_actor;
 extern UI_ID g_idMenuDialog_perm_disposition;
@@ -46,4 +47,15 @@ int UI_PermanentDispositionMod(int iDelta) {
     pMenu->SetProperty(g_idMenuDialog_perm_disposition, iValue, 1);
     UI_UpdateDialogDisposition();
     return iValue;
+}
+
+void UI_ReenableMenuDialog() {
+    Element* pMenu = UI_FindMenu(g_idMenuDialog);
+    if (pMenu) {
+        bool bWaiting = pMenu->m_iUpdateReqTimestamp != 0;
+        pMenu->TimingUpdate();
+        g_pWorldController->m_pMenuController->m_idMenuModeRequest = g_idMenuDialog;
+        pMenu->SetVisible(true);
+        if (!bWaiting) pMenu->PerformLayout(1);
+    }
 }
