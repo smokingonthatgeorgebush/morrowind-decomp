@@ -2,8 +2,12 @@
 // and the light a mobile carries while a light effect is on it.
 #include <float.h>
 #include <game/debug.h>
+#include <game/ai_planner.h>
+#include <game/mob_manager.h>
 #include <game/mobile.h>
 #include <game/reference.h>
+#include <game/world_controller.h>
+#include <ni/NiCollisionGroup.h>
 #include <ni/NiNode.h>
 #include <ni/NiPoint3.h>
 #include <ni/NiPointLight.h>
@@ -94,6 +98,31 @@ void MobileObject::SetLightEffectFalloff(unsigned int uiRadius) {
             NiPointLight* pLight = m_pLightMagicEffectData->m_spLight;
             pLight->m_fLinearAttenuation = 0.1f;
             pLight->m_uiRevisionID++;
+        }
+    }
+}
+
+// Rebuilds this mobile's collision group, and takes its scene graph out of
+// the other actors' groups.
+void MobileObject::ResetCollisionGroup() {
+    if (m_pCollisionGroup) {
+        m_pCollisionGroup->RemoveAll();
+        ProcessManager* pProcessManager = g_pWorldController->m_pMobManager->m_pProcessManager;
+        if (pProcessManager) {
+            IteratedList* pPlanners = &pProcessManager->m_kAIPlanners;
+            pProcessManager->Lock("MobileObject::ResetCollisionGroup");
+            IteratedList::Node* pCursor = pPlanners->m_pCursor;
+            for (IteratedList::Node* p = pPlanners->GetFirst(); p; p = pPlanners->GetNext()) {
+                MobileActor* pMobile = ((AIPlanner*)p->m_pData)->m_pMobileActor;
+                if (pMobile && pMobile != this && pMobile->m_pCollisionGroup && m_pReference->m_spSceneNode) {
+                    NiNode* pRoot = FindRootCollisionNode(m_pReference->m_spSceneNode);
+                    if (pRoot) pMobile->m_pCollisionGroup->FUN_006fd610(pRoot);
+                }
+            }
+            pPlanners->m_pCursor = pCursor;
+            pProcessManager->Unlock();
+            if (m_pReference->m_spSceneNode) m_pCollisionGroup->AddCollider(m_pReference->m_spSceneNode, -1, 1);
+            SetActorFlag40(true);
         }
     }
 }

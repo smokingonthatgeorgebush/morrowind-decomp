@@ -53,6 +53,9 @@ public:
     short GetShortValue(unsigned int uiIndex, bool bUseLocalVars);   // 0x004ffb90
     long GetLongValue(unsigned int uiIndex, bool bUseLocalVars);     // 0x004ffc00
     float GetFloatValue(unsigned int uiIndex, bool bUseLocalVars);   // 0x004ffc70
+    void SetToCompiledResult(ScriptHeader* pHeader, void* pMachineCode, const char* pcVarNames, bool bUnknown);   // 0x004fda40
+    void ResetEventsAndVars();                                       // 0x004ff450
+    void FUN_004fdb00();
 
     ScriptHeader m_kHeader;            // +0x10
     char** m_ppcShortVarNames;         // +0x44

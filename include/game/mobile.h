@@ -90,6 +90,7 @@ public:
     void SetLightEffectDiffuseCol(float fRed, float fGreen, float fBlue);   // 0x00562350
     void SetLightEffectFalloff(unsigned int uiRadius);         // 0x00562490
     void RemoveLight();                                        // 0x00562510
+    void ResetCollisionGroup();   // 0x0055ecb0
     float GetFacing();                                         // 0x0055ff00: the reference's z rotation, 0 without one
     // Moves the reference to a point, refusing (with a warning) a NaN or
     // infinite x.

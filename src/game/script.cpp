@@ -1,5 +1,6 @@
 // TES3::Script: construction, and reading local variables, from the
 // script's own values or from those of the reference running it.
+#include <stdlib.h>
 #include <string.h>
 #include <game/debug.h>
 #include <game/script.h>
@@ -55,4 +56,23 @@ float Script::GetFloatValue(unsigned int uiIndex, bool bUseLocalVars) {
     }
     if (bUseLocalVars && g_pScriptLocalVariables) return g_pScriptLocalVariables->m_pfFloatValues[uiIndex];
     return m_kVarValues.m_pfFloatValues[uiIndex];
+}
+
+// Takes copies of the compiled machine code and variable names.
+void Script::SetToCompiledResult(ScriptHeader* pHeader, void* pMachineCode, const char* pcVarNames, bool bUnknown) {
+    m_kHeader = *pHeader;
+    free(m_pcVarNames);
+    m_pcVarNames = 0;
+    if (m_kHeader.m_uiLocalVarNameSize) {
+        m_pcVarNames = (char*)calloc(1, m_kHeader.m_uiLocalVarNameSize);
+        memcpy(m_pcVarNames, pcVarNames, m_kHeader.m_uiLocalVarNameSize);
+    }
+    free(m_pucMachineCode);
+    m_pucMachineCode = 0;
+    if (m_kHeader.m_uiDataSize) {
+        m_pucMachineCode = (unsigned char*)calloc(1, m_kHeader.m_uiDataSize);
+        memcpy(m_pucMachineCode, pMachineCode, m_kHeader.m_uiDataSize);
+    }
+    ResetEventsAndVars();
+    if (bUnknown) FUN_004fdb00();
 }

@@ -1729,6 +1729,10 @@
           "name": "?GetInventory@MobileObject@@QAEPAVInventory@@XZ"
         },
         {
+          "address": "0x0055ecb0",
+          "name": "?ResetCollisionGroup@MobileObject@@QAEXXZ"
+        },
+        {
           "address": "0x0055ff00",
           "name": "?GetFacing@MobileObject@@QAEMXZ"
         },
@@ -2496,6 +2500,10 @@
         {
           "address": "0x004fd830",
           "name": "??0Script@@QAE@XZ"
+        },
+        {
+          "address": "0x004fda40",
+          "name": "?SetToCompiledResult@Script@@QAEXPAUScriptHeader@@PAXPBD_N@Z"
         },
         {
           "address": "0x004ffb90",
