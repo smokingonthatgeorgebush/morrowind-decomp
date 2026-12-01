@@ -741,6 +741,10 @@
         {
           "address": "0x004dc030",
           "name": "?InsertReference@Cell@@QAEXPAVReference@@@Z"
+        },
+        {
+          "address": "0x004e25e0",
+          "name": "?SetName@Cell@@UAEXPBD@Z"
         }
       ]
     },
@@ -2242,6 +2246,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004fd830",
+          "name": "??0Script@@QAE@XZ"
+        },
+        {
           "address": "0x004ffb90",
           "name": "?GetShortValue@Script@@QAEFI_N@Z"
         },
@@ -2500,6 +2508,10 @@
         {
           "address": "0x004b67c0",
           "name": "?GetNextSubrecord@TES3File@@QAEIXZ"
+        },
+        {
+          "address": "0x004b67f0",
+          "name": "?HasNextSubrecord@TES3File@@QAE_NXZ"
         },
         {
           "address": "0x004b6c50",

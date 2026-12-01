@@ -1,7 +1,37 @@
-// TES3::Script: reading local variables, from the script's own values or
-// from those of the reference running it.
+// TES3::Script: construction, and reading local variables, from the
+// script's own values or from those of the reference running it.
+#include <string.h>
 #include <game/debug.h>
 #include <game/script.h>
+
+// The interpreter's state, which a new script resets (not identified yet).
+extern int DAT_007cead0[10];
+extern int DAT_007ce944[10];
+extern int DAT_007cebd0;
+extern int DAT_007cebd4;
+extern char DAT_007cebdc;
+extern int DAT_007cec00;
+extern int DAT_007cebcc;
+
+Script::Script() {
+    memset(&m_kHeader, 0, sizeof(m_kHeader));
+    memset(DAT_007cead0, 0, sizeof(DAT_007cead0));
+    memset(DAT_007ce944, 0, sizeof(DAT_007ce944));
+    m_ppcShortVarNames = 0;
+    m_ppcLongVarNames = 0;
+    m_ppcFloatVarNames = 0;
+    m_pcVarNames = 0;
+    m_pucMachineCode = 0;
+    m_iUnknown54 = 0;
+    g_pScriptLocalVariables = 0;
+    DAT_007cebd0 = 0;
+    DAT_007cebd4 = 0;
+    DAT_007cebdc = 0;
+    DAT_007cec00 = 0;
+    DAT_007cebcc = 0;
+    g_uiScriptOpCode = 0xFFFF;
+    m_kObjectType.m_iType = 0x54504353;   // SCPT
+}
 
 short Script::GetShortValue(unsigned int uiIndex, bool bUseLocalVars) {
     if (uiIndex >= m_kHeader.m_uiShortCount) {

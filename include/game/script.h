@@ -3,6 +3,7 @@
 #ifndef GAME_SCRIPT_H
 #define GAME_SCRIPT_H
 
+#include <string.h>
 #include <game/object.h>
 
 class DialogueInfo;
@@ -22,6 +23,7 @@ MW_ASSERT_SIZE(ScriptHeader, 0x34);
 // reference running it.
 class ScriptVariables {
 public:
+    ScriptVariables() { memset(this, 0, sizeof(*this)); }
     ~ScriptVariables();   // 0x004fd380
 
     short* m_psShortValues;            // +0x00
@@ -37,6 +39,7 @@ extern ScriptVariables* g_pScriptLocalVariables;   // 0x007cebf8
 
 class Script : public BaseObject {
 public:
+    Script();                                                        // 0x004fd830
     void Execute(Reference* pReference, ScriptVariables* pVariables, DialogueInfo* pInfo, Reference* pReference2);   // 0x005028a0
     short GetShortValue(unsigned int uiIndex, bool bUseLocalVars);   // 0x004ffb90
     long GetLongValue(unsigned int uiIndex, bool bUseLocalVars);     // 0x004ffc00
@@ -62,6 +65,9 @@ struct GlobalScript {
     Script* m_pScript;                 // +0x04
 };
 MW_ASSERT_SIZE(GlobalScript, 0x08);
+
+// The opcode being run (MWSE TES3_OP_IMAGE); 0xFFFF when none.
+extern unsigned int g_uiScriptOpCode;   // 0x007a91c4
 
 // How many script functions have names; the compiler checks the table is
 // complete (0x11BD) when it starts.
