@@ -1137,6 +1137,34 @@
       ]
     },
     {
+      "source": "src/game/leveled_creature.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004cfc40",
+          "name": "?RemoveEntry@LeveledCreature@@QAE_NPAVBaseObject@@G@Z"
+        },
+        {
+          "address": "0x004cfcc0",
+          "name": "?InsertEntry@LeveledCreature@@QAE_NPAVBaseObject@@G@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/leveled_item.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004d0e60",
+          "name": "?RemoveEntry@LeveledItem@@QAE_NPAVBaseObject@@G@Z"
+        },
+        {
+          "address": "0x004d0ee0",
+          "name": "?InsertEntry@LeveledItem@@QAE_NPAVBaseObject@@G@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/load_screen_manager.cpp",
       "module": "game",
       "functions": [
@@ -1311,28 +1339,6 @@
         {
           "address": "0x0055c9d0",
           "name": "?RemoveBySerial@MACTActiveEffects@@QAE_NIE@Z"
-        }
-      ]
-    },
-    {
-      "source": "src/game/misc_objects17.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x004cfc40",
-          "name": "?RemoveEntry@LeveledCreature@@QAE_NPAXG@Z"
-        },
-        {
-          "address": "0x004cfcc0",
-          "name": "?InsertEntry@LeveledCreature@@QAE_NPAXG@Z"
-        },
-        {
-          "address": "0x004d0e60",
-          "name": "?RemoveEntry@LeveledItem@@QAE_NPAXG@Z"
-        },
-        {
-          "address": "0x004d0ee0",
-          "name": "?InsertEntry@LeveledItem@@QAE_NPAXG@Z"
         }
       ]
     },

@@ -6,11 +6,13 @@
 #include <map>
 #include <game/magic.h>
 
+struct Collision;
 class ItemData;
 class MobileProjectile;
 
 class MagicSourceInstance : public BaseObject {
 public:
+    void ProjectileHit(Collision* pCollision);   // 0x005175c0
     float m_fOverrideCastChance;            // +0x10
     Reference* m_pTarget;                   // +0x14
     bool m_bBypassResistances;              // +0x18
