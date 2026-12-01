@@ -13,7 +13,9 @@ public:
     static NiObject* CreateObject();
     static const NiRTTI m_RTTI;
 
-    char m_pad00[0x50];
+    char m_pad00[0x14];
+    unsigned short m_usFlags;        // +0x14: NiProperty flags (Fader::UpdateMaterialProperty sets bit 0)
+    char m_pad16[0x50 - 0x16];
     float m_fAlpha;                  // +0x50
 };
 MW_ASSERT_OFFSET(NiMaterialProperty, m_fAlpha, 0x50);

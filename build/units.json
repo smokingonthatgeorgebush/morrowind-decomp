@@ -965,6 +965,10 @@
         {
           "address": "0x004096b0",
           "name": "?FadeTo@Fader@@QAEXMMP6AXXZ@Z"
+        },
+        {
+          "address": "0x004098f0",
+          "name": "?UpdateMaterialProperty@Fader@@QAEXM@Z"
         }
       ]
     },

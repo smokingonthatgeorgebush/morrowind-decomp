@@ -1,7 +1,8 @@
-// Fader::FadeTo, in a file of its own: UpdateForFrame calls it rather than
-// inlining it, so the two can't share a file.
+// Fader::FadeTo and UpdateMaterialProperty, apart from fader.cpp:
+// UpdateForFrame calls them rather than inlining them.
 #include <math.h>
 #include <game/fader.h>
+#include <ni/NiMaterialProperty.h>
 
 // Fades from the current alpha (or, outside queue mode, from the opposite
 // end) to fTarget over fDuration seconds. In queue mode a fade already
@@ -33,4 +34,23 @@ void Fader::FadeTo(float fTarget, float fDuration, FaderCallback pfnCallback) {
         m_spNode->UpdateEffects();
         m_bActive = true;
     }
+}
+
+// Sets the quad's alpha, clamped to 0-1 in the material (the current alpha
+// keeps the value as given).
+void Fader::UpdateMaterialProperty(float fAlpha) {
+    m_fCurrentAlpha = fAlpha;
+    float fClamped;
+    if (fAlpha > 1.0f) fClamped = 1.0f;
+    else if (fAlpha < 0.0f) fClamped = 0.0f;
+    else fClamped = fAlpha;
+    NiMaterialProperty* pMaterial = (NiMaterialProperty*)(NiProperty*)m_spGeometry->GetProperty(NiProperty::MATERIAL);
+    pMaterial->m_usFlags |= 1;
+    pMaterial->m_fAlpha = fClamped;
+    m_spGeometry->Update(0.0f, false, true);
+    m_spGeometry->UpdateProperties();
+    m_spGeometry->UpdateEffects();
+    m_spNode->Update(0.0f, false, true);
+    m_spNode->UpdateProperties();
+    m_spNode->UpdateEffects();
 }

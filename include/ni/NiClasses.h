@@ -73,7 +73,6 @@ class NiPathController { public: static NiObject* CreateObject(); static const N
 class NiPixelData { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiPlanarCollider { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiPosData { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
-class NiProperty { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiRenderedCubeMap { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiRenderedTexture { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };
 class NiRendererSpecificProperty { public: static NiObject* CreateObject(); static const NiRTTI m_RTTI; };

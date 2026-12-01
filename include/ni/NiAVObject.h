@@ -13,6 +13,19 @@ class NiRTTI;
 
 // The NiObject virtual functions are declared here too, as NiObject itself is
 // still a stub (include/ni/NiClasses.h). Slot names follow MWSE.
+// NiProperty: the base of the render properties (material, fog, ...).
+// Only the reference count is declared so far.
+class NiProperty : public NiRefObject {
+public:
+    enum PropertyType {
+        ALPHA,
+        FOG,
+        MATERIAL,
+    };
+    static NiObject* CreateObject();
+    static const NiRTTI m_RTTI;
+};
+
 class NiAVObject : public NiRefObject {
 public:
     static NiObject* CreateObject();
@@ -58,6 +71,7 @@ public:
     void SetVelocity(const NiPoint3& kVelocity);              // 0x0050e040
     void Update(float fTime, bool bUpdateControllers, bool bUpdateBounds);   // 0x006eb000
     void UpdateProperties();                                  // 0x006eb0e0
+    NiPointer<NiProperty> GetProperty(int iType);              // 0x006ead20
     void UpdateEffects();                                     // 0x006eb380
 
     char m_pad08[0x74 - 0x08];
