@@ -2636,6 +2636,10 @@
           "name": "?RestoreVisibility@Element@@QAEXXZ"
         },
         {
+          "address": "0x00580bb0",
+          "name": "?GetText@Element@@QAEPBDXZ"
+        },
+        {
           "address": "0x005813c0",
           "name": "?SetAutoWidth@Element@@QAEX_N@Z"
         },

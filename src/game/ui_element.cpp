@@ -126,6 +126,16 @@ void Element::RestoreVisibility() {
     }
 }
 
+const char* Element::GetText() {
+    if (GetProperty(UI_PROPERTY_TEXT_INHERIT, 0x10, 0, 0).m_eProperty == UI_PROPERTY_TRUE) {
+        for (Element* p = this; p && p != g_pUIMainRoot && p != g_pUIHelpRoot; p = p->m_pParent) {
+            if (p->m_strRawText != g_acEmptyText) return p->m_strRawText.c_str();
+        }
+        return g_pUIMainRoot->m_strRawText.c_str();
+    }
+    return m_strRawText.c_str();
+}
+
 void Element::UpdateSceneGraph() {
     if (m_bVisible) {
         if (m_bFlagPosChanged) FUN_00587050();

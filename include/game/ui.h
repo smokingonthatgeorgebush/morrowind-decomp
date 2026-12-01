@@ -5,6 +5,7 @@
 #define GAME_UI_H
 
 #include <map>
+#include <string>
 #include <vector>
 #include <mw/common.h>
 #include <game/ui_id.h>
@@ -27,6 +28,7 @@ struct PropertyKey {
 // returns it through a hidden pointer, as GetProperty's callers expect.
 union PropertyValue {
     PropertyValue() {}
+    Property m_eProperty;
     int m_iInteger;
     float m_fFloat;
     void* m_pPointer;
@@ -51,10 +53,16 @@ public:
     void RemoveProperty(Property eProperty);
     short GetPropertyType(Property eProperty);
     PropertyValue GetProperty(PropertyKey kProperty, int iType, int iUnknown1, int iUnknown2);   // 0x00581440
+    // The same function, for a fixed property id (pushed sign-extended, as
+    // MWSE's 4-byte Property enum).
+    PropertyValue GetProperty(int iProperty, int iType, int iUnknown1, int iUnknown2);           // 0x00581440
     void SetProperty(Property eProperty, int iValue, int iType);   // 0x00581f30
     void PerformLayout(int bUpdateTimestamp);       // 0x00583b70
     // Hides the element (flagging the change) unless bVisible is true; it
     // never shows one.
+    // The element's text; with text_inherit set, the first text found going
+    // up to its menu (or the main root's).
+    const char* GetText();                          // 0x00580bb0
     void SetVisibleUnlessTrue(bool bVisible);       // 0x0057f270
     void RestoreVisibility();                       // 0x0057f290: back to the last update's
     // Refreshes the element's menu and, with bFireEvent, sends it the hide
@@ -111,6 +119,7 @@ public:
     bool m_bFlagAutoHeight;                         // +0x115
     char m_pad116[0x160 - 0x116];
     int m_iContentType;                             // +0x160 (a Property)
+    std::string m_strRawText;                       // +0x164 (MWSE rawText)
 };
 MW_ASSERT_OFFSET(Element, m_id, 0x14);
 MW_ASSERT_OFFSET(Element, m_vChildren, 0x18);
@@ -122,6 +131,7 @@ MW_ASSERT_OFFSET(Element, m_bFlagConsumeMouseEvents, 0x7F);
 MW_ASSERT_OFFSET(Element, m_pSceneNode, 0x88);
 MW_ASSERT_OFFSET(Element, m_iChildOffsetX, 0xF4);
 MW_ASSERT_OFFSET(Element, m_bFlagAutoWidth, 0x114);
+MW_ASSERT_OFFSET(Element, m_strRawText, 0x164);
 MW_ASSERT_OFFSET(Element, m_iContentType, 0x160);
 
 class MenuController;
@@ -271,6 +281,13 @@ enum UIPaletteProperty {
     UI_PROPERTY_NEGATIVE_COLOR = -0x7F00,
     UI_PROPERTY_COUNT_COLOR = -0x7EFF,
 };
+
+// Fixed property ids (MWSE Property).
+const int UI_PROPERTY_TEXT_INHERIT = -0x7F98;
+const short UI_PROPERTY_TRUE = -0x7F43;     // MWSE boolean_true ("true" in the engine)
+
+// The text that means "none" when looking for inherited text.
+extern char g_acEmptyText[];                        // 0x007c6180
 
 // The help menu's fixed id (MWSE Property HelpMenu).
 const UI_ID UI_ID_HELP_MENU = -0x7EFB;
