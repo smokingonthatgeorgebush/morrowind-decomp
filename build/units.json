@@ -1621,6 +1621,10 @@
           "name": "?IsAffectedByAlchemy@MobileActor@@QAE_NPAVAlchemy@@@Z"
         },
         {
+          "address": "0x0052f690",
+          "name": "??4ActionData@@QAEAAU0@ABU0@@Z"
+        },
+        {
           "address": "0x0052f790",
           "name": "?ForceSpellCast@MobileActor@@QAEXPAV1@@Z"
         },
@@ -1665,6 +1669,10 @@
         {
           "address": "0x00521620",
           "name": "?GetInventory@MobileObject@@QAEPAVInventory@@XZ"
+        },
+        {
+          "address": "0x0055ff00",
+          "name": "?GetFacing@MobileObject@@QAEMXZ"
         },
         {
           "address": "0x005615a0",

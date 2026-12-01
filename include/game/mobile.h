@@ -211,7 +211,9 @@ struct ActionData {
     char m_pad31[3];
     MobileProjectile* m_pNockedProjectile;   // +0x34
     short m_sCountAIPackages;                // +0x38
-    char m_pad3A[0x54 - 0x3A];
+    char m_pad3A[2];
+    NiPoint3 m_kUnknown3C;                   // +0x3C
+    NiPoint3 m_kUnknown48;                   // +0x48
     NiPoint3 m_kLastPositionBeforeCombat;    // +0x54
     NiPoint3 m_kWalkDestination;             // +0x60
     float m_fLastWitnessedCrimeTimestamp;    // +0x6C

@@ -26,6 +26,11 @@ bool MobileObject::OnTerrainCollision(int) {
     return true;
 }
 
+float MobileObject::GetFacing() {
+    if (!m_pReference) return 0.0f;
+    return m_pReference->m_kOrientation.z;
+}
+
 void MobileObject::SetFootPoint(const NiPoint3& kPoint) {
     if (_isnan(kPoint.x)) {
         bool bSuppress = g_bSuppressWarningDialog;
