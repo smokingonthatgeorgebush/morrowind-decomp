@@ -17,6 +17,7 @@ class Faction;
 class Enchantment;
 class Reference;
 class IteratedList;
+class ReferenceList;
 class Inventory;
 
 // The type tag at +0x04 is read through a one-line getter that the linker
@@ -131,7 +132,7 @@ public:
     virtual ~Object();                              // 0x004f0ca0
 
     NiPointer<NiNode> m_spSceneNode;                // +0x10
-    void* m_pOwningCollection;                      // +0x14
+    ReferenceList* m_pOwningCollection;             // +0x14
     void* m_pReferenceToThis;                       // +0x18
     Object* m_pPreviousInCollection;                // +0x1C
     Object* m_pNextInCollection;                    // +0x20

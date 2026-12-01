@@ -7,9 +7,18 @@
 class Cell;
 class Reference;
 
+// An intrusive list: the references link through Object's
+// m_pPreviousInCollection/m_pNextInCollection and point back at the list
+// through m_pOwningCollection. NonDynamicData's list of every object uses the
+// same functions.
 class ReferenceList {
 public:
-    void FUN_004f1a40(Reference* pReference);   // adds a reference
+    void Remove(Reference* pReference);                       // 0x004f19a0
+    void InsertAfter(Reference* pAfter, Reference* pReference);   // 0x004f19f0
+    void PushBack(Reference* pReference);                     // 0x004f1a40
+    void Clear();                                             // 0x004f1a60
+    Reference* GetNext(Reference* pReference);                // 0x004f1aa0
+    Reference* GetHead();                                     // 0x004f1ab0
 
     int m_iCount;            // +0x00
     Reference* m_pHead;      // +0x04

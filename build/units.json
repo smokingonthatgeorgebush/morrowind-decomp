@@ -1597,14 +1597,6 @@
           "name": "?GetLeveledBaseReference@Reference@@QAEPAXXZ"
         },
         {
-          "address": "0x004f19a0",
-          "name": "?Remove@ReferenceList@@QAEXPAVListedReference@@@Z"
-        },
-        {
-          "address": "0x004f19f0",
-          "name": "?InsertAfter@ReferenceList@@QAEXPAVListedReference@@0@Z"
-        },
-        {
           "address": "0x00633e40",
           "name": "?FindTileExact@InventoryData@@QAEPAVInventoryTile@@PAX0H@Z"
         }
@@ -2229,6 +2221,46 @@
           "address": "0x004e7020",
           "name": "?GetScriptVariables@Reference@@QAEPAVScriptVariables@@XZ"
         }
+      ]
+    },
+    {
+      "source": "src/game/reference_list.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f19a0",
+          "name": "?Remove@ReferenceList@@QAEXPAVReference@@@Z"
+        },
+        {
+          "address": "0x004f19f0",
+          "name": "?InsertAfter@ReferenceList@@QAEXPAVReference@@0@Z"
+        },
+        {
+          "address": "0x004f1a40",
+          "name": "?PushBack@ReferenceList@@QAEXPAVReference@@@Z"
+        },
+        {
+          "address": "0x004f1a60",
+          "name": "?Clear@ReferenceList@@QAEXXZ"
+        },
+        {
+          "address": "0x004f1aa0",
+          "name": "?GetNext@ReferenceList@@QAEPAVReference@@PAV2@@Z"
+        },
+        {
+          "address": "0x004f1ab0",
+          "name": "?GetHead@ReferenceList@@QAEPAVReference@@XZ"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
       ]
     },
     {

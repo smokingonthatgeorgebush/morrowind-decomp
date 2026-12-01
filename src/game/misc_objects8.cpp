@@ -1,4 +1,4 @@
-// Inventory tiles, race body parts, dialogue text, reference lists, weapons
+// Inventory tiles, race body parts, dialogue text, weapons
 // and leveled references.
 #include <stdlib.h>
 #include <mw/common.h>
@@ -65,48 +65,6 @@ void DialogueInfo::UnloadId() {
         delete m_pText;
         m_pText = 0;
     }
-}
-
-class ListedReference {
-public:
-    char m_pad00[0x14];
-    void* m_pList;               // +0x14
-    char m_pad18[4];
-    ListedReference* m_pPrev;    // +0x1C
-    ListedReference* m_pNext;    // +0x20
-};
-
-class ReferenceList {
-public:
-    void Remove(ListedReference* pReference);
-    void InsertAfter(ListedReference* pAfter, ListedReference* pReference);
-    int m_iCount;                // +0x00
-    ListedReference* m_pHead;    // +0x04
-    ListedReference* m_pTail;    // +0x08
-};
-
-void ReferenceList::Remove(ListedReference* pReference) {
-    if (pReference == m_pHead) m_pHead = m_pHead->m_pNext;
-    if (pReference == m_pTail) m_pTail = m_pTail->m_pPrev;
-    if (pReference->m_pPrev) pReference->m_pPrev->m_pNext = pReference->m_pNext;
-    if (pReference->m_pNext) pReference->m_pNext->m_pPrev = pReference->m_pPrev;
-    pReference->m_pList = 0;
-    m_iCount--;
-}
-
-void ReferenceList::InsertAfter(ListedReference* pAfter, ListedReference* pReference) {
-    pReference->m_pPrev = pAfter;
-    if (pAfter) {
-        pReference->m_pNext = pAfter->m_pNext;
-        if (pAfter->m_pNext) pAfter->m_pNext->m_pPrev = pReference;
-        pAfter->m_pNext = pReference;
-    } else {
-        pReference->m_pNext = 0;
-    }
-    if (!pReference->m_pNext) m_pTail = pReference;
-    if (!pReference->m_pPrev) m_pHead = pReference;
-    m_iCount++;
-    pReference->m_pList = this;
 }
 
 class TypeTag {

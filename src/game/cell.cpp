@@ -29,10 +29,10 @@ void Cell::InsertReference(Reference* pReference) {
         case 0x43455243:   // CREC
         case 0x4343504E:   // NPCC
         case 0x5F43504E:   // NPC_
-            m_kActors.FUN_004f1a40(pReference);
+            m_kActors.PushBack(pReference);
             break;
         default:
-            m_kPersistentRefs.FUN_004f1a40(pReference);
+            m_kPersistentRefs.PushBack(pReference);
             break;
         }
     }
