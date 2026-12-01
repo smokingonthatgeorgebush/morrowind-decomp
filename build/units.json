@@ -951,6 +951,10 @@
         {
           "address": "0x004098d0",
           "name": "?Deactivate@Fader@@QAEXXZ"
+        },
+        {
+          "address": "0x0040a180",
+          "name": "?AddToQueue@Fader@@QAEXMMP6AXXZ@Z"
         }
       ]
     },

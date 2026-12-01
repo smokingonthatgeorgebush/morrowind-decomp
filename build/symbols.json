@@ -3,7 +3,6 @@
   "symbols": {
     "?UpdateFrustum@CameraData@@QAEXXZ": "0x00404960",
     "?UpdateMaterialProperty@Fader@@QAEXM@Z": "0x004098f0",
-    "?AddToQueue@Fader@@QAEXMMP6AXXZ@Z": "0x0040a180",
     "??1LightAttachmentData@@QAE@XZ": "0x0040a880",
     "?GetGameSettingValue@WorldController@@QAEJH@Z": "0x0040f930",
     "?GetFloatGameSetting@WorldController@@QAEMH@Z": "0x0040f950",

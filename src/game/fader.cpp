@@ -58,3 +58,15 @@ void Fader::UpdateForFrame() {
         UpdateMaterialProperty(fAlpha);
     }
 }
+
+// Queues a fade to run after the current one.
+void Fader::AddToQueue(float fTarget, float fDuration, FaderCallback pfnCallback) {
+    FaderNode* pNode = new FaderNode;
+    pNode->m_fTarget = fTarget;
+    pNode->m_fDuration = fDuration;
+    pNode->m_pfnCallback = pfnCallback;
+    pNode->m_pNext = 0;
+    if (!m_pQueueHead) m_pQueueHead = pNode;
+    if (m_pQueueTail) m_pQueueTail->m_pNext = pNode;
+    m_pQueueTail = pNode;
+}
