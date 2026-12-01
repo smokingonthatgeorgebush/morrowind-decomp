@@ -2,12 +2,7 @@
 #ifndef GAME_ITEM_DATA_H
 #define GAME_ITEM_DATA_H
 
-#include <mw/common.h>
-
-class ScriptVariables {
-public:
-    ~ScriptVariables();   // 0x004fd380
-};
+#include <game/script.h>
 
 class ItemData {
 public:

@@ -1,4 +1,4 @@
-// Small methods of BaseObject, PhysicalObject, ScriptCompiler, TES3::Stream,
+// Small methods of BaseObject, PhysicalObject, TES3::Stream,
 // MagicSourceCombo, TES3File, AIPlanner and the menu-mode request.
 #include <windows.h>
 #include <mw/common.h>
@@ -62,45 +62,6 @@ void PhysicalObject::RemoveStolenFlag(void* pOwner) {
     if (pList) pList->FUN_0047e6a0(pOwner);
 }
 
-class ScriptCompiler {
-public:
-    ScriptCompiler();
-    ~ScriptCompiler();
-    int m_i00;           // +0x00
-    int m_i04;           // +0x04
-    int m_i08;           // +0x08
-    char m_pad0C[0x40 - 0xC];
-    int m_i40;           // +0x40
-    int m_i44;           // +0x44
-    int m_i48;           // +0x48
-    void* m_pBuffer4C;   // +0x4C
-    char m_pad50[0x58 - 0x50];
-    void* m_pBuffer58;   // +0x58
-    char m_pad5C[0x478 - 0x5C];
-    int m_i478;          // +0x478
-};
-
-void FUN_00476e20(const char* pcFormat, ...);   // report an error
-extern int DAT_007aaa24;   // number of script functions with names (0x11BD)
-
-ScriptCompiler::ScriptCompiler() {
-    m_pBuffer4C = calloc(1, 0x1000);
-    m_pBuffer58 = calloc(1, 0x4000);
-    m_i478 = 0;
-    m_i00 = 0;
-    m_i04 = 0;
-    m_i08 = 0;
-    m_i40 = 0;
-    m_i44 = 0;
-    m_i48 = 0;
-    if (DAT_007aaa24 != 0x11BD) FUN_00476e20("The script function list doesn't have all the names filled in.\r\n");
-}
-
-ScriptCompiler::~ScriptCompiler() {
-    free(m_pBuffer4C);
-    free(m_pBuffer58);
-}
-
 class NiStream {
 public:
     NiStream();
@@ -157,12 +118,4 @@ AIPackage* AIPlanner::GetActivePackage() {
     if (m_iPackageCount && m_iActivePackage != -1) return m_apPackages[m_iActivePackage];
     return 0;
 }
-
-class WorldController {
-public:
-    char m_pad00[0xD5];
-    bool m_bMenuModeOffRequested;   // +0xD5
-    bool m_bMenuMode;               // +0xD6
-};
-extern WorldController* g_pWorldController;
 

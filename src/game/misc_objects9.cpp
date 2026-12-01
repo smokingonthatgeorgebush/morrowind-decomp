@@ -1,58 +1,9 @@
-// Script variables, region weather and race/class lookup.
+// Region weather and the NonDynamicData lookups by id.
 #include <stdlib.h>
 #include <string.h>
 #include <mw/common.h>
 
 #define MW_VSLOT(n) virtual void V##n();
-
-void FUN_00477400(const char* pcFormat, ...);   // log
-
-struct ScriptVariables {
-    short* m_psShorts;   // +0x00
-    long* m_plLongs;     // +0x04
-    float* m_pfFloats;   // +0x08
-};
-extern ScriptVariables* DAT_007cebf8;   // the variables of the reference running the script
-
-class Script {
-public:
-    short GetShortValue(unsigned int uiIndex, bool bUseReference);
-    long GetLongValue(unsigned int uiIndex, bool bUseReference);
-    float GetFloatValue(unsigned int uiIndex, bool bUseReference);
-    char m_pad00[0x10];
-    char m_szName[0x30 - 0x10];   // +0x10
-    unsigned int m_uiShortCount;  // +0x30
-    unsigned int m_uiLongCount;   // +0x34
-    unsigned int m_uiFloatCount;  // +0x38
-    char m_pad3C[0x5C - 0x3C];
-    short* m_psShorts;            // +0x5C
-    long* m_plLongs;              // +0x60
-    float* m_pfFloats;            // +0x64
-};
-
-short Script::GetShortValue(unsigned int uiIndex, bool bUseReference) {
-    if (uiIndex >= m_uiShortCount) {
-        FUN_00477400("Trying to access short %d in script %s when there are only %d local shorts.\r\n", uiIndex, m_szName, m_uiShortCount);
-    }
-    if (bUseReference && DAT_007cebf8) return DAT_007cebf8->m_psShorts[uiIndex];
-    return m_psShorts[uiIndex];
-}
-
-long Script::GetLongValue(unsigned int uiIndex, bool bUseReference) {
-    if (uiIndex >= m_uiLongCount) {
-        FUN_00477400("Trying to access long %d in script %s when there are only %d local longs.\r\n", uiIndex, m_szName, m_uiLongCount);
-    }
-    if (bUseReference && DAT_007cebf8) return DAT_007cebf8->m_plLongs[uiIndex];
-    return m_plLongs[uiIndex];
-}
-
-float Script::GetFloatValue(unsigned int uiIndex, bool bUseReference) {
-    if (uiIndex >= m_uiFloatCount) {
-        FUN_00477400("Trying to access float %d in script %s when there are only %d local floats.\r\n", uiIndex, m_szName, m_uiFloatCount);
-    }
-    if (bUseReference && DAT_007cebf8) return DAT_007cebf8->m_pfFloats[uiIndex];
-    return m_pfFloats[uiIndex];
-}
 
 class Region {
 public:
