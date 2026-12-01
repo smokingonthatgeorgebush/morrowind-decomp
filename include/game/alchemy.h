@@ -7,6 +7,9 @@
 
 class Alchemy : public PhysicalObject {
 public:
+    Alchemy();                         // 0x004aba40
+    virtual ~Alchemy();                // 0x004abb70
+
     IteratedList m_kStolenList;        // +0x30
     char* m_pcName;                    // +0x44
     Script* m_pScript;                 // +0x48

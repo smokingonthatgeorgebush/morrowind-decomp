@@ -8,6 +8,9 @@
 
 class Misc : public PhysicalObject {
 public:
+    Misc();                            // 0x004a6320
+    virtual ~Misc();                   // 0x004a6400
+
     IteratedList m_kStolenList;        // +0x30
     char* m_pcName;                    // +0x44
     Script* m_pScript;                 // +0x48

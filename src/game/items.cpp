@@ -43,100 +43,6 @@ struct ItemData24 {
     int m_ai[6];
 };
 
-class Misc : public PhysicalObject {
-public:
-    Misc();
-    virtual ~Misc();
-    StlList m_kStolenList;    // +0x30
-    char* m_pcName;           // +0x44
-    char* m_pcScript;         // +0x48
-    char* m_pcModel;          // +0x4C
-    char* m_pcIcon;           // +0x50
-    ItemData12 m_kData;       // +0x54
-};
-
-Misc::Misc() {
-    m_pcModel = 0;
-    m_pcName = 0;
-    m_pcScript = 0;
-    m_pcIcon = 0;
-    TES3_SetStringSlot(&m_pcModel, 0);
-    TES3_SetStringSlot(&m_pcName, 0);
-    m_pcScript = 0;
-    TES3_SetStringSlot(&m_pcIcon, 0);
-    memset(&m_kData, 0, sizeof(m_kData));
-    m_iObjectType = 0x4353494D;   // MISC
-    FUN_004eed40(1);
-}
-
-Misc::~Misc() {
-    TES3_SetStringSlot(&m_pcModel, 0);
-    TES3_SetStringSlot(&m_pcName, 0);
-    TES3_SetStringSlot(&m_pcIcon, 0);
-    if (!GetSharedStrings() && m_pcScript) free(m_pcScript);
-}
-
-struct Effect {
-    Effect() {
-        m_sEffectID = -1;
-        m_cSkill = -1;
-        m_cAttribute = -1;
-        m_cRange = -1;
-        m_iArea = 0;
-        m_iDuration = 0;
-        m_iMin = 0;
-        m_iMax = 0;
-    }
-    short m_sEffectID;        // +0x00
-    signed char m_cSkill;     // +0x02
-    signed char m_cAttribute; // +0x03
-    signed char m_cRange;     // +0x04
-    int m_iArea;              // +0x08
-    int m_iDuration;          // +0x0C
-    int m_iMin;               // +0x10
-    int m_iMax;               // +0x14
-};
-
-class Alchemy : public PhysicalObject {
-public:
-    Alchemy();
-    virtual ~Alchemy();
-    StlList m_kStolenList;    // +0x30
-    char* m_pcName;           // +0x44
-    char* m_pcScript;         // +0x48
-    char* m_pcModel;          // +0x4C
-    char* m_pcIcon;           // +0x50
-    float m_fWeight;          // +0x54
-    int m_iValue;             // +0x58
-    Effect m_aEffects[8];     // +0x5C
-    unsigned short m_usAlchemyFlags; // +0x11C: bit 0 = auto-calculated value
-    char m_pad11E[2];
-};
-
-Alchemy::Alchemy() {
-    FUN_004ef880(0);
-    m_pcName = 0;
-    m_pcModel = 0;
-    m_pcScript = 0;
-    m_pcIcon = 0;
-    TES3_SetStringSlot(&m_pcName, 0);
-    TES3_SetStringSlot(&m_pcModel, 0);
-    m_pcScript = 0;
-    TES3_SetStringSlot(&m_pcIcon, 0);
-    memset(&m_fWeight, 0, 0xCC);
-    m_usAlchemyFlags |= 1;
-    for (int i = 0; i < 8; i++) m_aEffects[i].m_sEffectID = -1;
-    m_iObjectType = 0x48434C41;   // ALCH
-    FUN_004eed40(1);
-}
-
-Alchemy::~Alchemy() {
-    TES3_SetStringSlot(&m_pcName, 0);
-    TES3_SetStringSlot(&m_pcModel, 0);
-    TES3_SetStringSlot(&m_pcIcon, 0);
-    if (!GetSharedStrings() && m_pcScript) free(m_pcScript);
-}
-
 // The base of Activator, Container, Door, Light and the leveled lists
 // (destructor 0x004f0140; working name, as in misc_objects21.cpp).
 class NiNode : public NiRefObject {
@@ -328,46 +234,6 @@ Clothing::~Clothing() {
 
 extern char* DAT_007ca44c;   // the text of the book being read
 
-class Book : public PhysicalObject {
-public:
-    Book();
-    virtual ~Book();
-    StlList m_kStolenList;    // +0x30
-    char* m_pcName;           // +0x44
-    char* m_pcScript;         // +0x48
-    char* m_pcModel;          // +0x4C
-    char* m_pcIcon;           // +0x50
-    ItemData20 m_kData;       // +0x54
-    char* m_pcEnchantment;    // +0x68
-};
-
-Book::Book() {
-    m_pcModel = 0;
-    m_pcName = 0;
-    m_pcScript = 0;
-    m_pcIcon = 0;
-    TES3_SetStringSlot(&m_pcModel, 0);
-    TES3_SetStringSlot(&m_pcName, 0);
-    m_pcScript = 0;
-    TES3_SetStringSlot(&m_pcIcon, 0);
-    memset(&m_kData, 0, sizeof(m_kData));
-    delete DAT_007ca44c;
-    DAT_007ca44c = 0;
-    m_iObjectType = 0x4B4F4F42;   // BOOK
-    m_pcEnchantment = 0;
-    FUN_004eed40(1);
-}
-
-Book::~Book() {
-    delete DAT_007ca44c;
-    DAT_007ca44c = 0;
-    if (!GetSharedStrings() && m_pcEnchantment) free(m_pcEnchantment);
-    TES3_SetStringSlot(&m_pcModel, 0);
-    TES3_SetStringSlot(&m_pcName, 0);
-    TES3_SetStringSlot(&m_pcIcon, 0);
-    if (!GetSharedStrings() && m_pcScript) free(m_pcScript);
-}
-
 struct LeveledEntry {
     void* m_pObject;
     unsigned short m_usLevel;
@@ -421,46 +287,6 @@ LeveledCreature::~LeveledCreature() {
         m_pEntries = 0;
     }
     delete m_pEntries;
-}
-
-struct ItemData32 {
-    int m_ai[8];
-};
-
-class Weapon : public PhysicalObject {
-public:
-    Weapon();
-    virtual ~Weapon();
-    StlList m_kStolenList;    // +0x30
-    char* m_pcName;           // +0x44
-    char* m_pcScript;         // +0x48
-    char* m_pcModel;          // +0x4C
-    char* m_pcIcon;           // +0x50
-    ItemData32 m_kData;       // +0x54
-    char* m_pcEnchantment;    // +0x74
-};
-
-Weapon::Weapon() {
-    m_pcModel = 0;
-    m_pcName = 0;
-    m_pcScript = 0;
-    m_pcIcon = 0;
-    TES3_SetStringSlot(&m_pcModel, 0);
-    TES3_SetStringSlot(&m_pcName, 0);
-    m_pcScript = 0;
-    TES3_SetStringSlot(&m_pcIcon, 0);
-    memset(&m_kData, 0, sizeof(m_kData));
-    m_iObjectType = 0x50414557;   // WEAP
-    m_pcEnchantment = 0;
-    FUN_004eed40(1);
-}
-
-Weapon::~Weapon() {
-    if (!GetSharedStrings() && m_pcEnchantment) free(m_pcEnchantment);
-    TES3_SetStringSlot(&m_pcModel, 0);
-    TES3_SetStringSlot(&m_pcName, 0);
-    TES3_SetStringSlot(&m_pcIcon, 0);
-    if (!GetSharedStrings() && m_pcScript) free(m_pcScript);
 }
 
 class LeveledItem : public PhysicalObject {

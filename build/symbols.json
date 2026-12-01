@@ -226,6 +226,7 @@
     "?m_RTTI@MasterPropertyAccumulator@OffscreenSceneGraph@@2VNiRTTI@@B": "0x007c7438",
     "?m_RTTI@BSMirroredNode@@2VNiRTTI@@B": "0x007c8af8",
     "?g_pcAnimGroupListName@@3PBDB": "0x007c952c",
+    "?g_pcBookTextCache@@3PADA": "0x007ca44c",
     "?g_kThreadSafeStringBuffer@@3VThreadSafeStringBuffer@@A": "0x007cb478",
     "?m_RTTI@TES3ObjectExtraData@@2VNiRTTI@@B": "0x007ce280",
     "?g_pScriptLocalVariables@@3PAVScriptVariables@@A": "0x007cebf8",

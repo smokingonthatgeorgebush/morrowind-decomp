@@ -111,6 +111,24 @@
       ]
     },
     {
+      "source": "src/game/alchemy.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004aba40",
+          "name": "??0Alchemy@@QAE@XZ"
+        },
+        {
+          "address": "0x004abb50",
+          "name": "??_GAlchemy@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004abb70",
+          "name": "??1Alchemy@@UAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/apparatus.cpp",
       "module": "game",
       "functions": [
@@ -631,6 +649,24 @@
       ]
     },
     {
+      "source": "src/game/book.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004a1e90",
+          "name": "??0Book@@QAE@XZ"
+        },
+        {
+          "address": "0x004a1f50",
+          "name": "??_GBook@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004a1f70",
+          "name": "??1Book@@UAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/camera_data.cpp",
       "module": "game",
       "functions": [
@@ -1103,18 +1139,6 @@
           "name": "??0BodyPart@@QAE@XZ"
         },
         {
-          "address": "0x004a1e90",
-          "name": "??0Book@@QAE@XZ"
-        },
-        {
-          "address": "0x004a1f50",
-          "name": "??_GBook@@UAEPAXI@Z"
-        },
-        {
-          "address": "0x004a1f70",
-          "name": "??1Book@@UAE@XZ"
-        },
-        {
           "address": "0x004a2c70",
           "name": "??0Clothing@@QAE@XZ"
         },
@@ -1137,30 +1161,6 @@
         {
           "address": "0x004a53a0",
           "name": "??1Door@@UAE@XZ"
-        },
-        {
-          "address": "0x004a6320",
-          "name": "??0Misc@@QAE@XZ"
-        },
-        {
-          "address": "0x004a63e0",
-          "name": "??_GMisc@@UAEPAXI@Z"
-        },
-        {
-          "address": "0x004a6400",
-          "name": "??1Misc@@UAE@XZ"
-        },
-        {
-          "address": "0x004aba40",
-          "name": "??0Alchemy@@QAE@XZ"
-        },
-        {
-          "address": "0x004abb50",
-          "name": "??_GAlchemy@@UAEPAXI@Z"
-        },
-        {
-          "address": "0x004abb70",
-          "name": "??1Alchemy@@UAE@XZ"
         },
         {
           "address": "0x004cf1a0",
@@ -1197,18 +1197,6 @@
         {
           "address": "0x004d1c90",
           "name": "??1Light@@UAE@XZ"
-        },
-        {
-          "address": "0x004f1ee0",
-          "name": "??0Weapon@@QAE@XZ"
-        },
-        {
-          "address": "0x004f1f80",
-          "name": "??_GWeapon@@UAEPAXI@Z"
-        },
-        {
-          "address": "0x004f1fa0",
-          "name": "??1Weapon@@UAE@XZ"
         }
       ]
     },
@@ -1449,6 +1437,18 @@
         {
           "address": "0x0049a750",
           "name": "?Misc_GetGoldStackCount@@YAHPAVMisc@@@Z"
+        },
+        {
+          "address": "0x004a6320",
+          "name": "??0Misc@@QAE@XZ"
+        },
+        {
+          "address": "0x004a63e0",
+          "name": "??_GMisc@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004a6400",
+          "name": "??1Misc@@UAE@XZ"
         }
       ]
     },
@@ -2054,6 +2054,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004ef880",
+          "name": "?SetID@PhysicalObject@@UAEXPBD@Z"
+        },
+        {
           "address": "0x004efeb0",
           "name": "?GetStolenFlag@PhysicalObject@@QAE_NPAVBaseObject@@@Z"
         },
@@ -2568,6 +2572,24 @@
         {
           "address": "0x0047b410",
           "name": "?TES3_SetStringSlot@@YAXPAPADPBD@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weapon.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f1ee0",
+          "name": "??0Weapon@@QAE@XZ"
+        },
+        {
+          "address": "0x004f1f80",
+          "name": "??_GWeapon@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004f1fa0",
+          "name": "??1Weapon@@UAE@XZ"
         }
       ]
     },

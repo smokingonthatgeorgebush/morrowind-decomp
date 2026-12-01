@@ -1,0 +1,31 @@
+// TES3::Book: a book or scroll record (MWSE layout).
+#ifndef GAME_BOOK_H
+#define GAME_BOOK_H
+
+#include <game/iterated_list.h>
+#include <game/object.h>
+
+class Book : public PhysicalObject {
+public:
+    Book();                            // 0x004a1e90
+    virtual ~Book();                   // 0x004a1f70
+
+    IteratedList m_kStolenList;        // +0x30
+    char* m_pcName;                    // +0x44
+    Script* m_pScript;                 // +0x48: the script's id until resolved
+    char* m_pcModel;                   // +0x4C
+    char* m_pcIcon;                    // +0x50
+    float m_fWeight;                   // +0x54
+    long m_lValue;                     // +0x58
+    int m_iBookType;                   // +0x5C
+    int m_iSkillToRaise;               // +0x60
+    int m_iEnchantCapacity;            // +0x64
+    Enchantment* m_pEnchantment;       // +0x68: the enchantment's id until resolved
+    int m_iUnknown6C;                  // +0x6C
+};
+MW_ASSERT_SIZE(Book, 0x70);
+
+// The text of the book last read, kept until another book is built or freed.
+extern char* g_pcBookTextCache;        // 0x007ca44c
+
+#endif // GAME_BOOK_H

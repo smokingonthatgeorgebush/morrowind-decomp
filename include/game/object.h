@@ -153,6 +153,8 @@ class PhysicalObject : public Object {
 public:
     PhysicalObject();                               // 0x004eee80
     virtual ~PhysicalObject();                      // 0x004eef50
+    virtual const char* GetObjectID();              // 0x20: 0x004ef8c0 ("" without an id; folded_virtuals.cpp)
+    virtual void SetID(const char* pcID);           // 0x28: 0x004ef880
     bool GetStolenFlag(BaseObject* pOwner);
     void AddStolenFlag(BaseObject* pOwner);
     void RemoveStolenFlag(BaseObject* pOwner);

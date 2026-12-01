@@ -1,6 +1,8 @@
 // TES3::PhysicalObject: the owners an item was stolen from.
+#include <string.h>
 #include <game/iterated_list.h>
 #include <game/object.h>
+#include <game/util.h>
 
 bool PhysicalObject::GetStolenFlag(BaseObject* pOwner) {
     IteratedList* pList = GetStolenList();
@@ -16,4 +18,10 @@ void PhysicalObject::AddStolenFlag(BaseObject* pOwner) {
 void PhysicalObject::RemoveStolenFlag(BaseObject* pOwner) {
     IteratedList* pList = GetStolenList();
     if (pList) pList->RemoveData(pOwner);
+}
+
+// Keeps the old string when the id is unchanged.
+void PhysicalObject::SetID(const char* pcID) {
+    if (m_pcObjectID && pcID && !_stricmp(m_pcObjectID, pcID)) return;
+    TES3_SetStringSlot(&m_pcObjectID, pcID);
 }

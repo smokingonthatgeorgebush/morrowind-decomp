@@ -7,9 +7,12 @@
 
 class Weapon : public PhysicalObject {
 public:
+    Weapon();                            // 0x004f1ee0
+    virtual ~Weapon();                   // 0x004f1fa0
+
     IteratedList m_kStolenList;          // +0x30
     char* m_pcName;                      // +0x44
-    void* m_pScript;                     // +0x48
+    Script* m_pScript;                   // +0x48: the script's id until resolved
     char* m_pcModel;                     // +0x4C
     char* m_pcIcon;                      // +0x50
     float m_fWeight;                     // +0x54
