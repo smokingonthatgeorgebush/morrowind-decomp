@@ -400,7 +400,7 @@ MW_ASSERT_SIZE(MobileActor, 0x3B0);
 class MobileNPC : public MobileActor {
 public:
     SkillStatistic m_akSkills[27];         // +0x3B0
-    void* m_pNPCInstance;                  // +0x560
+    Actor* m_pNPCInstance;                 // +0x560: an NPC instance
     char m_cUnknown564;                    // +0x564
     bool m_bFlagForceSneak;                // +0x565
     bool m_bFlagForceRun;                  // +0x566
@@ -426,6 +426,10 @@ public:
     int GetBounty();                                           // 0x005688b0
     void SetBounty(int iValue);                                // 0x005688d0
     void ModBounty(int iDelta);                                // 0x005688f0
+    // The progress needed to raise a skill: one more than its base, scaled by
+    // the major/minor/misc bonus and, in the class's specialization, by
+    // fSpecialSkillBonus.
+    float GetSkillProgressRequirement(int iSkill);             // 0x0056a520
     void ExerciseSkill(int iSkill, float fProgress);           // 0x0056a5d0
     void WakeUp();                                             // 0x0056bbb0
     void ProgressSkillLevelIfRequirementsMet(int iSkill);      // 0x0056bbe0

@@ -1703,6 +1703,10 @@
           "name": "?ModBounty@MobilePlayer@@QAEXH@Z"
         },
         {
+          "address": "0x0056a520",
+          "name": "?GetSkillProgressRequirement@MobilePlayer@@QAEMH@Z"
+        },
+        {
           "address": "0x0056a5d0",
           "name": "?ExerciseSkill@MobilePlayer@@QAEXHM@Z"
         },

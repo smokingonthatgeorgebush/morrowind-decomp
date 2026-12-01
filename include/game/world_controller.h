@@ -52,6 +52,10 @@ enum GameSettingID {
     GMST_fDifficultyMult = 0x4D4,
     GMST_sKilledEssential = 0x2FD,
     GMST_iVoiceHitOdds = 0x45E,
+    GMST_fSpecialSkillBonus = 0x489,
+    GMST_fMajorSkillBonus = 0x48A,
+    GMST_fMinorSkillBonus = 0x48B,
+    GMST_fMiscSkillBonus = 0x48C,
     GMST_fWereWolfSilverWeaponDamageMult = 0x4D6,
     GMST_sMagicTargetResistsWeapons = 0x5AC
 };

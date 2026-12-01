@@ -27,6 +27,9 @@ MW_ASSERT_SIZE(Statistic, 0xC);
 class SkillStatistic : public Statistic {
 public:
     void ModSkillCapped(float delta, bool capLow, bool capHigh);
+    // 0 major, 1 minor, 2 misc. Out of line (0x004eee40, shared by identical
+    // getters elsewhere).
+    unsigned int GetSkillType();
     unsigned int m_uiSkillType;   // +0x0C
 };
 

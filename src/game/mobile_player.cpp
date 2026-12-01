@@ -1,6 +1,9 @@
 // TES3::MobilePlayer: the vanity camera, the bounty, skill progress and
 // resting.
 #include <game/data_handler.h>
+#include <game/world_controller.h>
+#include <game/skill.h>
+#include <game/class.h>
 #include <game/mobile.h>
 #include <game/ui.h>
 #include <game/water_controller.h>
@@ -31,6 +34,18 @@ void MobilePlayer::ModBounty(int iDelta) {
 }
 
 // Not while the player is a werewolf.
+float MobilePlayer::GetSkillProgressRequirement(int iSkill) {
+    float fRequirement = m_akSkills[iSkill].GetBase() + 1.0f;
+    if (m_akSkills[iSkill].GetSkillType() == 0) fRequirement *= g_pWorldController->GetFloatGameSetting(GMST_fMajorSkillBonus);
+    else if (m_akSkills[iSkill].GetSkillType() == 2) fRequirement *= g_pWorldController->GetFloatGameSetting(GMST_fMiscSkillBonus);
+    else fRequirement *= g_pWorldController->GetFloatGameSetting(GMST_fMinorSkillBonus);
+    int iSpecialization = g_pDataHandler->m_pNonDynamicData->GetSkill(iSkill)->m_iSpecialization;
+    if (iSpecialization == m_pNPCInstance->GetClass()->m_iSpecialization) {
+        return fRequirement * g_pWorldController->GetFloatGameSetting(GMST_fSpecialSkillBonus);
+    }
+    return fRequirement;
+}
+
 void MobilePlayer::ExerciseSkill(int iSkill, float fProgress) {
     bool bWerewolf = (m_uiActorFlags >> 10) & 1;
     if (!bWerewolf) {
