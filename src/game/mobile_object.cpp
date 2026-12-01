@@ -1,5 +1,7 @@
 // TES3::MobileObject: the inventory accessor, the default collision responses
 // and the light a mobile carries while a light effect is on it.
+#include <float.h>
+#include <game/debug.h>
 #include <game/mobile.h>
 #include <game/reference.h>
 #include <ni/NiNode.h>
@@ -22,6 +24,24 @@ bool MobileObject::OnObjectCollision(int, bool) {
 bool MobileObject::OnTerrainCollision(int) {
     m_pReference->m_spSceneNode->SetVelocity(NiPoint3::ZERO);
     return true;
+}
+
+void MobileObject::SetFootPoint(const NiPoint3& kPoint) {
+    if (_isnan(kPoint.x)) {
+        bool bSuppress = g_bSuppressWarningDialog;
+        g_bSuppressWarningDialog = true;
+        ReportWarning("SetFootPoint qnan %s.", m_pReference->GetObjectID());
+        g_bSuppressWarningDialog = bSuppress;
+        return;
+    }
+    if (!_finite(kPoint.x)) {
+        bool bSuppress = g_bSuppressWarningDialog;
+        g_bSuppressWarningDialog = true;
+        ReportWarning("SetFootPoint  finite %s.", m_pReference->GetObjectID());
+        g_bSuppressWarningDialog = bSuppress;
+        return;
+    }
+    m_pReference->m_kPosition = kPoint;
 }
 
 // Takes the magic light out of the scene and deletes it.

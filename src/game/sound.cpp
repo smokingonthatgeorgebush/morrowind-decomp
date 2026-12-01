@@ -33,7 +33,7 @@ bool Sound::Play(int iPlaybackFlags, unsigned char ucVolume, float fPitch, bool 
     if (!m_pSoundBuffer) {
         LoadBuffer(!bIsNot3D);
     } else if (bIsNot3D && (m_pSoundBuffer->m_dwFlags & DSBCAPS_CTRL3D)) {
-        g_pWorldController->m_pAudioController->SetSoundBufferPosition(m_pSoundBuffer, *(NiPoint3*)g_pWorldController->GetMobilePlayer()->m_pReference->m_afPosition);
+        g_pWorldController->m_pAudioController->SetSoundBufferPosition(m_pSoundBuffer, g_pWorldController->GetMobilePlayer()->m_pReference->m_kPosition);
         g_pWorldController->m_pAudioController->SetSoundBufferVelocity(m_pSoundBuffer, NiPoint3::ZERO);
     }
     if (m_pSoundBuffer) {

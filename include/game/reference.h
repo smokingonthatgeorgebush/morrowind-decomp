@@ -59,15 +59,11 @@ struct TravelDestinationAttachment : public Attachment {
 // reference.
 struct NewOrientationAttachment {
     // Starts from the reference's own position and orientation.
-    NewOrientationAttachment(const float* pfPosition, const float* pfOrientation) {
+    NewOrientationAttachment(const NiPoint3& kPosition, const NiPoint3& kOrientation) {
         m_iType = ATTACHMENT_NEW_ORIENTATION;
         m_pNext = 0;
-        m_kPosition.x = pfPosition[0];
-        m_kPosition.y = pfPosition[1];
-        m_kPosition.z = pfPosition[2];
-        m_kOrientation.x = pfOrientation[0];
-        m_kOrientation.y = pfOrientation[1];
-        m_kOrientation.z = pfOrientation[2];
+        m_kPosition = kPosition;
+        m_kOrientation = kOrientation;
     }
     int m_iType;             // +0x00
     Attachment* m_pNext;     // +0x04
@@ -131,14 +127,14 @@ public:
     void SetActionReference(Reference* pReference);
 
     PhysicalObject* m_pBaseObject;   // +0x28
-    float m_afOrientation[3];        // +0x2C
-    float m_afPosition[3];           // +0x38
+    NiPoint3 m_kOrientation;         // +0x2C
+    NiPoint3 m_kPosition;            // +0x38
     Attachment* m_pAttachments;      // +0x44
     unsigned int m_uiSourceID;       // +0x48
     unsigned int m_uiTargetID;       // +0x4C
 };
 MW_ASSERT_OFFSET(Reference, m_pBaseObject, 0x28);
-MW_ASSERT_OFFSET(Reference, m_afPosition, 0x38);
+MW_ASSERT_OFFSET(Reference, m_kPosition, 0x38);
 MW_ASSERT_OFFSET(Reference, m_pAttachments, 0x44);
 
 #endif // GAME_REFERENCE_H

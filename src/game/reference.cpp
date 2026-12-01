@@ -190,7 +190,7 @@ NiPoint3* Reference::GetPositionFromAttachment() {
 NewOrientationAttachment* Reference::GetOrAddNewOrientationAttachment() {
     NewOrientationAttachment* p = (NewOrientationAttachment*)GetAttachment(ATTACHMENT_NEW_ORIENTATION);
     if (p) return p;
-    p = new NewOrientationAttachment(m_afPosition, m_afOrientation);
+    p = new NewOrientationAttachment(m_kPosition, m_kOrientation);
     AppendAttachment((Attachment*)p);
     return p;
 }

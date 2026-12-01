@@ -155,7 +155,7 @@ bool MobileActor::IsWeaponAnimNotCreatureAttack() { return DAT_0078b0a8[GetReadi
 bool MobileActor::GetBasePositionIsUnderwater() {
     if (GetCell()) {
         Cell* pCell = GetCell();
-        if ((pCell->m_uiCellFlags & 2) && FUN_0051d760() > m_pReference->m_afPosition[2]) return true;
+        if ((pCell->m_uiCellFlags & 2) && FUN_0051d760() > m_pReference->m_kPosition.z) return true;
     }
     return false;
 }

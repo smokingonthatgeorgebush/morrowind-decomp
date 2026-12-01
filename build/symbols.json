@@ -243,6 +243,7 @@
     "?g_pGame@@3PAVGame@@A": "0x007c6cdc",
     "?m_RTTI@MasterPropertyAccumulator@OffscreenSceneGraph@@2VNiRTTI@@B": "0x007c7438",
     "?m_RTTI@BSMirroredNode@@2VNiRTTI@@B": "0x007c8af8",
+    "?g_bSuppressWarningDialog@@3_NA": "0x007c8f71",
     "?g_pcAnimGroupListName@@3PBDB": "0x007c952c",
     "?g_pcBookTextCache@@3PADA": "0x007ca44c",
     "?g_kThreadSafeStringBuffer@@3VThreadSafeStringBuffer@@A": "0x007cb478",

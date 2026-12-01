@@ -12,4 +12,7 @@ void FUN_00476e20(const char* pcFormat, ...);   // reports an error
 // AllowYesToAll says otherwise, shows it in a Yes / Yes to All box.
 void ReportWarning(const char* pcFormat, ...);   // 0x00477400
 
+// While set, ReportWarning only writes Warnings.txt (no message box).
+extern bool g_bSuppressWarningDialog;           // 0x007c8f71
+
 #endif // GAME_DEBUG_H

@@ -89,6 +89,9 @@ public:
     void SetLightEffectDiffuseCol(float fRed, float fGreen, float fBlue);   // 0x00562350
     void SetLightEffectFalloff(unsigned int uiRadius);         // 0x00562490
     void RemoveLight();                                        // 0x00562510
+    // Moves the reference to a point, refusing (with a warning) a NaN or
+    // infinite x.
+    void SetFootPoint(const NiPoint3& kPoint);                 // 0x00561960
     Inventory* GetInventory();                                 // 0x00521620
     bool GetFlagWerewolf() { return (m_uiActorFlags >> 10) & 1; }
     // MWSE IsCrittable (0x8000000).
