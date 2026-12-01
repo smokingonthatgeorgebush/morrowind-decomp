@@ -1,6 +1,8 @@
-// Collision-box display and the sky.
+// The sky.
 #include <mw/common.h>
 #include <ni/NiRefObject.h>
+#include <game/data_handler.h>
+#include <game/water_controller.h>
 
 #define MW_VSLOT(n) virtual void V##n();
 class NiAVObject {
@@ -10,49 +12,6 @@ public:
     MW_VSLOT(16) MW_VSLOT(17) MW_VSLOT(18) MW_VSLOT(19)
     virtual void SetAppCulled(bool bCulled);   // vtable +0x50
 };
-class NiNodeFlags {
-public:
-    void SetAppCulled(bool bCulled) {
-        if (bCulled) m_usFlags |= 1;
-        else m_usFlags &= ~1;
-    }
-    char m_pad00[0x14];
-    unsigned short m_usFlags;   // +0x14
-};
-
-class NonDynamicData {
-public:
-    char m_pad0000[0xAE5C];
-    NiNodeFlags* m_pCollisionBoxRoot;   // +0xAE5C
-};
-
-class Unknown51dab0 {
-public:
-    void FUN_0051dab0(int iUnknown);
-};
-
-class DataHandler {
-public:
-    void SetActorCollisionBoxesDisplay(bool bShow, bool bCull);
-    void FUN_0048dd10(void* pNode);
-    NonDynamicData* m_pNonDynamicData;   // +0x0000
-    char m_pad0004[0x8C - 4];
-    void* m_p8C;                         // +0x008C
-    void* m_p90;                         // +0x0090
-    char m_pad0094[0xB4DC - 0x94];
-    bool m_bShowCollisionBoxes;          // +0xB4DC
-    char m_padB4DD[0xB4EC - 0xB4DD];
-    Unknown51dab0* m_pB4EC;              // +0xB4EC
-};
-extern DataHandler* g_pDataHandler;
-
-void DataHandler::SetActorCollisionBoxesDisplay(bool bShow, bool bCull) {
-    m_bShowCollisionBoxes = bShow;
-    g_pDataHandler->m_pNonDynamicData->m_pCollisionBoxRoot->SetAppCulled(bCull);
-    FUN_0048dd10(m_p8C);
-    FUN_0048dd10(m_p90);
-}
-
 class MenuController {
 public:
     char m_pad00[0x24];
@@ -102,7 +61,7 @@ void WeatherController::DisableSky() {
     m_pSkyNode4C->SetAppCulled(true);
     m_pSkyNode5C->SetAppCulled(true);
     m_pSkyNode60->SetAppCulled(true);
-    if (g_pDataHandler && g_pDataHandler->m_pB4EC) g_pDataHandler->m_pB4EC->FUN_0051dab0(0);
+    if (g_pDataHandler && g_pDataHandler->m_pWaterController) g_pDataHandler->m_pWaterController->FUN_0051dab0(0);
     m_pSkyNode6C->SetAppCulled(true);
     m_pSkyRoot->SetAppCulled(true);
     m_fSkyAlpha = 0.0f;

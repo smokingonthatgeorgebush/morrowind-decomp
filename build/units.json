@@ -669,6 +669,32 @@
       ]
     },
     {
+      "source": "src/game/data_handler.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0048bcb0",
+          "name": "?AddSoundById@DataHandler@@QAEPAVSound@@PBDPAVReference@@HEMH@Z"
+        },
+        {
+          "address": "0x0048dcc0",
+          "name": "?SetActorCollisionBoxesDisplay@DataHandler@@QAEX_N0@Z"
+        },
+        {
+          "address": "0x0048e0e0",
+          "name": "?SetDisplayCellBorders@DataHandler@@QAEX_N@Z"
+        },
+        {
+          "address": "0x0048ed70",
+          "name": "?IncrementLoadedRecords@DataHandler@@QAEXH@Z"
+        },
+        {
+          "address": "0x0048ed90",
+          "name": "?GetTotalLoadedRecordsFraction@DataHandler@@QAEMXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/enchantment.cpp",
       "module": "game",
       "functions": [
@@ -1285,10 +1311,6 @@
         {
           "address": "0x00440870",
           "name": "?DisableSky@WeatherController@@QAEXXZ"
-        },
-        {
-          "address": "0x0048dcc0",
-          "name": "?SetActorCollisionBoxesDisplay@DataHandler@@QAEX_N0@Z"
         }
       ]
     },
@@ -1319,14 +1341,6 @@
       "module": "game",
       "functions": [
         {
-          "address": "0x0048bcb0",
-          "name": "?AddSoundById@DataHandler@@QAEPAVSound@@PBDPAVReference@@HHHH@Z"
-        },
-        {
-          "address": "0x0048e0e0",
-          "name": "?SetDisplayCellBorders@DataHandler@@QAEX_N@Z"
-        },
-        {
           "address": "0x004cfc40",
           "name": "?RemoveEntry@LeveledCreature@@QAE_NPAXG@Z"
         },
@@ -1341,20 +1355,6 @@
         {
           "address": "0x004d0ee0",
           "name": "?InsertEntry@LeveledItem@@QAE_NPAXG@Z"
-        }
-      ]
-    },
-    {
-      "source": "src/game/misc_objects2.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x0048ed70",
-          "name": "?IncrementLoadedRecords@DataHandler@@QAEXH@Z"
-        },
-        {
-          "address": "0x0048ed90",
-          "name": "?GetTotalLoadedRecordsFraction@DataHandler@@QAEMXZ"
         }
       ]
     },

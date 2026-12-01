@@ -27,8 +27,16 @@ public:
 };
 MW_ASSERT_SIZE(ReferenceList, 0x10);
 
+// What Cell::FUN_004e2790 returns; it draws the cell's border lines. Not
+// identified yet.
+class CellBorderHost {
+public:
+    void FUN_004ce0e0(unsigned char ucShow);   // shows or hides the borders
+};
+
 class Cell : public BaseObject {
 public:
+    CellBorderHost* FUN_004e2790();
     bool IsInterior();                                        // 0x004e22f0
     // Searches the actor, persistent and temporary lists; with bSkipDeleted
     // a match flagged deleted is passed over.

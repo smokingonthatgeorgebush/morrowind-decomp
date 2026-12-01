@@ -22,6 +22,7 @@
     "?GetNext@IteratedList@@QAEPAUNode@1@XZ": "0x0047e720",
     "?Remove@ObjectMapContainer@@QAEXPBD@Z": "0x00481e10",
     "?Find@ObjectMapContainer@@QAEPAVBaseObject@@PBD@Z": "0x00481eb0",
+    "?AddSound@DataHandler@@QAEXPAVSound@@PAVReference@@HEM_NH@Z": "0x0048bd40",
     "?KillSounds@DataHandler@@QAEHH@Z": "0x0048ca60",
     "??1Actor@@UAE@XZ": "0x00494be0",
     "?UnequipItem@Actor@@QAEPAUEquipmentStack@@PAVBaseObject@@_NPAVMobileActor@@1PAVItemData@@@Z": "0x00496710",

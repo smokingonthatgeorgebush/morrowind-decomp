@@ -3,6 +3,7 @@
 #define GAME_DATA_HANDLER_H
 
 #include <game/critical_section.h>
+#include <game/iterated_list.h>
 #include <game/magic_effect.h>
 #include <game/skill.h>
 
@@ -14,6 +15,7 @@ class GameSetting;
 class GlobalVariable;
 class MagicEffect;
 class NiProperty;
+class NiWireframeProperty;
 class NiSourceTexture;
 class Object;
 class Race;
@@ -90,7 +92,7 @@ public:
     void* m_apBaseBeastAnimationGroups[3][150];    // +0xA73C
     NiPointer<NiNode> m_aspBaseBeastSkeletons[3];  // +0xAE44
     void* m_apBaseBeastAnimations[3];              // +0xAE50
-    NiPointer<NiProperty> m_spCollisionWireframeProperty;   // +0xAE5C
+    NiPointer<NiWireframeProperty> m_spCollisionWireframeProperty;   // +0xAE5C
     StlList* m_pGameFiles;                         // +0xAE60: TES3File
     TES3File* m_apActiveMods[256];                 // +0xAE64
     StlList* m_pCells;                             // +0xB264: Cell
@@ -120,22 +122,91 @@ MW_ASSERT_OFFSET(NonDynamicData, m_bIsSavingOrLoading, 0xB375);
 MW_ASSERT_OFFSET(NonDynamicData, m_kSoundsCriticalSection, 0xB388);
 MW_ASSERT_SIZE(NonDynamicData, 0xB3AC);
 
+// One of the 3x3 exterior cells around the player.
+struct ExteriorCellData {
+    int m_iLoadingState;                     // +0x00: 1 fully loaded
+    Cell* m_pCell;                           // +0x04
+    void* m_pLandRenderData;                 // +0x08
+};
+
 class DataHandler {
 public:
-    Cell* FUN_0048e350();                    // the cell the player is in
+    Sound* AddSoundById(const char* pcID, Reference* pReference, int iPlaybackFlags, unsigned char ucVolume, float fPitch, int iUnused);   // 0x0048bcb0
+    void AddSound(Sound* pSound, Reference* pReference, int iPlaybackFlags, unsigned char ucVolume, float fPitch, bool bIsVoiceover, int iUnknown);   // 0x0048bd40
     int KillSounds(int iLevel);              // stops sounds to free channels; 1 = least important
+    void SetActorCollisionBoxesDisplay(bool bShow, bool bWireframe);   // 0x0048dcc0
+    void FUN_0048dd10(NiNode* pRoot);        // shows or hides the collision boxes under a root
+    void SetDisplayCellBorders(bool bShow);  // 0x0048e0e0
+    Cell* FUN_0048e350();                    // the cell the player is in
+    void IncrementLoadedRecords(int iCount); // 0x0048ed70
+    float GetTotalLoadedRecordsFraction();   // 0x0048ed90: -1 when not loading
 
-    NonDynamicData* m_pNonDynamicData;       // +0x0000
-    char m_pad0004[0xB4E8 - 4];              // MWSE DataHandler; not declared yet
-    void* m_pTextures;                       // +0xB4E8: hash map of source textures
-    WaterController* m_pWaterController;     // +0xB4EC
-    int m_iUnknownB4F0;                      // +0xB4F0
-    int m_iUnknownB4F4;                      // +0xB4F4
-    char m_acUnknownB4F8[4];                 // +0xB4F8
-    int m_iBackgroundThreadID;               // +0xB4FC
+    NonDynamicData* m_pNonDynamicData;                     // +0x0000
+    ExteriorCellData* m_apExteriorCellData[9];             // +0x0004
+    ExteriorCellData* m_apBackgroundLoadExteriorCellData[25];   // +0x0028
+    NiNode* m_pWorldObjectRoot;                            // +0x008C
+    NiNode* m_pWorldPickObjectRoot;                        // +0x0090
+    NiNode* m_pWorldLandscapeRoot;                         // +0x0094
+    void* m_pSunlight;                                     // +0x0098: NiDirectionalLight
+    void* m_pFogProperty;                                  // +0x009C
+    int m_iCentralGridX;                                   // +0x00A0
+    int m_iCentralGridY;                                   // +0x00A4
+    bool m_bCellChanged;                                   // +0x00A8
+    char m_pad00A9[3];
+    Cell* m_pCurrentInteriorCell;                          // +0x00AC
+    Cell** m_ppInteriorCellBuffer;                         // +0x00B0
+    Cell** m_ppExteriorCellBuffer;                         // +0x00B4
+    int m_iLastExteriorCellPositionX;                      // +0x00B8
+    int m_iLastExteriorCellPositionY;                      // +0x00BC
+    IteratedList m_aakCollisionReferenceGrid[48][48];      // +0x00C0: Reference*
+    int m_aiCollisionUnknownB4C0[4];                       // +0xB4C0
+    IteratedList* m_pSoundEvents;                          // +0xB4D0
+    IteratedList* m_pTempSoundEvents;                      // +0xB4D4
+    IteratedList* m_pLightSoundEvents;                     // +0xB4D8
+    bool m_bShowActorDrawBounds;                           // +0xB4DC
+    char m_acUnknownB4DD[7];                               // +0xB4DD
+    bool m_bShowCellBorders;                               // +0xB4E4 (MWSE: unknown)
+    char m_acUnknownB4E5[3];                               // +0xB4E5
+    void* m_pTextures;                                     // +0xB4E8: hash map of source textures
+    WaterController* m_pWaterController;                   // +0xB4EC
+    unsigned int m_uiTotalRecords;                         // +0xB4F0: records to load
+    unsigned int m_uiLoadedRecords;                        // +0xB4F4
+    bool m_bLoadingDone;                                   // +0xB4F8
+    char m_acUnknownB4F9[3];                               // +0xB4F9
+    int m_iBackgroundThreadID;                             // +0xB4FC
+    int m_iMainThreadID;                                   // +0xB500
+    void* m_hBackgroundThread;                             // +0xB504
+    void* m_hMainThread;                                   // +0xB508
+    char m_acUnknownB50C[5];                               // +0xB50C
+    bool m_bBackgroundThreadRunning;                       // +0xB511
+    char m_acUnknownB512[2];                               // +0xB512
+    int m_iUnknownB514;                                    // +0xB514
+    char m_acUnknownB518[4];                               // +0xB518
+    int m_iThreadSleepTime;                                // +0xB51C
+    int m_iUnknownB520;                                    // +0xB520
+    char m_acUnknownB524[4];                               // +0xB524
+    float m_fUnknownB528;                                  // +0xB528
+    float m_fUnknownB52C;                                  // +0xB52C
+    char m_acUnknownB530[4];                               // +0xB530
+    CriticalSection* m_pCriticalSectionAudioEvents;        // +0xB534
+    CriticalSection* m_pCriticalSection;                   // +0xB538
+    bool m_bUseCellTransitionFader;                        // +0xB53C
+    char m_acUnknownB53D[3];                               // +0xB53D
+    Cell* m_pCurrentCell;                                  // +0xB540
+    Cell* m_pLastExteriorCell;                             // +0xB544
+    Sound* m_pSoundRegionalRandomSfx;                      // +0xB548
+    Sound* m_pCurrentAmbientWaterSound;                    // +0xB54C
+    int m_iExteriorCellDataBufferSize;                     // +0xB550
+    void* m_pExteriorCellDataBuffer;                       // +0xB554
 };
+MW_ASSERT_OFFSET(DataHandler, m_pWorldObjectRoot, 0x8C);
+MW_ASSERT_OFFSET(DataHandler, m_pCurrentInteriorCell, 0xAC);
+MW_ASSERT_OFFSET(DataHandler, m_pSoundEvents, 0xB4D0);
+MW_ASSERT_OFFSET(DataHandler, m_bShowCellBorders, 0xB4E4);
 MW_ASSERT_OFFSET(DataHandler, m_pWaterController, 0xB4EC);
 MW_ASSERT_OFFSET(DataHandler, m_iBackgroundThreadID, 0xB4FC);
+MW_ASSERT_OFFSET(DataHandler, m_pCurrentCell, 0xB540);
+MW_ASSERT_SIZE(DataHandler, 0xB558);
 
 extern DataHandler* g_pDataHandler;   // 0x007c67e0
 
