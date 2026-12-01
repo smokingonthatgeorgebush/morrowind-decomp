@@ -941,6 +941,10 @@
           "name": "??1Fader@@QAE@XZ"
         },
         {
+          "address": "0x00409590",
+          "name": "?UpdateForFrame@Fader@@QAEXXZ"
+        },
+        {
           "address": "0x00409890",
           "name": "?Activate@Fader@@QAEXXZ"
         },
