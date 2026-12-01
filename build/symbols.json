@@ -9,6 +9,7 @@
     "?RenderNextFrame@Game@@QAEXH@Z": "0x0041be90",
     "?GetInstanceFromSerial@MagicInstanceController@@QAEPAVMagicSourceInstance@@I@Z": "0x004553b0",
     "?_Lbound@?$_Tree@IU?$pair@$$CBIPAUMagicSourceInstance@@@std@@U_Kfn@?$map@IPAUMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAUMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAUMagicSourceInstance@@@2@@std@@IBEPAU_Node@12@ABI@Z": "0x00457f80",
+    "?RemoveActiveBodyPart@BodyPartManager@@QAEXHH_NH@Z": "0x00472ea0",
     "?SetBodyPartForItem@BodyPartManager@@QAEXPAVBaseObject@@HPAVBodyPart@@_N@Z": "0x00473cb0",
     "?ReadDescription@Birthsign@@QAEXXZ": "0x004749b0",
     "?ReportWarning@@YAXPBDZZ": "0x00477400",

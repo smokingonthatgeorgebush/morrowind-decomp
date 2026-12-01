@@ -557,6 +557,18 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00472d70",
+          "name": "?RemoveEquippedLayers@BodyPartManager@@QAEXXZ"
+        },
+        {
+          "address": "0x00472da0",
+          "name": "?GetActiveBodyPartForItem@BodyPartManager@@QAEPAUActiveBodyPart@@PAVBaseObject@@@Z"
+        },
+        {
+          "address": "0x00473030",
+          "name": "?GetActiveBodyPartBaseNode@BodyPartManager@@QAEPAVNiNode@@HH@Z"
+        },
+        {
           "address": "0x00473c80",
           "name": "?SetBodyPartByIdForItem@BodyPartManager@@QAEXPAVBaseObject@@HPBD_N@Z"
         }
@@ -1464,18 +1476,6 @@
       "source": "src/game/misc_objects4.cpp",
       "module": "game",
       "functions": [
-        {
-          "address": "0x00472d70",
-          "name": "?RemoveEquippedLayers@BodyPartManager@@QAEXXZ"
-        },
-        {
-          "address": "0x00472da0",
-          "name": "?GetActiveBodyPartForItem@BodyPartManager@@QAEPAUActiveBodyPart@@PAX@Z"
-        },
-        {
-          "address": "0x00473030",
-          "name": "?GetActiveBodyPartBaseNode@BodyPartManager@@QAEPAXHH@Z"
-        },
         {
           "address": "0x004b2c00",
           "name": "?GetDialogue@@YAPAXHH@Z"

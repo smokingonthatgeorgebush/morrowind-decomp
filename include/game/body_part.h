@@ -1,0 +1,22 @@
+// TES3::BodyPart: a body part record (MWSE layout).
+#ifndef GAME_BODY_PART_H
+#define GAME_BODY_PART_H
+
+#include <game/object.h>
+
+class BodyPart : public PhysicalObject {
+public:
+    BodyPart();                             // 0x004a1340 (in items.cpp)
+
+    char* m_pcFileName;                     // +0x30
+    char* m_pcRaceName;                     // +0x34
+    signed char m_cPart;                    // +0x38
+    bool m_bVampiric;                       // +0x39
+    unsigned char m_ucFlags;                // +0x3A
+    signed char m_cPartType;                // +0x3B
+    NiPointer<NiNode> m_spMirroredNode;     // +0x3C
+};
+MW_ASSERT_OFFSET(BodyPart, m_cPart, 0x38);
+MW_ASSERT_SIZE(BodyPart, 0x40);
+
+#endif // GAME_BODY_PART_H
