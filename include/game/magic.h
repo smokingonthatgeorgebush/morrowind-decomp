@@ -94,6 +94,8 @@ MW_ASSERT_OFFSET(Enchantment, m_ucCastType, 0x2C);
 MW_ASSERT_SIZE(Enchantment, 0xF8);
 
 struct MagicSourceCombo {
+    Effect* GetSourceEffects();     // 0x00496fa0: the source's eight effects
+
     void Set(BaseObject* pSource, unsigned char ucType) {
         m_ucSourceType = ucType;
         m_pGeneric = pSource;

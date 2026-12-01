@@ -1293,6 +1293,16 @@
       ]
     },
     {
+      "source": "src/game/magic.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00496fa0",
+          "name": "?GetSourceEffects@MagicSourceCombo@@QAEPAUEffect@@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/magic_effect.cpp",
       "module": "game",
       "functions": [
@@ -1445,16 +1455,6 @@
         {
           "address": "0x0049a750",
           "name": "?Misc_GetGoldStackCount@@YAHPAVMisc@@@Z"
-        }
-      ]
-    },
-    {
-      "source": "src/game/misc_objects.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x0051ad20",
-          "name": "??0Stream@TES3@@QAE@XZ"
         }
       ]
     },
@@ -2392,6 +2392,16 @@
         "__Wios_init": "0x007c5e08",
         "__Ios_init": "0x007c5e09"
       }
+    },
+    {
+      "source": "src/game/stream.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0051ad20",
+          "name": "??0Stream@TES3@@QAE@XZ"
+        }
+      ]
     },
     {
       "source": "src/game/tes3_file.cpp",

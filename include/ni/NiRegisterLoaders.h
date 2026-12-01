@@ -12,14 +12,7 @@
 #define NI_REGISTER_LOADERS_H
 
 #include <ni/NiClasses.h>
-
-class NiObject;
-typedef NiObject* (*NiCreateFunction)();
-
-class NiStream {
-public:
-    static int RegisterLoader(const char* pcName, NiCreateFunction pfnCreate);
-};
+#include <ni/NiStream.h>
 
 #define NI_DECLARE_CREATE(classname) \
     class classname { public: static NiObject* CreateObject(); };
