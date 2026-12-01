@@ -375,6 +375,12 @@ bool MenuInventory_OnUpdate(Element* pOwner, int iEvent, int iData0, int iData1,
 extern UI_ID g_idMenuInventory;                 // 0x007d3988
 extern UI_ID g_idMenuDialog;                    // 0x007d3442
 // The dialogue menu.
+extern UI_ID g_idPartHyperText_actor;           // 0x007d7c78
+extern UI_ID g_idPartHyperText_dialog;          // 0x007d7c80
+void UI_CreateResponseText(Element* pMenu, const char* pcText, int iUnknown1, int iUnknown2);   // 0x005c00d0
+void ShowDialogueMessage(const char* pcText, int iUnknown1, int iUnknown2);
+// ShowDialogueMessage, first storing pDialogue in the menu's dialog property.
+void FUN_005c0050(const char* pcText, void* pDialogue, int iUnknown1, int iUnknown2);
 void FUN_005bff00(Element* pMenu, const char* pcText);   // looks pcText up as a topic
 void FUN_005bfee0(const char* pcText);          // FUN_005bff00 on the dialogue menu
 bool UI_WasDialogMenuVisible();                 // 0x005c0840: at its last update

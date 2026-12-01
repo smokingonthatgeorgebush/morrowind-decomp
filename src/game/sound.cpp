@@ -1,9 +1,11 @@
 // TES3::Sound: construction and control of the sound's buffer through the
 // AudioController.
+#include <windows.h>
 #include <game/audio_controller.h>
 #include <game/mobile.h>
 #include <game/reference.h>
 #include <game/sound.h>
+#include <game/tes3_file.h>
 #include <game/world_controller.h>
 
 Sound::Sound() {
@@ -72,6 +74,16 @@ void Sound::Stop() {
 }
 
 // The record's volume scaled by ucVolume (0-250).
+// NAME and FNAM with their terminators, then volume and the two distances.
+bool Sound::SaveRecordSpecific(TES3File* pFile) {
+    WriteFileHeader(pFile);
+    pFile->WriteChunkData('EMAN', m_szID, lstrlenA(m_szID) + 1);
+    pFile->WriteChunkData('MANF', m_szFilename, lstrlenA(m_szFilename) + 1);
+    pFile->WriteChunkData('ATAD', &m_ucVolume, 3);
+    pFile->EndRecord();
+    return true;
+}
+
 void Sound::SetUnknown10(bool bSet) {
     m_cUnknown10 = bSet;
     if (bSet) g_pWorldController->m_pAudioController->Unknown402eb0((int)m_pSoundBuffer);

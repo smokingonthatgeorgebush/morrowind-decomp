@@ -3,9 +3,7 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idPartHyperText_actor;
 extern UI_ID g_idMenuDialog_perm_disposition;
-void UI_CreateResponseText(Element* pMenu, const char* pcText, int iUnknown1, int iUnknown2);   // 0x005c00d0
 void UI_UpdateDialogDisposition();   // 0x005c0780
 
 void CloseDialogueMenu() {
@@ -41,6 +39,14 @@ bool UI_WasDialogMenuVisible() {
 
 void ShowDialogueMessage(const char* pcText, int iUnknown1, int iUnknown2) {
     Element* pMenu = UI_FindMenu(g_idMenuDialog);
+    UI_CreateResponseText(pMenu, pcText, iUnknown1, iUnknown2);
+}
+
+void FUN_005c0050(const char* pcText, void* pDialogue, int iUnknown1, int iUnknown2) {
+    Element* pMenu = UI_FindMenu(g_idMenuDialog);
+    PropertyValue kValue;
+    kValue.m_pPointer = pDialogue;
+    pMenu->SetProperty(g_idPartHyperText_dialog, kValue, 8);
     UI_CreateResponseText(pMenu, pcText, iUnknown1, iUnknown2);
 }
 

@@ -46,6 +46,7 @@ public:
     bool Delete();                                                         // 0x004b48f0
     int WriteRecordHeader(int iTag, unsigned int uiFlags);                 // 0x004b6b00
     int EndRecord();                                                       // 0x004b6c50
+    int WriteChunkData(unsigned int uiTag, const void* pData, unsigned int uiSize);   // 0x004b6ba0
     bool ReadRecordHeader();                                               // 0x004b6a40: clears it on failure
     bool HasNextSubrecord();                                               // 0x004b67f0
     unsigned int GetNextSubrecord();

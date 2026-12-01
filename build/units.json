@@ -1481,6 +1481,10 @@
           "name": "?FUN_005bfee0@@YAXPBD@Z"
         },
         {
+          "address": "0x005c0050",
+          "name": "?FUN_005c0050@@YAXPBDPAXHH@Z"
+        },
+        {
           "address": "0x005c00a0",
           "name": "?ShowDialogueMessage@@YAXPBDHH@Z"
         },
@@ -2722,6 +2726,10 @@
         {
           "address": "0x00510500",
           "name": "??1Sound@@UAE@XZ"
+        },
+        {
+          "address": "0x00510610",
+          "name": "?SaveRecordSpecific@Sound@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x005109f0",
