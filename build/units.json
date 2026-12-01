@@ -1621,6 +1621,10 @@
           "name": "?IsAffectedByAlchemy@MobileActor@@QAE_NPAVAlchemy@@@Z"
         },
         {
+          "address": "0x0052f790",
+          "name": "?ForceSpellCast@MobileActor@@QAEXPAV1@@Z"
+        },
+        {
           "address": "0x0054db80",
           "name": "?IsDiseased@MobileActor@@QAE_NXZ"
         },

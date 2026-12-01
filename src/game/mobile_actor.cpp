@@ -275,3 +275,16 @@ int MobileActor::IsAttackingOrCasting() {
         iState == 11 || iState == 16) return 1;
     return 0;
 }
+
+void MobileActor::ForceSpellCast(MobileActor* pTarget) {
+    if (!m_cUnknownC0 && m_kActionData.m_ucAnimStateAttack != 0x13 && m_kActionData.m_ucAnimStateAttack != 0x12) {
+        int iState = m_kActionData.m_cAIBehaviorState;
+        if (iState != 5 && iState != 3 && iState != 9 && iState != 6 && iState != 0x10) {
+            m_kActionData.m_kLastPositionBeforeCombat = m_pReference->m_kPosition;
+            m_kActionData.m_sRescaledFacingBeforeCombat = (short)(GetFacing() * 5119.0f);
+            m_kActionBeforeCombat = m_kActionData;
+        }
+    }
+    if (pTarget) m_kActionData.m_pTarget = pTarget;
+    m_kActionData.m_cAIBehaviorState = 0x10;
+}

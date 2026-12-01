@@ -9,6 +9,7 @@
 #include <game/iterated_list.h>
 #include <game/magic.h>
 #include <game/statistic.h>
+#include <ni/NiPoint3.h>
 
 class Reference;
 class TES3File;
@@ -21,7 +22,6 @@ class Weapon;
 class MobileActor;
 class MobileProjectile;
 class SpellList;
-class NiPoint3;
 
 // The light a mobile carries while a light effect is on it.
 struct LightData {
@@ -89,6 +89,7 @@ public:
     void SetLightEffectDiffuseCol(float fRed, float fGreen, float fBlue);   // 0x00562350
     void SetLightEffectFalloff(unsigned int uiRadius);         // 0x00562490
     void RemoveLight();                                        // 0x00562510
+    float GetFacing();                                         // 0x0055ff00: the reference's z rotation, 0 without one
     // Moves the reference to a point, refusing (with a warning) a NaN or
     // infinite x.
     void SetFootPoint(const NiPoint3& kPoint);                 // 0x00561960
@@ -185,6 +186,7 @@ enum EffectAttribute {
 
 // What an actor is doing (MWSE ActionData), kept twice: now and before combat.
 struct ActionData {
+    ActionData& operator=(const ActionData& kOther);   // 0x0052f690 (memberwise)
     short m_sFightAttrCombatChange;          // +0x00
     short m_sDispositionCombatChange;        // +0x02
     float m_fAttackSwing;                    // +0x04
@@ -210,8 +212,8 @@ struct ActionData {
     MobileProjectile* m_pNockedProjectile;   // +0x34
     short m_sCountAIPackages;                // +0x38
     char m_pad3A[0x54 - 0x3A];
-    float m_afLastPositionBeforeCombat[3];   // +0x54
-    float m_afWalkDestination[3];            // +0x60
+    NiPoint3 m_kLastPositionBeforeCombat;    // +0x54
+    NiPoint3 m_kWalkDestination;             // +0x60
     float m_fLastWitnessedCrimeTimestamp;    // +0x6C
 };
 MW_ASSERT_OFFSET(ActionData, m_ucAnimStateAttack, 0x11);
@@ -280,6 +282,10 @@ public:
     virtual bool DropObjectRayTests();                         // 0x104
 
     bool IsActive();                                           // 0x0050f5f0
+    // Starts casting at pTarget (if given), first saving the position,
+    // facing and action state to return to unless already in a combat
+    // action.
+    void ForceSpellCast(MobileActor* pTarget);                 // 0x0052f790
     Cell* GetCell();                                           // 0x00521630
     float GetBootsWeight();                                    // 0x00526f30
     float CalculateRunSpeed();                                 // 0x00527050
@@ -330,7 +336,9 @@ public:
     float m_fScanTimer;                    // +0xA8
     float m_fScanInterval;                 // +0xAC
     float m_fGreetTimer;                   // +0xB0
-    char m_padB4[0xC8 - 0xB4];
+    char m_padB4[0xC0 - 0xB4];
+    char m_cUnknownC0;                     // +0xC0: set, forced casting doesn't save the combat state
+    char m_padC1[0xC8 - 0xC1];
     AIPlanner* m_pAIPlanner;               // +0xC8
     ActionData m_kActionData;              // +0xCC
     ActionData m_kActionBeforeCombat;      // +0x13C
