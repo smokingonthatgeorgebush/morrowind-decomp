@@ -4,14 +4,21 @@
 
 #include <vector>
 #include <mw/common.h>
+#include <game/iterated_list.h>
 
 class BaseObject;
 class Element;
 class ItemData;
-class IteratedList;
 
 class InventoryTile {
 public:
+    ~InventoryTile() {
+        for (IteratedList::Node* p = m_pUnknown08->GetFirst(); p; p = m_pUnknown08->GetNext()) delete p->m_pData;
+        m_pUnknown08->RemoveAll();
+        if (m_pUnknown08) delete m_pUnknown08;
+        m_pUnknown08 = 0;
+    }
+
     BaseObject* m_pItem;               // +0x00
     ItemData* m_pItemData;             // +0x04
     IteratedList* m_pUnknown08;        // +0x08

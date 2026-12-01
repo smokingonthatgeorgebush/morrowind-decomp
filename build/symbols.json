@@ -88,7 +88,6 @@
     "?UI_ShowMessageBox@@YAPAVElement@@PBD0_N@Z": "0x005f90c0",
     "?UI_UpdateFillBar@@YAXFMM@Z": "0x006262d0",
     "?UI_UpdateStatsPane@@YAXXZ": "0x006266d0",
-    "?ClearIcons@InventoryData@@QAEXH@Z": "0x00632270",
     "?AddInventoryItems@InventoryData@@QAEXPAVInventory@@H@Z": "0x00633510",
     "?UI_ScrollPane_UpdateScrollBars@@YAXPAVElement@@@Z": "0x00649e40",
     "_DirectSoundCreate@12": "0x00667356",

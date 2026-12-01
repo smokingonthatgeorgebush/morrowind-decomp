@@ -1223,6 +1223,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00632270",
+          "name": "?ClearIcons@InventoryData@@QAEXH@Z"
+        },
+        {
           "address": "0x00633e40",
           "name": "?FindTileExact@InventoryData@@QAEPAVInventoryTile@@PAVBaseObject@@PAVItemData@@H@Z"
         },

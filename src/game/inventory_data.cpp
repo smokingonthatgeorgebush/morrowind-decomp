@@ -14,3 +14,17 @@ InventoryTile* InventoryData::FindTile(BaseObject* pItem) {
     }
     return 0;
 }
+
+// Deletes every tile of a type.
+void InventoryData::ClearIcons(int iTileType) {
+    std::vector<InventoryTile*>::iterator it = m_vecTiles.begin();
+    while (it != m_vecTiles.end()) {
+        InventoryTile* pTile = *it;
+        if (pTile->m_iTileType == iTileType) {
+            m_vecTiles.erase(it);
+            if (pTile) delete pTile;
+        } else {
+            it++;
+        }
+    }
+}
