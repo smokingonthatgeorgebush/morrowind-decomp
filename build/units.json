@@ -2628,6 +2628,14 @@
           "name": "?ReattachToParent@Element@@QAEXPAV1@@Z"
         },
         {
+          "address": "0x0057f270",
+          "name": "?SetVisibleUnlessTrue@Element@@QAEX_N@Z"
+        },
+        {
+          "address": "0x0057f290",
+          "name": "?RestoreVisibility@Element@@QAEXXZ"
+        },
+        {
           "address": "0x005813c0",
           "name": "?SetAutoWidth@Element@@QAEX_N@Z"
         },

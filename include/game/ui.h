@@ -56,6 +56,7 @@ public:
     // Hides the element (flagging the change) unless bVisible is true; it
     // never shows one.
     void SetVisibleUnlessTrue(bool bVisible);       // 0x0057f270
+    void RestoreVisibility();                       // 0x0057f290: back to the last update's
     // Refreshes the element's menu and, with bFireEvent, sends it the hide
     // event.
     void HideWithEvent(bool bFireEvent);            // 0x00582fb0

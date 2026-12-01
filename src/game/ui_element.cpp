@@ -111,6 +111,21 @@ void Element::UpdateLayoutContent() {
 
 void Element::TimingUpdate() { m_iUpdateReqTimestamp = clock(); }
 
+void Element::SetVisibleUnlessTrue(bool bVisible) {
+    if (bVisible != true && m_bVisible != bVisible) {
+        m_bVisible = bVisible;
+        m_bFlagVisibilityChanged = true;
+    }
+}
+
+// Puts back the visibility the element had at the last update.
+void Element::RestoreVisibility() {
+    if (m_bVisible != m_bVisibleAtLastUpdate) {
+        m_bVisible = m_bVisibleAtLastUpdate;
+        m_bFlagVisibilityChanged = true;
+    }
+}
+
 void Element::UpdateSceneGraph() {
     if (m_bVisible) {
         if (m_bFlagPosChanged) FUN_00587050();
