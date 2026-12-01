@@ -213,6 +213,25 @@ NiPoint3& Reference::GetAttachedPosition(NiPoint3& kOut) {
     return kOut = p->m_kPosition;
 }
 
+// NOT MATCHING YET (0x004e59a0, 0x004e59f0; ours 80 bytes, the original 70):
+// the original copies the value into the attachment with integer moves and
+// builds the returned copy with fld/fstp for x but the same registers for y
+// and z. Returning a copy, a named local, the assignment's result or
+// NiPoint3(x, y, z) all come out longer.
+NiPoint3 Reference::SetAttachedOrientation(NiPoint3 kOrientation) {
+    NewOrientationAttachment* p = (NewOrientationAttachment*)GetAttachment(ATTACHMENT_NEW_ORIENTATION);
+    if (!p) p = GetOrAddNewOrientationAttachment();
+    p->m_kOrientation = kOrientation;
+    return kOrientation;
+}
+
+NiPoint3 Reference::SetAttachedPosition(NiPoint3 kPosition) {
+    NewOrientationAttachment* p = (NewOrientationAttachment*)GetAttachment(ATTACHMENT_NEW_ORIENTATION);
+    if (!p) p = GetOrAddNewOrientationAttachment();
+    p->m_kPosition = kPosition;
+    return kPosition;
+}
+
 const char* Reference::GetBaseObjectID() {
     if (!m_pBaseObject) return g_acEmptyText;
     return m_pBaseObject->GetObjectID();
