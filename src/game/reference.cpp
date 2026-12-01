@@ -70,19 +70,19 @@ Reference* Reference::GetActionReference() {
 
 void Reference::ClearActionFlag(unsigned int uiFlag) {
     ActionAttachment* p = (ActionAttachment*)GetAttachment(ATTACHMENT_ACTION);
-    if (!p) p = FUN_004e5480();
+    if (!p) p = GetOrAddActionAttachment();
     p->m_uiFlags &= ~uiFlag;
 }
 
 void Reference::SetActionFlag(unsigned int uiFlag) {
     ActionAttachment* p = (ActionAttachment*)GetAttachment(ATTACHMENT_ACTION);
-    if (!p) p = FUN_004e5480();
+    if (!p) p = GetOrAddActionAttachment();
     p->m_uiFlags |= uiFlag;
 }
 
 void Reference::SetActionReference(Reference* pReference) {
     ActionAttachment* p = (ActionAttachment*)GetAttachment(ATTACHMENT_ACTION);
-    if (!p) p = FUN_004e5480();
+    if (!p) p = GetOrAddActionAttachment();
     p->m_pReference = pReference;
 }
 
@@ -104,13 +104,21 @@ Attachment* Reference::SetAttachedItemData(ItemData* pItemData) {
         return p;
     }
     p = new VariablesAttachment(pItemData);
-    if (m_pAttachments) {
-        Attachment* pLast = m_pAttachments;
-        while (pLast->m_pNext) pLast = pLast->m_pNext;
-        pLast->m_pNext = p;
-    } else {
-        m_pAttachments = p;
-    }
+    AppendAttachment(p);
+    return p;
+}
+
+ItemData* Reference::GetAttachedItemData() {
+    Attachment* p = GetAttachment(ATTACHMENT_VARIABLES);
+    if (p) return (ItemData*)p->m_pData;
+    return 0;
+}
+
+ActionAttachment* Reference::GetOrAddActionAttachment() {
+    ActionAttachment* p = (ActionAttachment*)GetAttachment(ATTACHMENT_ACTION);
+    if (p) return p;
+    p = new ActionAttachment;
+    AppendAttachment((Attachment*)p);
     return p;
 }
 

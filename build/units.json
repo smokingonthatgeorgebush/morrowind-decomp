@@ -2240,6 +2240,14 @@
           "name": "?SetAttachedItemData@Reference@@QAEPAUAttachment@@PAVItemData@@@Z"
         },
         {
+          "address": "0x004e5460",
+          "name": "?GetAttachedItemData@Reference@@QAEPAVItemData@@XZ"
+        },
+        {
+          "address": "0x004e5480",
+          "name": "?GetOrAddActionAttachment@Reference@@QAEPAUActionAttachment@@XZ"
+        },
+        {
           "address": "0x004e5520",
           "name": "?TestActionFlag@Reference@@QAE_NI@Z"
         },

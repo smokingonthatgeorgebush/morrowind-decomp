@@ -44,6 +44,12 @@ struct VariablesAttachment : public Attachment {
 };
 
 struct ActionAttachment {
+    ActionAttachment() {
+        m_iType = ATTACHMENT_ACTION;
+        m_pNext = 0;
+        m_uiFlags = 1;
+        m_pReference = 0;
+    }
     int m_iType;             // +0x00
     Attachment* m_pNext;     // +0x04
     unsigned int m_uiFlags;  // +0x08
@@ -64,7 +70,18 @@ public:
         }
         return 0;
     }
-    ActionAttachment* FUN_004e5480();   // adds an action attachment
+    // The action attachment, added (flags 1, no reference) if missing.
+    ActionAttachment* GetOrAddActionAttachment();   // 0x004e5480
+    // Appends an attachment to the list.
+    void AppendAttachment(Attachment* pAttachment) {
+        if (m_pAttachments) {
+            Attachment* pLast = m_pAttachments;
+            while (pLast->m_pNext) pLast = pLast->m_pNext;
+            pLast->m_pNext = pAttachment;
+        } else {
+            m_pAttachments = pAttachment;
+        }
+    }
     void FUN_004e9080(int iUnknown);
     MobileObject* FUN_004e5750();       // the attached mobile, if any
     ScriptVariables* GetScriptVariables();   // 0x004e7020
