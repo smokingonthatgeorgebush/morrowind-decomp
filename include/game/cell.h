@@ -40,6 +40,7 @@ class Cell : public BaseObject {
 public:
     CellBorderHost* FUN_004e2790();
     void FUN_004e3550(void* pUnknown);
+    void SetModified(bool bModified);                         // 0x004e1cf0: flag 0x8
     bool IsInterior();                                        // 0x004e22f0
     // The first persistent, temporary or actor reference.
     Reference* GetFirstReference();                           // 0x004dbb80

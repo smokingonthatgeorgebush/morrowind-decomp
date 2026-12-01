@@ -1,6 +1,8 @@
 // TES3::Reference: construction, attachments (action, light, leveled base,
 // variables), and the ItemData a variables attachment holds.
 #include <string.h>
+#include <game/animation_data.h>
+#include <game/cell.h>
 #include <game/item_data.h>
 #include <game/reference.h>
 #include <game/ui.h>
@@ -276,4 +278,38 @@ void Reference::DetachDynamicLightFromAffectedNodes() {
         NiLight* pLight = ((LightAttachmentData*)p->m_pData)->m_pLight;
         if (pLight) FUN_004d3360(pLight);
     }
+}
+
+void Reference::SetObjectModified(bool bModified) {
+    BaseObject::SetObjectModified(bModified);
+    if (bModified && m_pOwningCollection && m_pOwningCollection->m_pCell) m_pOwningCollection->m_pCell->SetModified(true);
+}
+
+void* Reference::GetItemDataScript() {
+    ItemData* pItemData = GetAttachedItemData();
+    if (pItemData) return pItemData->m_pScript;
+    return 0;
+}
+
+// The original goes through the x87 stack for the timing.
+static inline float GetLowerBodyTiming(AnimationData* pData) { return pData->m_afTiming[0]; }
+
+AnimationStateAttachment::AnimationStateAttachment(AnimationData* pData) {
+    m_iType = ATTACHMENT_ANIMATION_STATE;
+    m_pNext = 0;
+    if (pData) {
+        m_cAnimGroup = pData->m_acCurrentAnimGroup[0];
+        m_fTiming = GetLowerBodyTiming(pData);
+    } else {
+        m_cAnimGroup = -1;
+        m_fTiming = 0;
+    }
+}
+
+// NOT MATCHING YET (0x004e4f50): inlines RemoveAttachment; the original
+// pushes edi only once the attachment is found (ours on entry), like
+// DeleteDynamicLightAttachment.
+void Reference::RemoveAnimationStateAttachment() {
+    Attachment* p = GetAttachment(ATTACHMENT_ANIMATION_STATE);
+    if (p) RemoveAttachment(p);
 }

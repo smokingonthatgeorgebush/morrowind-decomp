@@ -23,7 +23,8 @@ enum {
     ATTACHMENT_VARIABLES = 6,
     ATTACHMENT_ACTOR_DATA = 8,
     ATTACHMENT_ACTION = 9,
-    ATTACHMENT_NEW_ORIENTATION = 10
+    ATTACHMENT_NEW_ORIENTATION = 10,
+    ATTACHMENT_ANIMATION_STATE = 11
 };
 
 struct Attachment {
@@ -72,6 +73,16 @@ struct NewOrientationAttachment {
     NiPoint3 m_kOrientation; // +0x14
 };
 
+// The lower-body animation group and its timing, kept from an actor's
+// animation data (working name).
+struct AnimationStateAttachment {
+    AnimationStateAttachment(AnimationData* pData);   // 0x004e4d70
+    int m_iType;             // +0x00
+    Attachment* m_pNext;     // +0x04
+    signed char m_cAnimGroup;// +0x08: -1 without animation data
+    float m_fTiming;         // +0x0C
+};
+
 struct ActionAttachment {
     ActionAttachment() {
         m_iType = ATTACHMENT_ACTION;
@@ -88,8 +99,11 @@ struct ActionAttachment {
 class Reference : public Object {
 public:
     Reference();                                    // 0x004e4510
+    // A modified reference also marks its cell modified.
+    virtual void SetObjectModified(bool bModified); // 0x14 (override): 0x004e5a40
     void RemoveAttachment(Attachment* pAttachment); // 0x004e4c10
     void DeleteDynamicLightAttachment();            // 0x004e50f0
+    void RemoveAnimationStateAttachment();          // 0x004e4f50
     Reference* GetActionReference();                // 0x004e5650
     Reference* GetLeveledBaseReference();           // 0x004e7ee0: actors placed by a leveled list
     void DetachDynamicLightFromAffectedNodes();     // 0x004eba00
@@ -120,6 +134,7 @@ public:
     NiPoint3 SetAttachedPosition(NiPoint3 kPosition);         // 0x004e59f0
     const char* GetBaseObjectID();                  // 0x004e5a70: "" without a base object
     ScriptVariables* GetScriptVariables();   // 0x004e7020
+    void* GetItemDataScript();               // 0x004e6ff0: 0 without item data
     ItemData* GetAttachedItemData();         // 0x004e5460: the variables attachment's data
     Attachment* SetAttachedItemData(ItemData* pItemData);   // 0x004e5360
     void ClearActionFlag(unsigned int uiFlag);

@@ -2420,6 +2420,10 @@
           "name": "?GetAttachedAnimationData@Reference@@QAEPAVAnimationData@@XZ"
         },
         {
+          "address": "0x004e4d70",
+          "name": "??0AnimationStateAttachment@@QAE@PAVAnimationData@@@Z"
+        },
+        {
           "address": "0x004e50c0",
           "name": "?GetAttachedBodyPartManager@Reference@@QAEPAXXZ"
         },
@@ -2504,8 +2508,16 @@
           "name": "?GetOrCreateOrientationFromAttachment@Reference@@QAEPAVNiPoint3@@XZ"
         },
         {
+          "address": "0x004e5a40",
+          "name": "?SetObjectModified@Reference@@UAEX_N@Z"
+        },
+        {
           "address": "0x004e5a70",
           "name": "?GetBaseObjectID@Reference@@QAEPBDXZ"
+        },
+        {
+          "address": "0x004e6ff0",
+          "name": "?GetItemDataScript@Reference@@QAEPAXXZ"
         },
         {
           "address": "0x004e7020",
