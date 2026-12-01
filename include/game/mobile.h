@@ -219,6 +219,8 @@ struct ActiveMagicEffectNode {
     ActiveMagicEffect m_kData;               // +0x08
 };
 struct ActiveMagicEffectList {
+    bool RemoveBySerial(unsigned int uiSerial, unsigned char ucEffectIndex);   // 0x0055c9d0
+
     char m_cAllocator;                       // +0x00
     char m_pad01[3];
     ActiveMagicEffectNode* m_pHead;          // +0x04: the sentinel
