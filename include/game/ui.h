@@ -63,6 +63,7 @@ public:
     // The element's text; with text_inherit set, the first text found going
     // up to its menu (or the main root's).
     const char* GetText();                          // 0x00580bb0
+    void SetText(const char* pcText);               // 0x0058ad30
     void SetVisibleUnlessTrue(bool bVisible);       // 0x0057f270
     void RestoreVisibility();                       // 0x0057f290: back to the last update's
     void SetVisible(bool bVisible);                 // 0x0057f2a0
@@ -289,6 +290,7 @@ const int UI_PROPERTY_TEXT_INHERIT = -0x7F98;
 const short UI_PROPERTY_TRUE = -0x7F43;     // MWSE boolean_true ("true" in the engine)
 const int UI_PROPERTY_HIDE = -0x7F4F;       // the hide event
 const int UI_PROPERTY_SHOW = -0x7F4E;       // the show event
+const int UI_EVENT_UPDATE = -0x7FBC;        // MWSE event_update
 
 class Element;
 // An event handler stored in an event property (MWSE EventCallback).
@@ -357,6 +359,12 @@ void UI_UpdateInventoryTiles();                // 0x005cc910
 void UI_UpdateStatsPane();                     // 0x006266d0
 void UI_UpdateFillBar(UI_ID id, float fCurrent, float fMax);   // 0x006262d0
 void UI_UpdateEncumbrance();                    // 0x005cd1b0
+// Runs the inventory menu's update and titles it with the readied weapon
+// (or Hand-to-hand).
+void UI_UpdateInventoryWindowTitle();           // 0x005ce080
+bool MenuInventory_OnUpdate(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // 0x005cadd0
+extern UI_ID g_idMenuInventory;                 // 0x007d3988
+extern bool g_bMenuInventoryUpdateRequested;    // 0x007d3b65: set before the inventory menu's update event
 Element* UI_ShowMessageBox(const char* pcMessage, const char* pcImage, bool bShowInDialog);   // 0x005f90c0
 void FUN_005f73d0(Statistic* pHealth);          // updates the HUD's enemy health bar
 void UI_ConsoleLogResult(const char* pcText, bool bUnknown);   // 0x005b2c20

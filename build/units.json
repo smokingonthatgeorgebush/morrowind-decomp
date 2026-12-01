@@ -1429,6 +1429,16 @@
       ]
     },
     {
+      "source": "src/game/menu_inventory.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005ce080",
+          "name": "?UI_UpdateInventoryWindowTitle@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_loading.cpp",
       "module": "game",
       "functions": [
