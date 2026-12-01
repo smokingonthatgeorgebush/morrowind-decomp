@@ -13,6 +13,9 @@ public:
 
     char m_pad0000[0xB375];                  // MWSE NonDynamicData; not declared yet
     bool m_bIsSavingOrLoading;               // +0xB375
+    // MWSE's name. While it is clear, records read their descriptions from
+    // their source files when first asked.
+    bool m_bIsModifyingMasters;              // +0xB376
 };
 MW_ASSERT_OFFSET(NonDynamicData, m_bIsSavingOrLoading, 0xB375);
 

@@ -118,6 +118,7 @@ public:
     bool GetSharedStrings() { return (m_uiObjectFlags >> 3) & 1; }
 
     Inventory* FUN_004957e0();                      // the inventory (actors and containers)
+    TES3File* GetSourceMod();                       // 0x004eee40
 
     ObjectTypeTag m_kObjectType;     // +0x04
     unsigned int m_uiObjectFlags;    // +0x08: bit 1 modified, bit 3 shared strings, bit 5 deleted

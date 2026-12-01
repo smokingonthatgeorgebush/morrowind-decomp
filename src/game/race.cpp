@@ -1,0 +1,27 @@
+// TES3::Race: body parts and the description, read from the source file on
+// demand.
+#include <stdlib.h>
+#include <game/data_handler.h>
+#include <game/race.h>
+
+// Falls back to the non-vampire part, then to the male one.
+BodyPart* Race::GetBodyPart(int iFemale, int iVampire, int iPart) {
+    BodyPart* p = m_apBodyParts[iFemale][iVampire][iPart];
+    if (!p) {
+        p = m_apBodyParts[iFemale][0][iPart];
+        if (!p) p = m_apBodyParts[0][0][iPart];
+    }
+    return p;
+}
+
+const char* Race::LoadDescription() {
+    if (!g_pDataHandler->m_pNonDynamicData->m_bIsModifyingMasters) ReadDescription();
+    return m_pcDescription;
+}
+
+void Race::FreeDescription() {
+    if (m_pcDescription && GetSourceMod() && m_uiDescriptionFileOffset) {
+        free(m_pcDescription);
+        m_pcDescription = 0;
+    }
+}

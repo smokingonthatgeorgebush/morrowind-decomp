@@ -1,6 +1,9 @@
-// Skill ids (MWSE SkillID), the index into the 27 skills.
+// TES3::Skill records and the skill ids (MWSE SkillID), the index into the
+// 27 skills.
 #ifndef GAME_SKILL_H
 #define GAME_SKILL_H
+
+#include <game/object.h>
 
 enum SkillID {
     SKILL_BLOCK = 0,
@@ -32,5 +35,21 @@ enum SkillID {
     SKILL_HAND_TO_HAND = 26,
     SKILL_COUNT = 27
 };
+
+class Skill : public BaseObject {
+public:
+    const char* LoadDescription();             // 0x004a8990
+    void ReadDescription();                    // 0x004a8a80: from the source file
+    void FreeDescription();                    // 0x004a8c60
+
+    int m_iSkill;                              // +0x10: SkillID
+    int m_iGoverningAttribute;                 // +0x14
+    int m_iSpecialization;                     // +0x18
+    float m_afProgressActions[4];              // +0x1C
+    char* m_pcDescription;                     // +0x2C
+    unsigned int m_uiDescriptionFileOffset;    // +0x30
+};
+MW_ASSERT_OFFSET(Skill, m_pcDescription, 0x2C);
+MW_ASSERT_SIZE(Skill, 0x34);
 
 #endif // GAME_SKILL_H

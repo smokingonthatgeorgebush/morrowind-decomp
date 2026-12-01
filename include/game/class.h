@@ -1,0 +1,27 @@
+// TES3::Class: a character class record (MWSE layout).
+#ifndef GAME_CLASS_H
+#define GAME_CLASS_H
+
+#include <game/object.h>
+
+class Class : public BaseObject {
+public:
+    const char* LoadDescription();                       // 0x004a81d0
+    void SetDescription(const char* pcDescription);      // 0x004a8200
+    void ReadDescription();                              // 0x004a8280: from the source file
+    void FreeDescription();                              // 0x004a8450
+
+    char m_szID[32];                           // +0x10
+    char m_szName[32];                         // +0x30
+    int m_aiAttributes[2];                     // +0x50
+    int m_iSpecialization;                     // +0x58
+    int m_aiSkills[10];                        // +0x5C
+    int m_iPlayable;                           // +0x84
+    unsigned int m_uiServices;                 // +0x88
+    char* m_pcDescription;                     // +0x8C
+    unsigned int m_uiDescriptionFileOffset;    // +0x90
+};
+MW_ASSERT_OFFSET(Class, m_pcDescription, 0x8C);
+MW_ASSERT_SIZE(Class, 0x94);
+
+#endif // GAME_CLASS_H

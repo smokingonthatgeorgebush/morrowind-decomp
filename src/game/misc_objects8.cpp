@@ -1,4 +1,4 @@
-// Inventory tiles, race body parts, dialogue text, weapons
+// Inventory tiles, dialogue text, weapons
 // and leveled references.
 #include <stdlib.h>
 #include <mw/common.h>
@@ -24,23 +24,6 @@ InventoryTile* InventoryData::FindTileExact(void* pItem, void* pItemData, int iT
         if ((*pp)->m_pItem == pItem && (*pp)->m_pItemData == pItemData && (*pp)->m_iType == iType) return *pp;
     }
     return 0;
-}
-
-class BodyPart;
-class Race {
-public:
-    BodyPart* GetBodyPart(int iSex, int iFirstPerson, int iPart);
-    char m_pad000[0xE8];
-    BodyPart* m_apParts[2][2][15];   // +0xE8
-};
-
-BodyPart* Race::GetBodyPart(int iSex, int iFirstPerson, int iPart) {
-    BodyPart* p = m_apParts[iSex][iFirstPerson][iPart];
-    if (!p) {
-        p = m_apParts[iSex][0][iPart];
-        if (!p) p = m_apParts[0][0][iPart];
-    }
-    return p;
 }
 
 struct DialogueText {

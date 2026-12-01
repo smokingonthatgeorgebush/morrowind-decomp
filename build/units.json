@@ -479,6 +479,20 @@
       }
     },
     {
+      "source": "src/game/birthsign.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00474990",
+          "name": "?GetDescription@Birthsign@@QAEPBDXZ"
+        },
+        {
+          "address": "0x00474b70",
+          "name": "?FreeDescription@Birthsign@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/bit_reserve.cpp",
       "module": "game",
       "functions": [
@@ -575,6 +589,24 @@
         {
           "address": "0x004dc030",
           "name": "?InsertReference@Cell@@QAEXPAVReference@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/class.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004a81d0",
+          "name": "?LoadDescription@Class@@QAEPBDXZ"
+        },
+        {
+          "address": "0x004a8200",
+          "name": "?SetDescription@Class@@QAEXPBD@Z"
+        },
+        {
+          "address": "0x004a8450",
+          "name": "?FreeDescription@Class@@QAEXXZ"
         }
       ]
     },
@@ -1321,48 +1353,12 @@
       "module": "game",
       "functions": [
         {
-          "address": "0x00474990",
-          "name": "?GetDescription@Birthsign@@QAEPBDXZ"
-        },
-        {
-          "address": "0x00474b70",
-          "name": "?FreeDescription@Birthsign@@QAEXXZ"
-        },
-        {
           "address": "0x0048ed70",
           "name": "?IncrementLoadedRecords@DataHandler@@QAEXH@Z"
         },
         {
           "address": "0x0048ed90",
           "name": "?GetTotalLoadedRecordsFraction@DataHandler@@QAEMXZ"
-        },
-        {
-          "address": "0x004a7a90",
-          "name": "?LoadDescription@Race@@QAEPBDXZ"
-        },
-        {
-          "address": "0x004a7c90",
-          "name": "?FreeDescription@Race@@QAEXXZ"
-        },
-        {
-          "address": "0x004a81d0",
-          "name": "?LoadDescription@Class@@QAEPBDXZ"
-        },
-        {
-          "address": "0x004a8200",
-          "name": "?SetDescription@Class@@QAEXPBD@Z"
-        },
-        {
-          "address": "0x004a8450",
-          "name": "?FreeDescription@Class@@QAEXXZ"
-        },
-        {
-          "address": "0x004a8990",
-          "name": "?LoadDescription@Skill@@QAEPBDXZ"
-        },
-        {
-          "address": "0x004a8c60",
-          "name": "?FreeDescription@Skill@@QAEXXZ"
         },
         {
           "address": "0x004e5650",
@@ -1555,10 +1551,6 @@
         {
           "address": "0x00496eb0",
           "name": "?GetEquippedWeapon@Actor@@QAEPAUEquipmentStack@@XZ"
-        },
-        {
-          "address": "0x004a7790",
-          "name": "?GetBodyPart@Race@@QAEPAVBodyPart@@HHH@Z"
         },
         {
           "address": "0x004af3a0",
@@ -2154,6 +2146,24 @@
       ]
     },
     {
+      "source": "src/game/race.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004a7790",
+          "name": "?GetBodyPart@Race@@QAEPAVBodyPart@@HHH@Z"
+        },
+        {
+          "address": "0x004a7a90",
+          "name": "?LoadDescription@Race@@QAEPBDXZ"
+        },
+        {
+          "address": "0x004a7c90",
+          "name": "?FreeDescription@Race@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/reference.cpp",
       "module": "game",
       "functions": [
@@ -2248,6 +2258,20 @@
         {
           "address": "0x004f72c0",
           "name": "??1ScriptCompiler@@QAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/skill.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004a8990",
+          "name": "?LoadDescription@Skill@@QAEPBDXZ"
+        },
+        {
+          "address": "0x004a8c60",
+          "name": "?FreeDescription@Skill@@QAEXXZ"
         }
       ]
     },
