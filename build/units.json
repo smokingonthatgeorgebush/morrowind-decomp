@@ -1477,6 +1477,16 @@
       ]
     },
     {
+      "source": "src/game/menu_service_repair.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00615520",
+          "name": "?UI_CloseRepairServiceMenu@@YA_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_spellmaking.cpp",
       "module": "game",
       "functions": [

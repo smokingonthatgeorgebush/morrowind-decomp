@@ -2,7 +2,6 @@
 #include <game/debug.h>
 #include <game/ui.h>
 
-extern UI_ID g_idMenuDialog;
 extern UI_ID g_idPartHyperText_actor;
 extern UI_ID g_idMenuDialog_perm_disposition;
 void UI_CreateResponseText(Element* pMenu, const char* pcText, int iUnknown1, int iUnknown2);   // 0x005c00d0

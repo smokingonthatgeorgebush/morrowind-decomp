@@ -27,10 +27,14 @@ public:
 MW_ASSERT_OFFSET(InventoryTile, m_uiFlags, 0x18);
 MW_ASSERT_OFFSET(InventoryTile, m_iTileType, 0x3C);
 
+class Inventory;
+
 class InventoryData {
 public:
     InventoryTile* FindTileExact(BaseObject* pItem, ItemData* pItemData, int iTileType);   // 0x00633e40
     InventoryTile* FindTile(BaseObject* pItem);   // 0x00633e80: a type-2 tile with flag 8
+    void ClearIcons(int iTileType);               // 0x00632270 (MWSE ClearIcons)
+    void AddInventoryItems(Inventory* pInventory, int iTileType);   // 0x00633510
 
     std::vector<InventoryTile*> m_vecTiles;  // +0x00
     bool m_bUnknown10;                       // +0x10

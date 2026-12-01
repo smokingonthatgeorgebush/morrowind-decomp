@@ -3,7 +3,6 @@
 #include <game/world_controller.h>
 
 extern UI_ID g_idMenuSpellmaking;
-extern UI_ID g_idMenuDialog;
 
 bool UI_CloseSpellmakingMenu(int bClose) {
     if (bClose) {

@@ -364,6 +364,12 @@ void UI_UpdateEncumbrance();                    // 0x005cd1b0
 void UI_UpdateInventoryWindowTitle();           // 0x005ce080
 bool MenuInventory_OnUpdate(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // 0x005cadd0
 extern UI_ID g_idMenuInventory;                 // 0x007d3988
+extern UI_ID g_idMenuDialog;                    // 0x007d3442
+extern UI_ID g_idMenuServiceRepair;             // 0x007d6100
+// Lets the dialogue menu take input again after a service menu.
+void UI_ReenableMenuDialog();                   // 0x005c0b60
+// Closes the repair service menu and refreshes the inventory; returns true.
+bool UI_CloseRepairServiceMenu();               // 0x00615520
 extern UI_ID g_idMenuStat_health_fillbar;
 extern UI_ID g_idMenuStat_magic_fillbar;        // 0x007d6d44
 extern UI_ID g_idMenuStat_fatigue_fillbar;
