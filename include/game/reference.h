@@ -5,6 +5,7 @@
 #include <game/object.h>
 
 class MobileObject;
+class NiLight;
 class ReferenceList;
 class ScriptVariables;
 
@@ -22,6 +23,16 @@ struct Attachment {
     void* m_pData;           // +0x08 (most attachment types)
 };
 
+// The data of a light attachment. Its destructor only releases the light;
+// the linker folded it with an NiPointer destructor.
+struct LightAttachmentData {
+    ~LightAttachmentData();  // 0x0040a880
+    NiLight* m_pLight;       // +0x00
+};
+
+// Removes a dynamic light from the nodes it affects.
+void FUN_004d3360(NiLight* pLight);
+
 struct ActionAttachment {
     int m_iType;             // +0x00
     Attachment* m_pNext;     // +0x04
@@ -31,6 +42,12 @@ struct ActionAttachment {
 
 class Reference : public Object {
 public:
+    Reference();                                    // 0x004e4510
+    void RemoveAttachment(Attachment* pAttachment); // 0x004e4c10
+    void DeleteDynamicLightAttachment();            // 0x004e50f0
+    Reference* GetActionReference();                // 0x004e5650
+    Reference* GetLeveledBaseReference();           // 0x004e7ee0: actors placed by a leveled list
+    void DetachDynamicLightFromAffectedNodes();     // 0x004eba00
     Attachment* GetAttachment(int iType) {
         for (Attachment* p = m_pAttachments; p; p = p->m_pNext) {
             if (p->m_iType == iType) return p;

@@ -1,4 +1,4 @@
-// DataHandler load progress and Reference::GetActionReference.
+// DataHandler load progress.
 #include <windows.h>
 #include <stdlib.h>
 #include <string.h>
@@ -31,33 +31,3 @@ float DataHandler::GetTotalLoadedRecordsFraction() {
     if (fFraction > 1.0f) return 1.0f;
     return fFraction;
 }
-
-class Attachment {
-public:
-    int m_iType;               // +0x00
-    Attachment* m_pNext;       // +0x04
-    char m_pad08[4];
-    void* m_pData;             // +0x0C
-};
-
-class Reference {
-public:
-    Attachment* GetAttachment(int iType) {
-        for (Attachment* p = m_pAttachments; p; p = p->m_pNext) {
-            if (p->m_iType == iType) return p;
-        }
-        return 0;
-    }
-    void* GetActionReference();
-    char m_pad00[8];
-    unsigned int m_uiFlags;    // +0x08: bit 11 = disabled
-    char m_pad0C[0x44 - 0xC];
-    Attachment* m_pAttachments;   // +0x44
-};
-
-void* Reference::GetActionReference() {
-    Attachment* p = GetAttachment(9);
-    if (!p) return 0;
-    return p->m_pData;
-}
-

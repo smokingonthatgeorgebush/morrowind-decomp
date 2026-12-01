@@ -1,4 +1,4 @@
-// Inventory tiles, dialogue text and leveled references.
+// Inventory tiles and dialogue text.
 #include <stdlib.h>
 #include <mw/common.h>
 
@@ -46,83 +46,5 @@ void DialogueInfo::UnloadId() {
         m_pText->m_iUnknown8 = 0;
         delete m_pText;
         m_pText = 0;
-    }
-}
-
-class TypeTag {
-public:
-    unsigned int FUN_004ee8b0();   // the object type
-    unsigned int m_uiType;
-};
-class BaseObject {
-public:
-    char m_pad00[4];
-    TypeTag m_kType;   // +0x04
-};
-class Attachment {
-public:
-    int m_iType;           // +0x00
-    Attachment* m_pNext;   // +0x04
-    void* m_pData;         // +0x08
-};
-class Reference {
-public:
-    Attachment* GetAttachment(int iType) {
-        for (Attachment* p = m_pAttachments; p; p = p->m_pNext) {
-            if (p->m_iType == iType) return p;
-        }
-        return 0;
-    }
-    void FUN_004e9080(int iUnknown);
-    void* GetLeveledBaseReference();
-    void RemoveAttachment(Attachment* pAttachment);
-    void DeleteDynamicLightAttachment();
-    char m_pad00[0x28];
-    BaseObject* m_pBaseObject;    // +0x28
-    char m_pad2C[0x44 - 0x2C];
-    Attachment* m_pAttachments;   // +0x44
-};
-
-void* Reference::GetLeveledBaseReference() {
-    Attachment* p = GetAttachment(4);
-    unsigned int uiType = m_pBaseObject->m_kType.FUN_004ee8b0();
-    if ((uiType == 0x41455243 /* CREA */ || uiType == 0x4356454C /* LEVC */ || uiType == 0x5F43504E /* NPC_ */) && p) {
-        return p->m_pData;
-    }
-    return 0;
-}
-
-// NOT MATCHING YET (0x004e4c10): right shape; the original keeps the
-// attachment in edi and its type in esi (ours swaps them).
-void Reference::RemoveAttachment(Attachment* pAttachment) {
-    Attachment* pPrev = 0;
-    for (Attachment* p = m_pAttachments; p; p = p->m_pNext) {
-        if (p->m_iType == pAttachment->m_iType) {
-            if (pPrev) {
-                pPrev->m_pNext = pAttachment->m_pNext;
-                delete pAttachment;
-                return;
-            }
-            break;
-        }
-        pPrev = p;
-    }
-    m_pAttachments = pAttachment->m_pNext;
-    delete pAttachment;
-}
-
-struct LightAttachmentData {
-    ~LightAttachmentData();   // 0x0040a880 (folded with an NiPointer destructor)
-    void* m_spLight;
-};
-
-// NOT MATCHING YET (0x004e50f0): inlines RemoveAttachment; the original saves
-// edi only on the found path and loads the type before the loop.
-void Reference::DeleteDynamicLightAttachment() {
-    Attachment* p = GetAttachment(2);
-    if (p) {
-        LightAttachmentData* pData = (LightAttachmentData*)p->m_pData;
-        if (pData) delete pData;
-        RemoveAttachment(p);
     }
 }

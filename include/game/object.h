@@ -116,6 +116,7 @@ public:
 
     // Bit 3 of the flags: the object's strings belong to someone else.
     bool GetSharedStrings() { return (m_uiObjectFlags >> 3) & 1; }
+    void SetSharedStrings(bool bShared);            // 0x004eed40
 
     Inventory* FUN_004957e0();                      // the inventory (actors and containers)
     TES3File* GetSourceMod();                       // 0x004eee40

@@ -1,4 +1,4 @@
-// The Reference constructor and the Enchantment destructor.
+// The Enchantment constructor and destructor.
 #include <string.h>
 #include <mw/common.h>
 #include <ni/NiRefObject.h>
@@ -17,28 +17,6 @@ public:
     char m_pad08[0x24 - 8];
     NiPointer<NiNode> m_spSceneNode;   // +0x24
 };
-
-
-class Reference : public Object {
-public:
-    Reference();
-    float m_afOrientation[3];    // +0x28
-    float m_afPosition[3];       // +0x34 (+0x38 ...)
-    int m_i40;                   // +0x40
-    void* m_pAttachments;        // +0x44
-    int m_i48;                   // +0x48
-    int m_i4C;                   // +0x4C
-};
-
-Reference::Reference() {
-    memset(m_afOrientation, 0, 0x1C);
-    m_pAttachments = 0;
-    m_iObjectType = 0x52464552;   // REFR
-    m_i48 = 0;
-    m_i4C = 0;
-    m_spSceneNode = 0;
-    FUN_004eed40(1);
-}
 
 extern char DAT_007c6180[];   // an empty string
 void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);

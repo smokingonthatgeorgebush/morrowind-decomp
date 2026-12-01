@@ -38,6 +38,7 @@
     "?Get@ObjectTypeTag@@QAEHXZ": "0x004ee8b0",
     "??0BaseObject@@QAE@XZ": "0x004ee8d0",
     "??1BaseObject@@UAE@XZ": "0x004ee910",
+    "?SetSharedStrings@BaseObject@@QAEX_N@Z": "0x004eed40",
     "?GetSourceMod@BaseObject@@QAEPAVTES3File@@XZ": "0x004eee40",
     "??0PhysicalObject@@QAE@XZ": "0x004eee80",
     "??1PhysicalObject@@UAE@XZ": "0x004eef50",

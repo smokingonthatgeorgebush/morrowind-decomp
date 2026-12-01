@@ -1395,10 +1395,6 @@
         {
           "address": "0x0048ed90",
           "name": "?GetTotalLoadedRecordsFraction@DataHandler@@QAEMXZ"
-        },
-        {
-          "address": "0x004e5650",
-          "name": "?GetActionReference@Reference@@QAEPAXXZ"
         }
       ]
     },
@@ -1465,10 +1461,6 @@
         {
           "address": "0x004aaea0",
           "name": "??1Enchantment@@UAE@XZ"
-        },
-        {
-          "address": "0x004e4510",
-          "name": "??0Reference@@QAE@XZ"
         }
       ]
     },
@@ -1479,10 +1471,6 @@
         {
           "address": "0x004b2c00",
           "name": "?GetDialogue@@YAPAXHH@Z"
-        },
-        {
-          "address": "0x004eba00",
-          "name": "?DetachDynamicLightFromAffectedNodes@Reference@@QAEXXZ"
         }
       ]
     },
@@ -1529,10 +1517,6 @@
         {
           "address": "0x004af3a0",
           "name": "?UnloadId@DialogueInfo@@QAEXXZ"
-        },
-        {
-          "address": "0x004e7ee0",
-          "name": "?GetLeveledBaseReference@Reference@@QAEPAXXZ"
         },
         {
           "address": "0x00633e40",
@@ -2152,6 +2136,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004e4510",
+          "name": "??0Reference@@QAE@XZ"
+        },
+        {
           "address": "0x004e5520",
           "name": "?TestActionFlag@Reference@@QAE_NI@Z"
         },
@@ -2168,8 +2156,20 @@
           "name": "?SetActionReference@Reference@@QAEXPAV1@@Z"
         },
         {
+          "address": "0x004e5650",
+          "name": "?GetActionReference@Reference@@QAEPAV1@XZ"
+        },
+        {
           "address": "0x004e7020",
           "name": "?GetScriptVariables@Reference@@QAEPAVScriptVariables@@XZ"
+        },
+        {
+          "address": "0x004e7ee0",
+          "name": "?GetLeveledBaseReference@Reference@@QAEPAV1@XZ"
+        },
+        {
+          "address": "0x004eba00",
+          "name": "?DetachDynamicLightFromAffectedNodes@Reference@@QAEXXZ"
         }
       ]
     },
