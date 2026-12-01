@@ -1375,26 +1375,6 @@
         {
           "address": "0x004e5650",
           "name": "?GetActionReference@Reference@@QAEPAXXZ"
-        },
-        {
-          "address": "0x005109f0",
-          "name": "?Release@Sound@@QAEXH@Z"
-        },
-        {
-          "address": "0x00510b80",
-          "name": "?IsPlaying@Sound@@QAE_NXZ"
-        },
-        {
-          "address": "0x00510ba0",
-          "name": "?IsLooping@Sound@@QAE_NXZ"
-        },
-        {
-          "address": "0x00510bc0",
-          "name": "?Stop@Sound@@QAEXXZ"
-        },
-        {
-          "address": "0x00510c30",
-          "name": "?SetVolumeRaw@Sound@@QAEXE@Z"
         }
       ]
     },
@@ -1645,10 +1625,6 @@
         {
           "address": "0x004ffc70",
           "name": "?GetFloatValue@Script@@QAEMI_N@Z"
-        },
-        {
-          "address": "0x00510490",
-          "name": "??0Sound@@QAE@XZ"
         }
       ]
     },
@@ -2261,6 +2237,40 @@
         "/DWIN32",
         "/DNDEBUG",
         "/D_WINDOWS"
+      ]
+    },
+    {
+      "source": "src/game/sound.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00510490",
+          "name": "??0Sound@@QAE@XZ"
+        },
+        {
+          "address": "0x005104e0",
+          "name": "??_GSound@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x005109f0",
+          "name": "?Release@Sound@@QAEXH@Z"
+        },
+        {
+          "address": "0x00510b80",
+          "name": "?IsPlaying@Sound@@QAE_NXZ"
+        },
+        {
+          "address": "0x00510ba0",
+          "name": "?IsLooping@Sound@@QAE_NXZ"
+        },
+        {
+          "address": "0x00510bc0",
+          "name": "?Stop@Sound@@QAEXXZ"
+        },
+        {
+          "address": "0x00510c30",
+          "name": "?SetVolumeRaw@Sound@@QAEXE@Z"
+        }
       ]
     },
     {

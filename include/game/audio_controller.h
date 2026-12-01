@@ -14,9 +14,9 @@
 #include <stdlib.h>
 #include <string.h>
 
-void FUN_006e9a00(const char* pcFormat, ...);   // log message
-void FUN_00476e20(const char* pcFormat, ...);   // report an error
-void FUN_00477400(const char* pcFormat, ...);   // report a missing file
+#include <game/data_handler.h>
+#include <game/debug.h>
+#include <game/world_controller.h>
 
 // DirectX 7 values; VC6's own dsound.h predates them.
 #ifndef DSBCAPS_LOCDEFER
@@ -38,20 +38,6 @@ struct DSBUFFERDESC7 {
 #define DSBPLAY_TERMINATEBY_DISTANCE 0x00000010
 #endif
 
-class DataHandler {
-public:
-    int KillSounds(int iLevel);   // stop sounds to free channels; 1 = least important
-};
-extern DataHandler* g_pDataHandler;   // 0x007c67e0
-
-class WorldController {
-public:
-    float FUN_0040f950(int iIndex);   // a float setting by id
-    char m_pad00[0x20];
-    unsigned int m_uiTimeMs;   // +0x20
-};
-extern WorldController* g_pWorldController;
-
 // NetImmerse's NiMatrix3 (only what this file needs).
 class NiMatrix3 {
 public:
@@ -69,6 +55,15 @@ public:
 #define NI_HALF_PI (0.5f * NI_PI)
 
 #include <ni/NiPoint3.h>
+
+// Round with the FPU's current mode instead of the C runtime's truncation.
+inline int FloatToInt(float f) {
+    int i;
+    __asm fld f
+    __asm fistp i
+    return i;
+}
+
 
 // A loaded sound: its DirectSound buffer, optional 3D interface and data.
 struct SoundBuffer {

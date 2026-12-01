@@ -19,6 +19,7 @@ MW_ASSERT_OFFSET(NonDynamicData, m_bIsSavingOrLoading, 0xB375);
 class DataHandler {
 public:
     Cell* FUN_0048e350();                    // the cell the player is in
+    int KillSounds(int iLevel);              // stops sounds to free channels; 1 = least important
 
     NonDynamicData* m_pNonDynamicData;       // +0x0000
     char m_pad0004[0xB4E8 - 4];              // MWSE DataHandler; not declared yet

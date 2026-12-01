@@ -1,44 +1,9 @@
-// Sound construction, script variables, region weather and race/class lookup.
+// Script variables, region weather and race/class lookup.
 #include <stdlib.h>
 #include <string.h>
 #include <mw/common.h>
 
 #define MW_VSLOT(n) virtual void V##n();
-
-class BaseObject {
-public:
-    BaseObject();
-    virtual ~BaseObject();
-    int m_iObjectType;   // +0x04
-    char m_pad08[0x10 - 8];
-};
-
-struct SoundData {
-    unsigned char m_ucVolume;
-    unsigned char m_ucMinDistance;
-    unsigned char m_ucMaxDistance;
-};
-
-class Sound : public BaseObject {
-public:
-    Sound();
-    virtual ~Sound();
-    unsigned char m_ucFlags;     // +0x10
-    char m_szId[32];             // +0x11
-    char m_szFilename[32];       // +0x31
-    SoundData m_kData;           // +0x51
-    void* m_pSoundBuffer;        // +0x54
-};
-
-Sound::Sound() {
-    memset(m_szId, 0, sizeof(m_szId));
-    memset(m_szFilename, 0, sizeof(m_szFilename));
-    memset(&m_kData, 0, sizeof(m_kData));
-    m_kData.m_ucVolume = 0xFF;
-    m_ucFlags = 1;
-    m_iObjectType = 0x4E554F53;   // SOUN
-    m_pSoundBuffer = 0;
-}
 
 void FUN_00477400(const char* pcFormat, ...);   // log
 

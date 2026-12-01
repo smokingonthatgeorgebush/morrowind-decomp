@@ -1,6 +1,5 @@
-// DataHandler, Reference, Sound, Birthsign and Skill accessors.
+// DataHandler, Reference, Birthsign, Skill, Race and Class accessors.
 #include <windows.h>
-#include <dsound.h>
 #include <stdlib.h>
 #include <string.h>
 #include <mw/common.h>
@@ -62,102 +61,6 @@ void* Reference::GetActionReference() {
     if (!p) return 0;
     return p->m_pData;
 }
-
-struct SoundBuffer {
-    IDirectSoundBuffer* m_pBuffer;
-};
-class AudioController {
-public:
-    void SetSoundBufferVolume(SoundBuffer* pBuffer, unsigned char ucVolume);
-    DWORD GetSoundBufferStatus(SoundBuffer* pBuffer);
-    void StopSoundBuffer(SoundBuffer* pBuffer);
-    void ReleaseSoundBuffer(SoundBuffer* pBuffer);
-};
-class WorldController {
-public:
-    char m_pad00[0x34];
-    AudioController* m_pAudioController;   // +0x34
-};
-extern WorldController* g_pWorldController;
-
-class Sound {
-public:
-    bool IsPlaying();
-    bool IsLooping();
-    void Stop();
-    void Release(int iUnused);
-    void SetVolumeRaw(unsigned char ucVolume);
-    char m_pad00[0x51];
-    unsigned char m_ucVolume;      // +0x51
-    char m_pad52[2];
-    SoundBuffer* m_pSoundBuffer;   // +0x54
-};
-
-inline int FloatToInt(float f) {
-    int i;
-    __asm fld f
-    __asm fistp i
-    return i;
-}
-
-bool Sound::IsPlaying() {
-    if (m_pSoundBuffer) {
-        if (g_pWorldController->m_pAudioController->GetSoundBufferStatus(m_pSoundBuffer) & DSBSTATUS_PLAYING) return true;
-    }
-    return false;
-}
-
-bool Sound::IsLooping() {
-    if (m_pSoundBuffer) {
-        if (g_pWorldController->m_pAudioController->GetSoundBufferStatus(m_pSoundBuffer) & DSBSTATUS_LOOPING) return true;
-    }
-    return false;
-}
-
-void Sound::Stop() {
-    if (m_pSoundBuffer && (g_pWorldController->m_pAudioController->GetSoundBufferStatus(m_pSoundBuffer) & DSBSTATUS_PLAYING)) {
-        g_pWorldController->m_pAudioController->StopSoundBuffer(m_pSoundBuffer);
-    }
-}
-
-void Sound::Release(int) {
-    if (m_pSoundBuffer) {
-        if (g_pWorldController->m_pAudioController->GetSoundBufferStatus(m_pSoundBuffer) & DSBSTATUS_PLAYING) {
-            g_pWorldController->m_pAudioController->StopSoundBuffer(m_pSoundBuffer);
-        }
-        g_pWorldController->m_pAudioController->ReleaseSoundBuffer(m_pSoundBuffer);
-        m_pSoundBuffer = 0;
-    }
-}
-
-void Sound::SetVolumeRaw(unsigned char ucVolume) {
-    if (g_pWorldController && g_pWorldController->m_pAudioController && m_pSoundBuffer && m_pSoundBuffer->m_pBuffer) {
-        float fVolume = (float)m_ucVolume * ucVolume * 0.004f;
-        g_pWorldController->m_pAudioController->SetSoundBufferVolume(m_pSoundBuffer, FloatToInt(fVolume));
-    }
-}
-
-#define MW_VSLOT(n) virtual void V##n();
-class FaderNode {
-public:
-    MW_VSLOT(00) MW_VSLOT(01) MW_VSLOT(02) MW_VSLOT(03) MW_VSLOT(04) MW_VSLOT(05) MW_VSLOT(06) MW_VSLOT(07)
-    MW_VSLOT(08) MW_VSLOT(09) MW_VSLOT(10) MW_VSLOT(11) MW_VSLOT(12) MW_VSLOT(13) MW_VSLOT(14) MW_VSLOT(15)
-    MW_VSLOT(16) MW_VSLOT(17) MW_VSLOT(18) MW_VSLOT(19)
-    virtual void SetAppCulled(bool bCulled);   // vtable +0x50
-    void FUN_006eb000(int iUnknown1, int iUnknown2, int iUnknown3);   // update
-    void FUN_006eb0e0();   // update properties
-    void FUN_006eb380();   // update effects
-};
-
-class Fader {
-public:
-    void Activate();
-    void Deactivate();
-    void FUN_004098f0(int iUnknown);
-    bool m_bActive;          // +0x00
-    char m_pad01[7];
-    FaderNode* m_pNode;      // +0x08
-};
 
 class BaseObject {
 public:

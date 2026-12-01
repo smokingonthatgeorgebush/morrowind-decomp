@@ -31,7 +31,8 @@ enum GameSetting {
     GMST_fFatigueBase = 0x3EE,
     GMST_fFatigueMult = 0x3EF,
     GMST_fFatigueJumpBase = 0x3FB,
-    GMST_fFatigueJumpMult = 0x3FC
+    GMST_fFatigueJumpMult = 0x3FC,
+    GMST_fAudioMaxDistanceMult = 0x4D1
 };
 
 struct GlobalVariable {
