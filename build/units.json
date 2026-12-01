@@ -915,6 +915,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004ad420",
+          "name": "?GetAdvancementPotential@Faction@@QAEHXZ"
+        },
+        {
           "address": "0x004ad5e0",
           "name": "?GetLowestJoinedReaction@Faction@@QAEHPAPAV1@@Z"
         },
@@ -1537,6 +1541,10 @@
         {
           "address": "0x00527a60",
           "name": "?ApplyJumpFatigueCost@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x00527bc0",
+          "name": "?CalcDerivedStats@MobileActor@@QAEXPAVStatistic@@@Z"
         },
         {
           "address": "0x00528000",

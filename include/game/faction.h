@@ -23,6 +23,9 @@ class Faction : public BaseObject {
 public:
     bool GetPlayerJoined() { return (m_uiPlayerMembershipFlags & 1) != 0; }
     bool GetPlayerExpelled() { return (m_uiPlayerMembershipFlags >> 1) & 1; }
+    // What the player meets for the next rank: 0 nothing, 1 the attributes
+    // and skills, 2 the reputation, 3 both (MWSE AdvancementPotential).
+    int GetAdvancementPotential();                       // 0x004ad420
     int GetLowestJoinedReaction(Faction** ppFaction);    // 0x004ad5e0
     int GetHighestJoinedReaction(Faction** ppFaction);   // 0x004ad650
 
