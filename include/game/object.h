@@ -181,4 +181,8 @@ MW_ASSERT_SIZE(SceneObject, 0x34);
 
 bool FUN_0049a7d0(PhysicalObject* pObject);         // the object can't be marked stolen
 
+// The object is one of the built-in markers, effects, gold piles or soul
+// gems.
+bool __stdcall IsSourcelessObject(BaseObject* pObject);   // 0x004c1980
+
 #endif // GAME_OBJECT_H

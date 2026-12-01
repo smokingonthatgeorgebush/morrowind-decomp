@@ -2210,6 +2210,10 @@
           "name": "?GetGameFile@NonDynamicData@@QAEPAVTES3File@@PBD@Z"
         },
         {
+          "address": "0x004c1980",
+          "name": "?IsSourcelessObject@@YG_NPAVBaseObject@@@Z"
+        },
+        {
           "address": "0x004c2720",
           "name": "?GetBaseAnimationFile@NonDynamicData@@QAEPBDHH@Z"
         }

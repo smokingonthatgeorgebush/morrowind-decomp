@@ -30,6 +30,18 @@ struct GoldData {
 };
 extern GoldData g_akGoldData[5];       // 0x00791c58
 
+// The soul gems, Misc_SoulGem_Petty to Misc_SoulGem_Azura.
+struct SoulGemData {
+    const char* m_pcID;                // +0x00
+    const char* m_pcName;              // +0x04
+    const char* m_pcModel;             // +0x08
+    const char* m_pcIcon;              // +0x0C
+    int m_iValue;                      // +0x10
+    float m_fWeight;                   // +0x14
+    Misc* m_pObject;                   // +0x18
+};
+extern SoulGemData g_akSoulGemData[6];   // 0x00791c98
+
 // How many gold pieces one of the object is worth: 1 unless it is a gold
 // pile.
 int Misc_GetGoldStackCount(Misc* pMisc);   // 0x0049a750

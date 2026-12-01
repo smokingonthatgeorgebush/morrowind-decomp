@@ -5,11 +5,13 @@
 #include <game/data_handler.h>
 #include <game/faction.h>
 #include <game/global_variable.h>
+#include <game/misc_item.h>
 #include <game/race.h>
 #include <game/reference.h>
 #include <game/region.h>
 #include <game/script.h>
 #include <game/sound.h>
+#include <game/static.h>
 #include <game/stl_list.h>
 #include <game/tes3_file.h>
 
@@ -139,4 +141,26 @@ const char* NonDynamicData::GetBaseAnimationFile(int iSex, int iFirstPerson) {
         return "base_anim_female.nif";
     }
     return 0;
+}
+
+bool __stdcall IsSourcelessObject(BaseObject* pObject) {
+    if (pObject == g_pDoorMarker) return true;
+    if (pObject == g_pPrisonMarker) return true;
+    if (pObject == g_pTempleMarker) return true;
+    if (pObject == g_pDivineMarker) return true;
+    if (pObject == g_pNorthMarker) return true;
+    if (pObject == g_pTravelMarker) return true;
+    if (pObject == g_pVFXDefaultCast) return true;
+    if (pObject == g_pVFXDefaultBolt) return true;
+    if (pObject == g_pVFXDefaultHit) return true;
+    if (pObject == g_pVFXDefaultArea) return true;
+    if (pObject == (BaseObject*)g_pLootBag) return true;
+    int i;
+    for (i = 0; i < 5; i++) {
+        if (pObject == g_akGoldData[i].m_pObject) return true;
+    }
+    for (i = 0; i < 6; i++) {
+        if (pObject == g_akSoulGemData[i].m_pObject) return true;
+    }
+    return false;
 }
