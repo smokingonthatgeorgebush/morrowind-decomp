@@ -111,6 +111,24 @@
       ]
     },
     {
+      "source": "src/game/apparatus.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049fe70",
+          "name": "??0Apparatus@@QAE@XZ"
+        },
+        {
+          "address": "0x0049ff10",
+          "name": "??_GApparatus@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x0049ff30",
+          "name": "??1Apparatus@@UAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/armor.cpp",
       "module": "game",
       "functions": [
@@ -1005,6 +1023,24 @@
       ]
     },
     {
+      "source": "src/game/ingredient.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004a57f0",
+          "name": "??0Ingredient@@QAE@XZ"
+        },
+        {
+          "address": "0x004a58e0",
+          "name": "??_GIngredient@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004a5900",
+          "name": "??1Ingredient@@UAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/inventory.cpp",
       "module": "game",
       "functions": [
@@ -1050,18 +1086,6 @@
       "source": "src/game/items.cpp",
       "module": "game",
       "functions": [
-        {
-          "address": "0x0049fe70",
-          "name": "??0Apparatus@@QAE@XZ"
-        },
-        {
-          "address": "0x0049ff10",
-          "name": "??_GApparatus@@UAEPAXI@Z"
-        },
-        {
-          "address": "0x0049ff30",
-          "name": "??1Apparatus@@UAE@XZ"
-        },
         {
           "address": "0x004a0360",
           "name": "??0Armor@@QAE@XZ"
@@ -1115,30 +1139,6 @@
           "name": "??1Door@@UAE@XZ"
         },
         {
-          "address": "0x004a57f0",
-          "name": "??0Ingredient@@QAE@XZ"
-        },
-        {
-          "address": "0x004a58e0",
-          "name": "??_GIngredient@@UAEPAXI@Z"
-        },
-        {
-          "address": "0x004a5900",
-          "name": "??1Ingredient@@UAE@XZ"
-        },
-        {
-          "address": "0x004a5de0",
-          "name": "??0Lockpick@@QAE@XZ"
-        },
-        {
-          "address": "0x004a5e80",
-          "name": "??_GLockpick@@UAEPAXI@Z"
-        },
-        {
-          "address": "0x004a5ea0",
-          "name": "??1Lockpick@@UAE@XZ"
-        },
-        {
           "address": "0x004a6320",
           "name": "??0Misc@@QAE@XZ"
         },
@@ -1149,30 +1149,6 @@
         {
           "address": "0x004a6400",
           "name": "??1Misc@@UAE@XZ"
-        },
-        {
-          "address": "0x004a68f0",
-          "name": "??0Probe@@QAE@XZ"
-        },
-        {
-          "address": "0x004a6990",
-          "name": "??_GProbe@@UAEPAXI@Z"
-        },
-        {
-          "address": "0x004a69b0",
-          "name": "??1Probe@@UAE@XZ"
-        },
-        {
-          "address": "0x004a6de0",
-          "name": "??0RepairTool@@QAE@XZ"
-        },
-        {
-          "address": "0x004a6e80",
-          "name": "??_GRepairTool@@UAEPAXI@Z"
-        },
-        {
-          "address": "0x004a6ea0",
-          "name": "??1RepairTool@@UAE@XZ"
         },
         {
           "address": "0x004aba40",
@@ -1289,6 +1265,24 @@
         {
           "address": "0x004599e0",
           "name": "?ClearMovieState@LoadScreenManager@@QAEXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/lockpick.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004a5de0",
+          "name": "??0Lockpick@@QAE@XZ"
+        },
+        {
+          "address": "0x004a5e80",
+          "name": "??_GLockpick@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004a5ea0",
+          "name": "??1Lockpick@@UAE@XZ"
         }
       ]
     },
@@ -2074,6 +2068,24 @@
       ]
     },
     {
+      "source": "src/game/probe.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004a68f0",
+          "name": "??0Probe@@QAE@XZ"
+        },
+        {
+          "address": "0x004a6990",
+          "name": "??_GProbe@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004a69b0",
+          "name": "??1Probe@@UAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/projectile_manager.cpp",
       "module": "game",
       "functions": [
@@ -2181,6 +2193,24 @@
         "/DWIN32",
         "/DNDEBUG",
         "/D_WINDOWS"
+      ]
+    },
+    {
+      "source": "src/game/repair_tool.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004a6de0",
+          "name": "??0RepairTool@@QAE@XZ"
+        },
+        {
+          "address": "0x004a6e80",
+          "name": "??_GRepairTool@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004a6ea0",
+          "name": "??1RepairTool@@UAE@XZ"
+        }
       ]
     },
     {

@@ -15,6 +15,7 @@
     "??0LeveledList@@QAE@XZ": "0x0047e1e0",
     "??0IteratedList@@QAE@XZ": "0x0047e1e0",
     "??1StlList@@UAE@XZ": "0x0047e280",
+    "??1IteratedList@@UAE@XZ": "0x0047e280",
     "?AddTail@IteratedList@@QAEXPAX@Z": "0x0047e360",
     "?InsertAt@IteratedList@@QAEXPAXH@Z": "0x0047e4d0",
     "?RemoveNode@IteratedList@@QAEXPAUNode@1@@Z": "0x0047e610",
