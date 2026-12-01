@@ -1237,6 +1237,24 @@
       ]
     },
     {
+      "source": "src/game/kill_counter.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0055d750",
+          "name": "??0KillCounter@@QAE@XZ"
+        },
+        {
+          "address": "0x0055d7d0",
+          "name": "??1KillCounter@@QAE@XZ"
+        },
+        {
+          "address": "0x0055dbd0",
+          "name": "?Clear@KillCounter@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/leveled_creature.cpp",
       "module": "game",
       "functions": [
@@ -1421,23 +1439,9 @@
       ]
     },
     {
-      "source": "src/game/misc_objects.cpp",
+      "source": "src/game/misc_item.cpp",
       "module": "game",
       "functions": [
-        {
-          "address": "0x0051ad20",
-          "name": "??0Stream@TES3@@QAE@XZ"
-        }
-      ]
-    },
-    {
-      "source": "src/game/misc_objects20.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x004360f0",
-          "name": "?SetUseRealtimeShadows@ShadowManager@@QAEX_N@Z"
-        },
         {
           "address": "0x0049a750",
           "name": "?Misc_GetGoldStackCount@@YAHPAVMisc@@@Z"
@@ -1445,16 +1449,12 @@
       ]
     },
     {
-      "source": "src/game/misc_objects7.cpp",
+      "source": "src/game/misc_objects.cpp",
       "module": "game",
       "functions": [
         {
-          "address": "0x0055d7d0",
-          "name": "??1KillCounter@@QAE@XZ"
-        },
-        {
-          "address": "0x0055dbd0",
-          "name": "?Clear@KillCounter@@QAEXXZ"
+          "address": "0x0051ad20",
+          "name": "??0Stream@TES3@@QAE@XZ"
         }
       ]
     },
@@ -2212,6 +2212,16 @@
         {
           "address": "0x004f72c0",
           "name": "??1ScriptCompiler@@QAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/shadow_manager.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004360f0",
+          "name": "?SetUseRealtimeShadows@ShadowManager@@QAEX_N@Z"
         }
       ]
     },

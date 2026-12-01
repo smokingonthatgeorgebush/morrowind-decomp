@@ -14,4 +14,6 @@ public:
     char m_acLoading[0x1400];          // +0x1400
 };
 
+extern ThreadSafeStringBuffer g_kThreadSafeStringBuffer;   // 0x007cb478
+
 #endif // GAME_STRING_BUFFER_H

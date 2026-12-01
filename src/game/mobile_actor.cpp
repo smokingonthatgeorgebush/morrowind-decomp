@@ -5,6 +5,7 @@
 #include <game/cell.h>
 #include <game/data_handler.h>
 #include <game/magic_instance.h>
+#include <game/misc_item.h>
 #include <game/mobile.h>
 #include <game/reference.h>
 #include <game/skill.h>
@@ -13,7 +14,6 @@
 #include <game/weapon.h>
 #include <game/world_controller.h>
 
-extern BaseObject* DAT_00791c60;   // the gold object (Gold_001)
 extern int DAT_0078b0a8[];         // per animation group: 2 = a creature attack
 
 // Active in the simulation, and its reference not disabled.
@@ -152,7 +152,7 @@ int MobileActor::GetGoldHeld() {
     int iGold = 0;
     Inventory* pInventory = &((Actor*)m_pReference->m_pBaseObject)->m_kInventory;
     if (pInventory) {
-        ItemStack* pStack = pInventory->FindItemStack(DAT_00791c60);
+        ItemStack* pStack = pInventory->FindItemStack(g_akGoldData[0].m_pObject);
         if (pStack) return abs(pStack->m_iCount);
     }
     return iGold;

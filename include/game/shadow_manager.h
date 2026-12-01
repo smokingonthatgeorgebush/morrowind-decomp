@@ -1,0 +1,25 @@
+// The shadow manager (working name; MWSE does not cover it): the shadows
+// it keeps and whether they are drawn in real time.
+#ifndef GAME_SHADOW_MANAGER_H
+#define GAME_SHADOW_MANAGER_H
+
+#include <game/iterated_list.h>
+
+// One shadow; only its enabled flag is known.
+struct ShadowEntry {
+    char m_pad00[0x14];
+    bool m_bEnabled;                   // +0x14
+};
+
+class ShadowManager {
+public:
+    void SetUseRealtimeShadows(bool bUse);   // 0x004360f0
+
+    int m_iUnknown00;                  // +0x00
+    IteratedList* m_pShadows;          // +0x04: ShadowEntry*
+    int m_iUnknown08;                  // +0x08
+    bool m_bUseRealtimeShadows;        // +0x0C
+};
+MW_ASSERT_OFFSET(ShadowManager, m_bUseRealtimeShadows, 0x0C);
+
+#endif // GAME_SHADOW_MANAGER_H

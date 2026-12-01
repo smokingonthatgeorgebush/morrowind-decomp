@@ -1,0 +1,27 @@
+// TES3::KillCounter: how many of each actor the player has killed (MWSE
+// layout).
+#ifndef GAME_KILL_COUNTER_H
+#define GAME_KILL_COUNTER_H
+
+#include <game/iterated_list.h>
+
+class Actor;
+
+struct KillCounterNode {
+    int m_iCount;                      // +0x00
+    Actor* m_pActor;                   // +0x04
+};
+
+class KillCounter {
+public:
+    KillCounter();                     // 0x0055d750
+    ~KillCounter();                    // 0x0055d7d0
+    void Clear();                      // 0x0055dbd0
+
+    int m_iWerewolfKills;              // +0x00
+    int m_iTotalKills;                 // +0x04
+    IteratedList* m_pKilledActors;     // +0x08: KillCounterNode*
+};
+MW_ASSERT_SIZE(KillCounter, 0x0C);
+
+#endif // GAME_KILL_COUNTER_H
