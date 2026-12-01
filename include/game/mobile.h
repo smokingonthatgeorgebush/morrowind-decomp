@@ -25,7 +25,7 @@ class NiPoint3;
 
 // The light a mobile carries while a light effect is on it.
 struct LightData {
-    NiPointLight* m_pLight;    // +0x00 (an NiPointer)
+    NiPointer<NiPointLight> m_spLight;   // +0x00
     unsigned int m_uiRadius;   // +0x04
 };
 

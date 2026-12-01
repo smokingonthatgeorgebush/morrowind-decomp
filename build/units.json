@@ -1681,6 +1681,10 @@
         {
           "address": "0x00562490",
           "name": "?SetLightEffectFalloff@MobileObject@@QAEXI@Z"
+        },
+        {
+          "address": "0x00562510",
+          "name": "?RemoveLight@MobileObject@@QAEXXZ"
         }
       ]
     },

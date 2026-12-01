@@ -24,6 +24,20 @@ bool MobileObject::OnTerrainCollision(int) {
     return true;
 }
 
+// Takes the magic light out of the scene and deletes it.
+void MobileObject::RemoveLight() {
+    if (m_pLightMagicEffectData) {
+        FUN_004d3360(m_pLightMagicEffectData->m_spLight);
+        if (m_pReference) {
+            NiNode* pNode = m_pReference->m_spSceneNode;
+            if (pNode) pNode->DetachChild(m_pLightMagicEffectData->m_spLight);
+        }
+        m_pLightMagicEffectData->m_spLight = 0;
+        delete m_pLightMagicEffectData;
+        m_pLightMagicEffectData = 0;
+    }
+}
+
 bool MobileObject::OnActivatorCollision(int iCollision) { return OnObjectCollision(iCollision, false); }
 
 // NOT MATCHING YET (0x00562350): the original sums the colour from the blue
@@ -34,8 +48,8 @@ void MobileObject::SetLightEffectDiffuseCol(float fRed, float fGreen, float fBlu
         return;
     }
     CreateSceneLight();
-    if (m_pLightMagicEffectData && m_pLightMagicEffectData->m_pLight) {
-        NiPointLight* pLight = m_pLightMagicEffectData->m_pLight;
+    if (m_pLightMagicEffectData && m_pLightMagicEffectData->m_spLight) {
+        NiPointLight* pLight = m_pLightMagicEffectData->m_spLight;
         pLight->m_kDiffuse.r = fRed;
         pLight->m_kDiffuse.g = fGreen;
         pLight->m_kDiffuse.b = fBlue;
@@ -48,11 +62,11 @@ void MobileObject::SetLightEffectFalloff(unsigned int uiRadius) {
     if (m_pLightMagicEffectData) {
         m_pLightMagicEffectData->m_uiRadius = uiRadius;
         if (uiRadius) {
-            NiPointLight* pLight = m_pLightMagicEffectData->m_pLight;
+            NiPointLight* pLight = m_pLightMagicEffectData->m_spLight;
             pLight->m_fLinearAttenuation = 1.0f / uiRadius * 3.0f;
             pLight->m_uiRevisionID++;
         } else {
-            NiPointLight* pLight = m_pLightMagicEffectData->m_pLight;
+            NiPointLight* pLight = m_pLightMagicEffectData->m_spLight;
             pLight->m_fLinearAttenuation = 0.1f;
             pLight->m_uiRevisionID++;
         }
