@@ -52,3 +52,14 @@ void Cell::InsertReference(Reference* pReference) {
         }
     }
 }
+
+Reference* Cell::GetFirstReference() {
+    Reference* pReference;
+    ReferenceList* pList = &m_kPersistentRefs;
+    if (pList && (pReference = pList->GetHead()) != 0) return pReference;
+    pList = &m_kTemporaryRefs;
+    if (pList && (pReference = pList->GetHead()) != 0) return pReference;
+    pList = &m_kActors;
+    if (!pList) return 0;
+    return pList->GetHead();
+}

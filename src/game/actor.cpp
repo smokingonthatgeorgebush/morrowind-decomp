@@ -26,6 +26,13 @@ EquipmentStack* Actor::GetEquippedItemExact(BaseObject* pObject, ItemData* pItem
     return 0;
 }
 
+bool Actor::IsItemDataEquipped(ItemData* pItemData) {
+    for (IteratedList::Node* p = m_kEquipment.GetFirst(); p; p = m_kEquipment.GetNext()) {
+        if (((EquipmentStack*)p->m_pData)->m_pItemData == pItemData) return true;
+    }
+    return false;
+}
+
 EquipmentStack* Actor::GetEquippedItem(BaseObject* pObject) {
     for (IteratedList::Node* p = m_kEquipment.GetFirst(); p; p = m_kEquipment.GetNext()) {
         EquipmentStack* pStack = (EquipmentStack*)p->m_pData;

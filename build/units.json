@@ -51,6 +51,10 @@
           "name": "?UnequipAllItems@Actor@@QAEXPAVMobileActor@@@Z"
         },
         {
+          "address": "0x00496d50",
+          "name": "?IsItemDataEquipped@Actor@@QAE_NPAVItemData@@@Z"
+        },
+        {
           "address": "0x00496d90",
           "name": "?GetEquippedItemExact@Actor@@QAEPAUEquipmentStack@@PAVBaseObject@@PAVItemData@@@Z"
         },
@@ -763,6 +767,10 @@
         {
           "address": "0x004dba00",
           "name": "?SetGridY@Cell@@QAEXH@Z"
+        },
+        {
+          "address": "0x004dbb80",
+          "name": "?GetFirstReference@Cell@@QAEPAVReference@@XZ"
         },
         {
           "address": "0x004dc030",
@@ -2370,6 +2378,10 @@
           "name": "?GetBodyPart@Race@@QAEPAVBodyPart@@HHH@Z"
         },
         {
+          "address": "0x004a77e0",
+          "name": "?SetBodyPart@Race@@QAEXHHHPAVBodyPart@@@Z"
+        },
+        {
           "address": "0x004a7a90",
           "name": "?LoadDescription@Race@@QAEPBDXZ"
         },
@@ -2846,6 +2858,10 @@
         {
           "address": "0x004b67f0",
           "name": "?HasNextSubrecord@TES3File@@QAE_NXZ"
+        },
+        {
+          "address": "0x004b6a40",
+          "name": "?ReadRecordHeader@TES3File@@QAE_NXZ"
         },
         {
           "address": "0x004b6c50",

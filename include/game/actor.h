@@ -64,6 +64,7 @@ public:
     EquipmentStack* UnequipItem(BaseObject* pObject, bool bDeleteStack, MobileActor* pMobile,
                                 bool bUpdateGUI, ItemData* pItemData);   // 0x00496710
     EquipmentStack* GetEquippedItemExact(BaseObject* pObject, ItemData* pItemData);   // 0x00496d90
+    bool IsItemDataEquipped(ItemData* pItemData);   // 0x00496d50
     EquipmentStack* GetEquippedItem(BaseObject* pObject);                // 0x00496dd0
     EquipmentStack* GetEquippedClothingBySlot(int iSlot);                // 0x00496e00
     EquipmentStack* GetEquippedArmorBySlot(int iSlot);                   // 0x00496e60

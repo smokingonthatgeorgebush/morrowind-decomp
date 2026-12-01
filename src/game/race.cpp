@@ -14,6 +14,10 @@ BodyPart* Race::GetBodyPart(int iFemale, int iVampire, int iPart) {
     return p;
 }
 
+void Race::SetBodyPart(int iFemale, int iVampire, int iPart, BodyPart* pPart) {
+    m_apBodyParts[iFemale][iVampire][iPart] = pPart;
+}
+
 const char* Race::LoadDescription() {
     if (!g_pDataHandler->m_pNonDynamicData->m_bIsModifyingMasters) ReadDescription();
     return m_pcDescription;

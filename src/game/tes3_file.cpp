@@ -115,3 +115,11 @@ int TES3File::EndRecord() {
     m_iErrorCode = 0;
     return 0;
 }
+
+bool TES3File::ReadRecordHeader() {
+    if (!m_pIOObject->Read(&m_kCurrentFormHeader, sizeof(RecordHeader))) {
+        memset(&m_kCurrentFormHeader, 0, sizeof(RecordHeader));
+        return false;
+    }
+    return true;
+}

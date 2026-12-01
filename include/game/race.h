@@ -25,6 +25,7 @@ struct RaceHeightWeight {
 class Race : public BaseObject {
 public:
     BodyPart* GetBodyPart(int iFemale, int iVampire, int iPart);   // 0x004a7790
+    void SetBodyPart(int iFemale, int iVampire, int iPart, BodyPart* pPart);   // 0x004a77e0
     const char* LoadDescription();             // 0x004a7a90
     void ReadDescription();                    // 0x004a7ac0: from the source file
     void FreeDescription();                    // 0x004a7c90
