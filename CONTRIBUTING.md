@@ -171,7 +171,23 @@ Same logic, different bytes: these source shapes are what the original used.
   moves the `xor esi,esi` accordingly.
 * **A function the original calls rather than inlines** must not be defined
   in the same file as its caller: VC6 /Ob2 inlines anything small that it
-  can see.
+  can see, defined before or after the caller. When the original calls a
+  neighbour from the same block of addresses, the unit was probably built
+  without `/Ob2`: give it its own `"flags"` in `units.json`
+  (`src/game/reference_list.cpp`, where `PushBack` calls `InsertAfter`).
+* **Leaving a search loop.** `break` and one statement after the loop can
+  give a different exit layout from `return` inside the loop; try both
+  (`WorldController::RemoveGlobalScript` needs `break`).
+* **Reusing a local.** Assigning a first result to the variable that later
+  holds the final value changes which stack slots VC6 picks
+  (`MobileActor::CalculateFlySpeed`).
+* **Open question: the inlined "is active" test.** Several functions inline
+  `(m_uiActorFlags >> 2) & 1` and the reference's disabled bit; the original
+  keeps the flag in `al` and tests it again after the reference check, while
+  every source shape tried so far (local, inline helper, inline member)
+  spills it and branches early. Affected: `AIPackage::SetTargetActorAsFriend-
+  IfActive`, `AIPlanner::AllowRestingNear` and the three
+  `MobileSpellProjectile` collision handlers.
 * **VC6's STL.** The UI keeps an element's children in a `std::vector`
   (`+0x18`: allocator, then first/last/end) and its properties in a
   `std::map` keyed by a 16-bit property id; using the real containers

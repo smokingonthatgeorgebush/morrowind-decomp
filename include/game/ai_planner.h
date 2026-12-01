@@ -12,6 +12,7 @@ public:
     AIPackage* GetActivePackage();      // 0x00564df0
     void AssignMobileActor(MobileActor* pMobile);   // 0x00564e40
     void FUN_00564f90();                // checks the distance to the player
+    bool AllowRestingNear();                        // 0x00564fa0
     void EnterLeaveSimulation(bool bEnter);         // 0x00565350
 
     void* m_pCurrentPackageConfig;      // +0x00

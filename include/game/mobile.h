@@ -279,6 +279,8 @@ public:
     IteratedList* GetCombatSpellList();                        // 0x0052b3c0
     SpellList* GetSpellList();                                 // 0x0052b3d0
     void FUN_00521b70(MobileActor* pFriend);                   // adds a friendly actor
+    bool FUN_005293b0(float fDepth);                           // in its cell's water, deeper than fDepth
+    float GetActionWeightFight(MobileActor* pTarget);          // 0x00530a20
     void RetireMagic();                                        // 0x0052c990
     void FUN_0052d2f0(int iUnknown);                           // AIPlanner::AssignMobileActor calls it with 0
     void RemoveEquippedConstantEffectEnchs();                  // 0x0052d010
