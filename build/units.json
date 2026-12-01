@@ -1537,6 +1537,10 @@
           "name": "?GetCell@MobileActor@@QAEPAVCell@@XZ"
         },
         {
+          "address": "0x00526f30",
+          "name": "?GetBootsWeight@MobileActor@@QAEMXZ"
+        },
+        {
           "address": "0x00527050",
           "name": "?CalculateRunSpeed@MobileActor@@QAEMXZ"
         },
@@ -1591,6 +1595,10 @@
         {
           "address": "0x0052b3c0",
           "name": "?GetCombatSpellList@MobileActor@@QAEPAVIteratedList@@XZ"
+        },
+        {
+          "address": "0x0052b450",
+          "name": "?GetGoldHeld@MobileActor@@QAEHXZ"
         },
         {
           "address": "0x0052c990",

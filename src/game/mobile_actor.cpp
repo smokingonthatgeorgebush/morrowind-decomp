@@ -39,12 +39,11 @@ Cell* MobileActor::GetCell() {
     return pCell;
 }
 
-// NOT MATCHING YET (0x00526f30): right code, but the original places the
-// early "return 0.0f" block straight after the checks.
 float MobileActor::GetBootsWeight() {
     float fWeight = 0.0f;
-    if (m_pReference == NULL || m_pReference->m_pBaseObject == NULL) return 0.0f;
-    EquipmentStack* pStack = ((Actor*)m_pReference->m_pBaseObject)->GetEquippedClothingBySlot(CLOTHING_SLOT_SHOES);
+    Actor* pActor = m_pReference ? (Actor*)m_pReference->m_pBaseObject : NULL;
+    if (pActor == NULL) return 0.0f;
+    EquipmentStack* pStack = pActor->GetEquippedClothingBySlot(CLOTHING_SLOT_SHOES);
     if (pStack) fWeight = pStack->m_pObject->GetWeight();
     return fWeight;
 }
@@ -195,13 +194,12 @@ IteratedList* MobileActor::GetCombatSpellList() {
     return 0;
 }
 
-// NOT MATCHING YET (0x0052b450): the original keeps the 0 result in esi.
 int MobileActor::GetGoldHeld() {
     int iGold = 0;
     Inventory* pInventory = &((Actor*)m_pReference->m_pBaseObject)->m_kInventory;
     if (pInventory) {
         ItemStack* pStack = pInventory->FindItemStack(g_akGoldData[0].m_pObject);
-        if (pStack) return abs(pStack->m_iCount);
+        if (pStack) iGold = abs(pStack->m_iCount);
     }
     return iGold;
 }
