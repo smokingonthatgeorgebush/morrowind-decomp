@@ -8,6 +8,8 @@
 
 class Clothing : public PhysicalObject {
 public:
+    Clothing();                          // 0x004a2c70
+    virtual ~Clothing();                 // 0x004a2d60
     const char* GetSlotName();           // 0x004a38e0
     IteratedList m_kStolenList;          // +0x30
     char* m_pcName;                      // +0x44

@@ -10,6 +10,8 @@ class BodyPartManager;
 
 class Armor : public PhysicalObject {
 public:
+    Armor();                                                                      // 0x004a0360
+    virtual ~Armor();                                                             // 0x004a0450
     const char* GetSlotName();                                                    // 0x004a1270
     void SetupBodyParts(BodyPartManager* pManager, int iFemale, bool bFirstPerson);    // 0x004a1280: iFemale is compared with 1
 

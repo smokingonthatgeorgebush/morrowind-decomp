@@ -151,6 +151,18 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004a0360",
+          "name": "??0Armor@@QAE@XZ"
+        },
+        {
+          "address": "0x004a0430",
+          "name": "??_GArmor@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004a0450",
+          "name": "??1Armor@@UAE@XZ"
+        },
+        {
           "address": "0x004a1270",
           "name": "?GetSlotName@Armor@@QAEPBDXZ"
         }
@@ -627,6 +639,16 @@
       ]
     },
     {
+      "source": "src/game/body_part.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004a1340",
+          "name": "??0BodyPart@@QAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/body_part_manager.cpp",
       "module": "game",
       "functions": [
@@ -744,6 +766,18 @@
       "source": "src/game/clothing.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x004a2c70",
+          "name": "??0Clothing@@QAE@XZ"
+        },
+        {
+          "address": "0x004a2d40",
+          "name": "??_GClothing@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004a2d60",
+          "name": "??1Clothing@@UAE@XZ"
+        },
         {
           "address": "0x004a38e0",
           "name": "?GetSlotName@Clothing@@QAEPBDXZ"
@@ -1122,34 +1156,6 @@
       "source": "src/game/items.cpp",
       "module": "game",
       "functions": [
-        {
-          "address": "0x004a0360",
-          "name": "??0Armor@@QAE@XZ"
-        },
-        {
-          "address": "0x004a0430",
-          "name": "??_GArmor@@UAEPAXI@Z"
-        },
-        {
-          "address": "0x004a0450",
-          "name": "??1Armor@@UAE@XZ"
-        },
-        {
-          "address": "0x004a1340",
-          "name": "??0BodyPart@@QAE@XZ"
-        },
-        {
-          "address": "0x004a2c70",
-          "name": "??0Clothing@@QAE@XZ"
-        },
-        {
-          "address": "0x004a2d40",
-          "name": "??_GClothing@@UAEPAXI@Z"
-        },
-        {
-          "address": "0x004a2d60",
-          "name": "??1Clothing@@UAE@XZ"
-        },
         {
           "address": "0x004a5300",
           "name": "??0Door@@QAE@XZ"

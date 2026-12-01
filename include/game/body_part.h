@@ -6,7 +6,7 @@
 
 class BodyPart : public PhysicalObject {
 public:
-    BodyPart();                             // 0x004a1340 (in items.cpp)
+    BodyPart();                             // 0x004a1340
 
     char* m_pcFileName;                     // +0x30
     char* m_pcRaceName;                     // +0x34
