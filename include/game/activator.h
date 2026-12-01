@@ -1,0 +1,21 @@
+// TES3::Activator: an activator record (MWSE layout).
+#ifndef GAME_ACTIVATOR_H
+#define GAME_ACTIVATOR_H
+
+#include <game/object.h>
+
+class Activator : public SceneObject {
+public:
+    Activator();                 // 0x0049f990
+    virtual ~Activator();        // 0x0049fa50
+
+    char* m_pcModel;             // +0x34
+    char* m_pcName;              // +0x38
+    char* m_pcScript;            // +0x3C: the script's id until it is resolved (MWSE: Script*)
+};
+MW_ASSERT_SIZE(Activator, 0x40);
+
+// Constructors set it to a description of what they build.
+extern const char* g_pcAnimGroupListName;   // 0x007c952c
+
+#endif // GAME_ACTIVATOR_H

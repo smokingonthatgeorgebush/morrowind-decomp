@@ -19,6 +19,7 @@ class Reference;
 class IteratedList;
 class ReferenceList;
 class Inventory;
+class ActorAnimationController;
 
 // The type tag at +0x04 is read through a one-line getter that the linker
 // folded with every other "return the first field" function (0x004ee8b0).
@@ -161,6 +162,20 @@ public:
 };
 MW_ASSERT_OFFSET(PhysicalObject, m_pBoundingBox, 0x28);
 MW_ASSERT_SIZE(PhysicalObject, 0x30);
+
+// The base of the objects that can carry an animation controller: actors,
+// activators and leveled creatures. MWSE folds it into those classes; the
+// original has its own constructor (0x004f0070, which inlines
+// PhysicalObject's) and destructor. Working name: there is no RTTI.
+class SceneObject : public PhysicalObject {
+public:
+    SceneObject();                                  // 0x004f0070
+    virtual ~SceneObject();                         // 0x004f0140
+
+    ActorAnimationController* m_pAnimationController;   // +0x30
+};
+MW_ASSERT_OFFSET(SceneObject, m_pAnimationController, 0x30);
+MW_ASSERT_SIZE(SceneObject, 0x34);
 
 bool FUN_0049a7d0(PhysicalObject* pObject);         // the object can't be marked stolen
 

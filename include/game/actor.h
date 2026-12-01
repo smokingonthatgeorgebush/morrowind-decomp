@@ -1,7 +1,6 @@
 // Actor: the base object shared by NPCs, creatures and containers (MWSE
-// layout). MWSE derives it from PhysicalObject; the constructors in items.cpp
-// (SceneObject, 0x004f0070) suggest an intermediate class, still to be
-// reconciled. The fields from +0x30 are the same either way.
+// layout). It derives from SceneObject (object.h), whose destructor
+// (0x004f0140) the Actor destructor chains to.
 #ifndef GAME_ACTOR_H
 #define GAME_ACTOR_H
 
@@ -56,8 +55,9 @@ MW_ASSERT_SIZE(Inventory, 0x1C);
 
 class MobileActor;
 
-class Actor : public PhysicalObject {
+class Actor : public SceneObject {
 public:
+    virtual ~Actor();                                                    // 0x00494be0
     // Without a mobile the stacks are simply dropped.
     void UnequipAllItems(MobileActor* pMobile);                          // 0x00496680
     EquipmentStack* UnequipItem(BaseObject* pObject, bool bDeleteStack, MobileActor* pMobile,
@@ -68,7 +68,6 @@ public:
     EquipmentStack* GetEquippedArmorBySlot(int iSlot);                   // 0x00496e60
     EquipmentStack* GetEquippedWeapon();                                 // 0x00496eb0: also probes and lockpicks
 
-    void* m_pAnimationController;   // +0x30
     unsigned int m_uiActorFlags;    // +0x34
     int m_iCloneCount;              // +0x38
     Inventory m_kInventory;         // +0x3C

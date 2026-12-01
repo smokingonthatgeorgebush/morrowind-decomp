@@ -28,6 +28,15 @@ class StlList;
 class TES3File;
 class WaterController;
 
+// A loaded mesh and its file buffer (working name).
+class MeshHolder {
+public:
+    ~MeshHolder();                          // 0x004edb70
+
+    void* m_pBuffer;                        // +0x00
+    NiPointer<NiRefObject> m_spMesh;        // +0x04
+};
+
 // Loaded meshes, shared by path.
 class MeshData {
 public:

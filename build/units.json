@@ -15,6 +15,24 @@
   },
   "units": [
     {
+      "source": "src/game/activator.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049f990",
+          "name": "??0Activator@@QAE@XZ"
+        },
+        {
+          "address": "0x0049fa30",
+          "name": "??_GActivator@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x0049fa50",
+          "name": "??1Activator@@UAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/active_magic_effect.cpp",
       "module": "game",
       "functions": [
@@ -679,6 +697,30 @@
       ]
     },
     {
+      "source": "src/game/container.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004a3c80",
+          "name": "??_GContainer@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004a3ca0",
+          "name": "??1Container@@UAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/crime_event.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0051f580",
+          "name": "??1CrimeEvent@@QAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/data_handler.cpp",
       "module": "game",
       "functions": [
@@ -1321,6 +1363,16 @@
       ]
     },
     {
+      "source": "src/game/mesh_data.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004edb70",
+          "name": "??1MeshHolder@@QAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/misc_objects.cpp",
       "module": "game",
       "functions": [
@@ -1341,40 +1393,6 @@
         {
           "address": "0x0049a750",
           "name": "?Misc_GetGoldStackCount@@YAHPAVMisc@@@Z"
-        }
-      ]
-    },
-    {
-      "source": "src/game/misc_objects21.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x0049f990",
-          "name": "??0Activator@@QAE@XZ"
-        },
-        {
-          "address": "0x0049fa30",
-          "name": "??_GActivator@@UAEPAXI@Z"
-        },
-        {
-          "address": "0x0049fa50",
-          "name": "??1Activator@@UAE@XZ"
-        },
-        {
-          "address": "0x004a3c80",
-          "name": "??_GContainer@@UAEPAXI@Z"
-        },
-        {
-          "address": "0x004a3ca0",
-          "name": "??1Container@@UAE@XZ"
-        },
-        {
-          "address": "0x004edb70",
-          "name": "??1MeshHolder@@QAE@XZ"
-        },
-        {
-          "address": "0x0051f580",
-          "name": "??1CrimeEvent@@QAE@XZ"
         }
       ]
     },

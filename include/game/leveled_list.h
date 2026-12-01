@@ -5,7 +5,6 @@
 #include <game/iterated_list.h>
 #include <game/object.h>
 
-class ActorAnimationController;
 
 // An entry; the lists keep them sorted by level.
 struct LeveledListNode {
@@ -15,12 +14,11 @@ struct LeveledListNode {
 MW_ASSERT_SIZE(LeveledListNode, 0x08);
 
 // Level 0xFFFF removes the object at any level.
-class LeveledCreature : public PhysicalObject {
+class LeveledCreature : public SceneObject {
 public:
     bool RemoveEntry(BaseObject* pCreature, unsigned short usLevel);   // 0x004cfc40
     bool InsertEntry(BaseObject* pCreature, unsigned short usLevel);   // 0x004cfcc0
 
-    ActorAnimationController* m_pAnimationController;   // +0x30
     IteratedList* m_pItemList;       // +0x34: LeveledListNode*
     int m_iItemCount;                // +0x38
     unsigned int m_uiFlags;          // +0x3C
