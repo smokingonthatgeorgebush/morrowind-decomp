@@ -16,6 +16,11 @@ Sound* DataHandler::AddSoundById(const char* pcID, Reference* pReference, int iP
     return pSound;
 }
 
+GameSetting* DataHandler::GetGameSetting(int iID) {
+    if (!m_pNonDynamicData) return 0;
+    return m_pNonDynamicData->m_ppGameSettings[iID];
+}
+
 void DataHandler::SetActorCollisionBoxesDisplay(bool bShow, bool bWireframe) {
     m_bShowActorDrawBounds = bShow;
     g_pDataHandler->m_pNonDynamicData->m_spCollisionWireframeProperty->SetWireframe(bWireframe);

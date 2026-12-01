@@ -4,6 +4,11 @@
 #include <string.h>
 #include <game/armor.h>
 #include <game/body_part_manager.h>
+#include <game/data_handler.h>
+#include <game/game_setting.h>
+#include <game/mobile.h>
+#include <game/npc.h>
+#include <game/world_controller.h>
 #include <game/util.h>
 
 Armor::Armor() {
@@ -41,6 +46,44 @@ Armor::~Armor() {
 }
 
 const char* Armor::GetSlotName() { return g_apcArmorSlotNames[m_iSlot]; }
+
+// Light up to the slot's weight times fLightMaxMod, medium up to
+// fMedMaxMod, heavy beyond (with a small tolerance).
+inline int Armor::GetWeightClass() {
+    int iSlotWeight = g_aiArmorSlotWeightGMSTs[m_iSlot];
+    int iClass = 0;
+    if (g_pDataHandler->GetGameSetting(iSlotWeight)->m_lValue * g_pDataHandler->GetGameSetting(GMST_fLightMaxMod)->m_fValue + 0.0005f < m_fWeight) {
+        iClass = 1;
+        if (g_pDataHandler->GetGameSetting(iSlotWeight)->m_lValue * g_pDataHandler->GetGameSetting(GMST_fMedMaxMod)->m_fValue + 0.0005f < m_fWeight) iClass = 2;
+    }
+    return iClass;
+}
+
+float Armor::CalculateArmorRatingForNPC(NPC* pNPC) {
+    if (m_fWeight == 0.0f) return (float)m_uiArmorRating;
+    int iClass = GetWeightClass();
+    int iSkill = 0;
+    switch (iClass) {
+    case 0: iSkill = pNPC->m_aucSkills[SKILL_LIGHT_ARMOR]; break;
+    case 1: iSkill = pNPC->m_aucSkills[SKILL_MEDIUM_ARMOR]; break;
+    case 2: iSkill = pNPC->m_aucSkills[SKILL_HEAVY_ARMOR]; break;
+    }
+    return (float)m_uiArmorRating * iSkill / g_pDataHandler->GetGameSetting(GMST_iBaseArmorSkill)->m_lValue;
+}
+
+// The rating scaled by the wearer's skill for the piece's weight class; a
+// weightless piece gives its plain rating.
+float Armor::CalculateArmorRating(MobileActor* pMobile) {
+    if (m_fWeight == 0.0f) return (float)m_uiArmorRating;
+    int iClass = GetWeightClass();
+    float fSkill = 0.0f;
+    switch (iClass) {
+    case 0: fSkill = pMobile->GetSkillValue(SKILL_LIGHT_ARMOR); break;
+    case 1: fSkill = pMobile->GetSkillValue(SKILL_MEDIUM_ARMOR); break;
+    case 2: fSkill = pMobile->GetSkillValue(SKILL_HEAVY_ARMOR); break;
+    }
+    return (float)m_uiArmorRating * fSkill / g_pDataHandler->GetGameSetting(GMST_iBaseArmorSkill)->m_lValue;
+}
 
 // NOT MATCHING YET (0x004a1280): the original keeps a second pointer (to the
 // female part) in ebp and reloads the last argument each time round.

@@ -7,12 +7,20 @@
 #include <game/wearable_part.h>
 
 class BodyPartManager;
+class MobileActor;
+class NPC;
+
+// The weight GMST of each armour slot (iHelmWeight, iCuirassWeight, ...).
+extern int g_aiArmorSlotWeightGMSTs[];   // 0x007944cc
 
 class Armor : public PhysicalObject {
 public:
     Armor();                                                                      // 0x004a0360
     virtual ~Armor();                                                             // 0x004a0450
     const char* GetSlotName();                                                    // 0x004a1270
+    int GetWeightClass();                                                         // inline in the original: 0 light, 1 medium, 2 heavy
+    float CalculateArmorRatingForNPC(NPC* pNPC);                                  // 0x004a0fd0: from the record's skills
+    float CalculateArmorRating(MobileActor* pMobile);                             // 0x004a1120
     void SetupBodyParts(BodyPartManager* pManager, int iFemale, bool bFirstPerson);    // 0x004a1280: iFemale is compared with 1
 
     IteratedList m_kStolenList;    // +0x30
@@ -26,7 +34,7 @@ public:
     int m_iValue;                  // +0xB0
     int m_iMaxCondition;           // +0xB4
     int m_iEnchantCapacity;        // +0xB8
-    int m_iArmorRating;            // +0xBC
+    unsigned int m_uiArmorRating;  // +0xBC: converted to float unsigned (MWSE: int)
     Enchantment* m_pEnchantment;   // +0xC0
 };
 MW_ASSERT_OFFSET(Armor, m_akParts, 0x54);

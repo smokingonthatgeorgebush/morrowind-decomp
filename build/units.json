@@ -163,6 +163,14 @@
           "name": "??1Armor@@UAE@XZ"
         },
         {
+          "address": "0x004a0fd0",
+          "name": "?CalculateArmorRatingForNPC@Armor@@QAEMPAVNPC@@@Z"
+        },
+        {
+          "address": "0x004a1120",
+          "name": "?CalculateArmorRating@Armor@@QAEMPAVMobileActor@@@Z"
+        },
+        {
           "address": "0x004a1270",
           "name": "?GetSlotName@Armor@@QAEPBDXZ"
         }
@@ -820,6 +828,10 @@
       "source": "src/game/data_handler.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00488810",
+          "name": "?GetGameSetting@DataHandler@@QAEPAVGameSetting@@H@Z"
+        },
         {
           "address": "0x0048bcb0",
           "name": "?AddSoundById@DataHandler@@QAEPAVSound@@PBDPAVReference@@HEMH@Z"
