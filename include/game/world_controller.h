@@ -19,6 +19,7 @@ class InventoryData;
 class MenuController;
 class Cell;
 class Fader;
+class SplashController;
 class GlobalVariable;
 class Sound;
 class Object;
@@ -45,7 +46,10 @@ enum GameSettingID {
     GMST_fFatigueJumpMult = 0x3FC,
     GMST_fAudioMaxDistanceMult = 0x4D1,
     GMST_fDifficultyMult = 0x4D4,
-    GMST_sKilledEssential = 0x2FD
+    GMST_sKilledEssential = 0x2FD,
+    GMST_iVoiceHitOdds = 0x45E,
+    GMST_fWereWolfSilverWeaponDamageMult = 0x4D6,
+    GMST_sMagicTargetResistsWeapons = 0x5AC
 };
 
 // An enchanted item regaining charge.
@@ -68,7 +72,8 @@ public:
     void ProcessGlobalScripts();                   // 0x0040fbe0
     MobilePlayer* GetMobilePlayer();               // 0x0040ff20
     void FUN_00410740(ItemData* pItemData);        // forgets references to an item data
-    const char* GetStringGameSetting(int iGameSetting);   // 0x0040f930
+    // The setting's raw value: a long, or a string setting's char*.
+    long GetGameSettingValue(int iGameSetting);    // 0x0040f930
     void FUN_004117d0(float fUnused);              // flashes the hit fader (the player was hurt)
     void RechargerAddItem(Object* pItem, Enchantment* pEnchantment, ItemData* pItemData);   // 0x00410790
     void PlayEventMusic(const char* pcPath, bool bCrossfade);   // 0x00410fa0
@@ -98,7 +103,7 @@ public:
     MobManager* m_pMobManager;               // +0x05C
     KillCounter* m_pPlayerKills;             // +0x060
     void* m_pJournalHTML;                    // +0x064
-    void* m_pSplashController;               // +0x068
+    SplashController* m_pSplashController;   // +0x068
     IteratedList* m_pJournalController;      // +0x06C
     MagicInstanceController* m_pMagicInstanceController;   // +0x070
     void* m_pVFXManager;                     // +0x074

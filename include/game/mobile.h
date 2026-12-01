@@ -90,6 +90,7 @@ public:
     void SetLightEffectFalloff(unsigned int uiRadius);         // 0x00562490
     void RemoveLight();                                        // 0x00562510
     Inventory* GetInventory();                                 // 0x00521620
+    bool GetFlagWerewolf() { return (m_uiActorFlags >> 10) & 1; }
     // MWSE IsCrittable (0x8000000).
     bool GetFlagCrittable() { return (m_uiActorFlags >> 27) & 1; }
     // Bit 25 (0x2000000) has no MWSE name; with no breath left it means the
@@ -264,7 +265,7 @@ public:
     virtual float GetSkillValue(int iSkill);                   // 0xD4
     virtual void GetVampire();                                 // 0xD8
     virtual void SetVampire();                                 // 0xDC
-    virtual float ApplyArmorRating(float f);                   // 0xE0
+    virtual float ApplyArmorRating(float fDamage, float fSwing, bool bDamageEquipment);   // 0xE0
     virtual float CalculateArmorRating();                      // 0xE4
     virtual float GetReadiedWeaponCurrentSkill();              // 0xE8
     virtual unsigned char GetReadiedWeaponAnimationGroup();    // 0xEC
@@ -305,6 +306,10 @@ public:
     // player's attacks), plays the hit or drowning sound and handles death.
     // True when this kills the actor.
     bool ApplyHealthDamage(float fDamage, bool bIsPlayerAttack, bool bScaleWithDifficulty, bool bDoNotChangeHealth);   // 0x00557cf0
+    void HitStunTestAndReportCrime(float fDamage, bool bWasKillingBlow);   // 0x00557840
+    // A melee or projectile hit of pAttacker (may be 0) on pDefender. A
+    // member that ignores this.
+    void ApplyPhysicalHit(MobileActor* pAttacker, MobileActor* pDefender, float fDamage, float fSwing, MobileProjectile* pProjectile, bool bAlwaysPlayHitVoice);   // 0x005568f0
     bool FUN_005293b0(float fDepth);                           // in its cell's water, deeper than fDepth
     float GetActionWeightFight(MobileActor* pTarget);          // 0x00530a20
     void RetireMagic();                                        // 0x0052c990

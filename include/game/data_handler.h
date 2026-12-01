@@ -60,6 +60,7 @@ public:
     void DeleteObject(Object* pObject);                        // 0x004b8b20
     BaseObject* ResolveObject(const char* pcID);               // 0x004b8b60
     Reference* ResolveReferenceBySourceID(unsigned int uiSourceID);   // 0x004b9180
+    Skill* GetSkill(int iSkill);                               // 0x004ba570: 0 out of range
     MagicEffect* GetMagicEffect(int iEffectID);                // 0x004ba590
     Race* FindRace(const char* pcID);                          // 0x004ba5c0
     Region* GetRegionById(const char* pcID);                   // 0x004ba610

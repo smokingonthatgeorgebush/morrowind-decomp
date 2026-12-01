@@ -4,6 +4,7 @@
 
 #include <game/object.h>
 
+class ItemData;
 class MobileObject;
 class NiLight;
 class ReferenceList;
@@ -58,6 +59,7 @@ public:
     void FUN_004e9080(int iUnknown);
     MobileObject* FUN_004e5750();       // the attached mobile, if any
     ScriptVariables* GetScriptVariables();   // 0x004e7020
+    ItemData* GetAttachedItemData();         // 0x004e5460: the variables attachment's data
     void ClearActionFlag(unsigned int uiFlag);
     void SetActionFlag(unsigned int uiFlag);
     bool TestActionFlag(unsigned int uiFlag);

@@ -7,6 +7,7 @@
 
 class Weapon : public PhysicalObject {
 public:
+    bool GetSilver() { return (m_ucMaterialFlags >> 1) & 1; }
     Weapon();                            // 0x004f1ee0
     virtual ~Weapon();                   // 0x004f1fa0
 
@@ -29,10 +30,16 @@ public:
     unsigned char m_ucSlashMax;          // +0x6D
     unsigned char m_ucThrustMin;         // +0x6E
     unsigned char m_ucThrustMax;         // +0x6F
-    unsigned int m_uiMaterialFlags;      // +0x70
+    // Bit 0 ignores normal weapon resistance, bit 1 silver. Read as a byte
+    // (MWSE: unsigned int).
+    unsigned char m_ucMaterialFlags;     // +0x70
+    char m_pad71[3];
     Enchantment* m_pEnchantment;         // +0x74
 };
 MW_ASSERT_OFFSET(Weapon, m_fSpeed, 0x60);
 MW_ASSERT_OFFSET(Weapon, m_pEnchantment, 0x74);
+
+// The skill each weapon type trains (MWSE WeaponType order).
+extern int g_aiWeaponTypeSkills[];   // 0x007a8c0c
 
 #endif // GAME_WEAPON_H

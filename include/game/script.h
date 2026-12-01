@@ -7,6 +7,14 @@
 #include <game/object.h>
 
 class DialogueInfo;
+class Weapon;
+
+// A weapon's hits on a scripted reference (MWSE ScriptVariables::WeaponHitFlags):
+// 0x10 hit, 0x20 hit attempt.
+struct WeaponHitFlags {
+    Weapon* m_pWeapon;                 // +0x00
+    unsigned char m_ucFlags;           // +0x04
+};
 class Reference;
 
 struct ScriptHeader {
@@ -25,6 +33,7 @@ class ScriptVariables {
 public:
     ScriptVariables() { memset(this, 0, sizeof(*this)); }
     ~ScriptVariables();   // 0x004fd380
+    WeaponHitFlags* FUN_004fd7f0(Weapon* pWeapon);   // the weapon's entry in m_pHitWeapons
 
     short* m_psShortValues;            // +0x00
     long* m_plLongValues;              // +0x04
