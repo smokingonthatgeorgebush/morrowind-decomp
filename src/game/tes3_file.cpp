@@ -28,6 +28,20 @@ unsigned int TES3File::GetNextSubrecord() {
     return m_kCurrentChunkHeader.m_uiTag;
 }
 
+// Moves past the current subrecord; false at the end of the record.
+bool TES3File::HasNextSubrecord() {
+    m_uiCountFormBytesRead += m_kCurrentChunkHeader.m_uiSize + sizeof(SubrecordHeader);
+    if (m_uiCountFormBytesRead >= m_kCurrentFormHeader.m_uiSize) {
+        memset(&m_kCurrentChunkHeader, 0, sizeof(m_kCurrentChunkHeader));
+        return false;
+    }
+    m_pIOObject->Seek(m_uiFileOffsetNextForm + m_uiCountFormBytesRead + sizeof(RecordHeader), g_aiFileSeekOrigins[0]);
+    m_uiUnknown250 = 0;
+    memset(&m_kCurrentChunkHeader, 0, sizeof(m_kCurrentChunkHeader));
+    GetNextSubrecord();
+    return true;
+}
+
 // Reads the next record header if none is current; inlines GetNextSubrecord.
 unsigned int TES3File::GetFirstSubrecord() {
     if (!m_kCurrentFormHeader.m_uiTag) {

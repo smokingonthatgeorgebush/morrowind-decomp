@@ -46,6 +46,7 @@ public:
     bool Delete();                                                         // 0x004b48f0
     int WriteRecordHeader(int iTag, unsigned int uiFlags);                 // 0x004b6b00
     int EndRecord();                                                       // 0x004b6c50
+    bool HasNextSubrecord();                                               // 0x004b67f0
     unsigned int GetNextSubrecord();
     unsigned int GetFirstSubrecord();
     TES3File* GetMaster(unsigned int uiIndex);
@@ -66,7 +67,7 @@ public:
     char m_pad244[4];
     unsigned int m_uiFileOffsetNextForm;   // +0x248
     unsigned int m_uiCountFormBytesRead;   // +0x24C
-    char m_pad250[0x254 - 0x250];
+    unsigned int m_uiUnknown250;           // +0x250: cleared on each subrecord
     RecordHeader m_kWriteFormHeader;       // +0x254
     unsigned int m_uiFileOffsetCurrentForm;// +0x264
     unsigned int m_uiBytesWritten;         // +0x268
