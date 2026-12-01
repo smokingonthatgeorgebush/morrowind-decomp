@@ -2,10 +2,12 @@
 #ifndef GAME_CELL_H
 #define GAME_CELL_H
 
+#include <game/iterated_list.h>
 #include <game/object.h>
 
 class Cell;
 class Reference;
+class Region;
 
 // An intrusive list: the references link through Object's
 // m_pPreviousInCollection/m_pNextInCollection and point back at the list
@@ -41,6 +43,7 @@ public:
     // Searches the actor, persistent and temporary lists; with bSkipDeleted
     // a match flagged deleted is passed over.
     Reference* GetReferenceBySourceID(unsigned int uiSourceID, bool bSkipDeleted);   // 0x004dbab0
+    virtual void SetName(const char* pcName);                 // 0x10C (override): 0x004e25e0
     int GetExteriorGridX();
     void SetGridX(int iX);
     int GetExteriorGridY();
@@ -62,11 +65,23 @@ public:
     void* m_pMovedReferences;          // +0x50
     void* m_pMoveRefSourceIDs;         // +0x54
     ReferenceList m_kTemporaryRefs;    // +0x58
+    IteratedList m_kAllSourceMods;     // +0x68
+    void* m_pFogOfWarData;             // +0x7C
+    TES3File* m_pLastModifyingFile;    // +0x80
+    void* m_pMappingVisuals;           // +0x84
+    IteratedList* m_pMapNotes;         // +0x88
+    void* m_pPathGrid;                 // +0x8C
+    union {
+        float m_fWaterLevel;           // interiors
+        Region* m_pRegion;             // exteriors
+    };                                 // +0x90
 };
 MW_ASSERT_OFFSET(Cell, m_uiCellFlags, 0x18);
 MW_ASSERT_OFFSET(Cell, m_iGridX, 0x24);
 MW_ASSERT_OFFSET(Cell, m_kActors, 0x30);
 MW_ASSERT_OFFSET(Cell, m_kPersistentRefs, 0x40);
 MW_ASSERT_OFFSET(Cell, m_kTemporaryRefs, 0x58);
+MW_ASSERT_OFFSET(Cell, m_pMapNotes, 0x88);
+MW_ASSERT_SIZE(Cell, 0x94);
 
 #endif // GAME_CELL_H

@@ -1,7 +1,22 @@
-// TES3::Cell: grid coordinates (interior cells reuse the memory, so the
+// TES3::Cell: the name, grid coordinates (interior cells reuse the memory, so the
 // accessors check the interior flag first) and adding references.
+#include <string.h>
 #include <game/cell.h>
 #include <game/reference.h>
+#include <game/region.h>
+#include <game/util.h>
+
+// An exterior cell named after its region keeps no name of its own.
+void Cell::SetName(const char* pcName) {
+    char szName[64];
+    if (pcName && *pcName && ((m_uiCellFlags & 1) || !m_pRegion || _stricmp(m_pRegion->GetObjectID(), pcName))) {
+        strncpy(szName, pcName, sizeof(szName) - 1);
+        szName[sizeof(szName) - 1] = 0;
+    } else {
+        strcpy(szName, g_szEmptyString);
+    }
+    TES3_SetStringSlot(&m_pcName, szName);
+}
 
 int Cell::GetExteriorGridX() {
     if (m_uiCellFlags & 1) return 0;
