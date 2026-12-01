@@ -1,6 +1,8 @@
 // TES3::MobilePlayer: the vanity camera, the bounty, skill progress and
 // resting.
 #include <game/data_handler.h>
+#include <game/iterated_list.h>
+#include <game/dialogue.h>
 #include <game/world_controller.h>
 #include <game/skill.h>
 #include <game/class.h>
@@ -34,6 +36,27 @@ void MobilePlayer::ModBounty(int iDelta) {
 }
 
 // Not while the player is a werewolf.
+void MobilePlayer::AddTopic(Dialogue* pTopic) {
+    int iIndex = 0;
+    Dialogue* pPrev = 0;
+    for (IteratedList::Node* p = m_pDialogueList->GetFirst(); p; p = m_pDialogueList->GetNext()) {
+        Dialogue* pCurrent = (Dialogue*)p->m_pData;
+        if (pCurrent == pTopic) return;
+        if (pPrev == 0) {
+            if (Dialogue_SortsAfter(pCurrent, pTopic, 0)) {
+                m_pDialogueList->InsertAt(pTopic, iIndex);
+                return;
+            }
+        } else if (!Dialogue_SortsAfter(pPrev, pTopic, 0) && Dialogue_SortsAfter(pCurrent, pTopic, 0)) {
+            m_pDialogueList->InsertAt(pTopic, iIndex);
+            return;
+        }
+        pPrev = pCurrent;
+        iIndex++;
+    }
+    m_pDialogueList->AddTail(pTopic);
+}
+
 float MobilePlayer::GetSkillProgressRequirement(int iSkill) {
     float fRequirement = m_akSkills[iSkill].GetBase() + 1.0f;
     if (m_akSkills[iSkill].GetSkillType() == 0) fRequirement *= g_pWorldController->GetFloatGameSetting(GMST_fMajorSkillBonus);

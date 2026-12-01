@@ -43,4 +43,8 @@ public:
 MW_ASSERT_OFFSET(DialogueInfo, m_pLoadLinkNode, 0x10);
 MW_ASSERT_OFFSET(DialogueInfo, m_pFirstHeardFrom, 0x28);
 
+// Nonzero when topic pA sorts after pB by name (iUnknown is passed as 0).
+// __stdcall: it pops its own arguments.
+int __stdcall Dialogue_SortsAfter(Dialogue* pA, Dialogue* pB, int iUnknown);   // 0x004ae5c0
+
 #endif // GAME_DIALOGUE_H

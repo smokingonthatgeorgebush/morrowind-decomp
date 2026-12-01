@@ -12,6 +12,7 @@
 #include <ni/NiPoint3.h>
 
 class Reference;
+class Dialogue;
 class TES3File;
 class NiNode;
 class NiPointLight;
@@ -449,6 +450,9 @@ public:
     // the major/minor/misc bonus and, in the class's specialization, by
     // fSpecialSkillBonus.
     float GetSkillProgressRequirement(int iSkill);             // 0x0056a520
+    // Adds a topic to the known topics, keeping them sorted; a known topic
+    // is left alone.
+    void AddTopic(Dialogue* pTopic);                           // 0x0056a470
     void ExerciseSkill(int iSkill, float fProgress);           // 0x0056a5d0
     void WakeUp();                                             // 0x0056bbb0
     void ProgressSkillLevelIfRequirementsMet(int iSkill);      // 0x0056bbe0

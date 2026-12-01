@@ -1739,6 +1739,10 @@
           "name": "?ModBounty@MobilePlayer@@QAEXH@Z"
         },
         {
+          "address": "0x0056a470",
+          "name": "?AddTopic@MobilePlayer@@QAEXPAVDialogue@@@Z"
+        },
+        {
           "address": "0x0056a520",
           "name": "?GetSkillProgressRequirement@MobilePlayer@@QAEMH@Z"
         },
