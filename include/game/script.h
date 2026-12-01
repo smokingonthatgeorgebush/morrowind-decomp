@@ -51,6 +51,7 @@ public:
     Script();                                                        // 0x004fd830
     virtual ~Script();                                               // 0x004fd8e0
     void Execute(Reference* pReference, ScriptVariables* pVariables, DialogueInfo* pInfo, Reference* pReference2);   // 0x005028a0
+    float executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseObject* pObjectParam);   // 0x00505770
     short GetShortValue(unsigned int uiIndex, bool bUseLocalVars);   // 0x004ffb90
     long GetLongValue(unsigned int uiIndex, bool bUseLocalVars);     // 0x004ffc00
     float GetFloatValue(unsigned int uiIndex, bool bUseLocalVars);   // 0x004ffc70
@@ -86,10 +87,67 @@ extern unsigned int g_uiScriptOpCode;   // 0x007a91c4
 // complete (0x11BD) when it starts.
 extern int g_iScriptFunctionNameCount;   // 0x007aaa24
 
+// The infix-to-postfix converter the compiler builds into each function
+// that compiles an expression (constructor 0x00478600, Parse 0x00478620,
+// trivial destructor folded to DebugTrace).
+class InfixToPostfix {
+public:
+    InfixToPostfix();                                        // 0x00478600
+    ~InfixToPostfix();                                       // 0x006e9a00 (folded)
+    char* Parse(const char* pcExpression, bool bFlag);       // 0x00478620
+
+    int m_iError;              // +0x000: 0, or 5 when the expression fails
+    char m_pad004[0x444 - 0x004];
+    int m_iUnknown444;         // +0x444
+    char m_pad448[0x648 - 0x448];
+    int m_iUnknown648;         // +0x648
+    char m_pad64C[0x658 - 0x64C];
+};
+MW_ASSERT_OFFSET(InfixToPostfix, m_iUnknown444, 0x444);
+MW_ASSERT_OFFSET(InfixToPostfix, m_iUnknown648, 0x648);
+MW_ASSERT_SIZE(InfixToPostfix, 0x658);
+
 class ScriptCompiler {
 public:
     ScriptCompiler();                  // 0x004f7260
     ~ScriptCompiler();                 // 0x004f72c0
+    bool compileFunction(int function);   // 0x004f73e0
+
+    // Compiler helpers (defined in script_parser.cpp).
+    int ParseArgument();               // 0x004fd0c0: next argument into m_acTokenBuffer, returns its length
+    char ParseVariableReference(int* pIndex, int bFlag);   // 0x004fc900
+    int GetVariableType(const char* pcName);               // 0x004fc090: 4 for a local variable, 0 if unknown
+    int ParseExpression();             // 0x004fbf20
+    int ParseFloatExpression();        // 0x004fbfe0
+
+    // Emit helpers, inlined into every compileFunction case.
+    void EmitWord(unsigned int uiValue) {
+        *(unsigned short*)(m_iCompiledScriptLength + m_pucScriptBuffer) = (unsigned short)uiValue;
+        m_iCompiledScriptLength += 2;
+    }
+    void EmitByte(unsigned char ucValue) {
+        m_pucScriptBuffer[m_iCompiledScriptLength] = ucValue;
+        m_iCompiledScriptLength++;
+    }
+    void EmitShort(unsigned short usValue) {
+        *(unsigned short*)(m_iCompiledScriptLength + m_pucScriptBuffer) = usValue;
+        m_iCompiledScriptLength += 2;
+    }
+    void EmitInt(int iValue) {
+        *(int*)(m_iCompiledScriptLength + m_pucScriptBuffer) = iValue;
+        m_iCompiledScriptLength += 4;
+    }
+    void EmitFloat(float fValue) {
+        *(float*)(m_iCompiledScriptLength + m_pucScriptBuffer) = fValue;
+        m_iCompiledScriptLength += 4;
+    }
+    void EmitString(const char* pcValue) {
+        unsigned int uiLength = strlen(pcValue);
+        if (uiLength < 4) uiLength = 4;
+        EmitByte((unsigned char)uiLength);
+        memcpy(m_iCompiledScriptLength + m_pucScriptBuffer, pcValue, uiLength);
+        m_iCompiledScriptLength += uiLength;
+    }
 
     char** m_ppcShortVarNames;         // +0x000
     char** m_ppcLongVarNames;          // +0x004
@@ -104,14 +162,23 @@ public:
     unsigned char* m_pucScriptBuffer;  // +0x058: 0x4000 bytes
     const char* m_pcCommandIterator;   // +0x05C
     const char* m_pcCommand;           // +0x060
-    char m_pad064[0x46C - 0x64];       // MWSE: unknowns
+    int m_iCommandIndex;               // +0x064: position in m_acCommandBuffer
+    int m_iUnknown068;                 // +0x068
+    char m_acCommandBuffer[0x200];     // +0x06C: the command line being compiled
+    char m_acTokenBuffer[0x200];       // +0x26C: the last argument read
     Reference* m_pReference;           // +0x46C
     int m_iUnknown470;                 // +0x470
     int m_iUnknown474;                 // +0x474
     int m_iUnknown478;                 // +0x478
 };
 MW_ASSERT_OFFSET(ScriptCompiler, m_pcScriptLineBuffer, 0x4C);
+MW_ASSERT_OFFSET(ScriptCompiler, m_iCommandIndex, 0x64);
+MW_ASSERT_OFFSET(ScriptCompiler, m_acCommandBuffer, 0x6C);
+MW_ASSERT_OFFSET(ScriptCompiler, m_acTokenBuffer, 0x26C);
 MW_ASSERT_OFFSET(ScriptCompiler, m_pReference, 0x46C);
 MW_ASSERT_SIZE(ScriptCompiler, 0x47C);
+
+// The error reporter used by the compiler; the first argument is ignored.
+void ReportScriptError(ScriptCompiler* pCompiler, const char* pcFormat, ...);   // 0x004f72e0
 
 #endif // GAME_SCRIPT_H

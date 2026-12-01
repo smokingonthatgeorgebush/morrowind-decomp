@@ -1541,6 +1541,18 @@
     "?m_RTTI@NiBSParticleNode@@2VNiRTTI@@B": "0x007ded3c",
     "?m_RTTI@NiTimeController@@2VNiRTTI@@B": "0x007dedb4",
     "?m_RTTI@NiRenderedCubeMap@@2VNiRTTI@@B": "0x007dee14",
-    "?m_RTTI@NiTriBasedGeomData@@2VNiRTTI@@B": "0x007dee7c"
+    "?m_RTTI@NiTriBasedGeomData@@2VNiRTTI@@B": "0x007dee7c",
+    "??0InfixToPostfix@@QAE@XZ": "0x00478600",
+    "??1InfixToPostfix@@QAE@XZ": "0x006e9a00",
+    "?Parse@InfixToPostfix@@QAEPADPBD_N@Z": "0x00478620",
+    "?ParseArgument@ScriptCompiler@@QAEHXZ": "0x004fd0c0",
+    "?ParseVariableReference@ScriptCompiler@@QAEDPAHH@Z": "0x004fc900",
+    "?GetVariableType@ScriptCompiler@@QAEHPBD@Z": "0x004fc090",
+    "?ParseExpression@ScriptCompiler@@QAEHXZ": "0x004fbf20",
+    "?ParseFloatExpression@ScriptCompiler@@QAEHXZ": "0x004fbfe0",
+    "?ReportScriptError@@YAXPAVScriptCompiler@@PBDZZ": "0x004f72e0",
+    "?GetSecondary@ThreadSafeStringBuffer@@QAEPADXZ": "0x004d51e0",
+    "?FindFirstInstanceOfObjectId@NonDynamicData@@QAEPAVReference@@PBD@Z": "0x004b8f50",
+    "?executeScriptOpCode@Script@@QAEMIDPAVBaseObject@@@Z": "0x00505770"
   }
 }
