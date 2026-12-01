@@ -40,6 +40,7 @@ class InventoryData {
 public:
     InventoryTile* FindTileExact(BaseObject* pItem, ItemData* pItemData, int iTileType);   // 0x00633e40
     InventoryTile* FindTile(BaseObject* pItem);   // 0x00633e80: a type-2 tile with flag 8
+    void DeleteAllTiles();                        // 0x006321d0
     void ClearIcons(int iTileType);               // 0x00632270 (MWSE ClearIcons)
     void AddInventoryItems(Inventory* pInventory, int iTileType);   // 0x00633510
 

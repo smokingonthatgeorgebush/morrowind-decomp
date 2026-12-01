@@ -1223,6 +1223,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x006321d0",
+          "name": "?DeleteAllTiles@InventoryData@@QAEXXZ"
+        },
+        {
           "address": "0x00632270",
           "name": "?ClearIcons@InventoryData@@QAEXH@Z"
         },
