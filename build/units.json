@@ -1659,6 +1659,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_creature.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0055aaf0",
+          "name": "?CalculateWalkSpeed@MobileCreature@@UAEMXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_object.cpp",
       "module": "game",
       "functions": [

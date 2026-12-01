@@ -397,6 +397,12 @@ MW_ASSERT_OFFSET(MobileActor, m_kCurrentSpell, 0x378);
 MW_ASSERT_OFFSET(MobileActor, m_pReadiedShield, 0x390);
 MW_ASSERT_SIZE(MobileActor, 0x3B0);
 
+class MobileCreature : public MobileActor {
+public:
+    // Between fMin- and fMaxWalkSpeedCreature by Speed; 0 when overburdened.
+    virtual float CalculateWalkSpeed();                        // 0x0055aaf0
+};
+
 class MobileNPC : public MobileActor {
 public:
     SkillStatistic m_akSkills[27];         // +0x3B0

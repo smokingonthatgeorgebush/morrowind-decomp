@@ -33,6 +33,8 @@ class NiNode;
 
 // Game setting (GMST) indices used by the decompiled code.
 enum GameSettingID {
+    GMST_fMinWalkSpeedCreature = 0x3BB,
+    GMST_fMaxWalkSpeedCreature = 0x3BC,
     GMST_fEncumberedMoveEffect = 0x3BD,
     GMST_fBaseRunMultiplier = 0x3BE,
     GMST_fAthleticsRunBonus = 0x3BF,
