@@ -1,4 +1,5 @@
 // TES3::AIPlanner: the active package and the actor the planner drives.
+#include <game/ai_package.h>
 #include <game/ai_planner.h>
 #include <game/mobile.h>
 #include <game/reference.h>
@@ -7,6 +8,14 @@
 AIPackage* AIPlanner::GetActivePackage() {
     if (m_iNextOpenPackageIndex && m_iCurrentPackageIndex != -1) return m_apPackages[m_iCurrentPackageIndex];
     return 0;
+}
+
+bool AIPlanner::IsActivePackageDone() {
+    bool bDone = false;
+    AIPackage* pPackage = GetActivePackage();
+    if (pPackage) return pPackage->m_bDone;
+    if (!m_pCurrentPackageConfig) bDone = true;
+    return bDone;
 }
 
 void AIPlanner::AssignMobileActor(MobileActor* pMobile) {

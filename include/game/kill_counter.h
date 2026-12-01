@@ -17,6 +17,7 @@ public:
     KillCounter();                     // 0x0055d750
     ~KillCounter();                    // 0x0055d7d0
     void Clear();                      // 0x0055dbd0
+    int GetKillCount(Actor* pActor);   // 0x0055d900
 
     int m_iWerewolfKills;              // +0x00
     int m_iTotalKills;                 // +0x04

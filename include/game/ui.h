@@ -57,6 +57,7 @@ public:
     // MWSE's 4-byte Property enum).
     PropertyValue GetProperty(int iProperty, int iType, int iUnknown1, int iUnknown2);           // 0x00581440
     void SetProperty(Property eProperty, int iValue, int iType);   // 0x00581f30
+    void SetProperty(Property eProperty, PropertyValue kValue, int iType);   // 0x00581f30 (MWSE's signature)
     void PerformLayout(int bUpdateTimestamp);       // 0x00583b70
     // Hides the element (flagging the change) unless bVisible is true; it
     // never shows one.
@@ -86,6 +87,8 @@ public:
     void SetAutoHeight(bool bAuto);
     Element* FUN_0057b390();                        // allocates a child
     void FUN_0057b740(Element* pChild, int iUnknown);   // adds a child
+    short RemoveChild(Element* pChild);             // 0x0057b4a0 (working name): 0x8002/0x8003 on failure
+    void FUN_00583400();                            // takes itself out of its parent and adds itself back
     void FUN_00583300(Element* pParent, int iUnknown);  // moves to the top of the parent
 
     char m_cTag;                                    // +0x000: 'X' alive, 'x' destroyed
@@ -291,6 +294,9 @@ const short UI_PROPERTY_TRUE = -0x7F43;     // MWSE boolean_true ("true" in the 
 const int UI_PROPERTY_HIDE = -0x7F4F;       // the hide event
 const int UI_PROPERTY_SHOW = -0x7F4E;       // the show event
 const int UI_EVENT_UPDATE = -0x7FBC;        // MWSE event_update
+const int UI_EVENT_DESTROY = -0x7FB9;       // MWSE event_destroy
+const int UI_PROPERTY_NULL = -0x7F4C;       // MWSE null
+const int UI_PROPERTY_TYPE_PROPERTY = 0x10; // MWSE PropertyType::Property
 
 class Element;
 // An event handler stored in an event property (MWSE EventCallback).
@@ -349,6 +355,9 @@ Element* UI_FindMenu(UI_ID id);                // 0x00595370
 Element* UI_CreateMenu(UI_ID id);
 Element* UI_FindHelpLayerMenu(UI_ID id);
 Element* UI_GetMenuOnTop();
+bool UI_IsMenuOnTop(UI_ID id);                  // 0x005952c0
+bool UI_IsElementOnTop(Element* pMenu);         // 0x00595310
+int UI_IsMenuVisible(UI_ID id);                 // 0x005953b0
 void UI_MoveMenuToFront(Element* pElement);
 bool UI_RequestMenuModeOn(UI_ID idMenu);
 bool UI_RequestMenuModeOff(UI_ID idMenu);      // 0x00595270: the id is unused
@@ -365,6 +374,13 @@ void UI_UpdateInventoryWindowTitle();           // 0x005ce080
 bool MenuInventory_OnUpdate(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // 0x005cadd0
 extern UI_ID g_idMenuInventory;                 // 0x007d3988
 extern UI_ID g_idMenuDialog;                    // 0x007d3442
+// The dialogue menu.
+void FUN_005bff00(Element* pMenu, const char* pcText);   // looks pcText up as a topic
+void FUN_005bfee0(const char* pcText);          // FUN_005bff00 on the dialogue menu
+bool UI_WasDialogMenuVisible();                 // 0x005c0840: at its last update
+extern UI_ID g_idMenuMagicSelect;               // 0x007d4570
+void UI_ShowMagicSelectMenu();
+void UI_CloseMagicSelectMenu();                 // 0x005e75e0
 extern UI_ID g_idMenuServiceRepair;             // 0x007d6100
 // Lets the dialogue menu take input again after a service menu.
 void UI_ReenableMenuDialog();                   // 0x005c0b60

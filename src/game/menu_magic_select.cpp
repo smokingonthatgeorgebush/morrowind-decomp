@@ -1,7 +1,6 @@
 // The magic selection menu (MenuMagicSelect).
 #include <game/ui.h>
 
-extern UI_ID g_idMenuMagicSelect;
 void FUN_005e6db0(Element* pMenu);   // fills the menu
 
 void UI_ShowMagicSelectMenu() {
@@ -14,6 +13,17 @@ void UI_ShowMagicSelectMenu() {
     pMenu->TimingUpdate();
     pMenu->PerformLayout(1);
     UI_ScrollPane_UpdateScrollBars(pMenu);
+}
+
+// Clears the destroy event first, so closing it runs no handler.
+void UI_CloseMagicSelectMenu() {
+    Element* pMenu = UI_FindMenu(g_idMenuMagicSelect);
+    if (pMenu) {
+        PropertyValue kNull;
+        kNull.m_iInteger = UI_PROPERTY_NULL;
+        pMenu->SetProperty(UI_EVENT_DESTROY, kNull, UI_PROPERTY_TYPE_PROPERTY);
+        delete pMenu;
+    }
 }
 
 bool MenuMagicSelect_OnCancel(Element* pWidget, int iEvent, int iData0, int iData1, Element* pSource) {

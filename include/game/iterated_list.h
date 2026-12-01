@@ -24,6 +24,7 @@ public:
     Node* GetFirst();                             // 0x0047e710: also resets the cursor
     Node* GetNext();                              // 0x0047e720: advances the cursor
     void* FUN_0047e780(void* pData);              // finds pData
+    Node* GetAt(unsigned int uiIndex);            // 0x0047e740: moves the cursor there
 
     unsigned int m_uiCount;   // +0x04
     Node* m_pHead;            // +0x08

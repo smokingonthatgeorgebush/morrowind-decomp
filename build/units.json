@@ -105,6 +105,10 @@
           "name": "?GetActivePackage@AIPlanner@@QAEPAVAIPackage@@XZ"
         },
         {
+          "address": "0x00564e10",
+          "name": "?IsActivePackageDone@AIPlanner@@QAE_NXZ"
+        },
+        {
           "address": "0x00564e40",
           "name": "?AssignMobileActor@AIPlanner@@QAEXPAVMobileActor@@@Z"
         },
@@ -1275,6 +1279,10 @@
           "name": "??1KillCounter@@QAE@XZ"
         },
         {
+          "address": "0x0055d900",
+          "name": "?GetKillCount@KillCounter@@QAEHPAVActor@@@Z"
+        },
+        {
           "address": "0x0055dbd0",
           "name": "?Clear@KillCounter@@QAEXXZ"
         }
@@ -1469,8 +1477,16 @@
           "name": "?UI_GetServiceActor@@YAPAVMobileActor@@XZ"
         },
         {
+          "address": "0x005bfee0",
+          "name": "?FUN_005bfee0@@YAXPBD@Z"
+        },
+        {
           "address": "0x005c00a0",
           "name": "?ShowDialogueMessage@@YAXPBDHH@Z"
+        },
+        {
+          "address": "0x005c0840",
+          "name": "?UI_WasDialogMenuVisible@@YA_NXZ"
         },
         {
           "address": "0x005c0b60",
@@ -1515,6 +1531,10 @@
         {
           "address": "0x005e7580",
           "name": "?UI_ShowMagicSelectMenu@@YAXXZ"
+        },
+        {
+          "address": "0x005e75e0",
+          "name": "?UI_CloseMagicSelectMenu@@YAXXZ"
         },
         {
           "address": "0x005e8040",
@@ -2984,6 +3004,10 @@
           "name": "?HideWithEvent@Element@@QAEX_N@Z"
         },
         {
+          "address": "0x00583400",
+          "name": "?FUN_00583400@Element@@QAEXXZ"
+        },
+        {
           "address": "0x00583760",
           "name": "?UpdateLayoutContent@Element@@QAEXXZ"
         },
@@ -3014,8 +3038,20 @@
           "name": "?UI_GetMenuOnTop@@YAPAVElement@@XZ"
         },
         {
+          "address": "0x005952c0",
+          "name": "?UI_IsMenuOnTop@@YA_NF@Z"
+        },
+        {
+          "address": "0x00595310",
+          "name": "?UI_IsElementOnTop@@YA_NPAVElement@@@Z"
+        },
+        {
           "address": "0x00595370",
           "name": "?UI_FindMenu@@YAPAVElement@@F@Z"
+        },
+        {
+          "address": "0x005953b0",
+          "name": "?UI_IsMenuVisible@@YAHF@Z"
         },
         {
           "address": "0x00595400",

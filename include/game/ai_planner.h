@@ -10,6 +10,8 @@ class MobileActor;
 class AIPlanner {
 public:
     AIPackage* GetActivePackage();      // 0x00564df0
+    // With no active package, done when no package config is set either.
+    bool IsActivePackageDone();                     // 0x00564e10
     void AssignMobileActor(MobileActor* pMobile);   // 0x00564e40
     void FUN_00564f90();                // checks the distance to the player
     bool AllowRestingNear();                        // 0x00564fa0

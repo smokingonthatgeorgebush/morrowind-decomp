@@ -39,6 +39,18 @@ Element* UI_GetMenuOnTop() {
     return pResult;
 }
 
+bool UI_IsMenuOnTop(UI_ID id) {
+    Element* pTop = UI_GetMenuOnTop();
+    if (!pTop) return false;
+    return pTop->m_id == id;
+}
+
+bool UI_IsElementOnTop(Element* pMenu) {
+    Element* pTop = UI_GetMenuOnTop();
+    if (!pTop) return false;
+    return pTop == pMenu;
+}
+
 Element* UI_FindMenu(UI_ID id) {
     if (g_pWorldController && g_pWorldController->m_pMenuController) {
         Element* pRoot = g_pUIMainRoot;
@@ -46,6 +58,12 @@ Element* UI_FindMenu(UI_ID id) {
             if ((*pp)->m_id == id) return *pp;
         }
     }
+    return 0;
+}
+
+int UI_IsMenuVisible(UI_ID id) {
+    Element* pMenu = UI_FindMenu(id);
+    if (pMenu && pMenu->m_bVisible) return 1;
     return 0;
 }
 

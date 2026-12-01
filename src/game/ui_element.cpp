@@ -192,3 +192,11 @@ void Element::UpdateSceneGraph() {
         m_bFlagVisibilityChanged = false;
     }
 }
+
+void Element::FUN_00583400() {
+    Element* pParent = m_pParent;
+    if (pParent) {
+        pParent->RemoveChild(this);
+        pParent->FUN_0057b740(this, 0);
+    }
+}

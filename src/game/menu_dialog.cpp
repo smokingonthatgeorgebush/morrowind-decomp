@@ -28,6 +28,17 @@ MobileActor* UI_GetServiceActor() {
     return (MobileActor*)pMenu->GetProperty(kProperty, 8, 0, 0).m_pPointer;
 }
 
+void FUN_005bfee0(const char* pcText) {
+    Element* pMenu = UI_FindMenu(g_idMenuDialog);
+    FUN_005bff00(pMenu, pcText);
+}
+
+bool UI_WasDialogMenuVisible() {
+    Element* pMenu = UI_FindMenu(g_idMenuDialog);
+    if (!pMenu) return false;
+    return pMenu->m_bVisibleAtLastUpdate;
+}
+
 void ShowDialogueMessage(const char* pcText, int iUnknown1, int iUnknown2) {
     Element* pMenu = UI_FindMenu(g_idMenuDialog);
     UI_CreateResponseText(pMenu, pcText, iUnknown1, iUnknown2);
