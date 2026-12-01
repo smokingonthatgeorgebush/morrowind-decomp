@@ -1482,6 +1482,8 @@
     "?m_RTTI@NiObjectNET@@2VNiRTTI@@B": "0x007de76c",
     "?m_RTTI@NiAVObject@@2VNiRTTI@@B": "0x007de7cc",
     "?m_RTTI@NiTexture@@2VNiRTTI@@B": "0x007de7e0",
+    "?g_kPaletteBlack@@3VNiPoint3@@B": "0x007de804",
+    "?g_kPaletteWhite@@3VNiPoint3@@B": "0x007de818",
     "?m_RTTI@NiBSAnimationManager@@2VNiRTTI@@B": "0x007de91c",
     "?m_RTTI@NiGeometryData@@2VNiRTTI@@B": "0x007de93c",
     "?m_RTTI@NiTriBasedGeom@@2VNiRTTI@@B": "0x007de94c",

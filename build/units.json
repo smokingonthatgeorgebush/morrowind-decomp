@@ -2638,6 +2638,28 @@
       ]
     },
     {
+      "source": "src/game/ui_palette.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004057e0",
+          "name": "??0NiPoint3@@QAE@MMM@Z"
+        },
+        {
+          "address": "0x0040a7e0",
+          "name": "??4NiPoint3@@QAEAAV0@ABV0@@Z"
+        },
+        {
+          "address": "0x0057f610",
+          "name": "?UI_GetPaletteColour@@YAAAVNiPoint3@@AAV1@F@Z"
+        },
+        {
+          "address": "0x00581320",
+          "name": "??0PaletteColor@@QAE@III@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_register_id.cpp",
       "module": "game",
       "functions": [

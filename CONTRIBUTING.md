@@ -175,6 +175,14 @@ Same logic, different bytes: these source shapes are what the original used.
   neighbour from the same block of addresses, the unit was probably built
   without `/Ob2`: give it its own `"flags"` in `units.json`
   (`src/game/reference_list.cpp`, where `PushBack` calls `InsertAfter`).
+* **A function that inlines a helper at first and then calls it.** VC6 has
+  an inlining budget per function: once it runs out, later uses of the same
+  inline helper become calls to an out-of-line copy. The case (or statement)
+  where the calls begin depends on the size of the helper's source, so
+  reshape it (named locals, a reference local at the call site) until the
+  switch happens in the same place. `UI_GetPaletteColour`
+  (`src/game/ui_palette.cpp`) inlines the colour constructor in 36 cases and
+  calls it in the last 13.
 * **Leaving a search loop.** `break` and one statement after the loop can
   give a different exit layout from `return` inside the loop; try both
   (`WorldController::RemoveGlobalScript` needs `break`).

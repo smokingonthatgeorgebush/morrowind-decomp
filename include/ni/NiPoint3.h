@@ -12,7 +12,14 @@ public:
     float y;   // +0x04
     float z;   // +0x08
 
-    NiPoint3& operator=(const NiPoint3& kPt) {
+    NiPoint3() {}
+    NiPoint3(float fX, float fY, float fZ) {   // 0x004057e0 (out of line)
+        x = fX;
+        y = fY;
+        z = fZ;
+    }
+
+    NiPoint3& operator=(const NiPoint3& kPt) {   // 0x0040a7e0 (out of line)
         x = kPt.x;
         y = kPt.y;
         z = kPt.z;
