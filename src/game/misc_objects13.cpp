@@ -1,4 +1,4 @@
-// Mouse buttons, game files, statics and active effects.
+// Mouse buttons, statics and active effects.
 #include <windows.h>
 #include <string.h>
 #include <mw/common.h>
@@ -35,38 +35,6 @@ int InputController::ReadButtonPressed(DWORD* pdwButton) {
         if (!m_pMouse->GetDeviceData(sizeof(kData), &kData, &dwItems, 0) && dwItems) {
             *pdwButton = kData.dwOfs;
             return (kData.dwData & 0x80) ? 1 : 2;
-        }
-    }
-    return 0;
-}
-
-class TES3File {
-public:
-    char m_pad000[0xC];
-    char m_szFileName[0x104];   // +0x00C
-};
-struct GameFileNode {
-    TES3File* m_pFile;
-};
-class GameFileList {
-public:
-    GameFileNode* FUN_004f1ab0();                   // first
-    GameFileNode* FUN_004d4270(GameFileNode* p);    // next
-};
-
-class NonDynamicData {
-public:
-    TES3File* GetGameFile(const char* pcName);
-    char m_pad0000[0xAE60];
-    GameFileList* m_pGameFiles;   // +0xAE60
-};
-
-TES3File* NonDynamicData::GetGameFile(const char* pcName) {
-    GameFileNode* p = m_pGameFiles->FUN_004f1ab0();
-    if (pcName) {
-        for (; p; p = m_pGameFiles->FUN_004d4270(p)) {
-            TES3File* pFile = p->m_pFile;
-            if (!_stricmp(pcName, pFile->m_szFileName)) return pFile;
         }
     }
     return 0;

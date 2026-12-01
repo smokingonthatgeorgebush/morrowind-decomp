@@ -1,5 +1,4 @@
-// Inventory tiles, game settings, spell lists, NonDynamicData::DeleteObject
-// and equipment.
+// Inventory tiles, game settings, spell lists and equipment.
 #include <stdlib.h>
 #include <mw/common.h>
 
@@ -86,39 +85,6 @@ void SpellList::RemoveByObject(void* pSpell) {
             m_kList.FUN_0047e610(p);
             return;
         }
-    }
-}
-
-#define MW_VSLOT(n) virtual void V##n();
-class Object {
-public:
-    MW_VSLOT(0) MW_VSLOT(1) MW_VSLOT(2) MW_VSLOT(3) MW_VSLOT(4) MW_VSLOT(5) MW_VSLOT(6) MW_VSLOT(7)
-    virtual const char* GetObjectID();   // vtable +0x20
-    void FUN_004f0fc0(int iUnknown);
-};
-class StringMap {
-public:
-    void FUN_00481e10(const char* pcKey);   // remove
-};
-class ObjectList {
-public:
-    void FUN_004f19a0(Object* pObject);   // remove
-};
-
-class NonDynamicData {
-public:
-    void DeleteObject(Object* pObject);
-    char m_pad0000[0xC];
-    ObjectList* m_pObjects;          // +0x000C
-    char m_pad0010[0xB268 - 0x10];
-    StringMap* m_pObjectsById;       // +0xB268
-};
-
-void NonDynamicData::DeleteObject(Object* pObject) {
-    if (pObject) {
-        m_pObjectsById->FUN_00481e10(pObject->GetObjectID());
-        m_pObjects->FUN_004f19a0(pObject);
-        pObject->FUN_004f0fc0(0);
     }
 }
 

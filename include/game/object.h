@@ -131,6 +131,8 @@ class Object : public BaseObject {
 public:
     Object();                                       // 0x004f0be0
     virtual ~Object();                              // 0x004f0ca0
+    ReferenceList* GetOwningCollection();           // 0x004f0fb0
+    void SetOwningCollection(ReferenceList* pList); // 0x004f0fc0
 
     NiPointer<NiNode> m_spSceneNode;                // +0x10
     ReferenceList* m_pOwningCollection;             // +0x14

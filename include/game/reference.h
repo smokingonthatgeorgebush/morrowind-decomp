@@ -38,7 +38,6 @@ public:
         return 0;
     }
     ActionAttachment* FUN_004e5480();   // adds an action attachment
-    ReferenceList* FUN_004f0fb0();      // the reference list (and so the cell) the reference is in
     void FUN_004e9080(int iUnknown);
     MobileObject* FUN_004e5750();       // the attached mobile, if any
     ScriptVariables* GetScriptVariables();   // 0x004e7020

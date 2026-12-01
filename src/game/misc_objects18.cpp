@@ -1,56 +1,7 @@
-// Cells by grid, inventory weight and armour body parts.
+// Inventory weight and armour body parts.
 #include <stdlib.h>
 #include <string.h>
 #include <mw/common.h>
-
-class Cell {
-public:
-    bool FUN_004e22f0();        // is interior
-    void* FUN_004dbab0(unsigned int uiSourceID, int iUnknown);   // find a reference by source id
-    int GetExteriorGridX();
-    int GetExteriorGridY();
-};
-struct CellListNode {
-    Cell* m_pCell;
-};
-class CellList {
-public:
-    CellListNode* FUN_004f1ab0();                   // first
-    CellListNode* FUN_004d4270(CellListNode* p);    // next
-};
-
-class NonDynamicData {
-public:
-    Cell* GetCellByGrid(int iX, int iY);
-    void* ResolveReferenceBySourceID(unsigned int uiSourceID);
-    char m_pad0000[0xB264];
-    CellList* m_pCells;   // +0xB264
-};
-
-Cell* NonDynamicData::GetCellByGrid(int iX, int iY) {
-    CellListNode* p;
-    for (p = m_pCells->FUN_004f1ab0(); p; p = m_pCells->FUN_004d4270(p)) {
-        Cell* pCell = p->m_pCell;
-        if (!pCell->FUN_004e22f0() && pCell->GetExteriorGridX() == iX && pCell->GetExteriorGridY() == iY) break;
-    }
-    if (p && p->m_pCell) return p->m_pCell;
-    return 0;
-}
-
-// NOT MATCHING YET (0x004b9180): this and the id are in swapped registers
-// (ebx/edi).
-void* NonDynamicData::ResolveReferenceBySourceID(unsigned int uiSourceID) {
-    CellListNode* p;
-    for (p = m_pCells->FUN_004f1ab0(); p; p = m_pCells->FUN_004d4270(p)) {
-        void* pReference = p->m_pCell->FUN_004dbab0(uiSourceID, 1);
-        if (pReference) return pReference;
-    }
-    for (p = m_pCells->FUN_004f1ab0(); p; p = m_pCells->FUN_004d4270(p)) {
-        void* pReference = p->m_pCell->FUN_004dbab0(uiSourceID, 0);
-        if (pReference) return pReference;
-    }
-    return 0;
-}
 
 #define MW_VSLOT(n) virtual void V##n();
 #define MW_VSLOT8(a) MW_VSLOT(a##0) MW_VSLOT(a##1) MW_VSLOT(a##2) MW_VSLOT(a##3) MW_VSLOT(a##4) MW_VSLOT(a##5) MW_VSLOT(a##6) MW_VSLOT(a##7)

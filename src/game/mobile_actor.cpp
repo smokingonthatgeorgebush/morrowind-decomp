@@ -28,7 +28,7 @@ bool MobileActor::IsActive() {
 
 // The player falls back on the current cell.
 Cell* MobileActor::GetCell() {
-    ReferenceList* pList = m_pReference->FUN_004f0fb0();
+    ReferenceList* pList = m_pReference->GetOwningCollection();
     Cell* pCell = 0;
     if (pList) pCell = pList->m_pCell;
     if (!pCell && this == g_pWorldController->GetMobilePlayer()) return g_pDataHandler->FUN_0048e350();

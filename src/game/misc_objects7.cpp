@@ -1,4 +1,4 @@
-// Spells, the random seed, base animation files and kill counts.
+// Spells, the random seed and kill counts.
 #include <stdlib.h>
 #include <time.h>
 #include <mw/common.h>
@@ -99,17 +99,6 @@ int TES3_Rand(unsigned int uiSeed) {
         DAT_00789cac = false;
     }
     return rand();
-}
-
-const char* NonDynamicData::GetBaseAnimationFile(int iType, int iFemale) {
-    switch (iType) {
-    case 0:
-        return iFemale == 1 ? "base_anim.1st.nif" : "base_anim.nif";
-    case 1:
-        if (iFemale == 1) return "base_anim_female.1st.nif";
-        return "base_anim_female.nif";
-    }
-    return 0;
 }
 
 struct KillCount {

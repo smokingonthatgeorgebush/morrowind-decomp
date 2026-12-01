@@ -19,11 +19,12 @@ class InventoryData;
 class MenuController;
 class Cell;
 class Fader;
+class GlobalVariable;
 class Sound;
 class NiNode;
 
 // Game setting (GMST) indices used by the decompiled code.
-enum GameSetting {
+enum GameSettingID {
     GMST_fBaseRunMultiplier = 0x3BE,
     GMST_fAthleticsRunBonus = 0x3BF,
     GMST_fSwimRunBase = 0x3C8,
@@ -33,11 +34,6 @@ enum GameSetting {
     GMST_fFatigueJumpBase = 0x3FB,
     GMST_fFatigueJumpMult = 0x3FC,
     GMST_fAudioMaxDistanceMult = 0x4D1
-};
-
-struct GlobalVariable {
-    char m_pad00[0x34];
-    float m_fValue;   // +0x34
 };
 
 class WorldController {

@@ -1,0 +1,29 @@
+// TES3's own doubly linked list (MWSE: se::StlList): a count and the end
+// nodes, each node holding its data first. One non-template set of
+// functions serves every element type, so the data is a void* here.
+#ifndef GAME_STL_LIST_H
+#define GAME_STL_LIST_H
+
+#include <mw/common.h>
+
+class StlList {
+public:
+    struct Node {
+        void* m_pData;     // +0x00
+        Node* m_pPrev;     // +0x04
+        Node* m_pNext;     // +0x08
+    };
+
+    // The linker folded both with identical one-line getters:
+    // 0x004f1ab0 is also ReferenceList::GetHead.
+    Node* GetHead();                  // 0x004f1ab0
+    Node* GetNextNode(Node* pNode);   // 0x004d4270
+
+    unsigned int m_uiCount;   // +0x00
+    Node* m_pHead;            // +0x04
+    Node* m_pTail;            // +0x08
+};
+MW_ASSERT_OFFSET(StlList, m_pHead, 0x04);
+MW_ASSERT_SIZE(StlList, 0x0C);
+
+#endif // GAME_STL_LIST_H

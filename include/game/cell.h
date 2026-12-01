@@ -29,6 +29,10 @@ MW_ASSERT_SIZE(ReferenceList, 0x10);
 
 class Cell : public BaseObject {
 public:
+    bool IsInterior();                                        // 0x004e22f0
+    // Searches the actor, persistent and temporary lists; with bSkipDeleted
+    // a match flagged deleted is passed over.
+    Reference* GetReferenceBySourceID(unsigned int uiSourceID, bool bSkipDeleted);   // 0x004dbab0
     int GetExteriorGridX();
     void SetGridX(int iX);
     int GetExteriorGridY();

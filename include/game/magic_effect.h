@@ -32,10 +32,17 @@ public:
     int m_iSchool;                      // +0xEC
     float m_fBaseMagickaCost;           // +0xF0
     unsigned int m_uiFlags;             // +0xF4
+    int m_iLightingRed;                 // +0xF8
+    int m_iLightingGreen;               // +0xFC
+    int m_iLightingBlue;                // +0x100
+    float m_fSize;                      // +0x104
+    float m_fSpeed;                     // +0x108
+    float m_fSizeCap;                   // +0x10C
 };
 MW_ASSERT_OFFSET(MagicEffect, m_pcDescription, 0x14);
 MW_ASSERT_OFFSET(MagicEffect, m_szCastSound, 0x5C);
 MW_ASSERT_OFFSET(MagicEffect, m_pcCastEffect, 0xDC);
 MW_ASSERT_OFFSET(MagicEffect, m_iSchool, 0xEC);
+MW_ASSERT_SIZE(MagicEffect, 0x110);
 
 #endif // GAME_MAGIC_EFFECT_H
