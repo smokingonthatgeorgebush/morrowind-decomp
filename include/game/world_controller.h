@@ -54,6 +54,7 @@ class WorldController {
 public:
     float GetFloatGameSetting(int iGameSetting);   // 0x0040f950
     void AddGlobalScript(Script* pScript, Reference* pReference);   // 0x0040fa80
+    void RemoveGlobalScript(Script* pScript);     // 0x0040fb00
     bool IsGlobalScriptRunning(Script* pScript);   // 0x0040fb90
     void ProcessGlobalScripts();                   // 0x0040fbe0
     MobilePlayer* GetMobilePlayer();               // 0x0040ff20

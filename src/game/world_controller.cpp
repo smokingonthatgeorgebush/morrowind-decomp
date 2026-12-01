@@ -25,6 +25,22 @@ void WorldController::AddGlobalScript(Script* pScript, Reference* pReference) {
     pScript->SetObjectModified(true);
 }
 
+// If the removed entry was under the cursor, the cursor goes back to the
+// start of the list.
+void WorldController::RemoveGlobalScript(Script* pScript) {
+    IteratedList::Node* pCursor = m_pGlobalScripts->m_pCursor;
+    for (IteratedList::Node* p = m_pGlobalScripts->GetFirst(); p; p = m_pGlobalScripts->GetNext()) {
+        GlobalScript* pGlobal = (GlobalScript*)p->m_pData;
+        if (pGlobal->m_pScript == pScript) {
+            m_pGlobalScripts->RemoveData(pGlobal);
+            if (pCursor == p) pCursor = m_pGlobalScripts->GetFirst();
+            delete pGlobal;
+            break;
+        }
+    }
+    m_pGlobalScripts->m_pCursor = pCursor;
+}
+
 bool WorldController::IsGlobalScriptRunning(Script* pScript) {
     IteratedList::Node* pCursor = m_pGlobalScripts->m_pCursor;
     for (IteratedList::Node* p = m_pGlobalScripts->GetFirst(); p; p = m_pGlobalScripts->GetNext()) {
