@@ -2660,6 +2660,14 @@
           "name": "?GetTopLevelParent@Element@@QAEPAV1@XZ"
         },
         {
+          "address": "0x00582f20",
+          "name": "?ShowWithEvent@Element@@QAEX_N@Z"
+        },
+        {
+          "address": "0x00582fb0",
+          "name": "?HideWithEvent@Element@@QAEX_N@Z"
+        },
+        {
           "address": "0x00583760",
           "name": "?UpdateLayoutContent@Element@@QAEXXZ"
         },

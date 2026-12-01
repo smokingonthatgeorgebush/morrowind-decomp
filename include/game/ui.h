@@ -65,8 +65,10 @@ public:
     const char* GetText();                          // 0x00580bb0
     void SetVisibleUnlessTrue(bool bVisible);       // 0x0057f270
     void RestoreVisibility();                       // 0x0057f290: back to the last update's
-    // Refreshes the element's menu and, with bFireEvent, sends it the hide
-    // event.
+    void SetVisible(bool bVisible);                 // 0x0057f2a0
+    // Show or hide the element, with bFireEvent first sending it the show or
+    // hide event; its menu is laid out unless already waiting for an update.
+    void ShowWithEvent(bool bFireEvent);            // 0x00582f20 (MWSE setMenuVisibleWithEvent)
     void HideWithEvent(bool bFireEvent);            // 0x00582fb0
     bool CheckMouseEventInElement(int iX, int iY);  // 0x00587730
     void FUN_00587050();                            // updates the position
@@ -285,6 +287,12 @@ enum UIPaletteProperty {
 // Fixed property ids (MWSE Property).
 const int UI_PROPERTY_TEXT_INHERIT = -0x7F98;
 const short UI_PROPERTY_TRUE = -0x7F43;     // MWSE boolean_true ("true" in the engine)
+const int UI_PROPERTY_HIDE = -0x7F4F;       // the hide event
+const int UI_PROPERTY_SHOW = -0x7F4E;       // the show event
+
+class Element;
+// An event handler stored in an event property (MWSE EventCallback).
+typedef bool (__cdecl *UIEventCallback)(Element* pSource, int iEvent, int iData0, int iData1, Element* pWidget);
 
 // The text that means "none" when looking for inherited text.
 extern char g_acEmptyText[];                        // 0x007c6180

@@ -126,6 +126,32 @@ void Element::RestoreVisibility() {
     }
 }
 
+void Element::ShowWithEvent(bool bFireEvent) {
+    Element* pMenu = GetTopLevelParent();
+    bool bWaiting = pMenu->m_iUpdateReqTimestamp != 0;
+    pMenu->TimingUpdate();
+    if (bFireEvent) {
+        UIEventCallback pfnEvent = (UIEventCallback)GetProperty(UI_PROPERTY_SHOW, 0x20, 0, 0).m_pPointer;
+        if (pfnEvent) pfnEvent(this, UI_PROPERTY_SHOW, 0, 0, this);
+    }
+    SetVisible(true);
+    if (!bWaiting) pMenu->PerformLayout(1);
+}
+
+void Element::HideWithEvent(bool bFireEvent) {
+    Element* pMenu = GetTopLevelParent();
+    bool bWaiting = pMenu->m_iUpdateReqTimestamp != 0;
+    pMenu->TimingUpdate();
+    if (bFireEvent) {
+        UIEventCallback pfnEvent = (UIEventCallback)GetProperty(UI_PROPERTY_HIDE, 0x20, 0, 0).m_pPointer;
+        if (pfnEvent) pfnEvent(this, UI_PROPERTY_HIDE, 0, 0, this);
+        SetVisible(false);
+    } else {
+        SetVisible(false);
+    }
+    if (!bWaiting) pMenu->PerformLayout(1);
+}
+
 const char* Element::GetText() {
     if (GetProperty(UI_PROPERTY_TEXT_INHERIT, 0x10, 0, 0).m_eProperty == UI_PROPERTY_TRUE) {
         for (Element* p = this; p && p != g_pUIMainRoot && p != g_pUIHelpRoot; p = p->m_pParent) {
