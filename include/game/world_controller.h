@@ -38,6 +38,7 @@ enum GameSettingID {
     GMST_fLightMaxMod = 0x3E4,
     GMST_fMedMaxMod = 0x3E5,
     GMST_iBaseArmorSkill = 0x3E8,
+    GMST_fEncumbranceStrMult = 0x438,
     GMST_fFatigueBase = 0x3EE,
     GMST_fFatigueMult = 0x3EF,
     GMST_fFatigueJumpBase = 0x3FB,

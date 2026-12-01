@@ -13,6 +13,10 @@
 #include <game/spell_list.h>
 #include <game/weapon.h>
 #include <game/world_controller.h>
+#include <game/ui.h>
+
+extern UI_ID g_idMenuStat_magic_fillbar;
+extern UI_ID g_idMenuStat_fatigue_fillbar;
 
 extern int DAT_0078b0a8[];         // per animation group: 2 = a creature attack
 
@@ -73,6 +77,35 @@ float MobileActor::CalculateFlySpeed() {
     float fResult = (1.0f - g_pWorldController->GetFloatGameSetting(GMST_fEncumberedMoveEffect) * fEncumbrance) * fFly;
     if (fResult < 0.0f) fResult = 0.0f;
     return fResult;
+}
+
+void MobileActor::CalcDerivedStats(Statistic* pChanged) {
+    if (!pChanged || pChanged == &m_akAttributes[ATTRIBUTE_INTELLIGENCE] || pChanged == &m_kMagickaMultiplier) {
+        float fRatio = m_kMagicka.GetNormalized();
+        m_kMagicka.SetBase(m_akAttributes[ATTRIBUTE_INTELLIGENCE].GetCurrent() * m_kMagickaMultiplier.GetCurrent());
+        m_kMagicka.SetCurrentCapped(m_kMagicka.GetBase() * fRatio, false);
+        if (m_cActorType == 2) {
+            float fBase = m_kMagicka.GetBase();
+            float fCurrent = m_kMagicka.GetCurrent();
+            UI_UpdateFillBar(g_idMenuStat_magic_fillbar, fCurrent, fBase);
+        }
+    }
+    if (!pChanged || pChanged == &m_akAttributes[ATTRIBUTE_STRENGTH]) {
+        m_kEncumbrance.SetBase(m_akAttributes[ATTRIBUTE_STRENGTH].GetCurrent() * g_pWorldController->GetFloatGameSetting(GMST_fEncumbranceStrMult));
+        if (m_cActorType == 2) UI_UpdateEncumbrance();
+    }
+    if (!pChanged || pChanged == &m_akAttributes[ATTRIBUTE_STRENGTH] || pChanged == &m_akAttributes[ATTRIBUTE_ENDURANCE] ||
+        pChanged == &m_akAttributes[ATTRIBUTE_AGILITY] || pChanged == &m_akAttributes[ATTRIBUTE_WILLPOWER]) {
+        float fRatio = m_kFatigue.GetNormalized();
+        m_kFatigue.SetBase(m_akAttributes[ATTRIBUTE_WILLPOWER].GetCurrent() + m_akAttributes[ATTRIBUTE_ENDURANCE].GetCurrent() +
+                           m_akAttributes[ATTRIBUTE_STRENGTH].GetCurrent() + m_akAttributes[ATTRIBUTE_AGILITY].GetCurrent());
+        m_kFatigue.SetCurrentCapped(m_kFatigue.GetBase() * fRatio, false);
+        if (m_cActorType == 2) {
+            float fBase = m_kFatigue.GetBase();
+            float fCurrent = m_kFatigue.GetCurrent();
+            UI_UpdateFillBar(g_idMenuStat_fatigue_fillbar, fCurrent, fBase);
+        }
+    }
 }
 
 bool MobileActor::IsKnockedDown() {

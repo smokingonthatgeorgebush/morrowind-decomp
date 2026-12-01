@@ -134,6 +134,18 @@ enum MobileActorFlag {
     MOBILE_FLAG_ATTACKED = 0x20000
 };
 
+// Indices into MobileActor::m_akAttributes (MWSE Attribute).
+enum Attribute {
+    ATTRIBUTE_STRENGTH = 0,
+    ATTRIBUTE_INTELLIGENCE = 1,
+    ATTRIBUTE_WILLPOWER = 2,
+    ATTRIBUTE_AGILITY = 3,
+    ATTRIBUTE_SPEED = 4,
+    ATTRIBUTE_ENDURANCE = 5,
+    ATTRIBUTE_PERSONALITY = 6,
+    ATTRIBUTE_LUCK = 7
+};
+
 // Indices into MobileActor::m_aiEffectAttributes.
 enum EffectAttribute {
     EFFECT_ATTRIBUTE_ATTACK_BONUS = 0,
@@ -264,6 +276,9 @@ public:
     float CalculateRunSpeed();                                 // 0x00527050
     float CalculateSwimSpeed();                                // 0x005270b0
     float CalculateFlySpeed();                                 // 0x005271f0
+    // Magicka, encumbrance and fatigue from the attributes; pChanged limits
+    // the work to what depends on that statistic (0: everything).
+    void CalcDerivedStats(Statistic* pChanged);                // 0x00527bc0
     bool IsNotKnockedDownOrOut();                              // 0x00527580
     int GetGoldHeld();                                         // 0x0052b450
     bool IsKnockedDown();                                      // 0x005275d0
