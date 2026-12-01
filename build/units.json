@@ -819,28 +819,12 @@
       ]
     },
     {
-      "source": "src/game/game_misc.cpp",
+      "source": "src/game/game.cpp",
       "module": "game",
       "functions": [
         {
           "address": "0x0041cd00",
           "name": "?ClearTarget@Game@@QAEXXZ"
-        },
-        {
-          "address": "0x004a9e40",
-          "name": "?GetCastSoundID@MagicEffect@@QAEPBDXZ"
-        },
-        {
-          "address": "0x004a9e60",
-          "name": "?GetBoltSoundID@MagicEffect@@QAEPBDXZ"
-        },
-        {
-          "address": "0x004a9e80",
-          "name": "?GetHitSoundID@MagicEffect@@QAEPBDXZ"
-        },
-        {
-          "address": "0x004a9ea0",
-          "name": "?GetAreaSoundID@MagicEffect@@QAEPBDXZ"
         }
       ]
     },
@@ -1091,6 +1075,22 @@
         {
           "address": "0x004a8e70",
           "name": "??1MagicEffect@@UAE@XZ"
+        },
+        {
+          "address": "0x004a9e40",
+          "name": "?GetCastSoundID@MagicEffect@@QAEPBDXZ"
+        },
+        {
+          "address": "0x004a9e60",
+          "name": "?GetBoltSoundID@MagicEffect@@QAEPBDXZ"
+        },
+        {
+          "address": "0x004a9e80",
+          "name": "?GetHitSoundID@MagicEffect@@QAEPBDXZ"
+        },
+        {
+          "address": "0x004a9ea0",
+          "name": "?GetAreaSoundID@MagicEffect@@QAEPBDXZ"
         }
       ]
     },

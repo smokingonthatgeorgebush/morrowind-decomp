@@ -45,4 +45,7 @@ MW_ASSERT_OFFSET(MagicEffect, m_pcCastEffect, 0xDC);
 MW_ASSERT_OFFSET(MagicEffect, m_iSchool, 0xEC);
 MW_ASSERT_SIZE(MagicEffect, 0x110);
 
+// The sounds an effect falls back on, per school: cast, bolt, hit, area.
+extern const char* g_apcMagicSchoolSounds[6][4];   // 0x0079259c
+
 #endif // GAME_MAGIC_EFFECT_H
