@@ -1,4 +1,4 @@
-// Inventory tiles, game settings, spell lists and equipment.
+// Inventory tiles, game settings and spell lists.
 #include <stdlib.h>
 #include <mw/common.h>
 
@@ -87,24 +87,3 @@ void SpellList::RemoveByObject(void* pSpell) {
         }
     }
 }
-
-class EquipmentStack {
-public:
-    void* m_pObject;     // +0x00
-    void* m_pItemData;   // +0x04
-};
-class Actor {
-public:
-    EquipmentStack* GetEquippedItemExact(void* pObject, void* pItemData);
-    char m_pad00[0x58];
-    StlList m_kEquipment;   // +0x58
-};
-
-EquipmentStack* Actor::GetEquippedItemExact(void* pObject, void* pItemData) {
-    for (ListNode* p = m_kEquipment.FUN_0047e710(); p; p = m_kEquipment.FUN_0047e720()) {
-        EquipmentStack* pStack = (EquipmentStack*)p->m_pData;
-        if (pStack->m_pObject == pObject && pStack->m_pItemData == pItemData) return pStack;
-    }
-    return 0;
-}
-

@@ -15,6 +15,36 @@
   },
   "units": [
     {
+      "source": "src/game/actor.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00496680",
+          "name": "?UnequipAllItems@Actor@@QAEXPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x00496d90",
+          "name": "?GetEquippedItemExact@Actor@@QAEPAUEquipmentStack@@PAVBaseObject@@PAVItemData@@@Z"
+        },
+        {
+          "address": "0x00496dd0",
+          "name": "?GetEquippedItem@Actor@@QAEPAUEquipmentStack@@PAVBaseObject@@@Z"
+        },
+        {
+          "address": "0x00496e00",
+          "name": "?GetEquippedClothingBySlot@Actor@@QAEPAUEquipmentStack@@H@Z"
+        },
+        {
+          "address": "0x00496e60",
+          "name": "?GetEquippedArmorBySlot@Actor@@QAEPAUEquipmentStack@@H@Z"
+        },
+        {
+          "address": "0x00496eb0",
+          "name": "?GetEquippedWeapon@Actor@@QAEPAUEquipmentStack@@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/actor_animation_controller.cpp",
       "module": "game",
       "functions": [
@@ -1407,16 +1437,6 @@
       ]
     },
     {
-      "source": "src/game/misc_objects22.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x00496680",
-          "name": "?UnequipAllItems@Actor@@QAEXH@Z"
-        }
-      ]
-    },
-    {
       "source": "src/game/misc_objects23.cpp",
       "module": "game",
       "functions": [
@@ -1455,10 +1475,6 @@
           "name": "?GetActiveBodyPartBaseNode@BodyPartManager@@QAEPAXHH@Z"
         },
         {
-          "address": "0x00496dd0",
-          "name": "?GetEquippedItem@Actor@@QAEPAVEquipmentStack@@PAX@Z"
-        },
-        {
           "address": "0x004b2c00",
           "name": "?GetDialogue@@YAPAXHH@Z"
         },
@@ -1472,10 +1488,6 @@
       "source": "src/game/misc_objects6.cpp",
       "module": "game",
       "functions": [
-        {
-          "address": "0x00496d90",
-          "name": "?GetEquippedItemExact@Actor@@QAEPAVEquipmentStack@@PAX0@Z"
-        },
         {
           "address": "0x004acb50",
           "name": "?ContainsObject@SpellList@@QAE_NPAX@Z"
@@ -1524,18 +1536,6 @@
       "source": "src/game/misc_objects8.cpp",
       "module": "game",
       "functions": [
-        {
-          "address": "0x00496e00",
-          "name": "?GetEquippedClothingBySlot@Actor@@QAEPAUEquipmentStack@@H@Z"
-        },
-        {
-          "address": "0x00496e60",
-          "name": "?GetEquippedArmorBySlot@Actor@@QAEPAUEquipmentStack@@H@Z"
-        },
-        {
-          "address": "0x00496eb0",
-          "name": "?GetEquippedWeapon@Actor@@QAEPAUEquipmentStack@@XZ"
-        },
         {
           "address": "0x004af3a0",
           "name": "?UnloadId@DialogueInfo@@QAEXXZ"

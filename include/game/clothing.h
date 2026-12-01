@@ -1,0 +1,27 @@
+// TES3::Clothing: a clothing record (MWSE layout).
+#ifndef GAME_CLOTHING_H
+#define GAME_CLOTHING_H
+
+#include <game/iterated_list.h>
+#include <game/object.h>
+#include <game/wearable_part.h>
+
+class Clothing : public PhysicalObject {
+public:
+    IteratedList m_kStolenList;          // +0x30
+    char* m_pcName;                      // +0x44
+    Script* m_pScript;                   // +0x48
+    char* m_pcModel;                     // +0x4C
+    char* m_pcIcon;                      // +0x50
+    WearablePart m_akParts[7];           // +0x54
+    signed char m_cSlot;                 // +0xA8: ClothingSlot
+    char m_padA9[3];
+    float m_fWeight;                     // +0xAC
+    unsigned short m_usValue;            // +0xB0
+    unsigned short m_usEnchantCapacity;  // +0xB2
+    Enchantment* m_pEnchantment;         // +0xB4
+};
+MW_ASSERT_OFFSET(Clothing, m_cSlot, 0xA8);
+MW_ASSERT_SIZE(Clothing, 0xB8);
+
+#endif // GAME_CLOTHING_H

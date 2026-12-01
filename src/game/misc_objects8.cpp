@@ -1,5 +1,4 @@
-// Inventory tiles, dialogue text, weapons
-// and leveled references.
+// Inventory tiles, dialogue text and leveled references.
 #include <stdlib.h>
 #include <mw/common.h>
 
@@ -126,61 +125,4 @@ void Reference::DeleteDynamicLightAttachment() {
         if (pData) delete pData;
         RemoveAttachment(p);
     }
-}
-
-struct EquipmentStack {
-    BaseObject* m_pObject;
-};
-class Clothing : public BaseObject {
-public:
-    char m_pad08[0xA8 - 8];
-    signed char m_cSlot;   // +0xA8
-};
-class Armor : public BaseObject {
-public:
-    char m_pad08[0xA8 - 8];
-    int m_iSlot;   // +0xA8
-};
-class ListNode {
-public:
-    char m_pad00[8];
-    EquipmentStack* m_pData;   // +0x08
-};
-class StlList {
-public:
-    ListNode* FUN_0047e710();   // first
-    ListNode* FUN_0047e720();   // next
-};
-class Actor {
-public:
-    EquipmentStack* GetEquippedWeapon();
-    EquipmentStack* GetEquippedArmorBySlot(int iSlot);
-    EquipmentStack* GetEquippedClothingBySlot(int iSlot);
-    char m_pad00[0x58];
-    StlList m_kEquipment;   // +0x58
-};
-
-EquipmentStack* Actor::GetEquippedWeapon() {
-    for (ListNode* p = m_kEquipment.FUN_0047e710(); p; p = m_kEquipment.FUN_0047e720()) {
-        EquipmentStack* pStack = p->m_pData;
-        unsigned int uiType = pStack->m_pObject->m_kType.FUN_004ee8b0();
-        if (uiType == 0x424F5250 /* PROB */ || uiType == 0x4B434F4C /* LOCK */ || uiType == 0x50414557 /* WEAP */) return pStack;
-    }
-    return 0;
-}
-
-EquipmentStack* Actor::GetEquippedArmorBySlot(int iSlot) {
-    for (ListNode* p = m_kEquipment.FUN_0047e710(); p; p = m_kEquipment.FUN_0047e720()) {
-        EquipmentStack* pStack = p->m_pData;
-        if (pStack->m_pObject->m_kType.FUN_004ee8b0() == 0x4F4D5241 /* ARMO */ && ((Armor*)pStack->m_pObject)->m_iSlot == iSlot) return pStack;
-    }
-    return 0;
-}
-
-EquipmentStack* Actor::GetEquippedClothingBySlot(int iSlot) {
-    for (ListNode* p = m_kEquipment.FUN_0047e710(); p; p = m_kEquipment.FUN_0047e720()) {
-        EquipmentStack* pStack = p->m_pData;
-        if (pStack->m_pObject->m_kType.FUN_004ee8b0() == 0x544F4C43 /* CLOT */ && ((Clothing*)pStack->m_pObject)->m_cSlot == iSlot) return pStack;
-    }
-    return 0;
 }

@@ -1,5 +1,4 @@
-// Body parts, references, the thread-safe string buffer, equipment and
-// dialogue lookup.
+// Body parts, references, the thread-safe string buffer and dialogue lookup.
 #include <windows.h>
 #include <stdlib.h>
 #include <mw/common.h>
@@ -109,36 +108,6 @@ char* ThreadSafeStringBuffer::Get() {
     DWORD dwId = pDH->m_dwLoadingThreadId;
     if (GetCurrentThreadId() != dwId) return m_acMain;
     return m_acLoading;
-}
-
-class EquipmentStack {
-public:
-    void* m_pObject;   // +0x00
-};
-class EquipmentNode {
-public:
-    char m_pad00[8];
-    EquipmentStack* m_pData;   // +0x08
-};
-class EquipmentList {
-public:
-    EquipmentNode* FUN_0047e710();   // first
-    EquipmentNode* FUN_0047e720();   // next
-};
-
-class Actor {
-public:
-    EquipmentStack* GetEquippedItem(void* pObject);
-    char m_pad00[0x58];
-    EquipmentList m_kEquipment;   // +0x58
-};
-
-EquipmentStack* Actor::GetEquippedItem(void* pObject) {
-    for (EquipmentNode* p = m_kEquipment.FUN_0047e710(); p; p = m_kEquipment.FUN_0047e720()) {
-        EquipmentStack* pStack = p->m_pData;
-        if (pStack->m_pObject == pObject) return pStack;
-    }
-    return 0;
 }
 
 struct DialogueEntry {

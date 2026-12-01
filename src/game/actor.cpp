@@ -1,0 +1,60 @@
+// TES3::Actor: finding and removing equipped items.
+#include <game/actor.h>
+#include <game/armor.h>
+#include <game/clothing.h>
+
+void Actor::UnequipAllItems(MobileActor* pMobile) {
+    if (pMobile) {
+        while (m_kEquipment.m_uiCount) {
+            EquipmentStack* pStack = (EquipmentStack*)m_kEquipment.GetFirst()->m_pData;
+            UnequipItem(pStack->m_pObject, true, pMobile, true, pStack->m_pItemData);
+        }
+    } else {
+        while (m_kEquipment.m_uiCount) {
+            EquipmentStack* pStack = (EquipmentStack*)m_kEquipment.GetFirst()->m_pData;
+            m_kEquipment.RemoveData(pStack);
+            delete pStack;
+        }
+    }
+}
+
+EquipmentStack* Actor::GetEquippedItemExact(BaseObject* pObject, ItemData* pItemData) {
+    for (IteratedList::Node* p = m_kEquipment.GetFirst(); p; p = m_kEquipment.GetNext()) {
+        EquipmentStack* pStack = (EquipmentStack*)p->m_pData;
+        if (pStack->m_pObject == pObject && pStack->m_pItemData == pItemData) return pStack;
+    }
+    return 0;
+}
+
+EquipmentStack* Actor::GetEquippedItem(BaseObject* pObject) {
+    for (IteratedList::Node* p = m_kEquipment.GetFirst(); p; p = m_kEquipment.GetNext()) {
+        EquipmentStack* pStack = (EquipmentStack*)p->m_pData;
+        if (pStack->m_pObject == pObject) return pStack;
+    }
+    return 0;
+}
+
+EquipmentStack* Actor::GetEquippedClothingBySlot(int iSlot) {
+    for (IteratedList::Node* p = m_kEquipment.GetFirst(); p; p = m_kEquipment.GetNext()) {
+        EquipmentStack* pStack = (EquipmentStack*)p->m_pData;
+        if (pStack->m_pObject->m_kObjectType.Get() == 0x544F4C43 /* CLOT */ && ((Clothing*)pStack->m_pObject)->m_cSlot == iSlot) return pStack;
+    }
+    return 0;
+}
+
+EquipmentStack* Actor::GetEquippedArmorBySlot(int iSlot) {
+    for (IteratedList::Node* p = m_kEquipment.GetFirst(); p; p = m_kEquipment.GetNext()) {
+        EquipmentStack* pStack = (EquipmentStack*)p->m_pData;
+        if (pStack->m_pObject->m_kObjectType.Get() == 0x4F4D5241 /* ARMO */ && ((Armor*)pStack->m_pObject)->m_iSlot == iSlot) return pStack;
+    }
+    return 0;
+}
+
+EquipmentStack* Actor::GetEquippedWeapon() {
+    for (IteratedList::Node* p = m_kEquipment.GetFirst(); p; p = m_kEquipment.GetNext()) {
+        EquipmentStack* pStack = (EquipmentStack*)p->m_pData;
+        unsigned int uiType = pStack->m_pObject->m_kObjectType.Get();
+        if (uiType == 0x424F5250 /* PROB */ || uiType == 0x4B434F4C /* LOCK */ || uiType == 0x50414557 /* WEAP */) return pStack;
+    }
+    return 0;
+}

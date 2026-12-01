@@ -12,6 +12,10 @@ class ItemData;
 
 // An item and its instance data, as equipped or held in an inventory.
 struct EquipmentStack {
+    ~EquipmentStack() {
+        m_pObject = 0;
+        m_pItemData = 0;
+    }
     BaseObject* m_pObject;    // +0x00
     ItemData* m_pItemData;    // +0x04
 };
@@ -46,9 +50,19 @@ public:
 };
 MW_ASSERT_SIZE(Inventory, 0x1C);
 
+class MobileActor;
+
 class Actor : public PhysicalObject {
 public:
-    EquipmentStack* GetEquippedClothingBySlot(int iSlot);   // 0x00496e00
+    // Without a mobile the stacks are simply dropped.
+    void UnequipAllItems(MobileActor* pMobile);                          // 0x00496680
+    EquipmentStack* UnequipItem(BaseObject* pObject, bool bDeleteStack, MobileActor* pMobile,
+                                bool bUpdateGUI, ItemData* pItemData);   // 0x00496710
+    EquipmentStack* GetEquippedItemExact(BaseObject* pObject, ItemData* pItemData);   // 0x00496d90
+    EquipmentStack* GetEquippedItem(BaseObject* pObject);                // 0x00496dd0
+    EquipmentStack* GetEquippedClothingBySlot(int iSlot);                // 0x00496e00
+    EquipmentStack* GetEquippedArmorBySlot(int iSlot);                   // 0x00496e60
+    EquipmentStack* GetEquippedWeapon();                                 // 0x00496eb0: also probes and lockpicks
 
     void* m_pAnimationController;   // +0x30
     unsigned int m_uiActorFlags;    // +0x34
