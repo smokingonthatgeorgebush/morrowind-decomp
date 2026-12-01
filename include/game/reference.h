@@ -2,10 +2,10 @@
 #ifndef GAME_REFERENCE_H
 #define GAME_REFERENCE_H
 
+#include <ni/NiPoint3.h>
 #include <game/object.h>
 
 class ItemData;
-class NiPoint3;
 class MobileObject;
 class NiLight;
 class ReferenceList;
@@ -58,10 +58,21 @@ struct TravelDestinationAttachment : public Attachment {
 // A new-orientation attachment: a position and orientation kept for the
 // reference.
 struct NewOrientationAttachment {
+    // Starts from the reference's own position and orientation.
+    NewOrientationAttachment(const float* pfPosition, const float* pfOrientation) {
+        m_iType = ATTACHMENT_NEW_ORIENTATION;
+        m_pNext = 0;
+        m_kPosition.x = pfPosition[0];
+        m_kPosition.y = pfPosition[1];
+        m_kPosition.z = pfPosition[2];
+        m_kOrientation.x = pfOrientation[0];
+        m_kOrientation.y = pfOrientation[1];
+        m_kOrientation.z = pfOrientation[2];
+    }
     int m_iType;             // +0x00
     Attachment* m_pNext;     // +0x04
-    float m_afPosition[3];   // +0x08
-    float m_afOrientation[3];   // +0x14
+    NiPoint3 m_kPosition;    // +0x08
+    NiPoint3 m_kOrientation; // +0x14
 };
 
 struct ActionAttachment {
@@ -101,6 +112,11 @@ public:
     unsigned int GetActionFlags();                  // 0x004e54f0: 1 without an action attachment
     void SetActionFlags(unsigned int uiFlags);      // 0x004e5560
     NiPoint3* GetPositionFromAttachment();          // 0x004e58d0: 0 without a new-orientation attachment
+    NewOrientationAttachment* GetOrAddNewOrientationAttachment();   // 0x004e5850
+    NiPoint3* GetOrCreateOrientationFromAttachment();   // 0x004e5970 (MWSE name)
+    // Copies of the new-orientation attachment's values, adding it if missing.
+    NiPoint3& GetAttachedOrientation(NiPoint3& kOut);   // 0x004e58f0
+    NiPoint3& GetAttachedPosition(NiPoint3& kOut);      // 0x004e5930
     const char* GetBaseObjectID();                  // 0x004e5a70: "" without a base object
     ScriptVariables* GetScriptVariables();   // 0x004e7020
     ItemData* GetAttachedItemData();         // 0x004e5460: the variables attachment's data

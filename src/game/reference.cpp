@@ -6,6 +6,7 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 #include <ni/NiNode.h>
+#include <ni/NiPoint3.h>
 
 ItemData::ItemData() {
     m_iCount = 1;
@@ -182,8 +183,34 @@ MobileObject* Reference::GetAttachedMobileObject() {
 
 NiPoint3* Reference::GetPositionFromAttachment() {
     NewOrientationAttachment* p = (NewOrientationAttachment*)GetAttachment(ATTACHMENT_NEW_ORIENTATION);
-    if (p) return (NiPoint3*)p->m_afPosition;
+    if (p) return &p->m_kPosition;
     return 0;
+}
+
+NewOrientationAttachment* Reference::GetOrAddNewOrientationAttachment() {
+    NewOrientationAttachment* p = (NewOrientationAttachment*)GetAttachment(ATTACHMENT_NEW_ORIENTATION);
+    if (p) return p;
+    p = new NewOrientationAttachment(m_afPosition, m_afOrientation);
+    AppendAttachment((Attachment*)p);
+    return p;
+}
+
+NiPoint3* Reference::GetOrCreateOrientationFromAttachment() {
+    NewOrientationAttachment* p = (NewOrientationAttachment*)GetAttachment(ATTACHMENT_NEW_ORIENTATION);
+    if (!p) p = GetOrAddNewOrientationAttachment();
+    return &p->m_kOrientation;
+}
+
+NiPoint3& Reference::GetAttachedOrientation(NiPoint3& kOut) {
+    NewOrientationAttachment* p = (NewOrientationAttachment*)GetAttachment(ATTACHMENT_NEW_ORIENTATION);
+    if (!p) p = GetOrAddNewOrientationAttachment();
+    return kOut = p->m_kOrientation;
+}
+
+NiPoint3& Reference::GetAttachedPosition(NiPoint3& kOut) {
+    NewOrientationAttachment* p = (NewOrientationAttachment*)GetAttachment(ATTACHMENT_NEW_ORIENTATION);
+    if (!p) p = GetOrAddNewOrientationAttachment();
+    return kOut = p->m_kPosition;
 }
 
 const char* Reference::GetBaseObjectID() {

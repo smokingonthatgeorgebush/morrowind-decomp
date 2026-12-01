@@ -2312,8 +2312,24 @@
           "name": "?GetAttachedMobileObject@Reference@@QAEPAVMobileObject@@XZ"
         },
         {
+          "address": "0x004e5850",
+          "name": "?GetOrAddNewOrientationAttachment@Reference@@QAEPAUNewOrientationAttachment@@XZ"
+        },
+        {
           "address": "0x004e58d0",
           "name": "?GetPositionFromAttachment@Reference@@QAEPAVNiPoint3@@XZ"
+        },
+        {
+          "address": "0x004e58f0",
+          "name": "?GetAttachedOrientation@Reference@@QAEAAVNiPoint3@@AAV2@@Z"
+        },
+        {
+          "address": "0x004e5930",
+          "name": "?GetAttachedPosition@Reference@@QAEAAVNiPoint3@@AAV2@@Z"
+        },
+        {
+          "address": "0x004e5970",
+          "name": "?GetOrCreateOrientationFromAttachment@Reference@@QAEPAVNiPoint3@@XZ"
         },
         {
           "address": "0x004e5a70",
