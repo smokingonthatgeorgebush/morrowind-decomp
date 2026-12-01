@@ -33,7 +33,7 @@ The Steam copy's entry point is inside `.bind`, and its PE timestamp is scramble
 * Release code is aligned to 16 bytes and padded with `0x90`. That makes function starts easy to find (`tools/scan_functions.py`).
 * There is **no relocation table**, so every absolute address in the code is matched by name (`build/symbols.json`) or by content (literals).
 * The import thunks and CRT stubs near `0x00727560` are packed without alignment.
-* Function index: 29,786 functions, 3,210,244 bytes. The heuristic scan and a full Ghidra 12.2 analysis agree on every start after merging (`scan_functions.py --ghidra`: 134 starts added, 10 jump/lookup tables folded back into their functions). About 92% of starts are confirmed by a direct call or a stored pointer, and all 725 game functions named by MWSE are starts in the index.
+* Function index: 31,097 functions, 3,210,244 bytes (29,786 at first; 1,311 more came from splitting merged starts, where a pushed address right after a `ret`/`jmp` starts a function). The heuristic scan and a full Ghidra 12.2 analysis agree on every start after merging (`scan_functions.py --ghidra`: 134 starts added, 10 jump/lookup tables folded back into their functions). About 92% of starts are confirmed by a direct call or a stored pointer, and all 725 game functions named by MWSE are starts in the index.
 
 ## Libraries linked in
 

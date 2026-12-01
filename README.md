@@ -15,10 +15,10 @@ Early days, but moving fast. The compiler and flags are confirmed, the tooling i
 | | |
 |---|---|
 | Target | `Morrowind.exe` 1.6.1820 (GOTY), x86, linked with Visual C++ 6.0 |
-| Functions found | 29,786 (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE) |
+| Functions found | 31,097 (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE) |
 | Code in scope | 3,210,244 bytes |
-| Source files found | 962 so far: each one ends with a reconstructible block of static initialisers (`src/tu/`) |
-| Matched | **14,948 functions, 339,778 bytes (10.6%)** in 962 source files: the `Statistic` class plus every file's NetImmerse/`<iostream>` static initialisers |
+| Source files found | 1,171 so far: each one ends with a reconstructible block of static initialisers (`src/tu/`) |
+| Matched | **17,818 functions, 420,954 bytes (13.1%)** in 1,265 source files: every file's static initialisers (NetImmerse loaders and RTTI, `<iostream>` objects, UI IDs), plus 519 decompiled game functions (41,492 bytes) in `src/game/`, up to the 5,492-byte `UI_GetPaletteColour` |
 
 ## Quick start
 
