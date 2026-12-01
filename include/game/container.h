@@ -6,6 +6,7 @@
 
 class Container : public Actor {
 public:
+    Container();                 // 0x004a3be0
     virtual ~Container();        // 0x004a3ca0
 
     char* m_pcName;              // +0x6C

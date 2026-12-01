@@ -57,6 +57,7 @@ class MobileActor;
 
 class Actor : public SceneObject {
 public:
+    Actor();                                                             // 0x00494b50
     virtual ~Actor();                                                    // 0x00494be0
     // Without a mobile the stacks are simply dropped.
     void UnequipAllItems(MobileActor* pMobile);                          // 0x00496680
