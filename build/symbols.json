@@ -60,6 +60,7 @@
     "?GetHead@StlList@@QAEPAUNode@1@XZ": "0x004f1ab0",
     "??1ScriptVariables@@QAE@XZ": "0x004fd380",
     "?SetVelocity@NiAVObject@@QAEXABVNiPoint3@@@Z": "0x0050e040",
+    "?LoadBuffer@Sound@@QAEX_N@Z": "0x005107e0",
     "?CreateRipple@WaterController@@QAEXMMMM_N@Z": "0x0051c1e0",
     "?GetSpellList@MobileActor@@QAEPAVSpellList@@XZ": "0x0052b3d0",
     "?GetMobilePlayer@MobManager@@QAEPAVMobilePlayer@@XZ": "0x00563cc0",

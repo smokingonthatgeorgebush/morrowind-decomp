@@ -2334,6 +2334,10 @@
           "name": "?Release@Sound@@QAEXH@Z"
         },
         {
+          "address": "0x00510a40",
+          "name": "?Play@Sound@@QAE_NHEM_N@Z"
+        },
+        {
           "address": "0x00510b80",
           "name": "?IsPlaying@Sound@@QAE_NXZ"
         },

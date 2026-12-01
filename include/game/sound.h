@@ -11,7 +11,11 @@ class Sound : public BaseObject {
 public:
     Sound();                                     // 0x00510490
     virtual ~Sound();                            // 0x00510500
+    void LoadBuffer(bool bIs3D);                 // 0x005107e0
     void Release(int iUnused);                   // 0x005109f0
+    // Volume 0xFD means the AudioController's default. A buffer made for 3D
+    // that is played as 2D is placed on the player.
+    bool Play(int iPlaybackFlags, unsigned char ucVolume, float fPitch, bool bIsNot3D);   // 0x00510a40
     bool IsPlaying();                            // 0x00510b80
     bool IsLooping();                            // 0x00510ba0
     void Stop();                                 // 0x00510bc0

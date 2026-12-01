@@ -1,6 +1,8 @@
 // TES3::Sound: construction and control of the sound's buffer through the
 // AudioController.
 #include <game/audio_controller.h>
+#include <game/mobile.h>
+#include <game/reference.h>
 #include <game/sound.h>
 
 Sound::Sound() {
@@ -25,6 +27,27 @@ void Sound::Release(int) {
         g_pWorldController->m_pAudioController->ReleaseSoundBuffer(m_pSoundBuffer);
         m_pSoundBuffer = 0;
     }
+}
+
+bool Sound::Play(int iPlaybackFlags, unsigned char ucVolume, float fPitch, bool bIsNot3D) {
+    if (!m_pSoundBuffer) {
+        LoadBuffer(!bIsNot3D);
+    } else if (bIsNot3D && (m_pSoundBuffer->m_dwFlags & DSBCAPS_CTRL3D)) {
+        g_pWorldController->m_pAudioController->SetSoundBufferPosition(m_pSoundBuffer, *(NiPoint3*)g_pWorldController->GetMobilePlayer()->m_pReference->m_afPosition);
+        g_pWorldController->m_pAudioController->SetSoundBufferVelocity(m_pSoundBuffer, NiPoint3::ZERO);
+    }
+    if (m_pSoundBuffer) {
+        if (ucVolume == 0xFD) ucVolume = g_pWorldController->m_pAudioController->m_ucUnknown290;
+        if (m_ucMaxDistance == 0xFF && m_ucMinDistance == 0xFF) m_pSoundBuffer->m_lVolumeOffset = 0;
+        unsigned char ucScaled = (unsigned char)((m_ucVolume * (1.0f / 255.0f)) * ucVolume);
+        g_pWorldController->m_pAudioController->SetSoundBufferCurrentPosition(m_pSoundBuffer, 0.01f);
+        g_pWorldController->m_pAudioController->SetSoundBufferVolume(m_pSoundBuffer, ucScaled);
+        g_pWorldController->m_pAudioController->SetSoundBufferFrequencyScale(m_pSoundBuffer, fPitch);
+        g_pWorldController->m_pAudioController->CommitDeferredSettings();
+        g_pWorldController->m_pAudioController->PlaySoundBuffer(m_pSoundBuffer, iPlaybackFlags);
+        return true;
+    }
+    return false;
 }
 
 bool Sound::IsPlaying() {
