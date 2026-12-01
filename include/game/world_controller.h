@@ -28,10 +28,13 @@ class NiNode;
 
 // Game setting (GMST) indices used by the decompiled code.
 enum GameSettingID {
+    GMST_fEncumberedMoveEffect = 0x3BD,
     GMST_fBaseRunMultiplier = 0x3BE,
     GMST_fAthleticsRunBonus = 0x3BF,
     GMST_fSwimRunBase = 0x3C8,
     GMST_fSwimRunAthleticsMult = 0x3CA,
+    GMST_fMinFlySpeed = 0x3CF,
+    GMST_fMaxFlySpeed = 0x3D0,
     GMST_fFatigueBase = 0x3EE,
     GMST_fFatigueMult = 0x3EF,
     GMST_fFatigueJumpBase = 0x3FB,

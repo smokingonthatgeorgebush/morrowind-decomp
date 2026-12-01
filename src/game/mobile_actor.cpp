@@ -60,6 +60,21 @@ float MobileActor::CalculateSwimSpeed() {
     return (g_pWorldController->GetFloatGameSetting(GMST_fSwimRunBase) + fBonus) * fSpeed;
 }
 
+// Levitation adds to speed; the result is scaled between the fly speed
+// settings and slowed by encumbrance, never below zero.
+float MobileActor::CalculateFlySpeed() {
+    float fSpeed = m_akAttributes[4].GetCurrent() * 0.01f;   // speed
+    int iLevitate = m_aiEffectAttributes[EFFECT_ATTRIBUTE_LEVITATE];
+    if (iLevitate > 0) fSpeed += iLevitate * 0.01f;
+    float fFly = g_pWorldController->GetFloatGameSetting(GMST_fMinFlySpeed);
+    float fMax = g_pWorldController->GetFloatGameSetting(GMST_fMaxFlySpeed);
+    fFly = (fMax - g_pWorldController->GetFloatGameSetting(GMST_fMinFlySpeed)) * fSpeed + fFly;
+    float fEncumbrance = m_kEncumbrance.GetNormalized();
+    float fResult = (1.0f - g_pWorldController->GetFloatGameSetting(GMST_fEncumberedMoveEffect) * fEncumbrance) * fFly;
+    if (fResult < 0.0f) fResult = 0.0f;
+    return fResult;
+}
+
 bool MobileActor::IsKnockedDown() {
     if (m_kActionData.m_ucAnimStateAttack == 14) return true;
     if (m_kActionData.m_ucAnimStateAttack == 1 && m_kActionData.m_ucAnimGroupCurrentAction == 0x22) return true;

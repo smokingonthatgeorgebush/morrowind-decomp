@@ -263,6 +263,7 @@ public:
     float GetBootsWeight();                                    // 0x00526f30
     float CalculateRunSpeed();                                 // 0x00527050
     float CalculateSwimSpeed();                                // 0x005270b0
+    float CalculateFlySpeed();                                 // 0x005271f0
     bool IsNotKnockedDownOrOut();                              // 0x00527580
     int GetGoldHeld();                                         // 0x0052b450
     bool IsKnockedDown();                                      // 0x005275d0
