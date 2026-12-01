@@ -1,21 +1,13 @@
-// Actor animation: the per-reference animation data and the controllers that
-// drive it (MWSE layouts; MWSE's offsets for AnimationData's timings are
-// inconsistent, the ones here are the ones the code uses).
+// Actor animation: the controllers that drive an actor's AnimationData
+// (MWSE layouts).
 #ifndef GAME_ACTOR_ANIMATION_CONTROLLER_H
 #define GAME_ACTOR_ANIMATION_CONTROLLER_H
 
 #include <mw/common.h>
+#include <game/animation_data.h>
 
 class MobileActor;
 class NiMaterialProperty;
-
-struct AnimationData {
-    char m_pad00[0x38];
-    signed char m_acCurrentAnimGroup[3];   // +0x38: lower body, upper body, shield arm
-    char m_pad3B[0x58 - 0x3B];
-    float m_afTiming[3];                   // +0x58
-};
-MW_ASSERT_OFFSET(AnimationData, m_afTiming, 0x58);
 
 class ActorAnimationController {
 public:

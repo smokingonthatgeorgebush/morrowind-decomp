@@ -129,6 +129,16 @@
       ]
     },
     {
+      "source": "src/game/animation_data.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0046b7a0",
+          "name": "??0AnimationData@@QAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/apparatus.cpp",
       "module": "game",
       "functions": [
