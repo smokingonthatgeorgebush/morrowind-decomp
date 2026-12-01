@@ -7,7 +7,7 @@ Fader::Fader(int iUnknown1, int iUnknown2) {
 }
 
 Fader::~Fader() {
-    FUN_0040a0b0();
+    Destroy();
 }
 
 void Fader::Activate() {

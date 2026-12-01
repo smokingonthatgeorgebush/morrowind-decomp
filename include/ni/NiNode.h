@@ -6,6 +6,8 @@
 
 class NiNode : public NiAVObject {
 public:
+    virtual void AttachChild(NiAVObject* pChild, bool bFirstAvailable);   // 0x94
+    virtual NiPointer<NiAVObject> DetachChild(NiAVObject* pChild);        // 0x98
     static NiObject* CreateObject();
     static const NiRTTI m_RTTI;
 };

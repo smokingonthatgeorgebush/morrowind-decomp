@@ -3,6 +3,7 @@
 #define GAME_WORLD_CONTROLLER_H
 
 #include <mw/common.h>
+#include <ni/NiRefObject.h>
 
 class AudioController;
 class InputController;
@@ -19,6 +20,9 @@ class InventoryData;
 class MenuController;
 class Cell;
 class Fader;
+class NiCamera;
+class NiNode;
+class NiRenderer;
 class SplashController;
 class GlobalVariable;
 class Sound;
@@ -62,6 +66,25 @@ MW_ASSERT_SIZE(RechargingItem, 0x0C);
 
 // Days in the year before each month starts.
 extern short g_asCumulativeMonthDays[];   // 0x00775e56
+
+// A camera and the scene it renders (MWSE WorldControllerRenderCamera).
+struct WorldControllerRenderCamera {
+    struct CameraData {
+        NiPointer<NiCamera> m_spCamera;      // +0x00
+        NiPointer<NiNode> m_spUnknown04;     // +0x04
+        float m_fFOVDegrees;                 // +0x08
+        float m_fNearPlaneDistance;          // +0x0C
+        float m_fFarPlaneDistance;           // +0x10
+        unsigned int m_uiViewportWidth;      // +0x14
+        unsigned int m_uiViewportHeight;     // +0x18
+    };
+    void* m_pVTable;                         // +0x00
+    NiPointer<NiRenderer> m_spRenderer;      // +0x04
+    NiPointer<NiNode> m_spRoot;              // +0x08
+    NiPointer<NiNode> m_spCameraRoot;        // +0x0C
+    CameraData m_kCameraData;                // +0x10
+};
+MW_ASSERT_SIZE(WorldControllerRenderCamera, 0x2C);
 
 class WorldController {
 public:
@@ -149,7 +172,13 @@ public:
     float m_fHorzSensitivity;                // +0x0EC
     int m_iShaderWaterReflectUpdate;         // +0x0F0
     NiNode* m_pNodeCursor;                   // +0x0F4
-    char m_aCameras[0x2DC - 0xF8];           // +0x0F8: render cameras and targets
+    WorldControllerRenderCamera m_kSplashscreenCamera;   // +0x0F8
+    WorldControllerRenderCamera m_kWorldCamera;          // +0x124
+    WorldControllerRenderCamera m_kArmCamera;            // +0x150
+    WorldControllerRenderCamera m_kMenuCamera;           // +0x17C
+    char m_aCharacterRenderTarget[0x84];                 // +0x1A8: a render target, not declared yet
+    char m_aMapRenderTarget[0x84];                       // +0x22C: a render target, not declared yet
+    WorldControllerRenderCamera m_kShadowCamera;         // +0x2B0
     void* m_pShadowManager;                  // +0x2DC
     void* m_pMapController;                  // +0x2E0
     MenuController* m_pMenuController;       // +0x2E4
@@ -189,6 +218,8 @@ public:
 MW_ASSERT_OFFSET(WorldController, m_fDeltaTime, 0x2C);
 MW_ASSERT_OFFSET(WorldController, m_pInputController, 0x4C);
 MW_ASSERT_OFFSET(WorldController, m_pMagicInstanceController, 0x70);
+MW_ASSERT_OFFSET(WorldController, m_kMenuCamera, 0x17C);
+MW_ASSERT_OFFSET(WorldController, m_pShadowManager, 0x2DC);
 MW_ASSERT_OFFSET(WorldController, m_pGvarGameHour, 0xA8);
 MW_ASSERT_OFFSET(WorldController, m_bFlagMenuMode, 0xD6);
 MW_ASSERT_OFFSET(WorldController, m_pMenuController, 0x2E4);

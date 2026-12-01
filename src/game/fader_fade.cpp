@@ -1,7 +1,8 @@
-// Fader::FadeTo and UpdateMaterialProperty, apart from fader.cpp:
-// UpdateForFrame calls them rather than inlining them.
+// Fader::FadeTo, UpdateMaterialProperty and Destroy, apart from fader.cpp:
+// UpdateForFrame and the destructor call them rather than inlining them.
 #include <math.h>
 #include <game/fader.h>
+#include <game/world_controller.h>
 #include <ni/NiMaterialProperty.h>
 
 // Fades from the current alpha (or, outside queue mode, from the opposite
@@ -53,4 +54,31 @@ void Fader::UpdateMaterialProperty(float fAlpha) {
     m_spNode->Update(0.0f, false, true);
     m_spNode->UpdateProperties();
     m_spNode->UpdateEffects();
+}
+
+// Hides the quad, takes it out of the menu camera's scene and frees any
+// queued fades.
+void Fader::Destroy() {
+    // Deactivate(), inlined (it lives in fader.cpp).
+    if (m_bActive) {
+        m_spNode->SetAppCulled(true);
+        UpdateMaterialProperty(0.0f);
+        m_bActive = false;
+    }
+    if (m_spNode) {
+        g_pWorldController->m_kMenuCamera.m_spCameraRoot->DetachChild(m_spNode);
+    }
+    m_spNode = 0;
+    m_spGeometry = 0;
+    m_fCurrentAlpha = 0.0f;
+    if (m_pQueueHead) {
+        FaderNode* pNode = m_pQueueHead;
+        do {
+            FaderNode* pNext = pNode->m_pNext;
+            if (pNode) delete pNode;
+            pNode = pNext;
+        } while (pNode);
+        m_pQueueHead = 0;
+        m_pQueueTail = 0;
+    }
 }
