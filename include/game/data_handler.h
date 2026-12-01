@@ -141,6 +141,8 @@ struct ExteriorCellData {
 
 struct SoundBuffer;
 
+extern bool g_bSoundsUnderwater;   // 0x007c9c9c: SetSoundsUnderwater's state
+
 // A sound playing on a reference (MWSE SoundEvent; only the start declared).
 struct SoundEvent {
     Reference* m_pReference;   // +0x00
@@ -157,6 +159,9 @@ public:
     // Stops and removes a reference's sound events: light sounds and sounds
     // matching pSound (any when 0), and every temporary sound.
     void RemoveSound(Sound* pSound, Reference* pReference);   // 0x0048c0d0
+    // Lowers the frequency of playing sounds (voices excepted) while the
+    // player is underwater, and restores it.
+    void SetSoundsUnderwater(bool bUnderwater);               // 0x0048cdb0
     void AddSound(Sound* pSound, Reference* pReference, int iPlaybackFlags, unsigned char ucVolume, float fPitch, bool bIsVoiceover, int iUnknown);   // 0x0048bd40
     int KillSounds(int iLevel);              // stops sounds to free channels; 1 = least important
     GameSetting* GetGameSetting(int iID);    // 0x00488810: 0 before the data is loaded

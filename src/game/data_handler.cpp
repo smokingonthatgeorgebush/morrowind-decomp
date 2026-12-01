@@ -1,4 +1,5 @@
 // TES3::DataHandler: temporary sounds, debug displays and load progress.
+#include <string.h>
 #include <game/cell.h>
 #include <game/data_handler.h>
 #include <game/world_controller.h>
@@ -126,6 +127,53 @@ void DataHandler::RemoveSound(Sound* pSound, Reference* pReference) {
             m_pTempSoundEvents->RemoveData(pEvent);
             g_pWorldController->m_pAudioController->ReleaseSoundBuffer(pEvent->m_pSoundBuffer);
             delete pEvent;
+        }
+    }
+    m_pCriticalSectionAudioEvents->Leave();
+}
+
+
+void DataHandler::SetSoundsUnderwater(bool bUnderwater) {
+    if (!g_pWorldController->m_pAudioController->GetUnknown018()) return;
+    if (!g_bSoundsUnderwater && !bUnderwater) return;
+    g_bSoundsUnderwater = bUnderwater;
+    float fScale;
+    float fVoiceBonus;
+    float fFrequency;
+    if (bUnderwater) {
+        fScale = 0.7f;
+        fVoiceBonus = 0.3f;
+    } else {
+        fScale = 1.0f;
+        fVoiceBonus = 0.0f;
+    }
+    m_pCriticalSectionAudioEvents->Enter("TES::SetSoundsUnderwater");
+    IteratedList::Node* p;
+    for (p = m_pSoundEvents->GetFirst(); p; p = m_pSoundEvents->GetNext()) {
+        SoundEvent* pEvent = (SoundEvent*)p->m_pData;
+        if (pEvent->m_pSound->m_pSoundBuffer) {
+            const char* pcFile = pEvent->m_pSound->m_szFilename;
+            if (strstr(pcFile, "\\vo\\") || strstr(pcFile, "\\VO\\") || strstr(pcFile, "\\Vo\\") || strstr(pcFile, "\\vO\\")) {
+                fFrequency = fVoiceBonus + fScale;
+            } else {
+                fFrequency = fScale;
+            }
+            g_pWorldController->m_pAudioController->SetSoundBufferFrequencyScale(pEvent->m_pSound->m_pSoundBuffer, fFrequency);
+        }
+    }
+    for (p = m_pTempSoundEvents->GetFirst(); p; p = m_pTempSoundEvents->GetNext()) {
+        SoundEvent* pEvent = (SoundEvent*)p->m_pData;
+        fFrequency = fScale;
+        if (pEvent->m_pSoundBuffer) {
+            if (pEvent->m_pSound) {
+                const char* pcFile = pEvent->m_pSound->m_szFilename;
+                if (strstr(pcFile, "\\vo\\") || strstr(pcFile, "\\VO\\") || strstr(pcFile, "\\Vo\\") || strstr(pcFile, "\\vO\\")) {
+                    fFrequency = fVoiceBonus + fScale;
+                }
+            } else {
+                fFrequency = 1.0f;
+            }
+            g_pWorldController->m_pAudioController->SetSoundBufferFrequencyScale(pEvent->m_pSoundBuffer, fFrequency);
         }
     }
     m_pCriticalSectionAudioEvents->Leave();

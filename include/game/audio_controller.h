@@ -82,6 +82,7 @@ public:
     AudioController(HWND hWnd);
     void Shutdown();
     bool IsDirectSoundAvailable();
+    unsigned char GetUnknown018();               // 0x00403c70
     void ReleaseSoundBuffer(SoundBuffer* pBuffer);
     float GetMusicVolume();
     SoundBuffer* DuplicateSoundBuffer(SoundBuffer* pSource);

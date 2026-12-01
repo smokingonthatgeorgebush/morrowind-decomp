@@ -849,6 +849,10 @@
           "name": "?RemoveSound@DataHandler@@QAEXPAVSound@@PAVReference@@@Z"
         },
         {
+          "address": "0x0048cdb0",
+          "name": "?SetSoundsUnderwater@DataHandler@@QAEX_N@Z"
+        },
+        {
           "address": "0x0048dcc0",
           "name": "?SetActorCollisionBoxesDisplay@DataHandler@@QAEX_N0@Z"
         },
