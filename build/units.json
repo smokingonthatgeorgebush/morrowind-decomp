@@ -789,6 +789,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004a3be0",
+          "name": "??0Container@@QAE@XZ"
+        },
+        {
           "address": "0x004a3c80",
           "name": "??_GContainer@@UAEPAXI@Z"
         },
@@ -2327,6 +2331,18 @@
       "source": "src/game/spell.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x004a9fd0",
+          "name": "??0Spell@@QAE@XZ"
+        },
+        {
+          "address": "0x004aa0c0",
+          "name": "??_GSpell@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004aa0e0",
+          "name": "??1Spell@@UAE@XZ"
+        },
         {
           "address": "0x004aa910",
           "name": "?GetLeastProficientSchool@Spell@@QAEHPAVMobileActor@@@Z"

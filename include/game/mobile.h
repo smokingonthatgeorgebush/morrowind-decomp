@@ -470,7 +470,9 @@ MW_ASSERT_OFFSET(MobileProjectile, m_fAnimTime, 0xA8);
 // A spell's projectile; it hands its hits to the cast's MagicSourceInstance.
 class MobileSpellProjectile : public MobileProjectile {
 public:
+    virtual bool OnObjectCollision(int iCollision, bool b);    // 0x84 (overrides): 0x00574eb0
     virtual bool OnTerrainCollision(int iCollision);           // 0x88 (overrides): 0x00574e40
+    virtual bool OnWaterCollision(int iCollision);             // 0x8C (overrides): 0x00574da0
     virtual void SetMagicInstanceSerial(unsigned int uiSerial);   // 0xA4
     virtual void SetRotationSpeed(float fSpeed);               // 0xA8
     virtual void LaunchProjectile();                           // 0xAC
