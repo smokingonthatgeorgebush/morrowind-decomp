@@ -1,0 +1,29 @@
+// TES3::Light: a light record (MWSE layout).
+#ifndef GAME_LIGHT_H
+#define GAME_LIGHT_H
+
+#include <game/iterated_list.h>
+#include <game/object.h>
+
+class Light : public SceneObject {
+public:
+    Light();                           // 0x004d1ba0
+    virtual ~Light();                  // 0x004d1c90
+
+    IteratedList m_kStolenList;        // +0x34
+    char* m_pcName;                    // +0x48
+    Script* m_pScript;                 // +0x4C: the script's id until resolved
+    char* m_pcModel;                   // +0x50
+    char* m_pcIcon;                    // +0x54
+    float m_fWeight;                   // +0x58
+    long m_lValue;                     // +0x5C
+    int m_iTime;                       // +0x60
+    int m_iRadius;                     // +0x64
+    unsigned char m_aucColor[4];       // +0x68
+    unsigned int m_uiFlags;            // +0x6C
+    Sound* m_pSound;                   // +0x70: the sound's id until resolved
+};
+MW_ASSERT_OFFSET(Light, m_kStolenList, 0x34);
+MW_ASSERT_SIZE(Light, 0x74);
+
+#endif // GAME_LIGHT_H

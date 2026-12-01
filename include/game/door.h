@@ -1,0 +1,20 @@
+// TES3::Door: a door record (MWSE layout).
+#ifndef GAME_DOOR_H
+#define GAME_DOOR_H
+
+#include <game/object.h>
+
+class Door : public SceneObject {
+public:
+    Door();                            // 0x004a5300
+    virtual ~Door();                   // 0x004a53a0
+
+    char m_szName[32];                 // +0x34
+    char m_szModel[32];                // +0x54
+    Script* m_pScript;                 // +0x74: the script's id until resolved
+    Sound* m_pOpenSound;               // +0x78
+    Sound* m_pCloseSound;              // +0x7C
+};
+MW_ASSERT_SIZE(Door, 0x80);
+
+#endif // GAME_DOOR_H

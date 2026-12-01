@@ -16,6 +16,8 @@ MW_ASSERT_SIZE(LeveledListNode, 0x08);
 // Level 0xFFFF removes the object at any level.
 class LeveledCreature : public SceneObject {
 public:
+    LeveledCreature();                 // 0x004cf1a0
+    virtual ~LeveledCreature();        // 0x004cf250
     bool RemoveEntry(BaseObject* pCreature, unsigned short usLevel);   // 0x004cfc40
     bool InsertEntry(BaseObject* pCreature, unsigned short usLevel);   // 0x004cfcc0
 
@@ -29,6 +31,8 @@ MW_ASSERT_SIZE(LeveledCreature, 0x44);
 
 class LeveledItem : public PhysicalObject {
 public:
+    LeveledItem();                     // 0x004d0500
+    virtual ~LeveledItem();            // 0x004d05b0
     bool RemoveEntry(BaseObject* pItem, unsigned short usLevel);       // 0x004d0e60
     bool InsertEntry(BaseObject* pItem, unsigned short usLevel);       // 0x004d0ee0
 
