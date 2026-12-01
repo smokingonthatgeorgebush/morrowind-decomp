@@ -49,7 +49,7 @@ const char* Armor::GetSlotName() { return g_apcArmorSlotNames[m_iSlot]; }
 
 // Light up to the slot's weight times fLightMaxMod, medium up to
 // fMedMaxMod, heavy beyond (with a small tolerance).
-inline int Armor::GetWeightClass() {
+int Armor::GetWeightClass() {
     int iSlotWeight = g_aiArmorSlotWeightGMSTs[m_iSlot];
     int iClass = 0;
     if (g_pDataHandler->GetGameSetting(iSlotWeight)->m_lValue * g_pDataHandler->GetGameSetting(GMST_fLightMaxMod)->m_fValue + 0.0005f < m_fWeight) {

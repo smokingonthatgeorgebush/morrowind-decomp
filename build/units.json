@@ -163,6 +163,10 @@
           "name": "??1Armor@@UAE@XZ"
         },
         {
+          "address": "0x004a0f30",
+          "name": "?GetWeightClass@Armor@@QAEHXZ"
+        },
+        {
           "address": "0x004a0fd0",
           "name": "?CalculateArmorRatingForNPC@Armor@@QAEMPAVNPC@@@Z"
         },
