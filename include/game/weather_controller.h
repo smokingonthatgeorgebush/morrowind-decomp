@@ -1,0 +1,115 @@
+// TES3::WeatherController and Weather (MWSE layouts). Point3 fields are kept
+// as floats so this header does not pull in NiPoint3 (see CONTRIBUTING).
+#ifndef GAME_WEATHER_CONTROLLER_H
+#define GAME_WEATHER_CONTROLLER_H
+
+#include <game/iterated_list.h>
+#include <ni/NiColor.h>
+#include <ni/NiRefObject.h>
+
+class DataHandler;
+class NiNode;
+class NiRenderer;
+class Region;
+class Sound;
+class WeatherController;
+
+class Weather {
+public:
+    void* m_pVTable;                       // +0x00
+    int m_iIndex;                          // +0x04
+    float m_fTransitionDelta;              // +0x08
+    float m_fGlareView;                    // +0x0C
+    WeatherController* m_pController;      // +0x10
+};
+
+class WeatherController {
+public:
+    int GetCurrentWeatherIndex();          // 0x004424e0: -1 without a weather
+    void SetBackgroundToFog(NiPointer<NiRenderer> spRenderer);   // 0x0043eb20
+    void EnableSky();                      // 0x00440820
+    void DisableSky();                     // 0x00440870
+
+    NiNode* m_pSunVis;                     // +0x000
+    NiNode* m_pSunBase;                    // +0x004
+    NiNode* m_pSunGlare;                   // +0x008
+    int m_iDaysRemaining;                  // +0x00C
+    bool m_bUnknown010;                    // +0x010
+    char m_pad011[3];
+    Weather* m_apWeathers[10];             // +0x014
+    Weather* m_pCurrentWeather;            // +0x03C
+    Weather* m_pNextWeather;               // +0x040
+    void* m_pMoonSecunda;                  // +0x044
+    void* m_pMoonMasser;                   // +0x048
+    NiPointer<NiNode> m_spSkyRoot;         // +0x04C
+    NiPointer<NiNode> m_spSkyNight;        // +0x050
+    NiPointer<NiNode> m_spSkyAtmosphere;   // +0x054
+    NiPointer<NiNode> m_spSkyClouds;       // +0x058
+    NiPointer<NiNode> m_spRainRoot;        // +0x05C
+    NiPointer<NiNode> m_spSnowRoot;        // +0x060
+    void* m_pTriRain;                      // +0x064: NiPointer<NiTriShape>
+    NiPointer<NiNode> m_spSnowflake;       // +0x068
+    NiPointer<NiNode> m_spStormRoot;       // +0x06C
+    NiPointer<NiNode> m_spAshCloud;        // +0x070
+    NiPointer<NiNode> m_spBlightCloud;     // +0x074
+    NiPointer<NiNode> m_spBlizzard;        // +0x078
+    void* m_apTriShapes[5];                // +0x07C: atmosphere, clouds now/next, sun base, sun glare
+    NiColor m_kCurrentSkyColor;            // +0x090
+    NiColor m_kCurrentFogColor;            // +0x09C
+    void* m_pPickSunglare;                 // +0x0A8: NiPick
+    void* m_pSkyLight;                     // +0x0AC: NiPointer<NiDirectionalLight>
+    int m_iUnknown0B0;                     // +0x0B0
+    int m_iUnknown0B4;                     // +0x0B4
+    float m_afWindVelocityCurrWeather[3];  // +0x0B8
+    float m_afWindVelocityNextWeather[3];  // +0x0C4
+    float m_fSmoothedSunglareVis;          // +0x0D0
+    float m_fSunglareFaderMax;             // +0x0D4
+    float m_fSunglareFaderAngleMax;        // +0x0D8
+    float m_fSunriseHour;                  // +0x0DC
+    float m_fSunsetHour;                   // +0x0E0
+    float m_fSunriseDuration;              // +0x0E4
+    float m_fSunsetDuration;               // +0x0E8
+    float m_fFogDepthChangeSpeed;          // +0x0EC
+    float m_afTransitionTimes[16];         // +0x0F0: ambient, fog, sky, sun: pre/post sunrise, pre/post sunset
+    float m_fStarsPostSunsetStart;         // +0x130
+    float m_fStarsPreSunriseFinish;        // +0x134
+    float m_fStarsFadingDuration;          // +0x138
+    int m_iActiveRainParticles;            // +0x13C
+    int m_iActiveSnowParticles;            // +0x140
+    IteratedList m_kActiveParticles;       // +0x144
+    IteratedList m_kInactiveParticles;     // +0x158
+    float m_fHoursBetweenWeatherChanges;   // +0x16C
+    float m_fTransitionScalar;             // +0x170
+    float m_fHoursRemaining;               // +0x174
+    float m_fActiveThunderFlashIntensity;  // +0x178
+    float m_fPrecipitationFallSpeed;       // +0x17C
+    float m_fSnowFallSpeedScale;           // +0x180
+    float m_fSnowHighKill;                 // +0x184
+    float m_fSnowLowKill;                  // +0x188
+    float m_afSunTransitConstants[3];      // +0x18C
+    bool m_bInactivateWeather;             // +0x198
+    bool m_bUnderwaterPitchbendState;      // +0x199
+    bool m_bRainRipples;                   // +0x19A
+    bool m_bSnowRipples;                   // +0x19B
+    bool m_bTimescaleClouds;               // +0x19C
+    char m_pad19D[3];
+    float m_afUnderwaterFog[5];            // +0x1A0: sunrise, day, sunset, night, indoor
+    NiColor m_kUnderwaterColor;            // +0x1B4
+    float m_fUnderwaterColorWeight;        // +0x1C0
+    NiColor m_kSunglareFaderColor;         // +0x1C4
+    Region* m_pLastActiveRegion;           // +0x1D0
+    DataHandler* m_pDataHandler;           // +0x1D4
+    Sound* m_pSoundUnderwater;             // +0x1D8
+    float m_afSkyDomePosition[3];          // +0x1DC
+    int m_iSunGlareRayTestLoadBalancer;    // +0x1E8
+    int m_iUnknown1EC;                     // +0x1EC
+};
+MW_ASSERT_OFFSET(WeatherController, m_pCurrentWeather, 0x3C);
+MW_ASSERT_OFFSET(WeatherController, m_spSkyRoot, 0x4C);
+MW_ASSERT_OFFSET(WeatherController, m_kCurrentFogColor, 0x9C);
+MW_ASSERT_OFFSET(WeatherController, m_fSmoothedSunglareVis, 0xD0);
+MW_ASSERT_OFFSET(WeatherController, m_kActiveParticles, 0x144);
+MW_ASSERT_OFFSET(WeatherController, m_pLastActiveRegion, 0x1D0);
+MW_ASSERT_SIZE(WeatherController, 0x1F0);
+
+#endif // GAME_WEATHER_CONTROLLER_H

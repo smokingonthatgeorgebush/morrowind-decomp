@@ -1293,28 +1293,6 @@
       ]
     },
     {
-      "source": "src/game/misc_objects11.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x0040a880",
-          "name": "??1?$NiPointer@VNiRenderer@@@@QAE@XZ"
-        },
-        {
-          "address": "0x0043eb20",
-          "name": "?SetBackgroundToFog@WeatherController@@QAEXV?$NiPointer@VNiRenderer@@@@@Z"
-        },
-        {
-          "address": "0x00440820",
-          "name": "?EnableSky@WeatherController@@QAEXXZ"
-        },
-        {
-          "address": "0x00440870",
-          "name": "?DisableSky@WeatherController@@QAEXXZ"
-        }
-      ]
-    },
-    {
       "source": "src/game/misc_objects13.cpp",
       "module": "game",
       "functions": [
@@ -2511,6 +2489,22 @@
       "source": "src/game/weather_controller.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x0040a880",
+          "name": "??1?$NiPointer@VNiRenderer@@@@QAE@XZ"
+        },
+        {
+          "address": "0x0043eb20",
+          "name": "?SetBackgroundToFog@WeatherController@@QAEXV?$NiPointer@VNiRenderer@@@@@Z"
+        },
+        {
+          "address": "0x00440820",
+          "name": "?EnableSky@WeatherController@@QAEXXZ"
+        },
+        {
+          "address": "0x00440870",
+          "name": "?DisableSky@WeatherController@@QAEXXZ"
+        },
         {
           "address": "0x004424e0",
           "name": "?GetCurrentWeatherIndex@WeatherController@@QAEHXZ"
