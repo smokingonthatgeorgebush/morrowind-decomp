@@ -1,6 +1,22 @@
-// TES3File: reading records and subrecords, masters and load flags.
+// TES3File: opening and deleting, reading records and subrecords, ending a
+// written record, masters and load flags.
+#include <windows.h>
+#include <errno.h>
 #include <string.h>
+#include <game/debug.h>
 #include <game/tes3_file.h>
+
+int TES3File::Reopen(int iMode, int iWritable) {
+    return LoadByPath(m_szPath, m_szFileName, iMode, iWritable);
+}
+
+bool TES3File::Delete() {
+    char szPath[MAX_PATH];
+    Close();
+    lstrcpyA(szPath, m_szPath);
+    lstrcatA(szPath, m_szFileName);
+    return DeleteFileA(szPath) ? true : false;
+}
 
 unsigned int TES3File::GetNextSubrecord() {
     if (!m_kCurrentChunkHeader.m_uiTag) {
@@ -44,4 +60,20 @@ unsigned char TES3File::GetToLoad() { return (unsigned char)((m_uiFlags >> 2) & 
 void TES3File::SetToLoad(bool bLoad) {
     if (bLoad) m_uiFlags |= 4;
     else m_uiFlags &= ~0xC;
+}
+
+// Rewrites the record's header now that its size is known.
+int TES3File::EndRecord() {
+    m_uiCountRecords++;
+    m_kWriteFormHeader.m_uiSize = m_uiBytesWritten;
+    m_pIOObject->Seek(m_uiFileOffsetCurrentForm, g_aiFileSeekOrigins[0]);
+    m_pIOObject->FUN_00475850();
+    if (m_pIOObject->Write(&m_kWriteFormHeader, sizeof(m_kWriteFormHeader)) < sizeof(m_kWriteFormHeader)) {
+        errno;
+        m_iErrorCode = 10;
+        ReportWarning("Write Error in TES file");
+        return m_iErrorCode;
+    }
+    m_iErrorCode = 0;
+    return 0;
 }

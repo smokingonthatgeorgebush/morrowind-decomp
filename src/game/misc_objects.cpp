@@ -1,66 +1,7 @@
-// Small methods of BaseObject, PhysicalObject, TES3::Stream,
-// MagicSourceCombo, TES3File and the menu-mode request.
+// TES3::Stream and MagicSourceCombo::GetSourceEffects.
 #include <windows.h>
 #include <mw/common.h>
 #include <stdlib.h>
-
-class TES3File {
-public:
-    void FUN_004b6b00(int iType, unsigned int uiFlags);   // write a record header
-    int FUN_004b4530(char* pcDirectory, char* pcFileName, int iUnknown1, int iUnknown2);
-    int Reopen(int iUnknown1, int iUnknown2);
-    bool Delete();
-    void FUN_004b47c0();   // close
-    char m_pad000[0xC];
-    char m_szFileName[0x110 - 0xC];   // +0x00C
-    char m_szDirectory[0x104];        // +0x110
-};
-
-int TES3File::Reopen(int iUnknown1, int iUnknown2) {
-    return FUN_004b4530(m_szDirectory, m_szFileName, iUnknown1, iUnknown2);
-}
-
-bool TES3File::Delete() {
-    char szPath[MAX_PATH];
-    FUN_004b47c0();
-    lstrcpyA(szPath, m_szDirectory);
-    lstrcatA(szPath, m_szFileName);
-    return DeleteFileA(szPath) ? true : false;
-}
-
-class BaseObject {
-public:
-    bool WriteFileHeader(TES3File* pFile);
-    void* m_pVTable;          // +0x00
-    int m_iObjectType;        // +0x04
-    unsigned int m_uiFlags;   // +0x08
-};
-
-bool BaseObject::WriteFileHeader(TES3File* pFile) {
-    pFile->FUN_004b6b00(m_iObjectType, m_uiFlags & 0x420);
-    return true;
-}
-
-class StolenList {
-public:
-    void FUN_0047e6a0(void* pOwner);   // remove an owner from the list
-};
-
-#define MW_VSLOT(n) virtual void V##n();
-#define MW_VSLOT8(a) MW_VSLOT(a##0) MW_VSLOT(a##1) MW_VSLOT(a##2) MW_VSLOT(a##3) MW_VSLOT(a##4) MW_VSLOT(a##5) MW_VSLOT(a##6) MW_VSLOT(a##7)
-class PhysicalObject {
-public:
-    MW_VSLOT8(0) MW_VSLOT8(1) MW_VSLOT8(2) MW_VSLOT8(3) MW_VSLOT8(4) MW_VSLOT8(5) MW_VSLOT8(6) MW_VSLOT8(7)
-    MW_VSLOT8(8) MW_VSLOT8(9)
-    MW_VSLOT(100)
-    virtual StolenList* GetStolenList();   // vtable +0x144 (slot 81)
-    void RemoveStolenFlag(void* pOwner);
-};
-
-void PhysicalObject::RemoveStolenFlag(void* pOwner) {
-    StolenList* pList = GetStolenList();
-    if (pList) pList->FUN_0047e6a0(pOwner);
-}
 
 class NiStream {
 public:

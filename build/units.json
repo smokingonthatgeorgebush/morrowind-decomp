@@ -1261,22 +1261,6 @@
       "module": "game",
       "functions": [
         {
-          "address": "0x004b4510",
-          "name": "?Reopen@TES3File@@QAEHHH@Z"
-        },
-        {
-          "address": "0x004b48f0",
-          "name": "?Delete@TES3File@@QAE_NXZ"
-        },
-        {
-          "address": "0x004eee60",
-          "name": "?WriteFileHeader@BaseObject@@QAE_NPAVTES3File@@@Z"
-        },
-        {
-          "address": "0x004eff10",
-          "name": "?RemoveStolenFlag@PhysicalObject@@QAEXPAX@Z"
-        },
-        {
           "address": "0x0051ad20",
           "name": "??0Stream@TES3@@QAE@XZ"
         }
@@ -1357,20 +1341,6 @@
         {
           "address": "0x004d0ee0",
           "name": "?InsertEntry@LeveledItem@@QAE_NPAXG@Z"
-        }
-      ]
-    },
-    {
-      "source": "src/game/misc_objects19.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x004b6c50",
-          "name": "?EndRecord@TES3File@@QAEHXZ"
-        },
-        {
-          "address": "0x004f1380",
-          "name": "?LoadMesh@Object@@QAE_NXZ"
         }
       ]
     },
@@ -2068,6 +2038,28 @@
       ]
     },
     {
+      "source": "src/game/object.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004eed40",
+          "name": "?SetSharedStrings@BaseObject@@QAEX_N@Z"
+        },
+        {
+          "address": "0x004eee40",
+          "name": "?GetSourceMod@BaseObject@@QAEPAVTES3File@@XZ"
+        },
+        {
+          "address": "0x004eee60",
+          "name": "?WriteFileHeader@BaseObject@@QAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004f1380",
+          "name": "?LoadMesh@Object@@UAE_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/physical_object.cpp",
       "module": "game",
       "functions": [
@@ -2078,6 +2070,10 @@
         {
           "address": "0x004efee0",
           "name": "?AddStolenFlag@PhysicalObject@@QAEXPAVBaseObject@@@Z"
+        },
+        {
+          "address": "0x004eff10",
+          "name": "?RemoveStolenFlag@PhysicalObject@@QAEXPAVBaseObject@@@Z"
         }
       ]
     },
@@ -2378,6 +2374,14 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004b4510",
+          "name": "?Reopen@TES3File@@QAEHHH@Z"
+        },
+        {
+          "address": "0x004b48f0",
+          "name": "?Delete@TES3File@@QAE_NXZ"
+        },
+        {
           "address": "0x004b5cf0",
           "name": "?GetMaster@TES3File@@QAEPAV1@I@Z"
         },
@@ -2392,6 +2396,10 @@
         {
           "address": "0x004b67c0",
           "name": "?GetNextSubrecord@TES3File@@QAEIXZ"
+        },
+        {
+          "address": "0x004b6c50",
+          "name": "?EndRecord@TES3File@@QAEHXZ"
         }
       ]
     },

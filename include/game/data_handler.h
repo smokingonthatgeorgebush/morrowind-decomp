@@ -26,6 +26,12 @@ class StlList;
 class TES3File;
 class WaterController;
 
+// Loaded meshes, shared by path.
+class MeshData {
+public:
+    NiNode* LoadMesh(const char* pcPath);   // 0x004ee0a0
+};
+
 // MWSE ObjectMapContainer: a NetImmerse hash map from id to object.
 class ObjectMapContainer {
 public:
@@ -61,7 +67,7 @@ public:
     TES3File* m_pLastLoadedOrSavedGame;            // +0x0008
     ReferenceList* m_pObjects;                     // +0x000C: every Object, linked like references
     ReferenceList* m_pSpells;                      // +0x0010: Spell
-    void* m_pMeshData;                             // +0x0014
+    MeshData* m_pMeshData;                         // +0x0014
     GameSetting** m_ppGameSettings;                // +0x0018
     IteratedList* m_pRaces;                        // +0x001C
     IteratedList* m_pLandTextures;                 // +0x0020

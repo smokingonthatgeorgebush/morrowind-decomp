@@ -120,6 +120,7 @@ public:
 
     Inventory* FUN_004957e0();                      // the inventory (actors and containers)
     TES3File* GetSourceMod();                       // 0x004eee40
+    bool WriteFileHeader(TES3File* pFile);          // 0x004eee60
 
     ObjectTypeTag m_kObjectType;     // +0x04
     unsigned int m_uiObjectFlags;    // +0x08: bit 1 modified, bit 3 shared strings, bit 5 deleted
@@ -133,6 +134,7 @@ public:
     Object();                                       // 0x004f0be0
     virtual ~Object();                              // 0x004f0ca0
     ReferenceList* GetOwningCollection();           // 0x004f0fb0
+    virtual bool LoadMesh();                        // 0x004f1380 (slot 0x134)
     void SetOwningCollection(ReferenceList* pList); // 0x004f0fc0
 
     NiPointer<NiNode> m_spSceneNode;                // +0x10
