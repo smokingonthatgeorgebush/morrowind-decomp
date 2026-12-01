@@ -49,6 +49,7 @@ extern ScriptVariables* g_pScriptLocalVariables;   // 0x007cebf8
 class Script : public BaseObject {
 public:
     Script();                                                        // 0x004fd830
+    virtual ~Script();                                               // 0x004fd8e0
     void Execute(Reference* pReference, ScriptVariables* pVariables, DialogueInfo* pInfo, Reference* pReference2);   // 0x005028a0
     short GetShortValue(unsigned int uiIndex, bool bUseLocalVars);   // 0x004ffb90
     long GetLongValue(unsigned int uiIndex, bool bUseLocalVars);     // 0x004ffc00
@@ -62,7 +63,7 @@ public:
     char** m_ppcLongVarNames;          // +0x48
     char** m_ppcFloatVarNames;         // +0x4C
     char* m_pcVarNames;                // +0x50: every name, each null-terminated
-    int m_iUnknown54;                  // +0x54
+    void* m_pUnknown54;                // +0x54: freed with the script
     unsigned char* m_pucMachineCode;   // +0x58
     ScriptVariables m_kVarValues;      // +0x5C
 };

@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <game/debug.h>
+#include <game/iterated_list.h>
 #include <game/script.h>
 
 // The interpreter's state, which a new script resets (not identified yet).
@@ -23,7 +24,7 @@ Script::Script() {
     m_ppcFloatVarNames = 0;
     m_pcVarNames = 0;
     m_pucMachineCode = 0;
-    m_iUnknown54 = 0;
+    m_pUnknown54 = 0;
     g_pScriptLocalVariables = 0;
     DAT_007cebd0 = 0;
     DAT_007cebd4 = 0;
@@ -75,4 +76,28 @@ void Script::SetToCompiledResult(ScriptHeader* pHeader, void* pMachineCode, cons
     }
     ResetEventsAndVars();
     if (bUnknown) FUN_004fdb00();
+}
+
+ScriptVariables::~ScriptVariables() {
+    if (m_pHitWeapons) {
+        while (m_pHitWeapons->m_uiCount) {
+            WeaponHitFlags* pFlags = (WeaponHitFlags*)m_pHitWeapons->GetFirst()->m_pData;
+            m_pHitWeapons->RemoveData(pFlags);
+            delete pFlags;
+        }
+        delete m_pHitWeapons;
+        m_pHitWeapons = 0;
+    }
+    free(m_psShortValues);
+    free(m_plLongValues);
+    free(m_pfFloatValues);
+}
+
+Script::~Script() {
+    free(m_ppcShortVarNames);
+    free(m_ppcLongVarNames);
+    free(m_ppcFloatVarNames);
+    free(m_pcVarNames);
+    free(m_pucMachineCode);
+    free(m_pUnknown54);
 }

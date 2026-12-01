@@ -12,6 +12,31 @@ void BaseObject::SetSharedStrings(bool bShared) {
     else m_uiObjectFlags &= ~8;
 }
 
+void BaseObject::SetFlag100(bool bSet) {
+    if (bSet) m_uiObjectFlags |= 0x100;
+    else m_uiObjectFlags &= ~0x100;
+}
+
+void BaseObject::SetFlag200(bool bSet) {
+    if (bSet) m_uiObjectFlags |= 0x200;
+    else m_uiObjectFlags &= ~0x200;
+}
+
+void BaseObject::SetFlag40(bool bSet) {
+    if (bSet) m_uiObjectFlags |= 0x40;
+    else m_uiObjectFlags &= ~0x40;
+}
+
+void BaseObject::SetFlag80(bool bSet) {
+    if (bSet) m_uiObjectFlags |= 0x80;
+    else m_uiObjectFlags &= ~0x80;
+}
+
+void BaseObject::SetDisabled(bool bDisabled) {
+    if (bDisabled) m_uiObjectFlags |= 0x800;
+    else m_uiObjectFlags &= ~0x800;
+}
+
 TES3File* BaseObject::GetSourceMod() { return m_pSourceMod; }
 
 // Only the modified and "blocked" flags (0x420) go into the file.

@@ -19,6 +19,8 @@ public:
     bool IsPlaying();                            // 0x00510b80
     bool IsLooping();                            // 0x00510ba0
     void Stop();                                 // 0x00510bc0
+    // Both branches call the audio controller's empty stub.
+    void SetUnknown10(bool bSet);                // 0x00510bf0
     void SetVolumeRaw(unsigned char ucVolume);   // 0x00510c30
 
     char m_cUnknown10;                 // +0x10: 1 once constructed

@@ -4,6 +4,7 @@
 #include <game/mobile.h>
 #include <game/reference.h>
 #include <game/sound.h>
+#include <game/world_controller.h>
 
 Sound::Sound() {
     memset(m_szID, 0, sizeof(m_szID));
@@ -71,6 +72,12 @@ void Sound::Stop() {
 }
 
 // The record's volume scaled by ucVolume (0-250).
+void Sound::SetUnknown10(bool bSet) {
+    m_cUnknown10 = bSet;
+    if (bSet) g_pWorldController->m_pAudioController->Unknown402eb0((int)m_pSoundBuffer);
+    else g_pWorldController->m_pAudioController->Unknown402eb0((int)m_pSoundBuffer);
+}
+
 void Sound::SetVolumeRaw(unsigned char ucVolume) {
     if (g_pWorldController && g_pWorldController->m_pAudioController && m_pSoundBuffer && m_pSoundBuffer->m_pBuffer) {
         float fVolume = (float)m_ucVolume * ucVolume * 0.004f;

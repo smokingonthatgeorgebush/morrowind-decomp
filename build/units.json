@@ -2280,6 +2280,26 @@
           "name": "?SetSharedStrings@BaseObject@@QAEX_N@Z"
         },
         {
+          "address": "0x004eed60",
+          "name": "?SetFlag100@BaseObject@@QAEX_N@Z"
+        },
+        {
+          "address": "0x004eed90",
+          "name": "?SetFlag200@BaseObject@@QAEX_N@Z"
+        },
+        {
+          "address": "0x004eedc0",
+          "name": "?SetFlag40@BaseObject@@QAEX_N@Z"
+        },
+        {
+          "address": "0x004eede0",
+          "name": "?SetFlag80@BaseObject@@QAEX_N@Z"
+        },
+        {
+          "address": "0x004eee10",
+          "name": "?SetDisabled@BaseObject@@QAEX_N@Z"
+        },
+        {
           "address": "0x004eee40",
           "name": "?GetSourceMod@BaseObject@@QAEPAVTES3File@@XZ"
         },
@@ -2596,8 +2616,20 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004fd380",
+          "name": "??1ScriptVariables@@QAE@XZ"
+        },
+        {
           "address": "0x004fd830",
           "name": "??0Script@@QAE@XZ"
+        },
+        {
+          "address": "0x004fd8c0",
+          "name": "??_GScript@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004fd8e0",
+          "name": "??1Script@@UAE@XZ"
         },
         {
           "address": "0x004fda40",
@@ -2690,6 +2722,10 @@
         {
           "address": "0x00510bc0",
           "name": "?Stop@Sound@@QAEXXZ"
+        },
+        {
+          "address": "0x00510bf0",
+          "name": "?SetUnknown10@Sound@@QAEX_N@Z"
         },
         {
           "address": "0x00510c30",
