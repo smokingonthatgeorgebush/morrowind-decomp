@@ -1,6 +1,7 @@
 // The Enchantment constructor and destructor.
 #include <string.h>
 #include <mw/common.h>
+#include <game/util.h>
 #include <ni/NiRefObject.h>
 
 class NiNode : public NiRefObject {
@@ -18,8 +19,6 @@ public:
     NiPointer<NiNode> m_spSceneNode;   // +0x24
 };
 
-extern char DAT_007c6180[];   // an empty string
-void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
 
 struct Effect {
     Effect() {
@@ -57,7 +56,7 @@ public:
 Enchantment::Enchantment() {
     m_pcId = 0;
     char szEmpty[32];
-    strcpy(szEmpty, DAT_007c6180);
+    strcpy(szEmpty, g_szEmptyString);
     TES3_SetStringSlot(&m_pcId, szEmpty);
     memset(&m_iCastType, 0, 0xCC);
     m_usFlags |= 1;
@@ -67,6 +66,6 @@ Enchantment::Enchantment() {
 
 Enchantment::~Enchantment() {
     char szEmpty[32];
-    strcpy(szEmpty, DAT_007c6180);
+    strcpy(szEmpty, g_szEmptyString);
     TES3_SetStringSlot(&m_pcId, szEmpty);
 }

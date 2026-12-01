@@ -1,21 +1,8 @@
-// The random seed and kill counts.
+// Kill counts.
 #include <stdlib.h>
 #include <time.h>
 #include <mw/common.h>
 #include <game/ui_id.h>
-
-extern bool DAT_00789cac;   // no seed set yet
-
-int TES3_Rand(unsigned int uiSeed) {
-    if (uiSeed) {
-        srand(uiSeed);
-        DAT_00789cac = false;
-    } else if (DAT_00789cac) {
-        srand(time(0));
-        DAT_00789cac = false;
-    }
-    return rand();
-}
 
 struct KillCount {
     void* m_pActorBase;

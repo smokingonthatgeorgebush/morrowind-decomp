@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <mw/common.h>
+#include <game/util.h>
 #include <ni/NiRefObject.h>
 
 // TES3's linked list; its destructor is 0x0047e280.
@@ -183,7 +184,6 @@ RepairTool::~RepairTool() {
     if (!GetSharedStrings() && m_pcScript) free(m_pcScript);
 }
 
-void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
 
 class Misc : public PhysicalObject {
 public:

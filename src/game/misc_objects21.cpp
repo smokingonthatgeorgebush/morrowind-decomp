@@ -2,6 +2,7 @@
 #include <string>
 #include <stdlib.h>
 #include <mw/common.h>
+#include <game/util.h>
 #include <ni/NiRefObject.h>
 
 class MeshHolder {
@@ -39,7 +40,6 @@ CrimeEvent::~CrimeEvent() {
     }
 }
 
-void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
 
 // Working name. Its destructor (0x4f0140) is the base destructor of
 // Activator, the leveled lists and four others; item classes and Static use

@@ -2,6 +2,7 @@
 #include <windows.h>
 #include <string.h>
 #include <mw/common.h>
+#include <game/util.h>
 
 struct DeviceObjectData8 {   // DirectInput 8's DIDEVICEOBJECTDATA
     DWORD dwOfs;
@@ -40,7 +41,6 @@ int InputController::ReadButtonPressed(DWORD* pdwButton) {
     return 0;
 }
 
-void FUN_0047b410(char** ppcString, const char* pcValue);   // replace a heap string
 
 class PhysicalObject {
 public:
@@ -59,12 +59,12 @@ public:
 
 Static::Static() {
     m_pcModel = 0;
-    FUN_0047b410(&m_pcModel, 0);
+    TES3_SetStringSlot(&m_pcModel, 0);
     m_iObjectType = 0x54415453;   // STAT
 }
 
 Static::~Static() {
-    FUN_0047b410(&m_pcModel, 0);
+    TES3_SetStringSlot(&m_pcModel, 0);
 }
 
 struct ActiveEffectNode {

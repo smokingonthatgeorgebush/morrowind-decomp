@@ -1,18 +1,7 @@
-// Heap string slots, temporary sounds, cell borders, leveled lists and spell
-// projectiles hitting terrain.
+// Temporary sounds, cell borders, leveled lists and spell projectiles
+// hitting terrain.
 #include <string.h>
 #include <mw/common.h>
-
-void TES3_SetStringSlot(char** ppcSlot, const char* pcValue) {
-    if (*ppcSlot == pcValue) return;
-    if (*ppcSlot) delete *ppcSlot;
-    if (pcValue && *pcValue) {
-        *ppcSlot = new char[strlen(pcValue) + 1];
-        strcpy(*ppcSlot, pcValue);
-    } else {
-        *ppcSlot = 0;
-    }
-}
 
 class TypeTag {
 public:

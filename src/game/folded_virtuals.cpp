@@ -2,8 +2,8 @@
 // each of these addresses serves the vtables of many classes; one definition
 // stands for all of them. The names describe the body, not a class.
 #include <mw/common.h>
+#include <game/util.h>
 
-extern char DAT_007c6180[];   // an empty string (zeroed data)
 extern const char* DAT_0079265c[];   // apparatus type names ("Mortar/Pestle", ...)
 
 #define MW_VSLOT(n) virtual void V##n();
@@ -73,7 +73,7 @@ public:
 };
 
 int FoldedVirtuals::ReturnZero() { return 0; }
-const char* FoldedVirtuals::GetEmptyString() { return DAT_007c6180; }
+const char* FoldedVirtuals::GetEmptyString() { return g_szEmptyString; }
 int FoldedVirtuals::ReturnMinusOne() { return -1; }
 void FoldedVirtuals::IgnoreArgument(int) {}
 bool FoldedVirtuals::ReturnTrue() { return true; }
@@ -83,7 +83,7 @@ void FoldedVirtuals::ForwardToSlot1(int iArgument) { V1(iArgument); }
 
 const char* FoldedVirtuals::GetString2COrEmpty() {
     if (m_pc2C) return m_pc2C;
-    return DAT_007c6180;
+    return g_szEmptyString;
 }
 
 void FoldedVirtuals::SetFlag2(bool bSet) {

@@ -1341,10 +1341,6 @@
       "module": "game",
       "functions": [
         {
-          "address": "0x0047b410",
-          "name": "?TES3_SetStringSlot@@YAXPAPADPBD@Z"
-        },
-        {
           "address": "0x0048bcb0",
           "name": "?AddSoundById@DataHandler@@QAEPAVSound@@PBDPAVReference@@HHHH@Z"
         },
@@ -1496,10 +1492,6 @@
       "source": "src/game/misc_objects7.cpp",
       "module": "game",
       "functions": [
-        {
-          "address": "0x0047b3b0",
-          "name": "?TES3_Rand@@YAHI@Z"
-        },
         {
           "address": "0x0055d7d0",
           "name": "??1KillCounter@@QAE@XZ"
@@ -2504,6 +2496,20 @@
         {
           "address": "0x0058df10",
           "name": "?UI_RegisterID@@YAFPBD@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/util.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0047b3b0",
+          "name": "?TES3_Rand@@YAHI@Z"
+        },
+        {
+          "address": "0x0047b410",
+          "name": "?TES3_SetStringSlot@@YAXPAPADPBD@Z"
         }
       ]
     },
