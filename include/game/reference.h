@@ -34,6 +34,15 @@ struct LightAttachmentData {
 // Removes a dynamic light from the nodes it affects.
 void FUN_004d3360(NiLight* pLight);
 
+// A variables attachment, as Reference::SetAttachedItemData creates it.
+struct VariablesAttachment : public Attachment {
+    VariablesAttachment(ItemData* pItemData) {
+        m_iType = ATTACHMENT_VARIABLES;
+        m_pNext = 0;
+        m_pData = pItemData;
+    }
+};
+
 struct ActionAttachment {
     int m_iType;             // +0x00
     Attachment* m_pNext;     // +0x04
@@ -60,6 +69,7 @@ public:
     MobileObject* FUN_004e5750();       // the attached mobile, if any
     ScriptVariables* GetScriptVariables();   // 0x004e7020
     ItemData* GetAttachedItemData();         // 0x004e5460: the variables attachment's data
+    Attachment* SetAttachedItemData(ItemData* pItemData);   // 0x004e5360
     void ClearActionFlag(unsigned int uiFlag);
     void SetActionFlag(unsigned int uiFlag);
     bool TestActionFlag(unsigned int uiFlag);

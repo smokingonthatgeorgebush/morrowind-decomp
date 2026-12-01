@@ -1221,20 +1221,6 @@
       ]
     },
     {
-      "source": "src/game/item_data.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x004e44b0",
-          "name": "??0ItemData@@QAE@XZ"
-        },
-        {
-          "address": "0x004e44e0",
-          "name": "??1ItemData@@QAE@XZ"
-        }
-      ]
-    },
-    {
       "source": "src/game/kill_counter.cpp",
       "module": "game",
       "functions": [
@@ -2238,8 +2224,20 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004e44b0",
+          "name": "??0ItemData@@QAE@XZ"
+        },
+        {
+          "address": "0x004e44e0",
+          "name": "??1ItemData@@QAE@XZ"
+        },
+        {
           "address": "0x004e4510",
           "name": "??0Reference@@QAE@XZ"
+        },
+        {
+          "address": "0x004e5360",
+          "name": "?SetAttachedItemData@Reference@@QAEPAUAttachment@@PAVItemData@@@Z"
         },
         {
           "address": "0x004e5520",

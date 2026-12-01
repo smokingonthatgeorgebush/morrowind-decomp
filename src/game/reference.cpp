@@ -1,9 +1,26 @@
 // TES3::Reference: construction, attachments (action, light, leveled base,
-// variables).
+// variables), and the ItemData a variables attachment holds.
 #include <string.h>
 #include <game/item_data.h>
 #include <game/reference.h>
+#include <game/world_controller.h>
 #include <ni/NiNode.h>
+
+ItemData::ItemData() {
+    m_iCount = 1;
+    m_pOwner = 0;
+    m_pRequirement = 0;
+    m_iUnknown0C = 0;
+    m_fCondition = -1.0f;
+    m_pScript = 0;
+    m_pVariables = 0;
+}
+
+ItemData::~ItemData() {
+    if (m_pVariables) delete m_pVariables;
+    if (g_pWorldController) g_pWorldController->FUN_00410740(this);
+}
+
 
 Reference::Reference() {
     memset(&m_pBaseObject, 0, 0x1C);   // base object, orientation, position
@@ -74,6 +91,27 @@ bool Reference::TestActionFlag(unsigned int uiFlag) {
     ActionAttachment* p = (ActionAttachment*)GetAttachment(ATTACHMENT_ACTION);
     unsigned int uiFlags = p ? p->m_uiFlags : 1;
     return (uiFlags & uiFlag) ? true : false;
+}
+
+// Replaces the variables attachment's ItemData (deleting the old one), or
+// adds a variables attachment holding it.
+Attachment* Reference::SetAttachedItemData(ItemData* pItemData) {
+    Attachment* p = GetAttachment(ATTACHMENT_VARIABLES);
+    if (p) {
+        ItemData* pOld = (ItemData*)p->m_pData;
+        if (pOld) delete pOld;
+        p->m_pData = pItemData;
+        return p;
+    }
+    p = new VariablesAttachment(pItemData);
+    if (m_pAttachments) {
+        Attachment* pLast = m_pAttachments;
+        while (pLast->m_pNext) pLast = pLast->m_pNext;
+        pLast->m_pNext = p;
+    } else {
+        m_pAttachments = p;
+    }
+    return p;
 }
 
 // The variables attachment holds the reference's ItemData.
