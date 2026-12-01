@@ -16,6 +16,7 @@ public:
 
     // The linker folded both with identical one-line getters:
     // 0x004f1ab0 is also ReferenceList::GetHead.
+    unsigned int GetCount();          // 0x004ee8b0 (folded)
     Node* GetHead();                  // 0x004f1ab0
     Node* GetNextNode(Node* pNode);   // 0x004d4270
 

@@ -8,6 +8,7 @@
 #include <game/skill.h>
 #include <ni/NiTMap.h>
 
+class Birthsign;
 class Cell;
 class Class;
 class Dialogue;
@@ -68,12 +69,18 @@ public:
     MagicEffect* GetMagicEffect(int iEffectID);                // 0x004ba590
     Race* FindRace(const char* pcID);                          // 0x004ba5c0
     Region* GetRegionById(const char* pcID);                   // 0x004ba610
+    Birthsign* FindBirthsign(const char* pcID);                // 0x004ba660
     Class* FindClass(const char* pcID);                        // 0x004ba6b0
     Script* FindScriptByName(const char* pcID);                // 0x004ba700
     Faction* FindFaction(const char* pcID);                    // 0x004ba750
     Sound* FindSound(const char* pcID);                        // 0x004ba7a0
     GlobalVariable* FindGlobalVariable(const char* pcID);      // 0x004ba820
     Dialogue* FindDialogue(const char* pcID);                  // 0x004ba8d0
+    // Topics already known by id are not added again.
+    void AddDialogue(Dialogue* pDialogue);                     // 0x004ba8f0
+    Cell* GetCellByIndex(unsigned int uiIndex);                // 0x004ba950
+    Cell* GetCellByName(const char* pcName);                   // 0x004ba9b0
+    void FUN_004baba0();                                       // calls Cell::FUN_004e3550(0) on every cell
     Cell* GetCellByGrid(int iX, int iY);                       // 0x004baa10
     TES3File* GetGameFile(const char* pcName);                 // 0x004baf80
     const char* GetBaseAnimationFile(int iSex, int iFirstPerson);   // 0x004c2720

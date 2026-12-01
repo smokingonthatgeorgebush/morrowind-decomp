@@ -1,8 +1,11 @@
 // TES3::NonDynamicData: the loaded game data, and looking records up in it.
 #include <string.h>
+#include <game/birthsign.h>
 #include <game/cell.h>
 #include <game/class.h>
 #include <game/data_handler.h>
+#include <game/debug.h>
+#include <game/dialogue.h>
 #include <game/faction.h>
 #include <game/global_variable.h>
 #include <game/misc_item.h>
@@ -59,6 +62,14 @@ Region* NonDynamicData::GetRegionById(const char* pcID) {
     return 0;
 }
 
+Birthsign* NonDynamicData::FindBirthsign(const char* pcID) {
+    for (IteratedList::Node* p = m_pBirthsigns->GetFirst(); p; p = m_pBirthsigns->GetNext()) {
+        Birthsign* pBirthsign = (Birthsign*)p->m_pData;
+        if (!_stricmp(pBirthsign->GetObjectID(), pcID)) return pBirthsign;
+    }
+    return 0;
+}
+
 Class* NonDynamicData::FindClass(const char* pcID) {
     for (IteratedList::Node* p = m_pClasses->GetFirst(); p; p = m_pClasses->GetNext()) {
         Class* pClass = (Class*)p->m_pData;
@@ -109,6 +120,32 @@ Dialogue* NonDynamicData::FindDialogue(const char* pcID) {
     return (Dialogue*)m_pAllDialoguesById->Find(pcID);
 }
 
+void NonDynamicData::AddDialogue(Dialogue* pDialogue) {
+    if (pDialogue && !m_pAllDialoguesById->Find(pDialogue->GetTopicName())) {
+        m_pAllDialoguesById->Add(pDialogue->GetTopicName(), pDialogue);
+        m_pDialogues->AddTail(pDialogue);
+    }
+}
+
+Cell* NonDynamicData::GetCellByIndex(unsigned int uiIndex) {
+    if (m_pCells->GetCount() < uiIndex) {
+        ReportWarning("DataHandler: internal error");
+        return 0;
+    }
+    StlList::Node* p = m_pCells->GetHead();
+    for (unsigned int i = 0; i < uiIndex; i++) p = m_pCells->GetNextNode(p);
+    if (!p) return 0;
+    return (Cell*)p->m_pData;
+}
+
+Cell* NonDynamicData::GetCellByName(const char* pcName) {
+    for (StlList::Node* p = m_pCells->GetHead(); p; p = m_pCells->GetNextNode(p)) {
+        Cell* pCell = (Cell*)p->m_pData;
+        if (!_stricmp(pCell->GetObjectID(), pcName)) return pCell;
+    }
+    return 0;
+}
+
 Cell* NonDynamicData::GetCellByGrid(int iX, int iY) {
     StlList::Node* p;
     for (p = m_pCells->GetHead(); p; p = m_pCells->GetNextNode(p)) {
@@ -117,6 +154,10 @@ Cell* NonDynamicData::GetCellByGrid(int iX, int iY) {
     }
     if (p && p->m_pData) return (Cell*)p->m_pData;
     return 0;
+}
+
+void NonDynamicData::FUN_004baba0() {
+    for (StlList::Node* p = m_pCells->GetHead(); p; p = m_pCells->GetNextNode(p)) ((Cell*)p->m_pData)->FUN_004e3550(0);
 }
 
 TES3File* NonDynamicData::GetGameFile(const char* pcName) {

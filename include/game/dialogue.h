@@ -5,7 +5,15 @@
 
 #include <game/object.h>
 
-class Dialogue;
+// A dialogue topic, greeting, persuasion response, journal entry or voice
+// line set.
+class Dialogue : public BaseObject {
+public:
+    // Its name, or "" if it has none.
+    const char* GetTopicName();        // 0x004b3120
+
+    char* m_pcName;                    // +0x10
+};
 
 // The built-in dialogue entries of each type (1 to 3).
 struct DialogueEntry {

@@ -106,6 +106,9 @@ public:
     // The setting's raw value: a long, or a string setting's char*.
     long GetGameSettingValue(int iGameSetting);    // 0x0040f930
     void FUN_004117d0(float fUnused);              // flashes the hit fader (the player was hurt)
+    // The cursor stays hidden while m_bCursorOff is set.
+    void SetCursorHidden(bool bHidden);            // 0x004106c0
+    void ClearRecharger();                         // 0x00410700
     void RechargerAddItem(Object* pItem, Enchantment* pEnchantment, ItemData* pItemData);   // 0x00410790
     void PlayEventMusic(const char* pcPath, bool bCrossfade);   // 0x00410fa0
     float GetSimulationTimestamp();                // 0x00411000: hours since the start of year 0

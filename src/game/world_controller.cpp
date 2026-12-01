@@ -7,6 +7,7 @@
 #include <game/script.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
+#include <ni/NiNode.h>
 
 // The list's cursor is restored, so callers can be iterating it.
 void WorldController::AddGlobalScript(Script* pScript, Reference* pReference) {
@@ -68,6 +69,17 @@ void WorldController::ProcessGlobalScripts() {
 MobilePlayer* WorldController::GetMobilePlayer() {
     if (m_pMobManager == NULL) return NULL;
     return m_pMobManager->GetMobilePlayer();
+}
+
+void WorldController::SetCursorHidden(bool bHidden) {
+    if (m_pNodeCursor) {
+        m_pNodeCursor->SetAppCulled(bHidden || g_pWorldController->m_bCursorOff);
+    }
+}
+
+void WorldController::ClearRecharger() {
+    for (IteratedList::Node* p = m_pRechargingItems->GetFirst(); p; p = m_pRechargingItems->GetNext()) delete (RechargingItem*)p->m_pData;
+    m_pRechargingItems->RemoveAll();
 }
 
 // An item is recharged once per enchantment and item data.

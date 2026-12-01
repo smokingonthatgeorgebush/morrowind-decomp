@@ -39,6 +39,7 @@ public:
 class Cell : public BaseObject {
 public:
     CellBorderHost* FUN_004e2790();
+    void FUN_004e3550(void* pUnknown);
     bool IsInterior();                                        // 0x004e22f0
     // Searches the actor, persistent and temporary lists; with bSkipDeleted
     // a match flagged deleted is passed over.

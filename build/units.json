@@ -2192,6 +2192,10 @@
           "name": "?GetRegionById@NonDynamicData@@QAEPAVRegion@@PBD@Z"
         },
         {
+          "address": "0x004ba660",
+          "name": "?FindBirthsign@NonDynamicData@@QAEPAVBirthsign@@PBD@Z"
+        },
+        {
           "address": "0x004ba6b0",
           "name": "?FindClass@NonDynamicData@@QAEPAVClass@@PBD@Z"
         },
@@ -2216,8 +2220,24 @@
           "name": "?FindDialogue@NonDynamicData@@QAEPAVDialogue@@PBD@Z"
         },
         {
+          "address": "0x004ba8f0",
+          "name": "?AddDialogue@NonDynamicData@@QAEXPAVDialogue@@@Z"
+        },
+        {
+          "address": "0x004ba950",
+          "name": "?GetCellByIndex@NonDynamicData@@QAEPAVCell@@I@Z"
+        },
+        {
+          "address": "0x004ba9b0",
+          "name": "?GetCellByName@NonDynamicData@@QAEPAVCell@@PBD@Z"
+        },
+        {
           "address": "0x004baa10",
           "name": "?GetCellByGrid@NonDynamicData@@QAEPAVCell@@HH@Z"
+        },
+        {
+          "address": "0x004baba0",
+          "name": "?FUN_004baba0@NonDynamicData@@QAEXXZ"
         },
         {
           "address": "0x004baf80",
@@ -3070,6 +3090,14 @@
         {
           "address": "0x0040ff20",
           "name": "?GetMobilePlayer@WorldController@@QAEPAVMobilePlayer@@XZ"
+        },
+        {
+          "address": "0x004106c0",
+          "name": "?SetCursorHidden@WorldController@@QAEX_N@Z"
+        },
+        {
+          "address": "0x00410700",
+          "name": "?ClearRecharger@WorldController@@QAEXXZ"
         },
         {
           "address": "0x00410790",
