@@ -23,6 +23,7 @@ public:
     void Deactivate();                            // 0x004098d0
     void UpdateForFrame();                        // 0x00409590
     void FadeTo(float fTarget, float fDuration, FaderCallback pfnCallback);   // 0x004096b0
+    void AddToQueue(float fTarget, float fDuration, FaderCallback pfnCallback);   // 0x0040a180
     void UpdateMaterialProperty(float fAlpha);    // 0x004098f0: sets m_fCurrentAlpha
     void FUN_00409ae0(int iUnknown1, int iUnknown2);   // sets up the scene graph
     void FUN_0040a0b0();                          // detaches from the scene
@@ -34,10 +35,11 @@ public:
     float m_fCurrentAlpha;                        // +0x04
     NiPointer<NiNode> m_spNode;                   // +0x08
     NiPointer<NiAVObject> m_spGeometry;           // +0x0C (an NiTriShape)
-    char m_pad10[0x1C - 0x10];
+    int m_iUnused10;                              // +0x10: FadeTo zeroes it; nothing reads it
+    char m_pad14[0x1C - 0x14];
     float m_fFadeRate;                            // +0x1C
     float m_fFadeDuration;                        // +0x20
-    char m_pad24[4];
+    int m_iUnused24;                              // +0x24: FadeTo zeroes it; nothing reads it
     int m_iFadeDirection;                         // +0x28
     float m_fTargetAlpha;                         // +0x2C
     FaderNode* m_pQueueTail;                      // +0x30

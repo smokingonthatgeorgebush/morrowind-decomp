@@ -955,6 +955,16 @@
       ]
     },
     {
+      "source": "src/game/fader_fade.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004096b0",
+          "name": "?FadeTo@Fader@@QAEXMMP6AXXZ@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/folded_virtuals.cpp",
       "module": "game",
       "functions": [
