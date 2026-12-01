@@ -3,6 +3,7 @@
 #include <string.h>
 #include <game/item_data.h>
 #include <game/reference.h>
+#include <game/ui.h>
 #include <game/world_controller.h>
 #include <ni/NiNode.h>
 
@@ -153,6 +154,41 @@ Attachment* Reference::SetAttachedItemData(ItemData* pItemData) {
     p = new VariablesAttachment(pItemData);
     AppendAttachment(p);
     return p;
+}
+
+TravelDestinationAttachment::TravelDestinationAttachment(void* pDestination) {
+    m_iType = ATTACHMENT_TRAVEL_DESTINATION;
+    m_pNext = 0;
+    m_pData = pDestination;
+}
+
+unsigned int Reference::GetActionFlags() {
+    ActionAttachment* p = (ActionAttachment*)GetAttachment(ATTACHMENT_ACTION);
+    if (p) return p->m_uiFlags;
+    return 1;
+}
+
+void Reference::SetActionFlags(unsigned int uiFlags) {
+    ActionAttachment* p = (ActionAttachment*)GetAttachment(ATTACHMENT_ACTION);
+    if (!p) p = GetOrAddActionAttachment();
+    p->m_uiFlags = uiFlags;
+}
+
+MobileObject* Reference::GetAttachedMobileObject() {
+    Attachment* p = GetAttachment(ATTACHMENT_ACTOR_DATA);
+    if (!p) return 0;
+    return (MobileObject*)p->m_pData;
+}
+
+NiPoint3* Reference::GetPositionFromAttachment() {
+    NewOrientationAttachment* p = (NewOrientationAttachment*)GetAttachment(ATTACHMENT_NEW_ORIENTATION);
+    if (p) return (NiPoint3*)p->m_afPosition;
+    return 0;
+}
+
+const char* Reference::GetBaseObjectID() {
+    if (!m_pBaseObject) return g_acEmptyText;
+    return m_pBaseObject->GetObjectID();
 }
 
 ItemData* Reference::GetAttachedItemData() {

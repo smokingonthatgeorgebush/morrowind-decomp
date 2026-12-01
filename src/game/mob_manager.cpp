@@ -23,7 +23,7 @@ void MobManager::AddPlayerAsCollider() {
 // swapped registers (edi/esi).
 void MobManager::RemoveMob(Reference* pReference) {
     if (pReference) {
-        MobileObject* pMobile = pReference->FUN_004e5750();
+        MobileObject* pMobile = pReference->GetAttachedMobileObject();
         if (pMobile) {
             pMobile->EnterLeaveSimulation(false);
             switch (pReference->m_pBaseObject->m_kObjectType.Get()) {

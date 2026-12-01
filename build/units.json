@@ -2260,6 +2260,10 @@
           "name": "?GetAttachedLockData@Reference@@QAEPAXXZ"
         },
         {
+          "address": "0x004e52b0",
+          "name": "??0TravelDestinationAttachment@@QAE@PAX@Z"
+        },
+        {
           "address": "0x004e5340",
           "name": "?GetAttachedTravelDestination@Reference@@QAEPAXXZ"
         },
@@ -2276,8 +2280,16 @@
           "name": "?GetOrAddActionAttachment@Reference@@QAEPAUActionAttachment@@XZ"
         },
         {
+          "address": "0x004e54f0",
+          "name": "?GetActionFlags@Reference@@QAEIXZ"
+        },
+        {
           "address": "0x004e5520",
           "name": "?TestActionFlag@Reference@@QAE_NI@Z"
+        },
+        {
+          "address": "0x004e5560",
+          "name": "?SetActionFlags@Reference@@QAEXI@Z"
         },
         {
           "address": "0x004e55a0",
@@ -2294,6 +2306,18 @@
         {
           "address": "0x004e5650",
           "name": "?GetActionReference@Reference@@QAEPAV1@XZ"
+        },
+        {
+          "address": "0x004e5750",
+          "name": "?GetAttachedMobileObject@Reference@@QAEPAVMobileObject@@XZ"
+        },
+        {
+          "address": "0x004e58d0",
+          "name": "?GetPositionFromAttachment@Reference@@QAEPAVNiPoint3@@XZ"
+        },
+        {
+          "address": "0x004e5a70",
+          "name": "?GetBaseObjectID@Reference@@QAEPBDXZ"
         },
         {
           "address": "0x004e7020",
