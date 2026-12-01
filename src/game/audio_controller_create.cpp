@@ -5,9 +5,9 @@
 AudioController::AudioController(HWND hWnd) {
     memset(this, 0, sizeof(AudioController));
     m_fMusicVolume = 0.8f;
-    m_ucUnknown298 = 250;
-    m_ucUnknown299 = 250;
-    m_ucUnknown29A = 163;
+    m_ucVolumeEffects = 250;
+    m_ucVolumeVoice = 250;
+    m_ucVolumeFootsteps = 163;
     m_bListenerDirty = false;
     m_bUnknown001 = true;
     if (DirectSoundCreate(NULL, &m_pDirectSound, NULL) != DS_OK) {
@@ -41,9 +41,9 @@ AudioController::AudioController(HWND hWnd) {
     }
     long lVolume;
     if (SUCCEEDED(m_pPrimaryBuffer->GetVolume(&lVolume))) {
-        m_ucUnknown290 = (unsigned char)(250 - (char)(lVolume / 10000) * 6);
+        m_ucVolumeMaster = (unsigned char)(250 - (char)(lVolume / 10000) * 6);
     } else {
-        m_ucUnknown290 = 250;
+        m_ucVolumeMaster = 250;
     }
     if (GetPrivateProfileIntA("General", "Disable Audio", 0, ".\\Morrowind.ini")) {
         m_bAudioDisabled = true;

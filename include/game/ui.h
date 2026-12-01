@@ -11,6 +11,7 @@
 
 class MobileActor;
 class Reference;
+class Statistic;
 
 typedef short Property;
 
@@ -191,6 +192,8 @@ void UI_UpdateInventoryTiles();                // 0x005cc910
 void UI_UpdateStatsPane();                     // 0x006266d0
 void UI_UpdateFillBar(UI_ID id, float fCurrent, float fMax);   // 0x006262d0
 void UI_UpdateEncumbrance();                    // 0x005cd1b0
+Element* UI_ShowMessageBox(const char* pcMessage, const char* pcImage, bool bShowInDialog);   // 0x005f90c0
+void FUN_005f73d0(Statistic* pHealth);          // updates the HUD's enemy health bar
 void UI_ScrollPane_UpdateScrollBars(Element* pScrollPane);   // 0x00649e40
 bool FUN_00727b50(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // a folded "return true" event handler
 

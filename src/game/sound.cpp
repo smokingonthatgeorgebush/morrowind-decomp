@@ -37,7 +37,7 @@ bool Sound::Play(int iPlaybackFlags, unsigned char ucVolume, float fPitch, bool 
         g_pWorldController->m_pAudioController->SetSoundBufferVelocity(m_pSoundBuffer, NiPoint3::ZERO);
     }
     if (m_pSoundBuffer) {
-        if (ucVolume == 0xFD) ucVolume = g_pWorldController->m_pAudioController->m_ucUnknown290;
+        if (ucVolume == 0xFD) ucVolume = g_pWorldController->m_pAudioController->m_ucVolumeMaster;
         if (m_ucMaxDistance == 0xFF && m_ucMinDistance == 0xFF) m_pSoundBuffer->m_lVolumeOffset = 0;
         unsigned char ucScaled = (unsigned char)((m_ucVolume * (1.0f / 255.0f)) * ucVolume);
         g_pWorldController->m_pAudioController->SetSoundBufferCurrentPosition(m_pSoundBuffer, 0.01f);

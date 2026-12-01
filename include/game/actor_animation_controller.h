@@ -23,6 +23,7 @@ public:
 
     void CastAnimationStateMachine();            // 0x00541c30
     float GetOpacity();                          // 0x00542130
+    void FUN_0053f120();                         // called when its actor dies
 
     unsigned char m_ucUseAnimationDelta;         // +0x04
     char m_pad05[3];

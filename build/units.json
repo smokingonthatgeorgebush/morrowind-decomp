@@ -1601,6 +1601,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_actor_combat.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00557cf0",
+          "name": "?ApplyHealthDamage@MobileActor@@QAE_NM_N00@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_object.cpp",
       "module": "game",
       "functions": [

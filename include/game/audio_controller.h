@@ -133,12 +133,12 @@ public:
     unsigned int m_uiMusicFadeStart;      // +0x284: ms
     unsigned int m_uiMusicFadeEnd;        // +0x288
     float m_fNextMusicVolume;             // +0x28C: volume for the track set by ChangeMusicTrack
-    unsigned char m_ucUnknown290;         // +0x290
+    unsigned char m_ucVolumeMaster;       // +0x290
     char m_pad291[3];
     float m_fMusicVolume;                 // +0x294: 0-1
-    unsigned char m_ucUnknown298;         // +0x298: 250
-    unsigned char m_ucUnknown299;         // +0x299: 250
-    unsigned char m_ucUnknown29A;         // +0x29A: 163
+    unsigned char m_ucVolumeEffects;      // +0x298: 250
+    unsigned char m_ucVolumeVoice;        // +0x299: 250
+    unsigned char m_ucVolumeFootsteps;    // +0x29A: 163
     char m_pad29B;
     long m_lMusicVolumeBefore;            // +0x29C: restored when the music stops
     IGraphBuilder* m_pMusicGraph;         // +0x2A0: DirectShow graph playing the music

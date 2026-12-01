@@ -43,7 +43,9 @@ enum GameSettingID {
     GMST_fFatigueMult = 0x3EF,
     GMST_fFatigueJumpBase = 0x3FB,
     GMST_fFatigueJumpMult = 0x3FC,
-    GMST_fAudioMaxDistanceMult = 0x4D1
+    GMST_fAudioMaxDistanceMult = 0x4D1,
+    GMST_fDifficultyMult = 0x4D4,
+    GMST_sKilledEssential = 0x2FD
 };
 
 // An enchanted item regaining charge.
@@ -66,6 +68,8 @@ public:
     void ProcessGlobalScripts();                   // 0x0040fbe0
     MobilePlayer* GetMobilePlayer();               // 0x0040ff20
     void FUN_00410740(ItemData* pItemData);        // forgets references to an item data
+    const char* GetStringGameSetting(int iGameSetting);   // 0x0040f930
+    void FUN_004117d0(float fUnused);              // flashes the hit fader (the player was hurt)
     void RechargerAddItem(Object* pItem, Enchantment* pEnchantment, ItemData* pItemData);   // 0x00410790
     void PlayEventMusic(const char* pcPath, bool bCrossfade);   // 0x00410fa0
     float GetSimulationTimestamp();                // 0x00411000: hours since the start of year 0
@@ -145,7 +149,22 @@ public:
     void* m_pMapController;                  // +0x2E0
     MenuController* m_pMenuController;       // +0x2E4
     InventoryData* m_pInventoryData;         // +0x2E8
-    Sound* m_apSounds[16];                   // +0x2EC: weapon swish ... item repair
+    Sound* m_pSoundWeaponSwish;              // +0x2EC
+    Sound* m_pSoundLightArmorHit;            // +0x2F0
+    Sound* m_pSoundMediumArmorHit;           // +0x2F4
+    Sound* m_pSoundHeavyArmorHit;            // +0x2F8
+    Sound* m_pSoundHealthDamage;             // +0x2FC
+    Sound* m_pSoundDrown;                    // +0x300
+    Sound* m_pSoundDrowningDamage;           // +0x304
+    Sound* m_pSoundHandToHandHit;            // +0x308
+    Sound* m_pSoundHandToHandHit2;           // +0x30C
+    Sound* m_pSoundMiss;                     // +0x310
+    Sound* m_pSoundCriticalDamage;           // +0x314
+    Sound* m_pSoundDefaultLand;              // +0x318
+    Sound* m_pSoundDefaultLandWater;         // +0x31C
+    Sound* m_pSoundMenuClick;                // +0x320
+    Sound* m_pSoundMenuSize;                 // +0x324
+    Sound* m_pSoundItemRepair;               // +0x328
     Cell* m_pStartingCell;                   // +0x32C
     float m_fDeadFloatScale;                 // +0x330
     char m_pad334[4];

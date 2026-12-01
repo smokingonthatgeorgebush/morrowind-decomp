@@ -90,6 +90,11 @@ public:
     void SetLightEffectFalloff(unsigned int uiRadius);         // 0x00562490
     void RemoveLight();                                        // 0x00562510
     Inventory* GetInventory();                                 // 0x00521620
+    // MWSE IsCrittable (0x8000000).
+    bool GetFlagCrittable() { return (m_uiActorFlags >> 27) & 1; }
+    // Bit 25 (0x2000000) has no MWSE name; with no breath left it means the
+    // actor is drowning.
+    bool GetFlagBit25() { return (m_uiActorFlags >> 25) & 1; }
 
     int m_iObjectType;                     // +0x04
     unsigned short m_usMovementFlags;      // +0x08
@@ -294,6 +299,12 @@ public:
     IteratedList* GetCombatSpellList();                        // 0x0052b3c0
     SpellList* GetSpellList();                                 // 0x0052b3d0
     void FUN_00521b70(MobileActor* pFriend);                   // adds a friendly actor
+    void PlayVoiceover(int iVoiceover);                        // 0x00528f80
+    void FUN_0052d360(int iUnknown);                           // ApplyHealthDamage calls it with 0 on death
+    // Takes the damage (scaled by the difficulty for the player and for the
+    // player's attacks), plays the hit or drowning sound and handles death.
+    // True when this kills the actor.
+    bool ApplyHealthDamage(float fDamage, bool bIsPlayerAttack, bool bScaleWithDifficulty, bool bDoNotChangeHealth);   // 0x00557cf0
     bool FUN_005293b0(float fDepth);                           // in its cell's water, deeper than fDepth
     float GetActionWeightFight(MobileActor* pTarget);          // 0x00530a20
     void RetireMagic();                                        // 0x0052c990
