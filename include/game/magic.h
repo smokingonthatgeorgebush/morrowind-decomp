@@ -60,6 +60,8 @@ class MobileActor;
 
 class Spell : public Object {
 public:
+    Spell();                      // 0x004a9fd0
+    virtual ~Spell();             // 0x004aa0e0
     Effect* GetLeastProficientEffect(MobileActor* pMobile);   // 0x004aa850
     int GetLeastProficientSchool(MobileActor* pMobile);       // 0x004aa910
 
@@ -69,7 +71,10 @@ public:
     char m_pad31;
     unsigned short m_usMagickaCost;   // +0x32
     Effect m_akEffects[8];        // +0x34
-    unsigned int m_uiSpellFlags;  // +0xF4
+    // MWSE has an unsigned int; the constructor ORs bit 0 into a byte, as for
+    // Enchantment.
+    unsigned short m_usSpellFlags; // +0xF4
+    char m_padF6[2];
 };
 MW_ASSERT_OFFSET(Spell, m_cCastType, 0x30);
 MW_ASSERT_SIZE(Spell, 0xF8);
