@@ -35,6 +35,7 @@
     "?ReadDescription@Class@@QAEXXZ": "0x004a8280",
     "?ReadDescription@Skill@@QAEXXZ": "0x004a8a80",
     "?ClearData@MagicEffect@@QAEXXZ": "0x004a8d20",
+    "?GetSpellFailureSound@MagicEffect@@QAEPAVSound@@XZ": "0x004a9f00",
     "?GetLeastProficientEffect@Spell@@QAEPAUEffect@@PAVMobileActor@@@Z": "0x004aa850",
     "?LoadByPath@TES3File@@QAEHPAD0HH@Z": "0x004b4530",
     "?Close@TES3File@@QAEXXZ": "0x004b47c0",

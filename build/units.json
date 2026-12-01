@@ -1499,6 +1499,10 @@
           "name": "?CalculateSwimSpeed@MobileActor@@QAEMXZ"
         },
         {
+          "address": "0x005271f0",
+          "name": "?CalculateFlySpeed@MobileActor@@QAEMXZ"
+        },
+        {
           "address": "0x00527580",
           "name": "?IsNotKnockedDownOrOut@MobileActor@@QAE_NXZ"
         },
