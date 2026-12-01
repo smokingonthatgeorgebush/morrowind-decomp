@@ -48,6 +48,7 @@ enum GameSettingID {
     GMST_fFatigueMult = 0x3EF,
     GMST_fFatigueJumpBase = 0x3FB,
     GMST_fFatigueJumpMult = 0x3FC,
+    GMST_fEffectCostMult = 0x40D,
     GMST_fAudioMaxDistanceMult = 0x4D1,
     GMST_fDifficultyMult = 0x4D4,
     GMST_sKilledEssential = 0x2FD,

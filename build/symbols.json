@@ -192,6 +192,7 @@
     "?CreateObject@NiLookAtController@@SAPAVNiObject@@XZ": "0x00743b00",
     "?CreateObject@NiPathController@@SAPAVNiObject@@XZ": "0x007451c0",
     "??_7Statistic@@6B@": "0x00746464",
+    "?g_auiEffectFlags@@3PAIA": "0x00747d88",
     "??_7Activator@@6B@": "0x00747fc4",
     "??_7Apparatus@@6B@": "0x00748110",
     "??_7Armor@@6B@": "0x00748258",

@@ -53,6 +53,12 @@ struct Effect {
     int m_iDuration;              // +0x0C
     int m_iMagnitudeMin;          // +0x10
     int m_iMagnitudeMax;          // +0x14
+
+    // The magicka cost: the mean magnitude times the duration and a tenth of
+    // the base cost, plus radius times a twentieth of it; half again on
+    // target; then fEffectCostMult. Effects applied once count their
+    // duration as given, the rest as at least 1.
+    static float CalculateCost(const Effect* pEffect);   // 0x004aa700 (cdecl)
 };
 MW_ASSERT_SIZE(Effect, 0x18);
 

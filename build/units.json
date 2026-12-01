@@ -897,6 +897,16 @@
       ]
     },
     {
+      "source": "src/game/effect.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004aa700",
+          "name": "?CalculateCost@Effect@@SAMPBU1@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/enchantment.cpp",
       "module": "game",
       "functions": [

@@ -49,4 +49,27 @@ MW_ASSERT_SIZE(MagicEffect, 0x110);
 // The sounds an effect falls back on, per school: cast, bolt, hit, area.
 extern const char* g_apcMagicSchoolSounds[6][4];   // 0x0079259c
 
+// Magic effect flags (MWSE MagicEffect::Flag), by effect id in
+// g_auiEffectFlags.
+enum MagicEffectFlag {
+    EFFECT_FLAG_TARGET_SKILL = 0x1,
+    EFFECT_FLAG_TARGET_ATTRIBUTE = 0x2,
+    EFFECT_FLAG_NO_DURATION = 0x4,
+    EFFECT_FLAG_NO_MAGNITUDE = 0x8,
+    EFFECT_FLAG_HARMFUL = 0x10,
+    EFFECT_FLAG_CONTINUOUS_VFX = 0x20,
+    EFFECT_FLAG_CAN_CAST_SELF = 0x40,
+    EFFECT_FLAG_CAN_CAST_TOUCH = 0x80,
+    EFFECT_FLAG_CAN_CAST_TARGET = 0x100,
+    EFFECT_FLAG_ALLOW_SPELLMAKING = 0x200,
+    EFFECT_FLAG_ALLOW_ENCHANTING = 0x400,
+    EFFECT_FLAG_NEGATIVE_LIGHTING = 0x800,
+    EFFECT_FLAG_APPLIED_ONCE = 0x1000,
+    EFFECT_FLAG_NON_RECASTABLE = 0x4000,
+    EFFECT_FLAG_ILLEGAL_DAEDRA = 0x8000,
+    EFFECT_FLAG_UNREFLECTABLE = 0x10000,
+    EFFECT_FLAG_CASTER_LINKED = 0x20000
+};
+extern unsigned int g_auiEffectFlags[];   // 0x00747d88
+
 #endif // GAME_MAGIC_EFFECT_H
