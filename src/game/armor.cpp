@@ -1,23 +1,18 @@
-// TES3 Armor and Clothing: names of their equipment slots.
-#include <mw/common.h>
+// TES3::Armor: the slot name and the body parts an armour piece shows.
+#include <game/armor.h>
+#include <game/body_part_manager.h>
 
-extern const char* DAT_007944f8[];   // armor slot names
-extern const char* DAT_00794524[];   // clothing slot names
+const char* Armor::GetSlotName() { return g_apcArmorSlotNames[m_iSlot]; }
 
-class Armor {
-public:
-    const char* GetSlotName();
-    char m_pad000[0xA8];
-    int m_iSlot;   // +0xA8
-};
-
-const char* Armor::GetSlotName() { return DAT_007944f8[m_iSlot]; }
-
-class Clothing {
-public:
-    const char* GetSlotName();
-    char m_pad000[0xA8];
-    signed char m_cSlot;   // +0xA8
-};
-
-const char* Clothing::GetSlotName() { return DAT_00794524[m_cSlot]; }
+// NOT MATCHING YET (0x004a1280): the original keeps a second pointer (to the
+// female part) in ebp and reloads the last argument each time round.
+void Armor::SetupBodyParts(BodyPartManager* pManager, int iFemale, bool bFirstPerson) {
+    for (int i = 0; i < 7; i++) {
+        WearablePart* pPart = &m_akParts[i];
+        if (pPart->m_cPart != -1) {
+            if (pPart->m_cPart == 0) pManager->RemoveActiveBodyPart(0, 1, true, 0);   // the hair, for a helmet
+            BodyPart* pBodyPart = (iFemale == 1 && pPart->m_pFemale) ? pPart->m_pFemale : pPart->m_pMale;
+            pManager->SetBodyPartForItem(this, pPart->m_cPart, pBodyPart, bFirstPerson);
+        }
+    }
+}

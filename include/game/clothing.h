@@ -8,6 +8,7 @@
 
 class Clothing : public PhysicalObject {
 public:
+    const char* GetSlotName();           // 0x004a38e0
     IteratedList m_kStolenList;          // +0x30
     char* m_pcName;                      // +0x44
     Script* m_pScript;                   // +0x48
@@ -23,5 +24,7 @@ public:
 };
 MW_ASSERT_OFFSET(Clothing, m_cSlot, 0xA8);
 MW_ASSERT_SIZE(Clothing, 0xB8);
+
+extern const char* g_apcClothingSlotNames[];   // 0x00794524: "Pants", "Shoes", ...
 
 #endif // GAME_CLOTHING_H

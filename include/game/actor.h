@@ -42,7 +42,11 @@ struct ItemStack {
 
 class Inventory {
 public:
+    float CalculateContainedWeight();                // 0x0049a080
     ItemStack* FindItemStack(BaseObject* pObject);   // 0x0049a6c0
+
+    // Bit 0: the stacks point at their objects; while it is clear (just
+    // loaded) m_pObject holds the object's id instead.
 
     unsigned int m_uiFlags;       // +0x00
     IteratedList m_kItemStacks;   // +0x04

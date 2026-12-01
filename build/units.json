@@ -79,10 +79,6 @@
         {
           "address": "0x004a1270",
           "name": "?GetSlotName@Armor@@QAEPBDXZ"
-        },
-        {
-          "address": "0x004a38e0",
-          "name": "?GetSlotName@Clothing@@QAEPBDXZ"
         }
       ]
     },
@@ -641,6 +637,16 @@
       ]
     },
     {
+      "source": "src/game/clothing.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004a38e0",
+          "name": "?GetSlotName@Clothing@@QAEPBDXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/faction.cpp",
       "module": "game",
       "functions": [
@@ -843,6 +849,20 @@
         {
           "address": "0x0050fbf0",
           "name": "?UpdateFatigueFillBar@@YAXHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/inventory.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049a080",
+          "name": "?CalculateContainedWeight@Inventory@@QAEMXZ"
+        },
+        {
+          "address": "0x0049a6c0",
+          "name": "?FindItemStack@Inventory@@QAEPAUItemStack@@PAVBaseObject@@@Z"
         }
       ]
     },
@@ -1335,20 +1355,6 @@
         {
           "address": "0x004d0ee0",
           "name": "?InsertEntry@LeveledItem@@QAE_NPAXG@Z"
-        }
-      ]
-    },
-    {
-      "source": "src/game/misc_objects18.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x0049a080",
-          "name": "?CalculateContainedWeight@Inventory@@QAEMXZ"
-        },
-        {
-          "address": "0x0049a6c0",
-          "name": "?FindItemStack@Inventory@@QAEPAUItemStack@@PAVItemObject@@@Z"
         }
       ]
     },

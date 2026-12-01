@@ -10,7 +10,8 @@ class BodyPartManager;
 
 class Armor : public PhysicalObject {
 public:
-    void SetupBodyParts(BodyPartManager* pManager, int iFemale, int iFirstPerson);   // 0x004a1280
+    const char* GetSlotName();                                                    // 0x004a1270
+    void SetupBodyParts(BodyPartManager* pManager, int iFemale, bool bFirstPerson);    // 0x004a1280: iFemale is compared with 1
 
     IteratedList m_kStolenList;    // +0x30
     char* m_pcName;                // +0x44
@@ -29,5 +30,7 @@ public:
 MW_ASSERT_OFFSET(Armor, m_akParts, 0x54);
 MW_ASSERT_OFFSET(Armor, m_iSlot, 0xA8);
 MW_ASSERT_SIZE(Armor, 0xC4);
+
+extern const char* g_apcArmorSlotNames[];   // 0x007944f8: "Helmet", "Cuirass", ...
 
 #endif // GAME_ARMOR_H
