@@ -5,8 +5,14 @@
 
 #include <ni/NiRefObject.h>
 
+class NiObject;
+class NiRTTI;
+
 class NiWireframeProperty : public NiRefObject {
 public:
+    static NiObject* CreateObject();
+    static const NiRTTI m_RTTI;
+
     void SetWireframe(bool bWireframe) {
         if (bWireframe) m_usFlags |= 1;
         else m_usFlags &= ~1;

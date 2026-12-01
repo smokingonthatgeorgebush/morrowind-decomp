@@ -1,30 +1,8 @@
 // WorldControllerRenderCamera::CameraData (MWSE's name): an NiCamera and its
 // frustum settings. Code 0x004044d0-0x00404bda.
 #include <mw/common.h>
-#include <ni/NiRefObject.h>
+#include <ni/NiCamera.h>
 #include <math.h>
-
-// NetImmerse's view frustum (camera space, near plane at distance 1).
-class NiFrustum {
-public:
-    float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
-};
-
-class NiCamera : public NiRefObject {
-public:
-    void SetViewFrustum(const NiFrustum& kFrustum) {
-        m_kViewFrustum.m_fLeft = kFrustum.m_fLeft;
-        m_kViewFrustum.m_fRight = kFrustum.m_fRight;
-        m_kViewFrustum.m_fTop = kFrustum.m_fTop;
-        m_kViewFrustum.m_fBottom = kFrustum.m_fBottom;
-        m_kViewFrustum.m_fNear = kFrustum.m_fNear;
-        m_kViewFrustum.m_fFar = kFrustum.m_fFar;
-    }
-    char m_pad008[0x100 - 0x8];
-    NiFrustum m_kViewFrustum;                // +0x100
-    char m_pad118[0x144 - 0x118];
-    NiPointer<NiRefObject> m_spUnknown144;   // +0x144
-};
 
 extern float DAT_007c47f8;   // smallest near plane distance
 extern float DAT_007c47fc;   // largest far/near ratio

@@ -13,6 +13,9 @@ class NiRTTI;
 // The NiObject virtual functions are declared here too, as in NiAVObject.h.
 class NiRenderer : public NiRefObject {
 public:
+    static NiObject* CreateObject();
+    static const NiRTTI m_RTTI;
+
     virtual const NiRTTI* GetRTTI() const;                    // 0x04
     virtual NiObject* CreateClone();                          // 0x08
     virtual void LoadBinary(void* pStream);                   // 0x0C
