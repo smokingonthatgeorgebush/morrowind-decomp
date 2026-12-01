@@ -275,7 +275,9 @@ public:
     void SetCurrentMagicFromSpell(Spell* pSpell);              // 0x0052b390
     IteratedList* GetCombatSpellList();                        // 0x0052b3c0
     SpellList* GetSpellList();                                 // 0x0052b3d0
+    void FUN_00521b70(MobileActor* pFriend);                   // adds a friendly actor
     void RetireMagic();                                        // 0x0052c990
+    void FUN_0052d2f0(int iUnknown);                           // AIPlanner::AssignMobileActor calls it with 0
     void RemoveEquippedConstantEffectEnchs();                  // 0x0052d010
     bool IsAffectedBySpell(Spell* pSpell);                     // 0x0052d0e0
     bool IsAffectedByEnchantment(Enchantment* pEnchantment);   // 0x0052d140

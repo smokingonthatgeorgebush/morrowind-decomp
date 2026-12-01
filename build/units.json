@@ -55,12 +55,22 @@
       ]
     },
     {
-      "source": "src/game/ai_planner.cpp",
+      "source": "src/game/ai_package.cpp",
       "module": "game",
       "functions": [
         {
           "address": "0x00534d70",
           "name": "?SetTargetActorAsFriend@AIPackage@@QAEXPAVMobileActor@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ai_planner.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00564df0",
+          "name": "?GetActivePackage@AIPlanner@@QAEPAVAIPackage@@XZ"
         },
         {
           "address": "0x00564e40",
@@ -1269,20 +1279,6 @@
         {
           "address": "0x0051ad20",
           "name": "??0Stream@TES3@@QAE@XZ"
-        },
-        {
-          "address": "0x00564df0",
-          "name": "?GetActivePackage@AIPlanner@@QAEPAVAIPackage@@XZ"
-        }
-      ]
-    },
-    {
-      "source": "src/game/misc_objects10.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x0056f730",
-          "name": "?CheckPlayerDist@ProcessManager@@QAEXXZ"
         }
       ]
     },
@@ -1493,6 +1489,16 @@
         {
           "address": "0x00633e40",
           "name": "?FindTileExact@InventoryData@@QAEPAVInventoryTile@@PAX0H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mob_manager.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0056f730",
+          "name": "?CheckPlayerDist@ProcessManager@@QAEXXZ"
         }
       ]
     },

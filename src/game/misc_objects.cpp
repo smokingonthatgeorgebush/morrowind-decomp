@@ -1,5 +1,5 @@
 // Small methods of BaseObject, PhysicalObject, TES3::Stream,
-// MagicSourceCombo, TES3File, AIPlanner and the menu-mode request.
+// MagicSourceCombo, TES3File and the menu-mode request.
 #include <windows.h>
 #include <mw/common.h>
 #include <stdlib.h>
@@ -102,20 +102,5 @@ void* MagicSourceCombo::GetSourceEffects() {
     default:
         return 0;
     }
-}
-
-class AIPackage;
-class AIPlanner {
-public:
-    AIPackage* GetActivePackage();
-    char m_pad00[0xC];
-    AIPackage* m_apPackages[(0x8C - 0xC) / 4];   // +0x0C
-    int m_iPackageCount;                         // +0x8C
-    int m_iActivePackage;                        // +0x90
-};
-
-AIPackage* AIPlanner::GetActivePackage() {
-    if (m_iPackageCount && m_iActivePackage != -1) return m_apPackages[m_iActivePackage];
-    return 0;
 }
 

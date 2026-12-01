@@ -1,4 +1,6 @@
-// The mob manager: adding and removing actors from the simulation.
+// The mob and process managers: adding and removing actors from the
+// simulation, and the AI's distance checks.
+#include <game/ai_planner.h>
 #include <game/mob_manager.h>
 #include <game/mobile.h>
 #include <game/reference.h>
@@ -36,4 +38,15 @@ void MobManager::RemoveMob(Reference* pReference) {
             pMobile->SetActorFlag40(true);
         }
     }
+}
+
+// The cursor is restored, so callers can be iterating the planners.
+void ProcessManager::CheckPlayerDist() {
+    m_kCriticalSection.Enter("ProcessManager::CheckPlayerDistance");
+    IteratedList::Node* pCursor = m_kAIPlanners.m_pCursor;
+    for (IteratedList::Node* p = m_kAIPlanners.GetFirst(); p; p = m_kAIPlanners.GetNext()) {
+        if (p->m_pData) ((AIPlanner*)p->m_pData)->FUN_00564f90();
+    }
+    m_kAIPlanners.m_pCursor = pCursor;
+    m_kCriticalSection.Leave();
 }

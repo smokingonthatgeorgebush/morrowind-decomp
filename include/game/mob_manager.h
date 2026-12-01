@@ -14,6 +14,7 @@ class Reference;
 class ProcessManager {
 public:
     void FUN_0056f040(Reference* pReference);   // forgets an actor's AI
+    void CheckPlayerDist();               // 0x0056f730
 
     MobilePlayer* m_pMobilePlayer;        // +0x00
     IteratedList m_kAIPlanners;           // +0x04
