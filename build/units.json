@@ -659,6 +659,24 @@
       ]
     },
     {
+      "source": "src/game/enchantment.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004aada0",
+          "name": "??0Enchantment@@QAE@XZ"
+        },
+        {
+          "address": "0x004aae80",
+          "name": "??_GEnchantment@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004aaea0",
+          "name": "??1Enchantment@@UAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/faction.cpp",
       "module": "game",
       "functions": [
@@ -1439,24 +1457,6 @@
         {
           "address": "0x0051f580",
           "name": "??1CrimeEvent@@QAE@XZ"
-        }
-      ]
-    },
-    {
-      "source": "src/game/misc_objects23.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x004aada0",
-          "name": "??0Enchantment@@QAE@XZ"
-        },
-        {
-          "address": "0x004aae80",
-          "name": "??_GEnchantment@@UAEPAXI@Z"
-        },
-        {
-          "address": "0x004aaea0",
-          "name": "??1Enchantment@@UAE@XZ"
         }
       ]
     },
