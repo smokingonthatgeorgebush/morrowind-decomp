@@ -25,7 +25,7 @@ public:
     virtual int Read(void* pBuffer, unsigned int uiSize);                  // +0x08
     virtual unsigned int Write(const void* pBuffer, unsigned int uiSize);  // +0x0C
     virtual void Seek(unsigned int uiPosition, int iOrigin);              // +0x10
-    void FUN_00475850();   // flushes
+    unsigned int GetPosition();   // 0x00475850
 };
 
 // A list whose first field is its count; that count is read through the

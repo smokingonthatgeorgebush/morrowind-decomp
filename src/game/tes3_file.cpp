@@ -62,12 +62,36 @@ void TES3File::SetToLoad(bool bLoad) {
     else m_uiFlags &= ~0xC;
 }
 
+// Starts a record at the end of the file; its size is filled in by
+// EndRecord.
+// NOT MATCHING YET (0x004b6b00): the original loads the tag first but stores
+// it through edi (the header pointer the Write call uses) after loading the
+// stream; ours stores it through esi before.
+int TES3File::WriteRecordHeader(int iTag, unsigned int uiFlags) {
+    m_kWriteFormHeader.m_uiFlags = uiFlags;
+    RecordHeader* pHeader = &m_kWriteFormHeader;
+    pHeader->m_uiTag = iTag;
+    m_kWriteFormHeader.m_uiSize = 0;
+    m_kWriteFormHeader.m_uiUnknown = 0;
+    m_pIOObject->Seek(0, g_aiFileSeekOrigins[2]);
+    m_uiFileOffsetCurrentForm = m_pIOObject->GetPosition();
+    m_uiBytesWritten = 0;
+    if (m_pIOObject->Write(pHeader, sizeof(RecordHeader)) < sizeof(RecordHeader)) {
+        errno;
+        m_iErrorCode = 10;
+        ReportWarning("Write Error in TES file");
+        return m_iErrorCode;
+    }
+    m_iErrorCode = 0;
+    return 0;
+}
+
 // Rewrites the record's header now that its size is known.
 int TES3File::EndRecord() {
     m_uiCountRecords++;
     m_kWriteFormHeader.m_uiSize = m_uiBytesWritten;
     m_pIOObject->Seek(m_uiFileOffsetCurrentForm, g_aiFileSeekOrigins[0]);
-    m_pIOObject->FUN_00475850();
+    m_pIOObject->GetPosition();
     if (m_pIOObject->Write(&m_kWriteFormHeader, sizeof(m_kWriteFormHeader)) < sizeof(m_kWriteFormHeader)) {
         errno;
         m_iErrorCode = 10;

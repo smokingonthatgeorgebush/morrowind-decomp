@@ -2298,6 +2298,10 @@
           "name": "??_GSound@@UAEPAXI@Z"
         },
         {
+          "address": "0x00510500",
+          "name": "??1Sound@@UAE@XZ"
+        },
+        {
           "address": "0x005109f0",
           "name": "?Release@Sound@@QAEXH@Z"
         },
@@ -2648,6 +2652,10 @@
         {
           "address": "0x0040fa80",
           "name": "?AddGlobalScript@WorldController@@QAEXPAVScript@@PAVReference@@@Z"
+        },
+        {
+          "address": "0x0040fb00",
+          "name": "?RemoveGlobalScript@WorldController@@QAEXPAVScript@@@Z"
         },
         {
           "address": "0x0040fb90",
