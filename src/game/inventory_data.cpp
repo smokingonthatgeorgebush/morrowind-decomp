@@ -1,0 +1,16 @@
+// The inventory menus' tiles: finding an item's tile.
+#include <game/inventory_data.h>
+
+InventoryTile* InventoryData::FindTileExact(BaseObject* pItem, ItemData* pItemData, int iTileType) {
+    for (std::vector<InventoryTile*>::iterator it = m_vecTiles.begin(); it != m_vecTiles.end(); it++) {
+        if ((*it)->m_pItem == pItem && (*it)->m_pItemData == pItemData && (*it)->m_iTileType == iTileType) return *it;
+    }
+    return 0;
+}
+
+InventoryTile* InventoryData::FindTile(BaseObject* pItem) {
+    for (std::vector<InventoryTile*>::iterator it = m_vecTiles.begin(); it != m_vecTiles.end(); it++) {
+        if ((*it)->m_pItem == pItem && ((*it)->m_uiFlags & 8) && (*it)->m_iTileType == 2) return *it;
+    }
+    return 0;
+}

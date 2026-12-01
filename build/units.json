@@ -985,6 +985,20 @@
       ]
     },
     {
+      "source": "src/game/inventory_data.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00633e40",
+          "name": "?FindTileExact@InventoryData@@QAEPAVInventoryTile@@PAVBaseObject@@PAVItemData@@H@Z"
+        },
+        {
+          "address": "0x00633e80",
+          "name": "?FindTile@InventoryData@@QAEPAVInventoryTile@@PAVBaseObject@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/item_data.cpp",
       "module": "game",
       "functions": [
@@ -1417,10 +1431,6 @@
         {
           "address": "0x004b6e80",
           "name": "??1GameSetting@@UAE@XZ"
-        },
-        {
-          "address": "0x00633e80",
-          "name": "?FindTile@InventoryData@@QAEPAVInventoryTile@@PAX@Z"
         }
       ]
     },
@@ -1445,10 +1455,6 @@
         {
           "address": "0x004af3a0",
           "name": "?UnloadId@DialogueInfo@@QAEXXZ"
-        },
-        {
-          "address": "0x00633e40",
-          "name": "?FindTileExact@InventoryData@@QAEPAVInventoryTile@@PAX0H@Z"
         }
       ]
     },
