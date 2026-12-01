@@ -126,6 +126,26 @@ void Element::RestoreVisibility() {
     }
 }
 
+// A menu is laid out at once (unless already waiting for an update); an
+// element inside one marks its menu for an update.
+void Element::SetVisible(bool bVisible) {
+    if (this == GetTopLevelParent() && (m_bVisibleAtLastUpdate != bVisible || m_bVisible != bVisible)) {
+        bool bWaiting = m_iUpdateReqTimestamp != 0;
+        TimingUpdate();
+        m_bVisibleAtLastUpdate = bVisible;
+        m_bVisible = bVisible;
+        m_bFlagVisibilityChanged = true;
+        if (!bWaiting) PerformLayout(1);
+        return;
+    }
+    if (m_bVisibleAtLastUpdate != bVisible || m_bVisible != bVisible) {
+        if (GetTopLevelParent()->m_iUpdateReqTimestamp == 0) GetTopLevelParent()->TimingUpdate();
+        m_bVisibleAtLastUpdate = bVisible;
+        m_bVisible = bVisible;
+        m_bFlagVisibilityChanged = true;
+    }
+}
+
 void Element::ShowWithEvent(bool bFireEvent) {
     Element* pMenu = GetTopLevelParent();
     bool bWaiting = pMenu->m_iUpdateReqTimestamp != 0;
