@@ -212,13 +212,22 @@ def parse(ins: list[tuple[int, str, str]]):
             r1 = re.fullmatch(r"WORD PTR " + off + ",ax", body[1][1])
             if r1:
                 return "setshort", offof(body[1][1])
+    # Scalar deleting destructor (hand-written replica; matches by address).
+    if len(body) == 9 and retarg == "0x4" \
+            and [b[0] for b in body] == ["push", "mov", "call", "test", "je", "push", "call", "add", "mov"]:
+        if body[0][1] == "esi" and body[1] == ("mov", "esi,ecx") \
+                and re.fullmatch(r"0x[0-9a-f]+", body[2][1]) \
+                and body[3][1] == "BYTE PTR [esp+0x8],0x1" and body[4][0] == "je" \
+                and body[5][1] == "esi" and body[6][1] == "0x727530" and body[7][1] == "esp,0x4" \
+                and body[8] == ("mov", "eax,esi"):
+            return "scalardelete", int(body[2][1], 16)
     # call FUN(0, a, b) from a two-argument stdcall wrapper.
     if len(body) == 6 and retarg == "0x8" \
             and [b[0] for b in body] == ["mov", "mov", "push", "push", "push", "call"]:
         if body[0] == ("mov", "eax,DWORD PTR [esp+0x8]") and body[1] == ("mov", "edx,DWORD PTR [esp+0x4]") \
                 and body[2][1] == "eax" and body[3][1] == "edx" and body[4][1] == "0x0" \
                 and re.fullmatch(r"0x[0-9a-f]+", body[5][1]):
-            return "call3std", int(body[5][1], 16)
+            return None  # register choice not steerable
     # Spin until a field clears or a marker changes.
     if len(body) == 6 and text[-1][0] == "jmp" \
             and [b[0] for b in body] == ["mov", "mov", "test", "je", "cmp", "jne"]:
@@ -226,7 +235,7 @@ def parse(ins: list[tuple[int, str, str]]):
         r4 = re.fullmatch(r"DWORD PTR \[eax\+0x([0-9a-f]+)\],(0x[0-9a-f]+)", body[4][1])
         if body[0] == ("mov", "eax,ecx") and r1 and body[2] == ("test", "ecx,ecx") \
                 and body[3][0] == "je" and r4 and body[5][0] == "jne":
-            return "spinloop", (int(r1.group(1) or "0", 16), int(r4.group(1), 16), int(r4.group(2), 16))
+            return None  # loop scheduling not steerable
     # Container size: (end - begin) / 4, or zero when empty.
     if len(body) == 6 and not retarg \
             and [b[0] for b in body] == ["mov", "test", "jne", "xor", "ret", "mov"]:
@@ -700,6 +709,17 @@ def cpp_for(address: int, kind: str, arg) -> tuple[str, str]:
                             "    short m_s;", "};",
                             f"void {cls}::Set(short sValue) {{ m_s = sValue; }}"]),
                 f"?Set@{cls}@@QAEXF@Z")
+    if kind == "scalardelete":
+        inner = f"I{address:08x}"
+        return ("\n".join([f"class {inner} {{", "public:", "    void Dtor();", "};  // resolved via symbols.json",
+                            f"class {cls} {{", "public:", f"    {cls}* ScalarDelete(unsigned char ucFlags);",
+                            "    int m_i;", "};",
+                            f"{cls}* {cls}::ScalarDelete(unsigned char ucFlags) {{",
+                            f"    {cls}* p = this;",
+                            f"    (({inner}*)this)->Dtor();",
+                            "    if (ucFlags & 1) operator delete(p);",
+                            "    return p; }"]),
+                f"?ScalarDelete@{cls}@@QAEPAV1@E@Z")
     if kind == "call3std":
         return ("\n".join([f'extern "C" void __stdcall FUN_{arg:08x}(int, int, int);',
                             f"void __stdcall Fwd{address:08x}(int iA, int iB) {{ FUN_{arg:08x}(0, iA, iB); }}"]),
@@ -989,6 +1009,8 @@ def main() -> None:
         elif kind == "ctorhelper":
             symbols["symbols"].setdefault(f"_FUN_{arg[0]:08x}", f"0x{arg[0]:08x}")
             symbols["symbols"].setdefault(f"_g_tbl{arg[3]:08x}", f"0x{arg[3]:08x}")
+        elif kind == "scalardelete":
+            symbols["symbols"].setdefault(f"?Dtor@I{a:08x}@@QAEXXZ", f"0x{arg:08x}")
         elif kind == "call3std":
             symbols["symbols"].setdefault(f"_FUN_{arg:08x}", f"0x{arg:08x}")
         elif kind == "callstore":
