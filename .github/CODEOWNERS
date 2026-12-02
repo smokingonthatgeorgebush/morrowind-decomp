@@ -1,0 +1,5 @@
+# The recipe is the project's shared state: PRs that touch it need a
+# maintainer review before merging.
+build/units.json           @smokingonthatgeorgebush
+build/symbols.json         @smokingonthatgeorgebush
+build/function_index.json  @smokingonthatgeorgebush
