@@ -212,6 +212,23 @@ def parse(ins: list[tuple[int, str, str]]):
             r1 = re.fullmatch(r"WORD PTR " + off + ",ax", body[1][1])
             if r1:
                 return "setshort", offof(body[1][1])
+    # free() a member pointer through the CRT import.
+    if len(body) == 4 and not retarg and [b[0] for b in body] == ["mov", "push", "call", "pop"]:
+        r0 = re.fullmatch(r"eax,DWORD PTR " + off, body[0][1])
+        if r0 and body[1][1] == "eax" and body[2][1] == "DWORD PTR ds:0x746278" and body[3][1] == "ecx":
+            return "freefield", offof(body[0][1])
+    # Free an argument (stdcall variants carry extra ignored args).
+    if len(body) == 5 and [b[0] for b in body] == ["mov", "push", "call", "pop"] + [] and not retarg:
+        pass
+    if len(body) == 4 and [b[0] for b in body] == ["mov", "push", "call", "pop"]:
+        if body[0] == ("mov", "eax,DWORD PTR [esp+0x4]") and body[1][1] == "eax" \
+                and body[2][1] == "0x727530" and body[3][1] == "ecx" and retarg in ("0x4", "0x8"):
+            return "deletearg", int(retarg, 16) // 4
+    # Forward one argument to a named-less function (cdecl).
+    if len(body) == 4 and not retarg and [b[0] for b in body] == ["mov", "push", "call", "pop"]:
+        if body[0] == ("mov", "eax,DWORD PTR [esp+0x4]") and body[1][1] == "eax" \
+                and re.fullmatch(r"0x[0-9a-f]+", body[2][1]) and body[3][1] == "ecx":
+            return "callarg1", int(body[2][1], 16)
     # Set a heap-string member through TES3_SetStringSlot.
     if len(body) == 6 and retarg == "0x4" \
             and [b[0] for b in body] == ["mov", "push", "add", "push", "call", "add"]:
@@ -650,6 +667,22 @@ def cpp_for(address: int, kind: str, arg) -> tuple[str, str]:
                             "    short m_s;", "};",
                             f"void {cls}::Set(short sValue) {{ m_s = sValue; }}"]),
                 f"?Set@{cls}@@QAEXF@Z")
+    if kind == "freefield":
+        return ("\n".join(['extern "C" __declspec(dllimport) void free(void* pValue);',
+                            f"class {cls} {{", "public:", "    void Destroy();",
+                            *([f"    char m_pad[{arg:#x}];"] if arg else []),
+                            "    void* m_p;", "};",
+                            f"void {cls}::Destroy() {{ free(m_p); }}"]),
+                f"?Destroy@{cls}@@QAEXXZ")
+    if kind == "deletearg":
+        extra = ", ".join(["int"] * (arg - 1))
+        sig = (", " + extra) if extra else ""
+        return ("\n".join([f"void __stdcall DeleteArg{address:08x}(void* pValue{sig}) {{ delete pValue; }}"]),
+                f"?DeleteArg{address:08x}@@YGXPAX{'H' * (arg - 1)}@Z")
+    if kind == "callarg1":
+        return ("\n".join([f'extern "C" void FUN_{arg:08x}(void* pValue);',
+                            f"void __cdecl CallArg{address:08x}(void* pValue) {{ FUN_{arg:08x}(pValue); }}"]),
+                f"?CallArg{address:08x}@@YAXPAX@Z")
     if kind == "stringslotset":
         return ("\n".join(['extern void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);',
                             f"class {cls} {{", "public:", "    void Set(const char* pcValue);",
@@ -885,6 +918,8 @@ def main() -> None:
         elif kind == "ctorhelper":
             symbols["symbols"].setdefault(f"_FUN_{arg[0]:08x}", f"0x{arg[0]:08x}")
             symbols["symbols"].setdefault(f"_g_tbl{arg[3]:08x}", f"0x{arg[3]:08x}")
+        elif kind == "callarg1":
+            symbols["symbols"].setdefault(f"_FUN_{arg:08x}", f"0x{arg:08x}")
         elif kind == "settingscmd":
             symbols["symbols"].setdefault("_g_pWorldController", "0x007c67dc")
             symbols["symbols"].setdefault(f"_FUN_{arg[1]:08x}", f"0x{arg[1]:08x}")

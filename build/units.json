@@ -97596,6 +97596,10 @@
           "name": "?Clear@F00412890@@QAEPAV1@XZ"
         },
         {
+          "address": "0x00414f90",
+          "name": "?Destroy@F00414f90@@QAEXXZ"
+        },
+        {
           "address": "0x00415140",
           "name": "?Take@F00415140@@QAEHXZ"
         },
@@ -99068,6 +99072,14 @@
           "name": "?Init@F0053ad20@@QAEXXZ"
         },
         {
+          "address": "0x00547190",
+          "name": "?DeleteArg00547190@@YGXPAX@Z"
+        },
+        {
+          "address": "0x005471f0",
+          "name": "?DeleteArg005471f0@@YGXPAXH@Z"
+        },
+        {
           "address": "0x00547200",
           "name": "?Set@F00547200@@QAEPAV1@PAX@Z"
         },
@@ -99276,6 +99288,10 @@
           "name": "?init005df890@@YAXXZ"
         },
         {
+          "address": "0x005e3d00",
+          "name": "?CallArg005e3d00@@YAXPAX@Z"
+        },
+        {
           "address": "0x005e8850",
           "name": "?Forward@F005e8850@@QAEXXZ"
         },
@@ -99332,16 +99348,32 @@
           "name": "?Forward@F00638db0@@QAEXXZ"
         },
         {
+          "address": "0x00639410",
+          "name": "?CallArg00639410@@YAXPAX@Z"
+        },
+        {
           "address": "0x0063b1b0",
           "name": "?Forward@F0063b1b0@@QAEXXZ"
+        },
+        {
+          "address": "0x0063b5d0",
+          "name": "?CallArg0063b5d0@@YAXPAX@Z"
         },
         {
           "address": "0x0063e4b0",
           "name": "?Forward@F0063e4b0@@QAEXXZ"
         },
         {
+          "address": "0x0063e630",
+          "name": "?CallArg0063e630@@YAXPAX@Z"
+        },
+        {
           "address": "0x00640680",
           "name": "?Forward@F00640680@@QAEXXZ"
+        },
+        {
+          "address": "0x00640960",
+          "name": "?CallArg00640960@@YAXPAX@Z"
         },
         {
           "address": "0x006424d0",
@@ -99350,6 +99382,10 @@
         {
           "address": "0x00643020",
           "name": "?Forward@F00643020@@QAEXXZ"
+        },
+        {
+          "address": "0x00643120",
+          "name": "?CallArg00643120@@YAXPAX@Z"
         },
         {
           "address": "0x00645900",
@@ -99368,12 +99404,32 @@
           "name": "?Forward@F00648510@@QAEXXZ"
         },
         {
+          "address": "0x00648670",
+          "name": "?CallArg00648670@@YAXPAX@Z"
+        },
+        {
+          "address": "0x00648680",
+          "name": "?CallArg00648680@@YAXPAX@Z"
+        },
+        {
+          "address": "0x00648690",
+          "name": "?CallArg00648690@@YAXPAX@Z"
+        },
+        {
           "address": "0x0064a810",
           "name": "?Forward@F0064a810@@QAEXXZ"
         },
         {
+          "address": "0x0064a8d0",
+          "name": "?CallArg0064a8d0@@YAXPAX@Z"
+        },
+        {
           "address": "0x0064bb70",
           "name": "?Forward@F0064bb70@@QAEXXZ"
+        },
+        {
+          "address": "0x0064c170",
+          "name": "?CallArg0064c170@@YAXPAX@Z"
         },
         {
           "address": "0x006521a0",
@@ -99406,6 +99462,10 @@
         {
           "address": "0x00660990",
           "name": "?Forward@F00660990@@QAEXXZ"
+        },
+        {
+          "address": "0x006617b0",
+          "name": "?CallArg006617b0@@YAXPAX@Z"
         },
         {
           "address": "0x006675ed",

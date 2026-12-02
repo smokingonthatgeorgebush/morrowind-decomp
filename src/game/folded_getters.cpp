@@ -3535,3 +3535,67 @@ public:
     char* m_pc;
 };
 void F004da5b0::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }
+
+// 0x005e3d00
+extern "C" void FUN_005e3d10(void* pValue);
+void __cdecl CallArg005e3d00(void* pValue) { FUN_005e3d10(pValue); }
+
+// 0x00639410
+extern "C" void FUN_00639420(void* pValue);
+void __cdecl CallArg00639410(void* pValue) { FUN_00639420(pValue); }
+
+// 0x0063b5d0
+extern "C" void FUN_0063b5e0(void* pValue);
+void __cdecl CallArg0063b5d0(void* pValue) { FUN_0063b5e0(pValue); }
+
+// 0x0063e630
+extern "C" void FUN_0063e640(void* pValue);
+void __cdecl CallArg0063e630(void* pValue) { FUN_0063e640(pValue); }
+
+// 0x00640960
+extern "C" void FUN_00640970(void* pValue);
+void __cdecl CallArg00640960(void* pValue) { FUN_00640970(pValue); }
+
+// 0x00643120
+extern "C" void FUN_00643130(void* pValue);
+void __cdecl CallArg00643120(void* pValue) { FUN_00643130(pValue); }
+
+// 0x00648670
+extern "C" void FUN_006486a0(void* pValue);
+void __cdecl CallArg00648670(void* pValue) { FUN_006486a0(pValue); }
+
+// 0x00648680
+extern "C" void FUN_00648c10(void* pValue);
+void __cdecl CallArg00648680(void* pValue) { FUN_00648c10(pValue); }
+
+// 0x00648690
+extern "C" void FUN_00648fd0(void* pValue);
+void __cdecl CallArg00648690(void* pValue) { FUN_00648fd0(pValue); }
+
+// 0x0064a8d0
+extern "C" void FUN_0064a8e0(void* pValue);
+void __cdecl CallArg0064a8d0(void* pValue) { FUN_0064a8e0(pValue); }
+
+// 0x0064c170
+extern "C" void FUN_0064c180(void* pValue);
+void __cdecl CallArg0064c170(void* pValue) { FUN_0064c180(pValue); }
+
+// 0x006617b0
+extern "C" void FUN_006945f0(void* pValue);
+void __cdecl CallArg006617b0(void* pValue) { FUN_006945f0(pValue); }
+
+// 0x00547190
+void __stdcall DeleteArg00547190(void* pValue) { delete pValue; }
+
+// 0x005471f0
+void __stdcall DeleteArg005471f0(void* pValue, int) { delete pValue; }
+
+// 0x00414f90
+extern "C" __declspec(dllimport) void free(void* pValue);
+class F00414f90 {
+public:
+    void Destroy();
+    char m_pad[0x4];
+    void* m_p;
+};
+void F00414f90::Destroy() { free(m_p); }
