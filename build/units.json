@@ -97656,6 +97656,10 @@
           "name": "?Set@F00446160@@QAEXXZ"
         },
         {
+          "address": "0x00458030",
+          "name": "?Make00458030@@YGPAVC00458030@@HH@Z"
+        },
+        {
           "address": "0x00459c70",
           "name": "?Get@F00459c70@@QAE_NXZ"
         },
@@ -98892,8 +98896,16 @@
           "name": "?Set@F00582b40@@QAEXHH@Z"
         },
         {
+          "address": "0x0058c000",
+          "name": "?Make0058c000@@YGPAVC0058c000@@HH@Z"
+        },
+        {
           "address": "0x0058d230",
           "name": "?Set@F0058d230@@QAEXHH@Z"
+        },
+        {
+          "address": "0x0058d890",
+          "name": "?Make0058d890@@YGPAVC0058d890@@HH@Z"
         },
         {
           "address": "0x005d55e0",

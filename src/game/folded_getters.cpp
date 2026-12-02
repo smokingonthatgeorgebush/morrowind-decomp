@@ -2178,8 +2178,7 @@ public:
     char m_pad[0x8];
     unsigned short m_us;
 };
-int F0050f5e0::Get() { return (m_us >> 0xb) & 0x1; }
-// 0x0050e100
+int F0050f5e0::Get() { return (m_us >> 0xb) & 0x1; }// 0x0050e100
 extern "C" char g_szAt007de6cc[];
 class F0050e100 {
 public:
@@ -2187,8 +2186,7 @@ public:
     char m_pad[0x74];
     const char* m_pc;
 };
-const char* F0050e100::Get() { if (m_pc) return m_pc; return g_szAt007de6cc; }
-// 0x00405a20
+const char* F0050e100::Get() { if (m_pc) return m_pc; return g_szAt007de6cc; }// 0x00405a20
 class I00405a20 {
 public:
     void Ctor();
@@ -2197,8 +2195,7 @@ class F00405a20 {
 public:
     void Init();
 };
-void F00405a20::Init() { ((I00405a20*)0x007c6100)->Ctor(); }
-// 0x004167d0
+void F00405a20::Init() { ((I00405a20*)0x007c6100)->Ctor(); }// 0x004167d0
 class I004167d0 {
 public:
     void Ctor();
@@ -2207,8 +2204,7 @@ class F004167d0 {
 public:
     void Init();
 };
-void F004167d0::Init() { ((I004167d0*)0x007c6ab8)->Ctor(); }
-// 0x00461340
+void F004167d0::Init() { ((I004167d0*)0x007c6ab8)->Ctor(); }// 0x00461340
 class I00461340 {
 public:
     void Ctor();
@@ -2217,8 +2213,7 @@ class F00461340 {
 public:
     void Init();
 };
-void F00461340::Init() { ((I00461340*)0x007c81a8)->Ctor(); }
-// 0x0049a670
+void F00461340::Init() { ((I00461340*)0x007c81a8)->Ctor(); }// 0x0049a670
 class I0049a670 {
 public:
     void Ctor();
@@ -2227,8 +2222,7 @@ class F0049a670 {
 public:
     void Init();
 };
-void F0049a670::Init() { ((I0049a670*)0x007ca098)->Ctor(); }
-// 0x004b93e0
+void F0049a670::Init() { ((I0049a670*)0x007ca098)->Ctor(); }// 0x004b93e0
 class I004b93e0 {
 public:
     void Ctor();
@@ -2237,8 +2231,7 @@ class F004b93e0 {
 public:
     void Init();
 };
-void F004b93e0::Init() { ((I004b93e0*)0x007ca900)->Ctor(); }
-// 0x004b96e0
+void F004b93e0::Init() { ((I004b93e0*)0x007ca900)->Ctor(); }// 0x004b96e0
 class I004b96e0 {
 public:
     void Ctor();
@@ -2247,8 +2240,7 @@ class F004b96e0 {
 public:
     void Init();
 };
-void F004b96e0::Init() { ((I004b96e0*)0x007ca868)->Ctor(); }
-// 0x004ef870
+void F004b96e0::Init() { ((I004b96e0*)0x007ca868)->Ctor(); }// 0x004ef870
 class I004ef870 {
 public:
     void Ctor();
@@ -2257,8 +2249,7 @@ class F004ef870 {
 public:
     void Init();
 };
-void F004ef870::Init() { ((I004ef870*)0x007ce2d0)->Ctor(); }
-// 0x0053a1f0
+void F004ef870::Init() { ((I004ef870*)0x007ce2d0)->Ctor(); }// 0x0053a1f0
 class I0053a1f0 {
 public:
     void Ctor();
@@ -2267,8 +2258,7 @@ class F0053a1f0 {
 public:
     void Init();
 };
-void F0053a1f0::Init() { ((I0053a1f0*)0x007cfb20)->Ctor(); }
-// 0x0053ad20
+void F0053a1f0::Init() { ((I0053a1f0*)0x007cfb20)->Ctor(); }// 0x0053ad20
 class I0053ad20 {
 public:
     void Ctor();
@@ -2277,8 +2267,7 @@ class F0053ad20 {
 public:
     void Init();
 };
-void F0053ad20::Init() { ((I0053ad20*)0x007cfbf0)->Ctor(); }
-// 0x00563230
+void F0053ad20::Init() { ((I0053ad20*)0x007cfbf0)->Ctor(); }// 0x00563230
 class I00563230 {
 public:
     void Ctor();
@@ -2287,8 +2276,7 @@ class F00563230 {
 public:
     void Init();
 };
-void F00563230::Init() { ((I00563230*)0x007d12e8)->Ctor(); }
-// 0x005df7d0
+void F00563230::Init() { ((I00563230*)0x007d12e8)->Ctor(); }// 0x005df7d0
 class I005df7d0 {
 public:
     void Ctor();
@@ -2297,8 +2285,7 @@ class F005df7d0 {
 public:
     void Init();
 };
-void F005df7d0::Init() { ((I005df7d0*)0x007d4398)->Ctor(); }
-// 0x005df800
+void F005df7d0::Init() { ((I005df7d0*)0x007d4398)->Ctor(); }// 0x005df800
 class I005df800 {
 public:
     void Ctor();
@@ -2307,8 +2294,7 @@ class F005df800 {
 public:
     void Init();
 };
-void F005df800::Init() { ((I005df800*)0x007d4328)->Ctor(); }
-// 0x00609870
+void F005df800::Init() { ((I005df800*)0x007d4328)->Ctor(); }// 0x00609870
 class I00609870 {
 public:
     void Ctor();
@@ -2317,232 +2303,199 @@ class F00609870 {
 public:
     void Init();
 };
-void F00609870::Init() { ((I00609870*)0x007d5838)->Ctor(); }
-// 0x0045a530
+void F00609870::Init() { ((I00609870*)0x007d5838)->Ctor(); }// 0x0045a530
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d007474e0;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7edc;
-void init0045a530() { g_f007c7edc = (float)(g_f00746470 / (2.0f * (float)cos(g_d007474e0))); }
-// 0x0045a550
+void init0045a530() { g_f007c7edc = (float)(g_f00746470 / (2.0f * (float)cos(g_d007474e0))); }// 0x0045a550
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d007474e8;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e6c;
-void init0045a550() { g_f007c7e6c = (float)(g_f00746470 / (2.0f * (float)cos(g_d007474e8))); }
-// 0x0045a570
+void init0045a550() { g_f007c7e6c = (float)(g_f00746470 / (2.0f * (float)cos(g_d007474e8))); }// 0x0045a570
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d007474f0;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e7c;
-void init0045a570() { g_f007c7e7c = (float)(g_f00746470 / (2.0f * (float)cos(g_d007474f0))); }
-// 0x0045a590
+void init0045a570() { g_f007c7e7c = (float)(g_f00746470 / (2.0f * (float)cos(g_d007474f0))); }// 0x0045a590
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d007474f8;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e98;
-void init0045a590() { g_f007c7e98 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007474f8))); }
-// 0x0045a5b0
+void init0045a590() { g_f007c7e98 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007474f8))); }// 0x0045a5b0
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d00747500;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7eac;
-void init0045a5b0() { g_f007c7eac = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747500))); }
-// 0x0045a5d0
+void init0045a5b0() { g_f007c7eac = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747500))); }// 0x0045a5d0
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d00747508;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e80;
-void init0045a5d0() { g_f007c7e80 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747508))); }
-// 0x0045a5f0
+void init0045a5d0() { g_f007c7e80 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747508))); }// 0x0045a5f0
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d00747510;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7ea0;
-void init0045a5f0() { g_f007c7ea0 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747510))); }
-// 0x0045a610
+void init0045a5f0() { g_f007c7ea0 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747510))); }// 0x0045a610
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d00747518;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7eb4;
-void init0045a610() { g_f007c7eb4 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747518))); }
-// 0x0045a630
+void init0045a610() { g_f007c7eb4 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747518))); }// 0x0045a630
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d00747520;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7ebc;
-void init0045a630() { g_f007c7ebc = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747520))); }
-// 0x0045a650
+void init0045a630() { g_f007c7ebc = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747520))); }// 0x0045a650
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d00747528;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7ec8;
-void init0045a650() { g_f007c7ec8 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747528))); }
-// 0x0045a670
+void init0045a650() { g_f007c7ec8 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747528))); }// 0x0045a670
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d00747530;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7eb0;
-void init0045a670() { g_f007c7eb0 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747530))); }
-// 0x0045a690
+void init0045a670() { g_f007c7eb0 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747530))); }// 0x0045a690
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d00747538;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7eb8;
-void init0045a690() { g_f007c7eb8 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747538))); }
-// 0x0045a6b0
+void init0045a690() { g_f007c7eb8 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747538))); }// 0x0045a6b0
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d00747540;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7ec4;
-void init0045a6b0() { g_f007c7ec4 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747540))); }
-// 0x0045a6d0
+void init0045a6b0() { g_f007c7ec4 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747540))); }// 0x0045a6d0
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d00747548;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7ecc;
-void init0045a6d0() { g_f007c7ecc = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747548))); }
-// 0x0045a6f0
+void init0045a6d0() { g_f007c7ecc = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747548))); }// 0x0045a6f0
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d00747550;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7ed8;
-void init0045a6f0() { g_f007c7ed8 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747550))); }
-// 0x0045a710
+void init0045a6f0() { g_f007c7ed8 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747550))); }// 0x0045a710
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d00747558;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7ec0;
-void init0045a710() { g_f007c7ec0 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747558))); }
-// 0x0045a730
+void init0045a710() { g_f007c7ec0 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747558))); }// 0x0045a730
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d00747560;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7ed4;
-void init0045a730() { g_f007c7ed4 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747560))); }
-// 0x0045a750
+void init0045a730() { g_f007c7ed4 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747560))); }// 0x0045a750
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d00747568;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e64;
-void init0045a750() { g_f007c7e64 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747568))); }
-// 0x0045a770
+void init0045a750() { g_f007c7e64 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747568))); }// 0x0045a770
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d00747570;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e74;
-void init0045a770() { g_f007c7e74 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747570))); }
-// 0x0045a790
+void init0045a770() { g_f007c7e74 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747570))); }// 0x0045a790
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d00747578;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e9c;
-void init0045a790() { g_f007c7e9c = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747578))); }
-// 0x0045a7b0
+void init0045a790() { g_f007c7e9c = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747578))); }// 0x0045a7b0
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d00747580;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7ea4;
-void init0045a7b0() { g_f007c7ea4 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747580))); }
-// 0x0045a7d0
+void init0045a7b0() { g_f007c7ea4 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747580))); }// 0x0045a7d0
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d00747588;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e70;
-void init0045a7d0() { g_f007c7e70 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747588))); }
-// 0x0045a7f0
+void init0045a7d0() { g_f007c7e70 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747588))); }// 0x0045a7f0
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d00747590;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e8c;
-void init0045a7f0() { g_f007c7e8c = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747590))); }
-// 0x0045a810
+void init0045a7f0() { g_f007c7e8c = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747590))); }// 0x0045a810
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d00747598;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7ea8;
-void init0045a810() { g_f007c7ea8 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747598))); }
-// 0x0045a830
+void init0045a810() { g_f007c7ea8 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747598))); }// 0x0045a830
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d007475a0;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7ed0;
-void init0045a830() { g_f007c7ed0 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475a0))); }
-// 0x0045a850
+void init0045a830() { g_f007c7ed0 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475a0))); }// 0x0045a850
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d007475a8;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e68;
-void init0045a850() { g_f007c7e68 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475a8))); }
-// 0x0045a870
+void init0045a850() { g_f007c7e68 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475a8))); }// 0x0045a870
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d007475b0;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e78;
-void init0045a870() { g_f007c7e78 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475b0))); }
-// 0x0045a890
+void init0045a870() { g_f007c7e78 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475b0))); }// 0x0045a890
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d007475b8;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e94;
-void init0045a890() { g_f007c7e94 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475b8))); }
-// 0x0045a8b0
+void init0045a890() { g_f007c7e94 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475b8))); }// 0x0045a8b0
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d007475c0;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e88;
-void init0045a8b0() { g_f007c7e88 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475c0))); }
-// 0x0045a8d0
+void init0045a8b0() { g_f007c7e88 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475c0))); }// 0x0045a8d0
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d007475c8;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e90;
-void init0045a8d0() { g_f007c7e90 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475c8))); }
-// 0x0045a8f0
+void init0045a8d0() { g_f007c7e90 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475c8))); }// 0x0045a8f0
 #include <math.h>
 #pragma intrinsic(cos)
 extern "C" const double g_d007475d0;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e84;
-void init0045a8f0() { g_f007c7e84 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475d0))); }
-// 0x00411b00
+void init0045a8f0() { g_f007c7e84 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475d0))); }// 0x00411b00
 class F00411b00 {
 public:
     F00411b00* Assign(F00411b00* pFrom);
     int m_i;
 };
-F00411b00* F00411b00::Assign(F00411b00* pFrom) { m_i = pFrom->m_i; return this; }
-// 0x00415140
+F00411b00* F00411b00::Assign(F00411b00* pFrom) { m_i = pFrom->m_i; return this; }// 0x00415140
 class F00415140 {
 public:
     int Take();
@@ -2550,8 +2503,7 @@ public:
     char m_pad1[0x3];
     int m_i;
 };
-int F00415140::Take() { int v = m_i; m_b = 0; return v; }
-// 0x0047e710
+int F00415140::Take() { int v = m_i; m_b = 0; return v; }// 0x0047e710
 class F0047e710 {
 public:
     int CopyAndReturn();
@@ -2560,8 +2512,7 @@ public:
     char m_padc[0x4];
     int m_b;
 };
-int F0047e710::CopyAndReturn() { m_b = m_a; return m_a; }
-// 0x0040d3a0
+int F0047e710::CopyAndReturn() { m_b = m_a; return m_a; }// 0x0040d3a0
 extern "C" char g_tbl00746600[];
 class I0040d3a0 {
 public:
@@ -2572,8 +2523,7 @@ public:
     void Ctor();
     void* m_vt;
 };
-void F0040d3a0::Ctor() { m_vt = g_tbl00746600; ((I0040d3a0*)this)->BaseCtor(); }
-// 0x00429b80
+void F0040d3a0::Ctor() { m_vt = g_tbl00746600; ((I0040d3a0*)this)->BaseCtor(); }// 0x00429b80
 extern "C" char g_tbl007468d0[];
 class I00429b80 {
 public:
@@ -2584,8 +2534,7 @@ public:
     void Ctor();
     void* m_vt;
 };
-void F00429b80::Ctor() { m_vt = g_tbl007468d0; ((I00429b80*)this)->BaseCtor(); }
-// 0x0042dbc0
+void F00429b80::Ctor() { m_vt = g_tbl007468d0; ((I00429b80*)this)->BaseCtor(); }// 0x0042dbc0
 extern "C" char g_tbl0074697c[];
 class I0042dbc0 {
 public:
@@ -2596,8 +2545,7 @@ public:
     void Ctor();
     void* m_vt;
 };
-void F0042dbc0::Ctor() { m_vt = g_tbl0074697c; ((I0042dbc0*)this)->BaseCtor(); }
-// 0x00439500
+void F0042dbc0::Ctor() { m_vt = g_tbl0074697c; ((I0042dbc0*)this)->BaseCtor(); }// 0x00439500
 extern "C" char g_tbl00746a5c[];
 class I00439500 {
 public:
@@ -2608,8 +2556,7 @@ public:
     void Ctor();
     void* m_vt;
 };
-void F00439500::Ctor() { m_vt = g_tbl00746a5c; ((I00439500*)this)->BaseCtor(); }
-// 0x00439850
+void F00439500::Ctor() { m_vt = g_tbl00746a5c; ((I00439500*)this)->BaseCtor(); }// 0x00439850
 extern "C" char g_tbl00746ad4[];
 class I00439850 {
 public:
@@ -2620,8 +2567,7 @@ public:
     void Ctor();
     void* m_vt;
 };
-void F00439850::Ctor() { m_vt = g_tbl00746ad4; ((I00439850*)this)->BaseCtor(); }
-// 0x00475640
+void F00439850::Ctor() { m_vt = g_tbl00746ad4; ((I00439850*)this)->BaseCtor(); }// 0x00475640
 extern "C" char g_tbl0074766c[];
 class I00475640 {
 public:
@@ -2632,8 +2578,7 @@ public:
     void Ctor();
     void* m_vt;
 };
-void F00475640::Ctor() { m_vt = g_tbl0074766c; ((I00475640*)this)->BaseCtor(); }
-// 0x004762d0
+void F00475640::Ctor() { m_vt = g_tbl0074766c; ((I00475640*)this)->BaseCtor(); }// 0x004762d0
 extern "C" char g_tbl0074768c[];
 class I004762d0 {
 public:
@@ -2644,8 +2589,7 @@ public:
     void Ctor();
     void* m_vt;
 };
-void F004762d0::Ctor() { m_vt = g_tbl0074768c; ((I004762d0*)this)->BaseCtor(); }
-// 0x004a4450
+void F004762d0::Ctor() { m_vt = g_tbl0074768c; ((I004762d0*)this)->BaseCtor(); }// 0x004a4450
 extern "C" char g_tbl007488fc[];
 class I004a4450 {
 public:
@@ -2656,8 +2600,7 @@ public:
     void Ctor();
     void* m_vt;
 };
-void F004a4450::Ctor() { m_vt = g_tbl007488fc; ((I004a4450*)this)->BaseCtor(); }
-// 0x004ad9f0
+void F004a4450::Ctor() { m_vt = g_tbl007488fc; ((I004a4450*)this)->BaseCtor(); }// 0x004ad9f0
 extern "C" char g_tbl007497f0[];
 class I004ad9f0 {
 public:
@@ -2668,8 +2611,7 @@ public:
     void Ctor();
     void* m_vt;
 };
-void F004ad9f0::Ctor() { m_vt = g_tbl007497f0; ((I004ad9f0*)this)->BaseCtor(); }
-// 0x004f17e0
+void F004ad9f0::Ctor() { m_vt = g_tbl007497f0; ((I004ad9f0*)this)->BaseCtor(); }// 0x004f17e0
 extern "C" char g_tbl0074a6cc[];
 class I004f17e0 {
 public:
@@ -2680,8 +2622,7 @@ public:
     void Ctor();
     void* m_vt;
 };
-void F004f17e0::Ctor() { m_vt = g_tbl0074a6cc; ((I004f17e0*)this)->BaseCtor(); }
-// 0x005114a0
+void F004f17e0::Ctor() { m_vt = g_tbl0074a6cc; ((I004f17e0*)this)->BaseCtor(); }// 0x005114a0
 extern "C" char g_tbl0074a9ec[];
 class I005114a0 {
 public:
@@ -2692,15 +2633,13 @@ public:
     void Ctor();
     void* m_vt;
 };
-void F005114a0::Ctor() { m_vt = g_tbl0074a9ec; ((I005114a0*)this)->BaseCtor(); }
-// 0x004ee8a0
+void F005114a0::Ctor() { m_vt = g_tbl0074a9ec; ((I005114a0*)this)->BaseCtor(); }// 0x004ee8a0
 class F004ee8a0 {
 public:
     F004ee8a0* Clear();
     int m_i;
 };
-F004ee8a0* F004ee8a0::Clear() { m_i = 0; return this; }
-// 0x004d4270
+F004ee8a0* F004ee8a0::Clear() { m_i = 0; return this; }// 0x004d4270
 struct C004d4270 {
     char m_pad[0x8];
     int m_i;
@@ -2709,8 +2648,7 @@ class F004d4270 {
 public:
     int Get(C004d4270* pSource);
 };
-int F004d4270::Get(C004d4270* pSource) { return pSource->m_i; }
-// 0x00561a10
+int F004d4270::Get(C004d4270* pSource) { return pSource->m_i; }// 0x00561a10
 class I00561a10 {
 public:
     char m_pad[0x40];
@@ -2722,48 +2660,72 @@ public:
     char m_pad[0x14];
     I00561a10* m_p;
 };
-void F00561a10::Set(int iValue) { m_p->m_i = iValue; }
-// 0x005d55e0
+void F00561a10::Set(int iValue) { m_p->m_i = iValue; }// 0x005d55e0
 extern "C" unsigned short g_g007d2a1a;
 extern "C" unsigned short g_g007d3da8;
-void copyglob005d55e0() { g_g007d3da8 = g_g007d2a1a; }
-// 0x005d55f0
+void copyglob005d55e0() { g_g007d3da8 = g_g007d2a1a; }// 0x005d55f0
 extern "C" unsigned short g_g007d29c8;
 extern "C" unsigned short g_g007d3d52;
-void copyglob005d55f0() { g_g007d3d52 = g_g007d29c8; }
-// 0x005d5600
+void copyglob005d55f0() { g_g007d3d52 = g_g007d29c8; }// 0x005d5600
 extern "C" unsigned short g_g007d29ca;
 extern "C" unsigned short g_g007d3e08;
-void copyglob005d5600() { g_g007d3e08 = g_g007d29ca; }
-// 0x005d5610
+void copyglob005d5600() { g_g007d3e08 = g_g007d29ca; }// 0x005d5610
 extern "C" unsigned short g_g007d29e4;
 extern "C" unsigned short g_g007d3d1c;
-void copyglob005d5610() { g_g007d3d1c = g_g007d29e4; }
-// 0x005d5620
+void copyglob005d5610() { g_g007d3d1c = g_g007d29e4; }// 0x005d5620
 extern "C" unsigned short g_g007d29da;
 extern "C" unsigned short g_g007d3cec;
-void copyglob005d5620() { g_g007d3cec = g_g007d29da; }
-// 0x005d5630
+void copyglob005d5620() { g_g007d3cec = g_g007d29da; }// 0x005d5630
 extern "C" unsigned short g_g007d29f6;
 extern "C" unsigned short g_g007d3d2a;
-void copyglob005d5630() { g_g007d3d2a = g_g007d29f6; }
-// 0x005d5640
+void copyglob005d5630() { g_g007d3d2a = g_g007d29f6; }// 0x005d5640
 extern "C" unsigned short g_g007d2a48;
 extern "C" unsigned short g_g007d3cf0;
-void copyglob005d5640() { g_g007d3cf0 = g_g007d2a48; }
-// 0x005d58d0
+void copyglob005d5640() { g_g007d3cf0 = g_g007d2a48; }// 0x005d58d0
 extern "C" unsigned short g_g007d2aea;
 extern "C" unsigned short g_g007d3df8;
-void copyglob005d58d0() { g_g007d3df8 = g_g007d2aea; }
-// 0x005d58e0
+void copyglob005d58d0() { g_g007d3df8 = g_g007d2aea; }// 0x005d58e0
 extern "C" unsigned short g_g007d2a74;
 extern "C" unsigned short g_g007d3de8;
-void copyglob005d58e0() { g_g007d3de8 = g_g007d2a74; }
-// 0x005d58f0
+void copyglob005d58e0() { g_g007d3de8 = g_g007d2a74; }// 0x005d58f0
 extern "C" unsigned short g_g007d2a4a;
 extern "C" unsigned short g_g007d3d16;
-void copyglob005d58f0() { g_g007d3d16 = g_g007d2a4a; }
-// 0x005d5900
+void copyglob005d58f0() { g_g007d3d16 = g_g007d2a4a; }// 0x005d5900
 extern "C" unsigned short g_g007d2a4c;
 extern "C" unsigned short g_g007d3dea;
 void copyglob005d5900() { g_g007d3dea = g_g007d2a4c; }
+// 0x00458030
+class C00458030 {
+public:
+    char m_pad0[0x4];
+    int m_a;
+    char m_pad8[0xc];
+    int m_b;
+};
+C00458030* __stdcall Make00458030(int iA, int iB) {
+    C00458030* p = new C00458030;
+    p->m_a = iA; p->m_b = iB; return p; }
+
+// 0x0058c000
+class C0058c000 {
+public:
+    char m_pad0[0x4];
+    int m_a;
+    char m_pad8[0x18];
+    int m_b;
+};
+C0058c000* __stdcall Make0058c000(int iA, int iB) {
+    C0058c000* p = new C0058c000;
+    p->m_a = iA; p->m_b = iB; return p; }
+
+// 0x0058d890
+class C0058d890 {
+public:
+    char m_pad0[0x4];
+    int m_a;
+    char m_pad8[0x10];
+    int m_b;
+};
+C0058d890* __stdcall Make0058d890(int iA, int iB) {
+    C0058d890* p = new C0058d890;
+    p->m_a = iA; p->m_b = iB; return p; }

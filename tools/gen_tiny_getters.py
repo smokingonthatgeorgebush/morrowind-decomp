@@ -112,6 +112,36 @@ def parse(ins: list[tuple[int, str, str]]):
         r1 = re.fullmatch(r"ds:(0x[0-9a-f]+),ax", body[1][1])
         if r0 and r1:
             return "copyglob16", (int(r0.group(1), 16), int(r1.group(1), 16))
+    # Wrappers around operator delete / new, and _atexit initialisers.
+    call_target = None
+    for i, (mn, op) in enumerate(body):
+        if mn == "call":
+            call_target = int(op, 16) if re.fullmatch(r"0x[0-9a-f]+", op) else None
+    if call_target == 0x727530:  # ??3@YAXPAX@Z  operator delete
+        if len(body) == 3 and [b[0] for b in body] == ["mov", "push", "call"] and not retarg:
+            r = re.fullmatch(r"eax,DWORD PTR " + off, body[0][1])
+            if r and body[1][1] == "eax" and offof(body[0][1]) > 0:
+                return "deletefield", offof(body[0][1])
+        if len(body) == 4 and [b[0] for b in body] == ["mov", "mov", "push", "call"] and retarg == "0x4":
+            if body[0] == ("mov", "eax,DWORD PTR [esp+0x4]") and body[1] == ("mov", "ecx,DWORD PTR [eax]") \
+                    and body[2][1] == "ecx":
+                return "deletep", 0
+    if call_target == 0x727692 and len(body) == 7 and retarg == "0x8":  # ??2@YAPAXI@Z operator new
+        r0 = re.fullmatch(r"(0x[0-9a-f]+)", body[0][1])
+        r5 = re.fullmatch(r"DWORD PTR \[eax(?:\+0x([0-9a-f]+))?\],ecx", body[5][1])
+        r6 = re.fullmatch(r"DWORD PTR \[eax(?:\+0x([0-9a-f]+))?\],edx", body[6][1])
+        if [b[0] for b in body] == ["push", "call", "mov", "mov", "add", "mov", "mov"] \
+                and body[0][1].startswith("0x") and body[1][1] == "0x727692" \
+                and body[2][1] == "ecx,DWORD PTR [esp+0x8]" and body[3][1] == "edx,DWORD PTR [esp+0xc]" \
+                and body[4][1] == "esp,0x4" and r5 and r6:
+            return "newinit", (int(r0.group(1), 16),
+                               int(r5.group(1) or "0", 16), int(r6.group(1) or "0", 16))
+    if call_target == 0x72758c and len(body) == 3 and [b[0] for b in body] == ["push", "mov", "call"] \
+            and not retarg:  # _atexit
+        r0 = re.fullmatch(r"(0x[0-9a-f]+)", body[0][1])
+        r1 = re.fullmatch(r"DWORD PTR ds:(0x[0-9a-f]+),0x0", body[1][1])
+        if r0 and r1 and body[2][1] == "0x72758c":
+            return "atexitinit", (int(r0.group(1), 16), int(r1.group(1), 16))
     # Take a value and clear a flag in the same call.
     if len(body) == 2 and not retarg and body[0][0] == "mov" and body[1][0] == "mov":
         r0 = re.fullmatch(r"eax,DWORD PTR " + off, body[0][1])
@@ -392,6 +422,40 @@ def cpp_for(address: int, kind: str, arg) -> tuple[str, str]:
                             "    const char* m_pc;", "};",
                             f"const char* {cls}::Get() {{ if (m_pc) return m_pc; return {fallback}; }}"]),
                 f"?Get@{cls}@@QAEPBDXZ")
+    if kind == "deletefield":
+        return ("\n".join([f"class {cls} {{", "public:", "    void Destroy();",
+                            *([f"    char m_pad[{arg:#x}];"] if arg else []),
+                            "    void* m_p;", "};",
+                            f"void {cls}::Destroy() {{ delete m_p; }}"]),
+                f"?Destroy@{cls}@@QAEXXZ")
+    if kind == "deletep":
+        return ("\n".join([f"class {cls} {{", "public:", "    static void DelP(void** ppValue);", "};",
+                            f"void {cls}::DelP(void** ppValue) {{ delete *ppValue; }}"]),
+                f"?DelP@{cls}@@SAXPAPAX@Z")
+    if kind == "newinit":
+        size, oa, ob = arg
+        cname = f"C{address:08x}"
+        fields = sorted([(oa, "int m_a;"), (ob, "int m_b;")])
+        decls, prev = [], 0
+        for o, decl in fields:
+            if o > prev:
+                decls.append(f"    char m_pad{prev:x}[{o - prev:#x}];")
+            decls.append(f"    {decl}")
+            prev = o + 4
+        if size > prev:
+            decls.append(f"    char m_pad{prev:x}[{size - prev:#x}];")
+        return ("\n".join([f"class {cname} {{", "public:", *decls, "};",
+                            f"{cname}* __stdcall Make{address:08x}(int iA, int iB) {{",
+                            f"    {cname}* p = new {cname};",
+                            "    p->m_a = iA; p->m_b = iB; return p; }"]),
+                f"?Make{address:08x}@@YGPAV{cname}@@HH@Z")
+    if kind == "atexitinit":
+        dtor, gaddr = arg
+        return ("\n".join(['extern "C" int _atexit(void (__cdecl*)());',
+                            f'extern "C" void dtor{dtor:08x}();',
+                            f'extern "C" int g_g{gaddr:08x};',
+                            f"void init{a if False else address:08x}() {{ g_g{gaddr:08x} = 0; _atexit(dtor{dtor:08x}); }}"]),
+                f"?init{address:08x}@@YAXXZ")
     if kind == "clearret0":
         return ("\n".join([f"class {cls} {{", "public:", f"    {cls}* Clear();",
                             "    int m_i;", "};",
@@ -557,7 +621,7 @@ def main() -> None:
     if defs:
         with open(path, "a") as f:
             for a, definition in defs:
-                f.write(f"\n// 0x{a:010x}\n{definition}\n")
+                f.write(f"\n// 0x{a:08x}\n{definition}\n")
 
     entries = []
     symbols = json.loads((ROOT / "build/symbols.json").read_text())
@@ -570,6 +634,9 @@ def main() -> None:
             symbols["symbols"].setdefault(f"?Forward@I{a:08x}@@QAEXXZ", f"0x{arg[1]:08x}")
         elif kind == "initcall":
             symbols["symbols"].setdefault(f"?Ctor@I{a:08x}@@QAEXXZ", f"0x{arg[1]:08x}")
+        elif kind in ("atexitinit",):
+            symbols["symbols"].setdefault(f"_dtor{arg[0]:08x}", f"0x{arg[0]:08x}")
+            symbols["symbols"].setdefault(f"_g_g{arg[1]:08x}", f"0x{arg[1]:08x}")
         elif kind == "copyglob16":
             symbols["symbols"].setdefault(f"_g_g{arg[0]:08x}", f"0x{arg[0]:08x}")
             symbols["symbols"].setdefault(f"_g_g{arg[1]:08x}", f"0x{arg[1]:08x}")
