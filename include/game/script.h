@@ -51,6 +51,8 @@ public:
     Script();                                                        // 0x004fd830
     virtual ~Script();                                               // 0x004fd8e0
     void Execute(Reference* pReference, ScriptVariables* pVariables, DialogueInfo* pInfo, Reference* pReference2);   // 0x005028a0
+    int FUN_004ffcc0();                                              // 0x004ffcc0: evaluate the current condition
+    void FUN_00500510(int iUnknown);                                 // 0x00500510: fetch and decode the next opcode
     float executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseObject* pObjectParam);   // 0x00505770
     short GetShortValue(unsigned int uiIndex, bool bUseLocalVars);   // 0x004ffb90
     long GetLongValue(unsigned int uiIndex, bool bUseLocalVars);     // 0x004ffc00
@@ -95,6 +97,7 @@ public:
     InfixToPostfix();                                        // 0x00478600
     ~InfixToPostfix();                                       // 0x006e9a00 (folded)
     char* Parse(const char* pcExpression, bool bFlag);       // 0x00478620
+    double FUN_004790e0(const char* pcExpression, Script* pScript, int iBufferSize);   // 0x004790e0
 
     int m_iError;              // +0x000: 0, or 5 when the expression fails
     char m_pad004[0x444 - 0x004];
@@ -180,5 +183,33 @@ MW_ASSERT_SIZE(ScriptCompiler, 0x47C);
 
 // The error reporter used by the compiler; the first argument is ignored.
 void ReportScriptError(ScriptCompiler* pCompiler, const char* pcFormat, ...);   // 0x004f72e0
+
+// The interpreter's state (see src/game/script.cpp). The program counter,
+// the decoded operand of the current opcode, and the reference the script
+// runs for.
+extern int DAT_007cebb0;             // 0x007cebb0: program counter
+extern int DAT_007cebc0;             // 0x007cebc0: branch delta
+extern char DAT_007ceba8;            // 0x007ceba8: operand type ('s','l','f',...)
+extern int DAT_007cebb4;             // 0x007cebb4: operand index
+extern void* DAT_007cec04;           // 0x007cec04: the object the variable belongs to
+extern void* DAT_007cec08;           // 0x007cec08: the ScriptVariables holding it
+extern Reference* DAT_007cebec;      // 0x007cebec: the reference running the script
+extern BaseObject* DAT_007cebf4;     // 0x007cebf4: its base object
+extern DialogueInfo* DAT_007cebfc;   // 0x007cebfc: the dialogue info
+extern Reference* DAT_007cebf0;      // 0x007cebf0: the second reference
+extern char DAT_007cebdd;            // 0x007cebdd
+extern void* DAT_007cec18;           // 0x007cec18: the item data being run
+extern int DAT_007cec0c;             // 0x007cec0c: 1 while logging to the console file
+extern char DAT_007ce6f8[0x200];     // 0x007ce6f8: the expression scratch buffer
+extern float DAT_007cea48;           // 0x007cea48
+extern float DAT_007cea4c;           // 0x007cea4c
+extern float DAT_007cea50;           // 0x007cea50
+extern int DAT_007d5bb8;             // 0x007d5bb8
+extern void* DAT_007c9794;           // 0x007c9794: a function pointer
+extern int DAT_007cebdc_holder;      // placeholder
+
+// The runtime trace logger (0x0040f970): prints the current instruction
+// when tracing is on.
+void FUN_0040f970(void* pWorldController, const char* pcFormat, ...);   // 0x0040f970
 
 #endif // GAME_SCRIPT_H

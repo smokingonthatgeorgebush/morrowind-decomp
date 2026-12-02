@@ -1553,6 +1553,10 @@
     "?ReportScriptError@@YAXPAVScriptCompiler@@PBDZZ": "0x004f72e0",
     "?GetSecondary@ThreadSafeStringBuffer@@QAEPADXZ": "0x004d51e0",
     "?FindFirstInstanceOfObjectId@NonDynamicData@@QAEPAVReference@@PBD@Z": "0x004b8f50",
-    "?executeScriptOpCode@Script@@QAEMIDPAVBaseObject@@@Z": "0x00505770"
+    "?executeScriptOpCode@Script@@QAEMIDPAVBaseObject@@@Z": "0x00505770",
+    "?FUN_004ffcc0@Script@@QAEHXZ": "0x004ffcc0",
+    "?FUN_00500510@Script@@QAEXH@Z": "0x00500510",
+    "?FUN_004790e0@InfixToPostfix@@QAENPBDPAVScript@@H@Z": "0x004790e0",
+    "?FUN_0040f970@@YAXPAXPBDPZZ": "0x0040f970"
   }
 }
