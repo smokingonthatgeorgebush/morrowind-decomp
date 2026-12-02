@@ -19,6 +19,7 @@ written, never code bytes.
 from __future__ import annotations
 
 import argparse
+import re
 import json
 import re
 import subprocess
@@ -180,6 +181,14 @@ def main() -> None:
         by_module[module_of.get(a, "game")]["functions"] += 1
         by_module[module_of.get(a, "game")]["bytes"] += index[a]
 
+    # Work in progress: functions with a "// NOT MATCHING YET" comment
+    wip_re = re.compile(r"// NOT MATCHING YET\s*\(?(0x[0-9a-fA-F]{8})\)?\s*:?\s*(.*)")
+    wip = []
+    for src_file in sorted((ROOT / "src").rglob("*.c*")):
+        for m in wip_re.finditer(src_file.read_text(encoding="utf-8", errors="replace")):
+            wip.append({"address": m.group(1), "file": src_file.relative_to(ROOT).as_posix(),
+                        "note": m.group(2).strip()[:120]})
+
     now = time.gmtime()
     progress = {
         "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", now),
@@ -189,6 +198,7 @@ def main() -> None:
         "units": len(units),
         "by_section": [{"section": k, **v} for k, v in sorted(by_section.items())],
         "by_module": [{"module": k, **v} for k, v in sorted(by_module.items(), key=lambda kv: -kv[1]["bytes"])],
+        "wip": wip,
     }
     DATA.mkdir(parents=True, exist_ok=True)
     save_json(DATA / "progress.json", progress)

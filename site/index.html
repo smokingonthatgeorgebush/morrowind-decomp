@@ -155,6 +155,20 @@ summary { cursor: pointer; font-weight: 500; }
         Bytes are the honest measure: function counts flatter, because small functions are easy.</p>
     </div>
   </section>
+  <section aria-labelledby="h-subsystems">
+    <h2 id="h-subsystems">By subsystem</h2>
+    <div class="card">
+      <table id="subsystems"><thead><tr><th>Module</th><th class="num">Functions</th><th class="num">Bytes</th></tr></thead><tbody></tbody></table>
+      <p class="muted">Matched functions only; the recipe groups every unit into a module.</p>
+    </div>
+  </section>
+  <section aria-labelledby="h-wip">
+    <h2 id="h-wip">Work in progress</h2>
+    <div class="card">
+      <ul id="wip-list" class="muted" style="margin:0"></ul>
+      <p class="muted" id="wip-empty" style="display:none">Nothing in progress right now — the list fills from "NOT MATCHING YET" comments in src/.</p>
+    </div>
+  </section>
 
   <section aria-labelledby="h-how">
     <h2 id="h-how">How it works</h2>
@@ -219,6 +233,21 @@ async function load() {
       <td class="num">${fmt(s.matched_bytes)}</td><td class="num">${pctText(pct(s.matched_bytes, s.bytes))}</td>`;
     tb.appendChild(tr);
   }
+  const sm = document.querySelector("#subsystems tbody");
+  for (const m of (p.by_module || [])) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><code>${esc(m.module)}</code></td><td class="num">${fmt(m.functions)}</td><td class="num">${fmt(m.bytes)}</td>`;
+    sm.appendChild(tr);
+  }
+  const wl = document.getElementById("wip-list");
+  const wip = p.wip || [];
+  document.getElementById("wip-empty").style.display = wip.length ? "none" : "block";
+  for (const w of wip) {
+    const li = document.createElement("li");
+    li.textContent = `${w.address} (${w.file}): ${w.note}`;
+    wl.appendChild(li);
+  }
+
   drawChart(h, p.total.bytes);
   const board = await fetch("data/scoreboard.json").then(r => r.json()).catch(() => []);
   drawBoard(board, p.matched.bytes);
