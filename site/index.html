@@ -129,6 +129,7 @@ summary { cursor: pointer; font-weight: 500; }
         <div class="tile"><div class="k">Source units</div><div class="v" id="t-units">-</div></div>
         <div class="tile"><div class="k">Last updated</div><div class="v" id="t-date">-</div></div>
       </div>
+      <p class="muted" style="margin:12px 0 0;font-size:13.5px" id="verified">Verified build: loading…</p>
     </div>
   </section>
 
@@ -153,6 +154,13 @@ summary { cursor: pointer; font-weight: 500; }
       <table id="sections"><thead><tr><th>Section</th><th class="num">Functions</th><th class="num">Matched</th><th class="num">Bytes</th><th class="num">Matched bytes</th><th class="num">%</th></tr></thead><tbody></tbody></table>
       <p class="muted" style="margin:12px 0 0;font-size:13.5px">Function boundaries come from a first-pass scan of the executable and will be refined as work proceeds.
         Bytes are the honest measure: function counts flatter, because small functions are easy.</p>
+    </div>
+  </section>
+  <section aria-labelledby="h-kinds">
+    <h2 id="h-kinds">Hand-written vs generated</h2>
+    <div class="card">
+      <table id="kinds"><thead><tr><th>Kind</th><th class="num">Functions</th><th class="num">Bytes</th><th class="num">% of all code</th></tr></thead><tbody></tbody></table>
+      <p class="muted">"Initialisers" are compiler-generated NI_REGISTER_LOADER boilerplate reconstructed from the binary's static initialiser blocks. The headline counts hand-written game code only.</p>
     </div>
   </section>
   <section aria-labelledby="h-subsystems">
@@ -214,10 +222,16 @@ async function load() {
     fetch("data/progress.json").then(r => r.json()),
     fetch("data/history.json").then(r => r.json()).catch(() => []),
   ]);
+  const kinds = {};
+  for (const k of (p.by_kind || [])) kinds[k.kind] = k;
+  const written = kinds["hand-written"] || {bytes: 0, functions: 0};
+  const init = kinds["initialisers"] || {bytes: 0, functions: 0};
+  const gameShare = pct(written.bytes, p.total.bytes);
   const share = pct(p.matched.bytes, p.total.bytes);
-  document.getElementById("pct").innerHTML = pctText(share) + "<small>of bytes</small>";
+  document.getElementById("pct").innerHTML = pctText(gameShare) + "<small>of game code</small>";
   document.getElementById("pct-sub").textContent =
-    `${fmt(p.matched.bytes)} of ${fmt(p.total.bytes)} bytes of code match the original exactly`;
+    `${fmt(written.bytes)} bytes of hand-written game code match the original exactly ` +
+    `(${fmt(init.bytes)} bytes of generated static initialisers on top — ${fmt(p.matched.bytes)} total)`;
   document.getElementById("meter").style.width = Math.min(100, share) + "%";
   document.getElementById("meter-label").setAttribute("aria-label", pctText(share) + " of bytes matched");
   document.getElementById("t-fn").textContent = `${fmt(p.matched.functions)} / ${fmt(p.total.functions)}`;
@@ -232,6 +246,12 @@ async function load() {
       <td class="num">${fmt(s.matched_functions)}</td><td class="num">${fmt(s.bytes)}</td>
       <td class="num">${fmt(s.matched_bytes)}</td><td class="num">${pctText(pct(s.matched_bytes, s.bytes))}</td>`;
     tb.appendChild(tr);
+  }
+  const kt = document.querySelector("#kinds tbody");
+  for (const k of (p.by_kind || [])) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><code>${esc(k.kind)}</code></td><td class="num">${fmt(k.functions)}</td><td class="num">${fmt(k.bytes)}</td><td class="num">${pctText(pct(k.bytes, p.total.bytes))}</td>`;
+    kt.appendChild(tr);
   }
   const sm = document.querySelector("#subsystems tbody");
   for (const m of (p.by_module || [])) {
@@ -251,6 +271,26 @@ async function load() {
   drawChart(h, p.total.bytes);
   const board = await fetch("data/scoreboard.json").then(r => r.json()).catch(() => []);
   drawBoard(board, p.matched.bytes);
+
+  // Last verified build: published by tools/publish_results.py on the `verified` branch.
+  const REPO = "smokingonthatgeorgebush/morrowind-decomp";
+  const v = await fetch(`https://raw.githubusercontent.com/${REPO}/verified/verified/manifest.json`)
+    .then(r => r.ok ? r.json() : null).catch(() => null);
+  const vel = document.getElementById("verified");
+  if (!v) {
+    vel.textContent = "No verified build published yet. Anyone with the game can run " +
+      "python3 tools/publish_results.py to publish one — the full log and results land on the verified branch for anyone to check.";
+  } else {
+    const ok = Object.entries(v.functions).filter(([s]) => s === "match").map(([, n]) => n)[0] || 0;
+    const total = Object.values(v.functions).reduce((a, b) => a + b, 0);
+    const status = v.all_match ? "all functions matched" : "some functions did not match";
+    vel.innerHTML = `Last verified build: <strong>${esc(v.generated.slice(0, 10))}</strong> — ` +
+      `<strong>${fmt(ok)}/${fmt(total)}</strong> functions OK, ${fmt(v.matched_bytes)} bytes — ` +
+      `${esc(v.image)} — built from <a href="${esc(v.main_commit_url)}">main @ ${esc(v.main_commit.slice(0, 12))}</a> — ` +
+      `<a href="https://github.com/${REPO}/blob/verified/verified/results.log">full build log</a> ` +
+      `(${esc(status)}). CI cannot touch the original executable, so a human with the game publishes each verified run ` +
+      `with <code>tools/publish_results.py</code>; the branch's git history is the audit trail.`;
+  }
 }
 
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]); }

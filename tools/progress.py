@@ -177,9 +177,23 @@ def main() -> None:
             s["matched_functions"] += 1
             s["matched_bytes"] += n
     by_module = defaultdict(lambda: {"functions": 0, "bytes": 0})
+    source_of = {f.address: u.source for u in units for f in u.functions}
+    # Hand-written vs generated: the recipe's static initialisers (src/tu/)
+    # are compiler-generated boilerplate, not decompiled game logic.
+    by_kind = defaultdict(lambda: {"functions": 0, "bytes": 0})
     for a in matched:
-        by_module[module_of.get(a, "game")]["functions"] += 1
-        by_module[module_of.get(a, "game")]["bytes"] += index[a]
+        mod = module_of.get(a, "game")
+        by_module[mod]["functions"] += 1
+        by_module[mod]["bytes"] += index[a]
+        srcf = source_of.get(a, "")
+        if srcf.startswith("src/tu/"):
+            kind = "initialisers"
+        elif srcf.startswith("src/"):
+            kind = "hand-written"
+        else:
+            kind = "other"
+        by_kind[kind]["functions"] += 1
+        by_kind[kind]["bytes"] += index[a]
 
     # Work in progress: functions with a "// NOT MATCHING YET" comment
     wip_re = re.compile(r"// NOT MATCHING YET\s*\(?(0x[0-9a-fA-F]{8})\)?\s*:?\s*(.*)")
@@ -198,6 +212,7 @@ def main() -> None:
         "units": len(units),
         "by_section": [{"section": k, **v} for k, v in sorted(by_section.items())],
         "by_module": [{"module": k, **v} for k, v in sorted(by_module.items(), key=lambda kv: -kv[1]["bytes"])],
+        "by_kind": [{"kind": k, **v} for k, v in sorted(by_kind.items(), key=lambda kv: -kv[1]["bytes"])],
         "wip": wip,
     }
     DATA.mkdir(parents=True, exist_ok=True)
