@@ -76,3 +76,9 @@ Quad* __stdcall CopyQuadsGuarded(Quad* pSource, Quad* pEnd, Quad* pDst) {
     }
     return pDst;
 }
+
+void ShortsToFloats(float* pOut, Shorts kValues) {
+    pOut[0] = (float)kValues.m_s00;
+    pOut[1] = (float)kValues.m_s02;
+    pOut[2] = (float)kValues.m_s04;
+}
