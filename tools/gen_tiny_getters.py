@@ -142,6 +142,13 @@ def parse(ins: list[tuple[int, str, str]]):
         r1 = re.fullmatch(r"DWORD PTR ds:(0x[0-9a-f]+),0x0", body[1][1])
         if r0 and r1 and body[2][1] == "0x72758c" and body[3][1] == "ecx":
             return "atexitinit", (int(r0.group(1), 16), int(r1.group(1), 16))
+    # A function that only stores constants into globals.
+    if body and not retarg and all(b[0] == "mov" and re.fullmatch(r"DWORD PTR ds:0x[0-9a-f]+,(0x[0-9a-f]+)", b[1]) for b in body):
+        stores = []
+        for b in body:
+            m = re.fullmatch(r"DWORD PTR ds:(0x[0-9a-f]+),(0x[0-9a-f]+)", b[1])
+            stores.append((int(m.group(1), 16), int(m.group(2), 16)))
+        return "globinit", stores
     # Call something then return true (a successful-init helper).
     if len(body) == 1 and body[0][0] == "call" and not retarg and re.fullmatch(r"0x[0-9a-f]+", body[0][1]):
         return "callret", int(body[0][1], 16)
@@ -484,6 +491,17 @@ def cpp_for(address: int, kind: str, arg) -> tuple[str, str]:
                             "    void* m_vt;", "};",
                             f"{cls}::{cls}(void* pValue) {{ FUN_{target:08x}(pValue, {imm_b:#x}, {imm_a:#x}); m_vt = g_tbl{table:08x}; }}"]),
                 f"??0{cls}@@QAE@PAX@Z")
+    if kind == "globinit":
+        import struct as _struct
+        decls = "\n".join(f'extern "C" float g_f{gaddr:08x};' for gaddr, _ in arg)
+        parts = []
+        for gaddr, value in arg:
+            bits = _struct.pack("<I", value)
+            f = _struct.unpack("<f", bits)[0]
+            if _struct.pack("<f", f) != bits or f != f or f in (float("inf"), float("-inf")):
+                return None, ""  # no valid C++ literal for this bit pattern
+            parts.append(f"g_f{gaddr:08x} = {f!r}f;")
+        return "\n".join([decls, f"void init{address:08x}() {{ {' '.join(parts)} }}"]), f"?init{address:08x}@@YAXXZ"
     if kind == "callret":
         target = arg
         return ("\n".join([f'extern "C" void FUN_{target:08x}();',
@@ -686,6 +704,9 @@ def main() -> None:
         elif kind == "ctorhelper":
             symbols["symbols"].setdefault(f"_FUN_{arg[0]:08x}", f"0x{arg[0]:08x}")
             symbols["symbols"].setdefault(f"_g_tbl{arg[3]:08x}", f"0x{arg[3]:08x}")
+        elif kind == "globinit":
+            for gaddr, _ in arg:
+                symbols["symbols"].setdefault(f"_g_f{gaddr:08x}", f"0x{gaddr:08x}")
         elif kind == "callret":
             symbols["symbols"].setdefault(f"_FUN_{arg:08x}", f"0x{arg:08x}")
         elif kind == "ctoratexit":
