@@ -22,6 +22,16 @@ Early days, but moving fast. The compiler and flags are confirmed, the tooling i
 | Static initialisers matched | **17,224 functions, 379,012 bytes** — the compiler-generated `NI_REGISTER_LOADER` / RTTI / `<iostream>` boilerplate at the end of every `src/tu/` file (11.8% of the image, but it is generated code, not game code) |
 | Matched in total | **17,926 functions, 432,278 bytes (13.5%)** in 1,265 source files |
 
+### Can I trust these numbers?
+
+GitHub Actions cannot look at the original executable, so the table above is the *recipe* side. Every so often a human with the game runs the full build against the real `Morrowind.exe` and publishes the result:
+
+```sh
+python3 tools/publish_results.py
+```
+
+This writes the complete build log (every function and its status) plus the results to the [`verified` branch](https://github.com/smokingonthatgeorgebush/morrowind-decomp/tree/verified/verified) and keeps each run forever as a [`verified-YYYY-MM-DD` tag](https://github.com/smokingonthatgeorgebush/morrowind-decomp/tags). Each entry records the exact `main` commit it built, the image fingerprint, and the per-function statuses — so you can re-run the same commit yourself and diff. The latest verified run is shown on the progress page.
+
 ## Quick start
 
 You need Python 3.10+, your own **Morrowind GOTY** install, and **Visual C++ 6.0**. VC6 is proprietary, so it is not included here; see [docs/toolchain.md](docs/toolchain.md).

@@ -186,12 +186,14 @@ summary { cursor: pointer; font-weight: 500; }
         <li><strong>Write C++</strong> that does what the assembly does, in a source file under <code>src/</code>, and list it with its address in <code>build/units.json</code>.</li>
         <li><strong>Compile and compare.</strong> <code>tools/build_and_match.py</code> compiles it with Visual C++ 6.0 (natively or under Wine) and checks every byte and every call, data reference and import against your <code>Morrowind.exe</code>.</li>
         <li><strong>Iterate</strong> with <code>tools/diff_function.py</code> until the code is identical, then open a pull request.</li>
+        <li><strong>Publish a verified build.</strong> <code>tools/publish_results.py</code> runs the whole thing against the real exe and puts the full log and results on the <code>verified</code> branch for anyone to re-check.</li>
       </ol>
       <pre style="margin-top:14px">export MW_IMAGE=/path/to/Morrowind.exe      # your own copy, v1.6.1820
 export MW_MSVC_ROOT=/path/to/VC98           # Visual C++ 6.0
 python3 tools/check_image.py
 python3 tools/diff_function.py 0x00401040
-python3 tools/build_and_match.py</pre>
+python3 tools/build_and_match.py
+python3 tools/publish_results.py            # publish a verified run</pre>
     </div>
   </section>
 
