@@ -45,74 +45,135 @@ def parse(ins: list[tuple[int, str, str]]):
 
     Each ins tuple is (address, instruction bytes, disassembly text).
     """
-    text = [t.partition(" ") [0::2] for _, _, t in ins]  # [(mnemonic, operands)]
-    if len(text) == 2 and text[1] == ("ret", ""):
-        m, o = text[0]
-        r = re.fullmatch(r"eax,DWORD PTR \[ecx(?:\+0x([0-9a-f]+))?\]", o)
-        if m == "mov" and r:
-            return "int", int(r.group(1) or "0", 16)
-        r = re.fullmatch(r"eax,\[ecx(?:\+0x([0-9a-f]+))?\]", o)
-        if m == "lea" and r:
-            return "ptr", int(r.group(1) or "0", 16)
-        r = re.fullmatch(r"DWORD PTR \[ecx(?:\+0x([0-9a-f]+))?\]", o)
-        if m == "fld" and r:
-            return "float", int(r.group(1) or "0", 16)
-        if m == "mov" and o == "eax,ecx":
-            return "this", 0
-        if m == "xor" and o == "al,al":
-            return "false", 0
-    if len(text) == 1 and text[0][0] == "ret" and text[0][1].startswith("0x"):
-        return "noop", int(text[0][1], 16) // 4
+    text = [t.partition(" ")[0::2] for _, _, t in ins]
+    if not text or text[-1][0] != "ret":
+        return None
+    body, retarg = text[:-1], text[-1][1]
+    off = r"\[ecx(?:\+0x([0-9a-f]+))?\]"
+
+    def m(pattern: str):
+        if len(body) != len(pattern):
+            return None
+        for (dm, do), want in zip(body[:len(pattern)], pattern):
+            if dm != want[0]:
+                return None
+            if want[1] is not None and not re.fullmatch(want[1], do):
+                return None
+        return True
+
+    if not body:
+        return ("noop", int(retarg, 16) // 4) if retarg.startswith("0x") else None
+    if m([("mov", "eax,DWORD PTR " + off)]) and not retarg:
+        return "int", int(re.search(r"\+0x([0-9a-f]+)", body[0][1]).group(1), 16) if "+0x" in body[0][1] else 0
+    if m([("lea", "eax," + off)]) and not retarg:
+        return "ptr", int(re.search(r"\+0x([0-9a-f]+)", body[0][1]).group(1), 16) if "+0x" in body[0][1] else 0
+    if m([("fld", "DWORD PTR " + off)]) and not retarg:
+        return "float", int(re.search(r"\+0x([0-9a-f]+)", body[0][1]).group(1), 16) if "+0x" in body[0][1] else 0
+    if m([("mov", "eax,ecx")]) and not retarg:
+        return "this", 0
+    if m([("xor", "al,al")]) and not retarg:
+        return "false", 0
+    if m([("mov", "al,BYTE PTR " + off)]) and not retarg:
+        return "uchar", int(re.search(r"\+0x([0-9a-f]+)", body[0][1]).group(1), 16) if "+0x" in body[0][1] else 0
+    if m([("xor", "eax,eax"), ("mov", "ax,WORD PTR " + off)]) and not retarg:
+        return "word", int(re.search(r"\+0x([0-9a-f]+)", body[1][1]).group(1), 16) if "+0x" in body[1][1] else 0
+    r = re.fullmatch(r"eax,(0x[0-9a-f]+)", body[0][1]) if len(body) == 1 and body[0][0] == "mov" else None
+    if r and not retarg:
+        return "const", int(r.group(1), 16)
+    if m([("xor", "eax,eax")]) and not retarg:
+        return "const", 0
+    r = re.fullmatch(r"eax,DWORD PTR " + off, body[0][1]) if body and body[0][0] == "mov" else None
+    if r and "0x" in body[0][1]:
+        o = int(re.search(r"\+0x([0-9a-f]+)", body[0][1]).group(1), 16)
+    elif r:
+        o = 0
+    else:
+        return None
+    if m([("mov", "eax,DWORD PTR " + off), ("add", r"eax,0x([0-9a-f]+)")]) and not retarg:
+        return "addimm", (o, int(re.search(r"0x([0-9a-f]+)", body[1][1]).group(1), 16))
+    if m([("mov", "eax,DWORD PTR " + off), ("sar", r"eax,0x([0-9a-f]+)"), ("and", r"eax,0x([0-9a-f]+)")]) and not retarg:
+        return "bits", (o, int(re.search(r"0x([0-9a-f]+)", body[1][1]).group(1), 16),
+                        int(re.search(r"0x([0-9a-f]+)", body[2][1]).group(1), 16))
+    if m([("mov", "eax,DWORD PTR " + off), ("and", r"eax,0x([0-9a-f]+)")]) and not retarg:
+        return "andmask", (o, int(re.search(r"0x([0-9a-f]+)", body[1][1]).group(1), 16))
+    if m([("mov", "eax,DWORD PTR [esp+0x4]")]) and not retarg:
+        return "arg0", 0
+    if m([("mov", "eax,DWORD PTR [esp+0x4]"), ("mov", "DWORD PTR " + off + ",eax")]) and retarg == "0x4":
+        return "setint", o
+    if m([("mov", "al,BYTE PTR [esp+0x4]"), ("mov", "BYTE PTR " + off + ",al")]) and retarg == "0x4":
+        return "setbyte", o
     return None
 
 
-def cpp_for(address: int, kind: str, arg: int) -> tuple[str, str]:
+def cpp_for(address: int, kind: str, arg) -> tuple[str, str]:
     """Return (definition, decorated_name) for one function."""
     cls = f"F{address:08x}"
-    if kind == "int":
-        body = [
-            f"class {cls} {{", "public:", "    int Get();",
-            *( [f"    char m_pad[{arg:#x}];"] if arg else [] ),
-            "    int m_i;", "};",
-            f"int {cls}::Get() {{ return m_i; }}",
-        ]
-        name = f"?Get@{cls}@@QAEHXZ"
-    elif kind == "ptr":
-        body = [
-            f"class {cls} {{", "public:", "    char* Get();",
-            f"    char m_ac[{arg + 1:#x}]; // the object extends at least this far", "};",
-            f"char* {cls}::Get() {{ return m_ac + {arg:#x}; }}",
-        ]
-        name = f"?Get@{cls}@@QAEPADXZ"
-    elif kind == "float":
-        body = [
-            f"class {cls} {{", "public:", "    float Get();",
-            *( [f"    char m_pad[{arg:#x}];"] if arg else [] ),
-            "    float m_f;", "};",
-            f"float {cls}::Get() {{ return m_f; }}",
-        ]
-        name = f"?Get@{cls}@@QAEMXZ"
-    elif kind == "this":
-        body = [
-            f"class {cls} {{", "public:", f"    {cls}* Get();", "};",
-            f"{cls}* {cls}::Get() {{ return this; }}",
-        ]
-        name = f"?Get@{cls}@@QAEPAV1@XZ"
-    elif kind == "false":
-        body = [
-            f"class {cls} {{", "public:", "    bool Get();", "};",
-            f"bool {cls}::Get() {{ return false; }}",
-        ]
-        name = f"?Get@{cls}@@QAE_NXZ"
-    else:  # noop
-        args = ", ".join("int" for _ in range(arg))
-        sig = "".join("H" for _ in range(arg))
-        body = [
-            f"class {cls} {{", "public:", f"    void Set({args});", "};",
-            f"void {cls}::Set({args}) {{}}",
-        ]
-        name = f"?Set@{cls}@@QAEX{sig}@Z"
-    return "\n".join(body), name
+    if kind in ("int", "word", "uchar", "float", "ptr", "bits", "andmask", "addimm"):
+        if kind == "int":
+            member, mtype, ret, retcode = "m_i", "int", "int", "H"
+        elif kind == "word":
+            member, mtype, ret, retcode = "m_us", "unsigned short", "int", "H"
+        elif kind == "uchar":
+            member, mtype, ret, retcode = "m_uc", "unsigned char", "unsigned char", "E"
+        elif kind == "float":
+            member, mtype, ret, retcode = "m_f", "float", "float", "M"
+        elif kind == "ptr":
+            member, mtype, ret, retcode = "m_ac", "char*", "char*", "PAD"
+        elif kind == "bits":
+            member, mtype, ret, retcode = "m_i", "int", "int", "H"
+        elif kind == "andmask":
+            member, mtype, ret, retcode = "m_i", "int", "int", "H"
+        else:
+            member, mtype, ret, retcode = "m_i", "int", "int", "H"
+        off = arg[0] if isinstance(arg, tuple) else arg
+        lines = [f"class {cls} {{", "public:", f"    {ret} Get();",
+                 *([f"    char m_pad[{off:#x}];"] if off else []),
+                 f"    {mtype} {member};", "};"]
+        if kind == "ptr":
+            lines = [f"class {cls} {{", "public:", "    char* Get();",
+                     f"    char m_ac[{off + 1:#x}]; // the object extends at least this far", "};"]
+            body = f"char* {cls}::Get() {{ return m_ac + {off:#x}; }}"
+        elif kind == "bits":
+            _o, shift, mask = arg
+            body = f"int {cls}::Get() {{ return ({member} >> {shift:#x}) & {mask:#x}; }}"
+        elif kind == "andmask":
+            _o, mask = arg
+            body = f"int {cls}::Get() {{ return {member} & {mask:#x}; }}"
+        elif kind == "addimm":
+            _o, addend = arg
+            const = f"{addend:#x}" if addend < 10 else f"{addend}"
+            body = f"int {cls}::Get() {{ return {member} + {addend:#x}; }}"
+        else:
+            body = f"{ret} {cls}::Get() {{ return {member}; }}"
+        return "\n".join(lines + [body]), f"?Get@{cls}@@QAE{retcode}XZ"
+    if kind == "this":
+        return ("\n".join([f"class {cls} {{", "public:", f"    {cls}* Get();", "};",
+                            f"{cls}* {cls}::Get() {{ return this; }}"]),
+                f"?Get@{cls}@@QAEPAV1@XZ")
+    if kind == "false":
+        return ("\n".join([f"class {cls} {{", "public:", "    bool Get();", "};",
+                            f"bool {cls}::Get() {{ return false; }}"]),
+                f"?Get@{cls}@@QAE_NXZ")
+    if kind == "const":
+        return ("\n".join([f"class {cls} {{", "public:", "    int Get();", "};",
+                            f"int {cls}::Get() {{ return {arg}; }}"]),
+                f"?Get@{cls}@@QAEHXZ")
+    if kind == "arg0":
+        return ("\n".join([f"class {cls} {{", "public:", "    int Get(int iValue);", "};",
+                            f"int {cls}::Get(int iValue) {{ return iValue; }}"]),
+                f"?Get@{cls}@@QAEHH@Z")
+    if kind == "setint":
+        return ("\n".join([f"class {cls} {{", "public:", "    void Set(int iValue);",
+                            *([f"    char m_pad[{arg:#x}];"] if arg else []),
+                            "    int m_i;", "};",
+                            f"void {cls}::Set(int iValue) {{ m_i = iValue; }}"]),
+                f"?Set@{cls}@@QAEXH@Z")
+    # setbyte
+    return ("\n".join([f"class {cls} {{", "public:", "    void Set(unsigned char ucValue);",
+                        *([f"    char m_pad[{arg:#x}];"] if arg else []),
+                        "    unsigned char m_uc;", "};",
+                        f"void {cls}::Set(unsigned char ucValue) {{ m_uc = ucValue; }}"]),
+            f"?Set@{cls}@@QAEXE@Z")
 
 
 def main() -> None:
