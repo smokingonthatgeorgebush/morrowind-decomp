@@ -212,6 +212,15 @@ def parse(ins: list[tuple[int, str, str]]):
             r1 = re.fullmatch(r"WORD PTR " + off + ",ax", body[1][1])
             if r1:
                 return "setshort", offof(body[1][1])
+    # Same, but the delete expression cleans up with pop ecx.
+    if len(body) == 10 and retarg == "0x4" \
+            and [b[0] for b in body] == ["push", "mov", "call", "test", "je", "push", "call", "pop", "mov", "pop"]:
+        if body[0][1] == "esi" and body[1] == ("mov", "esi,ecx") \
+                and re.fullmatch(r"0x[0-9a-f]+", body[2][1]) \
+                and body[3][1] == "BYTE PTR [esp+0x8],0x1" and body[4][0] == "je" \
+                and body[5][1] == "esi" and body[6][1] == "0x727530" and body[7][1] == "ecx" \
+                and body[8] == ("mov", "eax,esi") and body[9][1] == "esi":
+            return None  # pop-ecx cleanup not steerable
     # Scalar deleting destructor (hand-written replica; matches by address).
     if len(body) == 10 and retarg == "0x4" \
             and [b[0] for b in body] == ["push", "mov", "call", "test", "je", "push", "call", "add", "mov", "pop"]:
@@ -248,6 +257,15 @@ def parse(ins: list[tuple[int, str, str]]):
                 and body[3] == ("xor", "eax,eax") and body[4][0] == "ret" \
                 and r5 and body[6] == ("sub", "eax,edx") and body[7][1] == "eax,0x2":
             return "containersize", (int(r0.group(1) or "0", 16), int(r5.group(1) or "0", 16))
+    # Return false when empty, else tail-call a virtual slot on a member.
+    if len(body) == 6 and text[-1][0] == "jmp" \
+            and [b[0] for b in body] == ["mov", "test", "jne", "xor", "ret", "mov"]:
+        r0 = re.fullmatch(r"ecx,DWORD PTR " + off, body[0][1])
+        r5 = re.fullmatch(r"eax,DWORD PTR \[ecx\]", body[5][1])
+        rj = re.fullmatch(r"DWORD PTR \[eax\+0x([0-9a-f]+)\]", text[-1][1])
+        if r0 and body[1] == ("test", "ecx,ecx") and body[2][0] == "jne" \
+                and body[3] == ("xor", "al,al") and body[4][0] == "ret" and r5 and rj:
+            return "nullvcall", (offof(body[0][1]), int(rj.group(1), 16) // 4)
     # Store the result of a zero-argument call into a global.
     if len(body) == 2 and not retarg and [b[0] for b in body] == ["call", "mov"]:
         r0 = re.fullmatch(r"0x[0-9a-f]+", body[0][1])
@@ -709,6 +727,27 @@ def cpp_for(address: int, kind: str, arg) -> tuple[str, str]:
                             "    short m_s;", "};",
                             f"void {cls}::Set(short sValue) {{ m_s = sValue; }}"]),
                 f"?Set@{cls}@@QAEXF@Z")
+    if kind == "nullvcall":
+        o, slot = arg
+        virtuals = " ".join(f"virtual void S{i}();" for i in range(slot))
+        inner = f"I{address:08x}"
+        return ("\n".join([f"class {inner} {{", "public:", f"    {virtuals}", f"    virtual bool S{slot}();", "};  // slots resolved by order",
+                            f"class {cls} {{", "public:", "    bool Get();",
+                            *([f"    char m_pad[{o:#x}];"] if o else []),
+                            f"    {inner}* m_p;", "};",
+                            f"bool {cls}::Get() {{ if (!m_p) return false; return m_p->S{slot}(); }}"]),
+                f"?Get@{cls}@@QAE_NXZ")
+    if kind == "scalardeletepop":
+        inner = f"I{address:08x}"
+        return ("\n".join([f"class {inner} {{", "public:", "    void Dtor();", "};  // resolved via symbols.json",
+                            f"class {cls} {{", "public:", f"    {cls}* ScalarDelete(unsigned char ucFlags);",
+                            "    int m_i;", "};",
+                            f"{cls}* {cls}::ScalarDelete(unsigned char ucFlags) {{",
+                            f"    {cls}* p = this;",
+                            f"    (({inner}*)this)->Dtor();",
+                            "    if (ucFlags & 1) delete p;",
+                            "    return p; }"]),
+                f"?ScalarDelete@{cls}@@QAEPAV1@E@Z")
     if kind == "scalardelete":
         inner = f"I{address:08x}"
         return ("\n".join([f"class {inner} {{", "public:", "    void Dtor();", "};  // resolved via symbols.json",
@@ -970,7 +1009,7 @@ def main() -> None:
             for i, (addr, hexbytes, _t) in enumerate(full):
                 if addr + (len(hexbytes) + 1) // 3 <= limit:
                     last = i
-            if last >= 0 and full[last][2].startswith("ret"):
+            if last >= 0 and full[last][2].startswith(("ret", "jmp")):
                 kind = parse(full[:last + 1])
         if kind:
             found.append((a, *kind))
@@ -1009,7 +1048,7 @@ def main() -> None:
         elif kind == "ctorhelper":
             symbols["symbols"].setdefault(f"_FUN_{arg[0]:08x}", f"0x{arg[0]:08x}")
             symbols["symbols"].setdefault(f"_g_tbl{arg[3]:08x}", f"0x{arg[3]:08x}")
-        elif kind == "scalardelete":
+        elif kind in ("scalardelete", "scalardeletepop"):
             symbols["symbols"].setdefault(f"?Dtor@I{a:08x}@@QAEXXZ", f"0x{arg:08x}")
         elif kind == "call3std":
             symbols["symbols"].setdefault(f"_FUN_{arg:08x}", f"0x{arg:08x}")

@@ -98772,6 +98772,10 @@
           "name": "?ScalarDelete@F004e6e00@@QAEPAV1@E@Z"
         },
         {
+          "address": "0x004eb650",
+          "name": "?Get@F004eb650@@QAE_NXZ"
+        },
+        {
           "address": "0x004ec7f0",
           "name": "?Forward@F004ec7f0@@QAEXXZ"
         },
