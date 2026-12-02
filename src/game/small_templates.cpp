@@ -61,6 +61,24 @@ public:
 };
 void S_004a68d0::Set(bool bValue) { if (bValue) m_Flags |= 0x1; else m_Flags &= 0xfffffffe; }
 
+// 0x004ae550
+class S16_004ae550 {
+public:
+    char m_pad[0x11c];
+    unsigned short m_Flags;
+    void Set(bool bValue);
+};
+void S16_004ae550::Set(bool bValue) { if (bValue) m_Flags |= 0x1; else m_Flags &= 0xfffe; }
+
+// 0x004ae590
+class S16_004ae590 {
+public:
+    char m_pad[0xf4];
+    unsigned short m_Flags;
+    void Set(bool bValue);
+};
+void S16_004ae590::Set(bool bValue) { if (bValue) m_Flags |= 0x1; else m_Flags &= 0xfffe; }
+
 // 0x004b61a0
 class S_004b61a0 {
 public:
@@ -288,6 +306,33 @@ public:
     void Set(bool bValue);
 };
 void S_00561680::Set(bool bValue) { if (bValue) m_Flags |= 0x40; else m_Flags &= 0xffffffbf; }
+
+// 0x00561fa0
+class S16_00561fa0 {
+public:
+    char m_pad[0x8];
+    unsigned short m_Flags;
+    void Set(bool bValue);
+};
+void S16_00561fa0::Set(bool bValue) { if (bValue) m_Flags |= 0x400; else m_Flags &= 0xfbff; }
+
+// 0x00561fc0
+class S16_00561fc0 {
+public:
+    char m_pad[0x8];
+    unsigned short m_Flags;
+    void Set(bool bValue);
+};
+void S16_00561fc0::Set(bool bValue) { if (bValue) m_Flags |= 0x100; else m_Flags &= 0xfeff; }
+
+// 0x00561fe0
+class S16_00561fe0 {
+public:
+    char m_pad[0x8];
+    unsigned short m_Flags;
+    void Set(bool bValue);
+};
+void S16_00561fe0::Set(bool bValue) { if (bValue) m_Flags |= 0x200; else m_Flags &= 0xfdff; }
 
 // 0x005c98a0
 extern "C" void __cdecl F_005c98a0() {}

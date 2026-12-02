@@ -100148,6 +100148,14 @@
           "name": "?Set@S_004a68d0@@QAEX_N@Z"
         },
         {
+          "address": "0x004ae550",
+          "name": "?Set@S16_004ae550@@QAEX_N@Z"
+        },
+        {
+          "address": "0x004ae590",
+          "name": "?Set@S16_004ae590@@QAEX_N@Z"
+        },
+        {
           "address": "0x004b61a0",
           "name": "?Set@S_004b61a0@@QAEX_N@Z"
         },
@@ -100266,6 +100274,18 @@
         {
           "address": "0x00561680",
           "name": "?Set@S_00561680@@QAEX_N@Z"
+        },
+        {
+          "address": "0x00561fa0",
+          "name": "?Set@S16_00561fa0@@QAEX_N@Z"
+        },
+        {
+          "address": "0x00561fc0",
+          "name": "?Set@S16_00561fc0@@QAEX_N@Z"
+        },
+        {
+          "address": "0x00561fe0",
+          "name": "?Set@S16_00561fe0@@QAEX_N@Z"
         },
         {
           "address": "0x005c98a0",
@@ -100690,6 +100710,60 @@
         "??0Base_006756b9@@QAE@H@Z": "0x006756b9",
         "??_7C_00676751@@6B@": "0x0074c374",
         "??_7C_00676769@@6B@": "0x0074c384"
+      }
+    },
+    {
+      "source": "src/game/ni_dtors_o1.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0066be86",
+          "name": "??_GD_0066be86@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x006725ba",
+          "name": "??_GD_006725ba@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x0067611c",
+          "name": "??_GD_0067611c@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x006762a9",
+          "name": "??_GD_006762a9@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x006766d4",
+          "name": "??_GD_006766d4@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x00676edd",
+          "name": "??_GD_00676edd@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x00676ef9",
+          "name": "??_GD_00676ef9@@UAEPAXI@Z"
+        }
+      ],
+      "flags": [
+        "/O1",
+        "/Ob2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "data": {
+        "??1D_0066be86@@UAE@XZ": "0x0066be2d",
+        "??1D_006725ba@@UAE@XZ": "0x00671ba4",
+        "??1D_0067611c@@UAE@XZ": "0x00671eb1",
+        "??1D_006762a9@@UAE@XZ": "0x0067666a",
+        "??1D_006766d4@@UAE@XZ": "0x0067669f",
+        "??1D_00676edd@@UAE@XZ": "0x00676708",
+        "??1D_00676ef9@@UAE@XZ": "0x00676f15"
       }
     }
   ]
