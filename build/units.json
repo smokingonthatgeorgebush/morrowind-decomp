@@ -99602,6 +99602,10 @@
           "name": "?ResetAll@ResetLimits@@QAEXXZ"
         },
         {
+          "address": "0x004ae4e0",
+          "name": "?Assign@RecordHolder@@QAEXPBUMixedRecord@@@Z"
+        },
+        {
           "address": "0x004ce720",
           "name": "?ShortsToFloats@@YAXPAMUShorts@@@Z"
         },

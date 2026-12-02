@@ -110,3 +110,26 @@ void ResetLimits::ResetAll() {
     m_iBC = 0x7fffffff;
 }
 
+
+// Record assignment: copies a mixed short/byte/dword record field by field.
+struct MixedRecord {
+    short m_s00;
+    unsigned char m_uc02, m_uc03, m_uc04;
+    char m_pad05[3];
+    int m_i08, m_i0C, m_i10, m_i14;
+};
+class RecordHolder {
+public:
+    void Assign(const MixedRecord* pSource);
+    MixedRecord m_kRecord;
+};
+void RecordHolder::Assign(const MixedRecord* pSource) {
+    m_kRecord.m_s00 = pSource->m_s00;
+    m_kRecord.m_uc02 = pSource->m_uc02;
+    m_kRecord.m_uc03 = pSource->m_uc03;
+    m_kRecord.m_uc04 = pSource->m_uc04;
+    m_kRecord.m_i08 = pSource->m_i08;
+    m_kRecord.m_i0C = pSource->m_i0C;
+    m_kRecord.m_i10 = pSource->m_i10;
+    m_kRecord.m_i14 = pSource->m_i14;
+}
