@@ -1,0 +1,177 @@
+# VC6 idioms that decide a match
+
+Same logic, different bytes. Every example below is from a function that
+actually matches in this repository (or from the in-progress compiler,
+`ScriptCompiler::compileFunction`). When a diff won't close, check your
+source against the relevant pattern here; then read the original assembly
+again and use `diff_function.py`'s diagnosis to see *why* it differs
+(register allocation, frame layout, branch layout, or real structure).
+
+## Calling conventions
+
+VC6 x86: `__thiscall` passes `this` in `ecx`, stack args are pushed
+right-to-left and the callee pops them (`ret 4` per arg). The compiler's
+own helpers show the standard shapes:
+
+```cpp
+bool ScriptCompiler::ParseArgument();      // thiscall, no args
+void ReportScriptError(ScriptCompiler*, const char*, ...);  // cdecl, caller pops
+```
+
+A thiscall member call is always `mov ecx,<this>; call`. If your compile
+emits a different register order, the allocation will converge only after
+the surrounding function matches.
+
+## strcpy / memcpy / strlen
+
+VC6 inlines all three with `rep` instructions under /O2. There is no
+special construct to find — plain `strcpy`/`memcpy` produce them:
+
+```asm
+or   ecx,0xffffffff     ; strlen: ecx = -1
+xor  eax,eax
+repnz scas al,BYTE PTR es:[edi]
+not  ecx
+sub  edi,ecx            ; edi = end of string
+mov  eax,ecx
+shr  ecx,0x2
+rep  movs DWORD PTR es:[edi],DWORD PTR ds:[esi]   ; memcpy body
+mov  ecx,eax
+and  ecx,0x3
+rep  movs BYTE PTR es:[edi],BYTE PTR ds:[esi]
+```
+
+Fixed-size small copies (4 bytes) are plain loads and stores — never a
+loop.
+
+## Pointer arithmetic order
+
+The original frequently loads the *length before the buffer* in emit
+expressions. Writing the expression the other way round changes the load
+order and breaks the match:
+
+```cpp
+// produces  mov eax,[len]; mov ecx,[buf]; ...
+*(unsigned short*)(m_iCompiledScriptLength + m_pucScriptBuffer) = value;
+// NOT
+*(unsigned short*)(m_pucScriptBuffer + m_iCompiledScriptLength) = value;
+```
+
+When a diff shows the same store but the two `mov` loads swapped, flip
+the addends.
+
+## Loops
+
+The choice of loop construct is visible in the bytes.
+
+* A scan like "count parens in the rest of the line" compiles to a loop
+  with a test at the top *and* a reload at the bottom — a plain
+  `while (*pc) { ...; pc++; }`:
+
+  ```cpp
+  int iParens = 0;
+  const char* pc = m_acCommandBuffer + m_iCommandIndex;
+  while (*pc) {
+      if (*pc == '(') iParens++;
+      else if (*pc == ')') iParens--;
+      pc++;
+  }
+  ```
+
+* `while (ParseArgument()) { body }` compiles to test / body / test —
+  not a do-while.
+
+* An early exit inside the loop changes the whole shape: `break` + one
+  statement after the loop differs from `return` inside it. Try both.
+
+* A search that preloads zero:
+
+  ```cpp
+  T* pResult = 0;
+  for (...) { if (...) { pResult = p; break; } }
+  return pResult;      // the 0 stays in a register across the loop
+  ```
+
+## Conditionals and bools
+
+* `return x ? true : false;` gives a bare `setne al`;
+  `return x != 0;` gives `neg/sbb/neg` or `xor` + `setne`.
+* Testing one flag bit: `(flags >> 11) & 1` gives `shr; test cl,1`;
+  `flags & 0x800` gives `test dh,8`. Match the original's spelling.
+* The original sometimes checks the same thing twice (an inlined bit
+  test kept in `al` and tested again after another check) — reproduce
+  the redundant test; removing it "for cleanliness" breaks the match.
+
+## Switches
+
+VC6 lowers a big switch into range checks, jump tables, and byte-mapping
+tables (one byte per case value, indexing a deduplicated jump table).
+Consequences:
+
+* The tree shape depends only on the *set of case values*. If your tree
+  differs, a case value is missing or extra — not a case ordering issue.
+* Identical case bodies written as one group (`case A: case B:`) become
+  ONE block, and every table entry for those values points at it.
+* Two separate groups with the same body become two blocks, and VC6
+  cross-jumps the later one's tail into the first. Keep the grouping the
+  original has; merging groups changes the table sizes.
+* `case X: default: break;` merges into the switch's exit code.
+
+## The inlining budget
+
+VC6 /Ob2 has a per-function inlining budget. A large function inlines a
+helper for the first N uses and *calls* an out-of-line copy afterwards
+(`UI_GetPaletteColour` inlines a constructor in 36 cases, calls it in
+the last 13). The switch point depends on the helper's source size, so
+reshape it (named locals, a reference local at the call site) until the
+original's switch point appears in your build.
+
+## Stack frames and SEH
+
+Every function with a C++ object and exceptions starts:
+
+```asm
+push 0xffffffff          ; the state slot
+push <handler>           ; .text$x handler stub address
+mov  eax,fs:[0]
+push eax
+mov  fs:[0],esp
+sub  esp,<locals>
+```
+
+The local object's size, the local slot order, and where the `-1` store
+lands are all decided by declaration order and lifetimes. When the
+diagnosis says "stack offset / frame layout", compare which locals exist
+and their first-use order with the original.
+
+## String literals and float constants
+
+The match tool checks literal *contents*, not addresses. Your literal
+must byte-match what the original's pointer leads to — including the
+quirks. The script compiler's error strings really are
+
+```cpp
+"Script %s\nYou need to enter a value on line %d?\r\nCompiled script not saved!"
+```
+
+with `\n` and `\r\n` inside, and a few of them end without the suffix.
+Float constants like `0.0f` and `1.0f` are compared by their four bytes.
+
+## Reproduce the original's bugs
+
+If the original passes the wrong argument (or a leftover register value)
+to a variadic call, your source must do the same — the bytes are the
+artifact. `ScriptCompiler::compileFunction` case 0x105 passes
+`iParens` where the format expects the script name, and case 0x106
+passes `kParser.m_iError`. Faithful, not beautiful.
+
+## The debugging loop, tightened
+
+1. `python3 tools/diff_function.py 0xADDRESS` — now prints a diagnosis
+   after the diff: the first six mismatches classified, a tally, and
+   which category to fix next.
+2. Fix *structural* differences first (different mnemonics, missing or
+   extra instructions). Frame layout second. Register allocation last —
+   it is function-wide and usually converges once the rest matches.
+3. After any shared-header change: `python3 tools/rederive_units.py
+   <files> --apply`, then a full `build_and_match.py` run.

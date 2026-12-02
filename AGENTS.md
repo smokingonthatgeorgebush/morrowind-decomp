@@ -66,7 +66,10 @@ Short summary (N new matches)
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ```
 
-## Hard-won VC6 facts (decide matches; see CONTRIBUTING.md for the full list)
+## Hard-won VC6 facts
+
+See [docs/vc6-idioms.md](docs/vc6-idioms.md) for the full playbook with
+before/after examples. The essentials:
 
 - Flags: `/O2 /Ob2 /G6 /GX /MD /W3 /DWIN32 /DNDEBUG /D_WINDOWS`. Per-unit
   overrides exist in `units.json` (e.g. code built without /Ob2).
@@ -87,6 +90,22 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
   in source order; identical case groups get one block per group.
 - Renumbered `_$E` initializers: after editing a shared header, run
   `python3 tools/rederive_units.py <files> --apply`.
+- Reproduce the original's bugs: a faithful match keeps wrong arguments
+  and leftover-register artifacts (see the 0x105 case in the playbook).
+
+## Worker roles (parallel agents)
+
+To keep workers from stepping on each other, split by role:
+
+* **Matcher** — owns source files and their `build/units.json` entries.
+* **Namer** — owns `build/symbols.json` and header names (MWSE
+  reference); matchers call functions, namers name them.
+* **Mapper** — owns `build/function_index.json` boundaries and the
+  Ghidra work.
+
+A worker holds at most one role per claim. Shared headers
+(`include/game/`) are matcher territory: claim the file before touching
+its header.
 
 ## Swarm coordination (multiple agents)
 
