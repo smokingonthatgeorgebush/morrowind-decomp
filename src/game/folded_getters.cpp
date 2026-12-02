@@ -2640,3 +2640,11 @@ extern "C" const double g_d007475d0;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e84;
 void init0045a8f0() { g_f007c7e84 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475d0))); }
+
+// 0x00411b00
+class F00411b00 {
+public:
+    F00411b00* Assign(F00411b00* pFrom);
+    int m_i;
+};
+F00411b00* F00411b00::Assign(F00411b00* pFrom) { m_i = pFrom->m_i; return this; }

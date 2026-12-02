@@ -89,6 +89,11 @@ def parse(ins: list[tuple[int, str, str]]):
                 and re.fullmatch(r"DWORD PTR \[eax\],ecx", body[2][1]):
             return "setthisptr", 0
 
+    # Copy the first field from another object and return this.
+    if len(body) == 4 and retarg == "0x4" and [b[0] for b in body] == ["mov", "mov", "mov", "mov"]:
+        if body[0] == ("mov", "eax,ecx") and re.fullmatch(r"ecx,DWORD PTR \[esp\+0x4\]", body[1][1]) \
+                and body[2] == ("mov", "edx,DWORD PTR [ecx]") and body[3] == ("mov", "DWORD PTR [eax],edx"):
+            return "copyself", 0
     # Getters.
     r = single("movsx", r"eax,WORD PTR " + off)
     if r and not retarg:
@@ -349,6 +354,11 @@ def cpp_for(address: int, kind: str, arg) -> tuple[str, str]:
                             "    const char* m_pc;", "};",
                             f"const char* {cls}::Get() {{ if (m_pc) return m_pc; return {fallback}; }}"]),
                 f"?Get@{cls}@@QAEPBDXZ")
+    if kind == "copyself":
+        return ("\n".join([f"class {cls} {{", "public:", f"    {cls}* Assign({cls}* pFrom);",
+                            "    int m_i;", "};",
+                            f"{cls}* {cls}::Assign({cls}* pFrom) {{ m_i = pFrom->m_i; return this; }}"]),
+                f"?Assign@{cls}@@QAEPAV1@PAV1@@Z")
     if kind == "cosinit":
         a_const, b_const, g_out = arg
         return ("\n".join(["#include <math.h>",

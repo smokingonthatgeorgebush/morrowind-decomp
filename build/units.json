@@ -97572,6 +97572,10 @@
           "name": "?Get@F0040d3b0@@QAEMXZ"
         },
         {
+          "address": "0x00411b00",
+          "name": "?Assign@F00411b00@@QAEPAV1@PAV1@@Z"
+        },
+        {
           "address": "0x00412840",
           "name": "?Get@F00412840@@QAEHXZ"
         },
