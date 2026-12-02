@@ -35,3 +35,5 @@ site/data/*.json
 build/tu_match.log
 build/rtti_match.log
 build/extended_files.txt
+build/results.json
+build/results.log
