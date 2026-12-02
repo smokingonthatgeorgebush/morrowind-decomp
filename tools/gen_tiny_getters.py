@@ -152,6 +152,16 @@ def parse(ins: list[tuple[int, str, str]]):
         if r0 and r2 and re.fullmatch(r"0x[0-9a-f]+", body[1][1]) and body[3][1] == "0x72758c" \
                 and body[4][1] == "ecx":
             return "ctoratexit", (int(r0.group(1), 16), int(body[1][1], 16), int(r2.group(1), 16))
+    # Constructor calling a 3-argument helper, then storing a table pointer.
+    if len(body) == 9 and retarg == "0x4" \
+            and [b[0] for b in body] == ["push", "push", "push", "push", "mov", "call", "mov", "mov", "pop"]:
+        r1 = re.fullmatch(r"(0x[0-9a-f]+)", body[1][1])
+        r2 = re.fullmatch(r"(0x[0-9a-f]+)", body[2][1])
+        r6 = re.fullmatch(r"DWORD PTR \[esi\],(0x[0-9a-f]+)", body[6][1])
+        if body[0][1] == "esi" and r1 and r2 and body[3][1] == "DWORD PTR [esp+0x10]" \
+                and body[4] == ("mov", "esi,ecx") and re.fullmatch(r"0x[0-9a-f]+", body[5][1]) \
+                and r6 and body[7] == ("mov", "eax,esi") and body[8][1] == "esi":
+            return None  # original pushes the stack slot directly; no C++ spelling found yet
     # Take a value and clear a flag in the same call.
     if len(body) == 2 and not retarg and body[0][0] == "mov" and body[1][0] == "mov":
         r0 = re.fullmatch(r"eax,DWORD PTR " + off, body[0][1])
@@ -466,6 +476,14 @@ def cpp_for(address: int, kind: str, arg) -> tuple[str, str]:
                             f'extern "C" int g_g{gaddr:08x};',
                             f"void init{a if False else address:08x}() {{ g_g{gaddr:08x} = 0; _atexit(dtor{dtor:08x}); }}"]),
                 f"?init{address:08x}@@YAXXZ")
+    if kind == "ctorhelper":
+        target, imm_a, imm_b, table = arg
+        return ("\n".join([f'extern "C" char g_tbl{table:08x}[];',
+                            f'extern "C" void __stdcall FUN_{target:08x}(void* pValue, int iB, int iA);',
+                            f"class {cls} {{", "public:", f"    {cls}(void* pValue);",
+                            "    void* m_vt;", "};",
+                            f"{cls}::{cls}(void* pValue) {{ FUN_{target:08x}(pValue, {imm_b:#x}, {imm_a:#x}); m_vt = g_tbl{table:08x}; }}"]),
+                f"??0{cls}@@QAE@PAX@Z")
     if kind == "callret":
         target = arg
         return ("\n".join([f'extern "C" void FUN_{target:08x}();',
@@ -665,6 +683,9 @@ def main() -> None:
             symbols["symbols"].setdefault(f"?Forward@I{a:08x}@@QAEXXZ", f"0x{arg[1]:08x}")
         elif kind == "initcall":
             symbols["symbols"].setdefault(f"?Ctor@I{a:08x}@@QAEXXZ", f"0x{arg[1]:08x}")
+        elif kind == "ctorhelper":
+            symbols["symbols"].setdefault(f"_FUN_{arg[0]:08x}", f"0x{arg[0]:08x}")
+            symbols["symbols"].setdefault(f"_g_tbl{arg[3]:08x}", f"0x{arg[3]:08x}")
         elif kind == "callret":
             symbols["symbols"].setdefault(f"_FUN_{arg:08x}", f"0x{arg:08x}")
         elif kind == "ctoratexit":
