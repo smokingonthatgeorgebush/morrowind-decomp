@@ -98088,6 +98088,14 @@
           "name": "?Get@F0049f960@@QAEHXZ"
         },
         {
+          "address": "0x0049fe20",
+          "name": "?Set@F0049fe20@@QAEXPBD@Z"
+        },
+        {
+          "address": "0x0049fe40",
+          "name": "?Set@F0049fe40@@QAEXPBD@Z"
+        },
+        {
           "address": "0x0049fe60",
           "name": "?Get@F0049fe60@@QAEPBDXZ"
         },
@@ -98102,6 +98110,10 @@
         {
           "address": "0x004a4450",
           "name": "?Ctor@F004a4450@@QAEXXZ"
+        },
+        {
+          "address": "0x004a7510",
+          "name": "?Set@F004a7510@@QAEXPBD@Z"
         },
         {
           "address": "0x004a9ec0",
@@ -98120,8 +98132,20 @@
           "name": "?Get@F004a9ef0@@QAEHXZ"
         },
         {
+          "address": "0x004aa260",
+          "name": "?Set@F004aa260@@QAEXPBD@Z"
+        },
+        {
           "address": "0x004aaf30",
           "name": "?Get@F004aaf30@@QAEPBDXZ"
+        },
+        {
+          "address": "0x004ac5d0",
+          "name": "?Set@F004ac5d0@@QAEXPBD@Z"
+        },
+        {
+          "address": "0x004ac5f0",
+          "name": "?Set@F004ac5f0@@QAEXPBD@Z"
         },
         {
           "address": "0x004ad9f0",
@@ -98240,6 +98264,14 @@
           "name": "?Get@F004c9560@@QAEPADXZ"
         },
         {
+          "address": "0x004d3660",
+          "name": "?Set@F004d3660@@QAEXPBD@Z"
+        },
+        {
+          "address": "0x004d3680",
+          "name": "?Set@F004d3680@@QAEXPBD@Z"
+        },
+        {
           "address": "0x004d36a0",
           "name": "?Get@F004d36a0@@QAEPBDXZ"
         },
@@ -98282,6 +98314,14 @@
         {
           "address": "0x004d97dc",
           "name": "?Get@F004d97dc@@QAEHXZ"
+        },
+        {
+          "address": "0x004da590",
+          "name": "?Set@F004da590@@QAEXPBD@Z"
+        },
+        {
+          "address": "0x004da5b0",
+          "name": "?Set@F004da5b0@@QAEXPBD@Z"
         },
         {
           "address": "0x004da5d0",

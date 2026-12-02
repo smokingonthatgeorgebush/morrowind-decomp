@@ -212,6 +212,13 @@ def parse(ins: list[tuple[int, str, str]]):
             r1 = re.fullmatch(r"WORD PTR " + off + ",ax", body[1][1])
             if r1:
                 return "setshort", offof(body[1][1])
+    # Set a heap-string member through TES3_SetStringSlot.
+    if len(body) == 6 and retarg == "0x4" \
+            and [b[0] for b in body] == ["mov", "push", "add", "push", "call", "add"]:
+        r2 = re.fullmatch(r"ecx,0x([0-9a-f]+)", body[2][1])
+        if body[0] == ("mov", "eax,DWORD PTR [esp+0x4]") and body[1][1] == "eax" \
+                and r2 and body[3][1] == "ecx" and body[4][1] == "0x47b410" and body[5][1] == "esp,0x8":
+            return "stringslotset", int(r2.group(1), 16)
     # Script-setting command wrappers: fetch a game setting, then call a
     # five-argument handler with it appended.
     if len(body) == 14 and not retarg \
@@ -643,6 +650,13 @@ def cpp_for(address: int, kind: str, arg) -> tuple[str, str]:
                             "    short m_s;", "};",
                             f"void {cls}::Set(short sValue) {{ m_s = sValue; }}"]),
                 f"?Set@{cls}@@QAEXF@Z")
+    if kind == "stringslotset":
+        return ("\n".join(['extern void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);',
+                            f"class {cls} {{", "public:", "    void Set(const char* pcValue);",
+                            *([f"    char m_pad[{arg:#x}];"] if arg else []),
+                            "    char* m_pc;", "};",
+                            f"void {cls}::Set(const char* pcValue) {{ TES3_SetStringSlot(&m_pc, pcValue); }}"]),
+                f"?Set@{cls}@@QAEXPBD@Z")
     if kind == "settingscmd":
         setting, target = arg
         return ("\n".join([f'extern "C" void* g_pWorldController;',

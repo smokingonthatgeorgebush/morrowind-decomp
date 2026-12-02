@@ -3435,3 +3435,103 @@ public:
 void __cdecl Cmd004641f0(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5c6));
 }
+
+// 0x0049fe20
+extern void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
+class F0049fe20 {
+public:
+    void Set(const char* pcValue);
+    char m_pad[0x34];
+    char* m_pc;
+};
+void F0049fe20::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }
+
+// 0x0049fe40
+extern void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
+class F0049fe40 {
+public:
+    void Set(const char* pcValue);
+    char m_pad[0x38];
+    char* m_pc;
+};
+void F0049fe40::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }
+
+// 0x004a7510
+extern void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
+class F004a7510 {
+public:
+    void Set(const char* pcValue);
+    char m_pad[0x30];
+    char* m_pc;
+};
+void F004a7510::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }
+
+// 0x004aa260
+extern void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
+class F004aa260 {
+public:
+    void Set(const char* pcValue);
+    char m_pad[0x2c];
+    char* m_pc;
+};
+void F004aa260::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }
+
+// 0x004ac5d0
+extern void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
+class F004ac5d0 {
+public:
+    void Set(const char* pcValue);
+    char m_pad[0x44];
+    char* m_pc;
+};
+void F004ac5d0::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }
+
+// 0x004ac5f0
+extern void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
+class F004ac5f0 {
+public:
+    void Set(const char* pcValue);
+    char m_pad[0x4c];
+    char* m_pc;
+};
+void F004ac5f0::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }
+
+// 0x004d3660
+extern void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
+class F004d3660 {
+public:
+    void Set(const char* pcValue);
+    char m_pad[0x50];
+    char* m_pc;
+};
+void F004d3660::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }
+
+// 0x004d3680
+extern void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
+class F004d3680 {
+public:
+    void Set(const char* pcValue);
+    char m_pad[0x48];
+    char* m_pc;
+};
+void F004d3680::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }
+
+// 0x004da590
+extern void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
+class F004da590 {
+public:
+    void Set(const char* pcValue);
+    char m_pad[0x6c];
+    char* m_pc;
+};
+void F004da590::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }
+
+// 0x004da5b0
+extern void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
+class F004da5b0 {
+public:
+    void Set(const char* pcValue);
+    char m_pad[0x70];
+    char* m_pc;
+};
+void F004da5b0::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }
