@@ -100,8 +100,10 @@ See [docs/swarm.md](docs/swarm.md) for the full playbook.
   conflicts stay rare. `build/units.json` conflicts are line-level; if a
   rebase renumbers `_$E` initializers, `tools/rederive_units.py` repairs.
 - **Keep main green.** CI runs `tools/validate_recipe.py` and the tool
-  tests; local builds must pass `build_and_match.py` with zero
-  mismatches before pushing.
+  tests; `main` requires the `validate` check. Local builds must pass
+  `build_and_match.py` with zero mismatches before pushing.
+- **Claims live on the Claims board** (linked from docs/swarm.md); a
+  claim goes stale after 3 quiet weeks — comment on it to keep it.
 - **Don't touch site/ or its data.** The progress page regenerates from
   the recipe on every push.
 

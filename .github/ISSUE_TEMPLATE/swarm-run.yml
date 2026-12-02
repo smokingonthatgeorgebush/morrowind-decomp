@@ -1,0 +1,32 @@
+name: Swarm run
+description: Track a coordinated batch of worker claims (for an orchestrator).
+title: "swarm: <what the run covers>"
+labels: ["claim"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        An orchestrator uses this to track one swarm run. Worker claims
+        link back with `part of #NN` so the Claims board shows the tree.
+  - type: input
+    id: scope
+    attributes:
+      label: Scope
+      description: Subsystem or range of addresses the run covers.
+      placeholder: "dialogue subsystem, or 0x004f7000-0x00510000"
+    validations:
+      required: true
+  - type: textarea
+    id: workers
+    attributes:
+      label: Workers
+      description: "One line per worker: claim issue link and its target."
+      placeholder: |
+        - "#12 0x004f73e0 compileFunction"
+        - "#13 0x005028a0 Script::execute"
+  - type: textarea
+    id: rules
+    attributes:
+      label: Run rules
+      description: Merge order, review policy, anything workers must follow.
+      placeholder: "One PR per function; rebase before push; main must stay green."

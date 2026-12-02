@@ -1,0 +1,28 @@
+name: claims-board
+
+# Adds claim issues to the Claims project board and sets their Claim type
+# and Region fields (needs a CLAIMS_TOKEN secret with the `project` scope;
+# without it this is a no-op and the board's built-in auto-add workflow
+# covers the basics instead).
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: read
+
+jobs:
+  board:
+    if: contains(github.event.issue.labels.*.name, 'claim')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Add to the Claims board and set its fields
+        env:
+          CLAIMS_TOKEN: ${{ secrets.CLAIMS_TOKEN }}
+          ISSUE_BODY: ${{ toJSON(github.event.issue.body) }}
+          ISSUE_NODE_ID: ${{ github.event.issue.node_id }}
+        run: python3 .github/claims_board.py

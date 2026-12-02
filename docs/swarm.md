@@ -12,12 +12,34 @@ short: pick a target, read the original assembly, write C++ in the
 function's subsystem file, and iterate with `build_and_match.py` until
 the function reports `OK`. A worker's output is one small pull request.
 
+## The Claims board
+
+Every claim issue lands on the
+[Claims project board](https://github.com/users/smokingonthatgeorgebush/projects/1)
+with **Claim type** (function / class / file / batch) and **Region**
+(game code / zlib / library / CRT / TAKEOUT_) fields filled in
+automatically, so an orchestrator can see the whole run at a glance and
+route new workers to free regions. The board's Status column follows the
+issue's open/closed state; merged claims show as Done.
+
+Board automation comes from `.github/workflows/claims.yml`. To enable
+the field-filling part it needs a `CLAIMS_TOKEN` repository secret: a
+fine-grained personal access token with **Projects: read/write**
+permission. Without the secret, enable the board's built-in workflow
+instead (board -> Workflows -> Auto-add to project -> filter
+`label:"claim"`), which adds the issues but not the fields.
+
 ## Coordination rules
 
 1. **One worker = one claim.** Before starting, a worker opens a claim
    issue (template "Claim a function / class / file", label `claim`)
    naming its target. Never work a function that someone else claimed.
-   Close the claim when the PR merges.
+   Close the claim when the PR merges. A claim with no activity for 3
+   weeks is flagged `stale-claim` and closed after 2 more
+   (`.github/workflows/stale-claims.yml`); workers keep a long-running
+   claim alive by commenting on it.
+2. **Batch runs.** An orchestrator tracking several workers opens a
+   "Swarm run" issue and links every worker claim back to it.
 2. **Targets never overlap.** Two functions in the same file can be
    claimed by two workers *only* if the claims list the exact addresses
    and both workers agree to keep their edits to disjoint regions of the

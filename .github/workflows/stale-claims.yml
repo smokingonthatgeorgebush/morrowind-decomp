@@ -1,0 +1,30 @@
+name: stale-claims
+
+# Closes claim issues that went quiet, so abandoned claims never block
+# other workers. A worker keeps its claim alive by commenting on it.
+on:
+  schedule:
+    - cron: "17 3 * * 1"          # weekly
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/stale@v9
+        with:
+          stale-issue-label: "stale-claim"
+          days-before-issue-stale: 21
+          days-before-issue-close: 14
+          only-issue-labels: "claim"
+          stale-issue-message: |
+            This claim has been quiet for 3 weeks. If the worker is still
+            active, please comment here to keep the claim. It will close in
+            2 weeks otherwise and the function becomes available again.
+          close-issue-message: |
+            Closing this stale claim; the target is free again. Re-open a
+            claim issue to take it over.
+          exempt-issue-labels: "pinned"
