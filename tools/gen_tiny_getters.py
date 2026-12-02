@@ -213,13 +213,13 @@ def parse(ins: list[tuple[int, str, str]]):
             if r1:
                 return "setshort", offof(body[1][1])
     # Scalar deleting destructor (hand-written replica; matches by address).
-    if len(body) == 9 and retarg == "0x4" \
-            and [b[0] for b in body] == ["push", "mov", "call", "test", "je", "push", "call", "add", "mov"]:
+    if len(body) == 10 and retarg == "0x4" \
+            and [b[0] for b in body] == ["push", "mov", "call", "test", "je", "push", "call", "add", "mov", "pop"]:
         if body[0][1] == "esi" and body[1] == ("mov", "esi,ecx") \
                 and re.fullmatch(r"0x[0-9a-f]+", body[2][1]) \
                 and body[3][1] == "BYTE PTR [esp+0x8],0x1" and body[4][0] == "je" \
                 and body[5][1] == "esi" and body[6][1] == "0x727530" and body[7][1] == "esp,0x4" \
-                and body[8] == ("mov", "eax,esi"):
+                and body[8] == ("mov", "eax,esi") and body[9][1] == "esi":
             return "scalardelete", int(body[2][1], 16)
     # call FUN(0, a, b) from a two-argument stdcall wrapper.
     if len(body) == 6 and retarg == "0x8" \

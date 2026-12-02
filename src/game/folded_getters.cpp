@@ -3576,3 +3576,1570 @@ public:
     int m_iEnd;
 };
 int F00661120::Size() { if (!m_iBegin) return 0; return (m_iEnd - m_iBegin) >> 2; }
+// 0x0040ad80
+class I0040ad80 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F0040ad80 {
+public:
+    F0040ad80* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F0040ad80* F0040ad80::ScalarDelete(unsigned char ucFlags) {
+    F0040ad80* p = this;
+    ((I0040ad80*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004174a0
+class I004174a0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004174a0 {
+public:
+    F004174a0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004174a0* F004174a0::ScalarDelete(unsigned char ucFlags) {
+    F004174a0* p = this;
+    ((I004174a0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00417860
+class I00417860 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00417860 {
+public:
+    F00417860* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00417860* F00417860::ScalarDelete(unsigned char ucFlags) {
+    F00417860* p = this;
+    ((I00417860*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00419600
+class I00419600 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00419600 {
+public:
+    F00419600* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00419600* F00419600::ScalarDelete(unsigned char ucFlags) {
+    F00419600* p = this;
+    ((I00419600*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00423fe0
+class I00423fe0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00423fe0 {
+public:
+    F00423fe0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00423fe0* F00423fe0::ScalarDelete(unsigned char ucFlags) {
+    F00423fe0* p = this;
+    ((I00423fe0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00424370
+class I00424370 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00424370 {
+public:
+    F00424370* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00424370* F00424370::ScalarDelete(unsigned char ucFlags) {
+    F00424370* p = this;
+    ((I00424370*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00424c30
+class I00424c30 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00424c30 {
+public:
+    F00424c30* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00424c30* F00424c30::ScalarDelete(unsigned char ucFlags) {
+    F00424c30* p = this;
+    ((I00424c30*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004289e0
+class I004289e0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004289e0 {
+public:
+    F004289e0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004289e0* F004289e0::ScalarDelete(unsigned char ucFlags) {
+    F004289e0* p = this;
+    ((I004289e0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00429b60
+class I00429b60 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00429b60 {
+public:
+    F00429b60* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00429b60* F00429b60::ScalarDelete(unsigned char ucFlags) {
+    F00429b60* p = this;
+    ((I00429b60*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x0042d280
+class I0042d280 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F0042d280 {
+public:
+    F0042d280* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F0042d280* F0042d280::ScalarDelete(unsigned char ucFlags) {
+    F0042d280* p = this;
+    ((I0042d280*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x0042dba0
+class I0042dba0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F0042dba0 {
+public:
+    F0042dba0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F0042dba0* F0042dba0::ScalarDelete(unsigned char ucFlags) {
+    F0042dba0* p = this;
+    ((I0042dba0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x0042dbe0
+class I0042dbe0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F0042dbe0 {
+public:
+    F0042dbe0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F0042dbe0* F0042dbe0::ScalarDelete(unsigned char ucFlags) {
+    F0042dbe0* p = this;
+    ((I0042dbe0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x0042dc60
+class I0042dc60 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F0042dc60 {
+public:
+    F0042dc60* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F0042dc60* F0042dc60::ScalarDelete(unsigned char ucFlags) {
+    F0042dc60* p = this;
+    ((I0042dc60*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00431dc0
+class I00431dc0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00431dc0 {
+public:
+    F00431dc0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00431dc0* F00431dc0::ScalarDelete(unsigned char ucFlags) {
+    F00431dc0* p = this;
+    ((I00431dc0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00432ef0
+class I00432ef0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00432ef0 {
+public:
+    F00432ef0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00432ef0* F00432ef0::ScalarDelete(unsigned char ucFlags) {
+    F00432ef0* p = this;
+    ((I00432ef0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004394e0
+class I004394e0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004394e0 {
+public:
+    F004394e0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004394e0* F004394e0::ScalarDelete(unsigned char ucFlags) {
+    F004394e0* p = this;
+    ((I004394e0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00446d40
+class I00446d40 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00446d40 {
+public:
+    F00446d40* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00446d40* F00446d40::ScalarDelete(unsigned char ucFlags) {
+    F00446d40* p = this;
+    ((I00446d40*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00447ac0
+class I00447ac0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00447ac0 {
+public:
+    F00447ac0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00447ac0* F00447ac0::ScalarDelete(unsigned char ucFlags) {
+    F00447ac0* p = this;
+    ((I00447ac0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004488f0
+class I004488f0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004488f0 {
+public:
+    F004488f0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004488f0* F004488f0::ScalarDelete(unsigned char ucFlags) {
+    F004488f0* p = this;
+    ((I004488f0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004497b0
+class I004497b0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004497b0 {
+public:
+    F004497b0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004497b0* F004497b0::ScalarDelete(unsigned char ucFlags) {
+    F004497b0* p = this;
+    ((I004497b0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x0044a720
+class I0044a720 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F0044a720 {
+public:
+    F0044a720* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F0044a720* F0044a720::ScalarDelete(unsigned char ucFlags) {
+    F0044a720* p = this;
+    ((I0044a720*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x0044c1a0
+class I0044c1a0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F0044c1a0 {
+public:
+    F0044c1a0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F0044c1a0* F0044c1a0::ScalarDelete(unsigned char ucFlags) {
+    F0044c1a0* p = this;
+    ((I0044c1a0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x0044dcf0
+class I0044dcf0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F0044dcf0 {
+public:
+    F0044dcf0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F0044dcf0* F0044dcf0::ScalarDelete(unsigned char ucFlags) {
+    F0044dcf0* p = this;
+    ((I0044dcf0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x0044ef00
+class I0044ef00 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F0044ef00 {
+public:
+    F0044ef00* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F0044ef00* F0044ef00::ScalarDelete(unsigned char ucFlags) {
+    F0044ef00* p = this;
+    ((I0044ef00*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00450200
+class I00450200 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00450200 {
+public:
+    F00450200* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00450200* F00450200::ScalarDelete(unsigned char ucFlags) {
+    F00450200* p = this;
+    ((I00450200*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004512b0
+class I004512b0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004512b0 {
+public:
+    F004512b0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004512b0* F004512b0::ScalarDelete(unsigned char ucFlags) {
+    F004512b0* p = this;
+    ((I004512b0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004519d0
+class I004519d0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004519d0 {
+public:
+    F004519d0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004519d0* F004519d0::ScalarDelete(unsigned char ucFlags) {
+    F004519d0* p = this;
+    ((I004519d0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00452230
+class I00452230 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00452230 {
+public:
+    F00452230* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00452230* F00452230::ScalarDelete(unsigned char ucFlags) {
+    F00452230* p = this;
+    ((I00452230*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00474660
+class I00474660 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00474660 {
+public:
+    F00474660* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00474660* F00474660::ScalarDelete(unsigned char ucFlags) {
+    F00474660* p = this;
+    ((I00474660*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004755f0
+class I004755f0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004755f0 {
+public:
+    F004755f0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004755f0* F004755f0::ScalarDelete(unsigned char ucFlags) {
+    F004755f0* p = this;
+    ((I004755f0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00475ff0
+class I00475ff0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00475ff0 {
+public:
+    F00475ff0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00475ff0* F00475ff0::ScalarDelete(unsigned char ucFlags) {
+    F00475ff0* p = this;
+    ((I00475ff0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00480cf0
+class I00480cf0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00480cf0 {
+public:
+    F00480cf0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00480cf0* F00480cf0::ScalarDelete(unsigned char ucFlags) {
+    F00480cf0* p = this;
+    ((I00480cf0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00482330
+class I00482330 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00482330 {
+public:
+    F00482330* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00482330* F00482330::ScalarDelete(unsigned char ucFlags) {
+    F00482330* p = this;
+    ((I00482330*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004828e0
+class I004828e0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004828e0 {
+public:
+    F004828e0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004828e0* F004828e0::ScalarDelete(unsigned char ucFlags) {
+    F004828e0* p = this;
+    ((I004828e0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00484100
+class I00484100 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00484100 {
+public:
+    F00484100* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00484100* F00484100::ScalarDelete(unsigned char ucFlags) {
+    F00484100* p = this;
+    ((I00484100*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00491050
+class I00491050 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00491050 {
+public:
+    F00491050* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00491050* F00491050::ScalarDelete(unsigned char ucFlags) {
+    F00491050* p = this;
+    ((I00491050*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00491070
+class I00491070 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00491070 {
+public:
+    F00491070* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00491070* F00491070::ScalarDelete(unsigned char ucFlags) {
+    F00491070* p = this;
+    ((I00491070*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00492860
+class I00492860 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00492860 {
+public:
+    F00492860* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00492860* F00492860::ScalarDelete(unsigned char ucFlags) {
+    F00492860* p = this;
+    ((I00492860*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00493a50
+class I00493a50 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00493a50 {
+public:
+    F00493a50* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00493a50* F00493a50::ScalarDelete(unsigned char ucFlags) {
+    F00493a50* p = this;
+    ((I00493a50*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00494200
+class I00494200 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00494200 {
+public:
+    F00494200* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00494200* F00494200::ScalarDelete(unsigned char ucFlags) {
+    F00494200* p = this;
+    ((I00494200*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00494bc0
+class I00494bc0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00494bc0 {
+public:
+    F00494bc0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00494bc0* F00494bc0::ScalarDelete(unsigned char ucFlags) {
+    F00494bc0* p = this;
+    ((I00494bc0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x0049c260
+class I0049c260 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F0049c260 {
+public:
+    F0049c260* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F0049c260* F0049c260::ScalarDelete(unsigned char ucFlags) {
+    F0049c260* p = this;
+    ((I0049c260*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x0049d4d0
+class I0049d4d0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F0049d4d0 {
+public:
+    F0049d4d0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F0049d4d0* F0049d4d0::ScalarDelete(unsigned char ucFlags) {
+    F0049d4d0* p = this;
+    ((I0049d4d0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004a13f0
+class I004a13f0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004a13f0 {
+public:
+    F004a13f0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004a13f0* F004a13f0::ScalarDelete(unsigned char ucFlags) {
+    F004a13f0* p = this;
+    ((I004a13f0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004a4430
+class I004a4430 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004a4430 {
+public:
+    F004a4430* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004a4430* F004a4430::ScalarDelete(unsigned char ucFlags) {
+    F004a4430* p = this;
+    ((I004a4430*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004a7660
+class I004a7660 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004a7660 {
+public:
+    F004a7660* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004a7660* F004a7660::ScalarDelete(unsigned char ucFlags) {
+    F004a7660* p = this;
+    ((I004a7660*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004a7f50
+class I004a7f50 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004a7f50 {
+public:
+    F004a7f50* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004a7f50* F004a7f50::ScalarDelete(unsigned char ucFlags) {
+    F004a7f50* p = this;
+    ((I004a7f50*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004a8710
+class I004a8710 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004a8710 {
+public:
+    F004a8710* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004a8710* F004a8710::ScalarDelete(unsigned char ucFlags) {
+    F004a8710* p = this;
+    ((I004a8710*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004accd0
+class I004accd0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004accd0 {
+public:
+    F004accd0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004accd0* F004accd0::ScalarDelete(unsigned char ucFlags) {
+    F004accd0* p = this;
+    ((I004accd0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004ad9d0
+class I004ad9d0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004ad9d0 {
+public:
+    F004ad9d0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004ad9d0* F004ad9d0::ScalarDelete(unsigned char ucFlags) {
+    F004ad9d0* p = this;
+    ((I004ad9d0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004ae880
+class I004ae880 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004ae880 {
+public:
+    F004ae880* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004ae880* F004ae880::ScalarDelete(unsigned char ucFlags) {
+    F004ae880* p = this;
+    ((I004ae880*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004b22b0
+class I004b22b0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004b22b0 {
+public:
+    F004b22b0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004b22b0* F004b22b0::ScalarDelete(unsigned char ucFlags) {
+    F004b22b0* p = this;
+    ((I004b22b0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004c9570
+class I004c9570 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004c9570 {
+public:
+    F004c9570* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004c9570* F004c9570::ScalarDelete(unsigned char ucFlags) {
+    F004c9570* p = this;
+    ((I004c9570*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004ca180
+class I004ca180 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004ca180 {
+public:
+    F004ca180* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004ca180* F004ca180::ScalarDelete(unsigned char ucFlags) {
+    F004ca180* p = this;
+    ((I004ca180*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004d5b00
+class I004d5b00 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004d5b00 {
+public:
+    F004d5b00* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004d5b00* F004d5b00::ScalarDelete(unsigned char ucFlags) {
+    F004d5b00* p = this;
+    ((I004d5b00*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004d82e0
+class I004d82e0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004d82e0 {
+public:
+    F004d82e0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004d82e0* F004d82e0::ScalarDelete(unsigned char ucFlags) {
+    F004d82e0* p = this;
+    ((I004d82e0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004db640
+class I004db640 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004db640 {
+public:
+    F004db640* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004db640* F004db640::ScalarDelete(unsigned char ucFlags) {
+    F004db640* p = this;
+    ((I004db640*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004e45a0
+class I004e45a0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004e45a0 {
+public:
+    F004e45a0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004e45a0* F004e45a0::ScalarDelete(unsigned char ucFlags) {
+    F004e45a0* p = this;
+    ((I004e45a0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004e6e00
+class I004e6e00 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004e6e00 {
+public:
+    F004e6e00* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004e6e00* F004e6e00::ScalarDelete(unsigned char ucFlags) {
+    F004e6e00* p = this;
+    ((I004e6e00*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004ee8f0
+class I004ee8f0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004ee8f0 {
+public:
+    F004ee8f0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004ee8f0* F004ee8f0::ScalarDelete(unsigned char ucFlags) {
+    F004ee8f0* p = this;
+    ((I004ee8f0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004eef30
+class I004eef30 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004eef30 {
+public:
+    F004eef30* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004eef30* F004eef30::ScalarDelete(unsigned char ucFlags) {
+    F004eef30* p = this;
+    ((I004eef30*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004f0120
+class I004f0120 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004f0120 {
+public:
+    F004f0120* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004f0120* F004f0120::ScalarDelete(unsigned char ucFlags) {
+    F004f0120* p = this;
+    ((I004f0120*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004f05e0
+class I004f05e0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004f05e0 {
+public:
+    F004f05e0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004f05e0* F004f05e0::ScalarDelete(unsigned char ucFlags) {
+    F004f05e0* p = this;
+    ((I004f05e0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004f0c80
+class I004f0c80 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004f0c80 {
+public:
+    F004f0c80* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004f0c80* F004f0c80::ScalarDelete(unsigned char ucFlags) {
+    F004f0c80* p = this;
+    ((I004f0c80*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004f17c0
+class I004f17c0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004f17c0 {
+public:
+    F004f17c0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004f17c0* F004f17c0::ScalarDelete(unsigned char ucFlags) {
+    F004f17c0* p = this;
+    ((I004f17c0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004f1b40
+class I004f1b40 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004f1b40 {
+public:
+    F004f1b40* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004f1b40* F004f1b40::ScalarDelete(unsigned char ucFlags) {
+    F004f1b40* p = this;
+    ((I004f1b40*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004f1ce0
+class I004f1ce0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004f1ce0 {
+public:
+    F004f1ce0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004f1ce0* F004f1ce0::ScalarDelete(unsigned char ucFlags) {
+    F004f1ce0* p = this;
+    ((I004f1ce0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004f1e20
+class I004f1e20 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004f1e20 {
+public:
+    F004f1e20* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004f1e20* F004f1e20::ScalarDelete(unsigned char ucFlags) {
+    F004f1e20* p = this;
+    ((I004f1e20*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004f3bf0
+class I004f3bf0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004f3bf0 {
+public:
+    F004f3bf0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004f3bf0* F004f3bf0::ScalarDelete(unsigned char ucFlags) {
+    F004f3bf0* p = this;
+    ((I004f3bf0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x004f60c0
+class I004f60c0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F004f60c0 {
+public:
+    F004f60c0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F004f60c0* F004f60c0::ScalarDelete(unsigned char ucFlags) {
+    F004f60c0* p = this;
+    ((I004f60c0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00511480
+class I00511480 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00511480 {
+public:
+    F00511480* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00511480* F00511480::ScalarDelete(unsigned char ucFlags) {
+    F00511480* p = this;
+    ((I00511480*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00512250
+class I00512250 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00512250 {
+public:
+    F00512250* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00512250* F00512250::ScalarDelete(unsigned char ucFlags) {
+    F00512250* p = this;
+    ((I00512250*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x0051ad40
+class I0051ad40 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F0051ad40 {
+public:
+    F0051ad40* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F0051ad40* F0051ad40::ScalarDelete(unsigned char ucFlags) {
+    F0051ad40* p = this;
+    ((I0051ad40*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x0051f0e0
+class I0051f0e0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F0051f0e0 {
+public:
+    F0051f0e0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F0051f0e0* F0051f0e0::ScalarDelete(unsigned char ucFlags) {
+    F0051f0e0* p = this;
+    ((I0051f0e0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x0051f140
+class I0051f140 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F0051f140 {
+public:
+    F0051f140* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F0051f140* F0051f140::ScalarDelete(unsigned char ucFlags) {
+    F0051f140* p = this;
+    ((I0051f140*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x0051f940
+class I0051f940 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F0051f940 {
+public:
+    F0051f940* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F0051f940* F0051f940::ScalarDelete(unsigned char ucFlags) {
+    F0051f940* p = this;
+    ((I0051f940*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00533320
+class I00533320 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00533320 {
+public:
+    F00533320* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00533320* F00533320::ScalarDelete(unsigned char ucFlags) {
+    F00533320* p = this;
+    ((I00533320*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x005342a0
+class I005342a0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F005342a0 {
+public:
+    F005342a0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F005342a0* F005342a0::ScalarDelete(unsigned char ucFlags) {
+    F005342a0* p = this;
+    ((I005342a0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00534ab0
+class I00534ab0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00534ab0 {
+public:
+    F00534ab0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00534ab0* F00534ab0::ScalarDelete(unsigned char ucFlags) {
+    F00534ab0* p = this;
+    ((I00534ab0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00535520
+class I00535520 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00535520 {
+public:
+    F00535520* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00535520* F00535520::ScalarDelete(unsigned char ucFlags) {
+    F00535520* p = this;
+    ((I00535520*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00536200
+class I00536200 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00536200 {
+public:
+    F00536200* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00536200* F00536200::ScalarDelete(unsigned char ucFlags) {
+    F00536200* p = this;
+    ((I00536200*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x0053dc90
+class I0053dc90 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F0053dc90 {
+public:
+    F0053dc90* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F0053dc90* F0053dc90::ScalarDelete(unsigned char ucFlags) {
+    F0053dc90* p = this;
+    ((I0053dc90*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x005423d0
+class I005423d0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F005423d0 {
+public:
+    F005423d0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F005423d0* F005423d0::ScalarDelete(unsigned char ucFlags) {
+    F005423d0* p = this;
+    ((I005423d0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x0054ca20
+class I0054ca20 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F0054ca20 {
+public:
+    F0054ca20* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F0054ca20* F0054ca20::ScalarDelete(unsigned char ucFlags) {
+    F0054ca20* p = this;
+    ((I0054ca20*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x0055a370
+class I0055a370 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F0055a370 {
+public:
+    F0055a370* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F0055a370* F0055a370::ScalarDelete(unsigned char ucFlags) {
+    F0055a370* p = this;
+    ((I0055a370*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00562db0
+class I00562db0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00562db0 {
+public:
+    F00562db0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00562db0* F00562db0::ScalarDelete(unsigned char ucFlags) {
+    F00562db0* p = this;
+    ((I00562db0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00565f50
+class I00565f50 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00565f50 {
+public:
+    F00565f50* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00565f50* F00565f50::ScalarDelete(unsigned char ucFlags) {
+    F00565f50* p = this;
+    ((I00565f50*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x005714f0
+class I005714f0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F005714f0 {
+public:
+    F005714f0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F005714f0* F005714f0::ScalarDelete(unsigned char ucFlags) {
+    F005714f0* p = this;
+    ((I005714f0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00574080
+class I00574080 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00574080 {
+public:
+    F00574080* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00574080* F00574080::ScalarDelete(unsigned char ucFlags) {
+    F00574080* p = this;
+    ((I00574080*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00576230
+class I00576230 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00576230 {
+public:
+    F00576230* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00576230* F00576230::ScalarDelete(unsigned char ucFlags) {
+    F00576230* p = this;
+    ((I00576230*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00578880
+class I00578880 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00578880 {
+public:
+    F00578880* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00578880* F00578880::ScalarDelete(unsigned char ucFlags) {
+    F00578880* p = this;
+    ((I00578880*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00589640
+class I00589640 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00589640 {
+public:
+    F00589640* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00589640* F00589640::ScalarDelete(unsigned char ucFlags) {
+    F00589640* p = this;
+    ((I00589640*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x0058c640
+class I0058c640 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F0058c640 {
+public:
+    F0058c640* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F0058c640* F0058c640::ScalarDelete(unsigned char ucFlags) {
+    F0058c640* p = this;
+    ((I0058c640*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00654460
+class I00654460 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00654460 {
+public:
+    F00654460* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00654460* F00654460::ScalarDelete(unsigned char ucFlags) {
+    F00654460* p = this;
+    ((I00654460*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x00654d50
+class I00654d50 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F00654d50 {
+public:
+    F00654d50* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F00654d50* F00654d50::ScalarDelete(unsigned char ucFlags) {
+    F00654d50* p = this;
+    ((I00654d50*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x006556a0
+class I006556a0 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F006556a0 {
+public:
+    F006556a0* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F006556a0* F006556a0::ScalarDelete(unsigned char ucFlags) {
+    F006556a0* p = this;
+    ((I006556a0*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x0065f560
+class I0065f560 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F0065f560 {
+public:
+    F0065f560* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F0065f560* F0065f560::ScalarDelete(unsigned char ucFlags) {
+    F0065f560* p = this;
+    ((I0065f560*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
+
+// 0x0065f580
+class I0065f580 {
+public:
+    void Dtor();
+};  // resolved via symbols.json
+class F0065f580 {
+public:
+    F0065f580* ScalarDelete(unsigned char ucFlags);
+    int m_i;
+};
+F0065f580* F0065f580::ScalarDelete(unsigned char ucFlags) {
+    F0065f580* p = this;
+    ((I0065f580*)this)->Dtor();
+    if (ucFlags & 1) operator delete(p);
+    return p; }
