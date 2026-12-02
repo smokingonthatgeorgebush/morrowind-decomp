@@ -4947,8 +4947,7 @@ F0065f580* F0065f580::ScalarDelete(unsigned char ucFlags) {
     F0065f580* p = this;
     ((I0065f580*)this)->Dtor();
     if (ucFlags & 1) operator delete(p);
-    return p; }
-// 0x004eb650
+    return p; }// 0x004eb650
 class I004eb650 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48(); virtual void S49(); virtual void S50(); virtual void S51(); virtual void S52(); virtual void S53(); virtual void S54(); virtual void S55(); virtual void S56(); virtual void S57(); virtual void S58(); virtual void S59(); virtual void S60(); virtual void S61(); virtual void S62(); virtual void S63(); virtual void S64(); virtual void S65();
@@ -4961,3 +4960,623 @@ public:
     I004eb650* m_p;
 };
 bool F004eb650::Get() { if (!m_p) return false; return m_p->S66(); }
+
+// 0x005fce50
+extern "C" unsigned short g_us7d4f10;
+extern "C" unsigned short g_us007d4fe6;
+extern "C" unsigned short g_us007d4f28;
+extern "C" unsigned short g_us007d4f5c;
+#ifndef MW_ELEMENT_STUB
+#define MW_ELEMENT_STUB
+class Element {
+public:
+    Element* Get58(int iId);
+    void Init58();
+    void SetFlag57F2(int iValue);
+    void PerformLayout(int iMode);
+    char m_pad00[0x70];
+    void* m_p70;
+};
+#endif
+extern "C" Element* FUN_595370(unsigned short usId);
+bool __cdecl InitUI005fce50() {
+    Element* pMain = FUN_595370(g_us7d4f10);
+    Element* pA = pMain->Get58(g_us007d4fe6);
+    Element* pB = pMain->Get58(g_us007d4f28);
+    Element* pC = pMain->Get58(g_us007d4f5c);
+    bool bDirty = pMain->m_p70 != 0;
+    pMain->Init58();
+    pA->SetFlag57F2(0x0);
+    pB->SetFlag57F2(0x1);
+    pC->SetFlag57F2(0x0);
+    if (!bDirty) pMain->PerformLayout(1);
+    return true; }
+
+// 0x005fcef0
+extern "C" unsigned short g_us7d4f10;
+extern "C" unsigned short g_us007d4fe6;
+extern "C" unsigned short g_us007d4f28;
+extern "C" unsigned short g_us007d4f5c;
+#ifndef MW_ELEMENT_STUB
+#define MW_ELEMENT_STUB
+class Element {
+public:
+    Element* Get58(int iId);
+    void Init58();
+    void SetFlag57F2(int iValue);
+    void PerformLayout(int iMode);
+    char m_pad00[0x70];
+    void* m_p70;
+};
+#endif
+extern "C" Element* FUN_595370(unsigned short usId);
+bool __cdecl InitUI005fcef0() {
+    Element* pMain = FUN_595370(g_us7d4f10);
+    Element* pA = pMain->Get58(g_us007d4fe6);
+    Element* pB = pMain->Get58(g_us007d4f28);
+    Element* pC = pMain->Get58(g_us007d4f5c);
+    bool bDirty = pMain->m_p70 != 0;
+    pMain->Init58();
+    pA->SetFlag57F2(0x1);
+    pB->SetFlag57F2(0x0);
+    pC->SetFlag57F2(0x0);
+    if (!bDirty) pMain->PerformLayout(1);
+    return true; }
+
+// 0x005fd080
+extern "C" unsigned short g_us7d4f10;
+extern "C" unsigned short g_us007d4fac;
+extern "C" unsigned short g_us007d4f12;
+extern "C" unsigned short g_us007d4f8e;
+#ifndef MW_ELEMENT_STUB
+#define MW_ELEMENT_STUB
+class Element {
+public:
+    Element* Get58(int iId);
+    void Init58();
+    void SetFlag57F2(int iValue);
+    void PerformLayout(int iMode);
+    char m_pad00[0x70];
+    void* m_p70;
+};
+#endif
+extern "C" Element* FUN_595370(unsigned short usId);
+bool __cdecl InitUI005fd080() {
+    Element* pMain = FUN_595370(g_us7d4f10);
+    Element* pA = pMain->Get58(g_us007d4fac);
+    Element* pB = pMain->Get58(g_us007d4f12);
+    Element* pC = pMain->Get58(g_us007d4f8e);
+    bool bDirty = pMain->m_p70 != 0;
+    pMain->Init58();
+    pA->SetFlag57F2(0x0);
+    pB->SetFlag57F2(0x0);
+    pC->SetFlag57F2(0x1);
+    if (!bDirty) pMain->PerformLayout(1);
+    return true; }
+
+// 0x005fd190
+extern "C" unsigned short g_us7d4f10;
+extern "C" unsigned short g_us007d4fac;
+extern "C" unsigned short g_us007d4f12;
+extern "C" unsigned short g_us007d4f8e;
+#ifndef MW_ELEMENT_STUB
+#define MW_ELEMENT_STUB
+class Element {
+public:
+    Element* Get58(int iId);
+    void Init58();
+    void SetFlag57F2(int iValue);
+    void PerformLayout(int iMode);
+    char m_pad00[0x70];
+    void* m_p70;
+};
+#endif
+extern "C" Element* FUN_595370(unsigned short usId);
+bool __cdecl InitUI005fd190() {
+    Element* pMain = FUN_595370(g_us7d4f10);
+    Element* pA = pMain->Get58(g_us007d4fac);
+    Element* pB = pMain->Get58(g_us007d4f12);
+    Element* pC = pMain->Get58(g_us007d4f8e);
+    bool bDirty = pMain->m_p70 != 0;
+    pMain->Init58();
+    pA->SetFlag57F2(0x0);
+    pB->SetFlag57F2(0x1);
+    pC->SetFlag57F2(0x0);
+    if (!bDirty) pMain->PerformLayout(1);
+    return true; }
+
+// 0x005fd230
+extern "C" unsigned short g_us7d4f10;
+extern "C" unsigned short g_us007d4fac;
+extern "C" unsigned short g_us007d4f12;
+extern "C" unsigned short g_us007d4f8e;
+#ifndef MW_ELEMENT_STUB
+#define MW_ELEMENT_STUB
+class Element {
+public:
+    Element* Get58(int iId);
+    void Init58();
+    void SetFlag57F2(int iValue);
+    void PerformLayout(int iMode);
+    char m_pad00[0x70];
+    void* m_p70;
+};
+#endif
+extern "C" Element* FUN_595370(unsigned short usId);
+bool __cdecl InitUI005fd230() {
+    Element* pMain = FUN_595370(g_us7d4f10);
+    Element* pA = pMain->Get58(g_us007d4fac);
+    Element* pB = pMain->Get58(g_us007d4f12);
+    Element* pC = pMain->Get58(g_us007d4f8e);
+    bool bDirty = pMain->m_p70 != 0;
+    pMain->Init58();
+    pA->SetFlag57F2(0x1);
+    pB->SetFlag57F2(0x0);
+    pC->SetFlag57F2(0x0);
+    if (!bDirty) pMain->PerformLayout(1);
+    return true; }
+
+// 0x005fd310
+extern "C" unsigned short g_us7d4f10;
+extern "C" unsigned short g_us007d4f64;
+extern "C" unsigned short g_us007d4f38;
+extern "C" unsigned short g_us007d4fcc;
+#ifndef MW_ELEMENT_STUB
+#define MW_ELEMENT_STUB
+class Element {
+public:
+    Element* Get58(int iId);
+    void Init58();
+    void SetFlag57F2(int iValue);
+    void PerformLayout(int iMode);
+    char m_pad00[0x70];
+    void* m_p70;
+};
+#endif
+extern "C" Element* FUN_595370(unsigned short usId);
+bool __cdecl InitUI005fd310() {
+    Element* pMain = FUN_595370(g_us7d4f10);
+    Element* pA = pMain->Get58(g_us007d4f64);
+    Element* pB = pMain->Get58(g_us007d4f38);
+    Element* pC = pMain->Get58(g_us007d4fcc);
+    bool bDirty = pMain->m_p70 != 0;
+    pMain->Init58();
+    pA->SetFlag57F2(0x0);
+    pB->SetFlag57F2(0x0);
+    pC->SetFlag57F2(0x1);
+    if (!bDirty) pMain->PerformLayout(1);
+    return true; }
+
+// 0x005fd3b0
+extern "C" unsigned short g_us7d4f10;
+extern "C" unsigned short g_us007d4f64;
+extern "C" unsigned short g_us007d4f38;
+extern "C" unsigned short g_us007d4fcc;
+#ifndef MW_ELEMENT_STUB
+#define MW_ELEMENT_STUB
+class Element {
+public:
+    Element* Get58(int iId);
+    void Init58();
+    void SetFlag57F2(int iValue);
+    void PerformLayout(int iMode);
+    char m_pad00[0x70];
+    void* m_p70;
+};
+#endif
+extern "C" Element* FUN_595370(unsigned short usId);
+bool __cdecl InitUI005fd3b0() {
+    Element* pMain = FUN_595370(g_us7d4f10);
+    Element* pA = pMain->Get58(g_us007d4f64);
+    Element* pB = pMain->Get58(g_us007d4f38);
+    Element* pC = pMain->Get58(g_us007d4fcc);
+    bool bDirty = pMain->m_p70 != 0;
+    pMain->Init58();
+    pA->SetFlag57F2(0x0);
+    pB->SetFlag57F2(0x1);
+    pC->SetFlag57F2(0x0);
+    if (!bDirty) pMain->PerformLayout(1);
+    return true; }
+
+// 0x005fd450
+extern "C" unsigned short g_us7d4f10;
+extern "C" unsigned short g_us007d4f64;
+extern "C" unsigned short g_us007d4f38;
+extern "C" unsigned short g_us007d4fcc;
+#ifndef MW_ELEMENT_STUB
+#define MW_ELEMENT_STUB
+class Element {
+public:
+    Element* Get58(int iId);
+    void Init58();
+    void SetFlag57F2(int iValue);
+    void PerformLayout(int iMode);
+    char m_pad00[0x70];
+    void* m_p70;
+};
+#endif
+extern "C" Element* FUN_595370(unsigned short usId);
+bool __cdecl InitUI005fd450() {
+    Element* pMain = FUN_595370(g_us7d4f10);
+    Element* pA = pMain->Get58(g_us007d4f64);
+    Element* pB = pMain->Get58(g_us007d4f38);
+    Element* pC = pMain->Get58(g_us007d4fcc);
+    bool bDirty = pMain->m_p70 != 0;
+    pMain->Init58();
+    pA->SetFlag57F2(0x1);
+    pB->SetFlag57F2(0x0);
+    pC->SetFlag57F2(0x0);
+    if (!bDirty) pMain->PerformLayout(1);
+    return true; }
+
+// 0x005fd560
+extern "C" unsigned short g_us7d4f10;
+extern "C" unsigned short g_us007d4fd8;
+extern "C" unsigned short g_us007d4edc;
+extern "C" unsigned short g_us007d4fe0;
+#ifndef MW_ELEMENT_STUB
+#define MW_ELEMENT_STUB
+class Element {
+public:
+    Element* Get58(int iId);
+    void Init58();
+    void SetFlag57F2(int iValue);
+    void PerformLayout(int iMode);
+    char m_pad00[0x70];
+    void* m_p70;
+};
+#endif
+extern "C" Element* FUN_595370(unsigned short usId);
+bool __cdecl InitUI005fd560() {
+    Element* pMain = FUN_595370(g_us7d4f10);
+    Element* pA = pMain->Get58(g_us007d4fd8);
+    Element* pB = pMain->Get58(g_us007d4edc);
+    Element* pC = pMain->Get58(g_us007d4fe0);
+    bool bDirty = pMain->m_p70 != 0;
+    pMain->Init58();
+    pA->SetFlag57F2(0x0);
+    pB->SetFlag57F2(0x0);
+    pC->SetFlag57F2(0x1);
+    if (!bDirty) pMain->PerformLayout(1);
+    return true; }
+
+// 0x005fd600
+extern "C" unsigned short g_us7d4f10;
+extern "C" unsigned short g_us007d4fd8;
+extern "C" unsigned short g_us007d4edc;
+extern "C" unsigned short g_us007d4fe0;
+#ifndef MW_ELEMENT_STUB
+#define MW_ELEMENT_STUB
+class Element {
+public:
+    Element* Get58(int iId);
+    void Init58();
+    void SetFlag57F2(int iValue);
+    void PerformLayout(int iMode);
+    char m_pad00[0x70];
+    void* m_p70;
+};
+#endif
+extern "C" Element* FUN_595370(unsigned short usId);
+bool __cdecl InitUI005fd600() {
+    Element* pMain = FUN_595370(g_us7d4f10);
+    Element* pA = pMain->Get58(g_us007d4fd8);
+    Element* pB = pMain->Get58(g_us007d4edc);
+    Element* pC = pMain->Get58(g_us007d4fe0);
+    bool bDirty = pMain->m_p70 != 0;
+    pMain->Init58();
+    pA->SetFlag57F2(0x0);
+    pB->SetFlag57F2(0x1);
+    pC->SetFlag57F2(0x0);
+    if (!bDirty) pMain->PerformLayout(1);
+    return true; }
+
+// 0x005fd6a0
+extern "C" unsigned short g_us7d4f10;
+extern "C" unsigned short g_us007d4fd8;
+extern "C" unsigned short g_us007d4edc;
+extern "C" unsigned short g_us007d4fe0;
+#ifndef MW_ELEMENT_STUB
+#define MW_ELEMENT_STUB
+class Element {
+public:
+    Element* Get58(int iId);
+    void Init58();
+    void SetFlag57F2(int iValue);
+    void PerformLayout(int iMode);
+    char m_pad00[0x70];
+    void* m_p70;
+};
+#endif
+extern "C" Element* FUN_595370(unsigned short usId);
+bool __cdecl InitUI005fd6a0() {
+    Element* pMain = FUN_595370(g_us7d4f10);
+    Element* pA = pMain->Get58(g_us007d4fd8);
+    Element* pB = pMain->Get58(g_us007d4edc);
+    Element* pC = pMain->Get58(g_us007d4fe0);
+    bool bDirty = pMain->m_p70 != 0;
+    pMain->Init58();
+    pA->SetFlag57F2(0x1);
+    pB->SetFlag57F2(0x0);
+    pC->SetFlag57F2(0x0);
+    if (!bDirty) pMain->PerformLayout(1);
+    return true; }
+
+// 0x005fd890
+extern "C" unsigned short g_us7d4f10;
+extern "C" unsigned short g_us007d4ebe;
+extern "C" unsigned short g_us007d4ff0;
+extern "C" unsigned short g_us007d4fe2;
+#ifndef MW_ELEMENT_STUB
+#define MW_ELEMENT_STUB
+class Element {
+public:
+    Element* Get58(int iId);
+    void Init58();
+    void SetFlag57F2(int iValue);
+    void PerformLayout(int iMode);
+    char m_pad00[0x70];
+    void* m_p70;
+};
+#endif
+extern "C" Element* FUN_595370(unsigned short usId);
+bool __cdecl InitUI005fd890() {
+    Element* pMain = FUN_595370(g_us7d4f10);
+    Element* pA = pMain->Get58(g_us007d4ebe);
+    Element* pB = pMain->Get58(g_us007d4ff0);
+    Element* pC = pMain->Get58(g_us007d4fe2);
+    bool bDirty = pMain->m_p70 != 0;
+    pMain->Init58();
+    pA->SetFlag57F2(0x0);
+    pB->SetFlag57F2(0x0);
+    pC->SetFlag57F2(0x1);
+    if (!bDirty) pMain->PerformLayout(1);
+    return true; }
+
+// 0x005fd930
+extern "C" unsigned short g_us7d4f10;
+extern "C" unsigned short g_us007d4ebe;
+extern "C" unsigned short g_us007d4ff0;
+extern "C" unsigned short g_us007d4fe2;
+#ifndef MW_ELEMENT_STUB
+#define MW_ELEMENT_STUB
+class Element {
+public:
+    Element* Get58(int iId);
+    void Init58();
+    void SetFlag57F2(int iValue);
+    void PerformLayout(int iMode);
+    char m_pad00[0x70];
+    void* m_p70;
+};
+#endif
+extern "C" Element* FUN_595370(unsigned short usId);
+bool __cdecl InitUI005fd930() {
+    Element* pMain = FUN_595370(g_us7d4f10);
+    Element* pA = pMain->Get58(g_us007d4ebe);
+    Element* pB = pMain->Get58(g_us007d4ff0);
+    Element* pC = pMain->Get58(g_us007d4fe2);
+    bool bDirty = pMain->m_p70 != 0;
+    pMain->Init58();
+    pA->SetFlag57F2(0x0);
+    pB->SetFlag57F2(0x1);
+    pC->SetFlag57F2(0x0);
+    if (!bDirty) pMain->PerformLayout(1);
+    return true; }
+
+// 0x005fd9d0
+extern "C" unsigned short g_us7d4f10;
+extern "C" unsigned short g_us007d4ebe;
+extern "C" unsigned short g_us007d4ff0;
+extern "C" unsigned short g_us007d4fe2;
+#ifndef MW_ELEMENT_STUB
+#define MW_ELEMENT_STUB
+class Element {
+public:
+    Element* Get58(int iId);
+    void Init58();
+    void SetFlag57F2(int iValue);
+    void PerformLayout(int iMode);
+    char m_pad00[0x70];
+    void* m_p70;
+};
+#endif
+extern "C" Element* FUN_595370(unsigned short usId);
+bool __cdecl InitUI005fd9d0() {
+    Element* pMain = FUN_595370(g_us7d4f10);
+    Element* pA = pMain->Get58(g_us007d4ebe);
+    Element* pB = pMain->Get58(g_us007d4ff0);
+    Element* pC = pMain->Get58(g_us007d4fe2);
+    bool bDirty = pMain->m_p70 != 0;
+    pMain->Init58();
+    pA->SetFlag57F2(0x1);
+    pB->SetFlag57F2(0x0);
+    pC->SetFlag57F2(0x0);
+    if (!bDirty) pMain->PerformLayout(1);
+    return true; }
+
+// 0x005fdaf0
+extern "C" unsigned short g_us7d4f10;
+extern "C" unsigned short g_us007d4ed0;
+extern "C" unsigned short g_us007d4e90;
+extern "C" unsigned short g_us007d4f1c;
+#ifndef MW_ELEMENT_STUB
+#define MW_ELEMENT_STUB
+class Element {
+public:
+    Element* Get58(int iId);
+    void Init58();
+    void SetFlag57F2(int iValue);
+    void PerformLayout(int iMode);
+    char m_pad00[0x70];
+    void* m_p70;
+};
+#endif
+extern "C" Element* FUN_595370(unsigned short usId);
+bool __cdecl InitUI005fdaf0() {
+    Element* pMain = FUN_595370(g_us7d4f10);
+    Element* pA = pMain->Get58(g_us007d4ed0);
+    Element* pB = pMain->Get58(g_us007d4e90);
+    Element* pC = pMain->Get58(g_us007d4f1c);
+    bool bDirty = pMain->m_p70 != 0;
+    pMain->Init58();
+    pA->SetFlag57F2(0x0);
+    pB->SetFlag57F2(0x0);
+    pC->SetFlag57F2(0x1);
+    if (!bDirty) pMain->PerformLayout(1);
+    return true; }
+
+// 0x005fdb90
+extern "C" unsigned short g_us7d4f10;
+extern "C" unsigned short g_us007d4ed0;
+extern "C" unsigned short g_us007d4e90;
+extern "C" unsigned short g_us007d4f1c;
+#ifndef MW_ELEMENT_STUB
+#define MW_ELEMENT_STUB
+class Element {
+public:
+    Element* Get58(int iId);
+    void Init58();
+    void SetFlag57F2(int iValue);
+    void PerformLayout(int iMode);
+    char m_pad00[0x70];
+    void* m_p70;
+};
+#endif
+extern "C" Element* FUN_595370(unsigned short usId);
+bool __cdecl InitUI005fdb90() {
+    Element* pMain = FUN_595370(g_us7d4f10);
+    Element* pA = pMain->Get58(g_us007d4ed0);
+    Element* pB = pMain->Get58(g_us007d4e90);
+    Element* pC = pMain->Get58(g_us007d4f1c);
+    bool bDirty = pMain->m_p70 != 0;
+    pMain->Init58();
+    pA->SetFlag57F2(0x0);
+    pB->SetFlag57F2(0x1);
+    pC->SetFlag57F2(0x0);
+    if (!bDirty) pMain->PerformLayout(1);
+    return true; }
+
+// 0x005fdc30
+extern "C" unsigned short g_us7d4f10;
+extern "C" unsigned short g_us007d4ed0;
+extern "C" unsigned short g_us007d4e90;
+extern "C" unsigned short g_us007d4f1c;
+#ifndef MW_ELEMENT_STUB
+#define MW_ELEMENT_STUB
+class Element {
+public:
+    Element* Get58(int iId);
+    void Init58();
+    void SetFlag57F2(int iValue);
+    void PerformLayout(int iMode);
+    char m_pad00[0x70];
+    void* m_p70;
+};
+#endif
+extern "C" Element* FUN_595370(unsigned short usId);
+bool __cdecl InitUI005fdc30() {
+    Element* pMain = FUN_595370(g_us7d4f10);
+    Element* pA = pMain->Get58(g_us007d4ed0);
+    Element* pB = pMain->Get58(g_us007d4e90);
+    Element* pC = pMain->Get58(g_us007d4f1c);
+    bool bDirty = pMain->m_p70 != 0;
+    pMain->Init58();
+    pA->SetFlag57F2(0x1);
+    pB->SetFlag57F2(0x0);
+    pC->SetFlag57F2(0x0);
+    if (!bDirty) pMain->PerformLayout(1);
+    return true; }
+
+// 0x005fddc0
+extern "C" unsigned short g_us7d4f10;
+extern "C" unsigned short g_us007d4ef0;
+extern "C" unsigned short g_us007d4f08;
+extern "C" unsigned short g_us007d4fda;
+#ifndef MW_ELEMENT_STUB
+#define MW_ELEMENT_STUB
+class Element {
+public:
+    Element* Get58(int iId);
+    void Init58();
+    void SetFlag57F2(int iValue);
+    void PerformLayout(int iMode);
+    char m_pad00[0x70];
+    void* m_p70;
+};
+#endif
+extern "C" Element* FUN_595370(unsigned short usId);
+bool __cdecl InitUI005fddc0() {
+    Element* pMain = FUN_595370(g_us7d4f10);
+    Element* pA = pMain->Get58(g_us007d4ef0);
+    Element* pB = pMain->Get58(g_us007d4f08);
+    Element* pC = pMain->Get58(g_us007d4fda);
+    bool bDirty = pMain->m_p70 != 0;
+    pMain->Init58();
+    pA->SetFlag57F2(0x0);
+    pB->SetFlag57F2(0x0);
+    pC->SetFlag57F2(0x1);
+    if (!bDirty) pMain->PerformLayout(1);
+    return true; }
+
+// 0x005fde60
+extern "C" unsigned short g_us7d4f10;
+extern "C" unsigned short g_us007d4ef0;
+extern "C" unsigned short g_us007d4f08;
+extern "C" unsigned short g_us007d4fda;
+#ifndef MW_ELEMENT_STUB
+#define MW_ELEMENT_STUB
+class Element {
+public:
+    Element* Get58(int iId);
+    void Init58();
+    void SetFlag57F2(int iValue);
+    void PerformLayout(int iMode);
+    char m_pad00[0x70];
+    void* m_p70;
+};
+#endif
+extern "C" Element* FUN_595370(unsigned short usId);
+bool __cdecl InitUI005fde60() {
+    Element* pMain = FUN_595370(g_us7d4f10);
+    Element* pA = pMain->Get58(g_us007d4ef0);
+    Element* pB = pMain->Get58(g_us007d4f08);
+    Element* pC = pMain->Get58(g_us007d4fda);
+    bool bDirty = pMain->m_p70 != 0;
+    pMain->Init58();
+    pA->SetFlag57F2(0x0);
+    pB->SetFlag57F2(0x1);
+    pC->SetFlag57F2(0x0);
+    if (!bDirty) pMain->PerformLayout(1);
+    return true; }
+
+// 0x005fdf00
+extern "C" unsigned short g_us7d4f10;
+extern "C" unsigned short g_us007d4ef0;
+extern "C" unsigned short g_us007d4f08;
+extern "C" unsigned short g_us007d4fda;
+#ifndef MW_ELEMENT_STUB
+#define MW_ELEMENT_STUB
+class Element {
+public:
+    Element* Get58(int iId);
+    void Init58();
+    void SetFlag57F2(int iValue);
+    void PerformLayout(int iMode);
+    char m_pad00[0x70];
+    void* m_p70;
+};
+#endif
+extern "C" Element* FUN_595370(unsigned short usId);
+bool __cdecl InitUI005fdf00() {
+    Element* pMain = FUN_595370(g_us7d4f10);
+    Element* pA = pMain->Get58(g_us007d4ef0);
+    Element* pB = pMain->Get58(g_us007d4f08);
+    Element* pC = pMain->Get58(g_us007d4fda);
+    bool bDirty = pMain->m_p70 != 0;
+    pMain->Init58();
+    pA->SetFlag57F2(0x1);
+    pB->SetFlag57F2(0x0);
+    pC->SetFlag57F2(0x0);
+    if (!bDirty) pMain->PerformLayout(1);
+    return true; }

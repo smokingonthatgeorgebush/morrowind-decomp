@@ -221,6 +221,19 @@ def parse(ins: list[tuple[int, str, str]]):
                 and body[5][1] == "esi" and body[6][1] == "0x727530" and body[7][1] == "ecx" \
                 and body[8] == ("mov", "eax,esi") and body[9][1] == "esi":
             return None  # pop-ecx cleanup not steerable
+    # UI init skeleton shared by 21 call sites (only its operands vary).
+    if len(text) == 56 and text[0] == ("push", "ecx") and text[3] == ("mov", "ax,ds:0x7d4f10") \
+            and text[-1] == ("ret", "") \
+            and sum(1 for t in text if t == ("call", "0x582de0")) == 3 \
+            and sum(1 for t in text if t == ("call", "0x57f2a0")) == 3 \
+            and ("call", "0x595370") in text and ("call", "0x583b60") in text \
+            and ("call", "0x583b70") in text and ("setne", "BYTE PTR [esp+0x13]") in text:
+        gets = [int(m.group(1), 16) for t in text for m in [re.fullmatch(r"mov [acd]x,(?:WORD PTR )?ds:0x([0-9a-f]+)", (t[0] + " " + t[1]).strip())] if m]
+        pushes = [int(m.group(1), 16) for t in text for m in [re.fullmatch(r"push (0x[0-9a-f]+)", (t[0] + " " + t[1]).strip())] if m]
+        if len(gets) == 4 and gets[0] == 0x7d4f10:
+            gets = gets[1:]
+        if len(gets) == 3 and len(pushes) == 4 and pushes[3] == 1:
+            return "uiinit", (gets[0], gets[1], gets[2], pushes[0], pushes[1], pushes[2])
     # Scalar deleting destructor (hand-written replica; matches by address).
     if len(body) == 10 and retarg == "0x4" \
             and [b[0] for b in body] == ["push", "mov", "call", "test", "je", "push", "call", "add", "mov", "pop"]:
@@ -727,6 +740,33 @@ def cpp_for(address: int, kind: str, arg) -> tuple[str, str]:
                             "    short m_s;", "};",
                             f"void {cls}::Set(short sValue) {{ m_s = sValue; }}"]),
                 f"?Set@{cls}@@QAEXF@Z")
+    if kind == "uiinit":
+        g2, g3, g4, p1, p2, p3 = arg
+        return ("\n".join([
+            'extern "C" unsigned short g_us7d4f10;',
+            f'extern "C" unsigned short g_us{g2:08x};',
+            f'extern "C" unsigned short g_us{g3:08x};',
+            f'extern "C" unsigned short g_us{g4:08x};',
+            "#ifndef MW_ELEMENT_STUB",
+            "#define MW_ELEMENT_STUB",
+            "class Element {", "public:",
+            "    Element* Get58(int iId);", "    void Init58();", "    void SetFlag57F2(int iValue);",
+            "    void PerformLayout(int iMode);", "    char m_pad00[0x70];", "    void* m_p70;", "};",
+            "#endif",
+            'extern "C" Element* FUN_595370(unsigned short usId);',
+            f"bool __cdecl InitUI{address:08x}() {{",
+            "    Element* pMain = FUN_595370(g_us7d4f10);",
+            f"    Element* pA = pMain->Get58(g_us{g2:08x});",
+            f"    Element* pB = pMain->Get58(g_us{g3:08x});",
+            f"    Element* pC = pMain->Get58(g_us{g4:08x});",
+            "    bool bDirty = pMain->m_p70 != 0;",
+            "    pMain->Init58();",
+            f"    pA->SetFlag57F2({p1:#x});",
+            f"    pB->SetFlag57F2({p2:#x});",
+            f"    pC->SetFlag57F2({p3:#x});",
+            "    if (!bDirty) pMain->PerformLayout(1);",
+            "    return true; }"]),
+            f"?InitUI{address:08x}@@YA_NXZ")
     if kind == "nullvcall":
         o, slot = arg
         virtuals = " ".join(f"virtual void S{i}();" for i in range(slot))
@@ -1048,6 +1088,9 @@ def main() -> None:
         elif kind == "ctorhelper":
             symbols["symbols"].setdefault(f"_FUN_{arg[0]:08x}", f"0x{arg[0]:08x}")
             symbols["symbols"].setdefault(f"_g_tbl{arg[3]:08x}", f"0x{arg[3]:08x}")
+        elif kind == "uiinit":
+            for g in arg[:3]:
+                symbols["symbols"].setdefault(f"_g_us{g:08x}", f"0x{g:08x}")
         elif kind in ("scalardelete", "scalardeletepop"):
             symbols["symbols"].setdefault(f"?Dtor@I{a:08x}@@QAEXXZ", f"0x{arg:08x}")
         elif kind == "call3std":
