@@ -89,6 +89,18 @@ def parse(ins: list[tuple[int, str, str]]):
                 and re.fullmatch(r"DWORD PTR \[eax\],ecx", body[2][1]):
             return "setthisptr", 0
 
+    # Take a value and clear a flag in the same call.
+    if len(body) == 2 and not retarg and body[0][0] == "mov" and body[1][0] == "mov":
+        r0 = re.fullmatch(r"eax,DWORD PTR " + off, body[0][1])
+        r1 = re.fullmatch(r"BYTE PTR " + off + r",0x0", body[1][1])
+        if r0 and r1:
+            return "clearget", (offof(body[0][1]), offof(body[1][1]))
+    # Copy one field into another and return the value.
+    if len(body) == 2 and not retarg and [b[0] for b in body] == ["mov", "mov"]:
+        r0 = re.fullmatch(r"eax,DWORD PTR " + off, body[0][1])
+        r1 = re.fullmatch(r"DWORD PTR " + off + ",eax", body[1][1])
+        if r0 and r1:
+            return "copyret", (offof(body[0][1]), offof(body[1][1]))
     # Copy the first field from another object and return this.
     if len(body) == 4 and retarg == "0x4" and [b[0] for b in body] == ["mov", "mov", "mov", "mov"]:
         if body[0] == ("mov", "eax,ecx") and re.fullmatch(r"ecx,DWORD PTR \[esp\+0x4\]", body[1][1]) \
@@ -184,6 +196,9 @@ def parse(ins: list[tuple[int, str, str]]):
     # Tail-jump thunks (the last instruction is an unconditional jmp).
     if text[-1][0] == "jmp":
         r = re.fullmatch(r"(0x[0-9a-f]+)", text[-1][1])
+        rtab = re.fullmatch(r"DWORD PTR \[ecx\],(0x[0-9a-f]+)", body[0][1]) if len(body) == 1 and body[0][0] == "mov" else None
+        if r and rtab:
+            return "vtablector", (int(rtab.group(1), 16), int(r.group(1), 16))
         if r:
             target = int(r.group(1), 16)
             if not body:
@@ -354,6 +369,39 @@ def cpp_for(address: int, kind: str, arg) -> tuple[str, str]:
                             "    const char* m_pc;", "};",
                             f"const char* {cls}::Get() {{ if (m_pc) return m_pc; return {fallback}; }}"]),
                 f"?Get@{cls}@@QAEPBDXZ")
+    if kind == "clearget":
+        o_ret, o_clr = arg
+        fields = sorted([(o_clr, "unsigned char m_b;"), (o_ret, "int m_i;")])
+        decls, prev = [], 0
+        for o, decl in fields:
+            if o > prev:
+                decls.append(f"    char m_pad{prev:x}[{o - prev:#x}];")
+            decls.append(f"    {decl}")
+            prev = o + (1 if "unsigned char" in decl else 4)
+        return ("\n".join([f"class {cls} {{", "public:", "    int Take();", *decls, "};",
+                            f"int {cls}::Take() {{ int v = m_i; m_b = 0; return v; }}"]),
+                f"?Take@{cls}@@QAEHXZ")
+    if kind == "copyret":
+        oa, ob = arg
+        fields = sorted([(oa, "int m_a;"), (ob, "int m_b;")])
+        decls, prev = [], 0
+        for o, decl in fields:
+            if o > prev:
+                decls.append(f"    char m_pad{prev:x}[{o - prev:#x}];")
+            decls.append(f"    {decl}")
+            prev = o + 4
+        return ("\n".join([f"class {cls} {{", "public:", "    int CopyAndReturn();", *decls, "};",
+                            f"int {cls}::CopyAndReturn() {{ m_b = m_a; return m_a; }}"]),
+                f"?CopyAndReturn@{cls}@@QAEHXZ")
+    if kind == "vtablector":
+        table_addr, target = arg
+        inner = f"I{address:08x}"
+        return ("\n".join([f'extern "C" char g_tbl{table_addr:08x}[];',
+                            f"class {inner} {{", "public:", "    void BaseCtor();", "};  // resolved via symbols.json",
+                            f"class {cls} {{", "public:", "    void Ctor();",
+                            "    void* m_vt;", "};",
+                            f"void {cls}::Ctor() {{ m_vt = g_tbl{table_addr:08x}; (({inner}*)this)->BaseCtor(); }}"]),
+                f"?Ctor@{cls}@@QAEXXZ")
     if kind == "copyself":
         return ("\n".join([f"class {cls} {{", "public:", f"    {cls}* Assign({cls}* pFrom);",
                             "    int m_i;", "};",
@@ -465,6 +513,9 @@ def main() -> None:
             symbols["symbols"].setdefault(f"?Forward@I{a:08x}@@QAEXXZ", f"0x{arg[1]:08x}")
         elif kind == "initcall":
             symbols["symbols"].setdefault(f"?Ctor@I{a:08x}@@QAEXXZ", f"0x{arg[1]:08x}")
+        elif kind == "vtablector":
+            symbols["symbols"].setdefault(f"_g_tbl{arg[0]:08x}", f"0x{arg[0]:08x}")
+            symbols["symbols"].setdefault(f"?BaseCtor@I{a:08x}@@QAEXXZ", f"0x{arg[1]:08x}")
         elif kind == "cosinit":
             symbols["symbols"].setdefault(f"_g_d{arg[0]:08x}", f"0x{arg[0]:08x}")
             symbols["symbols"].setdefault(f"_g_f{arg[1]:08x}", f"0x{arg[1]:08x}")

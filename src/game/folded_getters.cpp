@@ -2648,3 +2648,167 @@ public:
     int m_i;
 };
 F00411b00* F00411b00::Assign(F00411b00* pFrom) { m_i = pFrom->m_i; return this; }
+
+// 0x00415140
+class F00415140 {
+public:
+    int Take();
+    unsigned char m_b;
+    char m_pad1[0x3];
+    int m_i;
+};
+int F00415140::Take() { int v = m_i; m_b = 0; return v; }
+
+// 0x0047e710
+class F0047e710 {
+public:
+    int CopyAndReturn();
+    char m_pad0[0x8];
+    int m_a;
+    char m_padc[0x4];
+    int m_b;
+};
+int F0047e710::CopyAndReturn() { m_b = m_a; return m_a; }
+
+// 0x0040d3a0
+extern "C" char g_tbl00746600[];
+class I0040d3a0 {
+public:
+    void BaseCtor();
+};  // resolved via symbols.json
+class F0040d3a0 {
+public:
+    void Ctor();
+    void* m_vt;
+};
+void F0040d3a0::Ctor() { m_vt = g_tbl00746600; ((I0040d3a0*)this)->BaseCtor(); }
+
+// 0x00429b80
+extern "C" char g_tbl007468d0[];
+class I00429b80 {
+public:
+    void BaseCtor();
+};  // resolved via symbols.json
+class F00429b80 {
+public:
+    void Ctor();
+    void* m_vt;
+};
+void F00429b80::Ctor() { m_vt = g_tbl007468d0; ((I00429b80*)this)->BaseCtor(); }
+
+// 0x0042dbc0
+extern "C" char g_tbl0074697c[];
+class I0042dbc0 {
+public:
+    void BaseCtor();
+};  // resolved via symbols.json
+class F0042dbc0 {
+public:
+    void Ctor();
+    void* m_vt;
+};
+void F0042dbc0::Ctor() { m_vt = g_tbl0074697c; ((I0042dbc0*)this)->BaseCtor(); }
+
+// 0x00439500
+extern "C" char g_tbl00746a5c[];
+class I00439500 {
+public:
+    void BaseCtor();
+};  // resolved via symbols.json
+class F00439500 {
+public:
+    void Ctor();
+    void* m_vt;
+};
+void F00439500::Ctor() { m_vt = g_tbl00746a5c; ((I00439500*)this)->BaseCtor(); }
+
+// 0x00439850
+extern "C" char g_tbl00746ad4[];
+class I00439850 {
+public:
+    void BaseCtor();
+};  // resolved via symbols.json
+class F00439850 {
+public:
+    void Ctor();
+    void* m_vt;
+};
+void F00439850::Ctor() { m_vt = g_tbl00746ad4; ((I00439850*)this)->BaseCtor(); }
+
+// 0x00475640
+extern "C" char g_tbl0074766c[];
+class I00475640 {
+public:
+    void BaseCtor();
+};  // resolved via symbols.json
+class F00475640 {
+public:
+    void Ctor();
+    void* m_vt;
+};
+void F00475640::Ctor() { m_vt = g_tbl0074766c; ((I00475640*)this)->BaseCtor(); }
+
+// 0x004762d0
+extern "C" char g_tbl0074768c[];
+class I004762d0 {
+public:
+    void BaseCtor();
+};  // resolved via symbols.json
+class F004762d0 {
+public:
+    void Ctor();
+    void* m_vt;
+};
+void F004762d0::Ctor() { m_vt = g_tbl0074768c; ((I004762d0*)this)->BaseCtor(); }
+
+// 0x004a4450
+extern "C" char g_tbl007488fc[];
+class I004a4450 {
+public:
+    void BaseCtor();
+};  // resolved via symbols.json
+class F004a4450 {
+public:
+    void Ctor();
+    void* m_vt;
+};
+void F004a4450::Ctor() { m_vt = g_tbl007488fc; ((I004a4450*)this)->BaseCtor(); }
+
+// 0x004ad9f0
+extern "C" char g_tbl007497f0[];
+class I004ad9f0 {
+public:
+    void BaseCtor();
+};  // resolved via symbols.json
+class F004ad9f0 {
+public:
+    void Ctor();
+    void* m_vt;
+};
+void F004ad9f0::Ctor() { m_vt = g_tbl007497f0; ((I004ad9f0*)this)->BaseCtor(); }
+
+// 0x004f17e0
+extern "C" char g_tbl0074a6cc[];
+class I004f17e0 {
+public:
+    void BaseCtor();
+};  // resolved via symbols.json
+class F004f17e0 {
+public:
+    void Ctor();
+    void* m_vt;
+};
+void F004f17e0::Ctor() { m_vt = g_tbl0074a6cc; ((I004f17e0*)this)->BaseCtor(); }
+
+// 0x005114a0
+extern "C" char g_tbl0074a9ec[];
+class I005114a0 {
+public:
+    void BaseCtor();
+};  // resolved via symbols.json
+class F005114a0 {
+public:
+    void Ctor();
+    void* m_vt;
+};
+void F005114a0::Ctor() { m_vt = g_tbl0074a9ec; ((I005114a0*)this)->BaseCtor(); }
