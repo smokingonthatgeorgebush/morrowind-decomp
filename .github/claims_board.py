@@ -43,6 +43,13 @@ def main() -> None:
     token = os.environ.get("CLAIMS_TOKEN", "")
     body = os.environ.get("ISSUE_BODY", "")
     node_id = os.environ.get("ISSUE_NODE_ID", "")
+    # The workflow passes the body through toJSON(), so it arrives as a
+    # JSON string (quoted, newlines escaped). Decode it back.
+    if body.startswith('"'):
+        try:
+            body = json.loads(body)
+        except ValueError:
+            pass
     if not token or not node_id:
         print("CLAIMS_TOKEN secret not set: skipping board automation "
               "(enable the board's built-in auto-add workflow instead)")
