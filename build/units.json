@@ -98076,6 +98076,10 @@
           "name": "?Get@F004d3f20@@QAEHXZ"
         },
         {
+          "address": "0x004d4270",
+          "name": "?Get@F004d4270@@QAEHPAUC004d4270@@@Z"
+        },
+        {
           "address": "0x004d5ed0",
           "name": "?Get@F004d5ed0@@QAEPADXZ"
         },
@@ -98258,6 +98262,10 @@
         {
           "address": "0x004ec7f0",
           "name": "?Forward@F004ec7f0@@QAEXXZ"
+        },
+        {
+          "address": "0x004ee8a0",
+          "name": "?Clear@F004ee8a0@@QAEPAV1@XZ"
         },
         {
           "address": "0x004ee8b0",
@@ -98824,6 +98832,10 @@
           "name": "?Forward@F005617d0@@QAEXXZ"
         },
         {
+          "address": "0x00561a10",
+          "name": "?Set@F00561a10@@QAEXH@Z"
+        },
+        {
           "address": "0x00563230",
           "name": "?Init@F00563230@@QAEXXZ"
         },
@@ -98882,6 +98894,50 @@
         {
           "address": "0x0058d230",
           "name": "?Set@F0058d230@@QAEXHH@Z"
+        },
+        {
+          "address": "0x005d55e0",
+          "name": "?copyglob005d55e0@@YAXXZ"
+        },
+        {
+          "address": "0x005d55f0",
+          "name": "?copyglob005d55f0@@YAXXZ"
+        },
+        {
+          "address": "0x005d5600",
+          "name": "?copyglob005d5600@@YAXXZ"
+        },
+        {
+          "address": "0x005d5610",
+          "name": "?copyglob005d5610@@YAXXZ"
+        },
+        {
+          "address": "0x005d5620",
+          "name": "?copyglob005d5620@@YAXXZ"
+        },
+        {
+          "address": "0x005d5630",
+          "name": "?copyglob005d5630@@YAXXZ"
+        },
+        {
+          "address": "0x005d5640",
+          "name": "?copyglob005d5640@@YAXXZ"
+        },
+        {
+          "address": "0x005d58d0",
+          "name": "?copyglob005d58d0@@YAXXZ"
+        },
+        {
+          "address": "0x005d58e0",
+          "name": "?copyglob005d58e0@@YAXXZ"
+        },
+        {
+          "address": "0x005d58f0",
+          "name": "?copyglob005d58f0@@YAXXZ"
+        },
+        {
+          "address": "0x005d5900",
+          "name": "?copyglob005d5900@@YAXXZ"
         },
         {
           "address": "0x005df7d0",

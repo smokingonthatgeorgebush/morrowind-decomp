@@ -1599,8 +1599,7 @@ class F00677362 {
 public:
     void Forward();
 };
-void F00677362::Forward() { FUN_0067ebf5(); }
-// 0x00563990
+void F00677362::Forward() { FUN_0067ebf5(); }// 0x00563990
 extern "C" void FUN_0056f1d0();
 class I00563990 {
 public:
@@ -1612,8 +1611,7 @@ public:
     char m_pad[0x24];
     I00563990* m_p;
 };
-void F00563990::Forward() { m_p->Forward(); }
-// 0x00563cd0
+void F00563990::Forward() { m_p->Forward(); }// 0x00563cd0
 extern "C" void FUN_0056ebd0();
 class I00563cd0 {
 public:
@@ -1625,8 +1623,7 @@ public:
     char m_pad[0x24];
     I00563cd0* m_p;
 };
-void F00563cd0::Forward() { m_p->Forward(); }
-// 0x00563ce0
+void F00563cd0::Forward() { m_p->Forward(); }// 0x00563ce0
 extern "C" void FUN_0056f730();
 class I00563ce0 {
 public:
@@ -1638,8 +1635,7 @@ public:
     char m_pad[0x24];
     I00563ce0* m_p;
 };
-void F00563ce0::Forward() { m_p->Forward(); }
-// 0x00563cf0
+void F00563ce0::Forward() { m_p->Forward(); }// 0x00563cf0
 extern "C" void FUN_00570ea0();
 class I00563cf0 {
 public:
@@ -1651,8 +1647,7 @@ public:
     char m_pad[0x24];
     I00563cf0* m_p;
 };
-void F00563cf0::Forward() { m_p->Forward(); }
-// 0x00660980
+void F00563cf0::Forward() { m_p->Forward(); }// 0x00660980
 extern "C" void FUN_006534a0();
 class I00660980 {
 public:
@@ -1664,8 +1659,7 @@ public:
     char m_pad[0xc];
     I00660980* m_p;
 };
-void F00660980::Forward() { m_p->Forward(); }
-// 0x00660990
+void F00660980::Forward() { m_p->Forward(); }// 0x00660990
 extern "C" void FUN_006534a0();
 class I00660990 {
 public:
@@ -1677,8 +1671,7 @@ public:
     char m_pad[0x8];
     I00660990* m_p;
 };
-void F00660990::Forward() { m_p->Forward(); }
-// 0x004b5dc0
+void F00660990::Forward() { m_p->Forward(); }// 0x004b5dc0
 extern "C" void FUN_004ee8b0();
 class I004b5dc0 {
 public:
@@ -1690,8 +1683,7 @@ public:
     char m_pad[0x4e0];
     I004b5dc0* m_p;
 };
-void F004b5dc0::Forward() { m_p->Forward(); }
-// 0x004ba940
+void F004b5dc0::Forward() { m_p->Forward(); }// 0x004ba940
 extern "C" void FUN_004ee8b0();
 class I004ba940 {
 public:
@@ -1703,31 +1695,27 @@ public:
     char m_pad[0xb264];
     I004ba940* m_p;
 };
-void F004ba940::Forward() { m_p->Forward(); }
-// 0x005617d0
+void F004ba940::Forward() { m_p->Forward(); }// 0x005617d0
 class F005617d0 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7();
     void Forward();
 };
-void F005617d0::Forward() { S7(); }
-// 0x004db000
+void F005617d0::Forward() { S7(); }// 0x004db000
 class F004db000 {
 public:
     int Get();
     char m_pad[0x72];
     unsigned char m_uc;
 };
-int F004db000::Get() { return m_uc; }
-// 0x0050f610
+int F004db000::Get() { return m_uc; }// 0x0050f610
 class F0050f610 {
 public:
     int Get();
     char m_pad[0x4];
     unsigned char m_uc;
 };
-int F0050f610::Get() { return m_uc; }
-// 0x004daed0
+int F0050f610::Get() { return m_uc; }// 0x004daed0
 class I004daed0 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18();
@@ -1738,8 +1726,7 @@ public:
     char m_pad[0x6c];
     I004daed0* m_p;
 };
-void F004daed0::Forward() { m_p->S18(); }
-// 0x004daee0
+void F004daed0::Forward() { m_p->S18(); }// 0x004daee0
 class I004daee0 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14();
@@ -1750,8 +1737,7 @@ public:
     char m_pad[0x6c];
     I004daee0* m_p;
 };
-void F004daee0::Forward() { m_p->S14(); }
-// 0x004daef0
+void F004daee0::Forward() { m_p->S14(); }// 0x004daef0
 class I004daef0 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19();
@@ -1762,8 +1748,7 @@ public:
     char m_pad[0x6c];
     I004daef0* m_p;
 };
-void F004daef0::Forward() { m_p->S19(); }
-// 0x004daf00
+void F004daef0::Forward() { m_p->S19(); }// 0x004daf00
 class I004daf00 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24();
@@ -1774,8 +1759,7 @@ public:
     char m_pad[0x6c];
     I004daf00* m_p;
 };
-void F004daf00::Forward() { m_p->S24(); }
-// 0x004daf10
+void F004daf00::Forward() { m_p->S24(); }// 0x004daf10
 class I004daf10 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21();
@@ -1786,8 +1770,7 @@ public:
     char m_pad[0x6c];
     I004daf10* m_p;
 };
-void F004daf10::Forward() { m_p->S21(); }
-// 0x004daf20
+void F004daf10::Forward() { m_p->S21(); }// 0x004daf20
 class I004daf20 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25();
@@ -1798,8 +1781,7 @@ public:
     char m_pad[0x6c];
     I004daf20* m_p;
 };
-void F004daf20::Forward() { m_p->S25(); }
-// 0x004daf30
+void F004daf20::Forward() { m_p->S25(); }// 0x004daf30
 class I004daf30 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22();
@@ -1810,8 +1792,7 @@ public:
     char m_pad[0x6c];
     I004daf30* m_p;
 };
-void F004daf30::Forward() { m_p->S22(); }
-// 0x004daf40
+void F004daf30::Forward() { m_p->S22(); }// 0x004daf40
 class I004daf40 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26();
@@ -1822,8 +1803,7 @@ public:
     char m_pad[0x6c];
     I004daf40* m_p;
 };
-void F004daf40::Forward() { m_p->S26(); }
-// 0x004daf50
+void F004daf40::Forward() { m_p->S26(); }// 0x004daf50
 class I004daf50 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23();
@@ -1834,8 +1814,7 @@ public:
     char m_pad[0x6c];
     I004daf50* m_p;
 };
-void F004daf50::Forward() { m_p->S23(); }
-// 0x004daf60
+void F004daf50::Forward() { m_p->S23(); }// 0x004daf60
 class I004daf60 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29();
@@ -1846,8 +1825,7 @@ public:
     char m_pad[0x6c];
     I004daf60* m_p;
 };
-void F004daf60::Forward() { m_p->S29(); }
-// 0x004db060
+void F004daf60::Forward() { m_p->S29(); }// 0x004db060
 class I004db060 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28();
@@ -1858,8 +1836,7 @@ public:
     char m_pad[0x6c];
     I004db060* m_p;
 };
-void F004db060::Forward() { m_p->S28(); }
-// 0x004db070
+void F004db060::Forward() { m_p->S28(); }// 0x004db070
 class I004db070 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27();
@@ -1870,40 +1847,35 @@ public:
     char m_pad[0x6c];
     I004db070* m_p;
 };
-void F004db070::Forward() { m_p->S27(); }
-// 0x004dadf0
+void F004db070::Forward() { m_p->S27(); }// 0x004dadf0
 class F004dadf0 {
 public:
     int Get();
     char m_pad[0xa8];
     unsigned char m_uc;
 };
-int F004dadf0::Get() { return m_uc; }
-// 0x004dae10
+int F004dadf0::Get() { return m_uc; }// 0x004dae10
 class F004dae10 {
 public:
     int Get();
     char m_pad[0xa9];
     unsigned char m_uc;
 };
-int F004dae10::Get() { return m_uc; }
-// 0x004dae50
+int F004dae10::Get() { return m_uc; }// 0x004dae50
 class F004dae50 {
 public:
     int Get();
     char m_pad[0xaa];
     unsigned char m_uc;
 };
-int F004dae50::Get() { return m_uc; }
-// 0x0050f700
+int F004dae50::Get() { return m_uc; }// 0x0050f700
 class F0050f700 {
 public:
     int Get();
     char m_pad[0x228];
     unsigned char m_uc;
 };
-int F0050f700::Get() { return m_uc; }
-// 0x0049f930
+int F0050f700::Get() { return m_uc; }// 0x0049f930
 class I0049f930 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48(); virtual void S49(); virtual void S50(); virtual void S51(); virtual void S52(); virtual void S53(); virtual void S54(); virtual void S55(); virtual void S56(); virtual void S57(); virtual void S58(); virtual void S59(); virtual void S60(); virtual void S61(); virtual void S62(); virtual void S63(); virtual void S64(); virtual void S65(); virtual void S66(); virtual void S67(); virtual void S68(); virtual void S69(); virtual void S70(); virtual void S71(); virtual void S72(); virtual void S73(); virtual void S74(); virtual void S75(); virtual void S76(); virtual void S77(); virtual void S78(); virtual void S79(); virtual void S80(); virtual void S81(); virtual void S82(); virtual void S83(); virtual void S84(); virtual void S85(); virtual void S86(); virtual void S87(); virtual void S88(); virtual void S89(); virtual void S90();
@@ -1914,8 +1886,7 @@ public:
     char m_pad[0x6c];
     I0049f930* m_p;
 };
-void F0049f930::Forward() { m_p->S90(); }
-// 0x0049f940
+void F0049f930::Forward() { m_p->S90(); }// 0x0049f940
 class I0049f940 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48(); virtual void S49(); virtual void S50(); virtual void S51(); virtual void S52(); virtual void S53(); virtual void S54(); virtual void S55(); virtual void S56(); virtual void S57(); virtual void S58(); virtual void S59(); virtual void S60(); virtual void S61(); virtual void S62(); virtual void S63(); virtual void S64(); virtual void S65(); virtual void S66(); virtual void S67(); virtual void S68(); virtual void S69(); virtual void S70(); virtual void S71(); virtual void S72(); virtual void S73(); virtual void S74(); virtual void S75(); virtual void S76(); virtual void S77(); virtual void S78(); virtual void S79(); virtual void S80(); virtual void S81(); virtual void S82(); virtual void S83(); virtual void S84(); virtual void S85(); virtual void S86(); virtual void S87(); virtual void S88(); virtual void S89(); virtual void S90(); virtual void S91();
@@ -1926,8 +1897,7 @@ public:
     char m_pad[0x6c];
     I0049f940* m_p;
 };
-void F0049f940::Forward() { m_p->S91(); }
-// 0x0049f950
+void F0049f940::Forward() { m_p->S91(); }// 0x0049f950
 class I0049f950 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48(); virtual void S49(); virtual void S50(); virtual void S51(); virtual void S52(); virtual void S53(); virtual void S54(); virtual void S55(); virtual void S56(); virtual void S57(); virtual void S58(); virtual void S59(); virtual void S60(); virtual void S61(); virtual void S62(); virtual void S63(); virtual void S64(); virtual void S65(); virtual void S66(); virtual void S67(); virtual void S68(); virtual void S69(); virtual void S70(); virtual void S71(); virtual void S72(); virtual void S73(); virtual void S74(); virtual void S75(); virtual void S76(); virtual void S77(); virtual void S78(); virtual void S79(); virtual void S80(); virtual void S81(); virtual void S82(); virtual void S83(); virtual void S84(); virtual void S85(); virtual void S86(); virtual void S87(); virtual void S88(); virtual void S89(); virtual void S90(); virtual void S91(); virtual void S92();
@@ -1938,8 +1908,7 @@ public:
     char m_pad[0x6c];
     I0049f950* m_p;
 };
-void F0049f950::Forward() { m_p->S92(); }
-// 0x004adef0
+void F0049f950::Forward() { m_p->S92(); }// 0x004adef0
 class I004adef0 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39();
@@ -1950,8 +1919,7 @@ public:
     char m_pad[0x6c];
     I004adef0* m_p;
 };
-void F004adef0::Forward() { m_p->S39(); }
-// 0x004adf00
+void F004adef0::Forward() { m_p->S39(); }// 0x004adf00
 class I004adf00 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48(); virtual void S49(); virtual void S50(); virtual void S51(); virtual void S52(); virtual void S53(); virtual void S54(); virtual void S55(); virtual void S56(); virtual void S57(); virtual void S58(); virtual void S59(); virtual void S60(); virtual void S61(); virtual void S62(); virtual void S63(); virtual void S64(); virtual void S65(); virtual void S66(); virtual void S67(); virtual void S68(); virtual void S69(); virtual void S70(); virtual void S71(); virtual void S72(); virtual void S73(); virtual void S74(); virtual void S75(); virtual void S76(); virtual void S77(); virtual void S78(); virtual void S79(); virtual void S80(); virtual void S81(); virtual void S82(); virtual void S83(); virtual void S84(); virtual void S85(); virtual void S86(); virtual void S87(); virtual void S88(); virtual void S89(); virtual void S90(); virtual void S91(); virtual void S92(); virtual void S93();
@@ -1962,8 +1930,7 @@ public:
     char m_pad[0x6c];
     I004adf00* m_p;
 };
-void F004adf00::Forward() { m_p->S93(); }
-// 0x004daf90
+void F004adf00::Forward() { m_p->S93(); }// 0x004daf90
 class I004daf90 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42();
@@ -1974,8 +1941,7 @@ public:
     char m_pad[0x6c];
     I004daf90* m_p;
 };
-void F004daf90::Forward() { m_p->S42(); }
-// 0x004dafa0
+void F004daf90::Forward() { m_p->S42(); }// 0x004dafa0
 class I004dafa0 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43();
@@ -1986,8 +1952,7 @@ public:
     char m_pad[0x6c];
     I004dafa0* m_p;
 };
-void F004dafa0::Forward() { m_p->S43(); }
-// 0x004dafb0
+void F004dafa0::Forward() { m_p->S43(); }// 0x004dafb0
 class I004dafb0 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44();
@@ -1998,8 +1963,7 @@ public:
     char m_pad[0x6c];
     I004dafb0* m_p;
 };
-void F004dafb0::Forward() { m_p->S44(); }
-// 0x004db080
+void F004dafb0::Forward() { m_p->S44(); }// 0x004db080
 class I004db080 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47();
@@ -2010,8 +1974,7 @@ public:
     char m_pad[0x6c];
     I004db080* m_p;
 };
-void F004db080::Forward() { m_p->S47(); }
-// 0x004db090
+void F004db080::Forward() { m_p->S47(); }// 0x004db090
 class I004db090 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48();
@@ -2022,8 +1985,7 @@ public:
     char m_pad[0x6c];
     I004db090* m_p;
 };
-void F004db090::Forward() { m_p->S48(); }
-// 0x004db0a0
+void F004db090::Forward() { m_p->S48(); }// 0x004db0a0
 class I004db0a0 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48(); virtual void S49(); virtual void S50(); virtual void S51(); virtual void S52(); virtual void S53(); virtual void S54(); virtual void S55(); virtual void S56(); virtual void S57(); virtual void S58(); virtual void S59(); virtual void S60(); virtual void S61(); virtual void S62(); virtual void S63(); virtual void S64(); virtual void S65(); virtual void S66(); virtual void S67(); virtual void S68(); virtual void S69(); virtual void S70(); virtual void S71(); virtual void S72(); virtual void S73(); virtual void S74(); virtual void S75(); virtual void S76(); virtual void S77(); virtual void S78(); virtual void S79(); virtual void S80(); virtual void S81(); virtual void S82(); virtual void S83(); virtual void S84(); virtual void S85();
@@ -2034,8 +1996,7 @@ public:
     char m_pad[0x6c];
     I004db0a0* m_p;
 };
-void F004db0a0::Forward() { m_p->S85(); }
-// 0x004db0b0
+void F004db0a0::Forward() { m_p->S85(); }// 0x004db0b0
 class I004db0b0 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48(); virtual void S49(); virtual void S50(); virtual void S51(); virtual void S52(); virtual void S53(); virtual void S54();
@@ -2046,8 +2007,7 @@ public:
     char m_pad[0x6c];
     I004db0b0* m_p;
 };
-void F004db0b0::Forward() { m_p->S54(); }
-// 0x004db0c0
+void F004db0b0::Forward() { m_p->S54(); }// 0x004db0c0
 class I004db0c0 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48(); virtual void S49(); virtual void S50(); virtual void S51(); virtual void S52(); virtual void S53(); virtual void S54(); virtual void S55();
@@ -2058,8 +2018,7 @@ public:
     char m_pad[0x6c];
     I004db0c0* m_p;
 };
-void F004db0c0::Forward() { m_p->S55(); }
-// 0x004db0e0
+void F004db0c0::Forward() { m_p->S55(); }// 0x004db0e0
 class I004db0e0 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48(); virtual void S49(); virtual void S50(); virtual void S51(); virtual void S52(); virtual void S53(); virtual void S54(); virtual void S55(); virtual void S56(); virtual void S57(); virtual void S58(); virtual void S59(); virtual void S60(); virtual void S61(); virtual void S62(); virtual void S63(); virtual void S64(); virtual void S65(); virtual void S66(); virtual void S67(); virtual void S68(); virtual void S69(); virtual void S70(); virtual void S71(); virtual void S72(); virtual void S73(); virtual void S74(); virtual void S75(); virtual void S76(); virtual void S77(); virtual void S78(); virtual void S79(); virtual void S80(); virtual void S81(); virtual void S82(); virtual void S83(); virtual void S84(); virtual void S85(); virtual void S86(); virtual void S87(); virtual void S88(); virtual void S89();
@@ -2070,8 +2029,7 @@ public:
     char m_pad[0x6c];
     I004db0e0* m_p;
 };
-void F004db0e0::Forward() { m_p->S89(); }
-// 0x004ec7f0
+void F004db0e0::Forward() { m_p->S89(); }// 0x004ec7f0
 class I004ec7f0 {
 public:
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48(); virtual void S49(); virtual void S50(); virtual void S51(); virtual void S52(); virtual void S53(); virtual void S54();
@@ -2082,16 +2040,14 @@ public:
     char m_pad[0x28];
     I004ec7f0* m_p;
 };
-void F004ec7f0::Forward() { m_p->S54(); }
-// 0x00445a60
+void F004ec7f0::Forward() { m_p->S54(); }// 0x00445a60
 class F00445a60 {
 public:
     int Get();
     char m_pad[0x14];
     unsigned char m_us;
 };
-int F00445a60::Get() { return (m_us >> 0x3) & 0x1; }
-// 0x00474d00
+int F00445a60::Get() { return (m_us >> 0x3) & 0x1; }// 0x00474d00
 extern char g_szEmptyString[];
 class F00474d00 {
 public:
@@ -2099,8 +2055,7 @@ public:
     char m_pad[0x30];
     const char* m_pc;
 };
-const char* F00474d00::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
-// 0x00474d10
+const char* F00474d00::Get() { if (m_pc) return m_pc; return g_szEmptyString; }// 0x00474d10
 extern char g_szEmptyString[];
 class F00474d10 {
 public:
@@ -2108,8 +2063,7 @@ public:
     char m_pad[0x34];
     const char* m_pc;
 };
-const char* F00474d10::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
-// 0x0049fe60
+const char* F00474d10::Get() { if (m_pc) return m_pc; return g_szEmptyString; }// 0x0049fe60
 extern char g_szEmptyString[];
 class F0049fe60 {
 public:
@@ -2117,8 +2071,7 @@ public:
     char m_pad[0x38];
     const char* m_pc;
 };
-const char* F0049fe60::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
-// 0x004a1330
+const char* F0049fe60::Get() { if (m_pc) return m_pc; return g_szEmptyString; }// 0x004a1330
 extern char g_szEmptyString[];
 class F004a1330 {
 public:
@@ -2126,8 +2079,7 @@ public:
     char m_pad[0x48];
     const char* m_pc;
 };
-const char* F004a1330::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
-// 0x004a41a0
+const char* F004a1330::Get() { if (m_pc) return m_pc; return g_szEmptyString; }// 0x004a41a0
 extern char g_szEmptyString[];
 class F004a41a0 {
 public:
@@ -2135,8 +2087,7 @@ public:
     char m_pad[0x6c];
     const char* m_pc;
 };
-const char* F004a41a0::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
-// 0x004aaf30
+const char* F004a41a0::Get() { if (m_pc) return m_pc; return g_szEmptyString; }// 0x004aaf30
 extern char g_szEmptyString[];
 class F004aaf30 {
 public:
@@ -2144,8 +2095,7 @@ public:
     char m_pad[0x28];
     const char* m_pc;
 };
-const char* F004aaf30::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
-// 0x004b3120
+const char* F004aaf30::Get() { if (m_pc) return m_pc; return g_szEmptyString; }// 0x004b3120
 extern char g_szEmptyString[];
 class F004b3120 {
 public:
@@ -2153,8 +2103,7 @@ public:
     char m_pad[0x10];
     const char* m_pc;
 };
-const char* F004b3120::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
-// 0x004d36a0
+const char* F004b3120::Get() { if (m_pc) return m_pc; return g_szEmptyString; }// 0x004d36a0
 extern char g_szEmptyString[];
 class F004d36a0 {
 public:
@@ -2162,8 +2111,7 @@ public:
     char m_pad[0x54];
     const char* m_pc;
 };
-const char* F004d36a0::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
-// 0x004da5d0
+const char* F004d36a0::Get() { if (m_pc) return m_pc; return g_szEmptyString; }// 0x004da5d0
 extern char g_szEmptyString[];
 class F004da5d0 {
 public:
@@ -2171,8 +2119,7 @@ public:
     char m_pad[0x70];
     const char* m_pc;
 };
-const char* F004da5d0::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
-// 0x004f2880
+const char* F004da5d0::Get() { if (m_pc) return m_pc; return g_szEmptyString; }// 0x004f2880
 extern char g_szEmptyString[];
 class F004f2880 {
 public:
@@ -2180,8 +2127,7 @@ public:
     char m_pad[0x44];
     const char* m_pc;
 };
-const char* F004f2880::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
-// 0x004f2890
+const char* F004f2880::Get() { if (m_pc) return m_pc; return g_szEmptyString; }// 0x004f2890
 extern char g_szEmptyString[];
 class F004f2890 {
 public:
@@ -2189,8 +2135,7 @@ public:
     char m_pad[0x50];
     const char* m_pc;
 };
-const char* F004f2890::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
-// 0x004f28a0
+const char* F004f2890::Get() { if (m_pc) return m_pc; return g_szEmptyString; }// 0x004f28a0
 extern char g_szEmptyString[];
 class F004f28a0 {
 public:
@@ -2198,40 +2143,35 @@ public:
     char m_pad[0x4c];
     const char* m_pc;
 };
-const char* F004f28a0::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
-// 0x0050f5a0
+const char* F004f28a0::Get() { if (m_pc) return m_pc; return g_szEmptyString; }// 0x0050f5a0
 class F0050f5a0 {
 public:
     int Get();
     char m_pad[0x8];
     unsigned short m_us;
 };
-int F0050f5a0::Get() { return (m_us >> 0xa) & 0x1; }
-// 0x0050f5b0
+int F0050f5a0::Get() { return (m_us >> 0xa) & 0x1; }// 0x0050f5b0
 class F0050f5b0 {
 public:
     int Get();
     char m_pad[0x8];
     unsigned short m_us;
 };
-int F0050f5b0::Get() { return (m_us >> 0x9) & 0x1; }
-// 0x0050f5c0
+int F0050f5b0::Get() { return (m_us >> 0x9) & 0x1; }// 0x0050f5c0
 class F0050f5c0 {
 public:
     int Get();
     char m_pad[0x8];
     unsigned short m_us;
 };
-int F0050f5c0::Get() { return (m_us >> 0xc) & 0x1; }
-// 0x0050f5d0
+int F0050f5c0::Get() { return (m_us >> 0xc) & 0x1; }// 0x0050f5d0
 class F0050f5d0 {
 public:
     int Get();
     char m_pad[0x8];
     unsigned short m_us;
 };
-int F0050f5d0::Get() { return (m_us >> 0xd) & 0x1; }
-// 0x0050f5e0
+int F0050f5d0::Get() { return (m_us >> 0xd) & 0x1; }// 0x0050f5e0
 class F0050f5e0 {
 public:
     int Get();
@@ -2239,7 +2179,6 @@ public:
     unsigned short m_us;
 };
 int F0050f5e0::Get() { return (m_us >> 0xb) & 0x1; }
-
 // 0x0050e100
 extern "C" char g_szAt007de6cc[];
 class F0050e100 {
@@ -2249,7 +2188,6 @@ public:
     const char* m_pc;
 };
 const char* F0050e100::Get() { if (m_pc) return m_pc; return g_szAt007de6cc; }
-
 // 0x00405a20
 class I00405a20 {
 public:
@@ -2260,7 +2198,6 @@ public:
     void Init();
 };
 void F00405a20::Init() { ((I00405a20*)0x007c6100)->Ctor(); }
-
 // 0x004167d0
 class I004167d0 {
 public:
@@ -2271,7 +2208,6 @@ public:
     void Init();
 };
 void F004167d0::Init() { ((I004167d0*)0x007c6ab8)->Ctor(); }
-
 // 0x00461340
 class I00461340 {
 public:
@@ -2282,7 +2218,6 @@ public:
     void Init();
 };
 void F00461340::Init() { ((I00461340*)0x007c81a8)->Ctor(); }
-
 // 0x0049a670
 class I0049a670 {
 public:
@@ -2293,7 +2228,6 @@ public:
     void Init();
 };
 void F0049a670::Init() { ((I0049a670*)0x007ca098)->Ctor(); }
-
 // 0x004b93e0
 class I004b93e0 {
 public:
@@ -2304,7 +2238,6 @@ public:
     void Init();
 };
 void F004b93e0::Init() { ((I004b93e0*)0x007ca900)->Ctor(); }
-
 // 0x004b96e0
 class I004b96e0 {
 public:
@@ -2315,7 +2248,6 @@ public:
     void Init();
 };
 void F004b96e0::Init() { ((I004b96e0*)0x007ca868)->Ctor(); }
-
 // 0x004ef870
 class I004ef870 {
 public:
@@ -2326,7 +2258,6 @@ public:
     void Init();
 };
 void F004ef870::Init() { ((I004ef870*)0x007ce2d0)->Ctor(); }
-
 // 0x0053a1f0
 class I0053a1f0 {
 public:
@@ -2337,7 +2268,6 @@ public:
     void Init();
 };
 void F0053a1f0::Init() { ((I0053a1f0*)0x007cfb20)->Ctor(); }
-
 // 0x0053ad20
 class I0053ad20 {
 public:
@@ -2348,7 +2278,6 @@ public:
     void Init();
 };
 void F0053ad20::Init() { ((I0053ad20*)0x007cfbf0)->Ctor(); }
-
 // 0x00563230
 class I00563230 {
 public:
@@ -2359,7 +2288,6 @@ public:
     void Init();
 };
 void F00563230::Init() { ((I00563230*)0x007d12e8)->Ctor(); }
-
 // 0x005df7d0
 class I005df7d0 {
 public:
@@ -2370,7 +2298,6 @@ public:
     void Init();
 };
 void F005df7d0::Init() { ((I005df7d0*)0x007d4398)->Ctor(); }
-
 // 0x005df800
 class I005df800 {
 public:
@@ -2381,7 +2308,6 @@ public:
     void Init();
 };
 void F005df800::Init() { ((I005df800*)0x007d4328)->Ctor(); }
-
 // 0x00609870
 class I00609870 {
 public:
@@ -2392,7 +2318,6 @@ public:
     void Init();
 };
 void F00609870::Init() { ((I00609870*)0x007d5838)->Ctor(); }
-
 // 0x0045a530
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2400,7 +2325,6 @@ extern "C" const double g_d007474e0;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7edc;
 void init0045a530() { g_f007c7edc = (float)(g_f00746470 / (2.0f * (float)cos(g_d007474e0))); }
-
 // 0x0045a550
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2408,7 +2332,6 @@ extern "C" const double g_d007474e8;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e6c;
 void init0045a550() { g_f007c7e6c = (float)(g_f00746470 / (2.0f * (float)cos(g_d007474e8))); }
-
 // 0x0045a570
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2416,7 +2339,6 @@ extern "C" const double g_d007474f0;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e7c;
 void init0045a570() { g_f007c7e7c = (float)(g_f00746470 / (2.0f * (float)cos(g_d007474f0))); }
-
 // 0x0045a590
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2424,7 +2346,6 @@ extern "C" const double g_d007474f8;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e98;
 void init0045a590() { g_f007c7e98 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007474f8))); }
-
 // 0x0045a5b0
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2432,7 +2353,6 @@ extern "C" const double g_d00747500;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7eac;
 void init0045a5b0() { g_f007c7eac = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747500))); }
-
 // 0x0045a5d0
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2440,7 +2360,6 @@ extern "C" const double g_d00747508;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e80;
 void init0045a5d0() { g_f007c7e80 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747508))); }
-
 // 0x0045a5f0
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2448,7 +2367,6 @@ extern "C" const double g_d00747510;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7ea0;
 void init0045a5f0() { g_f007c7ea0 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747510))); }
-
 // 0x0045a610
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2456,7 +2374,6 @@ extern "C" const double g_d00747518;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7eb4;
 void init0045a610() { g_f007c7eb4 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747518))); }
-
 // 0x0045a630
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2464,7 +2381,6 @@ extern "C" const double g_d00747520;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7ebc;
 void init0045a630() { g_f007c7ebc = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747520))); }
-
 // 0x0045a650
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2472,7 +2388,6 @@ extern "C" const double g_d00747528;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7ec8;
 void init0045a650() { g_f007c7ec8 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747528))); }
-
 // 0x0045a670
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2480,7 +2395,6 @@ extern "C" const double g_d00747530;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7eb0;
 void init0045a670() { g_f007c7eb0 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747530))); }
-
 // 0x0045a690
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2488,7 +2402,6 @@ extern "C" const double g_d00747538;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7eb8;
 void init0045a690() { g_f007c7eb8 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747538))); }
-
 // 0x0045a6b0
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2496,7 +2409,6 @@ extern "C" const double g_d00747540;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7ec4;
 void init0045a6b0() { g_f007c7ec4 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747540))); }
-
 // 0x0045a6d0
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2504,7 +2416,6 @@ extern "C" const double g_d00747548;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7ecc;
 void init0045a6d0() { g_f007c7ecc = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747548))); }
-
 // 0x0045a6f0
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2512,7 +2423,6 @@ extern "C" const double g_d00747550;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7ed8;
 void init0045a6f0() { g_f007c7ed8 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747550))); }
-
 // 0x0045a710
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2520,7 +2430,6 @@ extern "C" const double g_d00747558;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7ec0;
 void init0045a710() { g_f007c7ec0 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747558))); }
-
 // 0x0045a730
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2528,7 +2437,6 @@ extern "C" const double g_d00747560;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7ed4;
 void init0045a730() { g_f007c7ed4 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747560))); }
-
 // 0x0045a750
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2536,7 +2444,6 @@ extern "C" const double g_d00747568;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e64;
 void init0045a750() { g_f007c7e64 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747568))); }
-
 // 0x0045a770
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2544,7 +2451,6 @@ extern "C" const double g_d00747570;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e74;
 void init0045a770() { g_f007c7e74 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747570))); }
-
 // 0x0045a790
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2552,7 +2458,6 @@ extern "C" const double g_d00747578;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e9c;
 void init0045a790() { g_f007c7e9c = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747578))); }
-
 // 0x0045a7b0
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2560,7 +2465,6 @@ extern "C" const double g_d00747580;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7ea4;
 void init0045a7b0() { g_f007c7ea4 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747580))); }
-
 // 0x0045a7d0
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2568,7 +2472,6 @@ extern "C" const double g_d00747588;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e70;
 void init0045a7d0() { g_f007c7e70 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747588))); }
-
 // 0x0045a7f0
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2576,7 +2479,6 @@ extern "C" const double g_d00747590;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e8c;
 void init0045a7f0() { g_f007c7e8c = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747590))); }
-
 // 0x0045a810
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2584,7 +2486,6 @@ extern "C" const double g_d00747598;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7ea8;
 void init0045a810() { g_f007c7ea8 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747598))); }
-
 // 0x0045a830
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2592,7 +2493,6 @@ extern "C" const double g_d007475a0;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7ed0;
 void init0045a830() { g_f007c7ed0 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475a0))); }
-
 // 0x0045a850
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2600,7 +2500,6 @@ extern "C" const double g_d007475a8;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e68;
 void init0045a850() { g_f007c7e68 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475a8))); }
-
 // 0x0045a870
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2608,7 +2507,6 @@ extern "C" const double g_d007475b0;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e78;
 void init0045a870() { g_f007c7e78 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475b0))); }
-
 // 0x0045a890
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2616,7 +2514,6 @@ extern "C" const double g_d007475b8;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e94;
 void init0045a890() { g_f007c7e94 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475b8))); }
-
 // 0x0045a8b0
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2624,7 +2521,6 @@ extern "C" const double g_d007475c0;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e88;
 void init0045a8b0() { g_f007c7e88 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475c0))); }
-
 // 0x0045a8d0
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2632,7 +2528,6 @@ extern "C" const double g_d007475c8;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e90;
 void init0045a8d0() { g_f007c7e90 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475c8))); }
-
 // 0x0045a8f0
 #include <math.h>
 #pragma intrinsic(cos)
@@ -2640,7 +2535,6 @@ extern "C" const double g_d007475d0;
 extern "C" const float g_f00746470;
 extern "C" float g_f007c7e84;
 void init0045a8f0() { g_f007c7e84 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475d0))); }
-
 // 0x00411b00
 class F00411b00 {
 public:
@@ -2648,7 +2542,6 @@ public:
     int m_i;
 };
 F00411b00* F00411b00::Assign(F00411b00* pFrom) { m_i = pFrom->m_i; return this; }
-
 // 0x00415140
 class F00415140 {
 public:
@@ -2658,7 +2551,6 @@ public:
     int m_i;
 };
 int F00415140::Take() { int v = m_i; m_b = 0; return v; }
-
 // 0x0047e710
 class F0047e710 {
 public:
@@ -2669,7 +2561,6 @@ public:
     int m_b;
 };
 int F0047e710::CopyAndReturn() { m_b = m_a; return m_a; }
-
 // 0x0040d3a0
 extern "C" char g_tbl00746600[];
 class I0040d3a0 {
@@ -2682,7 +2573,6 @@ public:
     void* m_vt;
 };
 void F0040d3a0::Ctor() { m_vt = g_tbl00746600; ((I0040d3a0*)this)->BaseCtor(); }
-
 // 0x00429b80
 extern "C" char g_tbl007468d0[];
 class I00429b80 {
@@ -2695,7 +2585,6 @@ public:
     void* m_vt;
 };
 void F00429b80::Ctor() { m_vt = g_tbl007468d0; ((I00429b80*)this)->BaseCtor(); }
-
 // 0x0042dbc0
 extern "C" char g_tbl0074697c[];
 class I0042dbc0 {
@@ -2708,7 +2597,6 @@ public:
     void* m_vt;
 };
 void F0042dbc0::Ctor() { m_vt = g_tbl0074697c; ((I0042dbc0*)this)->BaseCtor(); }
-
 // 0x00439500
 extern "C" char g_tbl00746a5c[];
 class I00439500 {
@@ -2721,7 +2609,6 @@ public:
     void* m_vt;
 };
 void F00439500::Ctor() { m_vt = g_tbl00746a5c; ((I00439500*)this)->BaseCtor(); }
-
 // 0x00439850
 extern "C" char g_tbl00746ad4[];
 class I00439850 {
@@ -2734,7 +2621,6 @@ public:
     void* m_vt;
 };
 void F00439850::Ctor() { m_vt = g_tbl00746ad4; ((I00439850*)this)->BaseCtor(); }
-
 // 0x00475640
 extern "C" char g_tbl0074766c[];
 class I00475640 {
@@ -2747,7 +2633,6 @@ public:
     void* m_vt;
 };
 void F00475640::Ctor() { m_vt = g_tbl0074766c; ((I00475640*)this)->BaseCtor(); }
-
 // 0x004762d0
 extern "C" char g_tbl0074768c[];
 class I004762d0 {
@@ -2760,7 +2645,6 @@ public:
     void* m_vt;
 };
 void F004762d0::Ctor() { m_vt = g_tbl0074768c; ((I004762d0*)this)->BaseCtor(); }
-
 // 0x004a4450
 extern "C" char g_tbl007488fc[];
 class I004a4450 {
@@ -2773,7 +2657,6 @@ public:
     void* m_vt;
 };
 void F004a4450::Ctor() { m_vt = g_tbl007488fc; ((I004a4450*)this)->BaseCtor(); }
-
 // 0x004ad9f0
 extern "C" char g_tbl007497f0[];
 class I004ad9f0 {
@@ -2786,7 +2669,6 @@ public:
     void* m_vt;
 };
 void F004ad9f0::Ctor() { m_vt = g_tbl007497f0; ((I004ad9f0*)this)->BaseCtor(); }
-
 // 0x004f17e0
 extern "C" char g_tbl0074a6cc[];
 class I004f17e0 {
@@ -2799,7 +2681,6 @@ public:
     void* m_vt;
 };
 void F004f17e0::Ctor() { m_vt = g_tbl0074a6cc; ((I004f17e0*)this)->BaseCtor(); }
-
 // 0x005114a0
 extern "C" char g_tbl0074a9ec[];
 class I005114a0 {
@@ -2812,3 +2693,77 @@ public:
     void* m_vt;
 };
 void F005114a0::Ctor() { m_vt = g_tbl0074a9ec; ((I005114a0*)this)->BaseCtor(); }
+// 0x004ee8a0
+class F004ee8a0 {
+public:
+    F004ee8a0* Clear();
+    int m_i;
+};
+F004ee8a0* F004ee8a0::Clear() { m_i = 0; return this; }
+// 0x004d4270
+struct C004d4270 {
+    char m_pad[0x8];
+    int m_i;
+};
+class F004d4270 {
+public:
+    int Get(C004d4270* pSource);
+};
+int F004d4270::Get(C004d4270* pSource) { return pSource->m_i; }
+// 0x00561a10
+class I00561a10 {
+public:
+    char m_pad[0x40];
+    int m_i;
+};
+class F00561a10 {
+public:
+    void Set(int iValue);
+    char m_pad[0x14];
+    I00561a10* m_p;
+};
+void F00561a10::Set(int iValue) { m_p->m_i = iValue; }
+// 0x005d55e0
+extern "C" unsigned short g_g007d2a1a;
+extern "C" unsigned short g_g007d3da8;
+void copyglob005d55e0() { g_g007d3da8 = g_g007d2a1a; }
+// 0x005d55f0
+extern "C" unsigned short g_g007d29c8;
+extern "C" unsigned short g_g007d3d52;
+void copyglob005d55f0() { g_g007d3d52 = g_g007d29c8; }
+// 0x005d5600
+extern "C" unsigned short g_g007d29ca;
+extern "C" unsigned short g_g007d3e08;
+void copyglob005d5600() { g_g007d3e08 = g_g007d29ca; }
+// 0x005d5610
+extern "C" unsigned short g_g007d29e4;
+extern "C" unsigned short g_g007d3d1c;
+void copyglob005d5610() { g_g007d3d1c = g_g007d29e4; }
+// 0x005d5620
+extern "C" unsigned short g_g007d29da;
+extern "C" unsigned short g_g007d3cec;
+void copyglob005d5620() { g_g007d3cec = g_g007d29da; }
+// 0x005d5630
+extern "C" unsigned short g_g007d29f6;
+extern "C" unsigned short g_g007d3d2a;
+void copyglob005d5630() { g_g007d3d2a = g_g007d29f6; }
+// 0x005d5640
+extern "C" unsigned short g_g007d2a48;
+extern "C" unsigned short g_g007d3cf0;
+void copyglob005d5640() { g_g007d3cf0 = g_g007d2a48; }
+// 0x005d58d0
+extern "C" unsigned short g_g007d2aea;
+extern "C" unsigned short g_g007d3df8;
+void copyglob005d58d0() { g_g007d3df8 = g_g007d2aea; }
+// 0x005d58e0
+extern "C" unsigned short g_g007d2a74;
+extern "C" unsigned short g_g007d3de8;
+void copyglob005d58e0() { g_g007d3de8 = g_g007d2a74; }
+// 0x005d58f0
+extern "C" unsigned short g_g007d2a4a;
+extern "C" unsigned short g_g007d3d16;
+void copyglob005d58f0() { g_g007d3d16 = g_g007d2a4a; }
+// 0x005d5900
+extern "C" unsigned short g_g007d2a4c;
+extern "C" unsigned short g_g007d3dea;
+void copyglob005d5900() { g_g007d3dea = g_g007d2a4c; }
