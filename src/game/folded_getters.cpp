@@ -4,1200 +4,1733 @@ public:
     int Get();
     int m_i;
 };
-int F00431170::Get() { return m_i; }
-// 0x00459c70
+int F00431170::Get() { return m_i; }// 0x00459c70
 class F00459c70 {
 public:
     bool Get();
 };
-bool F00459c70::Get() { return false; }
-// 0x004ee8b0
+bool F00459c70::Get() { return false; }// 0x004ee8b0
 class F004ee8b0 {
 public:
     int Get();
     int m_i;
 };
-int F004ee8b0::Get() { return m_i; }
-// 0x0050f440
+int F004ee8b0::Get() { return m_i; }// 0x0050f440
 class F0050f440 {
 public:
     F0050f440* Get();
 };
-F0050f440* F0050f440::Get() { return this; }
-// 0x00582b40
+F0050f440* F0050f440::Get() { return this; }// 0x00582b40
 class F00582b40 {
 public:
     void Set(int, int);
 };
-void F00582b40::Set(int, int) {}
-// 0x0058d230
+void F00582b40::Set(int, int) {}// 0x0058d230
 class F0058d230 {
 public:
     void Set(int, int);
 };
-void F0058d230::Set(int, int) {}
-// 0x006675ed
+void F0058d230::Set(int, int) {}// 0x006675ed
 class F006675ed {
 public:
     F006675ed* Get();
 };
-F006675ed* F006675ed::Get() { return this; }
-// 0x00671bb7
+F006675ed* F006675ed::Get() { return this; }// 0x00671bb7
 class F00671bb7 {
 public:
     void Set(int, int, int);
 };
-void F00671bb7::Set(int, int, int) {}
-// 0x0040d3b0
+void F00671bb7::Set(int, int, int) {}// 0x0040d3b0
 class F0040d3b0 {
 public:
     float Get();
     char m_pad[0x8];
     float m_f;
 };
-float F0040d3b0::Get() { return m_f; }
-// 0x004195d0
+float F0040d3b0::Get() { return m_f; }// 0x004195d0
 class F004195d0 {
 public:
     int Get();
     char m_pad[0xc];
     int m_i;
 };
-int F004195d0::Get() { return m_i; }
-// 0x004396a0
+int F004195d0::Get() { return m_i; }// 0x004396a0
 class F004396a0 {
 public:
     int Get();
     char m_pad[0x8];
     int m_i;
 };
-int F004396a0::Get() { return m_i; }
-// 0x0045e5c0
+int F004396a0::Get() { return m_i; }// 0x0045e5c0
 class F0045e5c0 {
 public:
     char* Get();
     char m_ac[0x29]; // the object extends at least this far
 };
-char* F0045e5c0::Get() { return m_ac + 0x28; }
-// 0x00467350
+char* F0045e5c0::Get() { return m_ac + 0x28; }// 0x00467350
 class F00467350 {
 public:
     int Get();
     char m_pad[0x14];
     int m_i;
 };
-int F00467350::Get() { return m_i; }
-// 0x004957e0
+int F00467350::Get() { return m_i; }// 0x004957e0
 class F004957e0 {
 public:
     char* Get();
     char m_ac[0x41]; // the object extends at least this far
 };
-char* F004957e0::Get() { return m_ac + 0x40; }
-// 0x0049c0b0
+char* F004957e0::Get() { return m_ac + 0x40; }// 0x0049c0b0
 class F0049c0b0 {
 public:
     int Get();
     char m_pad[0x78];
     int m_i;
 };
-int F0049c0b0::Get() { return m_i; }
-// 0x004adec0
+int F0049c0b0::Get() { return m_i; }// 0x004adec0
 class F004adec0 {
 public:
     float Get();
     char m_pad[0x78];
     float m_f;
 };
-float F004adec0::Get() { return m_f; }
-// 0x004adf90
+float F004adec0::Get() { return m_f; }// 0x004adf90
 class F004adf90 {
 public:
     int Get();
     char m_pad[0x68];
     int m_i;
 };
-int F004adf90::Get() { return m_i; }
-// 0x004ae050
+int F004adf90::Get() { return m_i; }// 0x004ae050
 class F004ae050 {
 public:
     char* Get();
     char m_ac[0x69]; // the object extends at least this far
 };
-char* F004ae050::Get() { return m_ac + 0x68; }
-// 0x004ae070
+char* F004ae050::Get() { return m_ac + 0x68; }// 0x004ae070
 class F004ae070 {
 public:
     int Get();
     char m_pad[0x58];
     int m_i;
 };
-int F004ae070::Get() { return m_i; }
-// 0x004ae0c0
+int F004ae070::Get() { return m_i; }// 0x004ae0c0
 class F004ae0c0 {
 public:
     int Get();
     char m_pad[0x64];
     int m_i;
 };
-int F004ae0c0::Get() { return m_i; }
-// 0x004ae520
+int F004ae0c0::Get() { return m_i; }// 0x004ae520
 class F004ae520 {
 public:
     float Get();
     char m_pad[0x54];
     float m_f;
 };
-float F004ae520::Get() { return m_f; }
-// 0x004ae570
+float F004ae520::Get() { return m_f; }// 0x004ae570
 class F004ae570 {
 public:
     int Get();
     char m_pad[0x48];
     int m_i;
 };
-int F004ae570::Get() { return m_i; }
-// 0x004c9560
+int F004ae570::Get() { return m_i; }// 0x004c9560
 class F004c9560 {
 public:
     char* Get();
     char m_ac[0x11]; // the object extends at least this far
 };
-char* F004c9560::Get() { return m_ac + 0x10; }
-// 0x004d3ee0
+char* F004c9560::Get() { return m_ac + 0x10; }// 0x004d3ee0
 class F004d3ee0 {
 public:
     int Get();
     char m_pad[0x70];
     int m_i;
 };
-int F004d3ee0::Get() { return m_i; }
-// 0x004d3ef0
+int F004d3ee0::Get() { return m_i; }// 0x004d3ef0
 class F004d3ef0 {
 public:
     float Get();
     char m_pad[0x58];
     float m_f;
 };
-float F004d3ef0::Get() { return m_f; }
-// 0x004d3f00
+float F004d3ef0::Get() { return m_f; }// 0x004d3f00
 class F004d3f00 {
 public:
     int Get();
     char m_pad[0x5c];
     int m_i;
 };
-int F004d3f00::Get() { return m_i; }
-// 0x004d3f10
+int F004d3f00::Get() { return m_i; }// 0x004d3f10
 class F004d3f10 {
 public:
     char* Get();
     char m_ac[0x35]; // the object extends at least this far
 };
-char* F004d3f10::Get() { return m_ac + 0x34; }
-// 0x004d3f20
+char* F004d3f10::Get() { return m_ac + 0x34; }// 0x004d3f20
 class F004d3f20 {
 public:
     int Get();
     char m_pad[0x4c];
     int m_i;
 };
-int F004d3f20::Get() { return m_i; }
-// 0x004daec0
+int F004d3f20::Get() { return m_i; }// 0x004daec0
 class F004daec0 {
 public:
     int Get();
     char m_pad[0x6c];
     int m_i;
 };
-int F004daec0::Get() { return m_i; }
-// 0x004db0d0
+int F004daec0::Get() { return m_i; }// 0x004db0d0
 class F004db0d0 {
 public:
     int Get();
     char m_pad[0x74];
     int m_i;
 };
-int F004db0d0::Get() { return m_i; }
-// 0x004de060
+int F004db0d0::Get() { return m_i; }// 0x004de060
 class F004de060 {
 public:
     char* Get();
     char m_ac[0x59]; // the object extends at least this far
 };
-char* F004de060::Get() { return m_ac + 0x58; }
-// 0x004f0fb0
+char* F004de060::Get() { return m_ac + 0x58; }// 0x004f0fb0
 class F004f0fb0 {
 public:
     int Get();
     char m_pad[0x14];
     int m_i;
 };
-int F004f0fb0::Get() { return m_i; }
-// 0x004f1ac0
+int F004f0fb0::Get() { return m_i; }// 0x004f1ac0
 class F004f1ac0 {
 public:
     int Get();
     char m_pad[0x8];
     int m_i;
 };
-int F004f1ac0::Get() { return m_i; }
-// 0x0050e030
+int F004f1ac0::Get() { return m_i; }// 0x0050e030
 class F0050e030 {
 public:
     int Get();
     char m_pad[0x2c];
     int m_i;
 };
-int F0050e030::Get() { return m_i; }
-// 0x0050e590
+int F0050e030::Get() { return m_i; }// 0x0050e590
 class F0050e590 {
 public:
     int Get();
     char m_pad[0x18];
     int m_i;
 };
-int F0050e590::Get() { return m_i; }
-// 0x0050f570
+int F0050e590::Get() { return m_i; }// 0x0050f570
 class F0050f570 {
 public:
     float Get();
     char m_pad[0x34];
     float m_f;
 };
-float F0050f570::Get() { return m_f; }
-// 0x0050f580
+float F0050f570::Get() { return m_f; }// 0x0050f580
 class F0050f580 {
 public:
     int Get();
     char m_pad[0x28];
     int m_i;
 };
-int F0050f580::Get() { return m_i; }
-// 0x0050f590
+int F0050f580::Get() { return m_i; }// 0x0050f590
 class F0050f590 {
 public:
     float Get();
     char m_pad[0x2c];
     float m_f;
 };
-float F0050f590::Get() { return m_f; }
-// 0x0050f620
+float F0050f590::Get() { return m_f; }// 0x0050f620
 class F0050f620 {
 public:
     char* Get();
     char m_ac[0x3d]; // the object extends at least this far
 };
-char* F0050f620::Get() { return m_ac + 0x3c; }
-// 0x0050f630
+char* F0050f620::Get() { return m_ac + 0x3c; }// 0x0050f630
 class F0050f630 {
 public:
     int Get();
     char m_pad[0x20];
     int m_i;
 };
-int F0050f630::Get() { return m_i; }
-// 0x0050f910
+int F0050f630::Get() { return m_i; }// 0x0050f910
 class F0050f910 {
 public:
     char* Get();
     char m_ac[0x5]; // the object extends at least this far
 };
-char* F0050f910::Get() { return m_ac + 0x4; }
-// 0x0050f920
+char* F0050f910::Get() { return m_ac + 0x4; }// 0x0050f920
 class F0050f920 {
 public:
     int Get();
     char m_pad[0x24];
     int m_i;
 };
-int F0050f920::Get() { return m_i; }
-// 0x0050f930
+int F0050f920::Get() { return m_i; }// 0x0050f930
 class F0050f930 {
 public:
     char* Get();
     char m_ac[0x7d]; // the object extends at least this far
 };
-char* F0050f930::Get() { return m_ac + 0x7c; }
-// 0x0050fb90
+char* F0050f930::Get() { return m_ac + 0x7c; }// 0x0050fb90
 class F0050fb90 {
 public:
     int Get();
     char m_pad[0x10];
     int m_i;
 };
-int F0050fb90::Get() { return m_i; }
-// 0x0050fba0
+int F0050fb90::Get() { return m_i; }// 0x0050fba0
 class F0050fba0 {
 public:
     int Get();
     char m_pad[0x4];
     int m_i;
 };
-int F0050fba0::Get() { return m_i; }
-// 0x0050fcc0
+int F0050fba0::Get() { return m_i; }// 0x0050fcc0
 class F0050fcc0 {
 public:
     char* Get();
     char m_ac[0x55]; // the object extends at least this far
 };
-char* F0050fcc0::Get() { return m_ac + 0x54; }
-// 0x0050fcd0
+char* F0050fcc0::Get() { return m_ac + 0x54; }// 0x0050fcd0
 class F0050fcd0 {
 public:
     char* Get();
     char m_ac[0x41]; // the object extends at least this far
 };
-char* F0050fcd0::Get() { return m_ac + 0x40; }
-// 0x00412840
+char* F0050fcd0::Get() { return m_ac + 0x40; }// 0x00412840
 class F00412840 {
 public:
     int Get();
     char m_pad[0x9c];
     int m_i;
 };
-int F00412840::Get() { return m_i; }
-// 0x00475850
+int F00412840::Get() { return m_i; }// 0x00475850
 class F00475850 {
 public:
     int Get();
     char m_pad[0x128];
     int m_i;
 };
-int F00475850::Get() { return m_i; }
-// 0x0048e350
+int F00475850::Get() { return m_i; }// 0x0048e350
 class F0048e350 {
 public:
     int Get();
     char m_pad[0xb540];
     int m_i;
 };
-int F0048e350::Get() { return m_i; }
-// 0x00494370
+int F0048e350::Get() { return m_i; }// 0x00494370
 class F00494370 {
 public:
     int Get();
     char m_pad[0x13c];
     int m_i;
 };
-int F00494370::Get() { return m_i; }
-// 0x0049f8c0
+int F00494370::Get() { return m_i; }// 0x0049f8c0
 class F0049f8c0 {
 public:
     int Get();
     char m_pad[0x80];
     int m_i;
 };
-int F0049f8c0::Get() { return m_i; }
-// 0x0049f8d0
+int F0049f8c0::Get() { return m_i; }// 0x0049f8d0
 class F0049f8d0 {
 public:
     int Get();
     char m_pad[0xa4];
     int m_i;
 };
-int F0049f8d0::Get() { return m_i; }
-// 0x0049f8f0
+int F0049f8d0::Get() { return m_i; }// 0x0049f8f0
 class F0049f8f0 {
 public:
     int Get();
     char m_pad[0xd8];
     int m_i;
 };
-int F0049f8f0::Get() { return m_i; }
-// 0x0049f910
+int F0049f8f0::Get() { return m_i; }// 0x0049f910
 class F0049f910 {
 public:
     int Get();
     char m_pad[0xe4];
     int m_i;
 };
-int F0049f910::Get() { return m_i; }
-// 0x0049f920
+int F0049f910::Get() { return m_i; }// 0x0049f920
 class F0049f920 {
 public:
     int Get();
     char m_pad[0xe0];
     int m_i;
 };
-int F0049f920::Get() { return m_i; }
-// 0x0049f960
+int F0049f920::Get() { return m_i; }// 0x0049f960
 class F0049f960 {
 public:
     int Get();
     char m_pad[0x88];
     int m_i;
 };
-int F0049f960::Get() { return m_i; }
-// 0x004a9ec0
+int F0049f960::Get() { return m_i; }// 0x004a9ec0
 class F004a9ec0 {
 public:
     int Get();
     char m_pad[0xdc];
     int m_i;
 };
-int F004a9ec0::Get() { return m_i; }
-// 0x004a9ed0
+int F004a9ec0::Get() { return m_i; }// 0x004a9ed0
 class F004a9ed0 {
 public:
     int Get();
     char m_pad[0xe0];
     int m_i;
 };
-int F004a9ed0::Get() { return m_i; }
-// 0x004a9ee0
+int F004a9ed0::Get() { return m_i; }// 0x004a9ee0
 class F004a9ee0 {
 public:
     int Get();
     char m_pad[0xe4];
     int m_i;
 };
-int F004a9ee0::Get() { return m_i; }
-// 0x004a9ef0
+int F004a9ee0::Get() { return m_i; }// 0x004a9ef0
 class F004a9ef0 {
 public:
     int Get();
     char m_pad[0xe8];
     int m_i;
 };
-int F004a9ef0::Get() { return m_i; }
-// 0x004adf20
+int F004a9ef0::Get() { return m_i; }// 0x004adf20
 class F004adf20 {
 public:
     float Get();
     char m_pad[0xac];
     float m_f;
 };
-float F004adf20::Get() { return m_f; }
-// 0x004adf70
+float F004adf20::Get() { return m_f; }// 0x004adf70
 class F004adf70 {
 public:
     int Get();
     char m_pad[0xc0];
     int m_i;
 };
-int F004adf70::Get() { return m_i; }
-// 0x004ae060
+int F004adf70::Get() { return m_i; }// 0x004ae060
 class F004ae060 {
 public:
     float Get();
     char m_pad[0xa8];
     float m_f;
 };
-float F004ae060::Get() { return m_f; }
-// 0x004ae0f0
+float F004ae060::Get() { return m_f; }// 0x004ae0f0
 class F004ae0f0 {
 public:
     float Get();
     char m_pad[0xb4];
     float m_f;
 };
-float F004ae0f0::Get() { return m_f; }
-// 0x004d5ed0
+float F004ae0f0::Get() { return m_f; }// 0x004d5ed0
 class F004d5ed0 {
 public:
     char* Get();
     char m_ac[0xc9]; // the object extends at least this far
 };
-char* F004d5ed0::Get() { return m_ac + 0xc8; }
-// 0x004dad70
+char* F004d5ed0::Get() { return m_ac + 0xc8; }// 0x004dad70
 class F004dad70 {
 public:
     int Get();
     char m_pad[0xb0];
     int m_i;
 };
-int F004dad70::Get() { return m_i; }
-// 0x004dad90
+int F004dad70::Get() { return m_i; }// 0x004dad90
 class F004dad90 {
 public:
     int Get();
     char m_pad[0xb8];
     int m_i;
 };
-int F004dad90::Get() { return m_i; }
-// 0x004dae60
+int F004dad90::Get() { return m_i; }// 0x004dae60
 class F004dae60 {
 public:
     int Get();
     char m_pad[0xac];
     int m_i;
 };
-int F004dae60::Get() { return m_i; }
-// 0x004daea0
+int F004dae60::Get() { return m_i; }// 0x004daea0
 class F004daea0 {
 public:
     char* Get();
     char m_ac[0xe1]; // the object extends at least this far
 };
-char* F004daea0::Get() { return m_ac + 0xe0; }
-// 0x004daeb0
+char* F004daea0::Get() { return m_ac + 0xe0; }// 0x004daeb0
 class F004daeb0 {
 public:
     int Get();
     char m_pad[0xdc];
     int m_i;
 };
-int F004daeb0::Get() { return m_i; }
-// 0x004e2850
+int F004daeb0::Get() { return m_i; }// 0x004e2850
 class F004e2850 {
 public:
     int Get();
     char m_pad[0x8c];
     int m_i;
 };
-int F004e2850::Get() { return m_i; }
-// 0x0050f560
+int F004e2850::Get() { return m_i; }// 0x0050f560
 class F0050f560 {
 public:
     float Get();
     char m_pad[0x2ec];
     float m_f;
 };
-float F0050f560::Get() { return m_f; }
-// 0x0050f6c0
+float F0050f560::Get() { return m_f; }// 0x0050f6c0
 class F0050f6c0 {
 public:
     int Get();
     char m_pad[0x234];
     int m_i;
 };
-int F0050f6c0::Get() { return m_i; }
-// 0x0050f740
+int F0050f6c0::Get() { return m_i; }// 0x0050f740
 class F0050f740 {
 public:
     char* Get();
     char m_ac[0x2b5]; // the object extends at least this far
 };
-char* F0050f740::Get() { return m_ac + 0x2b4; }
-// 0x0050f750
+char* F0050f740::Get() { return m_ac + 0x2b4; }// 0x0050f750
 class F0050f750 {
 public:
     char* Get();
     char m_ac[0x2c1]; // the object extends at least this far
 };
-char* F0050f750::Get() { return m_ac + 0x2c0; }
-// 0x0050f760
+char* F0050f750::Get() { return m_ac + 0x2c0; }// 0x0050f760
 class F0050f760 {
 public:
     char* Get();
     char m_ac[0x2d9]; // the object extends at least this far
 };
-char* F0050f760::Get() { return m_ac + 0x2d8; }
-// 0x0050f770
+char* F0050f760::Get() { return m_ac + 0x2d8; }// 0x0050f770
 class F0050f770 {
 public:
     int Get();
     char m_pad[0x350];
     int m_i;
 };
-int F0050f770::Get() { return m_i; }
-// 0x0050f780
+int F0050f770::Get() { return m_i; }// 0x0050f780
 class F0050f780 {
 public:
     int Get();
     char m_pad[0x354];
     int m_i;
 };
-int F0050f780::Get() { return m_i; }
-// 0x0050f790
+int F0050f780::Get() { return m_i; }// 0x0050f790
 class F0050f790 {
 public:
     int Get();
     char m_pad[0x358];
     int m_i;
 };
-int F0050f790::Get() { return m_i; }
-// 0x0050f7a0
+int F0050f790::Get() { return m_i; }// 0x0050f7a0
 class F0050f7a0 {
 public:
     int Get();
     char m_pad[0x35c];
     int m_i;
 };
-int F0050f7a0::Get() { return m_i; }
-// 0x0050f870
+int F0050f7a0::Get() { return m_i; }// 0x0050f870
 class F0050f870 {
 public:
     char* Get();
     char m_ac[0x1c5]; // the object extends at least this far
 };
-char* F0050f870::Get() { return m_ac + 0x1c4; }
-// 0x0050f8d0
+char* F0050f870::Get() { return m_ac + 0x1c4; }// 0x0050f8d0
 class F0050f8d0 {
 public:
     int Get();
     char m_pad[0x108];
     int m_i;
 };
-int F0050f8d0::Get() { return m_i; }
-// 0x0050f8e0
+int F0050f8d0::Get() { return m_i; }// 0x0050f8e0
 class F0050f8e0 {
 public:
     int Get();
     char m_pad[0x364];
     int m_i;
 };
-int F0050f8e0::Get() { return m_i; }
-// 0x0050f950
+int F0050f8e0::Get() { return m_i; }// 0x0050f950
 class F0050f950 {
 public:
     int Get();
     char m_pad[0x560];
     int m_i;
 };
-int F0050f950::Get() { return m_i; }
-// 0x0050f9e0
+int F0050f950::Get() { return m_i; }// 0x0050f9e0
 class F0050f9e0 {
 public:
     int Get();
     char m_pad[0x660];
     int m_i;
 };
-int F0050f9e0::Get() { return m_i; }
-// 0x0050f9f0
+int F0050f9e0::Get() { return m_i; }// 0x0050f9f0
 class F0050f9f0 {
 public:
     int Get();
     char m_pad[0x670];
     int m_i;
 };
-int F0050f9f0::Get() { return m_i; }
-// 0x0050fb50
+int F0050f9f0::Get() { return m_i; }// 0x0050fb50
 class F0050fb50 {
 public:
     int Get();
     char m_pad[0x298];
     int m_i;
 };
-int F0050fb50::Get() { return m_i; }
-// 0x0050fc10
+int F0050fb50::Get() { return m_i; }// 0x0050fc10
 class F0050fc10 {
 public:
     char* Get();
     char m_ac[0xb1]; // the object extends at least this far
 };
-char* F0050fc10::Get() { return m_ac + 0xb0; }
-// 0x0050fc20
+char* F0050fc10::Get() { return m_ac + 0xb0; }// 0x0050fc20
 class F0050fc20 {
 public:
     char* Get();
     char m_ac[0xa1]; // the object extends at least this far
 };
-char* F0050fc20::Get() { return m_ac + 0xa0; }
-// 0x00521b50
+char* F0050fc20::Get() { return m_ac + 0xa0; }// 0x00521b50
 class F00521b50 {
 public:
     char* Get();
     char m_ac[0x95]; // the object extends at least this far
 };
-char* F00521b50::Get() { return m_ac + 0x94; }
-// 0x00521b60
+char* F00521b50::Get() { return m_ac + 0x94; }// 0x00521b60
 class F00521b60 {
 public:
     char* Get();
     char m_ac[0x81]; // the object extends at least this far
 };
-char* F00521b60::Get() { return m_ac + 0x80; }
-// 0x005264b0
+char* F00521b60::Get() { return m_ac + 0x80; }// 0x005264b0
 class F005264b0 {
 public:
     int Get();
     char m_pad[0x244];
     int m_i;
 };
-int F005264b0::Get() { return m_i; }
-// 0x0056b7f0
+int F005264b0::Get() { return m_i; }// 0x0056b7f0
 class F0056b7f0 {
 public:
     int Get();
     char m_pad[0x678];
     int m_i;
 };
-int F0056b7f0::Get() { return m_i; }
-// 0x0056b820
+int F0056b7f0::Get() { return m_i; }// 0x0056b820
 class F0056b820 {
 public:
     int Get();
     char m_pad[0x5c4];
     int m_i;
 };
-int F0056b820::Get() { return m_i; }
-// 0x0056b8a0
+int F0056b820::Get() { return m_i; }// 0x0056b8a0
 class F0056b8a0 {
 public:
     float Get();
     char m_pad[0x5c8];
     float m_f;
 };
-float F0056b8a0::Get() { return m_f; }
-// 0x00405b00
+float F0056b8a0::Get() { return m_f; }// 0x00405b00
 class F00405b00 {
 public:
     int Get();
 };
-int F00405b00::Get() { return 7; }
-// 0x00405b50
+int F00405b00::Get() { return 7; }// 0x00405b50
 class F00405b50 {
 public:
     int Get();
 };
-int F00405b50::Get() { return 5; }
-// 0x00419620
+int F00405b50::Get() { return 5; }// 0x00419620
 class F00419620 {
 public:
     int Get();
 };
-int F00419620::Get() { return 1; }
-// 0x00419640
+int F00419620::Get() { return 1; }// 0x00419640
 class F00419640 {
 public:
     int Get();
 };
-int F00419640::Get() { return 6; }
-// 0x00433bc0
+int F00419640::Get() { return 6; }// 0x00433bc0
 class F00433bc0 {
 public:
     int Get();
 };
-int F00433bc0::Get() { return 8; }
-// 0x00439510
+int F00433bc0::Get() { return 8; }// 0x00439510
 class F00439510 {
 public:
     int Get();
 };
-int F00439510::Get() { return 3; }
-// 0x0047d630
+int F00439510::Get() { return 3; }// 0x0047d630
 class F0047d630 {
 public:
     int Get();
 };
-int F0047d630::Get() { return 8254456; }
-// 0x0049e83a
+int F0047d630::Get() { return 8254456; }// 0x0049e83a
 class F0049e83a {
 public:
     int Get();
 };
-int F0049e83a::Get() { return 1; }
-// 0x004b8907
+int F0049e83a::Get() { return 1; }// 0x004b8907
 class F004b8907 {
 public:
     int Get();
 };
-int F004b8907::Get() { return 1; }
-// 0x004d3b60
+int F004b8907::Get() { return 1; }// 0x004d3b60
 class F004d3b60 {
 public:
     int Get();
 };
-int F004d3b60::Get() { return 2; }
-// 0x004d97dc
+int F004d3b60::Get() { return 2; }// 0x004d97dc
 class F004d97dc {
 public:
     int Get();
 };
-int F004d97dc::Get() { return 1; }
-// 0x004dc35a
+int F004d97dc::Get() { return 1; }// 0x004dc35a
 class F004dc35a {
 public:
     int Get();
 };
-int F004dc35a::Get() { return 1; }
-// 0x004f17b0
+int F004dc35a::Get() { return 1; }// 0x004f17b0
 class F004f17b0 {
 public:
     int Get();
 };
-int F004f17b0::Get() { return 8247212; }
-// 0x0051f0b0
+int F004f17b0::Get() { return 8247212; }// 0x0051f0b0
 class F0051f0b0 {
 public:
     int Get();
 };
-int F0051f0b0::Get() { return 8253572; }
-// 0x0051f130
+int F0051f0b0::Get() { return 8253572; }// 0x0051f130
 class F0051f130 {
 public:
     int Get();
 };
-int F0051f130::Get() { return 8255928; }
-// 0x0051f160
+int F0051f130::Get() { return 8255928; }// 0x0051f160
 class F0051f160 {
 public:
     int Get();
 };
-int F0051f160::Get() { return 8253600; }
-// 0x00520370
+int F0051f160::Get() { return 8253600; }// 0x00520370
 class F00520370 {
 public:
     int Get();
 };
-int F00520370::Get() { return 1; }
-// 0x00520543
+int F00520370::Get() { return 1; }// 0x00520543
 class F00520543 {
 public:
     int Get();
 };
-int F00520543::Get() { return 1; }
-// 0x00520688
+int F00520543::Get() { return 1; }// 0x00520688
 class F00520688 {
 public:
     int Get();
 };
-int F00520688::Get() { return 1; }
-// 0x00520839
+int F00520688::Get() { return 1; }// 0x00520839
 class F00520839 {
 public:
     int Get();
 };
-int F00520839::Get() { return 1; }
-// 0x005209e5
+int F00520839::Get() { return 1; }// 0x005209e5
 class F005209e5 {
 public:
     int Get();
 };
-int F005209e5::Get() { return 1; }
-// 0x00520b25
+int F005209e5::Get() { return 1; }// 0x00520b25
 class F00520b25 {
 public:
     int Get();
 };
-int F00520b25::Get() { return 1; }
-// 0x00520c6a
+int F00520b25::Get() { return 1; }// 0x00520c6a
 class F00520c6a {
 public:
     int Get();
 };
-int F00520c6a::Get() { return 1; }
-// 0x00520e3b
+int F00520c6a::Get() { return 1; }// 0x00520e3b
 class F00520e3b {
 public:
     int Get();
 };
-int F00520e3b::Get() { return 1; }
-// 0x00520fa6
+int F00520e3b::Get() { return 1; }// 0x00520fa6
 class F00520fa6 {
 public:
     int Get();
 };
-int F00520fa6::Get() { return 1; }
-// 0x0052100f
+int F00520fa6::Get() { return 1; }// 0x0052100f
 class F0052100f {
 public:
     int Get();
 };
-int F0052100f::Get() { return 1; }
-// 0x00521073
+int F0052100f::Get() { return 1; }// 0x00521073
 class F00521073 {
 public:
     int Get();
 };
-int F00521073::Get() { return 1; }
-// 0x00521242
+int F00521073::Get() { return 1; }// 0x00521242
 class F00521242 {
 public:
     int Get();
 };
-int F00521242::Get() { return 1; }
-// 0x0052137e
+int F00521242::Get() { return 1; }// 0x0052137e
 class F0052137e {
 public:
     int Get();
 };
-int F0052137e::Get() { return 1; }
-
-// 0x004f6070
+int F0052137e::Get() { return 1; }// 0x004f6070
 class F004f6070 {
 public:
     unsigned char Get();
     char m_pad[0x1d];
     unsigned char m_uc;
 };
-unsigned char F004f6070::Get() { return m_uc; }
-
-// 0x0050f450
+unsigned char F004f6070::Get() { return m_uc; }// 0x0050f450
 class F0050f450 {
 public:
     int Get();
     int m_i;
 };
-int F0050f450::Get() { return m_i + 0x8; }
-
-// 0x00467360
+int F0050f450::Get() { return m_i + 0x8; }// 0x00467360
 class F00467360 {
 public:
     int Get();
     char m_pad[0x14];
     int m_i;
 };
-int F00467360::Get() { return m_i + 0x38; }
-
-// 0x0048f5e0
+int F00467360::Get() { return m_i + 0x38; }// 0x0048f5e0
 class F0048f5e0 {
 public:
     unsigned char Get();
     char m_pad[0xb511];
     unsigned char m_uc;
 };
-unsigned char F0048f5e0::Get() { return m_uc; }
-
-// 0x004ae530
+unsigned char F0048f5e0::Get() { return m_uc; }// 0x004ae530
 class F004ae530 {
 public:
     int Get();
     char m_pad[0x58];
     unsigned short m_us;
 };
-int F004ae530::Get() { return m_us; }
-
-// 0x004d82a0
+int F004ae530::Get() { return m_us; }// 0x004d82a0
 class F004d82a0 {
 public:
     int Get();
     char m_pad[0x34];
     int m_i;
 };
-int F004d82a0::Get() { return m_i & 0x1; }
-
-// 0x004dada0
+int F004d82a0::Get() { return m_i & 0x1; }// 0x004dada0
 class F004dada0 {
 public:
     int Get();
     char m_pad[0x7c];
     unsigned short m_us;
 };
-int F004dada0::Get() { return m_us; }
-
-// 0x004f3060
+int F004dada0::Get() { return m_us; }// 0x004f3060
 class F004f3060 {
 public:
     int Get();
     char m_pad[0x5e];
     unsigned short m_us;
 };
-int F004f3060::Get() { return m_us; }
-
-// 0x004f3070
+int F004f3060::Get() { return m_us; }// 0x004f3070
 class F004f3070 {
 public:
     int Get();
     char m_pad[0x68];
     unsigned short m_us;
 };
-int F004f3070::Get() { return m_us; }
-
-// 0x0050e4d0
+int F004f3070::Get() { return m_us; }// 0x0050e4d0
 class F0050e4d0 {
 public:
     unsigned char Get();
     char m_pad[0xa8];
     unsigned char m_uc;
 };
-unsigned char F0050e4d0::Get() { return m_uc; }
-
-// 0x0050f8f0
+unsigned char F0050e4d0::Get() { return m_uc; }// 0x0050f8f0
 class F0050f8f0 {
 public:
     unsigned char Get();
     char m_pad[0x344];
     unsigned char m_uc;
 };
-unsigned char F0050f8f0::Get() { return m_uc; }
-
-// 0x0050f900
+unsigned char F0050f8f0::Get() { return m_uc; }// 0x0050f900
 class F0050f900 {
 public:
     unsigned char Get();
     char m_pad[0xd6];
     unsigned char m_uc;
 };
-unsigned char F0050f900::Get() { return m_uc; }
-
-// 0x0050f940
+unsigned char F0050f900::Get() { return m_uc; }// 0x0050f940
 class F0050f940 {
 public:
     int Get();
     char m_pad[0x6c];
     int m_i;
 };
-int F0050f940::Get() { return m_i + 0x7c; }
-
-// 0x0050f970
+int F0050f940::Get() { return m_i + 0x7c; }// 0x0050f970
 class F0050f970 {
 public:
     unsigned char Get();
     char m_pad[0x565];
     unsigned char m_uc;
 };
-unsigned char F0050f970::Get() { return m_uc; }
-
-// 0x0050f990
+unsigned char F0050f970::Get() { return m_uc; }// 0x0050f990
 class F0050f990 {
 public:
     unsigned char Get();
     char m_pad[0x566];
     unsigned char m_uc;
 };
-unsigned char F0050f990::Get() { return m_uc; }
-
-// 0x0050f9b0
+unsigned char F0050f990::Get() { return m_uc; }// 0x0050f9b0
 class F0050f9b0 {
 public:
     unsigned char Get();
     char m_pad[0x567];
     unsigned char m_uc;
 };
-unsigned char F0050f9b0::Get() { return m_uc; }
-
-// 0x0050f9d0
+unsigned char F0050f9b0::Get() { return m_uc; }// 0x0050f9d0
 class F0050f9d0 {
 public:
     unsigned char Get();
     char m_pad[0x568];
     unsigned char m_uc;
 };
-unsigned char F0050f9d0::Get() { return m_uc; }
-
-// 0x0050fa00
+unsigned char F0050f9d0::Get() { return m_uc; }// 0x0050fa00
 class F0050fa00 {
 public:
     unsigned char Get();
     char m_pad[0x5b9];
     unsigned char m_uc;
 };
-unsigned char F0050fa00::Get() { return m_uc; }
-
-// 0x0050fa10
+unsigned char F0050fa00::Get() { return m_uc; }// 0x0050fa10
 class F0050fa10 {
 public:
     unsigned char Get();
     char m_pad[0x5bb];
     unsigned char m_uc;
 };
-unsigned char F0050fa10::Get() { return m_uc; }
-
-// 0x0050fa20
+unsigned char F0050fa10::Get() { return m_uc; }// 0x0050fa20
 class F0050fa20 {
 public:
     unsigned char Get();
     char m_pad[0x5c0];
     unsigned char m_uc;
 };
-unsigned char F0050fa20::Get() { return m_uc; }
-
-// 0x0050fa30
+unsigned char F0050fa20::Get() { return m_uc; }// 0x0050fa30
 class F0050fa30 {
 public:
     unsigned char Get();
     char m_pad[0x5c1];
     unsigned char m_uc;
 };
-unsigned char F0050fa30::Get() { return m_uc; }
-
-// 0x0050fa40
+unsigned char F0050fa30::Get() { return m_uc; }// 0x0050fa40
 class F0050fa40 {
 public:
     unsigned char Get();
     char m_pad[0x5b0];
     unsigned char m_uc;
 };
-unsigned char F0050fa40::Get() { return m_uc; }
-
-// 0x0050fa60
+unsigned char F0050fa40::Get() { return m_uc; }// 0x0050fa60
 class F0050fa60 {
 public:
     unsigned char Get();
     char m_pad[0x5b1];
     unsigned char m_uc;
 };
-unsigned char F0050fa60::Get() { return m_uc; }
-
-// 0x0050fa80
+unsigned char F0050fa60::Get() { return m_uc; }// 0x0050fa80
 class F0050fa80 {
 public:
     unsigned char Get();
     char m_pad[0x5b2];
     unsigned char m_uc;
 };
-unsigned char F0050fa80::Get() { return m_uc; }
-
-// 0x0050faa0
+unsigned char F0050fa80::Get() { return m_uc; }// 0x0050faa0
 class F0050faa0 {
 public:
     unsigned char Get();
     char m_pad[0x5b3];
     unsigned char m_uc;
 };
-unsigned char F0050faa0::Get() { return m_uc; }
-
-// 0x0050fac0
+unsigned char F0050faa0::Get() { return m_uc; }// 0x0050fac0
 class F0050fac0 {
 public:
     unsigned char Get();
     char m_pad[0x5b4];
     unsigned char m_uc;
 };
-unsigned char F0050fac0::Get() { return m_uc; }
-
-// 0x0050fae0
+unsigned char F0050fac0::Get() { return m_uc; }// 0x0050fae0
 class F0050fae0 {
 public:
     unsigned char Get();
     char m_pad[0x5b5];
     unsigned char m_uc;
 };
-unsigned char F0050fae0::Get() { return m_uc; }
-
-// 0x0050fb00
+unsigned char F0050fae0::Get() { return m_uc; }// 0x0050fb00
 class F0050fb00 {
 public:
     unsigned char Get();
     char m_pad[0x5b6];
     unsigned char m_uc;
 };
-unsigned char F0050fb00::Get() { return m_uc; }
-
-// 0x0050fc50
+unsigned char F0050fb00::Get() { return m_uc; }// 0x0050fc50
 class F0050fc50 {
 public:
     unsigned char Get();
     char m_pad[0xe8];
     unsigned char m_uc;
 };
-unsigned char F0050fc50::Get() { return m_uc; }
-
-// 0x0054e830
+unsigned char F0050fc50::Get() { return m_uc; }// 0x0054e830
 class F0054e830 {
 public:
     unsigned char Get();
     char m_pad[0x564];
     unsigned char m_uc;
 };
-unsigned char F0054e830::Get() { return m_uc; }
-
-// 0x0055fe60
+unsigned char F0054e830::Get() { return m_uc; }// 0x0055fe60
 class F0055fe60 {
 public:
     int Get();
     char m_pad[0x14];
     int m_i;
 };
-int F0055fe60::Get() { return m_i + 0x38; }
-
-// 0x004adfc0
+int F0055fe60::Get() { return m_i + 0x38; }// 0x004adfc0
 class F004adfc0 {
 public:
     int Get();
     char m_pad[0xb2];
     unsigned short m_us;
 };
-int F004adfc0::Get() { return m_us; }
-
-// 0x004dadc0
+int F004adfc0::Get() { return m_us; }// 0x004dadc0
 class F004dadc0 {
 public:
     int Get();
     char m_pad[0xa2];
     unsigned short m_us;
 };
-int F004dadc0::Get() { return m_us; }
+int F004dadc0::Get() { return m_us; }// 0x00445760
+class F00445760 {
+public:
+    void Set();
+    char m_pad[0x4a];
+    unsigned char m_uc;
+};
+void F00445760::Set() { m_uc = 0x1; }// 0x00445770
+class F00445770 {
+public:
+    void Set();
+    char m_pad[0x4a];
+    unsigned char m_uc;
+};
+void F00445770::Set() { m_uc = 0x0; }// 0x004dafc0
+class F004dafc0 {
+public:
+    int Get();
+    char m_pad[0x70];
+    short m_s;
+};
+int F004dafc0::Get() { return m_s; }// 0x004f1110
+class F004f1110 {
+public:
+    int Get(int, int);
+};
+int F004f1110::Get(int, int) { return 0; }// 0x004f3080
+class F004f3080 {
+public:
+    int Get();
+    char m_pad[0x5c];
+    signed char m_sc;
+};
+int F004f3080::Get() { return m_sc; }// 0x00532fe0
+class F00532fe0 {
+public:
+    void Set();
+    char m_pad[0x30];
+    unsigned char m_uc;
+};
+void F00532fe0::Set() { m_uc = 0x1; }// 0x0055a870
+class F0055a870 {
+public:
+    int Get(int);
+};
+int F0055a870::Get(int) { return 0; }// 0x00561630
+class F00561630 {
+public:
+    void Mask();
+    char m_pad[0x10];
+    unsigned int m_ui;
+};
+void F00561630::Mask() { m_ui &= 0xffffffef; }// 0x00561650
+class F00561650 {
+public:
+    void Mask();
+    char m_pad[0x10];
+    unsigned int m_ui;
+};
+void F00561650::Mask() { m_ui &= 0xffffffdf; }// 0x00654530
+class F00654530 {
+public:
+    int Get(int, int, int, int);
+};
+int F00654530::Get(int, int, int, int) { return 0; }// 0x00657c50
+class F00657c50 {
+public:
+    void Set();
+    char m_pad[0x4];
+    unsigned char m_uc;
+};
+void F00657c50::Set() { m_uc = 0x1; }// 0x0040b080
+class F0040b080 {
+public:
+    void Set();
+    int m_i;
+};
+void F0040b080::Set() { m_i = 0x0; }// 0x00446160
+class F00446160 {
+public:
+    void Set();
+    int m_i;
+};
+void F00446160::Set() { m_i = 0x746bd4; }// 0x004e2cc0
+class F004e2cc0 {
+public:
+    void Set();
+    int m_i;
+};
+void F004e2cc0::Set() { m_i = 0x74a11c; }// 0x004ee910
+class F004ee910 {
+public:
+    void Set();
+    int m_i;
+};
+void F004ee910::Set() { m_i = 0x74a2d8; }// 0x0048eb60
+class F0048eb60 {
+public:
+    void Set();
+    char m_pad[0xb50e];
+    unsigned char m_uc;
+};
+void F0048eb60::Set() { m_uc = 0x0; }// 0x004adfd0
+class F004adfd0 {
+public:
+    int Get();
+    char m_pad[0xa8];
+    signed char m_sc;
+};
+int F004adfd0::Get() { return m_sc; }// 0x0056b5c0
+class F0056b5c0 {
+public:
+    void Set();
+    char m_pad[0x5ba];
+    unsigned char m_uc;
+};
+void F0056b5c0::Set() { m_uc = 0x0; }// 0x006321c0
+class F006321c0 {
+public:
+    void Set();
+    char m_pad[0x20];
+    int m_i;
+};
+void F006321c0::Set() { m_i = 0x0; }// 0x004ee8c0
+class F004ee8c0 {
+public:
+    void Set(int iValue);
+    int m_i;
+};
+void F004ee8c0::Set(int iValue) { m_i = iValue; }// 0x004f53a0
+class F004f53a0 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0x21];
+    unsigned char m_uc;
+};
+void F004f53a0::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x004f53d0
+class F004f53d0 {
+public:
+    void Set(int iValue);
+    char m_pad[0x24];
+    int m_i;
+};
+void F004f53d0::Set(int iValue) { m_i = iValue; }// 0x004f53e0
+class F004f53e0 {
+public:
+    void Set(int iValue);
+    char m_pad[0x28];
+    int m_i;
+};
+void F004f53e0::Set(int iValue) { m_i = iValue; }// 0x004f53f0
+class F004f53f0 {
+public:
+    void Set(int iValue);
+    char m_pad[0x2c];
+    int m_i;
+};
+void F004f53f0::Set(int iValue) { m_i = iValue; }// 0x004f5400
+class F004f5400 {
+public:
+    void Set(int iValue);
+    char m_pad[0x38];
+    int m_i;
+};
+void F004f5400::Set(int iValue) { m_i = iValue; }// 0x004f5410
+class F004f5410 {
+public:
+    void Set(int iValue);
+    char m_pad[0x30];
+    int m_i;
+};
+void F004f5410::Set(int iValue) { m_i = iValue; }// 0x0050f640
+class F0050f640 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0x10];
+    unsigned char m_uc;
+};
+void F0050f640::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x0050f650
+class F0050f650 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0x11];
+    unsigned char m_uc;
+};
+void F0050f650::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x0050f8b0
+class F0050f8b0 {
+public:
+    void Set(int iValue);
+    char m_pad[0x2c];
+    int m_i;
+};
+void F0050f8b0::Set(int iValue) { m_i = iValue; }// 0x00547200
+class F00547200 {
+public:
+    F00547200* Set(void* pValue);
+    void* m_p;
+};
+F00547200* F00547200::Set(void* pValue) { m_p = pValue; return this; }// 0x00424be0
+class F00424be0 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0x88];
+    unsigned char m_uc;
+};
+void F00424be0::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x0048dcb0
+class F0048dcb0 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0xb4dc];
+    unsigned char m_uc;
+};
+void F0048dcb0::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x0049f900
+class F0049f900 {
+public:
+    void Set(int iValue);
+    char m_pad[0xd8];
+    int m_i;
+};
+void F0049f900::Set(int iValue) { m_i = iValue; }// 0x004adf80
+class F004adf80 {
+public:
+    void Set(int iValue);
+    char m_pad[0xc0];
+    int m_i;
+};
+void F004adf80::Set(int iValue) { m_i = iValue; }// 0x004adfe0
+class F004adfe0 {
+public:
+    void Set(int iValue);
+    char m_pad[0xb4];
+    int m_i;
+};
+void F004adfe0::Set(int iValue) { m_i = iValue; }// 0x004dae00
+class F004dae00 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0xa8];
+    unsigned char m_uc;
+};
+void F004dae00::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x004dae20
+class F004dae20 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0xa9];
+    unsigned char m_uc;
+};
+void F004dae20::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x0050e3e0
+class F0050e3e0 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0x298];
+    unsigned char m_uc;
+};
+void F0050e3e0::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x0050e3f0
+class F0050e3f0 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0x299];
+    unsigned char m_uc;
+};
+void F0050e3f0::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x0050e400
+class F0050e400 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0x29a];
+    unsigned char m_uc;
+};
+void F0050e400::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x0050f7e0
+class F0050f7e0 {
+public:
+    void Set(int iValue);
+    char m_pad[0x350];
+    int m_i;
+};
+void F0050f7e0::Set(int iValue) { m_i = iValue; }// 0x0050f7f0
+class F0050f7f0 {
+public:
+    void Set(int iValue);
+    char m_pad[0x354];
+    int m_i;
+};
+void F0050f7f0::Set(int iValue) { m_i = iValue; }// 0x0050f800
+class F0050f800 {
+public:
+    void Set(int iValue);
+    char m_pad[0x358];
+    int m_i;
+};
+void F0050f800::Set(int iValue) { m_i = iValue; }// 0x0050f810
+class F0050f810 {
+public:
+    void Set(int iValue);
+    char m_pad[0x35c];
+    int m_i;
+};
+void F0050f810::Set(int iValue) { m_i = iValue; }// 0x0050f960
+class F0050f960 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0x565];
+    unsigned char m_uc;
+};
+void F0050f960::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x0050f980
+class F0050f980 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0x566];
+    unsigned char m_uc;
+};
+void F0050f980::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x0050f9a0
+class F0050f9a0 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0x567];
+    unsigned char m_uc;
+};
+void F0050f9a0::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x0050f9c0
+class F0050f9c0 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0x568];
+    unsigned char m_uc;
+};
+void F0050f9c0::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x0050fa50
+class F0050fa50 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0x5b0];
+    unsigned char m_uc;
+};
+void F0050fa50::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x0050fa70
+class F0050fa70 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0x5b1];
+    unsigned char m_uc;
+};
+void F0050fa70::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x0050fa90
+class F0050fa90 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0x5b2];
+    unsigned char m_uc;
+};
+void F0050fa90::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x0050fab0
+class F0050fab0 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0x5b3];
+    unsigned char m_uc;
+};
+void F0050fab0::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x0050fad0
+class F0050fad0 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0x5b4];
+    unsigned char m_uc;
+};
+void F0050fad0::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x0050faf0
+class F0050faf0 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0x5b5];
+    unsigned char m_uc;
+};
+void F0050faf0::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x0050fb10
+class F0050fb10 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0x5b6];
+    unsigned char m_uc;
+};
+void F0050fb10::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x0050fb60
+class F0050fb60 {
+public:
+    void Set(int iValue);
+    char m_pad[0x298];
+    int m_i;
+};
+void F0050fb60::Set(int iValue) { m_i = iValue; }// 0x0050fc60
+class F0050fc60 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0xe9];
+    unsigned char m_uc;
+};
+void F0050fc60::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x00526490
+class F00526490 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0x229];
+    unsigned char m_uc;
+};
+void F00526490::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x005299e0
+class F005299e0 {
+public:
+    void Set(int iValue);
+    char m_pad[0x370];
+    int m_i;
+};
+void F005299e0::Set(int iValue) { m_i = iValue; }// 0x0052e2d0
+class F0052e2d0 {
+public:
+    void Set(int iValue);
+    char m_pad[0x39c];
+    int m_i;
+};
+void F0052e2d0::Set(int iValue) { m_i = iValue; }// 0x0054e840
+class F0054e840 {
+public:
+    void Set(unsigned char ucValue);
+    char m_pad[0x564];
+    unsigned char m_uc;
+};
+void F0054e840::Set(unsigned char ucValue) { m_uc = ucValue; }// 0x0056b810
+class F0056b810 {
+public:
+    void Set(int iValue);
+    char m_pad[0x5c4];
+    int m_i;
+};
+void F0056b810::Set(int iValue) { m_i = iValue; }// 0x00576250
+class F00576250 {
+public:
+    void Set(int iValue);
+    char m_pad[0xac];
+    int m_i;
+};
+void F00576250::Set(int iValue) { m_i = iValue; }// 0x00576260
+class F00576260 {
+public:
+    void Set(int iValue);
+    char m_pad[0xb0];
+    int m_i;
+};
+void F00576260::Set(int iValue) { m_i = iValue; }// 0x006521a0
+class F006521a0 {
+public:
+    void Set(int iValue);
+    char m_pad[0x260];
+    int m_i;
+};
+void F006521a0::Set(int iValue) { m_i = iValue; }// 0x006521b0
+class F006521b0 {
+public:
+    void Set(int iValue);
+    char m_pad[0x250];
+    int m_i;
+};
+void F006521b0::Set(int iValue) { m_i = iValue; }// 0x006521c0
+class F006521c0 {
+public:
+    void Set(int iValue);
+    char m_pad[0x24c];
+    int m_i;
+};
+void F006521c0::Set(int iValue) { m_i = iValue; }
+// 0x00405b40
+extern "C" void FUN_006e9f80();
+class F00405b40 {
+public:
+    void Forward();
+};
+void F00405b40::Forward() { FUN_006e9f80(); }
+// 0x00494360
+extern "C" void FUN_004756c0();
+class F00494360 {
+public:
+    void Forward();
+};
+void F00494360::Forward() { FUN_004756c0(); }
+// 0x005679b0
+extern "C" void FUN_0052b9d0();
+class F005679b0 {
+public:
+    void Forward();
+};
+void F005679b0::Forward() { FUN_0052b9d0(); }
+// 0x005e8850
+extern "C" void FUN_005e8860();
+class F005e8850 {
+public:
+    void Forward();
+};
+void F005e8850::Forward() { FUN_005e8860(); }
+// 0x00638db0
+extern "C" void FUN_00638dc0();
+class F00638db0 {
+public:
+    void Forward();
+};
+void F00638db0::Forward() { FUN_00638dc0(); }
+// 0x0063b1b0
+extern "C" void FUN_0063b1c0();
+class F0063b1b0 {
+public:
+    void Forward();
+};
+void F0063b1b0::Forward() { FUN_0063b1c0(); }
+// 0x0063e4b0
+extern "C" void FUN_0063e4c0();
+class F0063e4b0 {
+public:
+    void Forward();
+};
+void F0063e4b0::Forward() { FUN_0063e4c0(); }
+// 0x00640680
+extern "C" void FUN_00640690();
+class F00640680 {
+public:
+    void Forward();
+};
+void F00640680::Forward() { FUN_00640690(); }
+// 0x006424d0
+extern "C" void FUN_006424e0();
+class F006424d0 {
+public:
+    void Forward();
+};
+void F006424d0::Forward() { FUN_006424e0(); }
+// 0x00643020
+extern "C" void FUN_00643030();
+class F00643020 {
+public:
+    void Forward();
+};
+void F00643020::Forward() { FUN_00643030(); }
+// 0x00645900
+extern "C" void FUN_00645910();
+class F00645900 {
+public:
+    void Forward();
+};
+void F00645900::Forward() { FUN_00645910(); }
+// 0x00648490
+extern "C" void FUN_006484a0();
+class F00648490 {
+public:
+    void Forward();
+};
+void F00648490::Forward() { FUN_006484a0(); }
+// 0x006484d0
+extern "C" void FUN_006484e0();
+class F006484d0 {
+public:
+    void Forward();
+};
+void F006484d0::Forward() { FUN_006484e0(); }
+// 0x00648510
+extern "C" void FUN_00648520();
+class F00648510 {
+public:
+    void Forward();
+};
+void F00648510::Forward() { FUN_00648520(); }
+// 0x0064a810
+extern "C" void FUN_0064a820();
+class F0064a810 {
+public:
+    void Forward();
+};
+void F0064a810::Forward() { FUN_0064a820(); }
+// 0x0064bb70
+extern "C" void FUN_0064bb80();
+class F0064bb70 {
+public:
+    void Forward();
+};
+void F0064bb70::Forward() { FUN_0064bb80(); }
+// 0x0067142c
+extern "C" void FUN_006713a7();
+class F0067142c {
+public:
+    void Forward();
+};
+void F0067142c::Forward() { FUN_006713a7(); }
+// 0x00671844
+extern "C" void FUN_00671416();
+class F00671844 {
+public:
+    void Forward();
+};
+void F00671844::Forward() { FUN_00671416(); }
+// 0x0067666a
+extern "C" void FUN_00671ba4();
+class F0067666a {
+public:
+    void Forward();
+};
+void F0067666a::Forward() { FUN_00671ba4(); }
+// 0x0067669f
+extern "C" void FUN_00671eb1();
+class F0067669f {
+public:
+    void Forward();
+};
+void F0067669f::Forward() { FUN_00671eb1(); }
+// 0x00676f15
+extern "C" void FUN_00676708();
+class F00676f15 {
+public:
+    void Forward();
+};
+void F00676f15::Forward() { FUN_00676708(); }
+// 0x00677362
+extern "C" void FUN_0067ebf5();
+class F00677362 {
+public:
+    void Forward();
+};
+void F00677362::Forward() { FUN_0067ebf5(); }
+
+// 0x00563990
+extern "C" void FUN_0056f1d0();
+class I00563990 {
+public:
+    void Forward();
+};  // resolved via symbols.json
+class F00563990 {
+public:
+    void Forward();
+    char m_pad[0x24];
+    I00563990* m_p;
+};
+void F00563990::Forward() { m_p->Forward(); }
+
+// 0x00563cd0
+extern "C" void FUN_0056ebd0();
+class I00563cd0 {
+public:
+    void Forward();
+};  // resolved via symbols.json
+class F00563cd0 {
+public:
+    void Forward();
+    char m_pad[0x24];
+    I00563cd0* m_p;
+};
+void F00563cd0::Forward() { m_p->Forward(); }
+
+// 0x00563ce0
+extern "C" void FUN_0056f730();
+class I00563ce0 {
+public:
+    void Forward();
+};  // resolved via symbols.json
+class F00563ce0 {
+public:
+    void Forward();
+    char m_pad[0x24];
+    I00563ce0* m_p;
+};
+void F00563ce0::Forward() { m_p->Forward(); }
+
+// 0x00563cf0
+extern "C" void FUN_00570ea0();
+class I00563cf0 {
+public:
+    void Forward();
+};  // resolved via symbols.json
+class F00563cf0 {
+public:
+    void Forward();
+    char m_pad[0x24];
+    I00563cf0* m_p;
+};
+void F00563cf0::Forward() { m_p->Forward(); }
+
+// 0x00660980
+extern "C" void FUN_006534a0();
+class I00660980 {
+public:
+    void Forward();
+};  // resolved via symbols.json
+class F00660980 {
+public:
+    void Forward();
+    char m_pad[0xc];
+    I00660980* m_p;
+};
+void F00660980::Forward() { m_p->Forward(); }
+
+// 0x00660990
+extern "C" void FUN_006534a0();
+class I00660990 {
+public:
+    void Forward();
+};  // resolved via symbols.json
+class F00660990 {
+public:
+    void Forward();
+    char m_pad[0x8];
+    I00660990* m_p;
+};
+void F00660990::Forward() { m_p->Forward(); }
+
+// 0x004b5dc0
+extern "C" void FUN_004ee8b0();
+class I004b5dc0 {
+public:
+    void Forward();
+};  // resolved via symbols.json
+class F004b5dc0 {
+public:
+    void Forward();
+    char m_pad[0x4e0];
+    I004b5dc0* m_p;
+};
+void F004b5dc0::Forward() { m_p->Forward(); }
+
+// 0x004ba940
+extern "C" void FUN_004ee8b0();
+class I004ba940 {
+public:
+    void Forward();
+};  // resolved via symbols.json
+class F004ba940 {
+public:
+    void Forward();
+    char m_pad[0xb264];
+    I004ba940* m_p;
+};
+void F004ba940::Forward() { m_p->Forward(); }
