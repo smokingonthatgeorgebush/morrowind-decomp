@@ -1065,6 +1065,10 @@
           "name": "?GetAddress30@FoldedVirtuals@@QAEPADXZ"
         },
         {
+          "address": "0x00424bf0",
+          "name": "?SetByte55@FoldedVirtuals@@QAEXE@Z"
+        },
+        {
           "address": "0x00432d80",
           "name": "?GetEmptyString@FoldedVirtuals@@QAEPBDXZ"
         },
@@ -1081,8 +1085,16 @@
           "name": "?GetAddress1C@FoldedVirtuals@@QAEPADXZ"
         },
         {
+          "address": "0x0046fd70",
+          "name": "?SetValue1C@FoldedVirtuals@@QAEXH@Z"
+        },
+        {
           "address": "0x00482120",
           "name": "?IsKeysEqual@FoldedVirtuals@@QAE_NHH@Z"
+        },
+        {
+          "address": "0x00496f80",
+          "name": "?GetBits34@FoldedVirtuals@@QAEHXZ"
         },
         {
           "address": "0x004979d0",
@@ -1097,12 +1109,24 @@
           "name": "?GetValueA8@FoldedVirtuals@@QAEHXZ"
         },
         {
+          "address": "0x004a7760",
+          "name": "?GetDCPlus4@FoldedVirtuals@@QAEPADXZ"
+        },
+        {
           "address": "0x004adf10",
           "name": "?GetPointer84@FoldedVirtuals@@QAEPAXXZ"
         },
         {
           "address": "0x004adf30",
           "name": "?GetApparatusTypeName@FoldedVirtuals@@QAEPBDXZ"
+        },
+        {
+          "address": "0x004adfa0",
+          "name": "?SetValue68@FoldedVirtuals@@QAEXH@Z"
+        },
+        {
+          "address": "0x004adfb0",
+          "name": "?GetShortB0@FoldedVirtuals@@QAEHXZ"
         },
         {
           "address": "0x004ae080",

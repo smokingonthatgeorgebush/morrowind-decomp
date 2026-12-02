@@ -52,6 +52,12 @@ public:
     unsigned int KeyToHashIndex(unsigned int uiKey);     // 0x0051a440 (NiTMap)
     bool IsKeysEqual(int iKey1, int iKey2);              // 0x00482120 (NiTMap)
     void ForwardToSlot61(int iArgument);    // 0x004ef830
+    void SetByte55(unsigned char ucValue);  // 0x00424bf0
+    void SetValue1C(int iValue);            // 0x0046fd70
+    int GetBits34();                        // 0x00496f80
+    void SetValue68(int iValue);            // 0x004adfa0
+    int GetShortB0();                       // 0x004adfb0
+    char* GetDCPlus4();                     // 0x004a7760
 
     int m_iObjectType;        // +0x04
     unsigned int m_uiFlags;   // +0x08: also an NiTMap's hash size
@@ -59,17 +65,25 @@ public:
     void* m_p10;              // +0x10
     unsigned short m_usFlags14; // +0x14 (NiAVObject flags)
     char m_pad16[0x1C - 0x16];
-    char m_ac1C[0x2C - 0x1C]; // +0x1C
+    union { char m_ac1C[0x2C - 0x1C]; int m_i1C; }; // +0x1C
     const char* m_pc2C;       // +0x2C
-    char m_ac30[0x44 - 0x30]; // +0x30
-    char m_ac44[0x64 - 0x44]; // +0x44
-    char m_ac64[0x84 - 0x64]; // +0x64
+    char m_ac30[0x34 - 0x30]; // +0x30
+    int m_i34;                // +0x34
+    char m_pad38[0x44 - 0x38];
+    char m_ac44[0x55 - 0x44]; // +0x44
+    unsigned char m_uc55;     // +0x55
+    char m_pad56[0x64 - 0x56];
+    char m_ac64[0x68 - 0x64]; // +0x64
+    int m_i68;                // +0x68
+    char m_pad6C[0x84 - 0x6C];
     void* m_p84;              // +0x84
     char m_ac88[0xA8 - 0x88]; // +0x88
     int m_iA8;                // +0xA8
     char m_padAC[0xB0 - 0xAC];
-    float m_fB0;              // +0xB0
+    union { float m_fB0; unsigned short m_usB0; }; // +0xB0
     int m_iB4;                // +0xB4
+    char m_padB8[0xDC - 0xB8];
+    char* m_pDC;              // +0xDC
 };
 
 int FoldedVirtuals::ReturnZero() { return 0; }
@@ -106,6 +120,12 @@ float FoldedVirtuals::ReturnZeroFloat() { return 0.0f; }
 FoldedVirtuals* FoldedVirtuals::ReturnThis() { return this; }
 char* FoldedVirtuals::GetAddress1C() { return m_ac1C; }
 char* FoldedVirtuals::GetAddress30() { return m_ac30; }
+void FoldedVirtuals::SetByte55(unsigned char ucValue) { m_uc55 = ucValue; }
+void FoldedVirtuals::SetValue1C(int iValue) { m_i1C = iValue; }
+int FoldedVirtuals::GetBits34() { return (m_i34 >> 10) & 7; }
+void FoldedVirtuals::SetValue68(int iValue) { m_i68 = iValue; }
+int FoldedVirtuals::GetShortB0() { return m_usB0; }
+char* FoldedVirtuals::GetDCPlus4() { return m_pDC + 4; }
 
 void FoldedVirtuals::SetAppCulled(bool bCulled) {
     if (bCulled) m_usFlags14 |= 1;
