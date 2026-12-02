@@ -3558,8 +3558,7 @@ extern "C" int g_g007d1c70;
 void __cdecl Init0058bff0() { g_g007d1c70 = FUN_0070c940(); }// 0x0058c150
 extern "C" int FUN_0070cf40();
 extern "C" int g_g007d1c6c;
-void __cdecl Init0058c150() { g_g007d1c6c = FUN_0070cf40(); }
-// 0x00421e90
+void __cdecl Init0058c150() { g_g007d1c6c = FUN_0070cf40(); }// 0x00421e90
 class F00421e90 {
 public:
     int Size();
@@ -3568,8 +3567,7 @@ public:
     char m_pad8[0x4];
     int m_iEnd;
 };
-int F00421e90::Size() { if (!m_iBegin) return 0; return (m_iEnd - m_iBegin) >> 2; }
-// 0x00661120
+int F00421e90::Size() { if (!m_iBegin) return 0; return (m_iEnd - m_iBegin) >> 2; }// 0x00661120
 class F00661120 {
 public:
     int Size();
@@ -3578,6 +3576,3 @@ public:
     int m_iEnd;
 };
 int F00661120::Size() { if (!m_iBegin) return 0; return (m_iEnd - m_iBegin) >> 2; }
-// 0x004092b0
-extern "C" void __stdcall FUN_004096b0(int, int, int);
-void __stdcall Fwd004092b0(int iA, int iB) { FUN_004096b0(0, iA, iB); }
