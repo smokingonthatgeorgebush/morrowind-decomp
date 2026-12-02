@@ -99208,6 +99208,44 @@
           "name": "?Forward@F00677362@@QAEXXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/small_routines.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00421ed0",
+          "name": "?CopyIntsGuarded@@YGPAHPAH00@Z"
+        },
+        {
+          "address": "0x0051a670",
+          "name": "?CopyInts@@YAPAHPAH00@Z"
+        },
+        {
+          "address": "0x0058c0e0",
+          "name": "?CopyPairsGuarded@@YGPAUPair@@PAU1@00@Z"
+        },
+        {
+          "address": "0x0058c4a0",
+          "name": "?CopyTriples@@YAPAUTriple@@PAU1@00@Z"
+        },
+        {
+          "address": "0x00653d90",
+          "name": "?CopyTriplesGuarded@@YGPAUTriple@@PAU1@00@Z"
+        },
+        {
+          "address": "0x0065afa0",
+          "name": "?CopyQuadsGuarded@@YGPAUQuad@@PAU1@00@Z"
+        },
+        {
+          "address": "0x0065b030",
+          "name": "?CopyQuads@@YAPAUQuad@@PAU1@00@Z"
+        },
+        {
+          "address": "0x0065b070",
+          "name": "?CopyPairs@@YAPAUPair@@PAU1@00@Z"
+        }
+      ]
     }
   ]
 }
