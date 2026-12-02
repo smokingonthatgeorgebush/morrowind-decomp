@@ -1,0 +1,26 @@
+name: pr-guard
+
+# Warns when a pull request touches shared state (include/ headers,
+# build/units.json, build/symbols.json) and cross-checks open claim
+# issues for overlap.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check shared files and claims
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: python3 .github/pr_guard.py

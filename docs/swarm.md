@@ -94,8 +94,13 @@ worker's merged functions appear there automatically.
 | `tools/diff_function.py` | original assembly of one function |
 | `tools/build_and_match.py` | compile one unit or everything, compare byte-for-byte |
 | `tools/find_matches.py --apply` | find and register every match in a file |
+| `tools/check_claims.py` | claim conflicts and shared-header warnings before editing |
 | `tools/validate_recipe.py` | the CI checks, runnable without the game |
 | `tools/rederive_units.py --apply` | repair unit lists after header changes |
+
+The `pr-guard` workflow warns on pull requests that touch shared state
+(`include/` headers, `build/units.json`, `build/symbols.json`) and lists
+open claims that overlap the PR's files.
 
 Everything except the compiler and the game is in this repository, so a
 worker needs nothing else to start.

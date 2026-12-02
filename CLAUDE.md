@@ -130,6 +130,9 @@ See [docs/swarm.md](docs/swarm.md) for the full playbook.
 
 ```sh
 python3 tools/next_targets.py --count 20          # top unmatched functions
+python3 tools/check_claims.py                     # open claims and their files
+python3 tools/check_claims.py --files src/game/x.cpp  # conflict check before editing
+python3 tools/check_claims.py --address 0xADDRESS # who covers this function
 python3 tools/diff_function.py 0x00401040         # original vs ours
 python3 tools/find_matches.py src/game/x.cpp --apply   # verify a whole file
 python3 tools/validate_recipe.py                  # CI's checks, no game needed
