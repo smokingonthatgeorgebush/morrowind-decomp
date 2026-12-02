@@ -7,6 +7,14 @@
 #include <game/tes3_file.h>
 #include <ni/NiNode.h>
 
+void BaseObject::SetSourceMod(TES3File* pFile) {
+    m_pSourceMod = pFile;
+}
+
+void Object::SetOwningCollection(ReferenceList* pList) {
+    m_pOwningCollection = pList;
+}
+
 void BaseObject::SetSharedStrings(bool bShared) {
     if (bShared) m_uiObjectFlags |= 8;
     else m_uiObjectFlags &= ~8;

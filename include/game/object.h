@@ -130,6 +130,7 @@ public:
 
     ObjectTypeTag m_kObjectType;     // +0x04
     unsigned int m_uiObjectFlags;    // +0x08: bit 1 modified, bit 3 shared strings, bit 5 deleted
+    void SetSourceMod(TES3File* pFile); // 0x004eee50
     TES3File* m_pSourceMod;          // +0x0C
 };
 MW_ASSERT_OFFSET(BaseObject, m_kObjectType, 0x04);

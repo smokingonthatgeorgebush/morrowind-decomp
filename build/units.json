@@ -1161,6 +1161,18 @@
           "name": "?GetValueB4@FoldedVirtuals@@QAEHXZ"
         },
         {
+          "address": "0x004dadd0",
+          "name": "?GetWordA4@FoldedVirtuals@@QAEHXZ"
+        },
+        {
+          "address": "0x004dade0",
+          "name": "?GetWordA6@FoldedVirtuals@@QAEHXZ"
+        },
+        {
+          "address": "0x004db9c0",
+          "name": "?SetByte18@FoldedSetters@@QAEXE@Z"
+        },
+        {
           "address": "0x004ee920",
           "name": "?ReturnFalseIgnoringArgument@FoldedVirtuals@@QAE_NH@Z"
         },
@@ -1187,6 +1199,46 @@
         {
           "address": "0x004f1c50",
           "name": "?IgnoreArgument@FoldedVirtuals@@QAEXH@Z"
+        },
+        {
+          "address": "0x004f3090",
+          "name": "?SetValue74@FoldedSetters@@QAEXH@Z"
+        },
+        {
+          "address": "0x004f5300",
+          "name": "?SetValue08@FoldedSetters@@QAEXH@Z"
+        },
+        {
+          "address": "0x004f5310",
+          "name": "?SetValue10@FoldedSetters@@QAEXH@Z"
+        },
+        {
+          "address": "0x004f5330",
+          "name": "?SetByte22@FoldedSetters@@QAEXE@Z"
+        },
+        {
+          "address": "0x004f5340",
+          "name": "?SetByte1C@FoldedSetters@@QAEXE@Z"
+        },
+        {
+          "address": "0x004f5350",
+          "name": "?SetByte20@FoldedSetters@@QAEXE@Z"
+        },
+        {
+          "address": "0x004f5360",
+          "name": "?SetByte1D@FoldedSetters@@QAEXE@Z"
+        },
+        {
+          "address": "0x004f5370",
+          "name": "?SetByte1E@FoldedSetters@@QAEXE@Z"
+        },
+        {
+          "address": "0x004f5380",
+          "name": "?SetValue34@FoldedSetters@@QAEXH@Z"
+        },
+        {
+          "address": "0x004f5390",
+          "name": "?SetByte1F@FoldedSetters@@QAEXE@Z"
         },
         {
           "address": "0x005199a0",
@@ -2382,8 +2434,16 @@
           "name": "?GetSourceMod@BaseObject@@QAEPAVTES3File@@XZ"
         },
         {
+          "address": "0x004eee50",
+          "name": "?SetSourceMod@BaseObject@@QAEXPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004eee60",
           "name": "?WriteFileHeader@BaseObject@@QAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004f0fc0",
+          "name": "?SetOwningCollection@Object@@QAEXPAVReferenceList@@@Z"
         },
         {
           "address": "0x004f1380",

@@ -57,6 +57,8 @@ public:
     int GetBits34();                        // 0x00496f80
     void SetValue68(int iValue);            // 0x004adfa0
     int GetShortB0();                       // 0x004adfb0
+    int GetWordA4();                        // 0x004dadd0
+    int GetWordA6();                        // 0x004dade0
     char* GetDCPlus4();                     // 0x004a7760
 
     int m_iObjectType;        // +0x04
@@ -77,7 +79,9 @@ public:
     int m_i68;                // +0x68
     char m_pad6C[0x84 - 0x6C];
     void* m_p84;              // +0x84
-    char m_ac88[0xA8 - 0x88]; // +0x88
+    char m_ac88[0xA4 - 0x88]; // +0x88
+    unsigned short m_usA4;    // +0xA4
+    unsigned short m_usA6;    // +0xA6
     int m_iA8;                // +0xA8
     char m_padAC[0xB0 - 0xAC];
     union { float m_fB0; unsigned short m_usB0; }; // +0xB0
@@ -125,6 +129,8 @@ void FoldedVirtuals::SetValue1C(int iValue) { m_i1C = iValue; }
 int FoldedVirtuals::GetBits34() { return (m_i34 >> 10) & 7; }
 void FoldedVirtuals::SetValue68(int iValue) { m_i68 = iValue; }
 int FoldedVirtuals::GetShortB0() { return m_usB0; }
+int FoldedVirtuals::GetWordA4() { return m_usA4; }
+int FoldedVirtuals::GetWordA6() { return m_usA6; }
 char* FoldedVirtuals::GetDCPlus4() { return m_pDC + 4; }
 
 void FoldedVirtuals::SetAppCulled(bool bCulled) {
@@ -145,3 +151,51 @@ void FoldedVirtuals::IgnoreThreeArguments(int, int, int) {}
 unsigned int FoldedVirtuals::KeyToHashIndex(unsigned int uiKey) { return uiKey % m_uiFlags; }
 bool FoldedVirtuals::IsKeysEqual(int iKey1, int iKey2) { return iKey1 == iKey2; }
 void FoldedVirtuals::ForwardToSlot61(int iArgument) { Slot61(iArgument, 0); }
+
+// Single-field setters folded from classes we cannot identify yet. Each
+// stores one argument at a fixed offset and returns.
+class FoldedSetters {
+public:
+    void SetByte18(unsigned char ucValue);  // 0x004db9c0
+    void SetValue74(int iValue);            // 0x004f3090
+    void SetValue08(int iValue);            // 0x004f5300
+    void SetValue10(int iValue);            // 0x004f5310
+    void SetByte22(unsigned char ucValue);  // 0x004f5330
+    void SetByte1C(unsigned char ucValue);  // 0x004f5340
+    void SetByte20(unsigned char ucValue);  // 0x004f5350
+    void SetByte1D(unsigned char ucValue);  // 0x004f5360
+    void SetByte1E(unsigned char ucValue);  // 0x004f5370
+    void SetValue34(int iValue);            // 0x004f5380
+    void SetByte1F(unsigned char ucValue);  // 0x004f5390
+
+    char m_pad00[0x08];
+    int m_i08;                 // +0x08
+    char m_pad0C[0x10 - 0x0C];
+    int m_i10;                 // +0x10
+    char m_pad14[0x18 - 0x14];
+    unsigned char m_uc18;      // +0x18
+    char m_pad19[0x1C - 0x19];
+    unsigned char m_uc1C;      // +0x1C
+    unsigned char m_uc1D;      // +0x1D
+    unsigned char m_uc1E;      // +0x1E
+    unsigned char m_uc1F;      // +0x1F
+    unsigned char m_uc20;      // +0x20
+    char m_pad21;
+    unsigned char m_uc22;      // +0x22
+    char m_pad23[0x34 - 0x23];
+    int m_i34;                 // +0x34
+    char m_pad38[0x74 - 0x38];
+    int m_i74;                 // +0x74
+};
+
+void FoldedSetters::SetByte18(unsigned char ucValue) { m_uc18 = ucValue; }
+void FoldedSetters::SetValue74(int iValue) { m_i74 = iValue; }
+void FoldedSetters::SetValue08(int iValue) { m_i08 = iValue; }
+void FoldedSetters::SetValue10(int iValue) { m_i10 = iValue; }
+void FoldedSetters::SetByte22(unsigned char ucValue) { m_uc22 = ucValue; }
+void FoldedSetters::SetByte1C(unsigned char ucValue) { m_uc1C = ucValue; }
+void FoldedSetters::SetByte20(unsigned char ucValue) { m_uc20 = ucValue; }
+void FoldedSetters::SetByte1D(unsigned char ucValue) { m_uc1D = ucValue; }
+void FoldedSetters::SetByte1E(unsigned char ucValue) { m_uc1E = ucValue; }
+void FoldedSetters::SetValue34(int iValue) { m_i34 = iValue; }
+void FoldedSetters::SetByte1F(unsigned char ucValue) { m_uc1F = ucValue; }
