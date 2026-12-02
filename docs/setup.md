@@ -55,3 +55,28 @@ python3 tools/diff_function.py 0x004e5770    # prints assembly
 python3 -m unittest discover -s tests        # OK
 python3 tools/get_vc6.py <media> ~/vc6       # once you have VC6: prints the compiler version
 ```
+
+## Publish a verified build
+
+CI cannot look at the original executable, so the only honest way to publish
+match numbers is for someone with the game to run the full build against it:
+
+```sh
+python3 tools/build_and_match.py            # compile everything, compare, exit 0 if all match
+python3 tools/publish_results.py            # the above + push results to the `verified` branch
+```
+
+`publish_results.py` refuses to publish a run with mismatches (use `--force`
+to record a known regression). Each run publishes the full build log
+(`build/results.log`, every function and its status), `results.json`, the
+progress data, and a manifest recording the exact `main` commit that was
+built and the image fingerprint. The branch keeps the latest run; every run
+is kept permanently as a `verified-YYYY-MM-DD` tag. To re-check someone
+else's run:
+
+```sh
+git worktree add /tmp/mw-verify <main-commit>   # the commit the run recorded
+cd /tmp/mw-verify && source .env.sh
+python3 tools/publish_results.py --no-push      # rebuild; diff build/results.log against the tag
+```
+
