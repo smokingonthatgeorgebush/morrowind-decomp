@@ -87,7 +87,7 @@ def main() -> None:
     with open(ROOT / log_path, "w") as log:
         print("$ " + " ".join(cmd), file=log, flush=True)
         r = subprocess.run(cmd, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
-    log.write(f"\n(elapsed {time.time() - t0:.1f}s)\n")
+        print(f"\n(elapsed {time.time() - t0:.1f}s)", file=log)
     build_ok = r.returncode == 0
     log_path.chmod(0o644)
     print(f"build {'OK' if build_ok else 'FAILED (some functions did not match)'}"
