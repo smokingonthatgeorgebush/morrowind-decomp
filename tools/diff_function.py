@@ -51,6 +51,91 @@ def disasm(code: bytes, address: int) -> list[tuple[int, str, str]]:
     return rows
 
 
+REGS = ("eax", "ax", "al", "ah", "ebx", "bx", "bl", "bh", "ecx", "cx", "cl", "ch",
+       "edx", "dx", "dl", "dh", "esi", "si", "edi", "di", "ebp", "bp", "esp", "sp")
+ADDRS = re.compile(r"(?<![0-9a-f])0x[0-9a-f]+|\b[0-9a-f]{6,}\b")
+OFFS = re.compile(r"\[[a-z]{2,3}(?:\+[a-z0-9]+(?:\*[0-9]+)?)?\+0x[0-9a-f]+\]")
+
+
+def _norm(txt: str, regs: bool, offs: bool) -> str:
+    if offs:
+        txt = OFFS.sub("[BASE+OFF]", txt)
+    else:
+        # normalise addresses only outside brackets: offsets inside them
+        # must stay visible so "stack offset / frame layout" can fire
+        parts = re.split(r"(\[[^\]]*\])", txt)
+        txt = "".join(ADDRS.sub("ADDR", p) if not p.startswith("[") else p for p in parts)
+    if regs:
+        for r in REGS:
+            txt = re.sub(rf"\b{r}\b", "REG", txt)
+    return ADDRS.sub("ADDR", txt) if offs else txt
+
+
+def classify(a: str | None, b: str | None) -> str:
+    """Why this diff line differs."""
+    if a is None or not a.strip():
+        return "missing: the original has an instruction ours does not"
+    if b is None or not b.strip():
+        return "extra: ours has an instruction the original does not"
+    ma = a.split()[0]
+    mb = b.split()[0]
+    if ma != mb:
+        return f"different instruction ({ma} vs {mb})"
+    if ma.startswith("j") or ma in ("call", "loop", "loope", "loopne"):
+        if ADDRS.sub("ADDR", a) == ADDRS.sub("ADDR", b):
+            return "branch/call target (layout)"
+        return "operand differs"
+    if _norm(a, True, False) == _norm(b, True, False):
+        return "register allocation"
+    if _norm(a, False, True) == _norm(b, False, True):
+        return "stack offset / frame layout"
+    return "operand differs"
+
+
+def diagnose(orig, ours, res) -> None:
+    """Summarise why a function does not match yet, by mismatch category."""
+    counts: dict[str, int] = {}
+    shown: list[tuple[str, str, str]] = []
+    a_txt = [i[2] for i in orig]
+    b_txt = [i[2] for i in ours]
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a_txt, b_txt, autojunk=False).get_opcodes():
+        if op == "equal":
+            continue
+        for k in range(max(i2 - i1, j2 - j1)):
+            a = a_txt[i1 + k] if i1 + k < i2 else None
+            b = b_txt[j1 + k] if j1 + k < j2 else None
+            kind = classify(a, b)
+            counts[kind] = counts.get(kind, 0) + 1
+            if len(shown) < 6:
+                shown.append((kind, a or "", b or ""))
+    if not counts:
+        print("\nDiagnosis: no instruction differences (only relocations may remain).")
+        return
+    total = sum(counts.values())
+    print(f"\nDiagnosis ({total} differing lines):")
+    print("  First mismatches (the rest is usually cascade from these):")
+    for kind, a, b in shown:
+        print(f"    {kind:44s}  orig: {a}   ours: {b}")
+    print("\n  All categories:")
+    for kind, n in sorted(counts.items(), key=lambda x: -x[1]):
+        print(f"    {n:4} {kind}")
+    structural = any(k for k in counts if k.startswith(("different", "missing", "extra", "operand")))
+    if structural:
+        print("\n  -> Code structure still differs. Start at the first structural"
+              "\n     mismatch above and fix the C++ construct that produces it.")
+    elif "stack offset / frame layout" in counts:
+        print("\n  -> Logic matches; the stack frame differs. Check local variable"
+              "\n     declaration order and lifetimes against the original's.")
+    else:
+        print("\n  -> Logic matches; only register allocation differs. Allocation is"
+              "\n     function-wide: finish the structural fixes elsewhere and this"
+              "\n     usually converges on its own.")
+    bad_relocs = [r for r in res.relocs if r.status not in ("ok", "literal")]
+    if bad_relocs:
+        print(f"\n  {len(bad_relocs)} relocation(s) to fix (see below): name them in"
+              "\n  build/symbols.json, or the referenced code differs.")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("address")
@@ -125,6 +210,8 @@ def main() -> None:
     for rc in res.relocs:
         if rc.status not in ("ok", "literal"):
             print(f"  +{rc.offset:#06x} {rc.type} {rc.symbol}: {rc.status} ({rc.note})")
+    if res.status != "match":
+        diagnose(orig, ours, res)
 
 
 if __name__ == "__main__":
