@@ -175,3 +175,26 @@ passes `kParser.m_iError`. Faithful, not beautiful.
    it is function-wide and usually converges once the rest matches.
 3. After any shared-header change: `python3 tools/rederive_units.py
    <files> --apply`, then a full `build_and_match.py` run.
+
+## Trivial accessors and folded thunks (generated)
+
+`tools/gen_tiny_getters.py` recognises the small call-free function shapes
+and generates exact C++ for them, verifying each against the exe. The idioms
+behind them:
+
+| Original bytes | C++ that produces them |
+|---|---|
+| `mov eax,[ecx+off]; ret` | `int Get() { return m_i; }` |
+| `lea eax,[ecx+off]; ret` | `char* Get() { return m_ac + off; }` |
+| `xor eax,eax; mov ax,[ecx+off]; ret` | `int Get() { return m_us; }` (int return of an `unsigned short` member; a `short` return skips the xor) |
+| `movsx eax,WORD PTR [ecx+off]; ret` | `int Get() { return m_s; }` (`short` member) |
+| `fld DWORD PTR [ecx+off]; ret` | `float Get() { return m_f; }` |
+| `mov ecx,[ecx+off]; jmp 0xTARGET` | `void Forward() { m_p->Forward(); }` with the inner method left **undefined** (mapped via symbols.json); defining it lets VC6 inline it and delete the load |
+| `mov eax,[ecx]; jmp [eax+0x1c]` | call the 7th `virtual` slot as the last statement: `void Forward() { S7(); }` |
+| `mov ecx,IMM; jmp 0xCTOR` | `void Init() { ((Inner*)IMM)->Ctor(); }` (global's dynamic initialiser) |
+| `fld QWORD [A]; fcos; fadd st(0),st; fdivr DWORD [B]; fstp DWORD [G]` | `#include <math.h>` + `#pragma intrinsic(cos)`, then `G = (float)(B / (2.0f * (float)cos(A)));` |
+
+Two shapes resist reproduction so far and are skipped by the generator:
+`and al,imm` masks (`mov eax,[ecx+off]; and al,1`) and `and [mem],0`
+zero-stores — no C++ spelling tried produces those encodings.
+
