@@ -2,6 +2,30 @@
 
 Thanks for helping. Every function matched is a small piece of Morrowind preserved for good.
 
+## AI coding agents
+
+Work done with an AI assistant (Claude Code, Cursor, a swarm, ...) is welcome
+under the same rules as any other contribution. `CLAUDE.md` (and its twin
+`AGENTS.md`) at the repository root is the agent guide: it is read
+automatically by many tools and contains the setup, the per-function loop,
+the VC6 idioms, and the swarm coordination rules. Before starting a
+function, open a *claim* issue (issue template "Claim a function / class /
+file") so parallel agents do not collide, and pick the next target with
+`python3 tools/next_targets.py`.
+
+Rules specific to AI-assisted work:
+
+* **You are responsible for the code.** The CC0 dedication covers only what
+  a human can stand behind as their own work. Review what the agent wrote;
+  do not commit output you have not checked.
+* **One pull request per subsystem, small.** CI must stay green and the
+  recipe (`build/units.json`, `build/symbols.json`) is the only shared,
+  conflict-prone state. Keep PRs small so rebases stay mechanical.
+* **Match output in the PR.** Paste the `OK` lines from
+  `tools/build_and_match.py`, as for any other contribution.
+* **Credit the tool** in the commit message trailer, e.g.
+  `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+
 ## Ground rules
 
 * You must own a legitimate copy of Morrowind GOTY (Morrowind.exe 1.6.1820).

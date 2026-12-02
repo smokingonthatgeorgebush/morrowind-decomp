@@ -1,0 +1,40 @@
+name: Claim a function / class / file
+description: Reserve a piece of decompilation work before you (or your AI agent) start it.
+title: "claim: <address or class or file>"
+labels: ["claim"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One issue per agent. Open this before starting, close it when your
+        pull request merges. See CLAUDE.md "Swarm coordination".
+  - type: input
+    id: target
+    attributes:
+      label: Target
+      description: Function address, decorated name, class, or source file.
+      placeholder: "0x004f73e0 (?compileFunction@ScriptCompiler@@QAE_NH@Z)"
+    validations:
+      required: true
+  - type: input
+    id: subsystem
+    attributes:
+      label: Subsystem
+      description: Class or area it belongs to (e.g. ScriptCompiler, UI, dialogue).
+  - type: textarea
+    id: context
+    attributes:
+      label: Notes
+      description: Anything the next agent needs to know — partial work, references, gotchas.
+      placeholder: "Class layout is in include/game/script.h; the dispatch tree already matches..."
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: I have read CLAUDE.md and CONTRIBUTING.md
+          required: true
+        - label: I own a legitimate copy of Morrowind GOTY 1.6.1820
+          required: true
+        - label: I will not commit game files or code copied from the binary
+          required: true

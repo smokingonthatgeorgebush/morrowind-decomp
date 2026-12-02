@@ -52,9 +52,18 @@ The tools only **read** your executable. They never run it, patch it or unpack i
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for a worked example.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules, the per-function loop
+and the VC6 idioms. Work with an AI coding agent is welcome: `CLAUDE.md`
+(and its twin `AGENTS.md`) at the repository root is the agent guide that
+most tools read automatically, `tools/next_targets.py` picks the next
+function to tackle, and claim issues coordinate parallel agents.
+
 ## Repository layout
 
 ```
+CLAUDE.md, AGENTS.md        the guide for AI coding agents
 build/units.json            the recipe: source files, compiler flags, functions they define
 build/symbols.json          named data (vtables, globals) -> address
 build/function_index.json   every function start and size (addresses only)
