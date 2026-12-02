@@ -2249,3 +2249,394 @@ public:
     const char* m_pc;
 };
 const char* F0050e100::Get() { if (m_pc) return m_pc; return g_szAt007de6cc; }
+
+// 0x00405a20
+class I00405a20 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+class F00405a20 {
+public:
+    void Init();
+};
+void F00405a20::Init() { ((I00405a20*)0x007c6100)->Ctor(); }
+
+// 0x004167d0
+class I004167d0 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+class F004167d0 {
+public:
+    void Init();
+};
+void F004167d0::Init() { ((I004167d0*)0x007c6ab8)->Ctor(); }
+
+// 0x00461340
+class I00461340 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+class F00461340 {
+public:
+    void Init();
+};
+void F00461340::Init() { ((I00461340*)0x007c81a8)->Ctor(); }
+
+// 0x0049a670
+class I0049a670 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+class F0049a670 {
+public:
+    void Init();
+};
+void F0049a670::Init() { ((I0049a670*)0x007ca098)->Ctor(); }
+
+// 0x004b93e0
+class I004b93e0 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+class F004b93e0 {
+public:
+    void Init();
+};
+void F004b93e0::Init() { ((I004b93e0*)0x007ca900)->Ctor(); }
+
+// 0x004b96e0
+class I004b96e0 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+class F004b96e0 {
+public:
+    void Init();
+};
+void F004b96e0::Init() { ((I004b96e0*)0x007ca868)->Ctor(); }
+
+// 0x004ef870
+class I004ef870 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+class F004ef870 {
+public:
+    void Init();
+};
+void F004ef870::Init() { ((I004ef870*)0x007ce2d0)->Ctor(); }
+
+// 0x0053a1f0
+class I0053a1f0 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+class F0053a1f0 {
+public:
+    void Init();
+};
+void F0053a1f0::Init() { ((I0053a1f0*)0x007cfb20)->Ctor(); }
+
+// 0x0053ad20
+class I0053ad20 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+class F0053ad20 {
+public:
+    void Init();
+};
+void F0053ad20::Init() { ((I0053ad20*)0x007cfbf0)->Ctor(); }
+
+// 0x00563230
+class I00563230 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+class F00563230 {
+public:
+    void Init();
+};
+void F00563230::Init() { ((I00563230*)0x007d12e8)->Ctor(); }
+
+// 0x005df7d0
+class I005df7d0 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+class F005df7d0 {
+public:
+    void Init();
+};
+void F005df7d0::Init() { ((I005df7d0*)0x007d4398)->Ctor(); }
+
+// 0x005df800
+class I005df800 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+class F005df800 {
+public:
+    void Init();
+};
+void F005df800::Init() { ((I005df800*)0x007d4328)->Ctor(); }
+
+// 0x00609870
+class I00609870 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+class F00609870 {
+public:
+    void Init();
+};
+void F00609870::Init() { ((I00609870*)0x007d5838)->Ctor(); }
+
+// 0x0045a530
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d007474e0;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7edc;
+void init0045a530() { g_f007c7edc = (float)(g_f00746470 / (2.0f * (float)cos(g_d007474e0))); }
+
+// 0x0045a550
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d007474e8;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7e6c;
+void init0045a550() { g_f007c7e6c = (float)(g_f00746470 / (2.0f * (float)cos(g_d007474e8))); }
+
+// 0x0045a570
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d007474f0;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7e7c;
+void init0045a570() { g_f007c7e7c = (float)(g_f00746470 / (2.0f * (float)cos(g_d007474f0))); }
+
+// 0x0045a590
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d007474f8;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7e98;
+void init0045a590() { g_f007c7e98 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007474f8))); }
+
+// 0x0045a5b0
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d00747500;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7eac;
+void init0045a5b0() { g_f007c7eac = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747500))); }
+
+// 0x0045a5d0
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d00747508;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7e80;
+void init0045a5d0() { g_f007c7e80 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747508))); }
+
+// 0x0045a5f0
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d00747510;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7ea0;
+void init0045a5f0() { g_f007c7ea0 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747510))); }
+
+// 0x0045a610
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d00747518;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7eb4;
+void init0045a610() { g_f007c7eb4 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747518))); }
+
+// 0x0045a630
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d00747520;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7ebc;
+void init0045a630() { g_f007c7ebc = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747520))); }
+
+// 0x0045a650
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d00747528;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7ec8;
+void init0045a650() { g_f007c7ec8 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747528))); }
+
+// 0x0045a670
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d00747530;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7eb0;
+void init0045a670() { g_f007c7eb0 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747530))); }
+
+// 0x0045a690
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d00747538;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7eb8;
+void init0045a690() { g_f007c7eb8 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747538))); }
+
+// 0x0045a6b0
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d00747540;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7ec4;
+void init0045a6b0() { g_f007c7ec4 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747540))); }
+
+// 0x0045a6d0
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d00747548;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7ecc;
+void init0045a6d0() { g_f007c7ecc = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747548))); }
+
+// 0x0045a6f0
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d00747550;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7ed8;
+void init0045a6f0() { g_f007c7ed8 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747550))); }
+
+// 0x0045a710
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d00747558;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7ec0;
+void init0045a710() { g_f007c7ec0 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747558))); }
+
+// 0x0045a730
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d00747560;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7ed4;
+void init0045a730() { g_f007c7ed4 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747560))); }
+
+// 0x0045a750
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d00747568;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7e64;
+void init0045a750() { g_f007c7e64 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747568))); }
+
+// 0x0045a770
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d00747570;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7e74;
+void init0045a770() { g_f007c7e74 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747570))); }
+
+// 0x0045a790
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d00747578;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7e9c;
+void init0045a790() { g_f007c7e9c = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747578))); }
+
+// 0x0045a7b0
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d00747580;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7ea4;
+void init0045a7b0() { g_f007c7ea4 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747580))); }
+
+// 0x0045a7d0
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d00747588;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7e70;
+void init0045a7d0() { g_f007c7e70 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747588))); }
+
+// 0x0045a7f0
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d00747590;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7e8c;
+void init0045a7f0() { g_f007c7e8c = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747590))); }
+
+// 0x0045a810
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d00747598;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7ea8;
+void init0045a810() { g_f007c7ea8 = (float)(g_f00746470 / (2.0f * (float)cos(g_d00747598))); }
+
+// 0x0045a830
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d007475a0;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7ed0;
+void init0045a830() { g_f007c7ed0 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475a0))); }
+
+// 0x0045a850
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d007475a8;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7e68;
+void init0045a850() { g_f007c7e68 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475a8))); }
+
+// 0x0045a870
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d007475b0;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7e78;
+void init0045a870() { g_f007c7e78 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475b0))); }
+
+// 0x0045a890
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d007475b8;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7e94;
+void init0045a890() { g_f007c7e94 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475b8))); }
+
+// 0x0045a8b0
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d007475c0;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7e88;
+void init0045a8b0() { g_f007c7e88 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475c0))); }
+
+// 0x0045a8d0
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d007475c8;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7e90;
+void init0045a8d0() { g_f007c7e90 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475c8))); }
+
+// 0x0045a8f0
+#include <math.h>
+#pragma intrinsic(cos)
+extern "C" const double g_d007475d0;
+extern "C" const float g_f00746470;
+extern "C" float g_f007c7e84;
+void init0045a8f0() { g_f007c7e84 = (float)(g_f00746470 / (2.0f * (float)cos(g_d007475d0))); }

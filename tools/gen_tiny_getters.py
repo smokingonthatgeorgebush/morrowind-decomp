@@ -169,6 +169,13 @@ def parse(ins: list[tuple[int, str, str]]):
         r3 = re.fullmatch(r"eax,(0x[0-9a-f]+)", body[3][1])
         if body[0][0] == "mov" and r0 and body[3][0] == "mov" and r3:
             return "strorEmpty", (offof(body[0][1]), int(r3.group(1), 16))
+    # Constant-folded cosine initialisers: g_f = B / (2 * cos(A)).
+    if len(body) == 5 and not retarg and [b[0] for b in body] == ["fld", "fcos", "fadd", "fdivr", "fstp"]:
+        r0 = re.fullmatch(r"QWORD PTR ds:(0x[0-9a-f]+)", body[0][1])
+        r3 = re.fullmatch(r"DWORD PTR ds:(0x[0-9a-f]+)", body[3][1])
+        r4 = re.fullmatch(r"DWORD PTR ds:(0x[0-9a-f]+)", body[4][1])
+        if r0 and body[2][1] == "st(0),st" and r3 and r4:
+            return "cosinit", (int(r0.group(1), 16), int(r3.group(1), 16), int(r4.group(1), 16))
     # Tail-jump thunks (the last instruction is an unconditional jmp).
     if text[-1][0] == "jmp":
         r = re.fullmatch(r"(0x[0-9a-f]+)", text[-1][1])
@@ -180,6 +187,9 @@ def parse(ins: list[tuple[int, str, str]]):
                 r2 = re.fullmatch(r"ecx,DWORD PTR " + off, body[0][1])
                 if r2:
                     return "thisjmp", (offof(body[0][1]), target)
+                r3 = re.fullmatch(r"ecx,(0x[0-9a-f]+)", body[0][1])
+                if r3:
+                    return "initcall", (int(r3.group(1), 16), target)
         r = re.fullmatch(r"DWORD PTR \[eax\+0x([0-9a-f]+)\]", text[-1][1])
         if r:
             slot = int(r.group(1), 16) // 4
@@ -339,6 +349,22 @@ def cpp_for(address: int, kind: str, arg) -> tuple[str, str]:
                             "    const char* m_pc;", "};",
                             f"const char* {cls}::Get() {{ if (m_pc) return m_pc; return {fallback}; }}"]),
                 f"?Get@{cls}@@QAEPBDXZ")
+    if kind == "cosinit":
+        a_const, b_const, g_out = arg
+        return ("\n".join(["#include <math.h>",
+                            "#pragma intrinsic(cos)",
+                            f'extern "C" const double g_d{a_const:08x};',
+                            f'extern "C" const float g_f{b_const:08x};',
+                            f'extern "C" float g_f{g_out:08x};',
+                            f"void init{address:08x}() {{ g_f{g_out:08x} = (float)(g_f{b_const:08x} / (2.0f * (float)cos(g_d{a_const:08x}))); }}"]),
+                f"?init{address:08x}@@YAXXZ")
+    if kind == "initcall":
+        gaddr, target = arg
+        inner = f"I{address:08x}"
+        return ("\n".join([f"class {inner} {{", "public:", "    void Ctor();", "};  // resolved via symbols.json",
+                            f"class {cls} {{", "public:", "    void Init();", "};",
+                            f"void {cls}::Init() {{ (({inner}*)0x{gaddr:08x})->Ctor(); }}"]),
+                f"?Init@{cls}@@QAEXXZ")
     if kind == "vcall":
         o, slot = arg
         virtuals = " ".join(f"virtual void S{i}();" for i in range(slot + 1))
@@ -427,6 +453,12 @@ def main() -> None:
             symbols["symbols"].setdefault(f"_FUN_{arg:08x}", f"0x{arg:08x}")
         elif kind == "thisjmp":
             symbols["symbols"].setdefault(f"?Forward@I{a:08x}@@QAEXXZ", f"0x{arg[1]:08x}")
+        elif kind == "initcall":
+            symbols["symbols"].setdefault(f"?Ctor@I{a:08x}@@QAEXXZ", f"0x{arg[1]:08x}")
+        elif kind == "cosinit":
+            symbols["symbols"].setdefault(f"_g_d{arg[0]:08x}", f"0x{arg[0]:08x}")
+            symbols["symbols"].setdefault(f"_g_f{arg[1]:08x}", f"0x{arg[1]:08x}")
+            symbols["symbols"].setdefault(f"_g_f{arg[2]:08x}", f"0x{arg[2]:08x}")
         elif kind == "strorEmpty" and arg[1] != 0x7C6180:
             symbols["symbols"].setdefault(f"_g_szAt{arg[1]:08x}", f"0x{arg[1]:08x}")
     (ROOT / "build/symbols.json").write_text(json.dumps(symbols, indent=2) + "\n")
