@@ -3042,9 +3042,7 @@ public:
     char m_pad[0xae50];
     I004c2700* m_ap[1];
 };
-int F004c2700::Get(int iIndex) { I004c2700* p = m_ap[iIndex]; if (p) return p->m_i; return 0; }
-
-// 0x00463be0
+int F004c2700::Get(int iIndex) { I004c2700* p = m_ap[iIndex]; if (p) return p->m_i; return 0; }// 0x00463be0
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00465b70(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3056,9 +3054,7 @@ public:
 #endif
 void __cdecl Cmd00463be0(int i0, int i1, int i2, int i3) {
     FUN_00465b70(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5c7));
-}
-
-// 0x00463c10
+}// 0x00463c10
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00465b70(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3070,9 +3066,7 @@ public:
 #endif
 void __cdecl Cmd00463c10(int i0, int i1, int i2, int i3) {
     FUN_00465b70(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5c8));
-}
-
-// 0x00463c40
+}// 0x00463c40
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00465b70(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3084,9 +3078,7 @@ public:
 #endif
 void __cdecl Cmd00463c40(int i0, int i1, int i2, int i3) {
     FUN_00465b70(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5c9));
-}
-
-// 0x00463c70
+}// 0x00463c70
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00465b70(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3098,9 +3090,7 @@ public:
 #endif
 void __cdecl Cmd00463c70(int i0, int i1, int i2, int i3) {
     FUN_00465b70(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5ca));
-}
-
-// 0x00463ca0
+}// 0x00463ca0
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00465b70(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3112,9 +3102,7 @@ public:
 #endif
 void __cdecl Cmd00463ca0(int i0, int i1, int i2, int i3) {
     FUN_00465b70(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5cb));
-}
-
-// 0x00463cd0
+}// 0x00463cd0
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00465b70(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3126,9 +3114,7 @@ public:
 #endif
 void __cdecl Cmd00463cd0(int i0, int i1, int i2, int i3) {
     FUN_00465b70(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5cc));
-}
-
-// 0x00463e00
+}// 0x00463e00
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3140,9 +3126,7 @@ public:
 #endif
 void __cdecl Cmd00463e00(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5b1));
-}
-
-// 0x00463e30
+}// 0x00463e30
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3154,9 +3138,7 @@ public:
 #endif
 void __cdecl Cmd00463e30(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5b2));
-}
-
-// 0x00463e60
+}// 0x00463e60
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3168,9 +3150,7 @@ public:
 #endif
 void __cdecl Cmd00463e60(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5b3));
-}
-
-// 0x00463e90
+}// 0x00463e90
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3182,9 +3162,7 @@ public:
 #endif
 void __cdecl Cmd00463e90(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5b4));
-}
-
-// 0x00463ec0
+}// 0x00463ec0
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3196,9 +3174,7 @@ public:
 #endif
 void __cdecl Cmd00463ec0(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5b5));
-}
-
-// 0x00463ef0
+}// 0x00463ef0
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3210,9 +3186,7 @@ public:
 #endif
 void __cdecl Cmd00463ef0(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5b6));
-}
-
-// 0x00463f20
+}// 0x00463f20
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3224,9 +3198,7 @@ public:
 #endif
 void __cdecl Cmd00463f20(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5b7));
-}
-
-// 0x00463f50
+}// 0x00463f50
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3238,9 +3210,7 @@ public:
 #endif
 void __cdecl Cmd00463f50(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5b8));
-}
-
-// 0x00463f80
+}// 0x00463f80
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3252,9 +3222,7 @@ public:
 #endif
 void __cdecl Cmd00463f80(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5b9));
-}
-
-// 0x00463fb0
+}// 0x00463fb0
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3266,9 +3234,7 @@ public:
 #endif
 void __cdecl Cmd00463fb0(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5ba));
-}
-
-// 0x00463fe0
+}// 0x00463fe0
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3280,9 +3246,7 @@ public:
 #endif
 void __cdecl Cmd00463fe0(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5bb));
-}
-
-// 0x00464010
+}// 0x00464010
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3294,9 +3258,7 @@ public:
 #endif
 void __cdecl Cmd00464010(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5bc));
-}
-
-// 0x00464040
+}// 0x00464040
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3308,9 +3270,7 @@ public:
 #endif
 void __cdecl Cmd00464040(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5bd));
-}
-
-// 0x00464070
+}// 0x00464070
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3322,9 +3282,7 @@ public:
 #endif
 void __cdecl Cmd00464070(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5be));
-}
-
-// 0x004640a0
+}// 0x004640a0
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3336,9 +3294,7 @@ public:
 #endif
 void __cdecl Cmd004640a0(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5bf));
-}
-
-// 0x004640d0
+}// 0x004640d0
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3350,9 +3306,7 @@ public:
 #endif
 void __cdecl Cmd004640d0(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5c0));
-}
-
-// 0x00464100
+}// 0x00464100
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3364,9 +3318,7 @@ public:
 #endif
 void __cdecl Cmd00464100(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5c1));
-}
-
-// 0x00464130
+}// 0x00464130
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3378,9 +3330,7 @@ public:
 #endif
 void __cdecl Cmd00464130(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5c2));
-}
-
-// 0x00464160
+}// 0x00464160
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3392,9 +3342,7 @@ public:
 #endif
 void __cdecl Cmd00464160(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5c3));
-}
-
-// 0x00464190
+}// 0x00464190
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3406,9 +3354,7 @@ public:
 #endif
 void __cdecl Cmd00464190(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5c4));
-}
-
-// 0x004641c0
+}// 0x004641c0
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3420,9 +3366,7 @@ public:
 #endif
 void __cdecl Cmd004641c0(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5c5));
-}
-
-// 0x004641f0
+}// 0x004641f0
 extern "C" void* g_pWorldController;
 extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
 #ifndef MW_WORLD_CONTROLLER_STUB
@@ -3434,9 +3378,7 @@ public:
 #endif
 void __cdecl Cmd004641f0(int i0, int i1, int i2, int i3) {
     FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5c6));
-}
-
-// 0x0049fe20
+}// 0x0049fe20
 extern void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
 class F0049fe20 {
 public:
@@ -3444,9 +3386,7 @@ public:
     char m_pad[0x34];
     char* m_pc;
 };
-void F0049fe20::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }
-
-// 0x0049fe40
+void F0049fe20::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }// 0x0049fe40
 extern void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
 class F0049fe40 {
 public:
@@ -3454,9 +3394,7 @@ public:
     char m_pad[0x38];
     char* m_pc;
 };
-void F0049fe40::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }
-
-// 0x004a7510
+void F0049fe40::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }// 0x004a7510
 extern void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
 class F004a7510 {
 public:
@@ -3464,9 +3402,7 @@ public:
     char m_pad[0x30];
     char* m_pc;
 };
-void F004a7510::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }
-
-// 0x004aa260
+void F004a7510::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }// 0x004aa260
 extern void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
 class F004aa260 {
 public:
@@ -3474,9 +3410,7 @@ public:
     char m_pad[0x2c];
     char* m_pc;
 };
-void F004aa260::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }
-
-// 0x004ac5d0
+void F004aa260::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }// 0x004ac5d0
 extern void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
 class F004ac5d0 {
 public:
@@ -3484,9 +3418,7 @@ public:
     char m_pad[0x44];
     char* m_pc;
 };
-void F004ac5d0::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }
-
-// 0x004ac5f0
+void F004ac5d0::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }// 0x004ac5f0
 extern void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
 class F004ac5f0 {
 public:
@@ -3494,9 +3426,7 @@ public:
     char m_pad[0x4c];
     char* m_pc;
 };
-void F004ac5f0::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }
-
-// 0x004d3660
+void F004ac5f0::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }// 0x004d3660
 extern void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
 class F004d3660 {
 public:
@@ -3504,9 +3434,7 @@ public:
     char m_pad[0x50];
     char* m_pc;
 };
-void F004d3660::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }
-
-// 0x004d3680
+void F004d3660::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }// 0x004d3680
 extern void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
 class F004d3680 {
 public:
@@ -3514,9 +3442,7 @@ public:
     char m_pad[0x48];
     char* m_pc;
 };
-void F004d3680::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }
-
-// 0x004da590
+void F004d3680::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }// 0x004da590
 extern void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
 class F004da590 {
 public:
@@ -3524,9 +3450,7 @@ public:
     char m_pad[0x6c];
     char* m_pc;
 };
-void F004da590::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }
-
-// 0x004da5b0
+void F004da590::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }// 0x004da5b0
 extern void TES3_SetStringSlot(char** ppcSlot, const char* pcValue);
 class F004da5b0 {
 public:
@@ -3534,63 +3458,33 @@ public:
     char m_pad[0x70];
     char* m_pc;
 };
-void F004da5b0::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }
-
-// 0x005e3d00
+void F004da5b0::Set(const char* pcValue) { TES3_SetStringSlot(&m_pc, pcValue); }// 0x005e3d00
 extern "C" void FUN_005e3d10(void* pValue);
-void __cdecl CallArg005e3d00(void* pValue) { FUN_005e3d10(pValue); }
-
-// 0x00639410
+void __cdecl CallArg005e3d00(void* pValue) { FUN_005e3d10(pValue); }// 0x00639410
 extern "C" void FUN_00639420(void* pValue);
-void __cdecl CallArg00639410(void* pValue) { FUN_00639420(pValue); }
-
-// 0x0063b5d0
+void __cdecl CallArg00639410(void* pValue) { FUN_00639420(pValue); }// 0x0063b5d0
 extern "C" void FUN_0063b5e0(void* pValue);
-void __cdecl CallArg0063b5d0(void* pValue) { FUN_0063b5e0(pValue); }
-
-// 0x0063e630
+void __cdecl CallArg0063b5d0(void* pValue) { FUN_0063b5e0(pValue); }// 0x0063e630
 extern "C" void FUN_0063e640(void* pValue);
-void __cdecl CallArg0063e630(void* pValue) { FUN_0063e640(pValue); }
-
-// 0x00640960
+void __cdecl CallArg0063e630(void* pValue) { FUN_0063e640(pValue); }// 0x00640960
 extern "C" void FUN_00640970(void* pValue);
-void __cdecl CallArg00640960(void* pValue) { FUN_00640970(pValue); }
-
-// 0x00643120
+void __cdecl CallArg00640960(void* pValue) { FUN_00640970(pValue); }// 0x00643120
 extern "C" void FUN_00643130(void* pValue);
-void __cdecl CallArg00643120(void* pValue) { FUN_00643130(pValue); }
-
-// 0x00648670
+void __cdecl CallArg00643120(void* pValue) { FUN_00643130(pValue); }// 0x00648670
 extern "C" void FUN_006486a0(void* pValue);
-void __cdecl CallArg00648670(void* pValue) { FUN_006486a0(pValue); }
-
-// 0x00648680
+void __cdecl CallArg00648670(void* pValue) { FUN_006486a0(pValue); }// 0x00648680
 extern "C" void FUN_00648c10(void* pValue);
-void __cdecl CallArg00648680(void* pValue) { FUN_00648c10(pValue); }
-
-// 0x00648690
+void __cdecl CallArg00648680(void* pValue) { FUN_00648c10(pValue); }// 0x00648690
 extern "C" void FUN_00648fd0(void* pValue);
-void __cdecl CallArg00648690(void* pValue) { FUN_00648fd0(pValue); }
-
-// 0x0064a8d0
+void __cdecl CallArg00648690(void* pValue) { FUN_00648fd0(pValue); }// 0x0064a8d0
 extern "C" void FUN_0064a8e0(void* pValue);
-void __cdecl CallArg0064a8d0(void* pValue) { FUN_0064a8e0(pValue); }
-
-// 0x0064c170
+void __cdecl CallArg0064a8d0(void* pValue) { FUN_0064a8e0(pValue); }// 0x0064c170
 extern "C" void FUN_0064c180(void* pValue);
-void __cdecl CallArg0064c170(void* pValue) { FUN_0064c180(pValue); }
-
-// 0x006617b0
+void __cdecl CallArg0064c170(void* pValue) { FUN_0064c180(pValue); }// 0x006617b0
 extern "C" void FUN_006945f0(void* pValue);
-void __cdecl CallArg006617b0(void* pValue) { FUN_006945f0(pValue); }
-
-// 0x00547190
-void __stdcall DeleteArg00547190(void* pValue) { delete pValue; }
-
-// 0x005471f0
-void __stdcall DeleteArg005471f0(void* pValue, int) { delete pValue; }
-
-// 0x00414f90
+void __cdecl CallArg006617b0(void* pValue) { FUN_006945f0(pValue); }// 0x00547190
+void __stdcall DeleteArg00547190(void* pValue) { delete pValue; }// 0x005471f0
+void __stdcall DeleteArg005471f0(void* pValue, int) { delete pValue; }// 0x00414f90
 extern "C" __declspec(dllimport) void free(void* pValue);
 class F00414f90 {
 public:
@@ -3598,114 +3492,92 @@ public:
     char m_pad[0x4];
     void* m_p;
 };
-void F00414f90::Destroy() { free(m_p); }
-
-// 0x004059c0
+void F00414f90::Destroy() { free(m_p); }// 0x004059c0
 extern "C" int FUN_006a0020();
 extern "C" int g_g007c6174;
-void __cdecl Init004059c0() { g_g007c6174 = FUN_006a0020(); }
-
-// 0x004059d0
+void __cdecl Init004059c0() { g_g007c6174 = FUN_006a0020(); }// 0x004059d0
 extern "C" int FUN_006a01b0();
 extern "C" int g_g007c60f4;
-void __cdecl Init004059d0() { g_g007c60f4 = FUN_006a01b0(); }
-
-// 0x004059e0
+void __cdecl Init004059d0() { g_g007c60f4 = FUN_006a01b0(); }// 0x004059e0
 extern "C" int FUN_006a15e0();
 extern "C" int g_g007c607c;
-void __cdecl Init004059e0() { g_g007c607c = FUN_006a15e0(); }
-
-// 0x004059f0
+void __cdecl Init004059e0() { g_g007c607c = FUN_006a15e0(); }// 0x004059f0
 extern "C" int FUN_00738c30();
 extern "C" int g_g007c6104;
-void __cdecl Init004059f0() { g_g007c6104 = FUN_00738c30(); }
-
-// 0x00490bc0
+void __cdecl Init004059f0() { g_g007c6104 = FUN_00738c30(); }// 0x00490bc0
 extern "C" int FUN_0071f7d0();
 extern "C" int g_g007c9c78;
-void __cdecl Init00490bc0() { g_g007c9c78 = FUN_0071f7d0(); }
-
-// 0x00490bd0
+void __cdecl Init00490bc0() { g_g007c9c78 = FUN_0071f7d0(); }// 0x00490bd0
 extern "C" int FUN_00720490();
 extern "C" int g_g007c9b14;
-void __cdecl Init00490bd0() { g_g007c9b14 = FUN_00720490(); }
-
-// 0x00490be0
+void __cdecl Init00490bd0() { g_g007c9b14 = FUN_00720490(); }// 0x00490be0
 extern "C" int FUN_00720bb0();
 extern "C" int g_g007c9ba4;
-void __cdecl Init00490be0() { g_g007c9ba4 = FUN_00720bb0(); }
-
-// 0x004ae5b0
+void __cdecl Init00490be0() { g_g007c9ba4 = FUN_00720bb0(); }// 0x004ae5b0
 extern "C" int FUN_00694be0();
 extern "C" int g_g007ca3bc;
-void __cdecl Init004ae5b0() { g_g007ca3bc = FUN_00694be0(); }
-
-// 0x0050edb0
+void __cdecl Init004ae5b0() { g_g007ca3bc = FUN_00694be0(); }// 0x0050edb0
 extern "C" int FUN_007135c0();
 extern "C" int g_g007ce9cc;
-void __cdecl Init0050edb0() { g_g007ce9cc = FUN_007135c0(); }
-
-// 0x0050edc0
+void __cdecl Init0050edb0() { g_g007ce9cc = FUN_007135c0(); }// 0x0050edc0
 extern "C" int FUN_00713900();
 extern "C" int g_g007ce6c4;
-void __cdecl Init0050edc0() { g_g007ce6c4 = FUN_00713900(); }
-
-// 0x0050f080
+void __cdecl Init0050edc0() { g_g007ce6c4 = FUN_00713900(); }// 0x0050f080
 extern "C" int FUN_00714190();
 extern "C" int g_g007ceb9c;
-void __cdecl Init0050f080() { g_g007ceb9c = FUN_00714190(); }
-
-// 0x0050f090
+void __cdecl Init0050f080() { g_g007ceb9c = FUN_00714190(); }// 0x0050f090
 extern "C" int FUN_007145b0();
 extern "C" int g_g007ce918;
-void __cdecl Init0050f090() { g_g007ce918 = FUN_007145b0(); }
-
-// 0x0050f400
+void __cdecl Init0050f090() { g_g007ce918 = FUN_007145b0(); }// 0x0050f400
 extern "C" int FUN_0071f7d0();
 extern "C" int g_g007ceb84;
-void __cdecl Init0050f400() { g_g007ceb84 = FUN_0071f7d0(); }
-
-// 0x0050f410
+void __cdecl Init0050f400() { g_g007ceb84 = FUN_0071f7d0(); }// 0x0050f410
 extern "C" int FUN_00720490();
 extern "C" int g_g007ce6e8;
-void __cdecl Init0050f410() { g_g007ce6e8 = FUN_00720490(); }
-
-// 0x0050f420
+void __cdecl Init0050f410() { g_g007ce6e8 = FUN_00720490(); }// 0x0050f420
 extern "C" int FUN_00720bb0();
 extern "C" int g_g007cea2c;
-void __cdecl Init0050f420() { g_g007cea2c = FUN_00720bb0(); }
-
-// 0x0051ad10
+void __cdecl Init0050f420() { g_g007cea2c = FUN_00720bb0(); }// 0x0051ad10
 extern "C" int FUN_00694be0();
 extern "C" int g_g007cf038;
-void __cdecl Init0051ad10() { g_g007cf038 = FUN_00694be0(); }
-
-// 0x0051f190
+void __cdecl Init0051ad10() { g_g007cf038 = FUN_00694be0(); }// 0x0051f190
 extern "C" int FUN_00719b50();
 extern "C" int g_g007cf200;
-void __cdecl Init0051f190() { g_g007cf200 = FUN_00719b50(); }
-
-// 0x0051f1a0
+void __cdecl Init0051f190() { g_g007cf200 = FUN_00719b50(); }// 0x0051f1a0
 extern "C" int FUN_0071a110();
 extern "C" int g_g007cf2e0;
-void __cdecl Init0051f1a0() { g_g007cf2e0 = FUN_0071a110(); }
-
-// 0x00575a90
+void __cdecl Init0051f1a0() { g_g007cf2e0 = FUN_0071a110(); }// 0x00575a90
 extern "C" int FUN_00694be0();
 extern "C" int g_g007d1974;
-void __cdecl Init00575a90() { g_g007d1974 = FUN_00694be0(); }
-
-// 0x0058bf50
+void __cdecl Init00575a90() { g_g007d1974 = FUN_00694be0(); }// 0x0058bf50
 extern "C" int FUN_0070c510();
 extern "C" int g_g007d1c48;
-void __cdecl Init0058bf50() { g_g007d1c48 = FUN_0070c510(); }
-
-// 0x0058bff0
+void __cdecl Init0058bf50() { g_g007d1c48 = FUN_0070c510(); }// 0x0058bff0
 extern "C" int FUN_0070c940();
 extern "C" int g_g007d1c70;
-void __cdecl Init0058bff0() { g_g007d1c70 = FUN_0070c940(); }
-
-// 0x0058c150
+void __cdecl Init0058bff0() { g_g007d1c70 = FUN_0070c940(); }// 0x0058c150
 extern "C" int FUN_0070cf40();
 extern "C" int g_g007d1c6c;
 void __cdecl Init0058c150() { g_g007d1c6c = FUN_0070cf40(); }
+// 0x00421e90
+class F00421e90 {
+public:
+    int Size();
+    char m_pad[0x4];
+    int m_iBegin;
+    char m_pad8[0x4];
+    int m_iEnd;
+};
+int F00421e90::Size() { if (!m_iBegin) return 0; return (m_iEnd - m_iBegin) >> 2; }
+// 0x00661120
+class F00661120 {
+public:
+    int Size();
+    char m_pad[0x4];
+    int m_iBegin;
+    int m_iEnd;
+};
+int F00661120::Size() { if (!m_iBegin) return 0; return (m_iEnd - m_iBegin) >> 2; }
+// 0x004092b0
+extern "C" void __stdcall FUN_004096b0(int, int, int);
+void __stdcall Fwd004092b0(int iA, int iB) { FUN_004096b0(0, iA, iB); }

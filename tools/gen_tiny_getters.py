@@ -212,6 +212,33 @@ def parse(ins: list[tuple[int, str, str]]):
             r1 = re.fullmatch(r"WORD PTR " + off + ",ax", body[1][1])
             if r1:
                 return "setshort", offof(body[1][1])
+    # call FUN(0, a, b) from a two-argument stdcall wrapper.
+    if len(body) == 6 and retarg == "0x8" \
+            and [b[0] for b in body] == ["mov", "mov", "push", "push", "push", "call"]:
+        if body[0] == ("mov", "eax,DWORD PTR [esp+0x8]") and body[1] == ("mov", "edx,DWORD PTR [esp+0x4]") \
+                and body[2][1] == "eax" and body[3][1] == "edx" and body[4][1] == "0x0" \
+                and re.fullmatch(r"0x[0-9a-f]+", body[5][1]):
+            return "call3std", int(body[5][1], 16)
+    # Spin until a field clears or a marker changes.
+    if len(body) == 6 and text[-1][0] == "jmp" \
+            and [b[0] for b in body] == ["mov", "mov", "test", "je", "cmp", "jne"]:
+        r1 = re.fullmatch(r"ecx,DWORD PTR \[eax(?:\+0x([0-9a-f]+))?\]", body[1][1])
+        r4 = re.fullmatch(r"DWORD PTR \[eax\+0x([0-9a-f]+)\],(0x[0-9a-f]+)", body[4][1])
+        if body[0] == ("mov", "eax,ecx") and r1 and body[2] == ("test", "ecx,ecx") \
+                and body[3][0] == "je" and r4 and body[5][0] == "jne":
+            return "spinloop", (int(r1.group(1) or "0", 16), int(r4.group(1), 16), int(r4.group(2), 16))
+    # Container size: (end - begin) / 4, or zero when empty.
+    if len(body) == 6 and not retarg \
+            and [b[0] for b in body] == ["mov", "test", "jne", "xor", "ret", "mov"]:
+        pass
+    if len(body) == 8 and not retarg \
+            and [b[0] for b in body] == ["mov", "test", "jne", "xor", "ret", "mov", "sub", "sar"]:
+        r0 = re.fullmatch(r"edx,DWORD PTR \[ecx(?:\+0x([0-9a-f]+))?\]", body[0][1])
+        r5 = re.fullmatch(r"eax,DWORD PTR \[ecx(?:\+0x([0-9a-f]+))?\]", body[5][1])
+        if r0 and body[1] == ("test", "edx,edx") and body[2][0] == "jne" \
+                and body[3] == ("xor", "eax,eax") and body[4][0] == "ret" \
+                and r5 and body[6] == ("sub", "eax,edx") and body[7][1] == "eax,0x2":
+            return "containersize", (int(r0.group(1) or "0", 16), int(r5.group(1) or "0", 16))
     # Store the result of a zero-argument call into a global.
     if len(body) == 2 and not retarg and [b[0] for b in body] == ["call", "mov"]:
         r0 = re.fullmatch(r"0x[0-9a-f]+", body[0][1])
@@ -673,6 +700,28 @@ def cpp_for(address: int, kind: str, arg) -> tuple[str, str]:
                             "    short m_s;", "};",
                             f"void {cls}::Set(short sValue) {{ m_s = sValue; }}"]),
                 f"?Set@{cls}@@QAEXF@Z")
+    if kind == "call3std":
+        return ("\n".join([f'extern "C" void __stdcall FUN_{arg:08x}(int, int, int);',
+                            f"void __stdcall Fwd{address:08x}(int iA, int iB) {{ FUN_{arg:08x}(0, iA, iB); }}"]),
+                f"?Fwd{address:08x}@@YGXHH@Z")
+    if kind == "spinloop":
+        o_ptr, o_val, value = arg
+        return ("\n".join([f"class {cls} {{", "public:", "    void Wait();",
+                            *([f"    char m_pad[{o_ptr:#x}];"] if o_ptr else []),
+                            "    void* m_p;",
+                            *([f"    char m_pad{o_ptr + 4:x}[{o_val - o_ptr - 4:#x}];"] if o_val > o_ptr + 4 else []),
+                            "    int m_iFlags;", "};",
+                            f"void {cls}::Wait() {{ while (m_p && m_iFlags == (int){value:#x}) {{ }} }}"]),
+                f"?Wait@{cls}@@QAEXXZ")
+    if kind == "containersize":
+        o_begin, o_end = arg
+        return ("\n".join([f"class {cls} {{", "public:", "    int Size();",
+                            *([f"    char m_pad[{o_begin:#x}];"] if o_begin else []),
+                            "    int m_iBegin;",
+                            *([f"    char m_pad{o_begin + 4:x}[{o_end - o_begin - 4:#x}];"] if o_end > o_begin + 4 else []),
+                            "    int m_iEnd;", "};",
+                            f"int {cls}::Size() {{ if (!m_iBegin) return 0; return (m_iEnd - m_iBegin) >> 2; }}"]),
+                f"?Size@{cls}@@QAEHXZ")
     if kind == "callstore":
         target, gaddr = arg
         return ("\n".join([f'extern "C" int FUN_{target:08x}();',
@@ -887,12 +936,22 @@ def main() -> None:
         # The index sizes sometimes stop short of the call/pop epilogue, and
         # the last partial instruction decodes as an empty line. Read a little
         # further and cut at the first terminator.
-        ins = [t for t in disasm(img.read(a, size + 16), a) if t[2]]  # drop objdump wrap lines
+        full = [t for t in disasm(img.read(a, size + 16), a) if t[2]]  # drop objdump wrap lines
+        ins = full
         for i, (_addr, _bytes, text) in enumerate(ins):
             if text.startswith("ret") or text.startswith("jmp"):
                 ins = ins[:i + 1]
                 break
         kind = parse(ins)
+        if not kind:
+            # Functions with an interior ret: cut at the size boundary instead.
+            limit = a + size
+            last = -1
+            for i, (addr, hexbytes, _t) in enumerate(full):
+                if addr + (len(hexbytes) + 1) // 3 <= limit:
+                    last = i
+            if last >= 0 and full[last][2].startswith("ret"):
+                kind = parse(full[:last + 1])
         if kind:
             found.append((a, *kind))
 
@@ -930,6 +989,8 @@ def main() -> None:
         elif kind == "ctorhelper":
             symbols["symbols"].setdefault(f"_FUN_{arg[0]:08x}", f"0x{arg[0]:08x}")
             symbols["symbols"].setdefault(f"_g_tbl{arg[3]:08x}", f"0x{arg[3]:08x}")
+        elif kind == "call3std":
+            symbols["symbols"].setdefault(f"_FUN_{arg:08x}", f"0x{arg:08x}")
         elif kind == "callstore":
             symbols["symbols"].setdefault(f"_FUN_{arg[0]:08x}", f"0x{arg[0]:08x}")
             symbols["symbols"].setdefault(f"_g_g{arg[1]:08x}", f"0x{arg[1]:08x}")
