@@ -67,7 +67,6 @@
     "??0Object@@QAE@XZ": "0x004f0be0",
     "??1Object@@UAE@XZ": "0x004f0ca0",
     "?GetOwningCollection@Object@@QAEPAVReferenceList@@XZ": "0x004f0fb0",
-    "?SetOwningCollection@Object@@QAEXPAVReferenceList@@@Z": "0x004f0fc0",
     "?GetHead@StlList@@QAEPAUNode@1@XZ": "0x004f1ab0",
     "?FUN_004fdb00@Script@@QAEXXZ": "0x004fdb00",
     "?ResetEventsAndVars@Script@@QAEXXZ": "0x004ff450",
