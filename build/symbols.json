@@ -1557,6 +1557,10 @@
     "?FUN_004ffcc0@Script@@QAEHXZ": "0x004ffcc0",
     "?FUN_00500510@Script@@QAEXH@Z": "0x00500510",
     "?FUN_004790e0@InfixToPostfix@@QAENPBDPAVScript@@H@Z": "0x004790e0",
-    "?FUN_0040f970@@YAXPAXPBDPZZ": "0x0040f970"
+    "?FUN_0040f970@@YAXPAXPBDPZZ": "0x0040f970",
+    "?g_uc7D00C4@@3EA": "0x007d00c4",
+    "?g_i7D00CC@@3HA": "0x007d00cc",
+    "?g_i7D5000@@3HA": "0x007d5000",
+    "?g_b7D207D@@3_NA": "0x007d207d"
   }
 }

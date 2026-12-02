@@ -97520,6 +97520,28 @@
         "__Wios_init": "0x007dfab8",
         "__Ios_init": "0x007dfab9"
       }
+    },
+    {
+      "source": "src/game/global_setters.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005ee790",
+          "name": "?ResetBool7D207D@@YA_NXZ"
+        },
+        {
+          "address": "0x00542270",
+          "name": "?SetGlobalByte7D00C4@@YAXE@Z"
+        },
+        {
+          "address": "0x00542280",
+          "name": "?SetGlobalInt7D00CC@@YAXH@Z"
+        },
+        {
+          "address": "0x005ff260",
+          "name": "?SetGlobalInt7D5000@@YAXH@Z"
+        }
+      ]
     }
   ]
 }
