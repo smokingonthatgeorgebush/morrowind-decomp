@@ -142,6 +142,16 @@ def parse(ins: list[tuple[int, str, str]]):
         r1 = re.fullmatch(r"DWORD PTR ds:(0x[0-9a-f]+),0x0", body[1][1])
         if r0 and r1 and body[2][1] == "0x72758c" and body[3][1] == "ecx":
             return "atexitinit", (int(r0.group(1), 16), int(r1.group(1), 16))
+    # Call something then return true (a successful-init helper).
+    if len(body) == 1 and body[0][0] == "call" and not retarg and re.fullmatch(r"0x[0-9a-f]+", body[0][1]):
+        return "callret", int(body[0][1], 16)
+    # Dynamic initialiser with atexit registration: global ctor + dtor.
+    if len(body) == 5 and [b[0] for b in body] == ["mov", "call", "push", "call", "pop"] and not retarg:
+        r0 = re.fullmatch(r"ecx,(0x[0-9a-f]+)", body[0][1])
+        r2 = re.fullmatch(r"(0x[0-9a-f]+)", body[2][1])
+        if r0 and r2 and re.fullmatch(r"0x[0-9a-f]+", body[1][1]) and body[3][1] == "0x72758c" \
+                and body[4][1] == "ecx":
+            return "ctoratexit", (int(r0.group(1), 16), int(body[1][1], 16), int(r2.group(1), 16))
     # Take a value and clear a flag in the same call.
     if len(body) == 2 and not retarg and body[0][0] == "mov" and body[1][0] == "mov":
         r0 = re.fullmatch(r"eax,DWORD PTR " + off, body[0][1])
@@ -456,6 +466,19 @@ def cpp_for(address: int, kind: str, arg) -> tuple[str, str]:
                             f'extern "C" int g_g{gaddr:08x};',
                             f"void init{a if False else address:08x}() {{ g_g{gaddr:08x} = 0; _atexit(dtor{dtor:08x}); }}"]),
                 f"?init{address:08x}@@YAXXZ")
+    if kind == "callret":
+        target = arg
+        return ("\n".join([f'extern "C" void FUN_{target:08x}();',
+                            f"bool __cdecl RetTrue{address:08x}() {{ FUN_{target:08x}(); return true; }}"]),
+                f"?RetTrue{address:08x}@@YA_NXZ")
+    if kind == "ctoratexit":
+        gaddr, ctor, dtor = arg
+        inner = f"I{address:08x}"
+        return ("\n".join(['extern "C" int _atexit(void (__cdecl*)());',
+                            f'extern "C" void dtor{dtor:08x}();',
+                            f"class {inner} {{", "public:", "    void Ctor();", "};  // resolved via symbols.json",
+                            f"void init{address:08x}() {{ (({inner}*)0x{gaddr:08x})->Ctor(); _atexit(dtor{dtor:08x}); }}"]),
+                f"?init{address:08x}@@YAXXZ")
     if kind == "clearret0":
         return ("\n".join([f"class {cls} {{", "public:", f"    {cls}* Clear();",
                             "    int m_i;", "};",
@@ -642,6 +665,12 @@ def main() -> None:
             symbols["symbols"].setdefault(f"?Forward@I{a:08x}@@QAEXXZ", f"0x{arg[1]:08x}")
         elif kind == "initcall":
             symbols["symbols"].setdefault(f"?Ctor@I{a:08x}@@QAEXXZ", f"0x{arg[1]:08x}")
+        elif kind == "callret":
+            symbols["symbols"].setdefault(f"_FUN_{arg:08x}", f"0x{arg:08x}")
+        elif kind == "ctoratexit":
+            symbols["symbols"].setdefault(f"?Ctor@I{a:08x}@@QAEXXZ", f"0x{arg[1]:08x}")
+            symbols["symbols"].setdefault(f"_dtor{arg[2]:08x}", f"0x{arg[2]:08x}")
+            symbols["symbols"].setdefault("__atexit", "0x0072758c")
         elif kind == "atexitinit":
             symbols["symbols"].setdefault(f"_dtor{arg[0]:08x}", f"0x{arg[0]:08x}")
             symbols["symbols"].setdefault(f"_g_g{arg[1]:08x}", f"0x{arg[1]:08x}")

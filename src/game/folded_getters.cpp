@@ -2831,3 +2831,138 @@ extern "C" int _atexit(void (__cdecl*)());
 extern "C" void dtor00609820();
 extern "C" int g_g007d57a0;
 void init00609800() { g_g007d57a0 = 0; _atexit(dtor00609820); }
+
+// 0x00405a00
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor00405a20();
+class I00405a00 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+void init00405a00() { ((I00405a00*)0x007c6100)->Ctor(); _atexit(dtor00405a20); }
+
+// 0x004167b0
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor004167d0();
+class I004167b0 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+void init004167b0() { ((I004167b0*)0x007c6ab8)->Ctor(); _atexit(dtor004167d0); }
+
+// 0x004ef850
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor004ef870();
+class I004ef850 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+void init004ef850() { ((I004ef850*)0x007ce2d0)->Ctor(); _atexit(dtor004ef870); }
+
+// 0x0051f200
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor0051f220();
+class I0051f200 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+void init0051f200() { ((I0051f200*)0x007cf5b8)->Ctor(); _atexit(dtor0051f220); }
+
+// 0x0053a1d0
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor0053a1f0();
+class I0053a1d0 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+void init0053a1d0() { ((I0053a1d0*)0x007cfb20)->Ctor(); _atexit(dtor0053a1f0); }
+
+// 0x0053ad00
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor0053ad20();
+class I0053ad00 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+void init0053ad00() { ((I0053ad00*)0x007cfbf0)->Ctor(); _atexit(dtor0053ad20); }
+
+// 0x00563210
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor00563230();
+class I00563210 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+void init00563210() { ((I00563210*)0x007d12e8)->Ctor(); _atexit(dtor00563230); }
+
+// 0x0058e000
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor0058e020();
+class I0058e000 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+void init0058e000() { ((I0058e000*)0x007d2050)->Ctor(); _atexit(dtor0058e020); }
+
+// 0x005c9c60
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor005c9c80();
+class I005c9c60 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+void init005c9c60() { ((I005c9c60*)0x007d3b30)->Ctor(); _atexit(dtor005c9c80); }
+
+// 0x005df7b0
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor005df7d0();
+class I005df7b0 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+void init005df7b0() { ((I005df7b0*)0x007d4398)->Ctor(); _atexit(dtor005df7d0); }
+
+// 0x005df7e0
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor005df800();
+class I005df7e0 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+void init005df7e0() { ((I005df7e0*)0x007d4328)->Ctor(); _atexit(dtor005df800); }
+
+// 0x005df810
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor005df830();
+class I005df810 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+void init005df810() { ((I005df810*)0x007d4428)->Ctor(); _atexit(dtor005df830); }
+
+// 0x005df850
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor005df870();
+class I005df850 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+void init005df850() { ((I005df850*)0x007d42a8)->Ctor(); _atexit(dtor005df870); }
+
+// 0x005df890
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor005df8b0();
+class I005df890 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+void init005df890() { ((I005df890*)0x007d4378)->Ctor(); _atexit(dtor005df8b0); }
+
+// 0x00609850
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor00609870();
+class I00609850 {
+public:
+    void Ctor();
+};  // resolved via symbols.json
+void init00609850() { ((I00609850*)0x007d5838)->Ctor(); _atexit(dtor00609870); }
