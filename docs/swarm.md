@@ -22,12 +22,21 @@ automatically, so an orchestrator can see the whole run at a glance and
 route new workers to free regions. The board's Status column follows the
 issue's open/closed state; merged claims show as Done.
 
-Board automation comes from `.github/workflows/claims.yml`. To enable
-the field-filling part it needs a `CLAIMS_TOKEN` repository secret: a
-fine-grained personal access token with **Projects: read/write**
-permission. Without the secret, enable the board's built-in workflow
-instead (board -> Workflows -> Auto-add to project -> filter
-`label:"claim"`), which adds the issues but not the fields.
+Board automation comes from `.github/workflows/claims.yml` and
+`.github/claims_board.py`. To enable the field-filling part, create one
+repository secret:
+
+1. GitHub -> Settings -> Developer settings -> Fine-grained personal
+   access tokens -> Generate new token:
+   * Repository access: **Only select repositories** -> `morrowind-decomp`
+   * Permissions -> Repository permissions -> **Projects: Read and write**
+2. Copy the token, then in the repository: Settings -> Secrets and
+   variables -> Actions -> New repository secret:
+   * Name: `CLAIMS_TOKEN`, Value: the token.
+
+Without the secret the workflow exits quietly; enable the board's
+built-in workflow instead (board -> Workflows -> Auto-add to project ->
+filter `label:"claim"`), which adds the issues but not the fields.
 
 ## Coordination rules
 
