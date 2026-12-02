@@ -289,7 +289,8 @@ async function load() {
       `${esc(v.image)} — built from <a href="${esc(v.main_commit_url)}">main @ ${esc(v.main_commit.slice(0, 12))}</a> — ` +
       `<a href="https://github.com/${REPO}/blob/verified/verified/results.log">full build log</a> ` +
       `(${esc(status)}). CI cannot touch the original executable, so a human with the game publishes each verified run ` +
-      `with <code>tools/publish_results.py</code>; the branch's git history is the audit trail.`;
+      `with <code>tools/publish_results.py</code>; every run is kept as a <code>verified-YYYY-MM-DD</code> ` +
+      `<a href="https://github.com/${REPO}/tags">tag</a> for the audit trail.`;
   }
 }
 
