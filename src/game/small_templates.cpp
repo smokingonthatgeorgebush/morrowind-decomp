@@ -21,6 +21,7 @@ extern "C" int DAT_007bf5f4;
 extern "C" int DAT_007bf5f8;
 extern "C" int DAT_007bf5fc;
 extern "C" int DAT_007bf608;
+extern "C" int DAT_007bf60c;
 extern "C" int DAT_007bf610;
 extern "C" int DAT_007bf614;
 extern "C" int DAT_007bf618;
@@ -34,10 +35,21 @@ extern "C" int DAT_007bf638;
 extern "C" int DAT_007bf64c;
 extern "C" int DAT_007bf650;
 extern "C" int DAT_007bf654;
+extern "C" int DAT_007bf658;
 extern "C" int DAT_007bf65c;
 extern "C" int DAT_007bf660;
+extern "C" int DAT_007bf66c;
+extern "C" int DAT_007bf674;
 extern "C" int DAT_007bf678;
 extern "C" int DAT_007bf680;
+extern "C" int DAT_007bf684;
+extern "C" int DAT_007bf688;
+extern "C" int DAT_007bf68c;
+extern "C" int DAT_007bf690;
+extern "C" int DAT_007bf694;
+extern "C" int DAT_007bf698;
+extern "C" int DAT_007bf69c;
+extern "C" int DAT_007bf6a0;
 extern "C" int DAT_007bf6a4;
 extern "C" int DAT_007bf6a8;
 extern "C" void __cdecl FUN_006771c5();
@@ -381,6 +393,74 @@ extern "C" __declspec(naked) void __cdecl F_006685ff()
             jmp dword ptr [DAT_007bf680] }
 }
 
+// 0x0066860c
+extern "C" __declspec(naked) void __cdecl F_0066860c()
+{
+    __asm {
+        push ebp
+        mov ebp,esp
+        push 0x1
+        call FUN_006771c5
+        fld DWORD PTR [ebp+0x1c]
+        push ecx
+        fstp DWORD PTR [esp]
+        push DWORD PTR [ebp+0x18]
+        push DWORD PTR [ebp+0x14]
+        push DWORD PTR [ebp+0x10]
+        push DWORD PTR [ebp+0xc]
+        push DWORD PTR [ebp+0x8]
+        call dword ptr [DAT_007bf60c]
+        pop ebp
+        ret 0x18
+    }
+}
+
+// 0x006686c4
+extern "C" __declspec(naked) void __cdecl F_006686c4()
+{
+    __asm {
+        push ebp
+        mov ebp,esp
+        push 0x1
+        call FUN_006771c5
+        fld DWORD PTR [ebp+0x1c]
+        push ecx
+        fstp DWORD PTR [esp]
+        push DWORD PTR [ebp+0x18]
+        push DWORD PTR [ebp+0x14]
+        push DWORD PTR [ebp+0x10]
+        push DWORD PTR [ebp+0xc]
+        push DWORD PTR [ebp+0x8]
+        call dword ptr [DAT_007bf684]
+        pop ebp
+        ret 0x18
+    }
+}
+
+// 0x0066879d
+extern "C" __declspec(naked) void __cdecl F_0066879d()
+{
+    __asm {
+        push ebp
+        mov ebp,esp
+        push 0x1
+        call FUN_006771c5
+        fld DWORD PTR [ebp+0x1c]
+        push ecx
+        push ecx
+        fstp DWORD PTR [esp+0x4]
+        fld DWORD PTR [ebp+0x18]
+        fstp DWORD PTR [esp]
+        push DWORD PTR [ebp+0x14]
+        push DWORD PTR [ebp+0x10]
+        push DWORD PTR [ebp+0xc]
+        push DWORD PTR [ebp+0x8]
+        call dword ptr [DAT_007bf688]
+        pop ebp
+        ret 0x18
+    }
+}
+
 // 0x0066880f
 extern "C" __declspec(naked) void __cdecl F_0066880f()
 {
@@ -416,6 +496,74 @@ extern "C" __declspec(naked) void __cdecl F_00668836()
 // 0x00668843
 extern "C" __declspec(naked) void __cdecl F_00668843()
 { __asm jmp dword ptr [DAT_007bf5e4] }
+
+// 0x00668849
+extern "C" __declspec(naked) void __cdecl F_00668849()
+{
+    __asm {
+        push ebp
+        mov ebp,esp
+        push 0x1
+        call FUN_006771c5
+        fld DWORD PTR [ebp+0x1c]
+        push ecx
+        fstp DWORD PTR [esp]
+        push DWORD PTR [ebp+0x18]
+        push DWORD PTR [ebp+0x14]
+        push DWORD PTR [ebp+0x10]
+        push DWORD PTR [ebp+0xc]
+        push DWORD PTR [ebp+0x8]
+        call dword ptr [DAT_007bf68c]
+        pop ebp
+        ret 0x18
+    }
+}
+
+// 0x00668921
+extern "C" __declspec(naked) void __cdecl F_00668921()
+{
+    __asm {
+        push ebp
+        mov ebp,esp
+        push 0x1
+        call FUN_006771c5
+        fld DWORD PTR [ebp+0x1c]
+        push ecx
+        fstp DWORD PTR [esp]
+        push DWORD PTR [ebp+0x18]
+        push DWORD PTR [ebp+0x14]
+        push DWORD PTR [ebp+0x10]
+        push DWORD PTR [ebp+0xc]
+        push DWORD PTR [ebp+0x8]
+        call dword ptr [DAT_007bf690]
+        pop ebp
+        ret 0x18
+    }
+}
+
+// 0x00668a1c
+extern "C" __declspec(naked) void __cdecl F_00668a1c()
+{
+    __asm {
+        push ebp
+        mov ebp,esp
+        push 0x1
+        call FUN_006771c5
+        fld DWORD PTR [ebp+0x1c]
+        push ecx
+        push ecx
+        fstp DWORD PTR [esp+0x4]
+        fld DWORD PTR [ebp+0x18]
+        fstp DWORD PTR [esp]
+        push DWORD PTR [ebp+0x14]
+        push DWORD PTR [ebp+0x10]
+        push DWORD PTR [ebp+0xc]
+        push DWORD PTR [ebp+0x8]
+        call dword ptr [DAT_007bf694]
+        pop ebp
+        ret 0x18
+    }
+}
 
 // 0x00668aa8
 extern "C" __declspec(naked) void __cdecl F_00668aa8()
@@ -459,6 +607,74 @@ extern "C" __declspec(naked) void __cdecl F_00668ce5()
     __asm { push 1
             call FUN_006771c5
             jmp dword ptr [DAT_007bf5e8] }
+}
+
+// 0x00668cf2
+extern "C" __declspec(naked) void __cdecl F_00668cf2()
+{
+    __asm {
+        push ebp
+        mov ebp,esp
+        push 0x1
+        call FUN_006771c5
+        fld DWORD PTR [ebp+0x1c]
+        push ecx
+        fstp DWORD PTR [esp]
+        push DWORD PTR [ebp+0x18]
+        push DWORD PTR [ebp+0x14]
+        push DWORD PTR [ebp+0x10]
+        push DWORD PTR [ebp+0xc]
+        push DWORD PTR [ebp+0x8]
+        call dword ptr [DAT_007bf698]
+        pop ebp
+        ret 0x18
+    }
+}
+
+// 0x00668ded
+extern "C" __declspec(naked) void __cdecl F_00668ded()
+{
+    __asm {
+        push ebp
+        mov ebp,esp
+        push 0x1
+        call FUN_006771c5
+        fld DWORD PTR [ebp+0x1c]
+        push ecx
+        fstp DWORD PTR [esp]
+        push DWORD PTR [ebp+0x18]
+        push DWORD PTR [ebp+0x14]
+        push DWORD PTR [ebp+0x10]
+        push DWORD PTR [ebp+0xc]
+        push DWORD PTR [ebp+0x8]
+        call dword ptr [DAT_007bf69c]
+        pop ebp
+        ret 0x18
+    }
+}
+
+// 0x00668f0a
+extern "C" __declspec(naked) void __cdecl F_00668f0a()
+{
+    __asm {
+        push ebp
+        mov ebp,esp
+        push 0x1
+        call FUN_006771c5
+        fld DWORD PTR [ebp+0x1c]
+        push ecx
+        push ecx
+        fstp DWORD PTR [esp+0x4]
+        fld DWORD PTR [ebp+0x18]
+        fstp DWORD PTR [esp]
+        push DWORD PTR [ebp+0x14]
+        push DWORD PTR [ebp+0x10]
+        push DWORD PTR [ebp+0xc]
+        push DWORD PTR [ebp+0x8]
+        call dword ptr [DAT_007bf6a0]
+        pop ebp
+        ret 0x18
+    }
 }
 
 // 0x00668fb0
@@ -536,6 +752,27 @@ extern "C" __declspec(naked) void __cdecl F_00669de0()
 // 0x00669ded
 extern "C" __declspec(naked) void __cdecl F_00669ded()
 { __asm jmp dword ptr [DAT_007bf660] }
+
+// 0x00669f14
+extern "C" __declspec(naked) void __cdecl F_00669f14()
+{
+    __asm {
+        push ebp
+        mov ebp,esp
+        push 0x1
+        call FUN_006771c5
+        fld DWORD PTR [ebp+0xc]
+        push DWORD PTR [ebp+0x18]
+        push DWORD PTR [ebp+0x14]
+        push DWORD PTR [ebp+0x10]
+        push ecx
+        fstp DWORD PTR [esp]
+        push DWORD PTR [ebp+0x8]
+        call dword ptr [DAT_007bf66c]
+        pop ebp
+        ret 0x14
+    }
+}
 
 // 0x0066a1dd
 extern "C" __declspec(naked) void __cdecl F_0066a1dd()
@@ -616,6 +853,52 @@ extern "C" __declspec(naked) void __cdecl F_0066a825()
 // 0x0066a8ea
 extern "C" __declspec(naked) void __cdecl F_0066a8ea()
 { __asm jmp dword ptr [DAT_007bf654] }
+
+// 0x0066a9d3
+extern "C" __declspec(naked) void __cdecl F_0066a9d3()
+{
+    __asm {
+        push ebp
+        mov ebp,esp
+        push 0x1
+        call FUN_006771c5
+        fld DWORD PTR [ebp+0x1c]
+        push ecx
+        fstp DWORD PTR [esp]
+        push DWORD PTR [ebp+0x18]
+        push DWORD PTR [ebp+0x14]
+        push DWORD PTR [ebp+0x10]
+        push DWORD PTR [ebp+0xc]
+        push DWORD PTR [ebp+0x8]
+        call dword ptr [DAT_007bf674]
+        pop ebp
+        ret 0x18
+    }
+}
+
+// 0x0066aa65
+extern "C" __declspec(naked) void __cdecl F_0066aa65()
+{
+    __asm {
+        push ebp
+        mov ebp,esp
+        push 0x1
+        call FUN_006771c5
+        fld DWORD PTR [ebp+0x1c]
+        push ecx
+        push ecx
+        fstp DWORD PTR [esp+0x4]
+        fld DWORD PTR [ebp+0x18]
+        fstp DWORD PTR [esp]
+        push DWORD PTR [ebp+0x14]
+        push DWORD PTR [ebp+0x10]
+        push DWORD PTR [ebp+0xc]
+        push DWORD PTR [ebp+0x8]
+        call dword ptr [DAT_007bf658]
+        pop ebp
+        ret 0x18
+    }
+}
 
 // 0x0066ab1f
 extern "C" __declspec(naked) void __cdecl F_0066ab1f()

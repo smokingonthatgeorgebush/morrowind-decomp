@@ -57,6 +57,13 @@ def classify(a: int, ins: list[str]):
         if m and c and j:
             return "delay", {"value": int(m.group(1), 16), "call": int(c.group(1), 16),
                              "iat": int(j.group(1), 16)}
+    # delay-load stub that forwards stack arguments (linker-generated shape)
+    if len(ins) >= 8 and ins[0] == "push ebp" and ins[1] == "mov ebp,esp":
+        slots = [t for t in ins if re.fullmatch(r"call DWORD PTR ds:0x[0-9a-f]+", t)]
+        helper = [t for t in ins if t == "call 0x6771c5"]
+        if len(slots) == 1 and helper and ins[-2] == "pop ebp" \
+                and re.fullmatch(r"ret 0x[0-9a-f]+", ins[-1]):
+            return "delayargs", {"slot": int(slots[0].split("ds:")[1], 16), "body": ins}
     # 16-bit flag setter: or BYTE/WORD [ecx+a],X ... and WORD/BYTE [ecx+b],Y
     if len(ins) == 7:
         m0 = re.fullmatch(r"mov al,BYTE PTR \[esp\+0x4\]", ins[0])
@@ -170,6 +177,24 @@ def emit_o2(items) -> tuple[str, list[dict]]:
                     f"void {cls}::Set(bool bValue) {{ if (bValue) m_Flags |= {p['or']:#x}; "
                     f"else m_Flags &= {p['and']:#x}; }}", ""]
             entries.append({"address": f"0x{a:08x}", "name": f"?Set@{cls}@@QAEX_N@Z"})
+        elif fam == "delayargs":
+            decl = 'extern "C" void __cdecl FUN_006771c5();'
+            if decl not in externs:
+                externs.add(decl)
+            decl = f'extern "C" int DAT_{p["slot"]:08x};'
+            if decl not in externs:
+                externs.add(decl)
+            body = []
+            for t in p["body"]:
+                if t == "call 0x6771c5":
+                    t = "call FUN_006771c5"
+                elif t.startswith("call DWORD PTR ds:"):
+                    t = f"call dword ptr [DAT_{p['slot']:08x}]"
+                body.append("        " + t)
+            out += [f"// 0x{a:08x}",
+                    f'extern "C" __declspec(naked) void __cdecl F_{a:08x}()',
+                    "{", "    __asm {", *body, "    }", "}", ""]
+            entries.append({"address": f"0x{a:08x}", "name": f"_F_{a:08x}"})
         elif fam == "setter":
             cls = f"S_{a:08x}"
             out += [f"// 0x{a:08x}", f"class {cls} {{", "public:", *padlines(p["off"]),
@@ -252,7 +277,7 @@ def main() -> None:
     # This tool owns its two units: drop them and reclassify from scratch so
     # reruns are idempotent and --keep can prune them.
     drop = {O2_SOURCE, O1_SOURCE, DTOR_SOURCE, "src/game/probe_templates.cpp",
-            "src/game/probe2_templates.cpp", "src/game/probe_dtor.cpp"}
+            "src/game/probe2_templates.cpp", "src/game/probe_dtor.cpp", "src/game/probe_delayargs.cpp"}
     units_doc["units"] = [u for u in units_doc["units"] if u["source"] not in drop]
     have = {int(f["address"], 16) for u in units_doc["units"] for f in u["functions"]}
     found = []
@@ -265,7 +290,7 @@ def main() -> None:
         if fam:
             found.append((a, fam[0], fam[1]))
 
-    o2 = [x for x in found if x[1] in ("empty", "import", "delay", "setter", "setter16", "shiftget")]
+    o2 = [x for x in found if x[1] in ("empty", "import", "delay", "delayargs", "setter", "setter16", "shiftget")]
     o1 = [x for x in found if x[1] == "ctor"]
     od = [x for x in found if x[1] == "scalardtor"]
     print(f"{len(o2)} O2 templates ({', '.join(sorted({x[1] for x in o2})) or '-'}), "
