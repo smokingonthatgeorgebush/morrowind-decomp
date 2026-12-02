@@ -82,3 +82,31 @@ void ShortsToFloats(float* pOut, Shorts kValues) {
     pOut[1] = (float)kValues.m_s02;
     pOut[2] = (float)kValues.m_s04;
 }
+
+// ResetAll: sets nine limit fields to INT_MAX.
+class ResetLimits {
+public:
+    void ResetAll();
+    char m_pad00[0xa0];
+    int m_iA0;
+    int m_iA4;
+    char m_padA8[0xb8 - 0xa8];
+    int m_iB8;
+    int m_iBC;
+    char m_padC0[0xb4c0 - 0xc0];
+    int m_iB4C0;
+    int m_iB4C4;
+    int m_iB4C8;
+    int m_iB4CC;
+};
+void ResetLimits::ResetAll() {
+    m_iA0 = 0x7fffffff;
+    m_iA4 = 0x7fffffff;
+    m_iB4C0 = 0x7fffffff;
+    m_iB4C4 = 0x7fffffff;
+    m_iB4C8 = 0x7fffffff;
+    m_iB4CC = 0x7fffffff;
+    m_iB8 = 0x7fffffff;
+    m_iBC = 0x7fffffff;
+}
+

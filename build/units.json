@@ -99218,6 +99218,10 @@
           "name": "?CopyIntsGuarded@@YGPAHPAH00@Z"
         },
         {
+          "address": "0x00484760",
+          "name": "?ResetAll@ResetLimits@@QAEXXZ"
+        },
+        {
           "address": "0x004ce720",
           "name": "?ShortsToFloats@@YAXPAMUShorts@@@Z"
         },
