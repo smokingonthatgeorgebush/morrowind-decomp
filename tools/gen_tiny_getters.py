@@ -142,6 +142,47 @@ def parse(ins: list[tuple[int, str, str]]):
         r1 = re.fullmatch(r"DWORD PTR ds:(0x[0-9a-f]+),0x0", body[1][1])
         if r0 and r1 and body[2][1] == "0x72758c" and body[3][1] == "ecx":
             return "atexitinit", (int(r0.group(1), 16), int(r1.group(1), 16))
+    # Indexed array getter: return m_ai[iIndex] with the array at a fixed offset.
+    if len(body) == 2 and retarg == "0x4" and [b[0] for b in body] == ["mov", "mov"]:
+        r0 = re.fullmatch(r"eax,DWORD PTR \[esp\+0x4\]", body[0][1])
+        r1 = re.fullmatch(r"eax,DWORD PTR \[ecx\+eax\*4(?:\+0x([0-9a-f]+))?\]", body[1][1])
+        if r0 and r1:
+            return "arrayget", int(r1.group(1) or "0", 16)
+    # Index an array by a member index.
+    if len(body) == 2 and not retarg and [b[0] for b in body] == ["mov", "mov"]:
+        r0 = re.fullmatch(r"eax,DWORD PTR " + off, body[0][1])
+        r1 = re.fullmatch(r"eax,DWORD PTR \[ecx\+eax\*4(?:\+0x([0-9a-f]+))?\]", body[1][1])
+        if r0 and r1:
+            return "memberindexget", (offof(body[0][1]), int(r1.group(1) or "0", 16))
+    # Set two adjacent bytes to constants.
+    if len(body) == 2 and not retarg and [b[0] for b in body] == ["mov", "mov"]:
+        r0 = re.fullmatch(r"BYTE PTR " + off + r",(0x[0-9a-f]+)", body[0][1])
+        r1 = re.fullmatch(r"BYTE PTR " + off + r",(0x[0-9a-f]+)", body[1][1])
+        if r0 and r1 and offof(body[1][1]) == offof(body[0][1]) + 1:
+            return "set2bytes", (offof(body[0][1]), int(r0.group(2), 16), int(r1.group(2), 16))
+    # Take a byte and clear it.
+    if len(body) == 2 and not retarg and [b[0] for b in body] == ["mov", "mov"]:
+        r0 = re.fullmatch(r"al,BYTE PTR " + off, body[0][1])
+        r1 = re.fullmatch(r"BYTE PTR " + off + r",0x0", body[1][1])
+        if r0 and r1 and offof(body[0][1]) == offof(body[1][1]):
+            return "takebyte", offof(body[0][1])
+    # Zero two adjacent dwords.
+    if len(body) == 2 and not retarg and [b[0] for b in body] == ["mov", "mov"]:
+        r0 = re.fullmatch(r"DWORD PTR " + off + r",0x0", body[0][1])
+        r1 = re.fullmatch(r"DWORD PTR " + off + r",0x0", body[1][1])
+        if r0 and r1 and offof(body[1][1]) == offof(body[0][1]) + 4:
+            return "zero2", offof(body[0][1])
+    # Zero a field at any offset, returning this.
+    if len(body) == 2 and not retarg and body[0] == ("mov", "eax,ecx"):
+        r1 = re.fullmatch(r"DWORD PTR \[eax(?:\+0x([0-9a-f]+))?\],0x0", body[1][1])
+        if body[1][0] == "mov" and r1:
+            return "clearret0", int(r1.group(1) or "0", 16)
+    # Store a short argument into a word field.
+    if len(body) == 2 and retarg == "0x4" and [b[0] for b in body] == ["mov", "mov"]:
+        if body[0] == ("mov", "ax,WORD PTR [esp+0x4]"):
+            r1 = re.fullmatch(r"WORD PTR " + off + ",ax", body[1][1])
+            if r1:
+                return "setshort", offof(body[1][1])
     # A function that only stores constants into globals.
     if body and not retarg and all(b[0] == "mov" and re.fullmatch(r"DWORD PTR ds:0x[0-9a-f]+,(0x[0-9a-f]+)", b[1]) for b in body):
         stores = []
@@ -491,6 +532,47 @@ def cpp_for(address: int, kind: str, arg) -> tuple[str, str]:
                             "    void* m_vt;", "};",
                             f"{cls}::{cls}(void* pValue) {{ FUN_{target:08x}(pValue, {imm_b:#x}, {imm_a:#x}); m_vt = g_tbl{table:08x}; }}"]),
                 f"??0{cls}@@QAE@PAX@Z")
+    if kind == "arrayget":
+        return ("\n".join([f"class {cls} {{", "public:", "    int Get(int iIndex);",
+                            *([f"    char m_pad[{arg:#x}];"] if arg else []),
+                            "    int m_ai[1];", "};",
+                            f"int {cls}::Get(int iIndex) {{ return m_ai[iIndex]; }}"]),
+                f"?Get@{cls}@@QAEHH@Z")
+    if kind == "memberindexget":
+        idx_off, arr_off = arg
+        return ("\n".join([f"class {cls} {{", "public:", "    int Get();",
+                            *([f"    char m_pad[{arr_off:#x}];"] if arr_off else []),
+                            "    int m_ai[1];",
+                            *([f"    char m_pad{arr_off + 4:x}[{idx_off - arr_off - 4:#x}];"] if idx_off > arr_off + 4 else []),
+                            "    int m_iIndex;", "};",
+                            f"int {cls}::Get() {{ return m_ai[m_iIndex]; }}"]),
+                f"?Get@{cls}@@QAEHXZ")
+    if kind == "set2bytes":
+        o, v1, v2 = arg
+        return ("\n".join([f"class {cls} {{", "public:", "    void Set();",
+                            *([f"    char m_pad[{o:#x}];"] if o else []),
+                            "    unsigned char m_uc0;",
+                            "    unsigned char m_uc1;", "};",
+                            f"void {cls}::Set() {{ m_uc0 = {v1:#x}; m_uc1 = {v2:#x}; }}"]),
+                f"?Set@{cls}@@QAEXXZ")
+    if kind == "takebyte":
+        return ("\n".join([f"class {cls} {{", "public:", "    unsigned char Take();",
+                            *([f"    char m_pad[{arg:#x}];"] if arg else []),
+                            "    unsigned char m_uc;", "};",
+                            f"unsigned char {cls}::Take() {{ unsigned char v = m_uc; m_uc = 0; return v; }}"]),
+                f"?Take@{cls}@@QAEEXZ")
+    if kind == "zero2":
+        return ("\n".join([f"class {cls} {{", "public:", "    void Clear();",
+                            *([f"    char m_pad[{arg:#x}];"] if arg else []),
+                            "    int m_i0;", "    int m_i4;", "};",
+                            f"void {cls}::Clear() {{ m_i0 = 0; m_i4 = 0; }}"]),
+                f"?Clear@{cls}@@QAEXXZ")
+    if kind == "setshort":
+        return ("\n".join([f"class {cls} {{", "public:", "    void Set(short sValue);",
+                            *([f"    char m_pad[{arg:#x}];"] if arg else []),
+                            "    short m_s;", "};",
+                            f"void {cls}::Set(short sValue) {{ m_s = sValue; }}"]),
+                f"?Set@{cls}@@QAEXF@Z")
     if kind == "globinit":
         import struct as _struct
         decls = "\n".join(f'extern "C" float g_f{gaddr:08x};' for gaddr, _ in arg)
@@ -517,6 +599,7 @@ def cpp_for(address: int, kind: str, arg) -> tuple[str, str]:
                 f"?init{address:08x}@@YAXXZ")
     if kind == "clearret0":
         return ("\n".join([f"class {cls} {{", "public:", f"    {cls}* Clear();",
+                            *([f"    char m_pad[{arg:#x}];"] if arg else []),
                             "    int m_i;", "};",
                             f"{cls}* {cls}::Clear() {{ m_i = 0; return this; }}"]),
                 f"?Clear@{cls}@@QAEPAV1@XZ")
@@ -682,8 +765,10 @@ def main() -> None:
 
     path = ROOT / SOURCE
     # Compute every definition first (no partial writes if one raises), and
-    # skip any address already present in the file from an earlier run.
+    # skip any address already present in the file from an earlier run, plus
+    # any pattern whose codegen we cannot express (cpp_for returns None).
     existing = set(re.findall(r"// 0x([0-9a-f]{8})", path.read_text())) if path.exists() else set()
+    found = [(a, kind, arg) for a, kind, arg in found if cpp_for(a, kind, arg)[0] is not None]
     defs = [(a, cpp_for(a, kind, arg)[0]) for a, kind, arg in found if f"{a:08x}" not in existing]
     if defs:
         with open(path, "a") as f:

@@ -2937,3 +2937,106 @@ extern "C" float g_f007c73f4;
 extern "C" float g_f007c73f8;
 extern "C" float g_f007c73fc;
 void init0042cfa0() { g_f007c73d0 = 0.0f; g_f007c73d4 = 0.0f; g_f007c73d8 = 0.5f; g_f007c73dc = 1.0f; g_f007c73e0 = 0.0f; g_f007c73e4 = 0.5f; g_f007c73e8 = 1.0f; g_f007c73ec = 1.0f; g_f007c73f0 = 0.5f; g_f007c73f4 = 0.0f; g_f007c73f8 = 1.0f; g_f007c73fc = 0.5f; }
+
+// 0x00412890
+class F00412890 {
+public:
+    F00412890* Clear();
+    char m_pad[0x104];
+    int m_i;
+};
+F00412890* F00412890::Clear() { m_i = 0; return this; }
+
+// 0x00490340
+class F00490340 {
+public:
+    unsigned char Take();
+    char m_pad[0xb50c];
+    unsigned char m_uc;
+};
+unsigned char F00490340::Take() { unsigned char v = m_uc; m_uc = 0; return v; }
+
+// 0x004979f0
+class F004979f0 {
+public:
+    void Clear();
+    int m_i0;
+    int m_i4;
+};
+void F004979f0::Clear() { m_i0 = 0; m_i4 = 0; }
+
+// 0x004c2780
+class F004c2780 {
+public:
+    int Get(int iIndex);
+    char m_pad[0xae44];
+    int m_ai[1];
+};
+int F004c2780::Get(int iIndex) { return m_ai[iIndex]; }
+
+// 0x004c27b0
+class F004c27b0 {
+public:
+    int Get(int iIndex);
+    char m_pad[0xae50];
+    int m_ai[1];
+};
+int F004c27b0::Get(int iIndex) { return m_ai[iIndex]; }
+
+// 0x0050f6d0
+class F0050f6d0 {
+public:
+    int Get(int iIndex);
+    char m_pad[0x238];
+    int m_ai[1];
+};
+int F0050f6d0::Get(int iIndex) { return m_ai[iIndex]; }
+
+// 0x0050f7b0
+class F0050f7b0 {
+public:
+    int Get(int iIndex);
+    char m_pad[0x2f0];
+    int m_ai[1];
+};
+int F0050f7b0::Get(int iIndex) { return m_ai[iIndex]; }
+
+// 0x00653490
+class F00653490 {
+public:
+    int Get();
+    char m_pad[0x290];
+    int m_ai[1];
+    char m_pad294[0x24];
+    int m_iIndex;
+};
+int F00653490::Get() { return m_ai[m_iIndex]; }
+
+// 0x004dadb0
+class F004dadb0 {
+public:
+    void Set(short sValue);
+    char m_pad[0xa2];
+    short m_s;
+};
+void F004dadb0::Set(short sValue) { m_s = sValue; }
+
+// 0x0056a100
+class F0056a100 {
+public:
+    void Set();
+    char m_pad[0x5bd];
+    unsigned char m_uc0;
+    unsigned char m_uc1;
+};
+void F0056a100::Set() { m_uc0 = 0x1; m_uc1 = 0x0; }
+
+// 0x0056a110
+class F0056a110 {
+public:
+    void Set();
+    char m_pad[0x5bd];
+    unsigned char m_uc0;
+    unsigned char m_uc1;
+};
+void F0056a110::Set() { m_uc0 = 0x0; m_uc1 = 0x1; }

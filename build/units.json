@@ -97588,6 +97588,10 @@
           "name": "?Get@F00412840@@QAEHXZ"
         },
         {
+          "address": "0x00412890",
+          "name": "?Clear@F00412890@@QAEPAV1@XZ"
+        },
+        {
           "address": "0x00415140",
           "name": "?Take@F00415140@@QAEHXZ"
         },
@@ -97896,6 +97900,10 @@
           "name": "?Get@F0048f5e0@@QAEEXZ"
         },
         {
+          "address": "0x00490340",
+          "name": "?Take@F00490340@@QAEEXZ"
+        },
+        {
           "address": "0x00494360",
           "name": "?Forward@F00494360@@QAEXXZ"
         },
@@ -97906,6 +97914,10 @@
         {
           "address": "0x004957e0",
           "name": "?Get@F004957e0@@QAEPADXZ"
+        },
+        {
+          "address": "0x004979f0",
+          "name": "?Clear@F004979f0@@QAEXXZ"
         },
         {
           "address": "0x0049a670",
@@ -98096,6 +98108,14 @@
           "name": "?Forward@F004ba940@@QAEXXZ"
         },
         {
+          "address": "0x004c2780",
+          "name": "?Get@F004c2780@@QAEHH@Z"
+        },
+        {
+          "address": "0x004c27b0",
+          "name": "?Get@F004c27b0@@QAEHH@Z"
+        },
+        {
           "address": "0x004c9560",
           "name": "?Get@F004c9560@@QAEPADXZ"
         },
@@ -98158,6 +98178,10 @@
         {
           "address": "0x004dada0",
           "name": "?Get@F004dada0@@QAEHXZ"
+        },
+        {
+          "address": "0x004dadb0",
+          "name": "?Set@F004dadb0@@QAEXF@Z"
         },
         {
           "address": "0x004dadc0",
@@ -98512,6 +98536,10 @@
           "name": "?Get@F0050f6c0@@QAEHXZ"
         },
         {
+          "address": "0x0050f6d0",
+          "name": "?Get@F0050f6d0@@QAEHH@Z"
+        },
+        {
           "address": "0x0050f700",
           "name": "?Get@F0050f700@@QAEHXZ"
         },
@@ -98542,6 +98570,10 @@
         {
           "address": "0x0050f7a0",
           "name": "?Get@F0050f7a0@@QAEHXZ"
+        },
+        {
+          "address": "0x0050f7b0",
+          "name": "?Get@F0050f7b0@@QAEHH@Z"
         },
         {
           "address": "0x0050f7e0",
@@ -98940,6 +98972,14 @@
           "name": "?Forward@F005679b0@@QAEXXZ"
         },
         {
+          "address": "0x0056a100",
+          "name": "?Set@F0056a100@@QAEXXZ"
+        },
+        {
+          "address": "0x0056a110",
+          "name": "?Set@F0056a110@@QAEXXZ"
+        },
+        {
           "address": "0x0056b5c0",
           "name": "?Set@F0056b5c0@@QAEXXZ"
         },
@@ -99182,6 +99222,10 @@
         {
           "address": "0x006521c0",
           "name": "?Set@F006521c0@@QAEXH@Z"
+        },
+        {
+          "address": "0x00653490",
+          "name": "?Get@F00653490@@QAEHXZ"
         },
         {
           "address": "0x00654530",
