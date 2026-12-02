@@ -2693,8 +2693,7 @@ extern "C" unsigned short g_g007d3d16;
 void copyglob005d58f0() { g_g007d3d16 = g_g007d2a4a; }// 0x005d5900
 extern "C" unsigned short g_g007d2a4c;
 extern "C" unsigned short g_g007d3dea;
-void copyglob005d5900() { g_g007d3dea = g_g007d2a4c; }
-// 0x00458030
+void copyglob005d5900() { g_g007d3dea = g_g007d2a4c; }// 0x00458030
 class C00458030 {
 public:
     char m_pad0[0x4];
@@ -2705,7 +2704,6 @@ public:
 C00458030* __stdcall Make00458030(int iA, int iB) {
     C00458030* p = new C00458030;
     p->m_a = iA; p->m_b = iB; return p; }
-
 // 0x0058c000
 class C0058c000 {
 public:
@@ -2717,7 +2715,6 @@ public:
 C0058c000* __stdcall Make0058c000(int iA, int iB) {
     C0058c000* p = new C0058c000;
     p->m_a = iA; p->m_b = iB; return p; }
-
 // 0x0058d890
 class C0058d890 {
 public:
@@ -2729,3 +2726,108 @@ public:
 C0058d890* __stdcall Make0058d890(int iA, int iB) {
     C0058d890* p = new C0058d890;
     p->m_a = iA; p->m_b = iB; return p; }
+// 0x0045c8e0
+class F0045c8e0 {
+public:
+    void Destroy();
+    char m_pad[0x4];
+    void* m_p;
+};
+void F0045c8e0::Destroy() { delete m_p; }
+
+// 0x004f1ba0
+class F004f1ba0 {
+public:
+    static void __stdcall DelP(void** ppValue);
+};
+void __stdcall F004f1ba0::DelP(void** ppValue) { delete *ppValue; }
+
+// 0x004167f0
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor00416810();
+extern "C" int g_g007c6cb0;
+void init004167f0() { g_g007c6cb0 = 0; _atexit(dtor00416810); }
+
+// 0x00416830
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor00416850();
+extern "C" int g_g007c6c58;
+void init00416830() { g_g007c6c58 = 0; _atexit(dtor00416850); }
+
+// 0x00420d60
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor00420d80();
+extern "C" int g_g007c6f58;
+void init00420d60() { g_g007c6f58 = 0; _atexit(dtor00420d80); }
+
+// 0x00475fa0
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor00475fc0();
+extern "C" int g_g007c8b00;
+void init00475fa0() { g_g007c8b00 = 0; _atexit(dtor00475fc0); }
+
+// 0x0048de80
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor0048dea0();
+extern "C" int g_g007c9bb8;
+void init0048de80() { g_g007c9bb8 = 0; _atexit(dtor0048dea0); }
+
+// 0x00577d70
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor00577d90();
+extern "C" int g_g007d1bac;
+void init00577d70() { g_g007d1bac = 0; _atexit(dtor00577d90); }
+
+// 0x005fa930
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor005fa950();
+extern "C" int g_g007d4f48;
+void init005fa930() { g_g007d4f48 = 0; _atexit(dtor005fa950); }
+
+// 0x006095d0
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor006095f0();
+extern "C" int g_g007d5854;
+void init006095d0() { g_g007d5854 = 0; _atexit(dtor006095f0); }
+
+// 0x00609620
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor00609640();
+extern "C" int g_g007d57d0;
+void init00609620() { g_g007d57d0 = 0; _atexit(dtor00609640); }
+
+// 0x00609670
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor00609690();
+extern "C" int g_g007d58f4;
+void init00609670() { g_g007d58f4 = 0; _atexit(dtor00609690); }
+
+// 0x006096c0
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor006096e0();
+extern "C" int g_g007d580c;
+void init006096c0() { g_g007d580c = 0; _atexit(dtor006096e0); }
+
+// 0x00609710
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor00609730();
+extern "C" int g_g007d57f8;
+void init00609710() { g_g007d57f8 = 0; _atexit(dtor00609730); }
+
+// 0x00609760
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor00609780();
+extern "C" int g_g007d5860;
+void init00609760() { g_g007d5860 = 0; _atexit(dtor00609780); }
+
+// 0x006097b0
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor006097d0();
+extern "C" int g_g007d5800;
+void init006097b0() { g_g007d5800 = 0; _atexit(dtor006097d0); }
+
+// 0x00609800
+extern "C" int _atexit(void (__cdecl*)());
+extern "C" void dtor00609820();
+extern "C" int g_g007d57a0;
+void init00609800() { g_g007d57a0 = 0; _atexit(dtor00609820); }

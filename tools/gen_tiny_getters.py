@@ -118,13 +118,13 @@ def parse(ins: list[tuple[int, str, str]]):
         if mn == "call":
             call_target = int(op, 16) if re.fullmatch(r"0x[0-9a-f]+", op) else None
     if call_target == 0x727530:  # ??3@YAXPAX@Z  operator delete
-        if len(body) == 3 and [b[0] for b in body] == ["mov", "push", "call"] and not retarg:
+        if len(body) == 4 and [b[0] for b in body] == ["mov", "push", "call", "pop"] and not retarg:
             r = re.fullmatch(r"eax,DWORD PTR " + off, body[0][1])
-            if r and body[1][1] == "eax" and offof(body[0][1]) > 0:
+            if r and body[1][1] == "eax" and body[3][1] == "ecx" and offof(body[0][1]) > 0:
                 return "deletefield", offof(body[0][1])
-        if len(body) == 4 and [b[0] for b in body] == ["mov", "mov", "push", "call"] and retarg == "0x4":
+        if len(body) == 5 and [b[0] for b in body] == ["mov", "mov", "push", "call", "pop"] and retarg == "0x4":
             if body[0] == ("mov", "eax,DWORD PTR [esp+0x4]") and body[1] == ("mov", "ecx,DWORD PTR [eax]") \
-                    and body[2][1] == "ecx":
+                    and body[2][1] == "ecx" and body[4][1] == "ecx":
                 return "deletep", 0
     if call_target == 0x727692 and len(body) == 7 and retarg == "0x8":  # ??2@YAPAXI@Z operator new
         r0 = re.fullmatch(r"(0x[0-9a-f]+)", body[0][1])
@@ -136,11 +136,11 @@ def parse(ins: list[tuple[int, str, str]]):
                 and body[4][1] == "esp,0x4" and r5 and r6:
             return "newinit", (int(r0.group(1), 16),
                                int(r5.group(1) or "0", 16), int(r6.group(1) or "0", 16))
-    if call_target == 0x72758c and len(body) == 3 and [b[0] for b in body] == ["push", "mov", "call"] \
+    if call_target == 0x72758c and len(body) == 4 and [b[0] for b in body] == ["push", "mov", "call", "pop"] \
             and not retarg:  # _atexit
         r0 = re.fullmatch(r"(0x[0-9a-f]+)", body[0][1])
         r1 = re.fullmatch(r"DWORD PTR ds:(0x[0-9a-f]+),0x0", body[1][1])
-        if r0 and r1 and body[2][1] == "0x72758c":
+        if r0 and r1 and body[2][1] == "0x72758c" and body[3][1] == "ecx":
             return "atexitinit", (int(r0.group(1), 16), int(r1.group(1), 16))
     # Take a value and clear a flag in the same call.
     if len(body) == 2 and not retarg and body[0][0] == "mov" and body[1][0] == "mov":
@@ -429,9 +429,9 @@ def cpp_for(address: int, kind: str, arg) -> tuple[str, str]:
                             f"void {cls}::Destroy() {{ delete m_p; }}"]),
                 f"?Destroy@{cls}@@QAEXXZ")
     if kind == "deletep":
-        return ("\n".join([f"class {cls} {{", "public:", "    static void DelP(void** ppValue);", "};",
-                            f"void {cls}::DelP(void** ppValue) {{ delete *ppValue; }}"]),
-                f"?DelP@{cls}@@SAXPAPAX@Z")
+        return ("\n".join([f"class {cls} {{", "public:", "    static void __stdcall DelP(void** ppValue);", "};",
+                            f"void __stdcall {cls}::DelP(void** ppValue) {{ delete *ppValue; }}"]),
+                f"?DelP@{cls}@@SGXPAPAX@Z")
     if kind == "newinit":
         size, oa, ob = arg
         cname = f"C{address:08x}"
@@ -601,7 +601,15 @@ def main() -> None:
     for a, size in sorted(idx.items(), key=lambda kv: kv[1]):
         if a in have or a in BLACKLIST or not (0x401000 <= a <= 0x679000) or not (3 <= size <= args.max):
             continue
-        kind = parse(disasm(img.read(a, size), a))
+        # The index sizes sometimes stop short of the call/pop epilogue, and
+        # the last partial instruction decodes as an empty line. Read a little
+        # further and cut at the first terminator.
+        ins = [t for t in disasm(img.read(a, size + 16), a) if t[2]]  # drop objdump wrap lines
+        for i, (_addr, _bytes, text) in enumerate(ins):
+            if text.startswith("ret") or text.startswith("jmp"):
+                ins = ins[:i + 1]
+                break
+        kind = parse(ins)
         if kind:
             found.append((a, *kind))
 
@@ -634,9 +642,10 @@ def main() -> None:
             symbols["symbols"].setdefault(f"?Forward@I{a:08x}@@QAEXXZ", f"0x{arg[1]:08x}")
         elif kind == "initcall":
             symbols["symbols"].setdefault(f"?Ctor@I{a:08x}@@QAEXXZ", f"0x{arg[1]:08x}")
-        elif kind in ("atexitinit",):
+        elif kind == "atexitinit":
             symbols["symbols"].setdefault(f"_dtor{arg[0]:08x}", f"0x{arg[0]:08x}")
             symbols["symbols"].setdefault(f"_g_g{arg[1]:08x}", f"0x{arg[1]:08x}")
+            symbols["symbols"].setdefault("__atexit", "0x0072758c")
         elif kind == "copyglob16":
             symbols["symbols"].setdefault(f"_g_g{arg[0]:08x}", f"0x{arg[0]:08x}")
             symbols["symbols"].setdefault(f"_g_g{arg[1]:08x}", f"0x{arg[1]:08x}")
