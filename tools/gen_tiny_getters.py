@@ -142,6 +142,35 @@ def parse(ins: list[tuple[int, str, str]]):
         r1 = re.fullmatch(r"DWORD PTR ds:(0x[0-9a-f]+),0x0", body[1][1])
         if r0 and r1 and body[2][1] == "0x72758c" and body[3][1] == "ecx":
             return "atexitinit", (int(r0.group(1), 16), int(r1.group(1), 16))
+    # Stride-11 (44-byte struct) element getter: m_ai[iIndex * 11].
+    if len(body) == 4 and retarg == "0x4" and [b[0] for b in body] == ["mov", "lea", "lea", "mov"]:
+        r0 = re.fullmatch(r"eax,DWORD PTR \[esp\+0x4\]", body[0][1])
+        r1 = re.fullmatch(r"edx,\[eax\+eax\*4\]", body[1][1])
+        r2 = re.fullmatch(r"eax,\[eax\+edx\*2\]", body[2][1])
+        r3 = re.fullmatch(r"eax,DWORD PTR \[ecx\+eax\*4\+0x([0-9a-f]+)\]", body[3][1])
+        if r0 and r1 and r2 and r3:
+            return "arrayget11", int(r3.group(1), 16)
+    # Stride-12 element address: lea eax,[eax+eax*2]; lea eax,[ecx+eax*4+off].
+    if len(body) == 3 and retarg == "0x4" and [b[0] for b in body] == ["mov", "lea", "lea"]:
+        r0 = re.fullmatch(r"eax,DWORD PTR \[esp\+0x4\]", body[0][1])
+        r1 = re.fullmatch(r"eax,\[eax\+eax\*2\]", body[1][1])
+        r2 = re.fullmatch(r"eax,\[ecx\+eax\*4\+0x([0-9a-f]+)\]", body[2][1])
+        if r0 and r1 and r2:
+            return "arrayptr12", int(r2.group(1), 16)
+    # Indexed array setter: m_ap[iIndex] = value.
+    if len(body) == 3 and retarg == "0x8" and [b[0] for b in body] == ["mov", "mov", "mov"]:
+        if body[0] == ("mov", "eax,DWORD PTR [esp+0x8]") and body[1] == ("mov", "edx,DWORD PTR [esp+0x4]"):
+            r2 = re.fullmatch(r"DWORD PTR \[ecx\+edx\*4\+0x([0-9a-f]+)\]", body[2][1])
+            if r2:
+                return "arrayset", int(r2.group(1), 16)
+    # Indexed getter with a null check, then a field load.
+    if len(body) == 5 and retarg == "0x4" \
+            and [b[0] for b in body] == ["mov", "mov", "test", "je", "mov"]:
+        r0 = re.fullmatch(r"eax,DWORD PTR \[esp\+0x4\]", body[0][1])
+        r1 = re.fullmatch(r"eax,DWORD PTR \[ecx\+eax\*4\+0x([0-9a-f]+)\]", body[1][1])
+        r4 = re.fullmatch(r"eax,DWORD PTR \[eax(?:\+0x([0-9a-f]+))?\]", body[4][1])
+        if r0 and r1 and body[2] == ("test", "eax,eax") and body[3][0] == "je" and r4:
+            return "arraygetfield", (int(r1.group(1), 16), int(r4.group(1) or "0", 16))
     # Indexed array getter: return m_ai[iIndex] with the array at a fixed offset.
     if len(body) == 2 and retarg == "0x4" and [b[0] for b in body] == ["mov", "mov"]:
         r0 = re.fullmatch(r"eax,DWORD PTR \[esp\+0x4\]", body[0][1])
@@ -532,6 +561,35 @@ def cpp_for(address: int, kind: str, arg) -> tuple[str, str]:
                             "    void* m_vt;", "};",
                             f"{cls}::{cls}(void* pValue) {{ FUN_{target:08x}(pValue, {imm_b:#x}, {imm_a:#x}); m_vt = g_tbl{table:08x}; }}"]),
                 f"??0{cls}@@QAE@PAX@Z")
+    if kind == "arrayget11":
+        return ("\n".join([f"class {cls} {{", "public:", "    int Get(int iIndex);",
+                            *([f"    char m_pad[{arg:#x}];"] if arg else []),
+                            "    int m_ai[1];", "};",
+                            f"int {cls}::Get(int iIndex) {{ return m_ai[iIndex * 11]; }}"]),
+                f"?Get@{cls}@@QAEHH@Z")
+    if kind == "arrayptr12":
+        return ("\n".join([f"class {cls} {{", "public:", "    char* Get(int iIndex);",
+                            *([f"    char m_pad[{arg:#x}];"] if arg else []),
+                            "    int m_ai[1];", "};",
+                            f"char* {cls}::Get(int iIndex) {{ return (char*)&m_ai[iIndex * 3]; }}"]),
+                f"?Get@{cls}@@QAEPADH@Z")
+    if kind == "arrayset":
+        return ("\n".join([f"class {cls} {{", "public:", "    void Set(int iIndex, void* pValue);",
+                            *([f"    char m_pad[{arg:#x}];"] if arg else []),
+                            "    void* m_ap[1];", "};",
+                            f"void {cls}::Set(int iIndex, void* pValue) {{ m_ap[iIndex] = pValue; }}"]),
+                f"?Set@{cls}@@QAEXHPAX@Z")
+    if kind == "arraygetfield":
+        arr_off, field_off = arg
+        inner = f"I{address:08x}"
+        return ("\n".join([f"struct {inner} {{",
+                            *([f"    char m_pad[{field_off:#x}];"] if field_off else []),
+                            "    int m_i;", "};",
+                            f"class {cls} {{", "public:", "    int Get(int iIndex);",
+                            *([f"    char m_pad[{arr_off:#x}];"] if arr_off else []),
+                            f"    {inner}* m_ap[1];", "};",
+                            f"int {cls}::Get(int iIndex) {{ {inner}* p = m_ap[iIndex]; if (p) return p->m_i; return 0; }}"]),
+                f"?Get@{cls}@@QAEHH@Z")
     if kind == "arrayget":
         return ("\n".join([f"class {cls} {{", "public:", "    int Get(int iIndex);",
                             *([f"    char m_pad[{arg:#x}];"] if arg else []),

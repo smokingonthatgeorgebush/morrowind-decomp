@@ -3040,3 +3040,34 @@ public:
     unsigned char m_uc1;
 };
 void F0056a110::Set() { m_uc0 = 0x0; m_uc1 = 0x1; }
+
+// 0x0050f720
+class F0050f720 {
+public:
+    char* Get(int iIndex);
+    char m_pad[0x254];
+    int m_ai[1];
+};
+char* F0050f720::Get(int iIndex) { return (char*)&m_ai[iIndex * 3]; }
+
+// 0x00406900
+class F00406900 {
+public:
+    int Get(int iIndex);
+    char m_pad[0x1764];
+    int m_ai[1];
+};
+int F00406900::Get(int iIndex) { return m_ai[iIndex * 11]; }
+
+// 0x004c2700
+struct I004c2700 {
+    char m_pad[0x10];
+    int m_i;
+};
+class F004c2700 {
+public:
+    int Get(int iIndex);
+    char m_pad[0xae50];
+    I004c2700* m_ap[1];
+};
+int F004c2700::Get(int iIndex) { I004c2700* p = m_ap[iIndex]; if (p) return p->m_i; return 0; }
