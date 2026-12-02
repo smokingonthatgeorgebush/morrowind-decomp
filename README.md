@@ -18,9 +18,9 @@ Early days, but moving fast. The compiler and flags are confirmed, the tooling i
 | Functions found | 31,097 (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE) |
 | Code in scope | 3,210,244 bytes |
 | Source files found | 1,171 so far: each one ends with a reconstructible block of static initialisers (`src/tu/`) |
-| Game code matched | **1,225 functions, 60,571 bytes (1.89%)** — hand-written functions in `src/`, up to the 5,492-byte `UI_GetPaletteColour` |
+| Game code matched | **1,370 functions, 66,993 bytes (2.09%)** — hand-written functions in `src/`, up to the 5,492-byte `UI_GetPaletteColour` |
 | Static initialisers matched | **17,224 functions, 379,012 bytes** — the compiler-generated `NI_REGISTER_LOADER` / RTTI / `<iostream>` boilerplate at the end of every `src/tu/` file (11.8% of the image, but it is generated code, not game code) |
-| Matched in total | **18,449 functions, 439,583 bytes (13.7%)** in 1,266 source files |
+| Matched in total | **18,594 functions, 446,005 bytes (13.9%)** in 1,279 source files |
 
 ### Can I trust these numbers?
 
