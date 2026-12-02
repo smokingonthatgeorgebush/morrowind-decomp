@@ -8,7 +8,7 @@ results to the `verified` git branch, where anyone can re-check them.
   python3 tools/publish_results.py --force        # push even if the build failed
 
 The verified branch only ever contains the results of the latest run; every
-run is also kept permanently as a tag `verified-YYYY-MM-DD`, so the full
+run is also kept permanently as a tag `verified-YYYY-MM-DDTHHMMSS`, so the full
 audit trail survives branch updates. Each run records
 
   * the exact main-branch commit that was built,
@@ -137,7 +137,7 @@ def main() -> None:
                f" ({manifest['matched_bytes']} bytes) - main @ {main_commit[:12]}")
         subprocess.run(["git", "commit", "-q", "-m", msg], cwd=wt, check=True)
         subprocess.run(["git", "branch", "-f", args.branch, "HEAD"], cwd=wt, check=True)
-        tag = f"verified-{results['generated'][:10]}"
+        tag = "verified-" + results["generated"][:19].replace(":", "")  # unique per run
         subprocess.run(["git", "tag", "-f", tag, "HEAD"], cwd=wt, check=True)
         subprocess.run(["git", "push", "-f", "-q", "origin", args.branch, tag], cwd=wt, check=True)
         print(f"pushed branch '{args.branch}' and tag {tag}: {msg}")
