@@ -100026,6 +100026,10 @@
           "name": "?CopyTriples@@YAPAUTriple@@PAU1@00@Z"
         },
         {
+          "address": "0x005fcd00",
+          "name": "?InitUI005fcd00@@YA_NXZ"
+        },
+        {
           "address": "0x00653d90",
           "name": "?CopyTriplesGuarded@@YGPAUTriple@@PAU1@00@Z"
         },

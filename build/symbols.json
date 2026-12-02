@@ -2030,6 +2030,15 @@
     "?Dtor@I006762a9@@QAEXXZ": "0x0067666a",
     "?Dtor@I006766d4@@QAEXXZ": "0x0067669f",
     "?Dtor@I00676edd@@QAEXXZ": "0x00676708",
-    "?Dtor@I00676ef9@@QAEXXZ": "0x00676f15"
+    "?Dtor@I00676ef9@@QAEXXZ": "0x00676f15",
+    "_g_us7d4f10": "0x007d4f10",
+    "_g_us7d4fe6": "0x007d4fe6",
+    "_g_us7d4f28": "0x007d4f28",
+    "_g_us7d4f5c": "0x007d4f5c",
+    "_FUN_00595370": "0x00595370",
+    "?Get58@Element@@QAEPAV1@H@Z": "0x00582de0",
+    "?Init58@Element@@QAEXXZ": "0x00583b60",
+    "?SetFlag57F2@Element@@QAEXH@Z": "0x0057f2a0",
+    "_FUN_595370": "0x00595370"
   }
 }

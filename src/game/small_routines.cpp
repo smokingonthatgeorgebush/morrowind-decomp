@@ -133,3 +133,32 @@ void RecordHolder::Assign(const MixedRecord* pSource) {
     m_kRecord.m_i10 = pSource->m_i10;
     m_kRecord.m_i14 = pSource->m_i14;
 }
+
+// UI init skeleton (21 instances share it; operands vary per caller).
+extern "C" unsigned short g_us7d4f10;
+extern "C" unsigned short g_us7d4fe6;
+extern "C" unsigned short g_us7d4f28;
+extern "C" unsigned short g_us7d4f5c;
+class Element {
+public:
+    Element* Get58(int iId);
+    void Init58();
+    void SetFlag57F2(int iValue);
+    void PerformLayout(int iMode);
+    char m_pad00[0x70];
+    void* m_p70;
+};
+extern "C" Element* FUN_595370(unsigned short usId);
+bool __cdecl InitUI005fcd00() {
+    Element* pMain = FUN_595370(g_us7d4f10);
+    Element* pA = pMain->Get58(g_us7d4fe6);
+    Element* pB = pMain->Get58(g_us7d4f28);
+    Element* pC = pMain->Get58(g_us7d4f5c);
+    bool bDirty = pMain->m_p70 != 0;
+    pMain->Init58();
+    pA->SetFlag57F2(0);
+    pB->SetFlag57F2(0);
+    pC->SetFlag57F2(1);
+    if (!bDirty) pMain->PerformLayout(1);
+    return true;
+}
