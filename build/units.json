@@ -97548,6 +97548,22 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004059c0",
+          "name": "?Init004059c0@@YAXXZ"
+        },
+        {
+          "address": "0x004059d0",
+          "name": "?Init004059d0@@YAXXZ"
+        },
+        {
+          "address": "0x004059e0",
+          "name": "?Init004059e0@@YAXXZ"
+        },
+        {
+          "address": "0x004059f0",
+          "name": "?Init004059f0@@YAXXZ"
+        },
+        {
           "address": "0x00405a00",
           "name": "?init00405a00@@YAXXZ"
         },
@@ -98024,6 +98040,18 @@
           "name": "?Take@F00490340@@QAEEXZ"
         },
         {
+          "address": "0x00490bc0",
+          "name": "?Init00490bc0@@YAXXZ"
+        },
+        {
+          "address": "0x00490bd0",
+          "name": "?Init00490bd0@@YAXXZ"
+        },
+        {
+          "address": "0x00490be0",
+          "name": "?Init00490be0@@YAXXZ"
+        },
+        {
           "address": "0x00494360",
           "name": "?Forward@F00494360@@QAEXXZ"
         },
@@ -98226,6 +98254,10 @@
         {
           "address": "0x004ae570",
           "name": "?Get@F004ae570@@QAEHXZ"
+        },
+        {
+          "address": "0x004ae5b0",
+          "name": "?Init004ae5b0@@YAXXZ"
         },
         {
           "address": "0x004b3120",
@@ -98632,6 +98664,34 @@
           "name": "?Get@F0050e590@@QAEHXZ"
         },
         {
+          "address": "0x0050edb0",
+          "name": "?Init0050edb0@@YAXXZ"
+        },
+        {
+          "address": "0x0050edc0",
+          "name": "?Init0050edc0@@YAXXZ"
+        },
+        {
+          "address": "0x0050f080",
+          "name": "?Init0050f080@@YAXXZ"
+        },
+        {
+          "address": "0x0050f090",
+          "name": "?Init0050f090@@YAXXZ"
+        },
+        {
+          "address": "0x0050f400",
+          "name": "?Init0050f400@@YAXXZ"
+        },
+        {
+          "address": "0x0050f410",
+          "name": "?Init0050f410@@YAXXZ"
+        },
+        {
+          "address": "0x0050f420",
+          "name": "?Init0050f420@@YAXXZ"
+        },
+        {
           "address": "0x0050f440",
           "name": "?Get@F0050f440@@QAEPAV1@XZ"
         },
@@ -98960,6 +99020,10 @@
           "name": "?Ctor@F005114a0@@QAEXXZ"
         },
         {
+          "address": "0x0051ad10",
+          "name": "?Init0051ad10@@YAXXZ"
+        },
+        {
           "address": "0x0051f0b0",
           "name": "?Get@F0051f0b0@@QAEHXZ"
         },
@@ -98970,6 +99034,14 @@
         {
           "address": "0x0051f160",
           "name": "?Get@F0051f160@@QAEHXZ"
+        },
+        {
+          "address": "0x0051f190",
+          "name": "?Init0051f190@@YAXXZ"
+        },
+        {
+          "address": "0x0051f1a0",
+          "name": "?Init0051f1a0@@YAXXZ"
         },
         {
           "address": "0x0051f200",
@@ -99176,6 +99248,10 @@
           "name": "?Get@F0056b8a0@@QAEMXZ"
         },
         {
+          "address": "0x00575a90",
+          "name": "?Init00575a90@@YAXXZ"
+        },
+        {
           "address": "0x00576250",
           "name": "?Set@F00576250@@QAEXH@Z"
         },
@@ -99192,8 +99268,20 @@
           "name": "?Set@F00582b40@@QAEXHH@Z"
         },
         {
+          "address": "0x0058bf50",
+          "name": "?Init0058bf50@@YAXXZ"
+        },
+        {
+          "address": "0x0058bff0",
+          "name": "?Init0058bff0@@YAXXZ"
+        },
+        {
           "address": "0x0058c000",
           "name": "?Make0058c000@@YGPAVC0058c000@@HH@Z"
+        },
+        {
+          "address": "0x0058c150",
+          "name": "?Init0058c150@@YAXXZ"
         },
         {
           "address": "0x0058d230",

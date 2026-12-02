@@ -212,6 +212,12 @@ def parse(ins: list[tuple[int, str, str]]):
             r1 = re.fullmatch(r"WORD PTR " + off + ",ax", body[1][1])
             if r1:
                 return "setshort", offof(body[1][1])
+    # Store the result of a zero-argument call into a global.
+    if len(body) == 2 and not retarg and [b[0] for b in body] == ["call", "mov"]:
+        r0 = re.fullmatch(r"0x[0-9a-f]+", body[0][1])
+        r1 = re.fullmatch(r"ds:(0x[0-9a-f]+),eax", body[1][1])
+        if r0 and r1 and body[1][0] == "mov":
+            return "callstore", (int(body[0][1], 16), int(r1.group(1), 16))
     # free() a member pointer through the CRT import.
     if len(body) == 4 and not retarg and [b[0] for b in body] == ["mov", "push", "call", "pop"]:
         r0 = re.fullmatch(r"eax,DWORD PTR " + off, body[0][1])
@@ -667,6 +673,12 @@ def cpp_for(address: int, kind: str, arg) -> tuple[str, str]:
                             "    short m_s;", "};",
                             f"void {cls}::Set(short sValue) {{ m_s = sValue; }}"]),
                 f"?Set@{cls}@@QAEXF@Z")
+    if kind == "callstore":
+        target, gaddr = arg
+        return ("\n".join([f'extern "C" int FUN_{target:08x}();',
+                            f'extern "C" int g_g{gaddr:08x};',
+                            f"void __cdecl Init{address:08x}() {{ g_g{gaddr:08x} = FUN_{target:08x}(); }}"]),
+                f"?Init{address:08x}@@YAXXZ")
     if kind == "freefield":
         return ("\n".join(['extern "C" __declspec(dllimport) void free(void* pValue);',
                             f"class {cls} {{", "public:", "    void Destroy();",
@@ -918,6 +930,9 @@ def main() -> None:
         elif kind == "ctorhelper":
             symbols["symbols"].setdefault(f"_FUN_{arg[0]:08x}", f"0x{arg[0]:08x}")
             symbols["symbols"].setdefault(f"_g_tbl{arg[3]:08x}", f"0x{arg[3]:08x}")
+        elif kind == "callstore":
+            symbols["symbols"].setdefault(f"_FUN_{arg[0]:08x}", f"0x{arg[0]:08x}")
+            symbols["symbols"].setdefault(f"_g_g{arg[1]:08x}", f"0x{arg[1]:08x}")
         elif kind == "callarg1":
             symbols["symbols"].setdefault(f"_FUN_{arg:08x}", f"0x{arg:08x}")
         elif kind == "settingscmd":
