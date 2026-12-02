@@ -2936,72 +2936,56 @@ extern "C" float g_f007c73f0;
 extern "C" float g_f007c73f4;
 extern "C" float g_f007c73f8;
 extern "C" float g_f007c73fc;
-void init0042cfa0() { g_f007c73d0 = 0.0f; g_f007c73d4 = 0.0f; g_f007c73d8 = 0.5f; g_f007c73dc = 1.0f; g_f007c73e0 = 0.0f; g_f007c73e4 = 0.5f; g_f007c73e8 = 1.0f; g_f007c73ec = 1.0f; g_f007c73f0 = 0.5f; g_f007c73f4 = 0.0f; g_f007c73f8 = 1.0f; g_f007c73fc = 0.5f; }
-
-// 0x00412890
+void init0042cfa0() { g_f007c73d0 = 0.0f; g_f007c73d4 = 0.0f; g_f007c73d8 = 0.5f; g_f007c73dc = 1.0f; g_f007c73e0 = 0.0f; g_f007c73e4 = 0.5f; g_f007c73e8 = 1.0f; g_f007c73ec = 1.0f; g_f007c73f0 = 0.5f; g_f007c73f4 = 0.0f; g_f007c73f8 = 1.0f; g_f007c73fc = 0.5f; }// 0x00412890
 class F00412890 {
 public:
     F00412890* Clear();
     char m_pad[0x104];
     int m_i;
 };
-F00412890* F00412890::Clear() { m_i = 0; return this; }
-
-// 0x00490340
+F00412890* F00412890::Clear() { m_i = 0; return this; }// 0x00490340
 class F00490340 {
 public:
     unsigned char Take();
     char m_pad[0xb50c];
     unsigned char m_uc;
 };
-unsigned char F00490340::Take() { unsigned char v = m_uc; m_uc = 0; return v; }
-
-// 0x004979f0
+unsigned char F00490340::Take() { unsigned char v = m_uc; m_uc = 0; return v; }// 0x004979f0
 class F004979f0 {
 public:
     void Clear();
     int m_i0;
     int m_i4;
 };
-void F004979f0::Clear() { m_i0 = 0; m_i4 = 0; }
-
-// 0x004c2780
+void F004979f0::Clear() { m_i0 = 0; m_i4 = 0; }// 0x004c2780
 class F004c2780 {
 public:
     int Get(int iIndex);
     char m_pad[0xae44];
     int m_ai[1];
 };
-int F004c2780::Get(int iIndex) { return m_ai[iIndex]; }
-
-// 0x004c27b0
+int F004c2780::Get(int iIndex) { return m_ai[iIndex]; }// 0x004c27b0
 class F004c27b0 {
 public:
     int Get(int iIndex);
     char m_pad[0xae50];
     int m_ai[1];
 };
-int F004c27b0::Get(int iIndex) { return m_ai[iIndex]; }
-
-// 0x0050f6d0
+int F004c27b0::Get(int iIndex) { return m_ai[iIndex]; }// 0x0050f6d0
 class F0050f6d0 {
 public:
     int Get(int iIndex);
     char m_pad[0x238];
     int m_ai[1];
 };
-int F0050f6d0::Get(int iIndex) { return m_ai[iIndex]; }
-
-// 0x0050f7b0
+int F0050f6d0::Get(int iIndex) { return m_ai[iIndex]; }// 0x0050f7b0
 class F0050f7b0 {
 public:
     int Get(int iIndex);
     char m_pad[0x2f0];
     int m_ai[1];
 };
-int F0050f7b0::Get(int iIndex) { return m_ai[iIndex]; }
-
-// 0x00653490
+int F0050f7b0::Get(int iIndex) { return m_ai[iIndex]; }// 0x00653490
 class F00653490 {
 public:
     int Get();
@@ -3010,18 +2994,14 @@ public:
     char m_pad294[0x24];
     int m_iIndex;
 };
-int F00653490::Get() { return m_ai[m_iIndex]; }
-
-// 0x004dadb0
+int F00653490::Get() { return m_ai[m_iIndex]; }// 0x004dadb0
 class F004dadb0 {
 public:
     void Set(short sValue);
     char m_pad[0xa2];
     short m_s;
 };
-void F004dadb0::Set(short sValue) { m_s = sValue; }
-
-// 0x0056a100
+void F004dadb0::Set(short sValue) { m_s = sValue; }// 0x0056a100
 class F0056a100 {
 public:
     void Set();
@@ -3029,9 +3009,7 @@ public:
     unsigned char m_uc0;
     unsigned char m_uc1;
 };
-void F0056a100::Set() { m_uc0 = 0x1; m_uc1 = 0x0; }
-
-// 0x0056a110
+void F0056a100::Set() { m_uc0 = 0x1; m_uc1 = 0x0; }// 0x0056a110
 class F0056a110 {
 public:
     void Set();
@@ -3039,27 +3017,21 @@ public:
     unsigned char m_uc0;
     unsigned char m_uc1;
 };
-void F0056a110::Set() { m_uc0 = 0x0; m_uc1 = 0x1; }
-
-// 0x0050f720
+void F0056a110::Set() { m_uc0 = 0x0; m_uc1 = 0x1; }// 0x0050f720
 class F0050f720 {
 public:
     char* Get(int iIndex);
     char m_pad[0x254];
     int m_ai[1];
 };
-char* F0050f720::Get(int iIndex) { return (char*)&m_ai[iIndex * 3]; }
-
-// 0x00406900
+char* F0050f720::Get(int iIndex) { return (char*)&m_ai[iIndex * 3]; }// 0x00406900
 class F00406900 {
 public:
     int Get(int iIndex);
     char m_pad[0x1764];
     int m_ai[1];
 };
-int F00406900::Get(int iIndex) { return m_ai[iIndex * 11]; }
-
-// 0x004c2700
+int F00406900::Get(int iIndex) { return m_ai[iIndex * 11]; }// 0x004c2700
 struct I004c2700 {
     char m_pad[0x10];
     int m_i;
@@ -3071,3 +3043,395 @@ public:
     I004c2700* m_ap[1];
 };
 int F004c2700::Get(int iIndex) { I004c2700* p = m_ap[iIndex]; if (p) return p->m_i; return 0; }
+
+// 0x00463be0
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00465b70(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00463be0(int i0, int i1, int i2, int i3) {
+    FUN_00465b70(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5c7));
+}
+
+// 0x00463c10
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00465b70(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00463c10(int i0, int i1, int i2, int i3) {
+    FUN_00465b70(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5c8));
+}
+
+// 0x00463c40
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00465b70(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00463c40(int i0, int i1, int i2, int i3) {
+    FUN_00465b70(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5c9));
+}
+
+// 0x00463c70
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00465b70(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00463c70(int i0, int i1, int i2, int i3) {
+    FUN_00465b70(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5ca));
+}
+
+// 0x00463ca0
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00465b70(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00463ca0(int i0, int i1, int i2, int i3) {
+    FUN_00465b70(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5cb));
+}
+
+// 0x00463cd0
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00465b70(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00463cd0(int i0, int i1, int i2, int i3) {
+    FUN_00465b70(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5cc));
+}
+
+// 0x00463e00
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00463e00(int i0, int i1, int i2, int i3) {
+    FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5b1));
+}
+
+// 0x00463e30
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00463e30(int i0, int i1, int i2, int i3) {
+    FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5b2));
+}
+
+// 0x00463e60
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00463e60(int i0, int i1, int i2, int i3) {
+    FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5b3));
+}
+
+// 0x00463e90
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00463e90(int i0, int i1, int i2, int i3) {
+    FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5b4));
+}
+
+// 0x00463ec0
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00463ec0(int i0, int i1, int i2, int i3) {
+    FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5b5));
+}
+
+// 0x00463ef0
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00463ef0(int i0, int i1, int i2, int i3) {
+    FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5b6));
+}
+
+// 0x00463f20
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00463f20(int i0, int i1, int i2, int i3) {
+    FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5b7));
+}
+
+// 0x00463f50
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00463f50(int i0, int i1, int i2, int i3) {
+    FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5b8));
+}
+
+// 0x00463f80
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00463f80(int i0, int i1, int i2, int i3) {
+    FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5b9));
+}
+
+// 0x00463fb0
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00463fb0(int i0, int i1, int i2, int i3) {
+    FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5ba));
+}
+
+// 0x00463fe0
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00463fe0(int i0, int i1, int i2, int i3) {
+    FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5bb));
+}
+
+// 0x00464010
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00464010(int i0, int i1, int i2, int i3) {
+    FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5bc));
+}
+
+// 0x00464040
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00464040(int i0, int i1, int i2, int i3) {
+    FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5bd));
+}
+
+// 0x00464070
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00464070(int i0, int i1, int i2, int i3) {
+    FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5be));
+}
+
+// 0x004640a0
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd004640a0(int i0, int i1, int i2, int i3) {
+    FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5bf));
+}
+
+// 0x004640d0
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd004640d0(int i0, int i1, int i2, int i3) {
+    FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5c0));
+}
+
+// 0x00464100
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00464100(int i0, int i1, int i2, int i3) {
+    FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5c1));
+}
+
+// 0x00464130
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00464130(int i0, int i1, int i2, int i3) {
+    FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5c2));
+}
+
+// 0x00464160
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00464160(int i0, int i1, int i2, int i3) {
+    FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5c3));
+}
+
+// 0x00464190
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd00464190(int i0, int i1, int i2, int i3) {
+    FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5c4));
+}
+
+// 0x004641c0
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd004641c0(int i0, int i1, int i2, int i3) {
+    FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5c5));
+}
+
+// 0x004641f0
+extern "C" void* g_pWorldController;
+extern "C" long FUN_00466950(int i0, int i1, int i2, int i3, long lSetting);
+#ifndef MW_WORLD_CONTROLLER_STUB
+#define MW_WORLD_CONTROLLER_STUB
+class WorldController {
+public:
+    long GetGameSettingValue(int iSetting);
+};
+#endif
+void __cdecl Cmd004641f0(int i0, int i1, int i2, int i3) {
+    FUN_00466950(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue(0x5c6));
+}

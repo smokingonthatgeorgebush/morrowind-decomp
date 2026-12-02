@@ -212,6 +212,18 @@ def parse(ins: list[tuple[int, str, str]]):
             r1 = re.fullmatch(r"WORD PTR " + off + ",ax", body[1][1])
             if r1:
                 return "setshort", offof(body[1][1])
+    # Script-setting command wrappers: fetch a game setting, then call a
+    # five-argument handler with it appended.
+    if len(body) == 14 and not retarg \
+            and [b[0] for b in body] == ["mov", "push", "call", "mov", "mov", "push", "mov", "push", "mov", "push", "push", "push", "call", "add"]:
+        if body[0][1] == "ecx,DWORD PTR ds:0x7c67dc" and re.fullmatch(r"0x[0-9a-f]+", body[1][1]) \
+                and body[2][1] == "0x40f930" and body[3][1] == "ecx,DWORD PTR [esp+0xc]" \
+                and body[4][1] == "edx,DWORD PTR [esp+0x8]" and body[5][1] == "eax" \
+                and body[6][1] == "eax,DWORD PTR [esp+0x14]" and body[7][1] == "eax" \
+                and body[8][1] == "eax,DWORD PTR [esp+0xc]" and body[9][1] == "ecx" \
+                and body[10][1] == "edx" and body[11][1] == "eax" \
+                and re.fullmatch(r"0x[0-9a-f]+", body[12][1]) and body[13][1] == "esp,0x14":
+            return "settingscmd", (int(body[1][1], 16), int(body[12][1], 16))
     # A function that only stores constants into globals.
     if body and not retarg and all(b[0] == "mov" and re.fullmatch(r"DWORD PTR ds:0x[0-9a-f]+,(0x[0-9a-f]+)", b[1]) for b in body):
         stores = []
@@ -631,6 +643,18 @@ def cpp_for(address: int, kind: str, arg) -> tuple[str, str]:
                             "    short m_s;", "};",
                             f"void {cls}::Set(short sValue) {{ m_s = sValue; }}"]),
                 f"?Set@{cls}@@QAEXF@Z")
+    if kind == "settingscmd":
+        setting, target = arg
+        return ("\n".join([f'extern "C" void* g_pWorldController;',
+                            f'extern "C" long FUN_{target:08x}(int i0, int i1, int i2, int i3, long lSetting);',
+                            "#ifndef MW_WORLD_CONTROLLER_STUB",
+                            "#define MW_WORLD_CONTROLLER_STUB",
+                            "class WorldController {", "public:", "    long GetGameSettingValue(int iSetting);", "};",
+                            "#endif",
+                            f"void __cdecl Cmd{address:08x}(int i0, int i1, int i2, int i3) {{",
+                            f"    FUN_{target:08x}(i0, i1, i2, i3, ((WorldController*)g_pWorldController)->GetGameSettingValue({setting:#x}));",
+                            "}"]),
+                f"?Cmd{address:08x}@@YAXHHHH@Z")
     if kind == "globinit":
         import struct as _struct
         decls = "\n".join(f'extern "C" float g_f{gaddr:08x};' for gaddr, _ in arg)
@@ -847,6 +871,9 @@ def main() -> None:
         elif kind == "ctorhelper":
             symbols["symbols"].setdefault(f"_FUN_{arg[0]:08x}", f"0x{arg[0]:08x}")
             symbols["symbols"].setdefault(f"_g_tbl{arg[3]:08x}", f"0x{arg[3]:08x}")
+        elif kind == "settingscmd":
+            symbols["symbols"].setdefault("_g_pWorldController", "0x007c67dc")
+            symbols["symbols"].setdefault(f"_FUN_{arg[1]:08x}", f"0x{arg[1]:08x}")
         elif kind == "globinit":
             for gaddr, _ in arg:
                 symbols["symbols"].setdefault(f"_g_f{gaddr:08x}", f"0x{gaddr:08x}")
