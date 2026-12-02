@@ -1,0 +1,17 @@
+[
+  {
+    "date": "2026-11-30",
+    "matched_functions": 17469,
+    "matched_bytes": 390984
+  },
+  {
+    "date": "2026-12-01",
+    "matched_functions": 17822,
+    "matched_bytes": 421677
+  },
+  {
+    "date": "2026-12-02",
+    "matched_functions": 18366,
+    "matched_bytes": 436838
+  }
+]
