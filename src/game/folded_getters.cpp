@@ -1467,162 +1467,139 @@ public:
     char m_pad[0x24c];
     int m_i;
 };
-void F006521c0::Set(int iValue) { m_i = iValue; }
-// 0x00405b40
+void F006521c0::Set(int iValue) { m_i = iValue; }// 0x00405b40
 extern "C" void FUN_006e9f80();
 class F00405b40 {
 public:
     void Forward();
 };
-void F00405b40::Forward() { FUN_006e9f80(); }
-// 0x00494360
+void F00405b40::Forward() { FUN_006e9f80(); }// 0x00494360
 extern "C" void FUN_004756c0();
 class F00494360 {
 public:
     void Forward();
 };
-void F00494360::Forward() { FUN_004756c0(); }
-// 0x005679b0
+void F00494360::Forward() { FUN_004756c0(); }// 0x005679b0
 extern "C" void FUN_0052b9d0();
 class F005679b0 {
 public:
     void Forward();
 };
-void F005679b0::Forward() { FUN_0052b9d0(); }
-// 0x005e8850
+void F005679b0::Forward() { FUN_0052b9d0(); }// 0x005e8850
 extern "C" void FUN_005e8860();
 class F005e8850 {
 public:
     void Forward();
 };
-void F005e8850::Forward() { FUN_005e8860(); }
-// 0x00638db0
+void F005e8850::Forward() { FUN_005e8860(); }// 0x00638db0
 extern "C" void FUN_00638dc0();
 class F00638db0 {
 public:
     void Forward();
 };
-void F00638db0::Forward() { FUN_00638dc0(); }
-// 0x0063b1b0
+void F00638db0::Forward() { FUN_00638dc0(); }// 0x0063b1b0
 extern "C" void FUN_0063b1c0();
 class F0063b1b0 {
 public:
     void Forward();
 };
-void F0063b1b0::Forward() { FUN_0063b1c0(); }
-// 0x0063e4b0
+void F0063b1b0::Forward() { FUN_0063b1c0(); }// 0x0063e4b0
 extern "C" void FUN_0063e4c0();
 class F0063e4b0 {
 public:
     void Forward();
 };
-void F0063e4b0::Forward() { FUN_0063e4c0(); }
-// 0x00640680
+void F0063e4b0::Forward() { FUN_0063e4c0(); }// 0x00640680
 extern "C" void FUN_00640690();
 class F00640680 {
 public:
     void Forward();
 };
-void F00640680::Forward() { FUN_00640690(); }
-// 0x006424d0
+void F00640680::Forward() { FUN_00640690(); }// 0x006424d0
 extern "C" void FUN_006424e0();
 class F006424d0 {
 public:
     void Forward();
 };
-void F006424d0::Forward() { FUN_006424e0(); }
-// 0x00643020
+void F006424d0::Forward() { FUN_006424e0(); }// 0x00643020
 extern "C" void FUN_00643030();
 class F00643020 {
 public:
     void Forward();
 };
-void F00643020::Forward() { FUN_00643030(); }
-// 0x00645900
+void F00643020::Forward() { FUN_00643030(); }// 0x00645900
 extern "C" void FUN_00645910();
 class F00645900 {
 public:
     void Forward();
 };
-void F00645900::Forward() { FUN_00645910(); }
-// 0x00648490
+void F00645900::Forward() { FUN_00645910(); }// 0x00648490
 extern "C" void FUN_006484a0();
 class F00648490 {
 public:
     void Forward();
 };
-void F00648490::Forward() { FUN_006484a0(); }
-// 0x006484d0
+void F00648490::Forward() { FUN_006484a0(); }// 0x006484d0
 extern "C" void FUN_006484e0();
 class F006484d0 {
 public:
     void Forward();
 };
-void F006484d0::Forward() { FUN_006484e0(); }
-// 0x00648510
+void F006484d0::Forward() { FUN_006484e0(); }// 0x00648510
 extern "C" void FUN_00648520();
 class F00648510 {
 public:
     void Forward();
 };
-void F00648510::Forward() { FUN_00648520(); }
-// 0x0064a810
+void F00648510::Forward() { FUN_00648520(); }// 0x0064a810
 extern "C" void FUN_0064a820();
 class F0064a810 {
 public:
     void Forward();
 };
-void F0064a810::Forward() { FUN_0064a820(); }
-// 0x0064bb70
+void F0064a810::Forward() { FUN_0064a820(); }// 0x0064bb70
 extern "C" void FUN_0064bb80();
 class F0064bb70 {
 public:
     void Forward();
 };
-void F0064bb70::Forward() { FUN_0064bb80(); }
-// 0x0067142c
+void F0064bb70::Forward() { FUN_0064bb80(); }// 0x0067142c
 extern "C" void FUN_006713a7();
 class F0067142c {
 public:
     void Forward();
 };
-void F0067142c::Forward() { FUN_006713a7(); }
-// 0x00671844
+void F0067142c::Forward() { FUN_006713a7(); }// 0x00671844
 extern "C" void FUN_00671416();
 class F00671844 {
 public:
     void Forward();
 };
-void F00671844::Forward() { FUN_00671416(); }
-// 0x0067666a
+void F00671844::Forward() { FUN_00671416(); }// 0x0067666a
 extern "C" void FUN_00671ba4();
 class F0067666a {
 public:
     void Forward();
 };
-void F0067666a::Forward() { FUN_00671ba4(); }
-// 0x0067669f
+void F0067666a::Forward() { FUN_00671ba4(); }// 0x0067669f
 extern "C" void FUN_00671eb1();
 class F0067669f {
 public:
     void Forward();
 };
-void F0067669f::Forward() { FUN_00671eb1(); }
-// 0x00676f15
+void F0067669f::Forward() { FUN_00671eb1(); }// 0x00676f15
 extern "C" void FUN_00676708();
 class F00676f15 {
 public:
     void Forward();
 };
-void F00676f15::Forward() { FUN_00676708(); }
-// 0x00677362
+void F00676f15::Forward() { FUN_00676708(); }// 0x00677362
 extern "C" void FUN_0067ebf5();
 class F00677362 {
 public:
     void Forward();
 };
 void F00677362::Forward() { FUN_0067ebf5(); }
-
 // 0x00563990
 extern "C" void FUN_0056f1d0();
 class I00563990 {
@@ -1636,7 +1613,6 @@ public:
     I00563990* m_p;
 };
 void F00563990::Forward() { m_p->Forward(); }
-
 // 0x00563cd0
 extern "C" void FUN_0056ebd0();
 class I00563cd0 {
@@ -1650,7 +1626,6 @@ public:
     I00563cd0* m_p;
 };
 void F00563cd0::Forward() { m_p->Forward(); }
-
 // 0x00563ce0
 extern "C" void FUN_0056f730();
 class I00563ce0 {
@@ -1664,7 +1639,6 @@ public:
     I00563ce0* m_p;
 };
 void F00563ce0::Forward() { m_p->Forward(); }
-
 // 0x00563cf0
 extern "C" void FUN_00570ea0();
 class I00563cf0 {
@@ -1678,7 +1652,6 @@ public:
     I00563cf0* m_p;
 };
 void F00563cf0::Forward() { m_p->Forward(); }
-
 // 0x00660980
 extern "C" void FUN_006534a0();
 class I00660980 {
@@ -1692,7 +1665,6 @@ public:
     I00660980* m_p;
 };
 void F00660980::Forward() { m_p->Forward(); }
-
 // 0x00660990
 extern "C" void FUN_006534a0();
 class I00660990 {
@@ -1706,7 +1678,6 @@ public:
     I00660990* m_p;
 };
 void F00660990::Forward() { m_p->Forward(); }
-
 // 0x004b5dc0
 extern "C" void FUN_004ee8b0();
 class I004b5dc0 {
@@ -1720,7 +1691,6 @@ public:
     I004b5dc0* m_p;
 };
 void F004b5dc0::Forward() { m_p->Forward(); }
-
 // 0x004ba940
 extern "C" void FUN_004ee8b0();
 class I004ba940 {
@@ -1734,3 +1704,548 @@ public:
     I004ba940* m_p;
 };
 void F004ba940::Forward() { m_p->Forward(); }
+// 0x005617d0
+class F005617d0 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7();
+    void Forward();
+};
+void F005617d0::Forward() { S7(); }
+// 0x004db000
+class F004db000 {
+public:
+    int Get();
+    char m_pad[0x72];
+    unsigned char m_uc;
+};
+int F004db000::Get() { return m_uc; }
+// 0x0050f610
+class F0050f610 {
+public:
+    int Get();
+    char m_pad[0x4];
+    unsigned char m_uc;
+};
+int F0050f610::Get() { return m_uc; }
+// 0x004daed0
+class I004daed0 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18();
+};
+class F004daed0 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004daed0* m_p;
+};
+void F004daed0::Forward() { m_p->S18(); }
+// 0x004daee0
+class I004daee0 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14();
+};
+class F004daee0 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004daee0* m_p;
+};
+void F004daee0::Forward() { m_p->S14(); }
+// 0x004daef0
+class I004daef0 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19();
+};
+class F004daef0 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004daef0* m_p;
+};
+void F004daef0::Forward() { m_p->S19(); }
+// 0x004daf00
+class I004daf00 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24();
+};
+class F004daf00 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004daf00* m_p;
+};
+void F004daf00::Forward() { m_p->S24(); }
+// 0x004daf10
+class I004daf10 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21();
+};
+class F004daf10 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004daf10* m_p;
+};
+void F004daf10::Forward() { m_p->S21(); }
+// 0x004daf20
+class I004daf20 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25();
+};
+class F004daf20 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004daf20* m_p;
+};
+void F004daf20::Forward() { m_p->S25(); }
+// 0x004daf30
+class I004daf30 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22();
+};
+class F004daf30 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004daf30* m_p;
+};
+void F004daf30::Forward() { m_p->S22(); }
+// 0x004daf40
+class I004daf40 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26();
+};
+class F004daf40 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004daf40* m_p;
+};
+void F004daf40::Forward() { m_p->S26(); }
+// 0x004daf50
+class I004daf50 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23();
+};
+class F004daf50 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004daf50* m_p;
+};
+void F004daf50::Forward() { m_p->S23(); }
+// 0x004daf60
+class I004daf60 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29();
+};
+class F004daf60 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004daf60* m_p;
+};
+void F004daf60::Forward() { m_p->S29(); }
+// 0x004db060
+class I004db060 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28();
+};
+class F004db060 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004db060* m_p;
+};
+void F004db060::Forward() { m_p->S28(); }
+// 0x004db070
+class I004db070 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27();
+};
+class F004db070 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004db070* m_p;
+};
+void F004db070::Forward() { m_p->S27(); }
+// 0x004dadf0
+class F004dadf0 {
+public:
+    int Get();
+    char m_pad[0xa8];
+    unsigned char m_uc;
+};
+int F004dadf0::Get() { return m_uc; }
+// 0x004dae10
+class F004dae10 {
+public:
+    int Get();
+    char m_pad[0xa9];
+    unsigned char m_uc;
+};
+int F004dae10::Get() { return m_uc; }
+// 0x004dae50
+class F004dae50 {
+public:
+    int Get();
+    char m_pad[0xaa];
+    unsigned char m_uc;
+};
+int F004dae50::Get() { return m_uc; }
+// 0x0050f700
+class F0050f700 {
+public:
+    int Get();
+    char m_pad[0x228];
+    unsigned char m_uc;
+};
+int F0050f700::Get() { return m_uc; }
+// 0x0049f930
+class I0049f930 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48(); virtual void S49(); virtual void S50(); virtual void S51(); virtual void S52(); virtual void S53(); virtual void S54(); virtual void S55(); virtual void S56(); virtual void S57(); virtual void S58(); virtual void S59(); virtual void S60(); virtual void S61(); virtual void S62(); virtual void S63(); virtual void S64(); virtual void S65(); virtual void S66(); virtual void S67(); virtual void S68(); virtual void S69(); virtual void S70(); virtual void S71(); virtual void S72(); virtual void S73(); virtual void S74(); virtual void S75(); virtual void S76(); virtual void S77(); virtual void S78(); virtual void S79(); virtual void S80(); virtual void S81(); virtual void S82(); virtual void S83(); virtual void S84(); virtual void S85(); virtual void S86(); virtual void S87(); virtual void S88(); virtual void S89(); virtual void S90();
+};
+class F0049f930 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I0049f930* m_p;
+};
+void F0049f930::Forward() { m_p->S90(); }
+// 0x0049f940
+class I0049f940 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48(); virtual void S49(); virtual void S50(); virtual void S51(); virtual void S52(); virtual void S53(); virtual void S54(); virtual void S55(); virtual void S56(); virtual void S57(); virtual void S58(); virtual void S59(); virtual void S60(); virtual void S61(); virtual void S62(); virtual void S63(); virtual void S64(); virtual void S65(); virtual void S66(); virtual void S67(); virtual void S68(); virtual void S69(); virtual void S70(); virtual void S71(); virtual void S72(); virtual void S73(); virtual void S74(); virtual void S75(); virtual void S76(); virtual void S77(); virtual void S78(); virtual void S79(); virtual void S80(); virtual void S81(); virtual void S82(); virtual void S83(); virtual void S84(); virtual void S85(); virtual void S86(); virtual void S87(); virtual void S88(); virtual void S89(); virtual void S90(); virtual void S91();
+};
+class F0049f940 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I0049f940* m_p;
+};
+void F0049f940::Forward() { m_p->S91(); }
+// 0x0049f950
+class I0049f950 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48(); virtual void S49(); virtual void S50(); virtual void S51(); virtual void S52(); virtual void S53(); virtual void S54(); virtual void S55(); virtual void S56(); virtual void S57(); virtual void S58(); virtual void S59(); virtual void S60(); virtual void S61(); virtual void S62(); virtual void S63(); virtual void S64(); virtual void S65(); virtual void S66(); virtual void S67(); virtual void S68(); virtual void S69(); virtual void S70(); virtual void S71(); virtual void S72(); virtual void S73(); virtual void S74(); virtual void S75(); virtual void S76(); virtual void S77(); virtual void S78(); virtual void S79(); virtual void S80(); virtual void S81(); virtual void S82(); virtual void S83(); virtual void S84(); virtual void S85(); virtual void S86(); virtual void S87(); virtual void S88(); virtual void S89(); virtual void S90(); virtual void S91(); virtual void S92();
+};
+class F0049f950 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I0049f950* m_p;
+};
+void F0049f950::Forward() { m_p->S92(); }
+// 0x004adef0
+class I004adef0 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39();
+};
+class F004adef0 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004adef0* m_p;
+};
+void F004adef0::Forward() { m_p->S39(); }
+// 0x004adf00
+class I004adf00 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48(); virtual void S49(); virtual void S50(); virtual void S51(); virtual void S52(); virtual void S53(); virtual void S54(); virtual void S55(); virtual void S56(); virtual void S57(); virtual void S58(); virtual void S59(); virtual void S60(); virtual void S61(); virtual void S62(); virtual void S63(); virtual void S64(); virtual void S65(); virtual void S66(); virtual void S67(); virtual void S68(); virtual void S69(); virtual void S70(); virtual void S71(); virtual void S72(); virtual void S73(); virtual void S74(); virtual void S75(); virtual void S76(); virtual void S77(); virtual void S78(); virtual void S79(); virtual void S80(); virtual void S81(); virtual void S82(); virtual void S83(); virtual void S84(); virtual void S85(); virtual void S86(); virtual void S87(); virtual void S88(); virtual void S89(); virtual void S90(); virtual void S91(); virtual void S92(); virtual void S93();
+};
+class F004adf00 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004adf00* m_p;
+};
+void F004adf00::Forward() { m_p->S93(); }
+// 0x004daf90
+class I004daf90 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42();
+};
+class F004daf90 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004daf90* m_p;
+};
+void F004daf90::Forward() { m_p->S42(); }
+// 0x004dafa0
+class I004dafa0 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43();
+};
+class F004dafa0 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004dafa0* m_p;
+};
+void F004dafa0::Forward() { m_p->S43(); }
+// 0x004dafb0
+class I004dafb0 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44();
+};
+class F004dafb0 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004dafb0* m_p;
+};
+void F004dafb0::Forward() { m_p->S44(); }
+// 0x004db080
+class I004db080 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47();
+};
+class F004db080 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004db080* m_p;
+};
+void F004db080::Forward() { m_p->S47(); }
+// 0x004db090
+class I004db090 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48();
+};
+class F004db090 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004db090* m_p;
+};
+void F004db090::Forward() { m_p->S48(); }
+// 0x004db0a0
+class I004db0a0 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48(); virtual void S49(); virtual void S50(); virtual void S51(); virtual void S52(); virtual void S53(); virtual void S54(); virtual void S55(); virtual void S56(); virtual void S57(); virtual void S58(); virtual void S59(); virtual void S60(); virtual void S61(); virtual void S62(); virtual void S63(); virtual void S64(); virtual void S65(); virtual void S66(); virtual void S67(); virtual void S68(); virtual void S69(); virtual void S70(); virtual void S71(); virtual void S72(); virtual void S73(); virtual void S74(); virtual void S75(); virtual void S76(); virtual void S77(); virtual void S78(); virtual void S79(); virtual void S80(); virtual void S81(); virtual void S82(); virtual void S83(); virtual void S84(); virtual void S85();
+};
+class F004db0a0 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004db0a0* m_p;
+};
+void F004db0a0::Forward() { m_p->S85(); }
+// 0x004db0b0
+class I004db0b0 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48(); virtual void S49(); virtual void S50(); virtual void S51(); virtual void S52(); virtual void S53(); virtual void S54();
+};
+class F004db0b0 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004db0b0* m_p;
+};
+void F004db0b0::Forward() { m_p->S54(); }
+// 0x004db0c0
+class I004db0c0 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48(); virtual void S49(); virtual void S50(); virtual void S51(); virtual void S52(); virtual void S53(); virtual void S54(); virtual void S55();
+};
+class F004db0c0 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004db0c0* m_p;
+};
+void F004db0c0::Forward() { m_p->S55(); }
+// 0x004db0e0
+class I004db0e0 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48(); virtual void S49(); virtual void S50(); virtual void S51(); virtual void S52(); virtual void S53(); virtual void S54(); virtual void S55(); virtual void S56(); virtual void S57(); virtual void S58(); virtual void S59(); virtual void S60(); virtual void S61(); virtual void S62(); virtual void S63(); virtual void S64(); virtual void S65(); virtual void S66(); virtual void S67(); virtual void S68(); virtual void S69(); virtual void S70(); virtual void S71(); virtual void S72(); virtual void S73(); virtual void S74(); virtual void S75(); virtual void S76(); virtual void S77(); virtual void S78(); virtual void S79(); virtual void S80(); virtual void S81(); virtual void S82(); virtual void S83(); virtual void S84(); virtual void S85(); virtual void S86(); virtual void S87(); virtual void S88(); virtual void S89();
+};
+class F004db0e0 {
+public:
+    void Forward();
+    char m_pad[0x6c];
+    I004db0e0* m_p;
+};
+void F004db0e0::Forward() { m_p->S89(); }
+// 0x004ec7f0
+class I004ec7f0 {
+public:
+    virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48(); virtual void S49(); virtual void S50(); virtual void S51(); virtual void S52(); virtual void S53(); virtual void S54();
+};
+class F004ec7f0 {
+public:
+    void Forward();
+    char m_pad[0x28];
+    I004ec7f0* m_p;
+};
+void F004ec7f0::Forward() { m_p->S54(); }
+// 0x00445a60
+class F00445a60 {
+public:
+    int Get();
+    char m_pad[0x14];
+    unsigned char m_us;
+};
+int F00445a60::Get() { return (m_us >> 0x3) & 0x1; }
+// 0x00474d00
+extern char g_szEmptyString[];
+class F00474d00 {
+public:
+    const char* Get();
+    char m_pad[0x30];
+    const char* m_pc;
+};
+const char* F00474d00::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
+// 0x00474d10
+extern char g_szEmptyString[];
+class F00474d10 {
+public:
+    const char* Get();
+    char m_pad[0x34];
+    const char* m_pc;
+};
+const char* F00474d10::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
+// 0x0049fe60
+extern char g_szEmptyString[];
+class F0049fe60 {
+public:
+    const char* Get();
+    char m_pad[0x38];
+    const char* m_pc;
+};
+const char* F0049fe60::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
+// 0x004a1330
+extern char g_szEmptyString[];
+class F004a1330 {
+public:
+    const char* Get();
+    char m_pad[0x48];
+    const char* m_pc;
+};
+const char* F004a1330::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
+// 0x004a41a0
+extern char g_szEmptyString[];
+class F004a41a0 {
+public:
+    const char* Get();
+    char m_pad[0x6c];
+    const char* m_pc;
+};
+const char* F004a41a0::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
+// 0x004aaf30
+extern char g_szEmptyString[];
+class F004aaf30 {
+public:
+    const char* Get();
+    char m_pad[0x28];
+    const char* m_pc;
+};
+const char* F004aaf30::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
+// 0x004b3120
+extern char g_szEmptyString[];
+class F004b3120 {
+public:
+    const char* Get();
+    char m_pad[0x10];
+    const char* m_pc;
+};
+const char* F004b3120::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
+// 0x004d36a0
+extern char g_szEmptyString[];
+class F004d36a0 {
+public:
+    const char* Get();
+    char m_pad[0x54];
+    const char* m_pc;
+};
+const char* F004d36a0::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
+// 0x004da5d0
+extern char g_szEmptyString[];
+class F004da5d0 {
+public:
+    const char* Get();
+    char m_pad[0x70];
+    const char* m_pc;
+};
+const char* F004da5d0::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
+// 0x004f2880
+extern char g_szEmptyString[];
+class F004f2880 {
+public:
+    const char* Get();
+    char m_pad[0x44];
+    const char* m_pc;
+};
+const char* F004f2880::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
+// 0x004f2890
+extern char g_szEmptyString[];
+class F004f2890 {
+public:
+    const char* Get();
+    char m_pad[0x50];
+    const char* m_pc;
+};
+const char* F004f2890::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
+// 0x004f28a0
+extern char g_szEmptyString[];
+class F004f28a0 {
+public:
+    const char* Get();
+    char m_pad[0x4c];
+    const char* m_pc;
+};
+const char* F004f28a0::Get() { if (m_pc) return m_pc; return g_szEmptyString; }
+// 0x0050f5a0
+class F0050f5a0 {
+public:
+    int Get();
+    char m_pad[0x8];
+    unsigned short m_us;
+};
+int F0050f5a0::Get() { return (m_us >> 0xa) & 0x1; }
+// 0x0050f5b0
+class F0050f5b0 {
+public:
+    int Get();
+    char m_pad[0x8];
+    unsigned short m_us;
+};
+int F0050f5b0::Get() { return (m_us >> 0x9) & 0x1; }
+// 0x0050f5c0
+class F0050f5c0 {
+public:
+    int Get();
+    char m_pad[0x8];
+    unsigned short m_us;
+};
+int F0050f5c0::Get() { return (m_us >> 0xc) & 0x1; }
+// 0x0050f5d0
+class F0050f5d0 {
+public:
+    int Get();
+    char m_pad[0x8];
+    unsigned short m_us;
+};
+int F0050f5d0::Get() { return (m_us >> 0xd) & 0x1; }
+// 0x0050f5e0
+class F0050f5e0 {
+public:
+    int Get();
+    char m_pad[0x8];
+    unsigned short m_us;
+};
+int F0050f5e0::Get() { return (m_us >> 0xb) & 0x1; }
+
+// 0x0050e100
+extern "C" char g_szAt007de6cc[];
+class F0050e100 {
+public:
+    const char* Get();
+    char m_pad[0x74];
+    const char* m_pc;
+};
+const char* F0050e100::Get() { if (m_pc) return m_pc; return g_szAt007de6cc; }

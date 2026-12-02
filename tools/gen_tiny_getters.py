@@ -149,6 +149,26 @@ def parse(ins: list[tuple[int, str, str]]):
         return "false", 0
     if len(body) == 1 and body[0] == ("mov", "eax,DWORD PTR [esp+0x4]") and not retarg:
         return "arg0", 0
+    # Byte/word loads widened into eax, optionally with a bit extraction.
+    if len(body) == 2 and not retarg and body[0] == ("xor", "eax,eax"):
+        r = re.fullmatch(r"al,BYTE PTR " + off, body[1][1])
+        if body[1][0] == "mov" and r:
+            return "ucharint", offof(body[1][1])
+    if len(body) == 4 and not retarg and body[0] == ("xor", "eax,eax"):
+        r = re.fullmatch(r"al,BYTE PTR " + off, body[1][1])
+        r2 = re.fullmatch(r"eax,0x([0-9a-f]+)", body[3][1])
+        if body[1][0] == "mov" and r and body[2][0] == "shr" and r2:
+            return "ucharintbits", (offof(body[1][1]), int(body[2][1].split(",")[1], 16), int(r2.group(1), 16))
+        r = re.fullmatch(r"ax,WORD PTR " + off, body[1][1])
+        if body[1][0] == "mov" and r and body[2][0] == "shr" and r2:
+            return "ushortbits", (offof(body[1][1]), int(body[2][1].split(",")[1], 16), int(r2.group(1), 16))
+    # pointer-or-default-string getter
+    if len(body) == 4 and not retarg and body[1] == ("test", "eax,eax") and body[2][0] == "jne" \
+            and body[2][1] == f"0x{ins[-1][0]:x}":
+        r0 = re.fullmatch(r"eax,DWORD PTR " + off, body[0][1])
+        r3 = re.fullmatch(r"eax,(0x[0-9a-f]+)", body[3][1])
+        if body[0][0] == "mov" and r0 and body[3][0] == "mov" and r3:
+            return "strorEmpty", (offof(body[0][1]), int(r3.group(1), 16))
     # Tail-jump thunks (the last instruction is an unconditional jmp).
     if text[-1][0] == "jmp":
         r = re.fullmatch(r"(0x[0-9a-f]+)", text[-1][1])
@@ -160,6 +180,15 @@ def parse(ins: list[tuple[int, str, str]]):
                 r2 = re.fullmatch(r"ecx,DWORD PTR " + off, body[0][1])
                 if r2:
                     return "thisjmp", (offof(body[0][1]), target)
+        r = re.fullmatch(r"DWORD PTR \[eax\+0x([0-9a-f]+)\]", text[-1][1])
+        if r:
+            slot = int(r.group(1), 16) // 4
+            if len(body) == 1 and body[0] == ("mov", "eax,DWORD PTR [ecx]"):
+                return "vcall", (0, slot)
+            if len(body) == 2 and body[0][0] == "mov" and body[1] == ("mov", "eax,DWORD PTR [ecx]"):
+                r2 = re.fullmatch(r"ecx,DWORD PTR " + off, body[0][1])
+                if r2:
+                    return "vcall", (offof(body[0][1]), slot)
     return None
 
 
@@ -284,6 +313,46 @@ def cpp_for(address: int, kind: str, arg) -> tuple[str, str]:
                             f"    void* m_p;", "};",
                             f"{cls}* {cls}::Set(void* pValue) {{ m_p = pValue; return this; }}"]),
                 f"?Set@{cls}@@QAEPAV1@PAX@Z")
+    if kind == "ucharint":
+        return ("\n".join([f"class {cls} {{", "public:", "    int Get();",
+                            *([f"    char m_pad[{arg:#x}];"] if arg else []),
+                            "    unsigned char m_uc;", "};",
+                            f"int {cls}::Get() {{ return m_uc; }}"]),
+                f"?Get@{cls}@@QAEHXZ")
+    if kind in ("ucharintbits", "ushortbits"):
+        o, shift, mask = arg
+        mtype = "unsigned char" if kind == "ucharintbits" else "unsigned short"
+        return ("\n".join([f"class {cls} {{", "public:", "    int Get();",
+                            *([f"    char m_pad[{o:#x}];"] if o else []),
+                            f"    {mtype} m_us;", "};",
+                            f"int {cls}::Get() {{ return (m_us >> {shift:#x}) & {mask:#x}; }}"]),
+                f"?Get@{cls}@@QAEHXZ")
+    if kind == "strorEmpty":
+        o, addr = arg
+        if addr == 0x7C6180:
+            decl, fallback = "extern char g_szEmptyString[];", "g_szEmptyString"
+        else:
+            decl, fallback = f'extern "C" char g_szAt{addr:08x}[];', f"g_szAt{addr:08x}"
+        return ("\n".join([decl,
+                            f"class {cls} {{", "public:", "    const char* Get();",
+                            *([f"    char m_pad[{o:#x}];"] if o else []),
+                            "    const char* m_pc;", "};",
+                            f"const char* {cls}::Get() {{ if (m_pc) return m_pc; return {fallback}; }}"]),
+                f"?Get@{cls}@@QAEPBDXZ")
+    if kind == "vcall":
+        o, slot = arg
+        virtuals = " ".join(f"virtual void S{i}();" for i in range(slot + 1))
+        if not o:
+            return ("\n".join([f"class {cls} {{", "public:", *([f"    {virtuals}"] if slot >= 0 else []),
+                                "    void Forward();", "};",
+                                f"void {cls}::Forward() {{ S{slot}(); }}"]),
+                    f"?Forward@{cls}@@QAEXXZ")
+        inner = f"I{address:08x}"
+        return ("\n".join([f"class {inner} {{", "public:", f"    {virtuals}", "};",
+                            f"class {cls} {{", "public:", "    void Forward();",
+                            f"    char m_pad[{o:#x}];", f"    {inner}* m_p;", "};",
+                            f"void {cls}::Forward() {{ m_p->S{slot}(); }}"]),
+                f"?Forward@{cls}@@QAEXXZ")
     if kind == "jmp":
         return ("\n".join([f'extern "C" void FUN_{arg:08x}();',
                             f"class {cls} {{", "public:", "    void Forward();", "};",
@@ -358,6 +427,8 @@ def main() -> None:
             symbols["symbols"].setdefault(f"_FUN_{arg:08x}", f"0x{arg:08x}")
         elif kind == "thisjmp":
             symbols["symbols"].setdefault(f"?Forward@I{a:08x}@@QAEXXZ", f"0x{arg[1]:08x}")
+        elif kind == "strorEmpty" and arg[1] != 0x7C6180:
+            symbols["symbols"].setdefault(f"_g_szAt{arg[1]:08x}", f"0x{arg[1]:08x}")
     (ROOT / "build/symbols.json").write_text(json.dumps(symbols, indent=2) + "\n")
     if unit is None:
         unit = {"source": SOURCE, "module": "game", "functions": []}
