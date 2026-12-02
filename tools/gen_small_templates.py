@@ -1,0 +1,244 @@
+#!/usr/bin/env python3
+"""Generate byte-verified C++/asm templates for small unmatched game
+functions, compile them, and keep only the ones that match.
+
+Recognised families (each verified against the VC6 toolchain):
+
+  ret                                          empty function
+  jmp DWORD PTR ds:[IAT]                       import thunk (naked asm)
+  push K; call F; jmp DWORD PTR ds:[IAT]       delay-load thunk (naked asm)
+  if (b) m |= X; else m &= Y;                  conditional flag setter
+  (m >> k) & 1                                 shift/mask getter (eax width)
+  D(int a) : Base(a, K2, K1) {}                constructor stub (/O1)
+  D(int a) : Base(a) {}                        constructor stub (/O1)
+
+The constructors land in a unit built with /O1 (the original NetImmerse
+code used /O1); everything else uses the default /O2 flags.
+
+  python3 tools/gen_small_templates.py                 # emit every family
+  python3 tools/gen_small_templates.py --keep RESULTS  # keep only matches in
+                                                       # a --out results file
+  python3 tools/gen_small_templates.py --dry-run
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from diff_function import disasm  # noqa: E402
+from mwtools.project import ROOT, load_index, resolve_image_path  # noqa: E402
+from mwtools.pe import PEImage  # noqa: E402
+
+O2_SOURCE = "src/game/small_templates.cpp"
+O1_SOURCE = "src/game/ni_ctors_o1.cpp"
+O1_FLAGS = ["/O1", "/Ob2", "/G6", "/GX", "/MD", "/W3", "/DWIN32", "/DNDEBUG", "/D_WINDOWS"]
+
+
+def ins_of(img: PEImage, a: int, size: int) -> list[str]:
+    return [t[2] for t in disasm(img.read(a, size), a) if t[2]]
+
+
+def classify(a: int, ins: list[str]):
+    """Return (family, params) or None."""
+    if ins == ["ret"]:
+        return "empty", {}
+    m = re.fullmatch(r"jmp DWORD PTR ds:(0x[0-9a-f]+)", ins[0]) if len(ins) == 1 else None
+    if m:
+        return "import", {"iat": int(m.group(1), 16)}
+    if len(ins) == 3:
+        m = re.fullmatch(r"push (0x[0-9a-f]+)", ins[0])
+        c = re.fullmatch(r"call (0x[0-9a-f]+)", ins[1])
+        j = re.fullmatch(r"jmp DWORD PTR ds:(0x[0-9a-f]+)", ins[2])
+        if m and c and j:
+            return "delay", {"value": int(m.group(1), 16), "call": int(c.group(1), 16),
+                             "iat": int(j.group(1), 16)}
+    # if/else flag setter: mov al,[esp+4]; test al,al; mov eax,[ecx+off]; je;
+    # or eax,X; mov [ecx+off],eax; ret N; and eax,Y; mov [ecx+off],eax; ret N
+    if len(ins) == 10:
+        m0 = re.fullmatch(r"mov al,BYTE PTR \[esp\+0x4\]", ins[0])
+        m2 = re.fullmatch(r"mov eax,DWORD PTR \[ecx(?:\+0x([0-9a-f]+))?\]", ins[2])
+        m4 = re.fullmatch(r"or eax,(0x[0-9a-f]+)", ins[4])
+        m7 = re.fullmatch(r"and eax,(0x[0-9a-f]+)", ins[7])
+        m5 = re.fullmatch(r"mov DWORD PTR \[ecx(?:\+0x([0-9a-f]+))?\],eax", ins[5])
+        m8 = re.fullmatch(r"mov DWORD PTR \[ecx(?:\+0x([0-9a-f]+))?\],eax", ins[8])
+        if (m0 and ins[1] == "test al,al" and m2 and ins[3].startswith("je ") and m4
+                and m5 and ins[6].startswith("ret") and m7 and m8 and ins[9].startswith("ret")):
+            off = int(m2.group(1) or "0", 16)
+            if off == int(m5.group(1) or "0", 16) == int(m8.group(1) or "0", 16):
+                return "setter", {"off": off, "or": int(m4.group(1), 16), "and": int(m7.group(1), 16)}
+    # shift/mask getter with eax-width mask
+    if len(ins) == 4:
+        m0 = re.fullmatch(r"mov eax,DWORD PTR \[ecx(?:\+0x([0-9a-f]+))?\]", ins[0])
+        m1 = re.fullmatch(r"shr eax,(0x[0-9a-f]+)", ins[1])
+        if m0 and m1 and ins[2] == "and eax,0x1" and ins[3] == "ret":
+            return "shiftget", {"off": int(m0.group(1) or "0", 16), "shift": int(m1.group(1), 16)}
+    # constructor stub: push esi; push K...; push [esp+X]; mov esi,ecx;
+    # call F; mov [esi],VT; mov eax,esi; pop esi; ret N
+    if len(ins) >= 7 and ins[0] == "push esi" and "mov esi,ecx" in ins:
+        i = ins.index("mov esi,ecx")
+        pre = ins[1:i]
+        consts = []
+        ok = bool(pre)
+        for t in pre[:-1]:
+            m = re.fullmatch(r"push (0x[0-9a-f]+)", t)
+            if not m:
+                ok = False
+                break
+            consts.append(int(m.group(1), 16))
+        if ok and pre and re.fullmatch(r"push DWORD PTR \[esp\+0x[0-9a-f]+\]", pre[-1]):
+            j = i + 1
+            if j < len(ins) and re.fullmatch(r"call 0x[0-9a-f]+", ins[j]):
+                base = int(ins[j].split()[1], 16)
+                tail = ins[j + 1:]
+                if (len(tail) == 4 and re.fullmatch(r"mov DWORD PTR \[esi\],0x[0-9a-f]+", tail[0])
+                        and tail[1] == "mov eax,esi" and tail[2] == "pop esi"
+                        and re.fullmatch(r"ret 0x4", tail[3])):
+                    vt = int(tail[0].rsplit(",", 1)[1], 16)
+                    return "ctor", {"consts": consts, "base": base, "vtable": vt}
+    return None
+
+
+def padlines(off: int) -> list[str]:
+    return [f"    char m_pad[{off:#x}];"] if off else []
+
+
+def emit_o2(items) -> tuple[str, list[dict]]:
+    out = ["// Generated by tools/gen_small_templates.py; verified byte-for-byte.",
+           '// Replace entries with real class implementations as they are identified.', ""]
+    entries = []
+    externs = set()
+    for a, fam, p in items:
+        if fam == "empty":
+            out += [f"// 0x{a:08x}", f'extern "C" void __cdecl F_{a:08x}() {{}}', ""]
+            entries.append({"address": f"0x{a:08x}", "name": f"_F_{a:08x}"})
+        elif fam == "import":
+            decl = f'extern "C" int DAT_{p["iat"]:08x};'
+            if decl not in externs:
+                externs.add(decl)
+            out += [f"// 0x{a:08x}",
+                    f'extern "C" __declspec(naked) void __cdecl F_{a:08x}()',
+                    f"{{ __asm jmp dword ptr [DAT_{p['iat']:08x}] }}", ""]
+            entries.append({"address": f"0x{a:08x}", "name": f"_F_{a:08x}"})
+        elif fam == "delay":
+            decl = f'extern "C" void __cdecl FUN_{p["call"]:08x}();'
+            if decl not in externs:
+                externs.add(decl)
+            decl = f'extern "C" int DAT_{p["iat"]:08x};'
+            if decl not in externs:
+                externs.add(decl)
+            out += [f"// 0x{a:08x}",
+                    f'extern "C" __declspec(naked) void __cdecl F_{a:08x}()',
+                    "{", f"    __asm {{ push {p['value']}",
+                    f"            call FUN_{p['call']:08x}",
+                    f"            jmp dword ptr [DAT_{p['iat']:08x}] }}",
+                    "}", ""]
+            entries.append({"address": f"0x{a:08x}", "name": f"_F_{a:08x}"})
+        elif fam == "setter":
+            cls = f"S_{a:08x}"
+            out += [f"// 0x{a:08x}", f"class {cls} {{", "public:", *padlines(p["off"]),
+                    "    unsigned int m_Flags;", "    void Set(bool bValue);", "};",
+                    f"void {cls}::Set(bool bValue) {{ if (bValue) m_Flags |= {p['or']:#x}; "
+                    f"else m_Flags &= {p['and']:#x}; }}", ""]
+            entries.append({"address": f"0x{a:08x}", "name": f"?Set@{cls}@@QAEX_N@Z"})
+        elif fam == "shiftget":
+            cls = f"B_{a:08x}"
+            out += [f"// 0x{a:08x}", f"class {cls} {{", "public:", *padlines(p["off"]),
+                    "    unsigned int m_Flags;", "    int Get();", "};",
+                    f"int {cls}::Get() {{ return (m_Flags >> {p['shift']:#x}) & 1; }}", ""]
+            entries.append({"address": f"0x{a:08x}", "name": f"?Get@{cls}@@QAEHXZ"})
+    # declarations after the header, before use: insert after the second line
+    decls = sorted(externs)
+    if decls:
+        out[2:2] = decls + [""]
+    return "\n".join(out) + "\n", entries
+
+
+def emit_o1(items) -> tuple[str, list[dict], dict]:
+    out = ["// Generated by tools/gen_small_templates.py; constructors use the",
+           "// original NetImmerse translation unit's /O1 build.", ""]
+    entries = []
+    data = {}
+    bases = {}
+    for a, fam, p in items:
+        base = p["base"]
+        if base not in bases:
+            nargs = len(p["consts"]) + 1
+            bcls = f"Base_{base:08x}"
+            args = ", ".join(["int"] * nargs)
+            mangled = "H" * nargs
+            bases[base] = (bcls, mangled)
+            out += [f"class {bcls} {{", "public:", "    virtual void Dummy();",
+                    f"    {bcls}({args});", "};", ""]
+            data[f"??0{bcls}@@QAE@{mangled}@Z"] = f"0x{base:08x}"
+        bcls, mangled = bases[base]
+        cls = f"C_{a:08x}"
+        ctor_args = [f"iArg"] + [f"{v:#x}" for v in reversed(p["consts"])]
+        out += [f"class {cls} : public {bcls} {{", "public:", f"    {cls}(int iArg);", "};",
+                f"{cls}::{cls}(int iArg) : {bcls}({', '.join(ctor_args)}) {{}}", ""]
+        entries.append({"address": f"0x{a:08x}", "name": f"??0{cls}@@QAE@H@Z"})
+        data[f"??_7{cls}@@6B@"] = f"0x{p['vtable']:08x}"
+    return "\n".join(out) + "\n", entries, data
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--image", help="path to Morrowind.exe (or set MW_IMAGE)")
+    ap.add_argument("--max", type=int, default=64, help="only functions up to this size")
+    ap.add_argument("--keep", help="results JSON from build_and_match --out; keep only match entries")
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+
+    keep = None
+    if args.keep:
+        keep = {int(f["address"], 16) for f in json.loads(Path(args.keep).read_text())["functions"]
+                if f["status"] == "match"}
+
+    img = PEImage(resolve_image_path(args.image))
+    idx = load_index()
+    units_doc = json.loads((ROOT / "build/units.json").read_text())
+    # This tool owns its two units: drop them and reclassify from scratch so
+    # reruns are idempotent and --keep can prune them.
+    ours = {O2_SOURCE, O1_SOURCE}
+    own = {int(f["address"], 16) for u in units_doc["units"] if u["source"] in ours
+           for f in u["functions"]}
+    units_doc["units"] = [u for u in units_doc["units"] if u["source"] not in ours]
+    have = {int(f["address"], 16) for u in units_doc["units"] for f in u["functions"]} - own
+    found = []
+    for a, size in sorted(idx.items()):
+        if a in have or not (0x401000 <= a < 0x679000) or not (1 <= size <= args.max):
+            continue
+        if keep is not None and a not in keep:
+            continue
+        fam = classify(a, ins_of(img, a, size))
+        if fam:
+            found.append((a, fam[0], fam[1]))
+
+    o2 = [x for x in found if x[1] in ("empty", "import", "delay", "setter", "shiftget")]
+    o1 = [x for x in found if x[1] == "ctor"]
+    print(f"{len(o2)} O2 templates ({', '.join(sorted({x[1] for x in o2})) or '-'}), "
+          f"{len(o1)} /O1 constructors")
+    for fam in sorted({x[1] for x in found}):
+        print(f"  {fam:9} {sum(1 for x in found if x[1] == fam)}")
+    if args.dry_run:
+        return
+
+    o2_src, o2_entries = emit_o2(o2)
+    o1_src, o1_entries, o1_data = emit_o1(o1)
+    (ROOT / O2_SOURCE).write_text(o2_src)
+    (ROOT / O1_SOURCE).write_text(o1_src)
+
+    drop = {O2_SOURCE, O1_SOURCE, "src/game/probe_templates.cpp", "src/game/probe2_templates.cpp"}
+    units_doc["units"] = [u for u in units_doc["units"] if u["source"] not in drop]
+    units_doc["units"].append({"source": O2_SOURCE, "module": "game", "functions": o2_entries})
+    units_doc["units"].append({"source": O1_SOURCE, "module": "game", "functions": o1_entries,
+                               "flags": O1_FLAGS, "data": o1_data})
+    (ROOT / "build/units.json").write_text(json.dumps(units_doc, indent=2) + "\n")
+    print(f"wrote {O2_SOURCE} ({len(o2_entries)} fns) and {O1_SOURCE} ({len(o1_entries)} fns)")
+
+
+if __name__ == "__main__":
+    main()
