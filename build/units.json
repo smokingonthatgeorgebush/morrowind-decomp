@@ -101021,6 +101021,130 @@
           "name": "?Run@F00642400@@QAEXHH@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/ui_global_inits.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e8860",
+          "name": "_Run_005e8860"
+        },
+        {
+          "address": "0x00638dc0",
+          "name": "_Run_00638dc0"
+        },
+        {
+          "address": "0x0063b1c0",
+          "name": "_Run_0063b1c0"
+        },
+        {
+          "address": "0x0063e4c0",
+          "name": "_Run_0063e4c0"
+        },
+        {
+          "address": "0x00640690",
+          "name": "_Run_00640690"
+        },
+        {
+          "address": "0x006424e0",
+          "name": "_Run_006424e0"
+        },
+        {
+          "address": "0x00643030",
+          "name": "_Run_00643030"
+        },
+        {
+          "address": "0x00645910",
+          "name": "_Run_00645910"
+        },
+        {
+          "address": "0x006484a0",
+          "name": "_Run_006484a0"
+        },
+        {
+          "address": "0x006484e0",
+          "name": "_Run_006484e0"
+        },
+        {
+          "address": "0x00648520",
+          "name": "_Run_00648520"
+        },
+        {
+          "address": "0x0064a820",
+          "name": "_Run_0064a820"
+        },
+        {
+          "address": "0x0064bb80",
+          "name": "_Run_0064bb80"
+        }
+      ]
+    },
+    {
+      "source": "src/tu/ios_init_004626b0.cpp",
+      "module": "game",
+      "data": {
+        "__Ios_init": "0x007c81f9",
+        "__Wios_init": "0x007c81f8"
+      },
+      "functions": [
+        {
+          "address": "0x004626b0",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x004626d0",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x004627c0",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x004627e0",
+          "name": "_$E29"
+        }
+      ]
+    },
+    {
+      "source": "src/tu/ios_init_00523470.cpp",
+      "module": "game",
+      "data": {
+        "__Ios_init": "0x007cf3c5",
+        "__Wios_init": "0x007cf3c4"
+      },
+      "functions": [
+        {
+          "address": "0x00523470",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00523490",
+          "name": "_$E23"
+        },
+        {
+          "address": "0x00523560",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x00523580",
+          "name": "_$E29"
+        }
+      ]
+    },
+    {
+      "source": "src/game/folded_atexit.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0047f010",
+          "name": "_I_0047f010"
+        },
+        {
+          "address": "0x004d5190",
+          "name": "_I_004d5190"
+        }
+      ]
     }
   ]
 }
