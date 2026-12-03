@@ -825,6 +825,10 @@
         {
           "address": "0x004e25e0",
           "name": "?SetName@Cell@@UAEXPBD@Z"
+        },
+        {
+          "address": "0x004e28d0",
+          "name": "?GetRegion@Cell@@QAEPAVRegion@@XZ"
         }
       ]
     },

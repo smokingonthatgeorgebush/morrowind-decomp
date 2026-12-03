@@ -18,6 +18,12 @@ void Cell::SetName(const char* pcName) {
     TES3_SetStringSlot(&m_pcName, szName);
 }
 
+Region* Cell::GetRegion() {
+    unsigned char ucFlags = (unsigned char)m_uiCellFlags;
+    if ((ucFlags & 1) && !(ucFlags & 0x80)) return 0;
+    return m_pRegion;
+}
+
 int Cell::GetExteriorGridX() {
     if (m_uiCellFlags & 1) return 0;
     return m_iGridX;
