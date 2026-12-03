@@ -3234,6 +3234,22 @@
         {
           "address": "0x00595a10",
           "name": "?UI_FindHelpLayerMenu@@YAPAVElement@@F@Z"
+        },
+        {
+          "address": "0x00595e20",
+          "name": "?UI_RequestClearHelpMenu@@YAXXZ"
+        },
+        {
+          "address": "0x0063cc30",
+          "name": "?FUN_0063cc30@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x00642850",
+          "name": "?FUN_00642850@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x00649cc0",
+          "name": "?FUN_00649cc0@@YAXPAVElement@@@Z"
         }
       ]
     },

@@ -92,3 +92,25 @@ Element* UI_FindHelpLayerMenu(UI_ID id) {
     }
     return 0;
 }
+
+// Working name: raises the flag that clears the help menu on the next update.
+void UI_RequestClearHelpMenu() {
+    g_pWorldController->m_pMenuController->m_bFlagClearHelpMenu = true;
+}
+
+// The menu's own id globals live in its original translation unit (src/tu).
+extern UI_ID g_idPartDragMenu_main;         // 0x007D7908
+extern UI_ID g_idPartNonDragMenu_main;      // 0x007D7E50
+extern UI_ID g_idPartScrollPane_outer_frame;   // 0x007D81C0
+
+void FUN_0063cc30(Element* pElement) {
+    pElement->FindChild(g_idPartDragMenu_main);
+}
+
+void FUN_00642850(Element* pElement) {
+    pElement->FindChild(g_idPartNonDragMenu_main);
+}
+
+void FUN_00649cc0(Element* pElement) {
+    pElement->FindChild(g_idPartScrollPane_outer_frame);
+}
