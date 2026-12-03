@@ -114,6 +114,7 @@ public:
     void PlayEventMusic(const char* pcPath, bool bCrossfade);   // 0x00410fa0
     float GetSimulationTimestamp();                // 0x00411000: hours since the start of year 0
     void UpdateTiming();                           // 0x00453610
+    void UpdateDeltaTime();                        // 0x00453630 (MWSE: updateDeltaTime)
 
     int m_iFramesSinceLastFPSMeasure;        // +0x000
     int m_iFramesPerFPSMeasure;              // +0x004

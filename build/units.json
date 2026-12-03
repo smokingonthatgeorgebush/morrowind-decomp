@@ -3468,6 +3468,10 @@
         {
           "address": "0x00453610",
           "name": "?UpdateTiming@WorldController@@QAEXXZ"
+        },
+        {
+          "address": "0x00453630",
+          "name": "?UpdateDeltaTime@WorldController@@QAEXXZ"
         }
       ]
     },

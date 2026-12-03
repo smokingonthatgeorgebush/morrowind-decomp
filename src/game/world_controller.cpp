@@ -1,5 +1,6 @@
 // TES3::WorldController (global at 0x007c67dc): global scripts, the
 // recharger, event music, the calendar and frame timing.
+#include <stdlib.h>
 #include <game/audio_controller.h>
 #include <game/global_variable.h>
 #include <game/iterated_list.h>
@@ -114,6 +115,28 @@ void WorldController::PlayEventMusic(const char* pcPath, bool bCrossfade) {
 float WorldController::GetSimulationTimestamp() {
     return (g_asCumulativeMonthDays[(int)m_pGvarMonth->m_fValue] + m_pGvarYear->m_fValue * 365.0 + m_pGvarDay->m_fValue) * 24.0 +
            m_pGvarGameHour->m_fValue;
+}
+
+void WorldController::UpdateDeltaTime() {
+    DWORD uiNow = timeGetTime();
+    m_uiSystemTimeMillis = uiNow;
+    m_iFramesSinceLastFPSMeasure++;
+    if (m_iFramesSinceLastFPSMeasure >= m_iFramesPerFPSMeasure) {
+        m_fFramesPerSecond = (float)m_iFramesPerFPSMeasure * 1000.0f /
+                             (float)(uiNow - m_uiLastFPSMeasureTimeMillis);
+        if (m_fFramesPerSecond < m_fMinFPS) m_fFramesPerSecond = m_fMinFPS;
+        if (m_fFramesPerSecond > m_fMaxFPS) m_fFramesPerSecond = m_fMaxFPS;
+        m_fLightFlickerSimTicksToSimulate = m_fLightFlickerSimTickRate / m_fFramesPerSecond * 0.25f +
+                                            m_fLightFlickerSimTicksSmoothed * 0.75f;
+        m_fLightFlickerSimTicksSmoothed = m_fLightFlickerSimTicksToSimulate;
+        m_iFramesSinceLastFPSMeasure = 0;
+        m_uiLastFPSMeasureTimeMillis = uiNow;
+    }
+    int iSleepMillis = (int)(1000.0f / m_fMaxFPS - (float)(uiNow - m_uiLastFrameTimeMillis));
+    if (iSleepMillis > 0) _sleep(iSleepMillis);
+    m_fDeltaTime = (float)(m_uiSystemTimeMillis - m_uiLastFrameTimeMillis) * 0.001f;
+    m_uiLastFrameTimeMillis = m_uiSystemTimeMillis;
+    if (m_fDeltaTime > 0.2f) m_fDeltaTime = 0.2f;
 }
 
 void WorldController::UpdateTiming() {
