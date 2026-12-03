@@ -101081,6 +101081,91 @@
       ]
     },
     {
+      "source": "src/ni/ni_cleanup_o1.cpp",
+      "module": "game",
+      "flags": [
+        "/O1",
+        "/Ob2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ],
+      "functions": [
+        {
+          "address": "0x0066daf7",
+          "name": "?Destroy@C0066daf7@@QAEXXZ"
+        },
+        {
+          "address": "0x00671ba4",
+          "name": "??1C00671ba4@@QAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/folded_dtors.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0047c4b0",
+          "name": "??1C0047c4b0@@QAE@XZ"
+        },
+        {
+          "address": "0x0047df10",
+          "name": "??1C0047df10@@QAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/folded_returns.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0040f930",
+          "name": "_R_0040f930@4"
+        },
+        {
+          "address": "0x0040f950",
+          "name": "_R_0040f950@4"
+        },
+        {
+          "address": "0x0057f4f0",
+          "name": "_R_0057f4f0"
+        },
+        {
+          "address": "0x0057f530",
+          "name": "_R_0057f530"
+        },
+        {
+          "address": "0x0057f570",
+          "name": "_R_0057f570"
+        },
+        {
+          "address": "0x005bae30",
+          "name": "_R_005bae30"
+        },
+        {
+          "address": "0x005eddb0",
+          "name": "_R_005eddb0"
+        },
+        {
+          "address": "0x0063cc50",
+          "name": "_R_0063cc50"
+        },
+        {
+          "address": "0x0063cc60",
+          "name": "_R_0063cc60"
+        },
+        {
+          "address": "0x00647570",
+          "name": "_R_00647570"
+        }
+      ]
+    },
+    {
       "source": "src/tu/ios_init_004626b0.cpp",
       "module": "game",
       "data": {
