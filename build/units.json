@@ -2562,6 +2562,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004a7770",
+          "name": "?ClearBodyParts@Race@@QAEXXZ"
+        },
+        {
           "address": "0x004a7790",
           "name": "?GetBodyPart@Race@@QAEPAVBodyPart@@HHH@Z"
         },

@@ -1,8 +1,13 @@
 // TES3::Race: body parts and the description, read from the source file on
 // demand.
 #include <stdlib.h>
+#include <string.h>
 #include <game/data_handler.h>
 #include <game/race.h>
+
+void Race::ClearBodyParts() {
+    memset(m_apBodyParts, 0, sizeof(m_apBodyParts));
+}
 
 // Falls back to the non-vampire part, then to the male one.
 BodyPart* Race::GetBodyPart(int iFemale, int iVampire, int iPart) {
