@@ -737,6 +737,10 @@
           "name": "?GetActiveBodyPartForItem@BodyPartManager@@QAEPAUActiveBodyPart@@PAVBaseObject@@@Z"
         },
         {
+          "address": "0x00473010",
+          "name": "?GetAttachNode@BodyPartManager@@QAEPAVNiNode@@H@Z"
+        },
+        {
           "address": "0x00473030",
           "name": "?GetActiveBodyPartBaseNode@BodyPartManager@@QAEPAVNiNode@@HH@Z"
         },

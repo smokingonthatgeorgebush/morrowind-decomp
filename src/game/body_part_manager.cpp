@@ -24,6 +24,10 @@ ActiveBodyPart* BodyPartManager::GetActiveBodyPartForItem(BaseObject* pItem) {
     return 0;
 }
 
+NiNode* BodyPartManager::GetAttachNode(int iIndex) {
+    return m_akAttachNodes[iIndex + 1].m_spNode;
+}
+
 NiNode* BodyPartManager::GetActiveBodyPartBaseNode(int iLayer, int iIndex) {
     BodyPart* p = m_aakActiveBodyParts[iLayer][iIndex].m_pBodyPart;
     if (p && p != (BodyPart*)-1) return p->m_spSceneNode;

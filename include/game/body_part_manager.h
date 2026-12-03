@@ -31,6 +31,7 @@ public:
     void RemoveEquippedLayers();                                                  // 0x00472d70
     ActiveBodyPart* GetActiveBodyPartForItem(BaseObject* pItem);                  // 0x00472da0
     void RemoveActiveBodyPart(int iLayer, int iIndex, bool bSetOverride, int iOverrideData);   // 0x00472ea0
+    NiNode* GetAttachNode(int iIndex);                                            // 0x00473010: working name
     NiNode* GetActiveBodyPartBaseNode(int iLayer, int iIndex);                    // 0x00473030
     void SetBodyPartForItem(BaseObject* pItem, int iIndex, BodyPart* pBodyPart, bool bFirstPerson);   // 0x00473cb0
     void SetBodyPartByIdForItem(BaseObject* pItem, int iIndex, const char* pcBodyPartID, bool bFirstPerson);
