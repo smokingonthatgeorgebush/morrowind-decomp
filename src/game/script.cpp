@@ -87,6 +87,10 @@ void Script::SetToCompiledResult(ScriptHeader* pHeader, void* pMachineCode, cons
     if (bUnknown) FUN_004fdb00();
 }
 
+ScriptVariables::ScriptVariables() {
+    memset(this, 0, sizeof(*this));
+}
+
 ScriptVariables::~ScriptVariables() {
     if (m_pHitWeapons) {
         while (m_pHitWeapons->m_uiCount) {

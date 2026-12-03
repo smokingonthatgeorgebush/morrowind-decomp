@@ -2830,6 +2830,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004fd360",
+          "name": "??0ScriptVariables@@QAE@XZ"
+        },
+        {
           "address": "0x004fd380",
           "name": "??1ScriptVariables@@QAE@XZ"
         },

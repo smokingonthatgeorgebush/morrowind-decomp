@@ -31,7 +31,7 @@ MW_ASSERT_SIZE(ScriptHeader, 0x34);
 // reference running it.
 class ScriptVariables {
 public:
-    ScriptVariables() { memset(this, 0, sizeof(*this)); }
+    ScriptVariables();    // 0x004fd360
     ~ScriptVariables();   // 0x004fd380
     WeaponHitFlags* FUN_004fd7f0(Weapon* pWeapon);   // the weapon's entry in m_pHitWeapons
 
