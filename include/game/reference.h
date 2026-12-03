@@ -123,6 +123,8 @@ public:
     unsigned int GetActionFlags();                  // 0x004e54f0: 1 without an action attachment
     void SetActionFlags(unsigned int uiFlags);      // 0x004e5560
     NiPoint3* GetPositionFromAttachment();          // 0x004e58d0: 0 without a new-orientation attachment
+    NiPoint3* GetBoundingBoxMin(NiPoint3* pResult); // 0x004e87d0: working name
+    NiPoint3* GetBoundingBoxMax(NiPoint3* pResult); // 0x004e87f0: working name
     NewOrientationAttachment* GetOrAddNewOrientationAttachment();   // 0x004e5850
     NiPoint3* GetOrCreateOrientationFromAttachment();   // 0x004e5970 (MWSE name)
     // Copies of the new-orientation attachment's values, adding it if missing.

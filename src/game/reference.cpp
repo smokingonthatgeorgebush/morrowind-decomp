@@ -189,6 +189,16 @@ NiPoint3* Reference::GetPositionFromAttachment() {
     return 0;
 }
 
+NiPoint3* Reference::GetBoundingBoxMin(NiPoint3* pResult) {
+    m_pBaseObject->GetBoundingBoxMin(pResult);
+    return pResult;
+}
+
+NiPoint3* Reference::GetBoundingBoxMax(NiPoint3* pResult) {
+    m_pBaseObject->GetBoundingBoxMax(pResult);
+    return pResult;
+}
+
 NewOrientationAttachment* Reference::GetOrAddNewOrientationAttachment() {
     NewOrientationAttachment* p = (NewOrientationAttachment*)GetAttachment(ATTACHMENT_NEW_ORIENTATION);
     if (p) return p;

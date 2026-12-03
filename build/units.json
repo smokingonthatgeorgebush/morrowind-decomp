@@ -2732,6 +2732,14 @@
           "name": "?GetLeveledBaseReference@Reference@@QAEPAV1@XZ"
         },
         {
+          "address": "0x004e87d0",
+          "name": "?GetBoundingBoxMin@Reference@@QAEPAVNiPoint3@@PAV2@@Z"
+        },
+        {
+          "address": "0x004e87f0",
+          "name": "?GetBoundingBoxMax@Reference@@QAEPAVNiPoint3@@PAV2@@Z"
+        },
+        {
           "address": "0x004eba00",
           "name": "?DetachDynamicLightFromAffectedNodes@Reference@@QAEXXZ"
         }
