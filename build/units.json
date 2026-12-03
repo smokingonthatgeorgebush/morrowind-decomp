@@ -101294,6 +101294,68 @@
           "name": "??0C0066daea@@QAE@XZ"
         }
       ]
+    },
+    {
+      "source": "src/game/delay_stubs.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00668bc6",
+          "name": "_F_00668bc6"
+        },
+        {
+          "address": "0x00668bd7",
+          "name": "_F_00668bd7"
+        },
+        {
+          "address": "0x006699df",
+          "name": "_F_006699df"
+        },
+        {
+          "address": "0x00669a6f",
+          "name": "_F_00669a6f"
+        },
+        {
+          "address": "0x00669af9",
+          "name": "_F_00669af9"
+        },
+        {
+          "address": "0x00669b8f",
+          "name": "_F_00669b8f"
+        },
+        {
+          "address": "0x00669c26",
+          "name": "_F_00669c26"
+        },
+        {
+          "address": "0x00669cbe",
+          "name": "_F_00669cbe"
+        },
+        {
+          "address": "0x00669ed5",
+          "name": "_F_00669ed5"
+        },
+        {
+          "address": "0x00669f03",
+          "name": "_F_00669f03"
+        },
+        {
+          "address": "0x0066a3e2",
+          "name": "_F_0066a3e2"
+        },
+        {
+          "address": "0x0066a45e",
+          "name": "_F_0066a45e"
+        },
+        {
+          "address": "0x0066a8c6",
+          "name": "_F_0066a8c6"
+        },
+        {
+          "address": "0x0066aa54",
+          "name": "_F_0066aa54"
+        }
+      ]
     }
   ]
 }
