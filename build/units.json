@@ -2524,6 +2524,14 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004ef7b0",
+          "name": "?GetBoundingBoxMin@PhysicalObject@@QAEPAVNiPoint3@@PAV2@@Z"
+        },
+        {
+          "address": "0x004ef7f0",
+          "name": "?GetBoundingBoxMax@PhysicalObject@@QAEPAVNiPoint3@@PAV2@@Z"
+        },
+        {
           "address": "0x004ef880",
           "name": "?SetID@PhysicalObject@@UAEXPBD@Z"
         },

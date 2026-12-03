@@ -8,6 +8,7 @@
 #include <ni/NiRefObject.h>
 
 class NiNode;
+class NiPoint3;
 class TES3File;
 class Script;
 class Sound;
@@ -161,6 +162,8 @@ public:
     virtual ~PhysicalObject();                      // 0x004eef50
     virtual const char* GetObjectID();              // 0x20: 0x004ef8c0 ("" without an id; folded_virtuals.cpp)
     virtual void SetID(const char* pcID);           // 0x28: 0x004ef880
+    NiPoint3* GetBoundingBoxMin(NiPoint3* pResult); // 0x004ef7b0: working name
+    NiPoint3* GetBoundingBoxMax(NiPoint3* pResult); // 0x004ef7f0: working name
     bool GetStolenFlag(BaseObject* pOwner);
     void AddStolenFlag(BaseObject* pOwner);
     void RemoveStolenFlag(BaseObject* pOwner);

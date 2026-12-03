@@ -1,8 +1,23 @@
 // TES3::PhysicalObject: the owners an item was stolen from.
 #include <string.h>
+#include <ni/NiPoint3.h>
 #include <game/iterated_list.h>
 #include <game/object.h>
 #include <game/util.h>
+
+NiPoint3* PhysicalObject::GetBoundingBoxMin(NiPoint3* pResult) {
+    NiPoint3* pBox = (NiPoint3*)m_pBoundingBox;
+    if (!pBox) *pResult = NiPoint3::ZERO;
+    else *pResult = *pBox;
+    return pResult;
+}
+
+NiPoint3* PhysicalObject::GetBoundingBoxMax(NiPoint3* pResult) {
+    NiPoint3* pBox = (NiPoint3*)m_pBoundingBox;
+    if (!pBox) *pResult = NiPoint3::ZERO;
+    else *pResult = pBox[1];
+    return pResult;
+}
 
 bool PhysicalObject::GetStolenFlag(BaseObject* pOwner) {
     IteratedList* pList = GetStolenList();
