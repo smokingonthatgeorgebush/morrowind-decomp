@@ -15,6 +15,36 @@
   },
   "units": [
     {
+      "source": "src/ni/ni_point3.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00438820",
+          "name": "?Add@NiPoint3@@QBEAAV1@AAV1@ABV1@@Z"
+        },
+        {
+          "address": "0x00438850",
+          "name": "?Subtract@NiPoint3@@QBEAAV1@AAV1@ABV1@@Z"
+        },
+        {
+          "address": "0x00438880",
+          "name": "??DNiPoint3@@QBEMABV0@@Z"
+        },
+        {
+          "address": "0x00438d80",
+          "name": "?Length@NiPoint3@@QBEMXZ"
+        },
+        {
+          "address": "0x00438db0",
+          "name": "?Cross@NiPoint3@@QBEAAV1@AAV1@ABV1@@Z"
+        },
+        {
+          "address": "0x004521a0",
+          "name": "?Multiply@NiPoint3@@QBEAAV1@AAV1@M@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/activator.cpp",
       "module": "game",
       "functions": [
