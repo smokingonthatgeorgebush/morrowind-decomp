@@ -172,6 +172,11 @@ void Element::HideWithEvent(bool bFireEvent) {
     if (!bWaiting) pMenu->PerformLayout(1);
 }
 
+void Element::FUN_00580b90(void* pUnknown) {
+    m_pUnknown15C = pUnknown;
+    m_bFlagContentChanged = true;
+}
+
 const char* Element::GetText() {
     if (GetProperty(UI_PROPERTY_TEXT_INHERIT, 0x10, 0, 0).m_eProperty == UI_PROPERTY_TRUE) {
         for (Element* p = this; p && p != g_pUIMainRoot && p != g_pUIHelpRoot; p = p->m_pParent) {

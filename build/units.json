@@ -3142,6 +3142,10 @@
           "name": "?SetVisible@Element@@QAEX_N@Z"
         },
         {
+          "address": "0x00580b90",
+          "name": "?FUN_00580b90@Element@@QAEXPAX@Z"
+        },
+        {
           "address": "0x00580bb0",
           "name": "?GetText@Element@@QAEPBDXZ"
         },

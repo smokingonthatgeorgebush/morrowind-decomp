@@ -64,6 +64,7 @@ public:
     // The element's text; with text_inherit set, the first text found going
     // up to its menu (or the main root's).
     const char* GetText();                          // 0x00580bb0
+    void FUN_00580b90(void* pUnknown);              // 0x00580B90: stores it at +0x15C
     void SetText(const char* pcText);               // 0x0058ad30
     void SetVisibleUnlessTrue(bool bVisible);       // 0x0057f270
     void RestoreVisibility();                       // 0x0057f290: back to the last update's
@@ -123,7 +124,8 @@ public:
     char m_pad0FC[0x114 - 0xFC];
     bool m_bFlagAutoWidth;                          // +0x114
     bool m_bFlagAutoHeight;                         // +0x115
-    char m_pad116[0x160 - 0x116];
+    char m_pad116[0x15C - 0x116];
+    void* m_pUnknown15C;                            // +0x15C
     int m_iContentType;                             // +0x160 (a Property)
     std::string m_strRawText;                       // +0x164 (MWSE rawText)
 };
@@ -139,6 +141,7 @@ MW_ASSERT_OFFSET(Element, m_iChildOffsetX, 0xF4);
 MW_ASSERT_OFFSET(Element, m_bFlagAutoWidth, 0x114);
 MW_ASSERT_OFFSET(Element, m_strRawText, 0x164);
 MW_ASSERT_OFFSET(Element, m_iContentType, 0x160);
+MW_ASSERT_OFFSET(Element, m_pUnknown15C, 0x15C);
 
 class MenuController;
 
