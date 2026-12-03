@@ -10,6 +10,11 @@
 #include <game/ui.h>
 #include <game/water_controller.h>
 
+bool MobilePlayer::Is3rdPerson() {
+    if (!m_pPlayerAnimationController) return false;
+    return m_pPlayerAnimationController->m_bIs3rdPerson;
+}
+
 // Leaving vanity mode resets the inactivity timer that starts it.
 void MobilePlayer::SetVanityState(int iState) {
     if (m_pPlayerAnimationController) {

@@ -1953,6 +1953,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00567940",
+          "name": "?Is3rdPerson@MobilePlayer@@UAE_NXZ"
+        },
+        {
           "address": "0x00567960",
           "name": "?SetVanityState@MobilePlayer@@QAEXH@Z"
         },

@@ -442,6 +442,7 @@ public:
 
 class MobilePlayer : public MobileNPC {
 public:
+    virtual bool Is3rdPerson();                                // 0xAC (override): 0x00567940
     void SetVanityState(int iState);                           // 0x00567960
     int GetVanityState();                                      // 0x00567990
     int GetBounty();                                           // 0x005688b0
