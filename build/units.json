@@ -3338,6 +3338,10 @@
           "name": "?TES3_Rand@@YAHI@Z"
         },
         {
+          "address": "0x0047b3f0",
+          "name": "?ClampInt@@YAHHHH@Z"
+        },
+        {
           "address": "0x0047b410",
           "name": "?TES3_SetStringSlot@@YAXPAPADPBD@Z"
         }

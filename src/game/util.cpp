@@ -15,6 +15,13 @@ int TES3_Rand(unsigned int uiSeed) {
     return rand();
 }
 
+// Returns iValue clamped to [iMin, iMax].
+int ClampInt(int iValue, int iMin, int iMax) {
+    if (iValue < iMin) return iMin;
+    if (iValue > iMax) return iMax;
+    return iValue;
+}
+
 void TES3_SetStringSlot(char** ppcSlot, const char* pcValue) {
     if (*ppcSlot == pcValue) return;
     if (*ppcSlot) delete *ppcSlot;
