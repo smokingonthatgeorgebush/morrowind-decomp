@@ -3402,6 +3402,10 @@
           "name": "?GetMobilePlayer@WorldController@@QAEPAVMobilePlayer@@XZ"
         },
         {
+          "address": "0x0040ff30",
+          "name": "?FUN_0040ff30@WorldController@@QAEMXZ"
+        },
+        {
           "address": "0x004106c0",
           "name": "?SetCursorHidden@WorldController@@QAEX_N@Z"
         },

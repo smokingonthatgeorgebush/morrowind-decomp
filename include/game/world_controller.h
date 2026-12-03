@@ -102,6 +102,7 @@ public:
     bool IsGlobalScriptRunning(Script* pScript);   // 0x0040fb90
     void ProcessGlobalScripts();                   // 0x0040fbe0
     MobilePlayer* GetMobilePlayer();               // 0x0040ff20
+    float FUN_0040ff30();                          // 0x0040ff30: working name
     void FUN_00410740(ItemData* pItemData);        // forgets references to an item data
     // The setting's raw value: a long, or a string setting's char*.
     long GetGameSettingValue(int iGameSetting);    // 0x0040f930

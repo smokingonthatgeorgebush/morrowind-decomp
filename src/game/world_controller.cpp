@@ -66,6 +66,10 @@ void WorldController::ProcessGlobalScripts() {
     }
 }
 
+float WorldController::FUN_0040ff30() {
+    return m_pGvarTimescale->m_fValue * m_fDeltaTime * 0.00027777778f;
+}
+
 MobilePlayer* WorldController::GetMobilePlayer() {
     if (m_pMobManager == NULL) return NULL;
     return m_pMobManager->GetMobilePlayer();
