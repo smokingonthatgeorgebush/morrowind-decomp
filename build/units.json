@@ -1833,6 +1833,10 @@
           "name": "?IsWeaponAnimNotCreatureAttack@MobileActor@@QAE_NXZ"
         },
         {
+          "address": "0x00528f40",
+          "name": "?FUN_00528f40@MobileActor@@QAEMM@Z"
+        },
+        {
           "address": "0x0052b220",
           "name": "?SetCurrentMagicFromSourceCombo@MobileActor@@QAEXUMagicSourceCombo@@@Z"
         },

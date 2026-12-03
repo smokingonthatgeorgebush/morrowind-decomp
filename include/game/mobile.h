@@ -307,6 +307,7 @@ public:
     void ApplyJumpFatigueCost();                               // 0x00527a60
     void UnreadyWeapon();                                      // 0x00528000
     bool IsWeaponAnimNotCreatureAttack();                      // 0x00528050
+    float FUN_00528f40(float fValue);                          // 0x00528f40: working name
     bool GetBasePositionIsUnderwater();                        // 0x00529540
     void SetCurrentMagicFromSourceCombo(MagicSourceCombo kSource);   // 0x0052b220
     void SetCurrentMagicFromSpell(Spell* pSpell);              // 0x0052b390
