@@ -98246,6 +98246,10 @@
           "name": "?ScalarDelete@F00494200@@QAEPAV1@E@Z"
         },
         {
+          "address": "0x00494350",
+          "name": "?Get@F00494350@@QBE_NXZ"
+        },
+        {
           "address": "0x00494360",
           "name": "?Forward@F00494360@@QAEXXZ"
         },
@@ -98260,6 +98264,10 @@
         {
           "address": "0x004957e0",
           "name": "?Get@F004957e0@@QAEPADXZ"
+        },
+        {
+          "address": "0x00496f90",
+          "name": "?Get@F00496f90@@QBE_NXZ"
         },
         {
           "address": "0x004979f0",
@@ -98346,6 +98354,10 @@
           "name": "?ScalarDelete@F004a13f0@@QAEPAV1@E@Z"
         },
         {
+          "address": "0x004a3bd0",
+          "name": "?Get@F004a3bd0@@QBE_NXZ"
+        },
+        {
           "address": "0x004a41a0",
           "name": "?Get@F004a41a0@@QAEPBDXZ"
         },
@@ -98422,6 +98434,10 @@
           "name": "?Get@F004adec0@@QAEMXZ"
         },
         {
+          "address": "0x004aded0",
+          "name": "?Get@F004aded0@@QBE_NXZ"
+        },
+        {
           "address": "0x004adef0",
           "name": "?Forward@F004adef0@@QAEXXZ"
         },
@@ -98486,8 +98502,16 @@
           "name": "?Get@F004ae530@@QAEHXZ"
         },
         {
+          "address": "0x004ae540",
+          "name": "?Get@F004ae540@@QBE_NXZ"
+        },
+        {
           "address": "0x004ae570",
           "name": "?Get@F004ae570@@QAEHXZ"
+        },
+        {
+          "address": "0x004ae580",
+          "name": "?Get@F004ae580@@QBE_NXZ"
         },
         {
           "address": "0x004ae5b0",
@@ -98504,6 +98528,10 @@
         {
           "address": "0x004b3120",
           "name": "?Get@F004b3120@@QAEPBDXZ"
+        },
+        {
+          "address": "0x004b4500",
+          "name": "?Get@F004b4500@@QBE_NXZ"
         },
         {
           "address": "0x004b5dc0",
@@ -98666,6 +98694,10 @@
           "name": "?Get@F004dae60@@QAEHXZ"
         },
         {
+          "address": "0x004dae70",
+          "name": "?Get@F004dae70@@QBE_NXZ"
+        },
+        {
           "address": "0x004daea0",
           "name": "?Get@F004daea0@@QAEPADXZ"
         },
@@ -98782,8 +98814,20 @@
           "name": "?Get@F004dc35a@@QAEHXZ"
         },
         {
+          "address": "0x004de030",
+          "name": "?Get@F004de030@@QBE_NXZ"
+        },
+        {
           "address": "0x004de060",
           "name": "?Get@F004de060@@QAEPADXZ"
+        },
+        {
+          "address": "0x004e1ce0",
+          "name": "?Get@F004e1ce0@@QBE_NXZ"
+        },
+        {
+          "address": "0x004e22f0",
+          "name": "?Get@F004e22f0@@QBE_NXZ"
         },
         {
           "address": "0x004e2850",
@@ -98894,6 +98938,10 @@
           "name": "?ScalarDelete@F004f1e20@@QAEPAV1@E@Z"
         },
         {
+          "address": "0x004f2480",
+          "name": "?Get@F004f2480@@QBE_NXZ"
+        },
+        {
           "address": "0x004f2880",
           "name": "?Get@F004f2880@@QAEPBDXZ"
         },
@@ -98960,6 +99008,18 @@
         {
           "address": "0x0050e100",
           "name": "?Get@F0050e100@@QAEPBDXZ"
+        },
+        {
+          "address": "0x0050e390",
+          "name": "?Get@F0050e390@@QBE_NXZ"
+        },
+        {
+          "address": "0x0050e3a0",
+          "name": "?Get@F0050e3a0@@QBE_NXZ"
+        },
+        {
+          "address": "0x0050e3b0",
+          "name": "?Get@F0050e3b0@@QBE_NXZ"
         },
         {
           "address": "0x0050e3e0",
@@ -99294,6 +99354,10 @@
           "name": "?Set@F0050fb10@@QAEXE@Z"
         },
         {
+          "address": "0x0050fb30",
+          "name": "?Get@F0050fb30@@QBE_NXZ"
+        },
+        {
           "address": "0x0050fb50",
           "name": "?Get@F0050fb50@@QAEHXZ"
         },
@@ -99620,6 +99684,10 @@
         {
           "address": "0x0056b7f0",
           "name": "?Get@F0056b7f0@@QAEHXZ"
+        },
+        {
+          "address": "0x0056b800",
+          "name": "?Get@F0056b800@@QBE_NXZ"
         },
         {
           "address": "0x0056b810",

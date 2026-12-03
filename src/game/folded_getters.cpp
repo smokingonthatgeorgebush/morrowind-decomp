@@ -5580,3 +5580,156 @@ bool __cdecl InitUI005fdf00() {
     pC->SetFlag57F2(0x0);
     if (!bDirty) pMain->PerformLayout(1);
     return true; }
+
+// 0x004f2480
+class F004f2480 {
+public:
+    bool Get() const;
+    char m_pad[0x5c];
+    signed char m_sc;
+};
+bool F004f2480::Get() const { bool b = m_sc >= 11; return b; }
+
+// 0x004b4500
+class F004b4500 {
+public:
+    bool Get() const;
+    char m_pad[0x8];
+    void* m_p;
+};
+bool F004b4500::Get() const { bool b = m_p != 0; return b; }
+
+// 0x004a3bd0
+class F004a3bd0 {
+public:
+    bool Get() const;
+    char m_pad[0xa8];
+    unsigned char m_uc;
+};
+bool F004a3bd0::Get() const { bool b = m_uc == 6; return b; }
+
+// 0x00494350
+class F00494350 {
+public:
+    bool Get() const;
+    char m_pad[0x134];
+    void* m_p;
+};
+bool F00494350::Get() const { return m_p != 0; }
+
+// 0x0056b800
+class F0056b800 {
+public:
+    bool Get() const;
+    char m_pad[0x5c4];
+    void* m_p;
+};
+bool F0056b800::Get() const { return m_p != 0; }
+
+// 0x00496f90
+class F00496f90 {
+public:
+    bool Get() const;
+    char m_pad[0x34];
+    unsigned int m_ui;
+};
+bool F00496f90::Get() const { bool b = (m_ui >> 9) & 1; return b; }
+
+// 0x004dae70
+class F004dae70 {
+public:
+    bool Get() const;
+    char m_pad[0x34];
+    unsigned int m_ui;
+};
+bool F004dae70::Get() const { bool b = (m_ui >> 4) & 1; return b; }
+
+// 0x004de030
+class F004de030 {
+public:
+    bool Get() const;
+    char m_pad[0x18];
+    unsigned char m_uc;
+};
+bool F004de030::Get() const { bool b = (m_uc >> 4) & 1; return b; }
+
+// 0x004e1ce0
+class F004e1ce0 {
+public:
+    bool Get() const;
+    char m_pad[0x18];
+    unsigned char m_uc;
+};
+bool F004e1ce0::Get() const { bool b = (m_uc >> 3) & 1; return b; }
+
+// 0x0050e390
+class F0050e390 {
+public:
+    bool Get() const;
+    char m_pad[0x8];
+    unsigned int m_ui;
+};
+bool F0050e390::Get() const { bool b = (m_ui >> 4) & 1; return b; }
+
+// 0x0050e3a0
+class F0050e3a0 {
+public:
+    bool Get() const;
+    char m_pad[0x8];
+    unsigned int m_ui;
+};
+bool F0050e3a0::Get() const { bool b = (m_ui >> 13) & 1; return b; }
+
+// 0x0050e3b0
+class F0050e3b0 {
+public:
+    bool Get() const;
+    char m_pad[0x8];
+    unsigned int m_ui;
+};
+bool F0050e3b0::Get() const { bool b = (m_ui >> 11) & 1; return b; }
+
+// 0x004aded0
+class F004aded0 {
+public:
+    bool Get() const;
+    char m_pad[0x34];
+    unsigned char m_f : 1;
+};
+bool F004aded0::Get() const { return m_f; }
+
+// 0x004e22f0
+class F004e22f0 {
+public:
+    bool Get() const;
+    char m_pad[0x18];
+    unsigned char m_f : 1;
+};
+bool F004e22f0::Get() const { return m_f; }
+
+// 0x004ae540
+class F004ae540 {
+public:
+    bool Get() const;
+    char m_pad[0x11c];
+    unsigned char m_f : 1;
+};
+bool F004ae540::Get() const { return m_f; }
+
+// 0x004ae580
+class F004ae580 {
+public:
+    bool Get() const;
+    char m_pad[0xf4];
+    unsigned char m_f : 1;
+};
+bool F004ae580::Get() const { return m_f; }
+
+// 0x0050fb30
+class F0050fb30 {
+public:
+    bool Get() const;
+    char m_pad[0x29c];
+    unsigned char m_f : 1;
+};
+bool F0050fb30::Get() const { return m_f; }

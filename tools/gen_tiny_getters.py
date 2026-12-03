@@ -400,10 +400,47 @@ def parse(ins: list[tuple[int, str, str]]):
         if r0 and r1 and r2:
             return "bits", (offof(body[0][1]), int(r1.group(1), 16), int(r2.group(1), 16))
     if len(body) == 3 and not retarg and [b[0] for b in body] == ["mov", "shr", "and"]:
-        r0 = re.fullmatch(r"eax,DWORD PTR " + off, body[0][1])
+        # `bool b = (m >> k) & 1; return b;` keeps the result in al and is
+        # exactly the original's mov/shr/and al idiom.
+        r0 = re.fullmatch(r"(eax|al),(DWORD|BYTE) PTR " + off, body[0][1])
+        r1 = re.fullmatch(r"(eax|al),0x([0-9a-f]+)", body[1][1])
         r2 = re.fullmatch(r"al,0x([0-9a-f]+)", body[2][1])
-        if r0 and body[1][0] == "shr" and r2:
-            return None  # and al,mask idiom not reproduced by VC6 from C++ yet
+        if r0 and r1 and r2 and r0.group(1) == r1.group(1) and int(r2.group(1), 16) == 1:
+            return "bitlocal", (offof(body[0][1]), int(r1.group(2), 16), r0.group(2) == "DWORD")
+    # One-bit byte field: unsigned char m_f : 1; bool Get() { return m_f; }
+    if len(body) == 2 and not retarg and [b[0] for b in body] == ["mov", "and"]:
+        r0 = re.fullmatch(r"al,BYTE PTR " + off, body[0][1])
+        r1 = re.fullmatch(r"al,0x([0-9a-f]+)", body[1][1])
+        if r0 and r1:
+            mask = int(r1.group(1), 16)
+            if mask and mask & (mask + 1) == 0:      # contiguous low bits
+                return "bytebit", (offof(body[0][1]), mask.bit_length())
+    # bool getters over one field (the local keeps the setcc in al).
+    if len(body) == 2 and not retarg and body[0][0] == "test" and body[1][0] == "setne":
+        r0 = re.fullmatch(r"BYTE PTR " + off + r",0x([0-9a-f]+)", body[0][1])
+        if r0 and body[1][1] == "al":
+            return "testbit", (offof(body[0][1]), int(r0.group(2), 16))
+    if len(body) == 2 and not retarg and body[0][0] == "cmp" and body[1][0].startswith("set"):
+        r0 = re.fullmatch(r"BYTE PTR " + off + r",0x([0-9a-f]+)", body[0][1])
+        if r0:
+            return "cmpbyte", (offof(body[0][1]), int(r0.group(2), 16), body[1][0][3:])
+    if len(body) == 3 and not retarg and [b[0] for b in body] == ["mov", "test", "setne"]:
+        if body[1] == ("test", "eax,eax") and body[2] == ("setne", "al"):
+            r0 = re.fullmatch(r"eax,DWORD PTR " + off, body[0][1])
+            if r0:
+                return "ptrbool", offof(body[0][1])
+    if len(body) == 4 and not retarg and [b[0] for b in body] == ["mov", "xor", "test", "setne"]:
+        if body[1] == ("xor", "eax,eax") and body[2] == ("test", "edx,edx") and body[3] == ("setne", "al"):
+            r0 = re.fullmatch(r"edx,DWORD PTR " + off, body[0][1])
+            if r0:
+                return "ptrboolret", offof(body[0][1])
+    # Indexed byte-array compare: bool Get(int i) const { return a[(unsigned char)i] != 0xff; }
+    if len(body) == 4 and retarg == "0x4" and [b[0] for b in body] == ["mov", "and", "cmp", "setne"]:
+        r0 = re.fullmatch(r"eax,DWORD PTR \[esp\+0x4\]", body[0][1])
+        r1 = re.fullmatch(r"eax,0x([0-9a-f]+)", body[1][1])
+        r2 = re.fullmatch(r"BYTE PTR \[eax\+ecx\*1\+0x([0-9a-f]+)\],0x([0-9a-f]+)", body[2][1])
+        if r0 and r1 and r2 and body[3][1] == "al" and int(r1.group(1), 16) == 0xff:
+            return "arraycmp", (int(r2.group(1), 16), int(r2.group(2), 16), int(r1.group(1), 16))
     if len(body) == 2 and not retarg and [b[0] for b in body] == ["mov", "and"]:
         r0 = re.fullmatch(r"eax,DWORD PTR " + off, body[0][1])
         r1 = re.fullmatch(r"eax,0x([0-9a-f]+)", body[1][1])
@@ -597,6 +634,63 @@ def cpp_for(address: int, kind: str, arg) -> tuple[str, str]:
                             f"    unsigned int m_f : {width};", "};",
                             f"bool {cls}::Get() {{ return m_f; }}"]),
                 f"?Get@{cls}@@QAE_NXZ")
+    if kind == "bitlocal":
+        o, shift, wide = arg
+        mtype, member = ("unsigned int", "m_ui") if wide else ("unsigned char", "m_uc")
+        return ("\n".join([f"class {cls} {{", "public:", "    bool Get() const;",
+                            *([f"    char m_pad[{o:#x}];"] if o else []),
+                            f"    {mtype} {member};", "};",
+                            f"bool {cls}::Get() const {{ bool b = ({member} >> {shift}) & 1; return b; }}"]),
+                f"?Get@{cls}@@QBE_NXZ")
+    if kind == "bytebit":
+        o, width = arg
+        return ("\n".join([f"class {cls} {{", "public:", "    bool Get() const;",
+                            *([f"    char m_pad[{o:#x}];"] if o else []),
+                            f"    unsigned char m_f : {width};", "};",
+                            f"bool {cls}::Get() const {{ return m_f; }}"]),
+                f"?Get@{cls}@@QBE_NXZ")
+    if kind == "testbit":
+        return None, ""  # test [mem],imm + setne not reproduced from C++ yet
+    if kind == "cmpbyte":
+        o, imm, cc = arg
+        if cc == "e":
+            expr, mtype = f"m_uc == {imm}", "unsigned char"
+        elif cc == "ne":
+            expr, mtype = f"m_uc != {imm}", "unsigned char"
+        elif cc in ("ge", "l", "g", "le"):
+            op = {"ge": ">=", "l": "<", "g": ">", "le": "<="}[cc]
+            expr, mtype = f"m_sc {op} {imm}", "signed char"
+        elif cc in ("b", "be", "a", "ae"):
+            op = {"b": "<", "be": "<=", "a": ">", "ae": ">="}[cc]
+            expr, mtype = f"m_uc {op} {imm}", "unsigned char"
+        else:
+            return None, ""
+        member = "m_sc" if "m_sc" in expr else "m_uc"
+        return ("\n".join([f"class {cls} {{", "public:", "    bool Get() const;",
+                            *([f"    char m_pad[{o:#x}];"] if o else []),
+                            f"    {mtype} {member};", "};",
+                            f"bool {cls}::Get() const {{ bool b = {expr}; return b; }}"]),
+                f"?Get@{cls}@@QBE_NXZ")
+    if kind == "ptrbool":
+        return ("\n".join([f"class {cls} {{", "public:", "    bool Get() const;",
+                            *([f"    char m_pad[{arg:#x}];"] if arg else []),
+                            "    void* m_p;", "};",
+                            f"bool {cls}::Get() const {{ bool b = m_p != 0; return b; }}"]),
+                f"?Get@{cls}@@QBE_NXZ")
+    if kind == "ptrboolret":
+        return ("\n".join([f"class {cls} {{", "public:", "    bool Get() const;",
+                            *([f"    char m_pad[{arg:#x}];"] if arg else []),
+                            "    void* m_p;", "};",
+                            f"bool {cls}::Get() const {{ return m_p != 0; }}"]),
+                f"?Get@{cls}@@QBE_NXZ")
+    if kind == "arraycmp":
+        o, imm, imask = arg
+        size = imask + 1
+        return ("\n".join([f"class {cls} {{", "public:", "    bool Get(int i) const;",
+                            *([f"    char m_pad[{o:#x}];"] if o else []),
+                            f"    unsigned char m_a[{size}];", "};",
+                            f"bool {cls}::Get(int i) const {{ bool b = m_a[(unsigned char)i] != {imm}; return b; }}"]),
+                f"?Get@{cls}@@QBE_NH@Z")
     if kind == "setthisptr":
         return ("\n".join([f"class {cls} {{", "public:", f"    {cls}* Set(void* pValue);",
                             f"    void* m_p;", "};",
