@@ -5733,3 +5733,21 @@ public:
     unsigned char m_f : 1;
 };
 bool F0050fb30::Get() const { return m_f; }
+
+// 0x004adee0
+class F004adee0 {
+public:
+    bool Get() const;
+    char m_pad[0x34];
+    unsigned int m_ui;
+};
+bool F004adee0::Get() const { bool b = (m_ui >> 1) & 1; return b; }
+
+// 0x0050fb40
+class F0050fb40 {
+public:
+    bool Get() const;
+    char m_pad[0x29c];
+    unsigned int m_ui;
+};
+bool F0050fb40::Get() const { bool b = (m_ui >> 1) & 1; return b; }

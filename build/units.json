@@ -98438,6 +98438,10 @@
           "name": "?Get@F004aded0@@QBE_NXZ"
         },
         {
+          "address": "0x004adee0",
+          "name": "?Get@F004adee0@@QBE_NXZ"
+        },
+        {
           "address": "0x004adef0",
           "name": "?Forward@F004adef0@@QAEXXZ"
         },
@@ -99356,6 +99360,10 @@
         {
           "address": "0x0050fb30",
           "name": "?Get@F0050fb30@@QBE_NXZ"
+        },
+        {
+          "address": "0x0050fb40",
+          "name": "?Get@F0050fb40@@QBE_NXZ"
         },
         {
           "address": "0x0050fb50",
@@ -101228,6 +101236,62 @@
         {
           "address": "0x004d5190",
           "name": "_I_004d5190"
+        }
+      ]
+    },
+    {
+      "source": "src/game/folded_pointcopies.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f7190",
+          "name": "_F_004f7190"
+        },
+        {
+          "address": "0x004f71c0",
+          "name": "_F_004f71c0"
+        },
+        {
+          "address": "0x005aca30",
+          "name": "_F_005aca30"
+        },
+        {
+          "address": "0x005ec220",
+          "name": "_F_005ec220"
+        }
+      ]
+    },
+    {
+      "source": "src/game/folded_micro.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00453260",
+          "name": "?Get@G00453260@@QBEXPAUV3@@@Z"
+        },
+        {
+          "address": "0x00496fc0",
+          "name": "?Set@S00496fc0@@QAEPAV1@PAX@Z"
+        },
+        {
+          "address": "0x00496fd0",
+          "name": "?Set@S00496fd0@@QAEPAV1@PAX@Z"
+        },
+        {
+          "address": "0x00496fe0",
+          "name": "?Set@S00496fe0@@QAEPAV1@PAX@Z"
+        },
+        {
+          "address": "0x004d3fa0",
+          "name": "??0C004d3fa0@@QAE@XZ"
+        },
+        {
+          "address": "0x004d3fb0",
+          "name": "??0C004d3fb0@@QAE@XZ"
+        },
+        {
+          "address": "0x0066daea",
+          "name": "??0C0066daea@@QAE@XZ"
         }
       ]
     }

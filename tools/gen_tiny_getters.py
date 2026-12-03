@@ -403,10 +403,13 @@ def parse(ins: list[tuple[int, str, str]]):
         # `bool b = (m >> k) & 1; return b;` keeps the result in al and is
         # exactly the original's mov/shr/and al idiom.
         r0 = re.fullmatch(r"(eax|al),(DWORD|BYTE) PTR " + off, body[0][1])
-        r1 = re.fullmatch(r"(eax|al),0x([0-9a-f]+)", body[1][1])
+        m1 = re.fullmatch(r"(eax|al),0x([0-9a-f]+)", body[1][1]) or \
+            re.fullmatch(r"(eax|al),([0-9]+)", body[1][1])
         r2 = re.fullmatch(r"al,0x([0-9a-f]+)", body[2][1])
-        if r0 and r1 and r2 and r0.group(1) == r1.group(1) and int(r2.group(1), 16) == 1:
-            return "bitlocal", (offof(body[0][1]), int(r1.group(2), 16), r0.group(2) == "DWORD")
+        if r0 and m1 and r2 and r0.group(1) == m1.group(1) and int(r2.group(1), 16) == 1:
+            operand = m1.group(0).split(",")[1]
+            shift = int(operand, 16) if operand.startswith("0x") else int(operand, 10)
+            return "bitlocal", (offof(body[0][1]), shift, r0.group(2) == "DWORD")
     # One-bit byte field: unsigned char m_f : 1; bool Get() { return m_f; }
     if len(body) == 2 and not retarg and [b[0] for b in body] == ["mov", "and"]:
         r0 = re.fullmatch(r"al,BYTE PTR " + off, body[0][1])
