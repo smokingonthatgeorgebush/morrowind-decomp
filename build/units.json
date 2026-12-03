@@ -855,6 +855,10 @@
         {
           "address": "0x004a8450",
           "name": "?FreeDescription@Class@@QAEXXZ"
+        },
+        {
+          "address": "0x004a8490",
+          "name": "?Copy@Class@@UAEXPAVBaseObject@@@Z"
         }
       ]
     },

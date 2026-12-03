@@ -7,6 +7,7 @@
 class Class : public BaseObject {
 public:
     virtual bool SaveRecordSpecific(TES3File* pFile);    // 0x08 (override): 0x004a7fc0
+    virtual void Copy(BaseObject* pFrom);                // 0x24 (override): 0x004a8490
     const char* LoadDescription();                       // 0x004a81d0
     void SetDescription(const char* pcDescription);      // 0x004a8200
     void ReadDescription();                              // 0x004a8280: from the source file
@@ -17,7 +18,7 @@ public:
     int m_aiAttributes[2];                     // +0x50
     int m_iSpecialization;                     // +0x58
     int m_aiSkills[10];                        // +0x5C
-    int m_iPlayable;                           // +0x84
+    bool m_bPlayable;                          // +0x84 (MWSE: playable)
     unsigned int m_uiServices;                 // +0x88
     char* m_pcDescription;                     // +0x8C
     unsigned int m_uiDescriptionFileOffset;    // +0x90
