@@ -100911,6 +100911,116 @@
         "??1D_00676edd@@UAE@XZ": "0x00676708",
         "??1D_00676ef9@@UAE@XZ": "0x00676f15"
       }
+    },
+    {
+      "source": "src/game/folded_wrappers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00409290",
+          "name": "?Run@F00409290@@QAEXHHH@Z"
+        },
+        {
+          "address": "0x004092b0",
+          "name": "?Run@F004092b0@@QAEXHH@Z"
+        },
+        {
+          "address": "0x004092d0",
+          "name": "?Run@F004092d0@@QAEXHH@Z"
+        },
+        {
+          "address": "0x0042f3e0",
+          "name": "?Run@F0042f3e0@@QAEXH@Z"
+        },
+        {
+          "address": "0x0048a540",
+          "name": "?Run@F0048a540@@QAEXXZ"
+        },
+        {
+          "address": "0x0048eb00",
+          "name": "?Run@F0048eb00@@QAEXH@Z"
+        },
+        {
+          "address": "0x004baaf0",
+          "name": "?Run@F004baaf0@@QAEXH@Z"
+        },
+        {
+          "address": "0x004d3fc0",
+          "name": "?Run@F004d3fc0@@QAEXH@Z"
+        },
+        {
+          "address": "0x004e50e0",
+          "name": "?Run@F004e50e0@@QAEXH@Z"
+        },
+        {
+          "address": "0x004f71f0",
+          "name": "?Run@F004f71f0@@QAEXXZ"
+        },
+        {
+          "address": "0x0050fc30",
+          "name": "?Run@F0050fc30@@QAEXHH@Z"
+        },
+        {
+          "address": "0x0051f960",
+          "name": "?Run@F0051f960@@QAEXXZ"
+        },
+        {
+          "address": "0x00524c40",
+          "name": "?Run@F00524c40@@QAEXH@Z"
+        },
+        {
+          "address": "0x0054ca40",
+          "name": "?Run@F0054ca40@@QAEXXZ"
+        },
+        {
+          "address": "0x0054dc80",
+          "name": "?Run@F0054dc80@@QAEXXZ"
+        },
+        {
+          "address": "0x0054f120",
+          "name": "?Run@F0054f120@@QAEXHH@Z"
+        },
+        {
+          "address": "0x0054ffc0",
+          "name": "?Run@F0054ffc0@@QAEXHHH@Z"
+        },
+        {
+          "address": "0x005511b0",
+          "name": "?Run@F005511b0@@QAEXHH@Z"
+        },
+        {
+          "address": "0x005516f0",
+          "name": "?Run@F005516f0@@QAEXHH@Z"
+        },
+        {
+          "address": "0x00552a20",
+          "name": "?Run@F00552a20@@QAEXHH@Z"
+        },
+        {
+          "address": "0x00563d00",
+          "name": "?Run@F00563d00@@QAEXH@Z"
+        },
+        {
+          "address": "0x0056bb30",
+          "name": "?Run@F0056bb30@@QAEXXZ"
+        },
+        {
+          "address": "0x005b03e0",
+          "name": "?Run@F005b03e0@@QAEXHH@Z"
+        },
+        {
+          "address": "0x005dcbc0",
+          "name": "?Run@F005dcbc0@@QAEXHH@Z"
+        },
+        {
+          "address": "0x0063e3e0",
+          "name": "?Run@F0063e3e0@@QAEXHH@Z"
+        },
+        {
+          "address": "0x00642400",
+          "name": "?Run@F00642400@@QAEXHH@Z"
+        }
+      ]
     }
   ]
 }
