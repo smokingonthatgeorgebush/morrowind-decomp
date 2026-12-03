@@ -18,6 +18,10 @@ bool TES3File::Delete() {
     return DeleteFileA(szPath) ? true : false;
 }
 
+unsigned int TES3File::GetSubrecordFileOffset() {
+    return m_uiCountFormBytesRead + m_uiFileOffsetNextForm + sizeof(RecordHeader);
+}
+
 unsigned int TES3File::GetNextSubrecord() {
     if (!m_kCurrentChunkHeader.m_uiTag) {
         if (!m_pIOObject->Read(&m_kCurrentChunkHeader, 8)) {

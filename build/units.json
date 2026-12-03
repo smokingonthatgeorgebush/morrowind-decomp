@@ -3086,6 +3086,10 @@
           "name": "?SetToLoad@TES3File@@QAEX_N@Z"
         },
         {
+          "address": "0x004b6640",
+          "name": "?GetSubrecordFileOffset@TES3File@@QAEIXZ"
+        },
+        {
           "address": "0x004b6750",
           "name": "?GetFirstSubrecord@TES3File@@QAEIXZ"
         },

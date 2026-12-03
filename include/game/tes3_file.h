@@ -51,6 +51,7 @@ public:
     bool HasNextSubrecord();                                               // 0x004b67f0
     unsigned int GetNextSubrecord();
     unsigned int GetFirstSubrecord();
+    unsigned int GetSubrecordFileOffset();   // 0x004b6640: working name
     TES3File* GetMaster(unsigned int uiIndex);
     unsigned char GetFlag20();
     unsigned char GetToLoad();
