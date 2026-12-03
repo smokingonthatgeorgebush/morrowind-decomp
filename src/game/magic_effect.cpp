@@ -1,7 +1,41 @@
 // TES3::MagicEffect: construction, destruction and the effect's sounds.
 #include <stdlib.h>
+#include <string.h>
 #include <game/data_handler.h>
 #include <game/magic_effect.h>
+
+void MagicEffect::ClearData() {
+    memset(m_szIcon, 0, sizeof(m_szIcon));
+    memset(m_szParticleTexture, 0, sizeof(m_szParticleTexture));
+    memset(m_szBoltSound, 0, sizeof(m_szBoltSound));
+    memset(m_szHitSound, 0, sizeof(m_szHitSound));
+    memset(m_szAreaSound, 0, sizeof(m_szAreaSound));
+    memset(m_szCastSound, 0, sizeof(m_szCastSound));
+    bool bSharedStrings = (m_uiObjectFlags >> 3) & 1;
+    if (!bSharedStrings) {
+        if (m_pcCastEffect) free(m_pcCastEffect);
+        if (m_pcBoltEffect) free(m_pcBoltEffect);
+        if (m_pcHitEffect) free(m_pcHitEffect);
+        if (m_pcAreaEffect) free(m_pcAreaEffect);
+    }
+    m_pcCastEffect = 0;
+    m_pcBoltEffect = 0;
+    m_pcHitEffect = 0;
+    m_pcAreaEffect = 0;
+    memset(&m_iSchool, 0, 0x24);
+    m_fSpeed = 1.0f;
+    m_fSize = 1.0f;
+    m_iID = -1;
+    if (m_pcDescription) free(m_pcDescription);
+    m_pcDescription = 0;
+    m_iDescriptionFileOffset = 0;
+    m_kObjectType.m_iType = 0x4645474D;   // 'MGEF'
+    SetObjectModified(false);
+    SetFlag01(false);
+    SetSourceMod(0);
+    SetDeleted(true);
+    SetSharedStrings(true);
+}
 
 MagicEffect::MagicEffect() {
     m_pcDescription = 0;

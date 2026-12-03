@@ -1563,6 +1563,10 @@
           "name": "??_GMagicEffect@@UAEPAXI@Z"
         },
         {
+          "address": "0x004a8d20",
+          "name": "?ClearData@MagicEffect@@QAEXXZ"
+        },
+        {
           "address": "0x004a8e70",
           "name": "??1MagicEffect@@UAE@XZ"
         },

@@ -119,6 +119,8 @@ public:
     // Bit 3 of the flags: the object's strings belong to someone else.
     bool GetSharedStrings() { return (m_uiObjectFlags >> 3) & 1; }
     void SetSharedStrings(bool bShared);            // 0x004eed40
+    void SetFlag01(bool bSet);                             // 0x004eec00: working name
+    void SetDeleted(bool bDeleted);                        // 0x004eec70
     void SetFlag100(bool bSet);                            // 0x004eed60
     void SetFlag200(bool bSet);                            // 0x004eed90
     void SetFlag40(bool bSet);                             // 0x004eedc0
