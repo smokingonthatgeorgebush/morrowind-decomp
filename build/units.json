@@ -3264,6 +3264,10 @@
           "name": "?UI_IsElementOnTop@@YA_NPAVElement@@@Z"
         },
         {
+          "address": "0x00595350",
+          "name": "?FUN_00595350@@YAXPAVElement@@@Z"
+        },
+        {
           "address": "0x00595370",
           "name": "?UI_FindMenu@@YAPAVElement@@F@Z"
         },

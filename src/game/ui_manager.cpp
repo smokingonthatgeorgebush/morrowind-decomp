@@ -85,6 +85,12 @@ void UI_MoveMenuToFront(Element* pElement) {
     }
 }
 
+// Working name: brings the element's top-level menu to the front of its parent.
+void FUN_00595350(Element* pElement) {
+    Element* pTop = pElement->GetTopLevelParent();
+    pTop->FUN_00583300(pTop->m_pParent, 0);
+}
+
 Element* UI_FindHelpLayerMenu(UI_ID id) {
     Element* pRoot = g_pUIHelpRoot;
     for (Element** pp = pRoot->m_vChildren.begin(); pp != pRoot->m_vChildren.end(); pp++) {
