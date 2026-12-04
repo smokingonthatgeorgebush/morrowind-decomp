@@ -5,13 +5,13 @@ Thanks for helping. Every function matched is a small piece of Morrowind preserv
 ## AI coding agents
 
 Work done with an AI assistant (Claude Code, Cursor, a swarm, ...) is welcome
-under the same rules as any other contribution. `CLAUDE.md` (and its twin
-`AGENTS.md`) at the repository root is the agent guide: it is read
-automatically by many tools and contains the setup, the per-function loop,
-the VC6 idioms, and the swarm coordination rules. Before starting a
+under the same rules as any other contribution. `CLAUDE.md` at the
+repository root is the agent guide (`AGENTS.md` is a symlink to it): it is
+read automatically by many tools and contains the setup, the per-function
+loop, the VC6 idioms, and the swarm coordination rules. Before starting a
 function, open a *claim* issue (issue template "Claim a function / class /
 file") so parallel agents do not collide, and pick the next target with
-`python3 tools/next_targets.py`.
+`python3 tools/next_targets.py --beginner`.
 
 Rules specific to AI-assisted work:
 
@@ -23,14 +23,14 @@ Rules specific to AI-assisted work:
   conflict-prone state. Keep PRs small so rebases stay mechanical.
 * **Match output in the PR.** Paste the `OK` lines from
   `tools/build_and_match.py`, as for any other contribution.
-* **Credit the tool** in the commit message trailer, e.g.
-  `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+* **Credit the tool** in the commit message trailer, using the agent's own
+  name and model, e.g. `Co-Authored-By: <agent name> <noreply@example.com>`.
 
 ## Ground rules
 
 * You must own a legitimate copy of Morrowind GOTY (Morrowind.exe 1.6.1820).
 * Submit only code you wrote. Never commit game files, executables, assets, or bytes copied out of the binary. CI rejects `.exe`, `.dll`, `.bsa`, `.esm`, `.obj` and similar files.
-* A function counts only when `tools/build_and_match.py` reports `OK` for it. Mention that output in your pull request.
+* A function counts only when `tools/build_and_match.py` reports `OK` for it. Paste that output in your pull request. If you cannot run verification, do not edit `build/units.json`; see `CLAUDE.md` "Stop if you cannot verify".
 * Keep to C++ that Visual C++ 6.0 accepts (C++98, pre-standard library).
 
 ## Setup

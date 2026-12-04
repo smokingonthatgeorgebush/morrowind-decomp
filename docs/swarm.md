@@ -47,34 +47,41 @@ filter `label:"claim"`), which adds the issues but not the fields.
    weeks is flagged `stale-claim` and closed after 2 more
    (`.github/workflows/stale-claims.yml`); workers keep a long-running
    claim alive by commenting on it.
+
+   An agent without GitHub issue access cannot open the claim itself: ask
+   the human operator to open it and wait for the issue number before
+   starting. Do not begin work on an unclaimed target.
 2. **Batch runs.** An orchestrator tracking several workers opens a
    "Swarm run" issue and links every worker claim back to it.
-2. **Targets never overlap.** Two functions in the same file can be
+3. **Targets never overlap.** Two functions in the same file can be
    claimed by two workers *only* if the claims list the exact addresses
    and both workers agree to keep their edits to disjoint regions of the
    file. Safer: one claim per source file unless the functions are in
    different files.
-3. **Small PRs, one subsystem each.** The recipe files are the only
+4. **Small PRs, one subsystem each.** The recipe files are the only
    conflict-prone state and their conflicts are line-level: rebasing
    usually merges cleanly. After editing a shared header, run
    `python3 tools/rederive_units.py <files> --apply` to absorb `_$E`
    renumbering before committing.
-4. **Never commit non-matching work to `build/units.json`.** A function
-   is registered only when it reports `OK`. WIP lives in the source file
-   with a `// NOT MATCHING YET` comment, unregistered.
-5. **Main stays green.** CI runs `tools/validate_recipe.py` and the tool
+5. **Never commit unverified work to `build/units.json`.** A function is
+   registered only when it reports `OK`. If verification cannot run, WIP
+   lives in the source file with a `// NOT MATCHING YET (UNVERIFIED)`
+   comment, the PR is a draft, and it carries the `unverified` label.
+6. **Main stays green.** CI runs `tools/validate_recipe.py` and the tool
    tests on every push and PR. Workers run them locally before pushing.
 
 ## Picking targets
 
 ```
-python3 tools/next_targets.py --count 50
+python3 tools/next_targets.py --beginner
 ```
 
-prefers the largest unmatched functions and annotates them with the
-region they live in and MWSE names (when `MW_REF_NAMES` is set). For a
-new worker, a function whose class header already exists under
-`include/game/` is much easier than a cold start. Library regions
+starts with small, MWSE-named functions whose class header already exists
+under `include/game/`, smallest first. `--count`, `--min-size`,
+`--max-size` and `--has-header` refine the list; `--json` is available for
+orchestrators. Without `MW_REF_NAMES`, start from
+`python3 tools/next_targets.py --count 50` and read
+`python3 tools/next_targets.py 0xADDRESS` for one target. Library regions
 (zlib, NetImmerse, TAKEOUT_) are a different league: check
 `docs/toolchain.md` for their build flags before touching them.
 
