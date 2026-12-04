@@ -3,6 +3,7 @@
 #define GAME_TES3_FILE_H
 
 #include <mw/common.h>
+#include <game/stl_list.h>
 
 class Cell;
 
@@ -28,12 +29,9 @@ public:
     unsigned int GetPosition();   // 0x00475850
 };
 
-// A list whose first field is its count; that count is read through the
-// folded "return the first field" getter (0x004ee8b0).
-class MasterNameList {
-public:
-    unsigned int GetCount();   // 0x004ee8b0
-};
+// The master-name and master-size lists use the same container as the
+// rest of the game; GetCount is the folded first-field getter (0x004ee8b0).
+typedef StlList MasterNameList;
 
 // Seek origins by index: SEEK_SET, SEEK_CUR, SEEK_END.
 extern int g_aiFileSeekOrigins[3];   // 0x0074f1e8
@@ -55,6 +53,7 @@ public:
     unsigned int GetSubrecordFileOffset();   // 0x004b6640: working name
     TES3File* GetMaster(unsigned int uiIndex);
     int GetMasterIndex(TES3File* pMaster);  // 0x004b5e40: 1-based, 0 if absent
+    const char* GetMasterName(unsigned int uiIndex);  // 0x004b5d30: 1-based
     unsigned char GetFlag01();  // 0x004b6190: m_uiFlags bit 0
     unsigned char GetFlag08();  // 0x004b62b0: m_uiFlags bit 3
     unsigned char GetFlag10();  // 0x004b61d0: m_uiFlags bit 4
