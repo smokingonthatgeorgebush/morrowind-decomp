@@ -1971,6 +1971,10 @@
           "name": "?SetFootPoint@MobileObject@@QAEXABVNiPoint3@@@Z"
         },
         {
+          "address": "0x00562350",
+          "name": "?SetLightEffectDiffuseCol@MobileObject@@QAEXMMM@Z"
+        },
+        {
           "address": "0x00562490",
           "name": "?SetLightEffectFalloff@MobileObject@@QAEXI@Z"
         },
