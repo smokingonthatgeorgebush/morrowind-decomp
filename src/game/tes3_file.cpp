@@ -70,9 +70,25 @@ TES3File* TES3File::GetMaster(unsigned int uiIndex) {
 
 // The original narrows to a byte before shifting; the local keeps the full
 // dword load and lets VC6 use al for the shift and mask.
+unsigned char TES3File::GetFlag01() {
+    unsigned int uiFlags = m_uiFlags;
+    return ((unsigned char)uiFlags & 1) ? true : false;
+}
+unsigned char TES3File::GetFlag08() {
+    unsigned int uiFlags = m_uiFlags;
+    return ((unsigned char)uiFlags >> 3) & 1 ? true : false;
+}
+unsigned char TES3File::GetFlag10() {
+    unsigned int uiFlags = m_uiFlags;
+    return ((unsigned char)uiFlags >> 4) & 1 ? true : false;
+}
 unsigned char TES3File::GetFlag20() {
     unsigned int uiFlags = m_uiFlags;
     return ((unsigned char)uiFlags >> 5) & 1 ? true : false;
+}
+unsigned char TES3File::GetFlag40() {
+    unsigned int uiFlags = m_uiFlags;
+    return ((unsigned char)uiFlags >> 6) & 1 ? true : false;
 }
 unsigned char TES3File::GetToLoad() {
     unsigned int uiFlags = m_uiFlags;

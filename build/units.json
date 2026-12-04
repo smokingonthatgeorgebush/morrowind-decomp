@@ -3140,8 +3140,20 @@
           "name": "?GetMaster@TES3File@@QAEPAV1@I@Z"
         },
         {
+          "address": "0x004b6190",
+          "name": "?GetFlag01@TES3File@@QAEEXZ"
+        },
+        {
+          "address": "0x004b61d0",
+          "name": "?GetFlag10@TES3File@@QAEEXZ"
+        },
+        {
           "address": "0x004b6200",
           "name": "?GetFlag20@TES3File@@QAEEXZ"
+        },
+        {
+          "address": "0x004b6240",
+          "name": "?GetFlag40@TES3File@@QAEEXZ"
         },
         {
           "address": "0x004b6250",
@@ -3150,6 +3162,10 @@
         {
           "address": "0x004b6280",
           "name": "?SetToLoad@TES3File@@QAEX_N@Z"
+        },
+        {
+          "address": "0x004b62b0",
+          "name": "?GetFlag08@TES3File@@QAEEXZ"
         },
         {
           "address": "0x004b6640",

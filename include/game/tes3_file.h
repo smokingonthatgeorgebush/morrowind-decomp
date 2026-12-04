@@ -53,8 +53,12 @@ public:
     unsigned int GetFirstSubrecord();
     unsigned int GetSubrecordFileOffset();   // 0x004b6640: working name
     TES3File* GetMaster(unsigned int uiIndex);
-    unsigned char GetFlag20();
-    unsigned char GetToLoad();
+    unsigned char GetFlag01();  // 0x004b6190: m_uiFlags bit 0
+    unsigned char GetFlag08();  // 0x004b62b0: m_uiFlags bit 3
+    unsigned char GetFlag10();  // 0x004b61d0: m_uiFlags bit 4
+    unsigned char GetFlag20();  // 0x004b6200: m_uiFlags bit 5
+    unsigned char GetFlag40();  // 0x004b6240: m_uiFlags bit 6
+    unsigned char GetToLoad();  // 0x004b6250: m_uiFlags bit 2
     void SetToLoad(bool bLoad);
 
     int m_iErrorCode;                      // +0x000
@@ -80,7 +84,7 @@ public:
     char m_szAuthor[32];                   // +0x3B4
     char m_szDescription[256];             // +0x3D4
     unsigned int m_uiCountRecords;         // +0x4D4
-    unsigned int m_uiFlags;                // +0x4D8: bit 2 to load, bit 5 unknown
+    unsigned int m_uiFlags;                // +0x4D8: bit 2 to load; bits 0, 3, 4, 5, 6 read by accessors
     int m_iLoadIndex;                      // +0x4DC
     MasterNameList* m_pMasterNames;        // +0x4E0
     void* m_pMasterFileSizes;              // +0x4E4
