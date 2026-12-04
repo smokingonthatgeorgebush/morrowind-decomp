@@ -19,5 +19,7 @@ jobs:
         run: python3 tools/validate_recipe.py
       - name: Check generated assembly is reproducible
         run: python3 tools/gen_asm_bodies.py --check
+      - name: Check generated constant-return C is reproducible
+        run: python3 tools/gen_const_returns.py --check
       - name: Tool tests
         run: python3 -m unittest discover -s tests -v
