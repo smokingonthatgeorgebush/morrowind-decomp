@@ -3152,6 +3152,10 @@
           "name": "?WriteRecordCount@TES3File@@QAEHXZ"
         },
         {
+          "address": "0x004b5ab0",
+          "name": "?GetModifiedTime@TES3File@@QAEXPAU_SYSTEMTIME@@@Z"
+        },
+        {
           "address": "0x004b5cf0",
           "name": "?GetMaster@TES3File@@QAEPAV1@I@Z"
         },
