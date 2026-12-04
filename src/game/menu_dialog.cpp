@@ -50,16 +50,18 @@ void FUN_005c0050(const char* pcText, void* pDialogue, int iUnknown1, int iUnkno
     UI_CreateResponseText(pMenu, pcText, iUnknown1, iUnknown2);
 }
 
-// NOT MATCHING YET (0x005c0860): the original lays out the clamp with the
-// "> 100" case out of line and adds the delta later.
+// Clamps the delta to +-100, adds it to the menu property and returns it.
 int UI_PermanentDispositionMod(int iDelta) {
     Element* pMenu = UI_FindMenu(g_idMenuDialog);
     if (!pMenu) return 0x80000001;
-    PropertyKey kProperty;
-    kProperty.m_id = g_idMenuDialog_perm_disposition;
-    int iValue = pMenu->GetProperty(kProperty, 1, 0, 0).m_iInteger;
-    if (iDelta > 100) iDelta = 100;
-    else if (iDelta < -100) iDelta = -100;
+    // The original loads the id as a 4-byte property key.
+    int iProperty = *(int*)&g_idMenuDialog_perm_disposition;
+    int iValue = pMenu->GetProperty(iProperty, 1, 0, 0).m_iInteger;
+    if (iDelta <= 100) {
+        if (iDelta < -100) iDelta = -100;
+    } else {
+        iDelta = 100;
+    }
     iValue += iDelta;
     pMenu->SetProperty(g_idMenuDialog_perm_disposition, iValue, 1);
     UI_UpdateDialogDisposition();

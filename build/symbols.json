@@ -96,6 +96,7 @@
     "?RemoveChild@Element@@QAEFPAV1@@Z": "0x0057b4a0",
     "?GetProperty@Element@@QAE?ATPropertyValue@@UPropertyKey@@HHH@Z": "0x00581440",
     "?GetProperty@Element@@QAE?ATPropertyValue@@HHHH@Z": "0x00581440",
+    "?UI_UpdateDialogDisposition@@YAXXZ": "0x005c0780",
     "?SetProperty@Element@@QAEXFHH@Z": "0x00581f30",
     "?SetProperty@Element@@QAEXFTPropertyValue@@H@Z": "0x00581f30",
     "?PerformLayout@Element@@QAEXH@Z": "0x00583b70",
