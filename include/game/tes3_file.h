@@ -50,6 +50,7 @@ public:
     bool HasNextSubrecord();                                               // 0x004b67f0
     unsigned int GetNextSubrecord();
     unsigned int GetFirstSubrecord();
+    void StartRecord();                      // 0x004b6310: working name
     unsigned int GetSubrecordFileOffset();   // 0x004b6640: working name
     TES3File* GetMaster(unsigned int uiIndex);
     int GetMasterIndex(TES3File* pMaster);  // 0x004b5e40: 1-based, 0 if absent
