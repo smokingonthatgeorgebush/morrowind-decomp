@@ -12,6 +12,23 @@ bool SpellList::AddByObject(Spell* pSpell) {
     return true;
 }
 
+Spell* SpellList::GetCheapest() {
+    if (!m_bHasSpells) return 0;
+    Spell* pCheapest = 0;
+    int iMinCost = 0x7FFFFFFF;
+    for (IteratedList::Node* p = m_kList.GetFirst(); p; p = m_kList.GetNext()) {
+        Spell* pSpell = (Spell*)p->m_pData;
+        if (pSpell->m_cCastType == 0) {
+            int iCost = pSpell->m_usMagickaCost;
+            if (iCost < iMinCost) {
+                pCheapest = pSpell;
+                iMinCost = iCost;
+            }
+        }
+    }
+    return pCheapest;
+}
+
 bool SpellList::ContainsObject(Spell* pSpell) {
     if (m_bHasSpells) {
         for (IteratedList::Node* p = m_kList.GetFirst(); p; p = m_kList.GetNext()) {

@@ -3036,6 +3036,10 @@
           "name": "?ContainsObject@SpellList@@QAE_NPAVSpell@@@Z"
         },
         {
+          "address": "0x004acb90",
+          "name": "?GetCheapest@SpellList@@QAEPAVSpell@@XZ"
+        },
+        {
           "address": "0x004acbe0",
           "name": "?RemoveByObject@SpellList@@QAEXPAVSpell@@@Z"
         }
