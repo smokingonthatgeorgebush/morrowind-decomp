@@ -5,6 +5,8 @@
   * every unit's source file exists,
   * no address or name is claimed twice,
   * listed functions are starts in build/function_index.json (warning only),
+  * naked asm appears only in build/asm_thunks.json sources or the two
+    legacy generated files grandfathered by this check,
   * no game files or binaries are committed.
 """
 from __future__ import annotations
@@ -18,6 +20,22 @@ from mwtools.project import ROOT, SYMBOLS_JSON, UNITS_JSON, load_index, load_jso
 
 FORBIDDEN_EXT = {".exe", ".dll", ".bsa", ".esm", ".esp", ".nif", ".kf", ".dds", ".tga", ".bik",
                  ".mp3", ".wav", ".obj", ".lib", ".pdb", ".idb", ".i64", ".gpr", ".rep", ".iso"}
+SOURCE_EXT = {".cpp", ".c", ".cc", ".h", ".hpp"}
+# Generated files that predate the thunk manifest. No new file may be added
+# here: new naked asm belongs in a build/asm_thunks.json family (src/asm/).
+LEGACY_GENERATED_NAKED = {"src/game/delay_stubs.cpp", "src/game/small_templates.cpp"}
+
+
+def approved_naked_sources() -> set[str]:
+    allowed = set(LEGACY_GENERATED_NAKED)
+    try:
+        manifest = load_json(ROOT / "build" / "asm_thunks.json")
+    except (OSError, ValueError):
+        return allowed
+    for group in manifest.get("groups", []):
+        if group.get("source"):
+            allowed.add(group["source"])
+    return allowed
 
 
 def tracked_files() -> list[Path]:
@@ -83,12 +101,24 @@ def main() -> None:
         if k in seen_name:
             errors.append(f"symbols.json: {k} is also a function in units.json")
 
+    approved_naked = approved_naked_sources()
     for p in tracked_files():
         rel = p.relative_to(ROOT)
+        rel_posix = rel.as_posix()
         if p.suffix.lower() in FORBIDDEN_EXT:
             errors.append(f"{rel}: game files and binaries must not be committed")
         elif p.is_file() and p.stat().st_size >= 2 and p.read_bytes()[:2] == b"MZ":
             errors.append(f"{rel}: looks like a Windows executable")
+        elif (p.suffix.lower() in SOURCE_EXT and p.is_file()
+              and rel_posix not in approved_naked):
+            try:
+                text = p.read_text(encoding="utf-8", errors="ignore")
+            except OSError:
+                continue
+            if "__declspec(naked)" in text:
+                errors.append(
+                    f"{rel}: unapproved naked asm; move it into a family listed in "
+                    f"build/asm_thunks.json (src/asm/)")
 
     for w in warnings:
         print(f"warning: {w}")

@@ -15,7 +15,15 @@ Everything a contributor needs, in the order to set it up. Everything except Vis
 
 ## Local settings
 
-Keep your paths in `.env.sh` at the repo root. It is git-ignored.
+Keep your paths in `.env.sh` at the repo root. It is git-ignored; start
+from the committed example and edit the four paths:
+
+```sh
+cp .env.sh.example .env.sh
+```
+
+`MW_IMAGE`, `MW_MSVC_ROOT`, `MW_WINEPREFIX` and `MW_REF_NAMES` mean the same
+as in that file:
 
 ```sh
 export MW_IMAGE="$HOME/.local/share/Steam/steamapps/common/Morrowind/Morrowind.exe"

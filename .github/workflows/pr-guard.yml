@@ -1,8 +1,9 @@
 name: pr-guard
 
 # Warns when a pull request touches shared state (include/ headers,
-# build/units.json, build/symbols.json) and cross-checks open claim
-# issues for overlap.
+# build/units.json, build/symbols.json), cross-checks open claim issues for
+# overlap, and checks that newly registered addresses have their OK lines
+# pasted in the PR body.
 on:
   pull_request:
     types: [opened, synchronize, reopened]

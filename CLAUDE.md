@@ -8,6 +8,38 @@ byte-identical assembly**.
 You are an AI coding agent working on this repository. Follow this file
 exactly; it encodes everything the project has learned about matching.
 
+## Hard rules
+
+- **Naked asm only where approved.** `__declspec(naked)` is allowed only
+  for the thunk families listed in `build/asm_thunks.json` (rendered into
+  `src/asm/`). Never add a naked-asm body for any other function;
+  `tools/validate_recipe.py` rejects unapproved files. The two legacy
+  generated files (`src/game/delay_stubs.cpp`, `src/game/small_templates.cpp`)
+  are grandfathered; do not add to them.
+- **Generated C is never "hand-written".** Pattern-generated C lives under
+  `src/generated/`, carries a GENERATED header, has a committed generator
+  with `--write`/`--check`, a CI `--check` step, and an entry in
+  `tools/progress.py` `GENERATED_SOURCES`. It is reported separately from
+  hand-written C++.
+- **New generators need approval first.** A new generator, or a new family
+  in an existing one, needs maintainer approval in an issue *before* its
+  first batch. One family per PR.
+- **Never chase the percentage.** Do not optimise for the progress number.
+  One correct, named, hand-written function beats 1,000 generated ones.
+  Byte count is a by-product of reviewable C++, not a target.
+
+### Stop if you cannot verify
+
+Verification needs `tools/check_image.py` and `tools/build_and_match.py`
+with your own `Morrowind.exe` and VC6. If either cannot run:
+
+- do **not** edit `build/units.json` (a registered function is a promise
+  that the recipe was verified against the real executable);
+- you may still write C++ with `// NOT MATCHING YET (UNVERIFIED): <why>`;
+- open the pull request as a **draft** and add the `unverified` label.
+
+An unverified function is not "done", even when the code looks right.
+
 ## Golden rules
 
 1. **Byte-identical or nothing.** A function is only "done" when
@@ -27,7 +59,8 @@ exactly; it encodes everything the project has learned about matching.
 ## Setup
 
 ```sh
-source .env.sh    # sets MW_IMAGE, MW_MSVC_ROOT, MW_WINEPREFIX, MW_REF_NAMES
+cp .env.sh.example .env.sh   # edit the four paths once
+source .env.sh               # sets MW_IMAGE, MW_MSVC_ROOT, MW_WINEPREFIX, MW_REF_NAMES
 python3 tools/check_image.py      # confirm your Morrowind.exe is accepted
 python3 tools/build_and_match.py  # prove the toolchain works (all units OK)
 ```
@@ -37,16 +70,17 @@ at `$MW_MSVC_ROOT`, GNU binutils (`objdump`), clang (for the tool tests).
 
 ## The loop (per function)
 
-1. **Pick a target.** `python3 tools/next_targets.py` lists the largest
-   unmatched functions (with MWSE names when `MW_REF_NAMES` points at a
-   names file). Prefer functions whose class header already exists under
-   `include/game/`.
+1. **Pick a target.** Start with `python3 tools/next_targets.py --beginner`
+   (small, MWSE-named functions whose class header already exists under
+   `include/game/`, smallest first). Use `--max-size N` or `--has-header`
+   to narrow a larger list. `--count` controls how many are shown.
 2. **Read the original.** `python3 tools/diff_function.py 0xADDRESS`
    prints the original assembly. Read it fully first.
 3. **Recon before code.** Check the class layout in `include/game/`,
    neighboring matched functions in the same translation unit, and the
    call targets (are they named in `build/symbols.json` or listed in
-   `build/units.json`? If not, name them: `{"decorated": "0xADDRESS"}`).
+   `build/units.json`? If not, name them:
+   `{"<decorated name>": "0xADDRESS"}` in `build/symbols.json`).
 4. **Write it** into the file of its class/subsystem (see CONTRIBUTING.md
    "Files by subsystem" — mind VC6 /Ob2 inlining: a function the original
    *calls* must live in a different file from its callers).
@@ -63,7 +97,7 @@ at `$MW_MSVC_ROOT`, GNU binutils (`objdump`), clang (for the tool tests).
 ```
 Short summary (N new matches)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: <your agent name and model> <noreply@example.com>
 ```
 
 ## Hard-won VC6 facts
@@ -95,19 +129,49 @@ before/after examples. The essentials:
 
 ## Generated batches
 
-Generated nudges the byte count but is not a substitute for decompiled C++.
-Keep it reproducible and marked:
+Generated code is reported separately and is not a substitute for
+decompiled C++. Keep it reproducible, approved and marked:
 
-- `src/asm/` is generated from `build/asm_thunks.json` by
-  `python3 tools/gen_asm_bodies.py --write`; CI runs `--check`. Never edit
-  those `.cpp` files by hand.
-- Generated files carry a header with the producing command and are listed in
-  `.gitattributes` as `linguist-generated=true -diff`.
-- One generated batch per PR; don't mix it with hand-written matches.
-- Prefer C++. Use `python3 tools/next_targets.py --asm` to find asm-only
-  functions worth rewriting.
-- Never register the same address twice: `tools/validate_recipe.py` enforces
-  unique addresses.
+- **Naked-asm thunks:** `src/asm/` is generated from
+  `build/asm_thunks.json` by `python3 tools/gen_asm_bodies.py --write`;
+  CI runs `--check`. Never edit those `.cpp` files by hand, and never add
+  naked asm for a function outside that manifest.
+- **Generated C:** lives under `src/generated/`, is rendered from a
+  committed manifest by a committed generator with `--write`/`--check`,
+  has a CI `--check` step and a GENERATED header, is listed in
+  `.gitattributes`, and is listed in `tools/progress.py`
+  `GENERATED_SOURCES`. It never counts as hand-written.
+- A new generator or family needs maintainer approval in an issue before
+  its first batch. One family per PR; don't mix it with hand-written
+  matches.
+- Use `python3 tools/next_targets.py --asm` to find asm-only functions
+  worth *rewriting in C*, not to justify adding more asm.
+- Never register the same address twice: `tools/validate_recipe.py`
+  enforces unique addresses.
+
+## Naming
+
+- When MWSE (`MW_REF_NAMES`) or `build/symbols.json` gives a name, use it.
+  Do not leave `FUN_xxxxxxxx` in new hand-written code if a real name is
+  known.
+- A constant that is really an address must become `&NamedGlobal`, with
+  the global added to `build/symbols.json`. Never commit a bare hex
+  address where a named global belongs.
+- Name callees before writing the caller: add
+  `{"<decorated name>": "0xADDRESS"}` to `build/symbols.json`.
+- Placeholder names (`FUN_...`, `DAT_...`) are allowed only when no
+  reference gives a name, and must carry the correct address.
+
+### Namer checklist (renaming existing functions)
+
+Renaming does not change codegen, but a wrong `symbols.json` entry turns a
+call into an unresolved reference.
+
+1. Rename in the source, `build/units.json`, and `build/symbols.json`
+   together (decorated name for C++, plain name for C).
+2. `python3 tools/build_and_match.py -j 8` — zero mismatches.
+3. `python3 tools/validate_recipe.py` — no duplicate addresses or names.
+4. If a header changed, run `python3 tools/rederive_units.py <files> --apply`.
 
 ## Worker roles (parallel agents)
 

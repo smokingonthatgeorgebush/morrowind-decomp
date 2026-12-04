@@ -10,6 +10,8 @@ run time; no game data is stored in this repository).
 """
 from __future__ import annotations
 
+import importlib.util
+import json
 import os
 import shutil
 import struct
@@ -203,6 +205,96 @@ class MatcherTests(unittest.TestCase):
         orig = b"\xff\x24\x85" + p32(base + 12) + b"\xc3\xc3\x90\x90\x90" + p32(base + 7) + p32(base + 8)
         r = compare_function(FakeImage({base: orig}), obj, "_sw", base, self.resolver())
         self.assertEqual(r.status, "match", r.message)
+
+
+
+
+class NextTargetsTests(unittest.TestCase):
+    """The --max-size / --has-header / --beginner target filters."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _unmatched(self, count=3, limit=100):
+        index = json.loads((ROOT / "build" / "function_index.json").read_text())["functions"]
+        units = json.loads((ROOT / "build" / "units.json").read_text())["units"]
+        matched = {int(f["address"], 16) for u in units for f in u["functions"]}
+        rows = sorted((int(a, 16), size) for a, size in index
+                      if int(a, 16) not in matched and 0x401000 <= int(a, 16) < 0x740000
+                      and size <= limit)
+        return rows[:count]
+
+    def _run(self, *args, refs: dict | None = None):
+        env = os.environ.copy()
+        env.pop("MW_REF_NAMES", None)
+        if refs is not None:
+            path = Path(self.tmp.name) / "names.json"
+            path.write_text(json.dumps(refs))
+            env["MW_REF_NAMES"] = str(path)
+        out = subprocess.run([sys.executable, str(ROOT / "tools" / "next_targets.py"), *args],
+                             cwd=ROOT, env=env, capture_output=True, text=True, check=True)
+        return json.loads(out.stdout)
+
+    def test_max_size_filters_upper_bound(self):
+        rows = self._run("--max-size", "32", "--count", "1000", "--json")
+        self.assertTrue(rows)
+        self.assertTrue(all(r["size"] <= 32 for r in rows))
+
+    def test_has_header_keeps_only_named_header_classes(self):
+        picked = self._unmatched(count=3, limit=100)
+        refs = {f"0x{a:08x}": "TES3_Statistic_getBase" for a, _ in picked}
+        rows = self._run("--has-header", "--count", "1000", "--json", refs=refs)
+        self.assertEqual({int(r["address"], 16) for r in rows}, {a for a, _ in picked})
+        self.assertTrue(all(r["header"].endswith(".h") for r in rows))
+
+    def test_beginner_is_small_named_headed_and_sorted(self):
+        picked = self._unmatched(count=4, limit=100)
+        refs = {f"0x{a:08x}": "TES3_Statistic_getBase" for a, _ in picked}
+        rows = self._run("--beginner", "--count", "1000", "--json", refs=refs)
+        self.assertEqual({int(r["address"], 16) for r in rows}, {a for a, _ in picked})
+        self.assertTrue(all(r["name"] and r["header"] and r["size"] <= 256 for r in rows))
+        sizes = [r["size"] for r in rows]
+        self.assertEqual(sizes, sorted(sizes))
+
+    def test_header_aliases_and_unknowns(self):
+        spec = importlib.util.spec_from_file_location("next_targets", ROOT / "tools" / "next_targets.py")
+        nt = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(nt)
+        self.assertEqual(nt.header_for_class("MobileObject"), "include/game/mobile.h")
+        self.assertEqual(nt.header_for_class("Statistic"), "include/game/statistic.h")
+        self.assertIsNone(nt.header_for_class("NoSuchClass"))
+
+
+class PrGuardTests(unittest.TestCase):
+    def _module(self):
+        spec = importlib.util.spec_from_file_location("pr_guard", ROOT / ".github" / "pr_guard.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def test_added_addresses_and_ok_lines(self):
+        pg = self._module()
+        patch = ('@@ -1,2 +1,6 @@\n'
+                 '+        {\n'
+                 '+          "address": "0x006896ae",\n'
+                 '+          "name": "_FUN_006896ae"\n'
+                 '+        },\n')
+        added, seen = pg.added_unit_addresses([{"filename": "build/units.json", "patch": patch}])
+        self.assertTrue(seen)
+        self.assertEqual(added, {0x006896AE})
+        self.assertEqual(pg.ok_addresses("  OK   0x006896ae _FUN_006896ae  (6 bytes)"),
+                         {0x006896AE})
+        self.assertEqual(pg.ok_addresses("  OK   0x006896af _FUN_006896af  (6 bytes)"),
+                         {0x006896AF})
+
+    def test_missing_patch_is_reported(self):
+        pg = self._module()
+        added, seen = pg.added_unit_addresses([{"filename": "build/units.json"}])
+        self.assertEqual(added, set())
+        self.assertFalse(seen)
 
 
 @unittest.skipUnless(CLANG and os.environ.get("MW_IMAGE"), "set MW_IMAGE to run against Morrowind.exe")
