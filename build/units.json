@@ -1653,6 +1653,10 @@
           "name": "?UI_PermanentDispositionMod@@YAHH@Z"
         },
         {
+          "address": "0x005c08e0",
+          "name": "?UI_TemporaryDispositionMod@@YAHH@Z"
+        },
+        {
           "address": "0x005c0b60",
           "name": "?UI_ReenableMenuDialog@@YAXXZ"
         }
