@@ -110032,6 +110032,82 @@
         {
           "address": "0x00737020",
           "name": "_FUN_00737020"
+        },
+        {
+          "address": "0x004d27d0",
+          "name": "_FUN_004d27d0@4"
+        },
+        {
+          "address": "0x0068cb4f",
+          "name": "_FUN_0068cb4f"
+        },
+        {
+          "address": "0x006a9c40",
+          "name": "_FUN_006a9c40@24"
+        },
+        {
+          "address": "0x006a9c60",
+          "name": "_FUN_006a9c60@8"
+        },
+        {
+          "address": "0x006ac400",
+          "name": "_FUN_006ac400@8"
+        },
+        {
+          "address": "0x006ac410",
+          "name": "_FUN_006ac410@20"
+        },
+        {
+          "address": "0x006af2c0",
+          "name": "_FUN_006af2c0@16"
+        },
+        {
+          "address": "0x006b41a0",
+          "name": "_FUN_006b41a0@36"
+        },
+        {
+          "address": "0x006b56a0",
+          "name": "_FUN_006b56a0@32"
+        },
+        {
+          "address": "0x006bc590",
+          "name": "_FUN_006bc590@24"
+        },
+        {
+          "address": "0x006d2690",
+          "name": "_FUN_006d2690@16"
+        },
+        {
+          "address": "0x006f5650",
+          "name": "_FUN_006f5650@4"
+        },
+        {
+          "address": "0x006f5660",
+          "name": "_FUN_006f5660@4"
+        },
+        {
+          "address": "0x006f5680",
+          "name": "_FUN_006f5680@20"
+        },
+        {
+          "address": "0x006f5690",
+          "name": "_FUN_006f5690@8"
+        },
+        {
+          "address": "0x006f56a0",
+          "name": "_FUN_006f56a0@8"
+        },
+        {
+          "address": "0x006faa90",
+          "name": "_FUN_006faa90@12"
+        },
+        {
+          "address": "0x00727a66",
+          "name": "_FUN_00727a66"
+        },
+        {
+          "address": "0x00737000",
+          "name": "_FUN_00737000"
         }
       ]
     }
