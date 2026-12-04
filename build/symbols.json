@@ -44,6 +44,7 @@
     "?WriteChunkData@TES3File@@QAEHIPBXI@Z": "0x004b6ba0",
     "?GetSkill@NonDynamicData@@QAEPAVSkill@@H@Z": "0x004ba570",
     "?GetMagicEffect@NonDynamicData@@QAEPAVMagicEffect@@H@Z": "0x004ba590",
+    "?RemoveAll@StlList@@QAEXXZ": "0x004d4230",
     "?GetNextNode@StlList@@QAEPAUNode@1@PAU21@@Z": "0x004d4270",
     "?Get@ThreadSafeStringBuffer@@QAEPADXZ": "0x004d51b0",
     "?SetModified@Cell@@QAEX_N@Z": "0x004e1cf0",

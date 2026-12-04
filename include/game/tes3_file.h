@@ -56,6 +56,7 @@ public:
     int GetMasterIndex(TES3File* pMaster);  // 0x004b5e40: 1-based, 0 if absent
     const char* GetMasterName(unsigned int uiIndex);  // 0x004b5d30: 1-based
     bool HasMaster(const char* pcName);               // 0x004b5dd0
+    void ClearMasters();                              // 0x004b5ea0: working name
     unsigned char GetFlag01();  // 0x004b6190: m_uiFlags bit 0
     unsigned char GetFlag08();  // 0x004b62b0: m_uiFlags bit 3
     unsigned char GetFlag10();  // 0x004b61d0: m_uiFlags bit 4
@@ -90,7 +91,7 @@ public:
     unsigned int m_uiFlags;                // +0x4D8: bit 2 to load; bits 0, 3, 4, 5, 6 read by accessors
     int m_iLoadIndex;                      // +0x4DC
     MasterNameList* m_pMasterNames;        // +0x4E0
-    void* m_pMasterFileSizes;              // +0x4E4
+    MasterNameList* m_pMasterFileSizes;    // +0x4E4
     TES3File** m_ppMasters;                // +0x4E8
 };
 MW_ASSERT_OFFSET(TES3File, m_szPath, 0x110);

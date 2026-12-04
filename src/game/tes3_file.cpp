@@ -115,6 +115,25 @@ bool TES3File::HasMaster(const char* pcName) {
     return false;
 }
 
+// Frees the master names and master file sizes, then empties both lists.
+void TES3File::ClearMasters() {
+    StlList::Node* pNode = m_pMasterNames->GetHead();
+    while (pNode) {
+        if (pNode->m_pData) operator delete(pNode->m_pData);
+        pNode->m_pData = 0;
+        pNode = m_pMasterNames->GetNextNode(pNode);
+    }
+    m_pMasterNames->RemoveAll();
+
+    pNode = m_pMasterFileSizes->GetHead();
+    while (pNode) {
+        if (pNode->m_pData) operator delete(pNode->m_pData);
+        pNode->m_pData = 0;
+        pNode = m_pMasterFileSizes->GetNextNode(pNode);
+    }
+    m_pMasterFileSizes->RemoveAll();
+}
+
 // The original narrows to a byte before shifting; the local keeps the full
 // dword load and lets VC6 use al for the shift and mask.
 unsigned char TES3File::GetFlag01() {
