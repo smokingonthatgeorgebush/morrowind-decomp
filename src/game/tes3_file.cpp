@@ -20,6 +20,19 @@ bool TES3File::Delete() {
     return DeleteFileA(szPath) ? true : false;
 }
 
+// Writes the saved record count at offset 0x140.
+int TES3File::WriteRecordCount() {
+    m_pIOObject->Seek(0x140, g_aiFileSeekOrigins[0]);
+    if (m_pIOObject->Write(&m_uiCountRecords, sizeof(m_uiCountRecords)) < sizeof(m_uiCountRecords)) {
+        errno;
+        m_iErrorCode = 10;
+        ReportWarning("Write Error in TES file");
+        return m_iErrorCode;
+    }
+    m_iErrorCode = 0;
+    return 0;
+}
+
 unsigned int TES3File::GetSubrecordFileOffset() {
     return m_uiCountFormBytesRead + m_uiFileOffsetNextForm + sizeof(RecordHeader);
 }

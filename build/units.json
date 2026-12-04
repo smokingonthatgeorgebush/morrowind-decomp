@@ -3144,6 +3144,10 @@
           "name": "?Delete@TES3File@@QAE_NXZ"
         },
         {
+          "address": "0x004b5440",
+          "name": "?WriteRecordCount@TES3File@@QAEHXZ"
+        },
+        {
           "address": "0x004b5cf0",
           "name": "?GetMaster@TES3File@@QAEPAV1@I@Z"
         },
