@@ -47,7 +47,6 @@
     "?AddTail@StlList@@QAEXPAX@Z": "0x004d3fc0",
     "?RemoveAll@StlList@@QAEXXZ": "0x004d4230",
     "?GetNextNode@StlList@@QAEPAUNode@1@PAU21@@Z": "0x004d4270",
-    "?Get@ThreadSafeStringBuffer@@QAEPADXZ": "0x004d51b0",
     "?SetModified@Cell@@QAEX_N@Z": "0x004e1cf0",
     "?IsInterior@Cell@@QAE_NXZ": "0x004e22f0",
     "?FUN_004e3550@Cell@@QAEXPAX@Z": "0x004e3550",

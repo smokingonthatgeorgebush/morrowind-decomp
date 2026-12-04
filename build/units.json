@@ -3136,6 +3136,16 @@
       ]
     },
     {
+      "source": "src/game/string_buffer.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004d51b0",
+          "name": "?Get@ThreadSafeStringBuffer@@QAEPADXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/tes3_file.cpp",
       "module": "game",
       "functions": [
