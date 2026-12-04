@@ -5,9 +5,10 @@
   python3 tools/gen_const_returns.py --check   # CI: fail if source or units differ
 
 The manifest is the reviewable source of truth: one entry per function with
-its address, size, and the constant it returns (eax/ax/al, or zero via xor).
-No game executable is needed to regenerate or check the file.  Each function
-was verified byte-for-byte with tools/build_and_match.py before being added.
+its address, size, return kind (eax/ax/al, zero via xor, or void) and calling
+convention (cdecl, or stdcall with its stack-byte count).  No game executable
+is needed to regenerate or check the file.  Each function was verified
+byte-for-byte with tools/build_and_match.py before being added.
 """
 from __future__ import annotations
 
@@ -27,25 +28,68 @@ HEADER = [
 ]
 
 
+def _signature(e: dict) -> tuple[str, str, str]:
+    """(return type, calling convention, parameter list without parens)."""
+    cc = e.get("cc", "cdecl")
+    stack = e.get("stack", 0)
+    params = ",".join(["int"] * (stack // 4))
+    if cc == "stdcall":
+        if stack % 4:
+            raise SystemExit(f"0x{e['address']:08x}: stdcall stack {stack} is not a multiple of 4")
+        return ({'eax': 'int', 'zero': 'int', 'ax': 'unsigned short', 'al': 'unsigned char',
+                 'void': 'void'}[e["kind"]], "__stdcall", params)
+    if cc != "cdecl" or stack:
+        raise SystemExit(f"0x{e['address']:08x}: unsupported calling convention {cc!r}/{stack}")
+    return ({'eax': 'int', 'zero': 'int', 'ax': 'unsigned short', 'al': 'unsigned char',
+             'void': 'void'}[e["kind"]], "", "")
+
+
+def _body(e: dict) -> str:
+    kind = e["kind"]
+    value = e["value"]
+    if kind == "eax":
+        return f"return (int)0x{value:08x};"
+    if kind == "zero":
+        return "return 0;"
+    if kind == "ax":
+        return f"return (unsigned short)0x{value:04x};"
+    if kind == "al":
+        return f"return (unsigned char)0x{value:02x};"
+    if kind == "void":
+        return ""
+    raise SystemExit(f"unknown kind {kind!r} at 0x{e['address']:08x}")
+
+
+def unit_name(e: dict) -> str:
+    name = f"_FUN_{e['address']:08x}"
+    if e.get("cc", "cdecl") == "stdcall":
+        name += f"@{e.get('stack', 0)}"
+    return name
+
+
 def render(manifest: dict) -> str:
     out = list(HEADER)
     out.append("")
     for e in manifest["entries"]:
-        addr = e["address"]
-        kind = e["kind"]
-        value = e["value"]
-        if kind == "eax":
-            out.append(f'extern "C" int FUN_{addr:08x}() {{ return (int)0x{value:08x}; }}')
-        elif kind == "zero":
-            out.append(f'extern "C" int FUN_{addr:08x}() {{ return 0; }}')
-        elif kind == "ax":
-            out.append(f'extern "C" unsigned short FUN_{addr:08x}() {{ return (unsigned short)0x{value:04x}; }}')
-        elif kind == "al":
-            out.append(f'extern "C" unsigned char FUN_{addr:08x}() {{ return (unsigned char)0x{value:02x}; }}')
-        else:
-            raise SystemExit(f"unknown kind {kind!r} at 0x{addr:08x}")
+        ret, cc, params = _signature(e)
+        cc = (cc + " ") if cc else ""
+        body = _body(e)
+        tail = "{ " + body + " }" if body else "{}"
+        out.append(f'extern "C" {ret} {cc}FUN_{e["address"]:08x}({params}) {tail}')
         out.append("")
     return "\n".join(out).rstrip() + "\n"
+
+
+def sync_units(manifest: dict) -> None:
+    data = json.loads(UNITS_JSON.read_text())
+    want = [{"address": f"0x{e['address']:08x}", "name": unit_name(e)} for e in manifest["entries"]]
+    for u in data["units"]:
+        if u["source"] == SOURCE:
+            u["functions"] = want
+            break
+    else:
+        data["units"].append({"source": SOURCE, "module": "library", "functions": want})
+    UNITS_JSON.write_text(json.dumps(data, indent=2) + "\n")
 
 
 def check_units(manifest: dict) -> list[str]:
@@ -60,7 +104,7 @@ def check_units(manifest: dict) -> list[str]:
     u = by_source.get(SOURCE)
     if u is None:
         return [f"{SOURCE}: missing unit in build/units.json"]
-    want = [{"address": f"0x{e['address']:08x}", "name": f"_FUN_{e['address']:08x}"} for e in manifest["entries"]]
+    want = [{"address": f"0x{e['address']:08x}", "name": unit_name(e)} for e in manifest["entries"]]
     if u.get("functions", []) != want:
         errors.append(f"{SOURCE}: units entries differ from build/const_returns.json")
     for e in manifest["entries"]:
@@ -80,12 +124,12 @@ def main() -> None:
         ap.error("choose --write or --check")
 
     manifest = json.loads(MANIFEST.read_text())
-    errors = check_units(manifest)
     path = ROOT / SOURCE
     text = render(manifest)
     if args.write:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text)
+        sync_units(manifest)
     else:
         try:
             have = path.read_text()
@@ -95,6 +139,7 @@ def main() -> None:
             if have != text:
                 errors.append(f"{SOURCE}: differs from generator output; run --write")
 
+    errors = check_units(manifest)
     for e in errors:
         print(f"error: {e}", file=sys.stderr)
     if errors:

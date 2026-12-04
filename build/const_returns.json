@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "generated_by": "tools/gen_const_returns.py",
  "entries": [
   {
@@ -264,6 +264,152 @@
    "address": 7565344,
    "size": 3,
    "kind": "zero",
+   "value": 0
+  },
+  {
+   "address": 5056464,
+   "size": 5,
+   "kind": "al",
+   "value": 1,
+   "cc": "stdcall",
+   "stack": 4
+  },
+  {
+   "address": 6867791,
+   "size": 1,
+   "kind": "void",
+   "value": 0
+  },
+  {
+   "address": 6986816,
+   "size": 5,
+   "kind": "al",
+   "value": 0,
+   "cc": "stdcall",
+   "stack": 24
+  },
+  {
+   "address": 6986848,
+   "size": 5,
+   "kind": "zero",
+   "value": 0,
+   "cc": "stdcall",
+   "stack": 8
+  },
+  {
+   "address": 6996992,
+   "size": 5,
+   "kind": "al",
+   "value": 0,
+   "cc": "stdcall",
+   "stack": 8
+  },
+  {
+   "address": 6997008,
+   "size": 5,
+   "kind": "al",
+   "value": 0,
+   "cc": "stdcall",
+   "stack": 20
+  },
+  {
+   "address": 7008960,
+   "size": 3,
+   "kind": "void",
+   "value": 0,
+   "cc": "stdcall",
+   "stack": 16
+  },
+  {
+   "address": 7029152,
+   "size": 5,
+   "kind": "zero",
+   "value": 0,
+   "cc": "stdcall",
+   "stack": 36
+  },
+  {
+   "address": 7034528,
+   "size": 5,
+   "kind": "zero",
+   "value": 0,
+   "cc": "stdcall",
+   "stack": 32
+  },
+  {
+   "address": 7062928,
+   "size": 5,
+   "kind": "zero",
+   "value": 0,
+   "cc": "stdcall",
+   "stack": 24
+  },
+  {
+   "address": 7153296,
+   "size": 3,
+   "kind": "void",
+   "value": 0,
+   "cc": "stdcall",
+   "stack": 16
+  },
+  {
+   "address": 7296592,
+   "size": 5,
+   "kind": "al",
+   "value": 0,
+   "cc": "stdcall",
+   "stack": 4
+  },
+  {
+   "address": 7296608,
+   "size": 5,
+   "kind": "al",
+   "value": 1,
+   "cc": "stdcall",
+   "stack": 4
+  },
+  {
+   "address": 7296640,
+   "size": 5,
+   "kind": "al",
+   "value": 0,
+   "cc": "stdcall",
+   "stack": 20
+  },
+  {
+   "address": 7296656,
+   "size": 8,
+   "kind": "eax",
+   "value": 8388608,
+   "cc": "stdcall",
+   "stack": 8
+  },
+  {
+   "address": 7296672,
+   "size": 5,
+   "kind": "al",
+   "value": 0,
+   "cc": "stdcall",
+   "stack": 8
+  },
+  {
+   "address": 7318160,
+   "size": 5,
+   "kind": "al",
+   "value": 0,
+   "cc": "stdcall",
+   "stack": 12
+  },
+  {
+   "address": 7502438,
+   "size": 1,
+   "kind": "void",
+   "value": 0
+  },
+  {
+   "address": 7565312,
+   "size": 3,
+   "kind": "al",
    "value": 0
   }
  ]

@@ -88,3 +88,41 @@ extern "C" unsigned char FUN_00727b50() { return (unsigned char)0x01; }
 extern "C" unsigned char FUN_00737010() { return (unsigned char)0x01; }
 
 extern "C" int FUN_00737020() { return 0; }
+
+extern "C" unsigned char __stdcall FUN_004d27d0(int) { return (unsigned char)0x01; }
+
+extern "C" void FUN_0068cb4f() {}
+
+extern "C" unsigned char __stdcall FUN_006a9c40(int,int,int,int,int,int) { return (unsigned char)0x00; }
+
+extern "C" int __stdcall FUN_006a9c60(int,int) { return 0; }
+
+extern "C" unsigned char __stdcall FUN_006ac400(int,int) { return (unsigned char)0x00; }
+
+extern "C" unsigned char __stdcall FUN_006ac410(int,int,int,int,int) { return (unsigned char)0x00; }
+
+extern "C" void __stdcall FUN_006af2c0(int,int,int,int) {}
+
+extern "C" int __stdcall FUN_006b41a0(int,int,int,int,int,int,int,int,int) { return 0; }
+
+extern "C" int __stdcall FUN_006b56a0(int,int,int,int,int,int,int,int) { return 0; }
+
+extern "C" int __stdcall FUN_006bc590(int,int,int,int,int,int) { return 0; }
+
+extern "C" void __stdcall FUN_006d2690(int,int,int,int) {}
+
+extern "C" unsigned char __stdcall FUN_006f5650(int) { return (unsigned char)0x00; }
+
+extern "C" unsigned char __stdcall FUN_006f5660(int) { return (unsigned char)0x01; }
+
+extern "C" unsigned char __stdcall FUN_006f5680(int,int,int,int,int) { return (unsigned char)0x00; }
+
+extern "C" int __stdcall FUN_006f5690(int,int) { return (int)0x00800000; }
+
+extern "C" unsigned char __stdcall FUN_006f56a0(int,int) { return (unsigned char)0x00; }
+
+extern "C" unsigned char __stdcall FUN_006faa90(int,int,int) { return (unsigned char)0x00; }
+
+extern "C" void FUN_00727a66() {}
+
+extern "C" unsigned char FUN_00737000() { return (unsigned char)0x00; }
