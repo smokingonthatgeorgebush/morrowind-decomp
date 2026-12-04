@@ -3300,6 +3300,10 @@
           "name": "?UI_RequestClearHelpMenu@@YAXXZ"
         },
         {
+          "address": "0x00595e30",
+          "name": "?UI_ClearAndHideHelpMenu@@YAXXZ"
+        },
+        {
           "address": "0x0063cc30",
           "name": "?FUN_0063cc30@@YAXPAVElement@@@Z"
         },

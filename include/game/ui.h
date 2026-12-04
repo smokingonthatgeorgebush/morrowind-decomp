@@ -169,10 +169,13 @@ public:
     bool m_bShiftKeyDown;                   // +0x84
     char m_pad85[3];
     Element* m_pTextInputFocus;             // +0x88
+    char m_pad8C[0x1C];
+    int m_iUnknownA8;                       // +0xA8
 };
 MW_ASSERT_OFFSET(MenuInputController, m_pMenuController, 0x38);
 MW_ASSERT_OFFSET(MenuInputController, m_iRepeatKeyCode, 0x5C);
 MW_ASSERT_OFFSET(MenuInputController, m_pTextInputFocus, 0x88);
+MW_ASSERT_OFFSET(MenuInputController, m_iUnknownA8, 0xA8);
 
 // A UI colour as 0-255 components (MWSE FontColor).
 struct FontColor {

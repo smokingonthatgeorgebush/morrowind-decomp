@@ -4,6 +4,14 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
+// Unnamed id/data globals used by the help-menu teardown (0x007D7B60..0x007D7C74).
+extern int g_iUnknown7D7C74;
+extern UI_ID g_idUnknown7D7B60;
+extern UI_ID g_idUnknown7D7B6C;
+extern UI_ID g_idUnknown7D7BE8;
+extern UI_ID g_idUnknown7D7C60;
+
+
 // A zero id stands for the generic request id 0x80B4.
 bool UI_RequestMenuModeOn(UI_ID idMenu) {
     if (!idMenu) idMenu = (UI_ID)0x80B4;
@@ -119,4 +127,36 @@ void FUN_00642850(Element* pElement) {
 
 void FUN_00649cc0(Element* pElement) {
     pElement->FindChild(g_idPartScrollPane_outer_frame);
+}
+
+// Tear the help menu down: clear the request flag, find the 0x8105 menu,
+// destroy its children and collapse it.
+void UI_ClearAndHideHelpMenu() {
+    g_pWorldController->m_pMenuController->m_bFlagClearHelpMenu = false;
+    Element* pHelpRoot = g_pUIHelpRoot;
+    g_iUnknown7D7C74 = 0;
+    Element* pMenu = 0;
+    for (Element** pp = pHelpRoot->m_vChildren.begin(); pp != pHelpRoot->m_vChildren.end(); pp++) {
+        if ((*pp)->m_id == (UI_ID)0x8105) {
+            pMenu = *pp;
+            break;
+        }
+    }
+    if (!pMenu) return;
+    if (!pMenu->m_bVisibleAtLastUpdate) return;
+    Element* pChild = pMenu->FindChild(g_idUnknown7D7B60);
+    g_pWorldController->m_pMenuController->m_pMenuInputController->m_iUnknownA8 = 0;
+    if (!pChild) return;
+    if (pChild->m_vChildren.begin() == pChild->m_vChildren.end()) return;
+    pMenu->TimingUpdate();
+    pChild->DestroyChildren();
+    pMenu->SetVisible(false);
+    PropertyValue kValue;
+    kValue.m_iInteger = 0x7FFFFFFF;
+    pMenu->SetProperty(g_idUnknown7D7B6C, kValue, 1);
+    kValue.m_iInteger = 0x7FFFFFFF;
+    pMenu->SetProperty(g_idUnknown7D7BE8, kValue, 1);
+    kValue.m_iInteger = 0;
+    pMenu->SetProperty(g_idUnknown7D7C60, kValue, 1);
+    pMenu->PerformLayout(1);
 }
