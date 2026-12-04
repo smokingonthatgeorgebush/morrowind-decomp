@@ -20,6 +20,13 @@ bool TES3File::Delete() {
     return DeleteFileA(szPath) ? true : false;
 }
 
+// Converts the cached last-write FILETIME to local SYSTEMTIME.
+void TES3File::GetModifiedTime(_SYSTEMTIME* pTime) {
+    FILETIME kLocalTime;
+    FileTimeToLocalFileTime((FILETIME*)&m_aFindData[0x14], &kLocalTime);
+    FileTimeToSystemTime(&kLocalTime, pTime);
+}
+
 // Writes the saved record count at offset 0x140.
 int TES3File::WriteRecordCount() {
     m_pIOObject->Seek(0x140, g_aiFileSeekOrigins[0]);
