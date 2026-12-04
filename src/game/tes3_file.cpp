@@ -74,8 +74,10 @@ unsigned char TES3File::GetFlag20() {
     unsigned int uiFlags = m_uiFlags;
     return ((unsigned char)uiFlags >> 5) & 1 ? true : false;
 }
-// NOT MATCHING YET (0x004b6250): same shape as GetFlag20, shift 2.
-unsigned char TES3File::GetToLoad() { return (unsigned char)((m_uiFlags >> 2) & 1); }
+unsigned char TES3File::GetToLoad() {
+    unsigned int uiFlags = m_uiFlags;
+    return ((unsigned char)uiFlags >> 2) & 1 ? true : false;
+}
 
 void TES3File::SetToLoad(bool bLoad) {
     if (bLoad) m_uiFlags |= 4;

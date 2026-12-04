@@ -3144,6 +3144,10 @@
           "name": "?GetFlag20@TES3File@@QAEEXZ"
         },
         {
+          "address": "0x004b6250",
+          "name": "?GetToLoad@TES3File@@QAEEXZ"
+        },
+        {
           "address": "0x004b6280",
           "name": "?SetToLoad@TES3File@@QAEX_N@Z"
         },
