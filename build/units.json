@@ -3152,6 +3152,10 @@
           "name": "?GetMasterName@TES3File@@QAEPBDI@Z"
         },
         {
+          "address": "0x004b5dd0",
+          "name": "?HasMaster@TES3File@@QAE_NPBD@Z"
+        },
+        {
           "address": "0x004b5e40",
           "name": "?GetMasterIndex@TES3File@@QAEHPAV1@@Z"
         },

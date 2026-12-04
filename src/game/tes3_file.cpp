@@ -89,6 +89,18 @@ const char* TES3File::GetMasterName(unsigned int uiIndex) {
     return (const char*)pNode->m_pData;
 }
 
+// Case-insensitive search of the master names.
+bool TES3File::HasMaster(const char* pcName) {
+    StlList::Node* pNode = m_pMasterNames->GetHead();
+    if (pNode) {
+        for (unsigned int i = 0; i < m_pMasterNames->GetCount(); i++) {
+            if (_stricmp((const char*)pNode->m_pData, pcName) == 0) return true;
+            pNode = m_pMasterNames->GetNextNode(pNode);
+        }
+    }
+    return false;
+}
+
 // The original narrows to a byte before shifting; the local keeps the full
 // dword load and lets VC6 use al for the shift and mask.
 unsigned char TES3File::GetFlag01() {
