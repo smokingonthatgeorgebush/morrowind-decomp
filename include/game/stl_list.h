@@ -19,6 +19,7 @@ public:
     unsigned int GetCount();          // 0x004ee8b0 (folded)
     Node* GetHead();                  // 0x004f1ab0
     Node* GetNextNode(Node* pNode);   // 0x004d4270
+    void RemoveAll();                 // 0x004d4230: deletes nodes, not data
 
     unsigned int m_uiCount;   // +0x00
     Node* m_pHead;            // +0x04
