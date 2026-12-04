@@ -3192,6 +3192,10 @@
           "name": "?GetFlag08@TES3File@@QAEEXZ"
         },
         {
+          "address": "0x004b6310",
+          "name": "?StartRecord@TES3File@@QAEXXZ"
+        },
+        {
           "address": "0x004b6640",
           "name": "?GetSubrecordFileOffset@TES3File@@QAEIXZ"
         },

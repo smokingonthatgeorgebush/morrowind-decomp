@@ -46,6 +46,20 @@ bool TES3File::HasNextSubrecord() {
     return true;
 }
 
+// Rewinds to the first subrecord of the current form.
+void TES3File::StartRecord() {
+    m_uiCountFormBytesRead = 0;
+    m_uiUnknown250 = 0;
+    m_pIOObject->Seek(m_uiFileOffsetNextForm + sizeof(RecordHeader), g_aiFileSeekOrigins[0]);
+    m_pIOObject->GetPosition();
+    memset(&m_kCurrentChunkHeader, 0, sizeof(m_kCurrentChunkHeader));
+    if (!m_kCurrentChunkHeader.m_uiTag) {
+        if (!m_pIOObject->Read(&m_kCurrentChunkHeader, sizeof(SubrecordHeader))) {
+            memset(&m_kCurrentChunkHeader, 0, sizeof(m_kCurrentChunkHeader));
+        }
+    }
+}
+
 // Reads the next record header if none is current; inlines GetNextSubrecord.
 unsigned int TES3File::GetFirstSubrecord() {
     if (!m_kCurrentFormHeader.m_uiTag) {
