@@ -44,6 +44,7 @@ public:
     int LoadByPath(char* pcPath, char* pcFileName, int iMode, int iWritable);   // 0x004b4530
     void Close();                                                          // 0x004b47c0
     bool Delete();                                                         // 0x004b48f0
+    int Write(const void* pData, unsigned int uiSize);                     // 0x004b6cd0
     int WriteRecordHeader(int iTag, unsigned int uiFlags);                 // 0x004b6b00
     int EndRecord();                                                       // 0x004b6c50
     int WriteChunkData(unsigned int uiTag, const void* pData, unsigned int uiSize);   // 0x004b6ba0

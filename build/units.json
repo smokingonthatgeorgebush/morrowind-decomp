@@ -3190,6 +3190,10 @@
         {
           "address": "0x004b6c50",
           "name": "?EndRecord@TES3File@@QAEHXZ"
+        },
+        {
+          "address": "0x004b6cd0",
+          "name": "?Write@TES3File@@QAEHPBXI@Z"
         }
       ]
     },

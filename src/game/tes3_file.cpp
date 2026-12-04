@@ -100,6 +100,18 @@ void TES3File::SetToLoad(bool bLoad) {
     else m_uiFlags &= ~0xC;
 }
 
+// Writes a block through the stream and records the shared write error.
+int TES3File::Write(const void* pData, unsigned int uiSize) {
+    if (m_pIOObject->Write(pData, uiSize) < uiSize) {
+        errno;
+        m_iErrorCode = 10;
+        ReportWarning("Write Error in TES file");
+        return m_iErrorCode;
+    }
+    m_iErrorCode = 0;
+    return 0;
+}
+
 // Starts a record at the end of the file; its size is filled in by
 // EndRecord.
 // NOT MATCHING YET (0x004b6b00): the original loads the tag first but stores
