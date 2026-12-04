@@ -3212,6 +3212,10 @@
           "name": "?StartRecord@TES3File@@QAEXXZ"
         },
         {
+          "address": "0x004b6520",
+          "name": "?SetFilePointer@TES3File@@QAE_NI@Z"
+        },
+        {
           "address": "0x004b6640",
           "name": "?GetSubrecordFileOffset@TES3File@@QAEIXZ"
         },

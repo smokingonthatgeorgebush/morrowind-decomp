@@ -44,6 +44,7 @@ public:
     void Close();                                                          // 0x004b47c0
     bool Delete();                                                         // 0x004b48f0
     void GetModifiedTime(_SYSTEMTIME* pTime);                              // 0x004b5ab0: working name
+    bool SetFilePointer(unsigned int uiOffset);                            // 0x004b6520
     int WriteRecordCount();                                                // 0x004b5440: working name
     int Write(const void* pData, unsigned int uiSize);                     // 0x004b6cd0
     int WriteRecordHeader(int iTag, unsigned int uiFlags);                 // 0x004b6b00
@@ -79,7 +80,7 @@ public:
     int m_i228;                            // +0x228
     RecordHeader m_kCurrentFormHeader;     // +0x22C
     SubrecordHeader m_kCurrentChunkHeader; // +0x23C
-    char m_pad244[4];
+    unsigned int m_uiFileSize;             // +0x244: upper bound checked by SetFilePointer
     unsigned int m_uiFileOffsetNextForm;   // +0x248
     unsigned int m_uiCountFormBytesRead;   // +0x24C
     unsigned int m_uiUnknown250;           // +0x250: cleared on each subrecord
