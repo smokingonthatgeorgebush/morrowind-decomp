@@ -68,11 +68,13 @@ TES3File* TES3File::GetMaster(unsigned int uiIndex) {
     return 0;
 }
 
-// NOT MATCHING YET (GetFlag20, GetToLoad): the original tests the flag with
-// byte operations (mov eax,[ecx+0x4d8]; shr al,5; and al,1); none of the forms
-// tried so far (shift, mask, bool, bitfield; VC6 and SP5) narrows to al like
-// that. A bool local gets closest (shr eax,5 instead of shr al,5).
-unsigned char TES3File::GetFlag20() { return (unsigned char)((m_uiFlags >> 5) & 1); }
+// The original narrows to a byte before shifting; the local keeps the full
+// dword load and lets VC6 use al for the shift and mask.
+unsigned char TES3File::GetFlag20() {
+    unsigned int uiFlags = m_uiFlags;
+    return ((unsigned char)uiFlags >> 5) & 1 ? true : false;
+}
+// NOT MATCHING YET (0x004b6250): same shape as GetFlag20, shift 2.
 unsigned char TES3File::GetToLoad() { return (unsigned char)((m_uiFlags >> 2) & 1); }
 
 void TES3File::SetToLoad(bool bLoad) {
