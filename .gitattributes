@@ -1,4 +1,5 @@
 # Generated decompilation helpers: collapse diffs and exclude from language stats.
+src/generated/** linguist-generated=true -diff
 src/asm/** linguist-generated=true -diff
 src/game/delay_stubs.cpp linguist-generated=true -diff
 src/game/folded_*.cpp linguist-generated=true -diff

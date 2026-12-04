@@ -109852,6 +109852,188 @@
           "name": "_F_0072f426"
         }
       ]
+    },
+    {
+      "source": "src/generated/const_returns.cpp",
+      "module": "library",
+      "functions": [
+        {
+          "address": "0x006896ae",
+          "name": "_FUN_006896ae"
+        },
+        {
+          "address": "0x00694860",
+          "name": "_FUN_00694860"
+        },
+        {
+          "address": "0x006a2210",
+          "name": "_FUN_006a2210"
+        },
+        {
+          "address": "0x006a3970",
+          "name": "_FUN_006a3970"
+        },
+        {
+          "address": "0x006dccd0",
+          "name": "_FUN_006dccd0"
+        },
+        {
+          "address": "0x006ddfe0",
+          "name": "_FUN_006ddfe0"
+        },
+        {
+          "address": "0x006dfb80",
+          "name": "_FUN_006dfb80"
+        },
+        {
+          "address": "0x006ff629",
+          "name": "_FUN_006ff629"
+        },
+        {
+          "address": "0x006ff672",
+          "name": "_FUN_006ff672"
+        },
+        {
+          "address": "0x006ff6c8",
+          "name": "_FUN_006ff6c8"
+        },
+        {
+          "address": "0x0070c3b0",
+          "name": "_FUN_0070c3b0"
+        },
+        {
+          "address": "0x0070df70",
+          "name": "_FUN_0070df70"
+        },
+        {
+          "address": "0x0070eb20",
+          "name": "_FUN_0070eb20"
+        },
+        {
+          "address": "0x0070f340",
+          "name": "_FUN_0070f340"
+        },
+        {
+          "address": "0x00712480",
+          "name": "_FUN_00712480"
+        },
+        {
+          "address": "0x007147e0",
+          "name": "_FUN_007147e0"
+        },
+        {
+          "address": "0x00715000",
+          "name": "_FUN_00715000"
+        },
+        {
+          "address": "0x007164f0",
+          "name": "_FUN_007164f0"
+        },
+        {
+          "address": "0x007171f0",
+          "name": "_FUN_007171f0"
+        },
+        {
+          "address": "0x00717900",
+          "name": "_FUN_00717900"
+        },
+        {
+          "address": "0x00718440",
+          "name": "_FUN_00718440"
+        },
+        {
+          "address": "0x00718500",
+          "name": "_FUN_00718500"
+        },
+        {
+          "address": "0x00718ce0",
+          "name": "_FUN_00718ce0"
+        },
+        {
+          "address": "0x00719590",
+          "name": "_FUN_00719590"
+        },
+        {
+          "address": "0x0071a500",
+          "name": "_FUN_0071a500"
+        },
+        {
+          "address": "0x0071ad50",
+          "name": "_FUN_0071ad50"
+        },
+        {
+          "address": "0x0071b860",
+          "name": "_FUN_0071b860"
+        },
+        {
+          "address": "0x0071c0d0",
+          "name": "_FUN_0071c0d0"
+        },
+        {
+          "address": "0x0071c890",
+          "name": "_FUN_0071c890"
+        },
+        {
+          "address": "0x0071d230",
+          "name": "_FUN_0071d230"
+        },
+        {
+          "address": "0x0071d500",
+          "name": "_FUN_0071d500"
+        },
+        {
+          "address": "0x0071e3a0",
+          "name": "_FUN_0071e3a0"
+        },
+        {
+          "address": "0x0071e9c0",
+          "name": "_FUN_0071e9c0"
+        },
+        {
+          "address": "0x0071f790",
+          "name": "_FUN_0071f790"
+        },
+        {
+          "address": "0x00721dd0",
+          "name": "_FUN_00721dd0"
+        },
+        {
+          "address": "0x00722950",
+          "name": "_FUN_00722950"
+        },
+        {
+          "address": "0x00722fb0",
+          "name": "_FUN_00722fb0"
+        },
+        {
+          "address": "0x007236f0",
+          "name": "_FUN_007236f0"
+        },
+        {
+          "address": "0x00725740",
+          "name": "_FUN_00725740"
+        },
+        {
+          "address": "0x00726280",
+          "name": "_FUN_00726280"
+        },
+        {
+          "address": "0x00727300",
+          "name": "_FUN_00727300"
+        },
+        {
+          "address": "0x00727b50",
+          "name": "_FUN_00727b50"
+        },
+        {
+          "address": "0x00737010",
+          "name": "_FUN_00737010"
+        },
+        {
+          "address": "0x00737020",
+          "name": "_FUN_00737020"
+        }
+      ]
     }
   ]
 }

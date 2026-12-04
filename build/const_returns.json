@@ -1,0 +1,270 @@
+{
+ "version": 1,
+ "generated_by": "tools/gen_const_returns.py",
+ "entries": [
+  {
+   "address": 6854318,
+   "size": 3,
+   "kind": "zero",
+   "value": 0
+  },
+  {
+   "address": 6899808,
+   "size": 5,
+   "kind": "ax",
+   "value": 260
+  },
+  {
+   "address": 6955536,
+   "size": 6,
+   "kind": "eax",
+   "value": 4
+  },
+  {
+   "address": 6961520,
+   "size": 6,
+   "kind": "eax",
+   "value": 8247188
+  },
+  {
+   "address": 7195856,
+   "size": 6,
+   "kind": "eax",
+   "value": 11
+  },
+  {
+   "address": 7200736,
+   "size": 6,
+   "kind": "eax",
+   "value": 10
+  },
+  {
+   "address": 7207808,
+   "size": 6,
+   "kind": "eax",
+   "value": 9
+  },
+  {
+   "address": 7337513,
+   "size": 6,
+   "kind": "eax",
+   "value": 1
+  },
+  {
+   "address": 7337586,
+   "size": 6,
+   "kind": "eax",
+   "value": 1
+  },
+  {
+   "address": 7337672,
+   "size": 6,
+   "kind": "eax",
+   "value": 1
+  },
+  {
+   "address": 7390128,
+   "size": 6,
+   "kind": "eax",
+   "value": 8253284
+  },
+  {
+   "address": 7397232,
+   "size": 6,
+   "kind": "eax",
+   "value": 8253384
+  },
+  {
+   "address": 7400224,
+   "size": 6,
+   "kind": "eax",
+   "value": 8253440
+  },
+  {
+   "address": 7402304,
+   "size": 6,
+   "kind": "eax",
+   "value": 8253496
+  },
+  {
+   "address": 7414912,
+   "size": 6,
+   "kind": "eax",
+   "value": 8253528
+  },
+  {
+   "address": 7423968,
+   "size": 3,
+   "kind": "zero",
+   "value": 0
+  },
+  {
+   "address": 7426048,
+   "size": 6,
+   "kind": "eax",
+   "value": 8253696
+  },
+  {
+   "address": 7431408,
+   "size": 6,
+   "kind": "eax",
+   "value": 8253752
+  },
+  {
+   "address": 7434736,
+   "size": 6,
+   "kind": "eax",
+   "value": 8253768
+  },
+  {
+   "address": 7436544,
+   "size": 6,
+   "kind": "eax",
+   "value": 8253824
+  },
+  {
+   "address": 7439424,
+   "size": 6,
+   "kind": "eax",
+   "value": 8256088
+  },
+  {
+   "address": 7439616,
+   "size": 6,
+   "kind": "eax",
+   "value": 8253872
+  },
+  {
+   "address": 7441632,
+   "size": 6,
+   "kind": "eax",
+   "value": 8253908
+  },
+  {
+   "address": 7443856,
+   "size": 6,
+   "kind": "eax",
+   "value": 8253944
+  },
+  {
+   "address": 7447808,
+   "size": 6,
+   "kind": "eax",
+   "value": 8254020
+  },
+  {
+   "address": 7449936,
+   "size": 6,
+   "kind": "eax",
+   "value": 8254072
+  },
+  {
+   "address": 7452768,
+   "size": 6,
+   "kind": "eax",
+   "value": 8254124
+  },
+  {
+   "address": 7454928,
+   "size": 6,
+   "kind": "eax",
+   "value": 8254172
+  },
+  {
+   "address": 7456912,
+   "size": 6,
+   "kind": "eax",
+   "value": 8254212
+  },
+  {
+   "address": 7459376,
+   "size": 6,
+   "kind": "eax",
+   "value": 8254272
+  },
+  {
+   "address": 7460096,
+   "size": 6,
+   "kind": "eax",
+   "value": 8254356
+  },
+  {
+   "address": 7463840,
+   "size": 6,
+   "kind": "eax",
+   "value": 8254412
+  },
+  {
+   "address": 7465408,
+   "size": 6,
+   "kind": "eax",
+   "value": 8254432
+  },
+  {
+   "address": 7468944,
+   "size": 6,
+   "kind": "eax",
+   "value": 8254496
+  },
+  {
+   "address": 7478736,
+   "size": 6,
+   "kind": "eax",
+   "value": 8254588
+  },
+  {
+   "address": 7481680,
+   "size": 6,
+   "kind": "eax",
+   "value": 8254628
+  },
+  {
+   "address": 7483312,
+   "size": 6,
+   "kind": "eax",
+   "value": 8254656
+  },
+  {
+   "address": 7485168,
+   "size": 6,
+   "kind": "eax",
+   "value": 8254680
+  },
+  {
+   "address": 7493440,
+   "size": 6,
+   "kind": "eax",
+   "value": 8255864
+  },
+  {
+   "address": 7496320,
+   "size": 6,
+   "kind": "eax",
+   "value": 8256008
+  },
+  {
+   "address": 7500544,
+   "size": 6,
+   "kind": "eax",
+   "value": 8256140
+  },
+  {
+   "address": 7502672,
+   "size": 3,
+   "kind": "al",
+   "value": 1
+  },
+  {
+   "address": 7565328,
+   "size": 3,
+   "kind": "al",
+   "value": 1
+  },
+  {
+   "address": 7565344,
+   "size": 3,
+   "kind": "zero",
+   "value": 0
+  }
+ ]
+}
