@@ -9,6 +9,7 @@ class Spell;
 class SpellList {
 public:
     bool AddByObject(Spell* pSpell);        // 0x004ac880: only SPEL records; false if already there
+    Spell* GetCheapest();                   // 0x004acb90: lowest-cost castable spell
     bool ContainsObject(Spell* pSpell);     // 0x004acb50
     void RemoveByObject(Spell* pSpell);     // 0x004acbe0
 
