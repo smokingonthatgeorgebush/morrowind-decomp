@@ -2716,6 +2716,10 @@
           "name": "?GetActionReference@Reference@@QAEPAV1@XZ"
         },
         {
+          "address": "0x004e5670",
+          "name": "?FUN_004e5670@Reference@@QAEPAUAttachment@@PAVMobileObject@@@Z"
+        },
+        {
           "address": "0x004e5750",
           "name": "?GetAttachedMobileObject@Reference@@QAEPAVMobileObject@@XZ"
         },

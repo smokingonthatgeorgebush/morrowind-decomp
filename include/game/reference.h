@@ -12,6 +12,10 @@ class NiLight;
 class ReferenceList;
 class ScriptVariables;
 
+// The warning a reference with a non-actor base object reports when a mobile
+// is set on it.
+extern char DAT_007a874c[];   // 0x007a874c
+
 // Attachment types (MWSE AttachmentType).
 enum {
     ATTACHMENT_ANIMATION = 0,
@@ -55,6 +59,15 @@ struct VariablesAttachment : public Attachment {
 // A travel destination attachment.
 struct TravelDestinationAttachment : public Attachment {
     TravelDestinationAttachment(void* pDestination);   // 0x004e52b0
+};
+
+// The actor-data attachment: the mobile object that simulates the reference.
+struct ActorDataAttachment : public Attachment {
+    ActorDataAttachment(MobileObject* pMobile) {
+        m_iType = ATTACHMENT_ACTOR_DATA;
+        m_pNext = 0;
+        m_pData = pMobile;
+    }
 };
 
 // A new-orientation attachment: a position and orientation kept for the
@@ -120,6 +133,8 @@ public:
     ActionAttachment* GetOrAddActionAttachment();   // 0x004e5480
 
     void FUN_004e9080(int iUnknown);
+    Attachment* FUN_004e5670(MobileObject* pMobile);   // 0x004e5670: sets the actor data attachment (working name)
+    MobileObject* SetMobile(MobileObject* pMobile);    // 0x004e5770 (MWSE name)
     MobileObject* GetAttachedMobileObject();        // 0x004e5750: the actor data attachment's mobile
     unsigned int GetActionFlags();                  // 0x004e54f0: 1 without an action attachment
     void SetActionFlags(unsigned int uiFlags);      // 0x004e5560

@@ -261,6 +261,7 @@
     "?g_apcArmorSlotNames@@3PAPBDA": "0x007944f8",
     "?g_apcClothingSlotNames@@3PAPBDA": "0x00794524",
     "?g_akGameSettingInfo@@3PAUGameSettingInfo@@A": "0x00794800",
+    "?DAT_007a874c@@3PADA": "0x007a874c",
     "?g_uiScriptOpCode@@3IA": "0x007a91c4",
     "?g_iScriptFunctionNameCount@@3HA": "0x007aaa24",
     "?g_szEmptyString@@3PADA": "0x007c6180",

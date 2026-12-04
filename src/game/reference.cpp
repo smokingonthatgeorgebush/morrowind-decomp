@@ -3,7 +3,9 @@
 #include <string.h>
 #include <game/animation_data.h>
 #include <game/cell.h>
+#include <game/debug.h>
 #include <game/item_data.h>
+#include <game/mobile.h>
 #include <game/reference.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
@@ -180,6 +182,63 @@ MobileObject* Reference::GetAttachedMobileObject() {
     Attachment* p = GetAttachment(ATTACHMENT_ACTOR_DATA);
     if (!p) return 0;
     return (MobileObject*)p->m_pData;
+}
+
+// The actor-data attachment, added when missing; a different mobile replaces
+// (and deletes) the old one. Only actor-like base objects may carry one.
+Attachment* Reference::FUN_004e5670(MobileObject* pMobile) {
+    if (m_pBaseObject && pMobile) {
+        switch (m_pBaseObject->m_kObjectType.Get()) {
+        case 0x50414557:  // WEAP
+        case 0x41455243:  // CREA
+        case 0x4f4d4d41:  // AMMO
+        case 0x5f43504e:  // NPC_
+            break;
+        default:
+            ReportWarning(DAT_007a874c, m_pBaseObject->GetObjectID());
+            return 0;
+        }
+    }
+    Attachment* p = GetAttachment(ATTACHMENT_ACTOR_DATA);
+    if (p) {
+        MobileObject* pOld = (MobileObject*)p->m_pData;
+        if (pOld != pMobile) {
+            if (pOld) delete pOld;
+            p->m_pData = pMobile;
+        }
+        return p;
+    }
+    p = new ActorDataAttachment(pMobile);
+    AppendAttachment(p);
+    return p;
+}
+
+// NOT MATCHING YET (0x004e5770): identical body except the inlined
+// RemoveAttachment; the original pushes esi at the inline and loads the
+// attachment type before the search's null test, ours pushes esi in the
+// prologue. Fixing RemoveAttachment's register shape may fix this too.
+// Sets (or, with a null mobile, removes) the actor data attachment. Only
+// actor-like base objects may carry one; the others report a warning.
+MobileObject* Reference::SetMobile(MobileObject* pMobile) {
+    if (m_pBaseObject && pMobile) {
+        switch (m_pBaseObject->m_kObjectType.Get()) {
+        case 0x50414557:  // WEAP
+        case 0x41455243:  // CREA
+        case 0x4f4d4d41:  // AMMO
+        case 0x5f43504e:  // NPC_
+            break;
+        default:
+            ReportWarning(DAT_007a874c, m_pBaseObject->GetObjectID());
+            return 0;
+        }
+    }
+    if (pMobile) {
+        FUN_004e5670(pMobile);
+    } else {
+        Attachment* pAttachment = GetAttachment(ATTACHMENT_ACTOR_DATA);
+        if (pAttachment) RemoveAttachment(pAttachment);
+    }
+    return pMobile;
 }
 
 NiPoint3* Reference::GetPositionFromAttachment() {
