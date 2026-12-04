@@ -43,6 +43,7 @@ class Inventory {
 public:
     float CalculateContainedWeight();                // 0x0049a080
     ItemStack* FindItemStack(BaseObject* pObject);   // 0x0049a6c0
+    void FUN_0049a2b0();                             // 0x0049a2b0: working name
 
     // Bit 0: the stacks point at their objects; while it is clear (just
     // loaded) m_pObject holds the object's id instead.

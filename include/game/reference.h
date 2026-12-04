@@ -136,6 +136,7 @@ public:
     NiPoint3 SetAttachedPosition(NiPoint3 kPosition);         // 0x004e59f0
     const char* GetBaseObjectID();                  // 0x004e5a70: "" without a base object
     ScriptVariables* GetScriptVariables();   // 0x004e7020
+    void FUN_004e7050();                     // 0x004e7050 (MWSE: ensureScriptDataIsInstanced)
     void* GetItemDataScript();               // 0x004e6ff0: 0 without item data
     ItemData* GetAttachedItemData();         // 0x004e5460: the variables attachment's data
     Attachment* SetAttachedItemData(ItemData* pItemData);   // 0x004e5360

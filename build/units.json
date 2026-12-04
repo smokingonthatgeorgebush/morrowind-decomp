@@ -2766,6 +2766,16 @@
       ]
     },
     {
+      "source": "src/game/reference_script.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004e7050",
+          "name": "?FUN_004e7050@Reference@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/reference_list.cpp",
       "module": "game",
       "functions": [

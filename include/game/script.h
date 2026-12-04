@@ -51,6 +51,7 @@ public:
     Script();                                                        // 0x004fd830
     virtual ~Script();                                               // 0x004fd8e0
     void Execute(Reference* pReference, ScriptVariables* pVariables, DialogueInfo* pInfo, Reference* pReference2);   // 0x005028a0
+    ScriptVariables* FUN_004ff600();                                 // 0x004ff600: working name
     int FUN_004ffcc0();                                              // 0x004ffcc0: evaluate the current condition
     void FUN_00500510(int iUnknown);                                 // 0x00500510: fetch and decode the next opcode
     float executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseObject* pObjectParam);   // 0x00505770

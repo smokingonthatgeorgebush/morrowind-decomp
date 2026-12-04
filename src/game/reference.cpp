@@ -10,22 +10,6 @@
 #include <ni/NiNode.h>
 #include <ni/NiPoint3.h>
 
-ItemData::ItemData() {
-    m_iCount = 1;
-    m_pOwner = 0;
-    m_pRequirement = 0;
-    m_iUnknown0C = 0;
-    m_fCondition = -1.0f;
-    m_pScript = 0;
-    m_pVariables = 0;
-}
-
-ItemData::~ItemData() {
-    if (m_pVariables) delete m_pVariables;
-    if (g_pWorldController) g_pWorldController->FUN_00410740(this);
-}
-
-
 Reference::Reference() {
     memset(&m_pBaseObject, 0, 0x1C);   // base object, orientation, position
     m_pAttachments = 0;
@@ -41,6 +25,21 @@ Attachment* Reference::GetAttachment(int iType) {
         if (p->m_iType == iType) return p;
     }
     return 0;
+}
+
+ItemData::ItemData() {
+    m_iCount = 1;
+    m_pOwner = 0;
+    m_pRequirement = 0;
+    m_iUnknown0C = 0;
+    m_fCondition = -1.0f;
+    m_pScript = 0;
+    m_pVariables = 0;
+}
+
+ItemData::~ItemData() {
+    if (m_pVariables) delete m_pVariables;
+    if (g_pWorldController) g_pWorldController->FUN_00410740(this);
 }
 
 void Reference::AppendAttachment(Attachment* pAttachment) {
@@ -263,7 +262,6 @@ ActionAttachment* Reference::GetOrAddActionAttachment() {
     return p;
 }
 
-// The variables attachment holds the reference's ItemData.
 ScriptVariables* Reference::GetScriptVariables() {
     Attachment* p = GetAttachment(ATTACHMENT_VARIABLES);
     if (p) {

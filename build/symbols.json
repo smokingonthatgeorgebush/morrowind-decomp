@@ -49,6 +49,7 @@
     "?SetModified@Cell@@QAEX_N@Z": "0x004e1cf0",
     "?IsInterior@Cell@@QAE_NXZ": "0x004e22f0",
     "?FUN_004e3550@Cell@@QAEXPAX@Z": "0x004e3550",
+    "?RemoveAttachment@Reference@@QAEXPAUAttachment@@@Z": "0x004e4c10",
     "?RemoveAnimationStateAttachment@Reference@@QAEXXZ": "0x004e4f50",
     "?LoadMesh@MeshData@@QAEPAVNiNode@@PBD@Z": "0x004ee0a0",
     "?GetCount@MasterNameList@@QAEIXZ": "0x004ee8b0",
