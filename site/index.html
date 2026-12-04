@@ -160,7 +160,7 @@ summary { cursor: pointer; font-weight: 500; }
     <h2 id="h-kinds">Hand-written vs generated</h2>
     <div class="card">
       <table id="kinds"><thead><tr><th>Kind</th><th class="num">Functions</th><th class="num">Bytes</th><th class="num">% of all code</th></tr></thead><tbody></tbody></table>
-      <p class="muted">"Initialisers" are compiler-generated NI_REGISTER_LOADER boilerplate reconstructed from the binary's static initialiser blocks. The headline counts hand-written game code only.</p>
+      <p class="muted">"Initialisers" are compiler-generated NI_REGISTER_LOADER boilerplate reconstructed from the binary's static initialiser blocks. "Generated" means template-generated C++ wrappers; "asm-matched" means exact naked-asm bodies for tiny thunks/routines. The headline counts hand-written C++ only.</p>
     </div>
   </section>
   <section aria-labelledby="h-subsystems">
@@ -232,7 +232,7 @@ async function load() {
   const share = pct(p.matched.bytes, p.total.bytes);
   document.getElementById("pct").innerHTML = pctText(gameShare) + "<small>of game code</small>";
   document.getElementById("pct-sub").textContent =
-    `${fmt(written.bytes)} bytes of hand-written game code match the original exactly ` +
+    `${fmt(written.bytes)} bytes of hand-written C++ match the original exactly ` +
     `(${fmt(init.bytes)} bytes of generated static initialisers on top — ${fmt(p.matched.bytes)} total)`;
   document.getElementById("meter").style.width = Math.min(100, share) + "%";
   document.getElementById("meter-label").setAttribute("aria-label", pctText(share) + " of bytes matched");

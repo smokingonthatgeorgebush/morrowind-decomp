@@ -33,6 +33,24 @@ from mwtools.project import INDEX_JSON, ROOT, UNITS_JSON, load_json, load_units,
 
 DATA = ROOT / "site" / "data"
 ADDR_LINE = re.compile(r'"address":\s*"(0x[0-9a-fA-F]+)"')
+# Sources emitted by the repository's generators, not hand-decompiled C++.
+GENERATED_SOURCES = {
+    "src/game/small_templates.cpp",
+    "src/game/ni_ctors_o1.cpp",
+    "src/game/ni_dtors_o1.cpp",
+    "src/game/ui_global_inits.cpp",
+    "src/game/ni_register_loaders_00401340.cpp",
+}
+# Exact naked-asm bodies/thunks generated from the target instruction stream.
+ASM_SOURCES = {
+    "src/game/asm_batch.cpp",
+    "src/game/jump_thunks.cpp",
+    "src/game/jump_thunks2.cpp",
+    "src/game/tail_thunks.cpp",
+    "src/game/tail_thunks2.cpp",
+    "src/game/lib_small.cpp",
+    "src/game/delay_stubs.cpp",
+}
 NOREPLY = re.compile(r"^(?:(\d+)\+)?([A-Za-z0-9-]+)@users\.noreply\.github\.com$")
 _LOGINS: dict[str, str | None] = {}
 
@@ -186,7 +204,11 @@ def main() -> None:
         by_module[mod]["functions"] += 1
         by_module[mod]["bytes"] += index[a]
         srcf = source_of.get(a, "")
-        if srcf.startswith("src/tu/"):
+        if srcf in ASM_SOURCES:
+            kind = "asm-matched"
+        elif srcf in GENERATED_SOURCES or srcf.startswith("src/game/folded_"):
+            kind = "generated"
+        elif srcf.startswith("src/tu/"):
             kind = "initialisers"
         elif srcf.startswith("src/"):
             kind = "hand-written"
