@@ -2644,6 +2644,10 @@
           "name": "?GetAttachedAnimationData@Reference@@QAEPAVAnimationData@@XZ"
         },
         {
+          "address": "0x004e4d50",
+          "name": "?GetAttachedAnimationStateAttachment@Reference@@QAEPAUAnimationStateAttachment@@XZ"
+        },
+        {
           "address": "0x004e4d70",
           "name": "??0AnimationStateAttachment@@QAE@PAVAnimationData@@@Z"
         },

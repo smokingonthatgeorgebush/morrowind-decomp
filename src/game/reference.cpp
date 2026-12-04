@@ -302,6 +302,10 @@ void* Reference::GetItemDataScript() {
 // The original goes through the x87 stack for the timing.
 static inline float GetLowerBodyTiming(AnimationData* pData) { return pData->m_afTiming[0]; }
 
+AnimationStateAttachment* Reference::GetAttachedAnimationStateAttachment() {
+    return (AnimationStateAttachment*)GetAttachment(ATTACHMENT_ANIMATION_STATE);
+}
+
 AnimationStateAttachment::AnimationStateAttachment(AnimationData* pData) {
     m_iType = ATTACHMENT_ANIMATION_STATE;
     m_pNext = 0;

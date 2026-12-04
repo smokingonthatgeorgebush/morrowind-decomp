@@ -111,6 +111,7 @@ public:
     void AppendAttachment(Attachment* pAttachment); // 0x004e4be0 (also inlined)
     // The data of the first attachment of a type (MWSE AttachmentType).
     AnimationData* GetAttachedAnimationData();      // 0x004e4ce0
+    AnimationStateAttachment* GetAttachedAnimationStateAttachment();   // 0x004e4d50: working name
     void* GetAttachedBodyPartManager();             // 0x004e50c0
     LightAttachmentData* GetAttachedLightData();    // 0x004e5170
     void* GetAttachedLockData();                    // 0x004e5220
