@@ -101566,7 +101566,7 @@
       ]
     },
     {
-      "source": "src/game/jump_thunks.cpp",
+      "source": "src/asm/jump_thunks.cpp",
       "module": "library",
       "functions": [
         {
@@ -101852,7 +101852,7 @@
       ]
     },
     {
-      "source": "src/game/jump_thunks2.cpp",
+      "source": "src/asm/jump_thunks2.cpp",
       "module": "library",
       "functions": [
         {
@@ -103442,7 +103442,7 @@
       ]
     },
     {
-      "source": "src/game/tail_thunks.cpp",
+      "source": "src/asm/tail_thunks.cpp",
       "module": "library",
       "functions": [
         {
@@ -105048,7 +105048,7 @@
       ]
     },
     {
-      "source": "src/game/tail_thunks2.cpp",
+      "source": "src/asm/tail_thunks2.cpp",
       "module": "library",
       "functions": [
         {

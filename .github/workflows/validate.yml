@@ -17,5 +17,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y clang
       - name: Check the recipe and that no game files are committed
         run: python3 tools/validate_recipe.py
+      - name: Check generated assembly is reproducible
+        run: python3 tools/gen_asm_bodies.py --check
       - name: Tool tests
         run: python3 -m unittest discover -s tests -v

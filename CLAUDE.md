@@ -93,6 +93,22 @@ before/after examples. The essentials:
 - Reproduce the original's bugs: a faithful match keeps wrong arguments
   and leftover-register artifacts (see the 0x105 case in the playbook).
 
+## Generated batches
+
+Generated nudges the byte count but is not a substitute for decompiled C++.
+Keep it reproducible and marked:
+
+- `src/asm/` is generated from `build/asm_thunks.json` by
+  `python3 tools/gen_asm_bodies.py --write`; CI runs `--check`. Never edit
+  those `.cpp` files by hand.
+- Generated files carry a header with the producing command and are listed in
+  `.gitattributes` as `linguist-generated=true -diff`.
+- One generated batch per PR; don't mix it with hand-written matches.
+- Prefer C++. Use `python3 tools/next_targets.py --asm` to find asm-only
+  functions worth rewriting.
+- Never register the same address twice: `tools/validate_recipe.py` enforces
+  unique addresses.
+
 ## Worker roles (parallel agents)
 
 To keep workers from stepping on each other, split by role:

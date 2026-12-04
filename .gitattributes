@@ -1,0 +1,9 @@
+# Generated decompilation helpers: collapse diffs and exclude from language stats.
+src/asm/** linguist-generated=true -diff
+src/game/delay_stubs.cpp linguist-generated=true -diff
+src/game/folded_*.cpp linguist-generated=true -diff
+src/game/small_templates.cpp linguist-generated=true -diff
+src/game/ni_ctors_o1.cpp linguist-generated=true -diff
+src/game/ni_dtors_o1.cpp linguist-generated=true -diff
+src/game/ui_global_inits.cpp linguist-generated=true -diff
+src/game/ni_register_loaders_00401340.cpp linguist-generated=true -diff
