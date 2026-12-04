@@ -68,6 +68,15 @@ TES3File* TES3File::GetMaster(unsigned int uiIndex) {
     return 0;
 }
 
+// Returns the 1-based master slot for pMaster, or 0 if it is not a master.
+int TES3File::GetMasterIndex(TES3File* pMaster) {
+    unsigned int uiCount = m_pMasterNames->GetCount();
+    for (unsigned int i = 0; i < uiCount; i++) {
+        if (m_ppMasters[i] == pMaster) return i + 1;
+    }
+    return 0;
+}
+
 // The original narrows to a byte before shifting; the local keeps the full
 // dword load and lets VC6 use al for the shift and mask.
 unsigned char TES3File::GetFlag01() {

@@ -3140,6 +3140,10 @@
           "name": "?GetMaster@TES3File@@QAEPAV1@I@Z"
         },
         {
+          "address": "0x004b5e40",
+          "name": "?GetMasterIndex@TES3File@@QAEHPAV1@@Z"
+        },
+        {
           "address": "0x004b6190",
           "name": "?GetFlag01@TES3File@@QAEEXZ"
         },

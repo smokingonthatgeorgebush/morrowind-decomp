@@ -54,6 +54,7 @@ public:
     unsigned int GetFirstSubrecord();
     unsigned int GetSubrecordFileOffset();   // 0x004b6640: working name
     TES3File* GetMaster(unsigned int uiIndex);
+    int GetMasterIndex(TES3File* pMaster);  // 0x004b5e40: 1-based, 0 if absent
     unsigned char GetFlag01();  // 0x004b6190: m_uiFlags bit 0
     unsigned char GetFlag08();  // 0x004b62b0: m_uiFlags bit 3
     unsigned char GetFlag10();  // 0x004b61d0: m_uiFlags bit 4
