@@ -17,15 +17,19 @@ Early days, but moving fast. The compiler and flags are confirmed, the tooling i
 | Target | `Morrowind.exe` 1.6.1820 (GOTY), x86, linked with Visual C++ 6.0 |
 | Functions found | 31,096 (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE) |
 | Code in scope | 3,210,244 bytes |
-| Source files found | 1,171 original `src/tu/` blocks; 1,302 units in the recipe |
-| Game code hand-written | **603 functions, 55,948 bytes (1.74%)** — actual hand-decompiled C++ in `src/`, up to the 5,492-byte `UI_GetPaletteColour` |
-| Generated C++ wrappers | **981 functions, 19,550 bytes (0.61%)** — template-generated getters/setters/constructors from the repository generators |
+| Source files found | 1,171 original `src/tu/` blocks; 1,301 units in the recipe |
+| Game code hand-written | **678 functions, 56,398 bytes (1.76%)** — actual hand-decompiled C++ in `src/`, up to the 5,492-byte `UI_GetPaletteColour` |
+| Generated C++ wrappers | **1,025 functions, 19,798 bytes (0.62%)** — template-generated getters/setters/constructors from the repository generators |
 | Asm-matched thunks/routines | **2,080 functions, 18,840 bytes (0.59%)** — exact naked-asm bodies for tiny wrappers and library/CRT thunks; byte-correct, but not high-level decompilation |
 | Static initialisers | **17,232 functions, 379,148 bytes (11.8%)** — the original compiler-generated `NI_REGISTER_LOADER` / RTTI / `<iostream>` boilerplate in `src/tu/` |
 | NetImmerse hand-written | **75 functions, 450 bytes (0.01%)** |
-| Matched in total | **20,971 functions, 473,936 bytes (14.8%)** in 1,300 source files |
+| Matched in total | **21,015 functions, 474,184 bytes (14.8%)** in 1,301 source files |
 
 The total is intentionally broken out: “hand-written” means reconstructed C++ logic; generated wrappers and asm-matched bodies are kept separate so they do not inflate the game-code number.
+
+### Why the number went down from 24% to 14.8%
+
+An earlier bulk pass reached roughly 24% by generating 6,000 naked-assembly bodies and counting them as matches. They assembled to the right bytes, but they were not decompiled C++ and could not be reviewed as code, so that batch was removed. Only the hand-written C++ row is reconstructed game logic; generated wrappers, exact asm thunks and the original compiler initialisers are reported separately so the headline number is not inflated. The removed commits and the old `verified-*` tags are still in the history and still verify the commits they were built from.
 
 ### Can I trust these numbers?
 
