@@ -3142,6 +3142,10 @@
         {
           "address": "0x004d51b0",
           "name": "?Get@ThreadSafeStringBuffer@@QAEPADXZ"
+        },
+        {
+          "address": "0x004d51e0",
+          "name": "?GetSecondary@ThreadSafeStringBuffer@@QAEPADXZ"
         }
       ]
     },

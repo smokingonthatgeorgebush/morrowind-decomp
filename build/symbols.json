@@ -1559,7 +1559,6 @@
     "?ParseExpression@ScriptCompiler@@QAEHXZ": "0x004fbf20",
     "?ParseFloatExpression@ScriptCompiler@@QAEHXZ": "0x004fbfe0",
     "?ReportScriptError@@YAXPAVScriptCompiler@@PBDZZ": "0x004f72e0",
-    "?GetSecondary@ThreadSafeStringBuffer@@QAEPADXZ": "0x004d51e0",
     "?FindFirstInstanceOfObjectId@NonDynamicData@@QAEPAVReference@@PBD@Z": "0x004b8f50",
     "?executeScriptOpCode@Script@@QAEMIDPAVBaseObject@@@Z": "0x00505770",
     "?FUN_004ffcc0@Script@@QAEHXZ": "0x004ffcc0",
