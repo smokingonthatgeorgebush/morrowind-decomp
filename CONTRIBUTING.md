@@ -157,6 +157,28 @@ that block, already matched. The code right before a block belongs to the
 same original file: decompile it into that file, and rename the file once
 you know what it is (update its `source` in `build/units.json` too).
 
+## Generated batches
+
+Generated output is allowed only when it is reproducible and clearly marked.
+
+* `src/asm/` contains naked-asm thunks generated from `build/asm_thunks.json`.
+  Do not edit these files by hand. Regenerate with
+  `python3 tools/gen_asm_bodies.py --write`; CI runs the same tool with
+  `--check`.
+* A generated file starts with a header naming the exact command that produced
+  it. Generated paths are listed in `.gitattributes` with
+  `linguist-generated=true -diff`.
+* Keep generated batches in their own commits/PRs. Do not mix them with
+  hand-decompiled C++ matches.
+* Prefer C++ when the function has real logic. `python3 tools/next_targets.py
+  --asm` lists functions currently matched only by asm, largest first; rewrite
+  those in C and remove the asm entry.
+* A function must not be present both as generated asm and as hand-written C.
+  `tools/validate_recipe.py` rejects duplicate addresses.
+* The generator's manifest is the reviewable source of truth. Adding a thunk
+  means adding an entry to `build/asm_thunks.json` and regenerating, not
+  editing the `.cpp` by hand.
+
 ## Changing a shared header
 
 VC6 numbers compiler-generated functions (static initialisers such as

@@ -43,12 +43,10 @@ GENERATED_SOURCES = {
 }
 # Exact naked-asm bodies/thunks generated from the target instruction stream.
 ASM_SOURCES = {
-    "src/game/asm_batch.cpp",
-    "src/game/jump_thunks.cpp",
-    "src/game/jump_thunks2.cpp",
-    "src/game/tail_thunks.cpp",
-    "src/game/tail_thunks2.cpp",
-    "src/game/lib_small.cpp",
+    "src/asm/jump_thunks.cpp",
+    "src/asm/jump_thunks2.cpp",
+    "src/asm/tail_thunks.cpp",
+    "src/asm/tail_thunks2.cpp",
     "src/game/delay_stubs.cpp",
 }
 NOREPLY = re.compile(r"^(?:(\d+)\+)?([A-Za-z0-9-]+)@users\.noreply\.github\.com$")

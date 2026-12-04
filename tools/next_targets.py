@@ -59,6 +59,7 @@ def main() -> None:
     ap.add_argument("address", nargs="?", help="show details for one function")
     ap.add_argument("--count", type=int, default=20, help="how many to list (default 20)")
     ap.add_argument("--min-size", type=int, default=0, help="only functions of at least this many bytes")
+    ap.add_argument("--asm", action="store_true", help="list functions currently matched only by generated asm bodies")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     args = ap.parse_args()
 
@@ -66,6 +67,29 @@ def main() -> None:
     units = load_json(UNITS_JSON)
     matched = {parse_addr(f["address"]) for u in units["units"] for f in u["functions"]}
     names = load_names()
+
+    if args.asm:
+        sizes = {parse_addr(a): size for a, size in index}
+        asm_sources = {u["source"] for u in units["units"]
+                       if u["source"].startswith("src/asm/") or u["source"] == "src/game/delay_stubs.cpp"}
+        rows = []
+        for u in units["units"]:
+            if u["source"] not in asm_sources:
+                continue
+            for f in u["functions"]:
+                a = parse_addr(f["address"])
+                rows.append({"address": fmt_addr(a), "size": sizes.get(a, 0),
+                             "region": region_of(a), "name": names.get(a, ""),
+                             "source": u["source"], "symbol": f["name"]})
+        rows.sort(key=lambda r: (-r["size"], r["address"]))
+        if args.json:
+            print(json.dumps(rows, indent=1))
+            return
+        print(f"{len(rows)} functions matched only by generated asm. Rewrite these in C, largest first:\n")
+        print(f"{'address':11} {'size':>7}  {'source':22} name")
+        for r in rows[:args.count]:
+            print(f"{r['address']:11} {r['size']:7}  {r['source']:22} {r['name']}")
+        return
 
     unmatched = [(parse_addr(a), size) for a, size in index if parse_addr(a) not in matched]
     unmatched.sort(key=lambda x: -x[1])
