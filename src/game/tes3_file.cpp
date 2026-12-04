@@ -2,8 +2,10 @@
 // written record, masters and load flags.
 #include <windows.h>
 #include <errno.h>
+#include <stdio.h>
 #include <string.h>
 #include <game/debug.h>
+#include <game/string_buffer.h>
 #include <game/tes3_file.h>
 
 int TES3File::Reopen(int iMode, int iWritable) {
@@ -132,6 +134,27 @@ void TES3File::ClearMasters() {
         pNode = m_pMasterFileSizes->GetNextNode(pNode);
     }
     m_pMasterFileSizes->RemoveAll();
+}
+
+// Records a master name and its file size.
+void TES3File::AddMaster(const char* pcName) {
+    char* pcCopy = new char[lstrlenA(pcName) + 1];
+    lstrcpyA(pcCopy, pcName);
+    m_pMasterNames->AddTail(pcCopy);
+
+    char* pcBuffer = g_kThreadSafeStringBuffer.Get();
+    sprintf(pcBuffer, "Data Files\\%s", pcName);
+    WIN32_FIND_DATAA kFindData;
+    HANDLE hFind = FindFirstFileA(pcBuffer, &kFindData);
+    if (hFind != INVALID_HANDLE_VALUE) {
+        FindClose(hFind);
+    } else {
+        memset(&kFindData, 0, sizeof(kFindData));
+    }
+    unsigned int* pSize = new unsigned int[2];
+    pSize[0] = kFindData.nFileSizeLow;
+    pSize[1] = kFindData.nFileSizeHigh;
+    m_pMasterFileSizes->AddTail(pSize);
 }
 
 // The original narrows to a byte before shifting; the local keeps the full
