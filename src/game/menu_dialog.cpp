@@ -4,6 +4,7 @@
 #include <game/world_controller.h>
 
 extern UI_ID g_idMenuDialog_perm_disposition;
+extern UI_ID g_idMenuDialog_temp_disposition;
 void UI_UpdateDialogDisposition();   // 0x005c0780
 
 void CloseDialogueMenu() {
@@ -64,6 +65,24 @@ int UI_PermanentDispositionMod(int iDelta) {
     }
     iValue += iDelta;
     pMenu->SetProperty(g_idMenuDialog_perm_disposition, iValue, 1);
+    UI_UpdateDialogDisposition();
+    return iValue;
+}
+
+// Same clamp and return as the permanent version, against the temporary
+// disposition property.
+int UI_TemporaryDispositionMod(int iDelta) {
+    Element* pMenu = UI_FindMenu(g_idMenuDialog);
+    if (!pMenu) return 0x80000001;
+    int iProperty = *(int*)&g_idMenuDialog_temp_disposition;
+    int iValue = pMenu->GetProperty(iProperty, 1, 0, 0).m_iInteger;
+    if (iDelta <= 100) {
+        if (iDelta < -100) iDelta = -100;
+    } else {
+        iDelta = 100;
+    }
+    iValue += iDelta;
+    pMenu->SetProperty(g_idMenuDialog_temp_disposition, iValue, 1);
     UI_UpdateDialogDisposition();
     return iValue;
 }
