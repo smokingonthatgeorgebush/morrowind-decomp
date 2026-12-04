@@ -1,0 +1,215 @@
+{
+  "generated": "2026-12-04T17:18:41Z",
+  "target": "Morrowind.exe 1.6.1820",
+  "total": {
+    "functions": 31096,
+    "bytes": 3210244
+  },
+  "matched": {
+    "functions": 21015,
+    "bytes": 474184
+  },
+  "units": 1301,
+  "by_section": [
+    {
+      "section": ".text",
+      "functions": 30929,
+      "bytes": 3152254,
+      "matched_functions": 21003,
+      "matched_bytes": 474128
+    },
+    {
+      "section": "TAKEOUT_",
+      "functions": 167,
+      "bytes": 57990,
+      "matched_functions": 12,
+      "matched_bytes": 56
+    }
+  ],
+  "by_module": [
+    {
+      "module": "game",
+      "functions": 18830,
+      "bytes": 455082
+    },
+    {
+      "module": "library",
+      "functions": 2110,
+      "bytes": 18652
+    },
+    {
+      "module": "netimmerse",
+      "functions": 75,
+      "bytes": 450
+    }
+  ],
+  "by_kind": [
+    {
+      "kind": "initialisers",
+      "functions": 17232,
+      "bytes": 379148
+    },
+    {
+      "kind": "hand-written",
+      "functions": 678,
+      "bytes": 56398
+    },
+    {
+      "kind": "generated",
+      "functions": 1025,
+      "bytes": 19798
+    },
+    {
+      "kind": "asm-matched",
+      "functions": 2080,
+      "bytes": 18840
+    }
+  ],
+  "wip": [
+    {
+      "address": "0x00541c30",
+      "file": "src/game/actor_animation_controller.cpp",
+      "note": "in case 10 the original keeps the timing on"
+    },
+    {
+      "address": "0x00535730",
+      "file": "src/game/ai_package.cpp",
+      "note": "the original inlines IsActive (sharing one"
+    },
+    {
+      "address": "0x00564fa0",
+      "file": "src/game/ai_planner.cpp",
+      "note": "the inlined active test. The original keeps"
+    },
+    {
+      "address": "0x004a1280",
+      "file": "src/game/armor.cpp",
+      "note": "the original keeps a second pointer (to the"
+    },
+    {
+      "address": "0x00404960",
+      "file": "src/game/camera_data.cpp",
+      "note": ", 200 bytes; this version is 178). The logic is"
+    },
+    {
+      "address": "0x0051f250",
+      "file": "src/game/crime_event.cpp",
+      "note": "all but the tail. Ours reuses ebp at the"
+    },
+    {
+      "address": "0x00406950",
+      "file": "src/game/input_controller.cpp",
+      "note": "the original loads the button state before"
+    },
+    {
+      "address": "0x004a9f00",
+      "file": "src/game/magic_effect.cpp",
+      "note": "ours is 8 bytes short: VC6 cross-jumps the"
+    },
+    {
+      "address": "0x0058ede0",
+      "file": "src/game/menu_input_controller.cpp",
+      "note": "3 bytes; the original reads the first"
+    },
+    {
+      "address": "0x00563640",
+      "file": "src/game/mob_manager.cpp",
+      "note": "same code, different registers for the"
+    },
+    {
+      "address": "0x005637f0",
+      "file": "src/game/mob_manager.cpp",
+      "note": "the reference and the mobile object are in"
+    },
+    {
+      "address": "0x0056f810",
+      "file": "src/game/mob_manager.cpp",
+      "note": "the original keeps the inlined"
+    },
+    {
+      "address": "0x00529540",
+      "file": "src/game/mobile_actor.cpp",
+      "note": "the first, inlined GetCell is only tested,"
+    },
+    {
+      "address": "0x005568f0",
+      "file": "src/game/mobile_actor_combat.cpp",
+      "note": ", 1253 bytes; ours 1241): all sections line up"
+    },
+    {
+      "address": "0x00574da0",
+      "file": "src/game/mobile_projectile.cpp",
+      "note": ", 0x00574e40, 0x00574eb0): in all three"
+    },
+    {
+      "address": "0x004b9180",
+      "file": "src/game/non_dynamic_data.cpp",
+      "note": "this and the id are in swapped registers"
+    },
+    {
+      "address": "0x004e4c10",
+      "file": "src/game/reference.cpp",
+      "note": "right shape; the original keeps the"
+    },
+    {
+      "address": "0x004e50f0",
+      "file": "src/game/reference.cpp",
+      "note": "inlines RemoveAttachment; the original saves"
+    },
+    {
+      "address": "0x004e5770",
+      "file": "src/game/reference.cpp",
+      "note": "identical body except the inlined"
+    },
+    {
+      "address": "0x004e59a0",
+      "file": "src/game/reference.cpp",
+      "note": ", 0x004e59f0; ours 80 bytes, the original 70):"
+    },
+    {
+      "address": "0x004e4f50",
+      "file": "src/game/reference.cpp",
+      "note": "inlines RemoveAttachment; the original"
+    },
+    {
+      "address": "0x004812a0",
+      "file": "src/game/region.cpp",
+      "note": "only this/esi and the chance/edi registers"
+    },
+    {
+      "address": "0x005028a0",
+      "file": "src/game/script.cpp",
+      "note": "the 61-case dispatch and all case bodies"
+    },
+    {
+      "address": "0x004f73e0",
+      "file": "src/game/script_compiler.cpp",
+      "note": "all 0x11BD cases are in place and the"
+    },
+    {
+      "address": "0x0051ad60",
+      "file": "src/game/stream.cpp",
+      "note": "ours gets an exception frame that the"
+    },
+    {
+      "address": "0x004b6b00",
+      "file": "src/game/tes3_file.cpp",
+      "note": "the original loads the tag first but stores"
+    },
+    {
+      "address": "0x00582a70",
+      "file": "src/game/ui_element.cpp",
+      "note": "identical apart from this/esi and the"
+    },
+    {
+      "address": "0x00582ad0",
+      "file": "src/game/ui_element.cpp",
+      "note": "checked after RemoveProperty's register swap"
+    },
+    {
+      "address": "0x0043eb80",
+      "file": "src/game/weather_controller.cpp",
+      "note": "the original builds the packed colour in"
+    }
+  ]
+}
