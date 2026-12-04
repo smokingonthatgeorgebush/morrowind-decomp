@@ -819,6 +819,10 @@
           "name": "?SetGridY@Cell@@QAEXH@Z"
         },
         {
+          "address": "0x004dba10",
+          "name": "?FindReferenceByTargetID@@YGPAVReference@@I_NPAVReferenceList@@@Z"
+        },
+        {
           "address": "0x004dbb80",
           "name": "?GetFirstReference@Cell@@QAEPAVReference@@XZ"
         },

@@ -69,3 +69,20 @@ Reference* Cell::GetFirstReference() {
     if (!pList) return 0;
     return pList->GetHead();
 }
+
+// The first reference of pList whose target ID matches; with bSkipDeleted a
+// match flagged deleted (bit 5) is passed over. The same body is inlined once
+// per list in GetReferenceBySourceID.
+Reference* __stdcall FindReferenceByTargetID(unsigned int uiTargetID, bool bSkipDeleted, ReferenceList* pList) {
+    if (!pList) return 0;
+    Reference* pReference = pList->GetHead();
+    while (pReference) {
+        if (pReference->m_uiTargetID == uiTargetID) {
+            if (!bSkipDeleted) return pReference;
+            bool bDeleted = (pReference->m_uiObjectFlags >> 5) & 1;
+            if (!bDeleted) return pReference;
+        }
+        pReference = pList->GetNext(pReference);
+    }
+    return 0;
+}
