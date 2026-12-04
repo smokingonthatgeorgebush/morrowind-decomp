@@ -77,6 +77,18 @@ int TES3File::GetMasterIndex(TES3File* pMaster) {
     return 0;
 }
 
+// Returns a master file's name; index 1 is the first master.
+const char* TES3File::GetMasterName(unsigned int uiIndex) {
+    StlList::Node* pNode = m_pMasterNames->GetHead();
+    if (!pNode) return 0;
+    if (uiIndex > m_pMasterNames->GetCount()) return 0;
+    for (unsigned int i = 1; i < uiIndex; i++) {
+        pNode = m_pMasterNames->GetNextNode(pNode);
+    }
+    if (!pNode) return 0;
+    return (const char*)pNode->m_pData;
+}
+
 // The original narrows to a byte before shifting; the local keeps the full
 // dword load and lets VC6 use al for the shift and mask.
 unsigned char TES3File::GetFlag01() {
