@@ -15,12 +15,13 @@ Early days, but moving fast. The compiler and flags are confirmed, the tooling i
 | | |
 |---|---|
 | Target | `Morrowind.exe` 1.6.1820 (GOTY), x86, linked with Visual C++ 6.0 |
-| Functions found | 31,097 (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE) |
+| Functions found | 31,096 (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE) |
 | Code in scope | 3,210,244 bytes |
-| Source files found | 1,171 so far: each one ends with a reconstructible block of static initialisers (`src/tu/`) |
-| Game code matched | **1,370 functions, 66,993 bytes (2.09%)** — hand-written functions in `src/`, up to the 5,492-byte `UI_GetPaletteColour` |
-| Static initialisers matched | **17,224 functions, 379,012 bytes** — the compiler-generated `NI_REGISTER_LOADER` / RTTI / `<iostream>` boilerplate at the end of every `src/tu/` file (11.8% of the image, but it is generated code, not game code) |
-| Matched in total | **18,594 functions, 446,005 bytes (13.9%)** in 1,279 source files |
+| Source files found | 1,171 original `src/tu/` blocks; 1,302 units in the recipe |
+| Game code matched | **1,598 functions, 75,934 bytes (2.37%)** — hand-written functions in `src/`, up to the 5,492-byte `UI_GetPaletteColour` |
+| Static initialisers matched | **17,232 functions, 379,148 bytes** — the compiler-generated `NI_REGISTER_LOADER` / RTTI / `<iostream>` boilerplate at the end of every `src/tu/` file (11.8% of the image, but it is generated code, not game code) |
+| Library / CRT matched | **8,141 functions, 315,483 bytes (9.8%)** — zlib, NetImmerse/library routines, CRT thunks and generated small wrappers |
+| Matched in total | **26,971 functions, 770,565 bytes (24.0%)** in 1,302 source files |
 
 ### Can I trust these numbers?
 
