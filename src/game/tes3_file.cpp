@@ -20,6 +20,42 @@ bool TES3File::Delete() {
     return DeleteFileA(szPath) ? true : false;
 }
 
+// Seeks to a file position, resets the record state and primes the first
+// subrecord header.
+bool TES3File::SetFilePointer(unsigned int uiOffset) {
+    m_uiFileOffsetNextForm = uiOffset;
+    if (uiOffset >= m_uiFileSize) {
+        memset(&m_kCurrentFormHeader, 0, sizeof(m_kCurrentFormHeader));
+        return false;
+    }
+    m_pIOObject->Seek(uiOffset, g_aiFileSeekOrigins[0]);
+    m_uiFileOffsetNextForm = m_pIOObject->GetPosition();
+    if (m_uiFileOffsetNextForm == 0xFFFFFFFF) {
+        char* pcMessage;
+        FormatMessageA(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
+                       0, GetLastError(), 0x400, (char*)&pcMessage, 0, 0);
+        ReportWarning("SetFilePointer() in SetOffset failed with error:\n%s", pcMessage);
+        LocalFree(pcMessage);
+        return false;
+    }
+    m_uiCountFormBytesRead = 0;
+    m_uiUnknown250 = 0;
+    memset(&m_kCurrentFormHeader, 0, sizeof(m_kCurrentFormHeader));
+    if (!m_kCurrentFormHeader.m_uiTag) {
+        if (!m_pIOObject->Read(&m_kCurrentFormHeader, sizeof(m_kCurrentFormHeader))) {
+            memset(&m_kCurrentFormHeader, 0, sizeof(m_kCurrentFormHeader));
+            return true;
+        }
+        memset(&m_kCurrentChunkHeader, 0, sizeof(m_kCurrentChunkHeader));
+        if (!m_kCurrentChunkHeader.m_uiTag) {
+            if (!m_pIOObject->Read(&m_kCurrentChunkHeader, sizeof(m_kCurrentChunkHeader))) {
+                memset(&m_kCurrentChunkHeader, 0, sizeof(m_kCurrentChunkHeader));
+            }
+        }
+    }
+    return true;
+}
+
 // Converts the cached last-write FILETIME to local SYSTEMTIME.
 void TES3File::GetModifiedTime(_SYSTEMTIME* pTime) {
     FILETIME kLocalTime;
