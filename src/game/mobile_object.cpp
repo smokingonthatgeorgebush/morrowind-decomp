@@ -69,20 +69,22 @@ void MobileObject::RemoveLight() {
 
 bool MobileObject::OnActivatorCollision(int iCollision) { return OnObjectCollision(iCollision, false); }
 
-// NOT MATCHING YET (0x00562350): the original sums the colour from the blue
-// argument first and increments the revision in memory.
 void MobileObject::SetLightEffectDiffuseCol(float fRed, float fGreen, float fBlue) {
-    if (fBlue + fGreen + fRed == 0.0f) {
+    float fSum = fBlue;
+    fSum += fGreen;
+    fSum += fRed;
+    if (fSum == 0.0f) {
         RemoveLight();
         return;
     }
     CreateSceneLight();
     if (m_pLightMagicEffectData && m_pLightMagicEffectData->m_spLight) {
-        NiPointLight* pLight = m_pLightMagicEffectData->m_spLight;
-        pLight->m_kDiffuse.r = fRed;
-        pLight->m_kDiffuse.g = fGreen;
-        pLight->m_kDiffuse.b = fBlue;
-        pLight->m_uiRevisionID++;
+        NiPointLight& kLight = *m_pLightMagicEffectData->m_spLight;
+        kLight.m_kDiffuse.r = fRed;
+        kLight.m_kDiffuse.g = fGreen;
+        kLight.m_kDiffuse.b = fBlue;
+        unsigned int* pRevisionID = &kLight.m_uiRevisionID;
+        (*pRevisionID)++;
     }
 }
 
