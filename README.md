@@ -18,12 +18,12 @@ Early days, but moving fast. The compiler and flags are confirmed, the tooling i
 | Functions found | 31,096 (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE) |
 | Code in scope | 3,210,244 bytes |
 | Source files found | 1,171 original `src/tu/` blocks; 1,305 units in the recipe |
-| Game code hand-written | **687 functions, 56,606 bytes (1.76%)** — actual hand-decompiled C++ in `src/`, up to the 5,492-byte `UI_GetPaletteColour` |
+| Game code hand-written | **688 functions, 56,639 bytes (1.76%)** — actual hand-decompiled C++ in `src/`, up to the 5,492-byte `UI_GetPaletteColour` |
 | Generated C++ wrappers | **1,255 functions, 22,008 bytes (0.69%)** — template-generated getters/setters/constructors from the repository generators |
 | Asm-matched thunks/routines | **2,080 functions, 18,840 bytes (0.59%)** — exact naked-asm bodies for tiny wrappers and library/CRT thunks; byte-correct, but not high-level decompilation |
 | Static initialisers | **17,232 functions, 379,148 bytes (11.8%)** — the original compiler-generated `NI_REGISTER_LOADER` / RTTI / `<iostream>` boilerplate in `src/tu/` |
 | NetImmerse hand-written | **75 functions, 450 bytes (0.01%)** |
-| Matched in total | **21,254 functions, 476,602 bytes (14.8%)** in 1,305 source files |
+| Matched in total | **21,255 functions, 476,635 bytes (14.8%)** in 1,305 source files |
 
 The total is intentionally broken out: “hand-written” means reconstructed C++ logic; generated wrappers and asm-matched bodies are kept separate so they do not inflate the game-code number.
 
