@@ -18,7 +18,9 @@ Recognised patterns (each verified byte-for-byte against the compiler):
 Generated code goes to src/game/folded_getters.cpp; entries are appended to
 build/units.json. The file is ordinary C++: edit or replace any function once
 you identify the class it belongs to.
+LEGACY (frozen): image-dependent; no CI --check. See CLAUDE.md/CONTRIBUTING.md.
 """
+
 from __future__ import annotations
 
 import argparse

@@ -84,7 +84,10 @@ def _literal_matches(img: PEImage, obj: CoffObject, sym, addend: int, target: in
     # are compared against the object data below.
     if not (start <= lo <= len(sec.data)):
         return False, "addend points outside the literal"
-    hi = min(len(sec.data), lo + MAX_LITERAL)
+    # A reference inside the literal only needs that symbol's bytes.  If the
+    # addend lands at/after the extent, it may name a coalesced neighbour, so
+    # retain the old bounded-overrun behaviour.
+    hi = min(len(sec.data), end if lo < end else lo + MAX_LITERAL)
     if hi <= lo:
         if lo == len(sec.data):
             # one-past-the-end pointer, e.g. a loop bound over a const array

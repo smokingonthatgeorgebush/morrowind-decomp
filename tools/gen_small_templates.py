@@ -19,7 +19,9 @@ code used /O1); everything else uses the default /O2 flags.
   python3 tools/gen_small_templates.py --keep RESULTS  # keep only matches in
                                                        # a --out results file
   python3 tools/gen_small_templates.py --dry-run
+LEGACY (frozen): image-dependent; no CI --check. See CLAUDE.md/CONTRIBUTING.md.
 """
+
 from __future__ import annotations
 
 import argparse

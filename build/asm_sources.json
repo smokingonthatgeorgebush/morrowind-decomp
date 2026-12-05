@@ -1,0 +1,23 @@
+{
+  "note": "Approved vendor assembly/C-with-MMX sources. These files retain their original Intel/.NET Foundation notices and are not CC0. They are compiled with the vendor object's compiler/flags and verified byte-for-byte; see docs/libjpeg.md.",
+  "families": [
+    {
+      "name": "microsoft-d3dx-jpeg-mmx",
+      "license": "Intel Corporation / .NET Foundation notices in each file",
+      "sources": [
+        {
+          "path": "src/libjpeg/vendor/miint.c",
+          "functions": [{"name": "_midct8x8llm", "address": "0x00692417"}]
+        },
+        {
+          "path": "src/libjpeg/vendor/piint.c",
+          "functions": [{"name": "_pidct8x8llm", "address": "0x00691fb5"}]
+        },
+        {
+          "path": "src/libjpeg/vendor/mcbcr.c",
+          "functions": [{"name": "_MYCbCr2RGB", "address": "0x0068cb50"}]
+        }
+      ]
+    }
+  ]
+}

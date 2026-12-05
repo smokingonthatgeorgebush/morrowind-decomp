@@ -99,6 +99,30 @@ def main() -> None:
             if index and a not in index:
                 warnings.append(f"{src}: {a:#010x} is not a start in function_index.json")
 
+    # Approved vendor assembly/MMX sources: every listed function must still
+    # be registered from that exact source.
+    asm_sources_path = ROOT / "build" / "asm_sources.json"
+    if asm_sources_path.is_file():
+        try:
+            manifest = load_json(asm_sources_path)
+        except (OSError, ValueError) as e:
+            errors.append(f"build/asm_sources.json: {e}")
+        else:
+            owners = {}
+            for u in units.get("units", []):
+                for f in u.get("functions", []):
+                    owners[(parse_addr(f["address"]), f.get("name", ""))] = u.get("source", "")
+            for family in manifest.get("families", []):
+                for v in family.get("sources", []):
+                    path = v.get("path", "")
+                    if not (ROOT / path).is_file():
+                        errors.append(f"build/asm_sources.json: {path} does not exist")
+                    for f in v.get("functions", []):
+                        key = (parse_addr(f.get("address", "0")), f.get("name", ""))
+                        if owners.get(key) != path:
+                            errors.append(f"build/asm_sources.json: {f.get('name')} at "
+                                          f"{f.get('address')} is not registered from {path}")
+
     syms = load_json(SYMBOLS_JSON).get("symbols", {})
     for k, v in syms.items():
         try:

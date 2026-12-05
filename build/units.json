@@ -100418,10 +100418,6 @@
         {
           "address": "0x00676f15",
           "name": "?Forward@F00676f15@@QAEXXZ"
-        },
-        {
-          "address": "0x00677362",
-          "name": "?Forward@F00677362@@QAEXXZ"
         }
       ]
     },
@@ -109896,10 +109892,6 @@
       "module": "library",
       "functions": [
         {
-          "address": "0x006896ae",
-          "name": "_FUN_006896ae"
-        },
-        {
           "address": "0x00694860",
           "name": "_FUN_00694860"
         },
@@ -110074,10 +110066,6 @@
         {
           "address": "0x004d27d0",
           "name": "_FUN_004d27d0@4"
-        },
-        {
-          "address": "0x0068cb4f",
-          "name": "_FUN_0068cb4f"
         },
         {
           "address": "0x006a9c40",
@@ -111277,7 +111265,7 @@
         "/GX",
         "/MT"
       ],
-      "compiler": "vc6"
+      "compiler": "vc70"
     },
     {
       "source": "src/libjpeg/jdapimin.c",
@@ -111286,6 +111274,14 @@
         {
           "address": "0x006772a2",
           "name": "_jpeg_CreateDecompress"
+        },
+        {
+          "address": "0x00677362",
+          "name": "_jpeg_destroy_decompress"
+        },
+        {
+          "address": "0x00677367",
+          "name": "_default_decompress_parms"
         },
         {
           "address": "0x006774da",
@@ -111303,11 +111299,11 @@
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
-      "compiler": "vc71",
+      "compiler": "vc70",
       "data": {
         "_default_decompress_parms": "0x00677367"
       }
@@ -111323,16 +111319,20 @@
         {
           "address": "0x00677727",
           "name": "_jpeg_read_scanlines"
+        },
+        {
+          "address": "0x006777ab",
+          "name": "_jpeg_start_decompress"
         }
       ],
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
-      "compiler": "vc71"
+      "compiler": "vc70"
     },
     {
       "source": "src/libjpeg/jdcoefct.c",
@@ -111363,6 +111363,10 @@
           "name": "_smoothing_ok"
         },
         {
+          "address": "0x0068a2d6",
+          "name": "_decompress_smooth_data"
+        },
+        {
           "address": "0x0068a7f3",
           "name": "_start_output_pass"
         },
@@ -111374,11 +111378,11 @@
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
-      "compiler": "vc71",
+      "compiler": "vc70",
       "data": {
         "_start_iMCU_row": "0x00689cc2",
         "_smoothing_ok": "0x0068a1f3",
@@ -111407,21 +111411,37 @@
         {
           "address": "0x0068ca1d",
           "name": "_ycck_cmyk_convert"
+        },
+        {
+          "address": "0x0068cb4f",
+          "name": "_start_pass_dcolor"
+        },
+        {
+          "address": "0x0068cc8c",
+          "name": "_ycc_rgb_convert"
+        },
+        {
+          "address": "0x0068ceaa",
+          "name": "_jinit_color_deconverter"
         }
       ],
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
-      "compiler": "vc71"
+      "compiler": "vc70"
     },
     {
       "source": "src/libjpeg/jdhuff.c",
       "module": "libjpeg",
       "functions": [
+        {
+          "address": "0x0068a926",
+          "name": "_jpeg_make_d_derived_tbl"
+        },
         {
           "address": "0x0068aad0",
           "name": "_jpeg_fill_bit_buffer"
@@ -111439,6 +111459,10 @@
           "name": "_decode_mcu"
         },
         {
+          "address": "0x0068b0cf",
+          "name": "_start_pass_huff_decoder"
+        },
+        {
           "address": "0x0068b1fe",
           "name": "_jinit_huff_decoder"
         }
@@ -111446,11 +111470,11 @@
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
-      "compiler": "vc71",
+      "compiler": "vc70",
       "data": {
         "_start_pass_huff_decoder": "0x0068b0cf"
       }
@@ -111459,6 +111483,10 @@
       "source": "src/libjpeg/jdinput.c",
       "module": "libjpeg",
       "functions": [
+        {
+          "address": "0x0067dc91",
+          "name": "_initial_setup"
+        },
         {
           "address": "0x0067de4c",
           "name": "_per_scan_setup"
@@ -111483,11 +111511,11 @@
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
-      "compiler": "vc71",
+      "compiler": "vc70",
       "data": {
         "_start_input_pass": "0x0067e054",
         "_initial_setup": "0x0067dc91"
@@ -111514,6 +111542,14 @@
           "name": "_set_bottom_pointers"
         },
         {
+          "address": "0x006899f4",
+          "name": "_process_data_simple_main"
+        },
+        {
+          "address": "0x00689a5c",
+          "name": "_process_data_context_main"
+        },
+        {
           "address": "0x00689b64",
           "name": "_process_data_crank_post"
         },
@@ -111529,11 +111565,11 @@
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
-      "compiler": "vc71",
+      "compiler": "vc70",
       "data": {
         "_start_pass_main": "0x00689b87",
         "_process_data_context_main": "0x00689a5c",
@@ -111567,6 +111603,10 @@
         {
           "address": "0x0067825d",
           "name": "_get_dac"
+        },
+        {
+          "address": "0x006783b4",
+          "name": "_get_dht"
         },
         {
           "address": "0x00678648",
@@ -111612,11 +111652,11 @@
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
-      "compiler": "vc71",
+      "compiler": "vc70",
       "data": {
         "_get_dht": "0x006783b4"
       }
@@ -111648,21 +111688,37 @@
         {
           "address": "0x0067f1f1",
           "name": "_finish_output_pass"
+        },
+        {
+          "address": "0x0067f212",
+          "name": "_jinit_master_decompress"
         }
       ],
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
-      "compiler": "vc71"
+      "compiler": "vc70"
     },
     {
       "source": "src/libjpeg/jdmerge.c",
       "module": "libjpeg",
       "functions": [
+        {
+          "address": "0x0068cfcb",
+          "name": "_build_ycc_rgb_table"
+        },
+        {
+          "address": "0x0068d07b",
+          "name": "_start_pass_merged_upsample"
+        },
+        {
+          "address": "0x0068d090",
+          "name": "_merged_2v_upsample"
+        },
         {
           "address": "0x0068d136",
           "name": "_merged_1v_upsample"
@@ -111674,16 +111730,21 @@
         {
           "address": "0x0068d2bd",
           "name": "_h2v2_merged_upsample"
+        },
+        {
+          "address": "0x0068d4a3",
+          "name": "_jinit_merged_upsampler"
         }
       ],
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
-      "compiler": "vc71"
+      "compiler": "vc70",
+      "data": {}
     },
     {
       "source": "src/libjpeg/jdphuff.c",
@@ -111708,16 +111769,27 @@
         {
           "address": "0x0068b79b",
           "name": "_decode_mcu_AC_refine"
+        },
+        {
+          "address": "0x0068bb09",
+          "name": "_start_pass_phuff_decoder"
+        },
+        {
+          "address": "0x0068bdac",
+          "name": "_jinit_phuff_decoder"
         }
       ],
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
-      "compiler": "vc71"
+      "compiler": "vc70",
+      "data": {
+        "_start_pass_phuff_decoder": "0x0068bb09"
+      }
     },
     {
       "source": "src/libjpeg/jdpostct.c",
@@ -111747,11 +111819,11 @@
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
-      "compiler": "vc71"
+      "compiler": "vc70"
     },
     {
       "source": "src/libjpeg/jdsample.c",
@@ -111792,16 +111864,20 @@
         {
           "address": "0x0068c617",
           "name": "_h2v2_fancy_upsample"
+        },
+        {
+          "address": "0x0068c71e",
+          "name": "_jinit_upsampler"
         }
       ],
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
-      "compiler": "vc71"
+      "compiler": "vc70"
     },
     {
       "source": "src/libjpeg/jidctfst.c",
@@ -111815,11 +111891,11 @@
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
-      "compiler": "vc71"
+      "compiler": "vc70"
     },
     {
       "source": "src/libjpeg/jidctint.c",
@@ -111833,11 +111909,11 @@
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
-      "compiler": "vc71"
+      "compiler": "vc70"
     },
     {
       "source": "src/libjpeg/jidctred.c",
@@ -111859,11 +111935,11 @@
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
-      "compiler": "vc71"
+      "compiler": "vc70"
     },
     {
       "source": "src/libjpeg/jmemmgr.c",
@@ -111890,12 +111966,28 @@
           "name": "_alloc_barray"
         },
         {
+          "address": "0x0067e53b",
+          "name": "_realize_virt_arrays"
+        },
+        {
           "address": "0x0067e6ba",
           "name": "_do_sarray_io"
         },
         {
           "address": "0x0067e742",
           "name": "_do_barray_io"
+        },
+        {
+          "address": "0x0067e7cd",
+          "name": "_access_virt_sarray"
+        },
+        {
+          "address": "0x0067e8eb",
+          "name": "_access_virt_barray"
+        },
+        {
+          "address": "0x0067ea0e",
+          "name": "_free_pool"
         },
         {
           "address": "0x0067eaef",
@@ -111905,11 +111997,11 @@
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
-      "compiler": "vc71",
+      "compiler": "vc70",
       "data": {
         "_free_pool": "0x0067ea0e"
       }
@@ -111929,24 +112021,36 @@
         {
           "address": "0x0068969a",
           "name": "_jpeg_open_backing_store"
+        },
+        {
+          "address": "0x006896ae",
+          "name": "_jpeg_mem_init"
         }
       ],
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
-      "compiler": "vc71"
+      "compiler": "vc70"
     },
     {
       "source": "src/libjpeg/jquant1.c",
       "module": "libjpeg",
       "functions": [
         {
+          "address": "0x0068e52b",
+          "name": "_select_ncolors"
+        },
+        {
           "address": "0x0068e5f6",
           "name": "_create_colormap"
+        },
+        {
+          "address": "0x0068e723",
+          "name": "_create_colorindex"
         },
         {
           "address": "0x0068e84e",
@@ -111969,8 +112073,16 @@
           "name": "_quantize3_ord_dither"
         },
         {
+          "address": "0x0068ec12",
+          "name": "_quantize_fs_dither"
+        },
+        {
           "address": "0x0068ed96",
           "name": "_alloc_fs_workspace"
+        },
+        {
+          "address": "0x0068edcc",
+          "name": "_start_pass_1_quant"
         },
         {
           "address": "0x0068ee96",
@@ -111984,11 +112096,11 @@
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
-      "compiler": "vc71",
+      "compiler": "vc70",
       "data": {
         "_select_ncolors": "0x0068e52b",
         "_start_pass_1_quant": "0x0068edcc",
@@ -112037,12 +112149,20 @@
           "name": "_pass2_no_dither"
         },
         {
+          "address": "0x0068dfe7",
+          "name": "_pass2_fs_dither"
+        },
+        {
           "address": "0x0068e255",
           "name": "_init_error_limit"
         },
         {
           "address": "0x0068e2e5",
           "name": "_finish_pass1"
+        },
+        {
+          "address": "0x0068e307",
+          "name": "_start_pass_2_quant"
         },
         {
           "address": "0x0068e409",
@@ -112056,13 +112176,14 @@
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
-      "compiler": "vc71",
+      "compiler": "vc70",
       "data": {
-        "_start_pass_2_quant": "0x0068e307"
+        "_start_pass_2_quant": "0x0068e307",
+        "_finish_pass2": "0x0068cb4f"
       }
     },
     {
@@ -112093,20 +112214,20 @@
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
-      "compiler": "vc71"
+      "compiler": "vc70"
     },
     {
       "source": "src/libjpeg/jddctmgr.c",
       "module": "libjpeg",
-      "compiler": "vc71",
+      "compiler": "vc70",
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
@@ -112124,11 +112245,11 @@
     {
       "source": "src/libjpeg/jerror.c",
       "module": "libjpeg",
-      "compiler": "vc71",
+      "compiler": "vc70",
       "flags": [
         "/O2",
         "/Os",
-        "/G5",
+        "/G6",
         "/GX",
         "/MT"
       ],
@@ -112156,6 +112277,153 @@
         {
           "address": "0x00679064",
           "name": "_jpeg_std_error"
+        }
+      ]
+    },
+    {
+      "source": "src/libjpeg/jmemmgr_vc6.c",
+      "module": "libjpeg",
+      "compiler": "vc6",
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G6",
+        "/GX",
+        "/MT"
+      ],
+      "functions": [
+        {
+          "address": "0x0067e479",
+          "name": "_request_virt_sarray"
+        },
+        {
+          "address": "0x0067e4da",
+          "name": "_request_virt_barray"
+        }
+      ],
+      "data": {
+        "_alloc_small": "0x0067e1bf",
+        "_out_of_memory": "0x0067e1aa"
+      }
+    },
+    {
+      "source": "src/libjpeg/jdinput_vc6.c",
+      "module": "libjpeg",
+      "compiler": "vc6",
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G6",
+        "/GX",
+        "/MT"
+      ],
+      "functions": [
+        {
+          "address": "0x0067e121",
+          "name": "_reset_input_controller"
+        },
+        {
+          "address": "0x0067e169",
+          "name": "_jinit_input_controller"
+        }
+      ],
+      "data": {
+        "_consume_markers": "0x0067e08e",
+        "_start_input_pass": "0x0067e054",
+        "_finish_input_pass": "0x0067e158"
+      }
+    },
+    {
+      "source": "src/libjpeg/jidctflt.c",
+      "module": "libjpeg",
+      "compiler": "vc70",
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G6",
+        "/GX",
+        "/MT"
+      ],
+      "functions": [
+        {
+          "address": "0x00690fe0",
+          "name": "_jpeg_idct_float"
+        }
+      ]
+    },
+    {
+      "source": "src/libjpeg/vendor/miint.c",
+      "module": "libjpeg",
+      "compiler": "vc70",
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G6",
+        "/GX",
+        "/MT",
+        "/DJPEG_MMX_SUPPORTED",
+        "/DCLR_INT32=INT32",
+        "/DCLR_INT16=short",
+        "/DCLR_UINT16=unsigned short",
+        "/DCLR_INT8=char",
+        "/DCLR_UINT8=unsigned char",
+        "/DCLR_UINT32=unsigned long"
+      ],
+      "functions": [
+        {
+          "address": "0x00692417",
+          "name": "_midct8x8llm"
+        }
+      ]
+    },
+    {
+      "source": "src/libjpeg/vendor/mcbcr.c",
+      "module": "libjpeg",
+      "compiler": "vc70",
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G6",
+        "/GX",
+        "/MT",
+        "/DJPEG_MMX_SUPPORTED",
+        "/DCLR_INT32=INT32",
+        "/DCLR_INT16=short",
+        "/DCLR_UINT16=unsigned short",
+        "/DCLR_INT8=char",
+        "/DCLR_UINT8=unsigned char",
+        "/DCLR_UINT32=unsigned long"
+      ],
+      "functions": [
+        {
+          "address": "0x0068cb50",
+          "name": "_MYCbCr2RGB"
+        }
+      ]
+    },
+    {
+      "source": "src/libjpeg/vendor/piint.c",
+      "module": "libjpeg",
+      "compiler": "vc70",
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G6",
+        "/GX",
+        "/MT",
+        "/DJPEG_MMX_SUPPORTED",
+        "/DJPEG_X86_SUPPORTED",
+        "/DCLR_INT32=INT32",
+        "/DCLR_INT16=short",
+        "/DCLR_UINT16=unsigned short",
+        "/DCLR_INT8=char",
+        "/DCLR_UINT8=unsigned char",
+        "/DCLR_UINT32=unsigned long"
+      ],
+      "functions": [
+        {
+          "address": "0x00691fb5",
+          "name": "_pidct8x8llm"
         }
       ]
     }

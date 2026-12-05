@@ -45,6 +45,11 @@ GENERATED_SOURCES = {
     "src/generated/call_wrappers.cpp",
 }
 # Exact naked-asm bodies/thunks generated from the target instruction stream.
+VENDOR_SOURCES = {
+    "src/libjpeg/vendor/miint.c",
+    "src/libjpeg/vendor/piint.c",
+    "src/libjpeg/vendor/mcbcr.c",
+}
 ASM_SOURCES = {
     "src/asm/jump_thunks.cpp",
     "src/asm/jump_thunks2.cpp",
@@ -53,7 +58,9 @@ ASM_SOURCES = {
     "src/game/delay_stubs.cpp",
 }
 NOREPLY = re.compile(r"^(?:(\d+)\+)?([A-Za-z0-9-]+)@users\.noreply\.github\.com$")
+AUTHOR = re.compile(r"^(.*?)\s*<([^>]*)>$")
 _LOGINS: dict[str, str | None] = {}
+_MAILMAP: dict[tuple[str, str], tuple[str, str]] = {}
 
 
 def current_login(uid: str) -> str | None:
@@ -87,6 +94,16 @@ def git_available() -> bool:
 
 
 def person(name: str, email: str) -> dict:
+    """Canonical identity from Git. .mailmap merges renamed accounts/addresses."""
+    key = (name, email)
+    if key not in _MAILMAP:
+        try:
+            out = git("check-mailmap", f"{name} <{email}>").strip()
+            m = AUTHOR.match(out)
+            _MAILMAP[key] = (m.group(1), m.group(2)) if m else key
+        except Exception:
+            _MAILMAP[key] = key
+    name, email = _MAILMAP[key]
     m = NOREPLY.match(email or "")
     if not m:
         return {"name": name, "login": None, "avatar": None}
@@ -133,9 +150,13 @@ def scoreboard(index: dict[int, int], matched: set[int]) -> list[dict]:
         e["bytes"] += index.get(a, 0)
         if sha not in trailers_cache:
             out = git("show", "-s", "--format=%(trailers:key=Co-Authored-By,valueonly,separator=%x1f)", sha).strip()
-            trailers_cache[sha] = [re.sub(r"\s*<[^>]*>\s*$", "", t).strip() for t in out.split("\x1f") if t.strip()]
+            trailers_cache[sha] = [t.strip() for t in out.split("\x1f") if t.strip()]
         for co in trailers_cache[sha]:
-            e["with"][co] += index.get(a, 0)
+            cm = AUTHOR.match(co)
+            cp = person(cm.group(1), cm.group(2)) if cm else person(co, "")
+            if cp["name"] == p["name"]:       # self-credit (common in older commits)
+                continue
+            e["with"][cp["name"]] += index.get(a, 0)
     rows = sorted(board.values(), key=lambda e: (-e["bytes"], -e["functions"], e["name"]))
     for e in rows:
         e["with"] = [{"name": k, "bytes": v} for k, v in sorted(e["with"].items(), key=lambda kv: -kv[1])]
@@ -205,7 +226,9 @@ def main() -> None:
         by_module[mod]["functions"] += 1
         by_module[mod]["bytes"] += index[a]
         srcf = source_of.get(a, "")
-        if srcf in ASM_SOURCES:
+        if srcf in VENDOR_SOURCES:
+            kind = "vendor"
+        elif srcf in ASM_SOURCES:
             kind = "asm-matched"
         elif srcf in GENERATED_SOURCES or srcf.startswith("src/game/folded_"):
             kind = "generated"
