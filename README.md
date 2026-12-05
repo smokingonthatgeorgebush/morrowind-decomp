@@ -12,20 +12,23 @@ The game's C++ source is rebuilt one function at a time, and a function counts o
 
 Early days, but moving fast. The compiler and flags are confirmed, the tooling is tested, and the executable has been mapped into source files:
 
+<!-- status-table:start -->
 | | |
 |---|---|
 | Target | `Morrowind.exe` 1.6.1820 (GOTY), x86, linked with Visual C++ 6.0 |
-| Functions found | 31,096 (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE) |
-| Code in scope | 3,210,244 bytes |
-| Source files found | 1,171 original `src/tu/` blocks; 1,339 units in the recipe |
-| Game code hand-written | **846 functions, 91,233 bytes (2.84%)** — includes the zlib and libjpeg functions below — actual hand-decompiled C++ in `src/`, up to the 5,492-byte `UI_GetPaletteColour` |
-| Generated C++ wrappers | **1,255 functions, 22,008 bytes (0.69%)** — template-generated getters/setters/constructors from the repository generators |
+| Functions found | 31,118 (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE) |
+| Code in scope | 3,210,241 bytes |
+| Source files found | 1,173 original `src/tu/` blocks; 1,345 units in the recipe |
+| Game code hand-written | **883 functions, 102,359 bytes (3.19%)** — includes the zlib and libjpeg functions below — actual hand-decompiled C++ in `src/`, up to the 5,492-byte `UI_GetPaletteColour` |
+| Generated C++ wrappers | **1,252 functions, 21,999 bytes (0.69%)** — template-generated getters/setters/constructors from the repository generators |
 | Asm-matched thunks/routines | **2,080 functions, 18,840 bytes (0.59%)** — exact naked-asm bodies for tiny wrappers and library/CRT thunks; byte-correct, but not high-level decompilation |
-| Static initialisers | **17,232 functions, 379,148 bytes (11.8%)** — the original compiler-generated `NI_REGISTER_LOADER` / RTTI / `<iostream>` boilerplate in `src/tu/` |
-| NetImmerse hand-written | **75 functions, 450 bytes (0.01%)** |
+| Vendor MMX routines | **3 functions, 3,158 bytes (0.10%)** — approved Intel/D3DX sources under their own notices; not hand-written |
+| Static initialisers | **17,232 functions, 379,148 bytes (11.81%)** — the original compiler-generated `NI_REGISTER_LOADER` / RTTI / `<iostream>` boilerplate in `src/tu/` |
+| NetImmerse hand-written | **76 functions, 474 bytes (0.01%)** |
 | zlib 1.1.3 | **21/21 linked functions matched** (7,556 bytes) with VC7.1 `/O2 /Os /G5`; the other 74 source functions were link-eliminated (see [docs/zlib.md](docs/zlib.md)) |
-| IJG libjpeg 6a | **134 linked functions matched** (26,930 bytes); Microsoft `jpglib6a` build, MMX IDCT notes in [docs/libjpeg.md](docs/libjpeg.md) |
-| Matched in total | **21,413 functions, 511,229 bytes (15.9%)** in 1,339 source files |
+| IJG libjpeg 6a | **174 linked functions matched** (41,214 bytes); Microsoft `jpglib6a` build, MMX IDCT notes in [docs/libjpeg.md](docs/libjpeg.md) |
+| Matched in total | **21,450 functions, 525,504 bytes (16.4%)** in 1,345 source files |
+<!-- status-table:end -->
 
 The total is intentionally broken out: “hand-written” means reconstructed C++ logic; generated wrappers and asm-matched bodies are kept separate so they do not inflate the game-code number.
 
@@ -45,14 +48,15 @@ This writes the complete build log (every function and its status) plus the resu
 
 ## Quick start
 
-You need Python 3.10+, your own **Morrowind GOTY** install, and **Visual C++ 6.0**. VC6 is proprietary, so it is not included here; see [docs/toolchain.md](docs/toolchain.md).
-On Linux and macOS the compiler runs under Wine. `objdump` (GNU binutils) gives assembly diffs.
+You need Python 3.10+, your own **Morrowind GOTY** install, and **three proprietary compilers**: **Visual C++ 6.0** (the default for game code), **Visual C++ .NET 2002 (VC7.0)** (most linked libjpeg units), and **Visual C++ .NET 2003 (VC7.1)** (zlib). A VC6-only setup cannot rebuild the full recipe. All three are explained in [docs/toolchain.md](docs/toolchain.md).
+On Linux and macOS the compilers run under Wine. `objdump` (GNU binutils) gives assembly diffs.
 The full list (Wine, Ghidra, reference material, and a `.env.sh` for your paths) is in **[docs/setup.md](docs/setup.md)**.
 
 ```sh
 export MW_IMAGE="$HOME/.local/share/Steam/steamapps/common/Morrowind/Morrowind.exe"
-export MW_MSVC_ROOT=/path/to/VC98        # holds Bin/CL.EXE
-export MW_MSVC_ROOT_VC71=/path/to/vc71   # zlib units only; holds bin/CL.EXE
+export MW_MSVC_ROOT=/path/to/VC98        # VC6, game code and libjpeg adapters; holds Bin/CL.EXE
+export MW_MSVC_ROOT_VC70=/path/to/vc70   # VC7.0, most linked libjpeg; holds Bin/CL.EXE
+export MW_MSVC_ROOT_VC71=/path/to/vc71   # VC7.1, zlib; holds bin/CL.EXE
 
 python3 tools/check_image.py              # is this the right Morrowind.exe?
 python3 tools/diff_function.py 0x00401040 # original assembly of a function
@@ -64,7 +68,7 @@ python3 -m unittest discover -s tests     # tool tests (needs clang)
 
 1. `build/function_index.json` lists every function in the executable by address and size, with no code.
 2. You write C++ under `src/` and add the function's address and decorated name to `build/units.json`.
-3. `tools/build_and_match.py` compiles each unit with the compiler recorded for it (VC6 by default; the zlib units use VC7.1) and compares every function with your `Morrowind.exe`:
+3. `tools/build_and_match.py` compiles each unit with the compiler recorded for it (VC6 by default; most libjpeg units use VC7.0 and zlib uses VC7.1) and compares every function with your `Morrowind.exe`:
    * every byte that is not an address must be identical,
    * every call and data reference must point at the same place: other functions through `build/units.json`, named data through `build/symbols.json`, and DLL imports through the exe's import table,
    * string literals and float constants must have identical contents at the address the original uses,
@@ -90,6 +94,7 @@ function to tackle, and claim issues coordinate parallel agents.
 CLAUDE.md, AGENTS.md        the guide for AI coding agents
 build/units.json            the recipe: source files, compiler flags, functions they define
 build/asm_thunks.json       manifest for the generated naked-asm thunk batches
+build/asm_sources.json      approved vendor MMX sources (separate licences)
 build/symbols.json          named data (vtables, globals) -> address
 build/function_index.json   every function start and size (addresses only)
 build/image_check.json      fingerprints of accepted Morrowind.exe copies

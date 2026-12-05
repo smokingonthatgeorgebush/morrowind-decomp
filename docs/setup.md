@@ -22,13 +22,14 @@ from the committed example and edit the paths:
 cp .env.sh.example .env.sh
 ```
 
-`MW_IMAGE`, `MW_MSVC_ROOT`, `MW_MSVC_ROOT_VC71`, `MW_WINEPREFIX` and
-`MW_REF_NAMES` mean the same as in that file:
+`MW_IMAGE`, `MW_MSVC_ROOT`, `MW_MSVC_ROOT_VC70`, `MW_MSVC_ROOT_VC71`,
+`MW_WINEPREFIX` and `MW_REF_NAMES` mean the same as in that file:
 
 ```sh
 export MW_IMAGE="$HOME/.local/share/Steam/steamapps/common/Morrowind/Morrowind.exe"
 export MW_MSVC_ROOT="$HOME/vc6/VC98"
-export MW_MSVC_ROOT_VC71="$HOME/vc71"         # zlib units only
+export MW_MSVC_ROOT_VC70="$HOME/vc70"         # most linked libjpeg units
+export MW_MSVC_ROOT_VC71="$HOME/vc71"         # zlib units
 export MW_WINEPREFIX="$HOME/.wine-vc6"        # a dedicated prefix: WINEPREFIX=~/.wine-vc6 wineboot -i
 export JAVA_HOME="/path/to/jdk-25"
 export PATH="$JAVA_HOME/bin:/path/to/ghidra/support:$PATH"
