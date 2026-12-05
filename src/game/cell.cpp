@@ -6,6 +6,12 @@
 #include <game/region.h>
 #include <game/util.h>
 
+void Cell::SetModified(bool bModified) {
+    unsigned char* pucFlags = (unsigned char*)&m_uiCellFlags;
+    if (bModified) *pucFlags |= 0x8;
+    else *pucFlags &= ~0x8;
+}
+
 // An exterior cell named after its region keeps no name of its own.
 void Cell::SetName(const char* pcName) {
     char szName[64];

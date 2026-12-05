@@ -30,6 +30,16 @@ BaseObject* NonDynamicData::ResolveObject(const char* pcID) {
     return m_pAllObjectsById->Find(pcID);
 }
 
+Skill* NonDynamicData::GetSkill(int iSkill) {
+    if (iSkill < 0 || iSkill >= SKILL_COUNT) return 0;
+    return &m_akSkills[iSkill];
+}
+
+MagicEffect* NonDynamicData::GetMagicEffect(int iEffectID) {
+    if (iEffectID < 0 || iEffectID >= 143) return 0;
+    return &m_akMagicEffects[iEffectID];
+}
+
 // NOT MATCHING YET (0x004b9180): this and the id are in swapped registers
 // (ebx/edi).
 // Looks through every cell twice: first passing over deleted references.

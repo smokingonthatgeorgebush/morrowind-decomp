@@ -7,6 +7,19 @@
 #include <ni/NiCollisionGroup.h>
 #include <ni/NiNode.h>
 
+MobilePlayer* MobManager::GetMobilePlayer() {
+    ProcessManager& kProcessManager = *m_pProcessManager;
+    return kProcessManager.m_pMobilePlayer;
+}
+
+void ProcessManager::Lock(const char* pcOwner) {
+    m_kCriticalSection.Enter(pcOwner);
+}
+
+void ProcessManager::Unlock() {
+    m_kCriticalSection.Leave();
+}
+
 // NOT MATCHING YET (0x00563640): same code, different registers for the
 // player pointer chain.
 void MobManager::AddPlayerAsCollider() {

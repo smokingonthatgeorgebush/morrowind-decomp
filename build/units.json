@@ -831,6 +831,10 @@
           "name": "?InsertReference@Cell@@QAEXPAVReference@@@Z"
         },
         {
+          "address": "0x004e1cf0",
+          "name": "?SetModified@Cell@@QAEX_N@Z"
+        },
+        {
           "address": "0x004e25e0",
           "name": "?SetName@Cell@@UAEXPBD@Z"
         },
@@ -1789,6 +1793,14 @@
         {
           "address": "0x0056f730",
           "name": "?CheckPlayerDist@ProcessManager@@QAEXXZ"
+        },
+        {
+          "address": "0x00571170",
+          "name": "?Lock@ProcessManager@@QAEXPBD@Z"
+        },
+        {
+          "address": "0x00571180",
+          "name": "?Unlock@ProcessManager@@QAEXXZ"
         }
       ]
     },
@@ -2390,6 +2402,14 @@
         {
           "address": "0x004b8b60",
           "name": "?ResolveObject@NonDynamicData@@QAEPAVBaseObject@@PBD@Z"
+        },
+        {
+          "address": "0x004ba570",
+          "name": "?GetSkill@NonDynamicData@@QAEPAVSkill@@H@Z"
+        },
+        {
+          "address": "0x004ba590",
+          "name": "?GetMagicEffect@NonDynamicData@@QAEPAVMagicEffect@@H@Z"
         },
         {
           "address": "0x004ba5c0",
@@ -110964,6 +110984,34 @@
         {
           "address": "0x00726db0",
           "name": "_FUN_00726db0"
+        }
+      ]
+    },
+    {
+      "source": "src/game/critical_section.cpp",
+      "module": "library",
+      "functions": [
+        {
+          "address": "0x00693f10",
+          "name": "?Leave@CriticalSection@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/iterated_list.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0047e1e0",
+          "name": "??0IteratedList@@QAE@XZ"
+        },
+        {
+          "address": "0x0047e6f0",
+          "name": "?RemoveAll@IteratedList@@QAEXXZ"
+        },
+        {
+          "address": "0x0047e720",
+          "name": "?GetNext@IteratedList@@QAEPAUNode@1@XZ"
         }
       ]
     }
