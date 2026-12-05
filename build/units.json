@@ -111098,6 +111098,27 @@
           "name": "_inflate_blocks_free"
         }
       ]
+    },
+    {
+      "source": "src/zlib/infcodes.c",
+      "module": "zlib",
+      "flags": [
+        "/O1",
+        "/Ob2",
+        "/G6",
+        "/GX",
+        "/MD"
+      ],
+      "functions": [
+        {
+          "address": "0x006913c1",
+          "name": "_inflate_codes_new"
+        },
+        {
+          "address": "0x00691959",
+          "name": "_inflate_codes_free"
+        }
+      ]
     }
   ]
 }

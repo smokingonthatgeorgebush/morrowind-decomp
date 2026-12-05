@@ -4,6 +4,10 @@
  */
 
 #include "zutil.h"
+
+/* NOT MATCHING YET: _inflate_codes needs the VC6 Processor Pack C2;
+   the release/SP5 C2 emits different code. */
+
 #include "inftrees.h"
 #include "infblock.h"
 #include "infcodes.h"
