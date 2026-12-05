@@ -2892,6 +2892,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00478600",
+          "name": "??0InfixToPostfix@@QAE@XZ"
+        },
+        {
           "address": "0x004fd360",
           "name": "??0ScriptVariables@@QAE@XZ"
         },

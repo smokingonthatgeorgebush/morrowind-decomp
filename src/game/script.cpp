@@ -14,6 +14,12 @@
 #include <game/string_buffer.h>
 #include <game/world_controller.h>
 
+InfixToPostfix::InfixToPostfix() {
+    m_iUnknown444 = -1;
+    m_iUnknown648 = -1;
+    m_iError = 0;
+}
+
 // The interpreter's state, which a new script resets (not identified yet).
 extern int DAT_007cead0[10];
 extern int DAT_007ce944[10];
