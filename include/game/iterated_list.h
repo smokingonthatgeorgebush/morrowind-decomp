@@ -8,8 +8,8 @@
 class IteratedList {
 public:
     struct Node {
-        Node* m_pNext;   // +0x00
-        Node* m_pPrev;   // +0x04
+        Node* m_pPrev;   // +0x00
+        Node* m_pNext;   // +0x04
         void* m_pData;   // +0x08
     };
 
