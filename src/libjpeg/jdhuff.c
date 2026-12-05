@@ -111,6 +111,7 @@ start_pass_huff_decoder (j_decompress_ptr cinfo)
 
   /* Initialize bitread state variables */
   entropy->bitstate.bits_left = 0;
+  entropy->bitstate.get_buffer_64 = 0; /* Microsoft 64-bit MMX bit buffer */
   entropy->bitstate.get_buffer = 0; /* unnecessary, but keeps Purify quiet */
   entropy->bitstate.printed_eod = FALSE;
 

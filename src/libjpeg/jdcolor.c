@@ -11,6 +11,7 @@
 #define JPEG_INTERNALS
 #include "jinclude.h"
 #include "jpeglib.h"
+#include <mmintrin.h>
 
 
 /* Private subobject */
@@ -116,6 +117,9 @@ build_ycc_rgb_table (j_decompress_ptr cinfo)
  * offset required on that side.
  */
 
+EXTERN(void) MYCbCr2RGB(int columns, unsigned char *inY, unsigned char *inU,
+                        unsigned char *inV, unsigned char *outRGB);
+
 METHODDEF(void)
 ycc_rgb_convert (j_decompress_ptr cinfo,
 		 JSAMPIMAGE input_buf, JDIMENSION input_row,
@@ -127,7 +131,7 @@ ycc_rgb_convert (j_decompress_ptr cinfo,
   register JSAMPROW inptr0, inptr1, inptr2;
   register JDIMENSION col;
   JDIMENSION num_cols = cinfo->output_width;
-  /* copy these pointers into registers if possible */
+  JDIMENSION mmx_cols = num_cols & ~7;
   register JSAMPLE * range_limit = cinfo->sample_range_limit;
   register int * Crrtab = cconvert->Cr_r_tab;
   register int * Cbbtab = cconvert->Cb_b_tab;
@@ -135,23 +139,44 @@ ycc_rgb_convert (j_decompress_ptr cinfo,
   register INT32 * Cbgtab = cconvert->Cb_g_tab;
   SHIFT_TEMPS
 
-  while (--num_rows >= 0) {
-    inptr0 = input_buf[0][input_row];
-    inptr1 = input_buf[1][input_row];
-    inptr2 = input_buf[2][input_row];
-    input_row++;
-    outptr = *output_buf++;
-    for (col = 0; col < num_cols; col++) {
-      y  = GETJSAMPLE(inptr0[col]);
-      cb = GETJSAMPLE(inptr1[col]);
-      cr = GETJSAMPLE(inptr2[col]);
-      /* Range-limiting is essential due to noise introduced by DCT losses. */
-      outptr[RGB_RED] =   range_limit[y + Crrtab[cr]];
-      outptr[RGB_GREEN] = range_limit[y +
-			      ((int) RIGHT_SHIFT(Cbgtab[cb] + Crgtab[cr],
-						 SCALEBITS))];
-      outptr[RGB_BLUE] =  range_limit[y + Cbbtab[cb]];
-      outptr += RGB_PIXELSIZE;
+  if (vfMMXMachine) {
+    while (--num_rows >= 0) {
+      inptr0 = input_buf[0][input_row];
+      inptr1 = input_buf[1][input_row];
+      inptr2 = input_buf[2][input_row];
+      input_row++;
+      outptr = *output_buf++;
+      MYCbCr2RGB(mmx_cols, inptr0, inptr1, inptr2, outptr);
+      outptr += 3 * mmx_cols;
+      for (col = mmx_cols; col < num_cols; col++) {
+        y  = GETJSAMPLE(inptr0[col]);
+        cb = GETJSAMPLE(inptr1[col]);
+        cr = GETJSAMPLE(inptr2[col]);
+        outptr[RGB_RED] =   range_limit[y + Crrtab[cr]];
+        outptr[RGB_GREEN] = range_limit[y +
+                        ((int) RIGHT_SHIFT(Cbgtab[cb] + Crgtab[cr], SCALEBITS))];
+        outptr[RGB_BLUE] =  range_limit[y + Cbbtab[cb]];
+        outptr += RGB_PIXELSIZE;
+      }
+    }
+    _mm_empty();
+  } else {
+    while (--num_rows >= 0) {
+      inptr0 = input_buf[0][input_row];
+      inptr1 = input_buf[1][input_row];
+      inptr2 = input_buf[2][input_row];
+      input_row++;
+      outptr = *output_buf++;
+      for (col = 0; col < num_cols; col++) {
+        y  = GETJSAMPLE(inptr0[col]);
+        cb = GETJSAMPLE(inptr1[col]);
+        cr = GETJSAMPLE(inptr2[col]);
+        outptr[RGB_RED] =   range_limit[y + Crrtab[cr]];
+        outptr[RGB_GREEN] = range_limit[y +
+                        ((int) RIGHT_SHIFT(Cbgtab[cb] + Crgtab[cr], SCALEBITS))];
+        outptr[RGB_BLUE] =  range_limit[y + Cbbtab[cb]];
+        outptr += RGB_PIXELSIZE;
+      }
     }
   }
 }

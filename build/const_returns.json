@@ -3,12 +3,6 @@
  "generated_by": "tools/gen_const_returns.py",
  "entries": [
   {
-   "address": 6854318,
-   "size": 3,
-   "kind": "zero",
-   "value": 0
-  },
-  {
    "address": 6899808,
    "size": 5,
    "kind": "ax",
@@ -273,12 +267,6 @@
    "value": 1,
    "cc": "stdcall",
    "stack": 4
-  },
-  {
-   "address": 6867791,
-   "size": 1,
-   "kind": "void",
-   "value": 0
   },
   {
    "address": 6986816,
