@@ -173,7 +173,6 @@
     "??0NiRTTI@@QAE@PBDPBV0@@Z": "0x006f9850",
     "??1NiRTTI@@QAE@XZ": "0x006f9890",
     "?CreateObject@NiBSParticleNode@@SAPAVNiObject@@XZ": "0x006fabd0",
-    "?AddCollider@NiCollisionGroup@@QAEXPAVNiAVObject@@HH@Z": "0x006fd440",
     "?FUN_006fd610@NiCollisionGroup@@QAEXPAVNiAVObject@@@Z": "0x006fd610",
     "?RemoveAll@NiCollisionGroup@@QAEXXZ": "0x006fd680",
     "?CreateObject@NiParticleSystemController@@SAPAVNiObject@@XZ": "0x0070b170",

@@ -111028,6 +111028,16 @@
           "name": "?GetNext@IteratedList@@QAEPAUNode@1@XZ"
         }
       ]
+    },
+    {
+      "source": "src/ni/ni_collision_group.cpp",
+      "module": "netimmerse",
+      "functions": [
+        {
+          "address": "0x006fd440",
+          "name": "?AddCollider@NiCollisionGroup@@QAEXPAVNiAVObject@@HH@Z"
+        }
+      ]
     }
   ]
 }
