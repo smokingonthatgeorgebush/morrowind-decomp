@@ -111137,6 +111137,27 @@
           "name": "_inflate_flush"
         }
       ]
+    },
+    {
+      "source": "src/zlib/zutil.c",
+      "module": "zlib",
+      "flags": [
+        "/O1",
+        "/Ob2",
+        "/G6",
+        "/GX",
+        "/MT"
+      ],
+      "functions": [
+        {
+          "address": "0x0068f911",
+          "name": "_zcalloc"
+        },
+        {
+          "address": "0x0068f921",
+          "name": "_zcfree"
+        }
+      ]
     }
   ]
 }

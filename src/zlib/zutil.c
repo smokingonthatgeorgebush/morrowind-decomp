@@ -7,6 +7,10 @@
 
 #include "zutil.h"
 
+/* NOT MATCHING YET: _zlibVersion was link-eliminated; _zError needs
+   the VC6 Processor Pack C2 (the release/SP5 C2 emits different code). */
+
+
 struct internal_state      {int dummy;}; /* for buggy compilers */
 
 #ifndef STDC
