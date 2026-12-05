@@ -1,0 +1,1182 @@
+{
+ "version": 1,
+ "generated_by": "tools/gen_call_wrappers.py",
+ "entries": [
+  {
+   "address": 4286432,
+   "size": 12,
+   "kind": "store_call_ptr",
+   "pointer": 7627752,
+   "global": 8154620
+  },
+  {
+   "address": 6897344,
+   "size": 12,
+   "kind": "store_call_ptr",
+   "pointer": 7626864,
+   "global": 8246528
+  },
+  {
+   "address": 6945760,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6900704,
+   "global": 8246988
+  },
+  {
+   "address": 6945904,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6946576,
+   "global": 8246976
+  },
+  {
+   "address": 6945936,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6946848,
+   "global": 8246992
+  },
+  {
+   "address": 6945968,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6952416,
+   "global": 8246972
+  },
+  {
+   "address": 6946000,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6947248,
+   "global": 8246984
+  },
+  {
+   "address": 6946768,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6946576,
+   "global": 8247000
+  },
+  {
+   "address": 6946800,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6946848,
+   "global": 8247012
+  },
+  {
+   "address": 6946832,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6947248,
+   "global": 8247008
+  },
+  {
+   "address": 6947040,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6946848,
+   "global": 8247028
+  },
+  {
+   "address": 6947232,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6947248,
+   "global": 8247024
+  },
+  {
+   "address": 6951984,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6947248,
+   "global": 8247056
+  },
+  {
+   "address": 6955520,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6952416,
+   "global": 8247084
+  },
+  {
+   "address": 6955792,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6900704,
+   "global": 8247112
+  },
+  {
+   "address": 6955824,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6946576,
+   "global": 8247096
+  },
+  {
+   "address": 6955856,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7572528,
+   "global": 8247108
+  },
+  {
+   "address": 6956128,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6946848,
+   "global": 8247116
+  },
+  {
+   "address": 6956160,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6947248,
+   "global": 8247104
+  },
+  {
+   "address": 6956192,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6952416,
+   "global": 8247092
+  },
+  {
+   "address": 6956224,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6900704,
+   "global": 8247176
+  },
+  {
+   "address": 6956256,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6946576,
+   "global": 8247132
+  },
+  {
+   "address": 6956464,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6946848,
+   "global": 8247180
+  },
+  {
+   "address": 6956496,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6947248,
+   "global": 8247164
+  },
+  {
+   "address": 6956528,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6952416,
+   "global": 8247128
+  },
+  {
+   "address": 6956560,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7572528,
+   "global": 8247172
+  },
+  {
+   "address": 6956608,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 6956624,
+   "target": 7501196
+  },
+  {
+   "address": 6956688,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 6956704,
+   "target": 7501196
+  },
+  {
+   "address": 6957824,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 6957840,
+   "target": 7501196
+  },
+  {
+   "address": 6957920,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 6957936,
+   "target": 7501196
+  },
+  {
+   "address": 6971808,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6900704,
+   "global": 8247272
+  },
+  {
+   "address": 6971840,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6946576,
+   "global": 8247240
+  },
+  {
+   "address": 6971872,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6947248,
+   "global": 8247260
+  },
+  {
+   "address": 6971904,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6946848,
+   "global": 8247292
+  },
+  {
+   "address": 6971936,
+   "size": 11,
+   "kind": "store_call",
+   "target": 6952416,
+   "global": 8247232
+  },
+  {
+   "address": 6971968,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7572528,
+   "global": 8247264
+  },
+  {
+   "address": 7246048,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7246064,
+   "target": 7501196
+  },
+  {
+   "address": 7296896,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7296912,
+   "target": 7501196
+  },
+  {
+   "address": 7312048,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7312064,
+   "target": 7501196
+  },
+  {
+   "address": 7377008,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7377024,
+   "target": 7501196
+  },
+  {
+   "address": 7377504,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7377520,
+   "target": 7501196
+  },
+  {
+   "address": 7391536,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7390480,
+   "global": 8253328
+  },
+  {
+   "address": 7393024,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7391552,
+   "global": 8253340
+  },
+  {
+   "address": 7393808,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7393088,
+   "global": 8253356
+  },
+  {
+   "address": 7393872,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7393888,
+   "target": 7501196
+  },
+  {
+   "address": 7394496,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7393088,
+   "global": 8253412
+  },
+  {
+   "address": 7396864,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7390480,
+   "global": 8253408
+  },
+  {
+   "address": 7396896,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7426144,
+   "global": 8253380
+  },
+  {
+   "address": 7396928,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7446800,
+   "global": 8253424
+  },
+  {
+   "address": 7396960,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7422352,
+   "global": 8253432
+  },
+  {
+   "address": 7396992,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7472272,
+   "global": 8253376
+  },
+  {
+   "address": 7397024,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7391552,
+   "global": 8253416
+  },
+  {
+   "address": 7397056,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7420160,
+   "global": 8253368
+  },
+  {
+   "address": 7397088,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7469008,
+   "global": 8253428
+  },
+  {
+   "address": 7397120,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7445968,
+   "global": 8253400
+  },
+  {
+   "address": 7397152,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7419328,
+   "global": 8253392
+  },
+  {
+   "address": 7397184,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7474096,
+   "global": 8253404
+  },
+  {
+   "address": 7397216,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7445328,
+   "global": 8253364
+  },
+  {
+   "address": 7397344,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7397360,
+   "target": 7501196
+  },
+  {
+   "address": 7398192,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7393088,
+   "global": 8253468
+  },
+  {
+   "address": 7400000,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7390480,
+   "global": 8253464
+  },
+  {
+   "address": 7400032,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7426144,
+   "global": 8253448
+  },
+  {
+   "address": 7400160,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7391552,
+   "global": 8253472
+  },
+  {
+   "address": 7400336,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7400352,
+   "target": 7501196
+  },
+  {
+   "address": 7402560,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7402576,
+   "target": 7501196
+  },
+  {
+   "address": 7414688,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7390480,
+   "global": 8253548
+  },
+  {
+   "address": 7414720,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7391552,
+   "global": 8253560
+  },
+  {
+   "address": 7414752,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7393088,
+   "global": 8253556
+  },
+  {
+   "address": 7415040,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7426144,
+   "global": 8253520
+  },
+  {
+   "address": 7416080,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7416096,
+   "target": 7501196
+  },
+  {
+   "address": 7417856,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7393088,
+   "global": 8253584
+  },
+  {
+   "address": 7417968,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7417984,
+   "target": 7501196
+  },
+  {
+   "address": 7419216,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7393088,
+   "global": 8253624
+  },
+  {
+   "address": 7419984,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7393088,
+   "global": 8253640
+  },
+  {
+   "address": 7420144,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7419328,
+   "global": 8253632
+  },
+  {
+   "address": 7422304,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7391552,
+   "global": 8253656
+  },
+  {
+   "address": 7422336,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7420160,
+   "global": 8253648
+  },
+  {
+   "address": 7423360,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7390480,
+   "global": 8253668
+  },
+  {
+   "address": 7423392,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7422352,
+   "global": 8253672
+  },
+  {
+   "address": 7424192,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7423408,
+   "global": 8253680
+  },
+  {
+   "address": 7424272,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7424288,
+   "target": 7501196
+  },
+  {
+   "address": 7426032,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7423408,
+   "global": 8253688
+  },
+  {
+   "address": 7426800,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7393088,
+   "global": 8253724
+  },
+  {
+   "address": 7427600,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7390480,
+   "global": 8253720
+  },
+  {
+   "address": 7427632,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7426144,
+   "global": 8253712
+  },
+  {
+   "address": 7427760,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7427776,
+   "target": 7501196
+  },
+  {
+   "address": 7432000,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7432016,
+   "target": 7501196
+  },
+  {
+   "address": 7434624,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7393088,
+   "global": 8253792
+  },
+  {
+   "address": 7434656,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7445328,
+   "global": 8253760
+  },
+  {
+   "address": 7434688,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7419328,
+   "global": 8253776
+  },
+  {
+   "address": 7434720,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7474096,
+   "global": 8253788
+  },
+  {
+   "address": 7434848,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7434864,
+   "target": 7501196
+  },
+  {
+   "address": 7436480,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7393088,
+   "global": 8253820
+  },
+  {
+   "address": 7436704,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7436720,
+   "target": 7501196
+  },
+  {
+   "address": 7439872,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7439888,
+   "target": 7501196
+  },
+  {
+   "address": 7441616,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7391552,
+   "global": 8253904
+  },
+  {
+   "address": 7441776,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7441792,
+   "target": 7501196
+  },
+  {
+   "address": 7443792,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7391552,
+   "global": 8253936
+  },
+  {
+   "address": 7445152,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7423408,
+   "global": 8253952
+  },
+  {
+   "address": 7445184,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7443968,
+   "global": 8253960
+  },
+  {
+   "address": 7445792,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7393088,
+   "global": 8253976
+  },
+  {
+   "address": 7445952,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7445328,
+   "global": 8253968
+  },
+  {
+   "address": 7446736,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7391552,
+   "global": 8253992
+  },
+  {
+   "address": 7446768,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7445968,
+   "global": 8253988
+  },
+  {
+   "address": 7447440,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7390480,
+   "global": 8254004
+  },
+  {
+   "address": 7447472,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7446800,
+   "global": 8254008
+  },
+  {
+   "address": 7447552,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7447568,
+   "target": 7501196
+  },
+  {
+   "address": 7448016,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7448032,
+   "target": 7501196
+  },
+  {
+   "address": 7449872,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7391552,
+   "global": 8254068
+  },
+  {
+   "address": 7450096,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7450112,
+   "target": 7501196
+  },
+  {
+   "address": 7453024,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7453040,
+   "target": 7501196
+  },
+  {
+   "address": 7454864,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7423408,
+   "global": 8254156
+  },
+  {
+   "address": 7455184,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7455200,
+   "target": 7501196
+  },
+  {
+   "address": 7457168,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7457184,
+   "target": 7501196
+  },
+  {
+   "address": 7459680,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7459696,
+   "target": 7501196
+  },
+  {
+   "address": 7459952,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7391552,
+   "global": 8254344
+  },
+  {
+   "address": 7460032,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7393088,
+   "global": 8254340
+  },
+  {
+   "address": 7460208,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7460224,
+   "target": 7501196
+  },
+  {
+   "address": 7463952,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7463968,
+   "target": 7501196
+  },
+  {
+   "address": 7465344,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7393088,
+   "global": 8254440
+  },
+  {
+   "address": 7465616,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7465632,
+   "target": 7501196
+  },
+  {
+   "address": 7466384,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7466400,
+   "target": 7501196
+  },
+  {
+   "address": 7472224,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7391552,
+   "global": 8254536
+  },
+  {
+   "address": 7472256,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7469008,
+   "global": 8254540
+  },
+  {
+   "address": 7474016,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7390480,
+   "global": 8254556
+  },
+  {
+   "address": 7474048,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7472272,
+   "global": 8254548
+  },
+  {
+   "address": 7474880,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7393088,
+   "global": 8254572
+  },
+  {
+   "address": 7475360,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7474096,
+   "global": 8254568
+  },
+  {
+   "address": 7475424,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7475440,
+   "target": 7501196
+  },
+  {
+   "address": 7478720,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7393088,
+   "global": 8254584
+  },
+  {
+   "address": 7478848,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7478864,
+   "target": 7501196
+  },
+  {
+   "address": 7481616,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7393088,
+   "global": 8254624
+  },
+  {
+   "address": 7481824,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7481840,
+   "target": 7501196
+  },
+  {
+   "address": 7483456,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7483472,
+   "target": 7501196
+  },
+  {
+   "address": 7485248,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7393088,
+   "global": 8255332
+  },
+  {
+   "address": 7485280,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7390480,
+   "global": 8255328
+  },
+  {
+   "address": 7485312,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7426144,
+   "global": 8255068
+  },
+  {
+   "address": 7485344,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7446800,
+   "global": 8255464
+  },
+  {
+   "address": 7485376,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7422352,
+   "global": 8255840
+  },
+  {
+   "address": 7485408,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7472272,
+   "global": 8255064
+  },
+  {
+   "address": 7485440,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7391552,
+   "global": 8255336
+  },
+  {
+   "address": 7485600,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7420160,
+   "global": 8254700
+  },
+  {
+   "address": 7485632,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7469008,
+   "global": 8255712
+  },
+  {
+   "address": 7485664,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7445968,
+   "global": 8255080
+  },
+  {
+   "address": 7485696,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7419328,
+   "global": 8255072
+  },
+  {
+   "address": 7485728,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7474096,
+   "global": 8255084
+  },
+  {
+   "address": 7485760,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7445328,
+   "global": 8254696
+  },
+  {
+   "address": 7486080,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7486096,
+   "target": 7501196
+  },
+  {
+   "address": 7493792,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7493808,
+   "target": 7501196
+  },
+  {
+   "address": 7494640,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7393088,
+   "global": 8255936
+  },
+  {
+   "address": 7494800,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7494816,
+   "target": 7501196
+  },
+  {
+   "address": 7496256,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7393088,
+   "global": 8256016
+  },
+  {
+   "address": 7496352,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7391552,
+   "global": 8256020
+  },
+  {
+   "address": 7496384,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7445968,
+   "global": 8255992
+  },
+  {
+   "address": 7496416,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7420160,
+   "global": 8255952
+  },
+  {
+   "address": 7496448,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7469008,
+   "global": 8256040
+  },
+  {
+   "address": 7496480,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7390480,
+   "global": 8256004
+  },
+  {
+   "address": 7496512,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7446800,
+   "global": 8256028
+  },
+  {
+   "address": 7496544,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7422352,
+   "global": 8256044
+  },
+  {
+   "address": 7496576,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7472272,
+   "global": 8255964
+  },
+  {
+   "address": 7496608,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7426144,
+   "global": 8255968
+  },
+  {
+   "address": 7496640,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7445328,
+   "global": 8255948
+  },
+  {
+   "address": 7496672,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7419328,
+   "global": 8255980
+  },
+  {
+   "address": 7496704,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7474096,
+   "global": 8256000
+  },
+  {
+   "address": 7496736,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7423408,
+   "global": 8255976
+  },
+  {
+   "address": 7496768,
+   "size": 11,
+   "kind": "store_call",
+   "target": 7443968,
+   "global": 8256032
+  },
+  {
+   "address": 7497504,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7497520,
+   "target": 7501196
+  },
+  {
+   "address": 7499184,
+   "size": 12,
+   "kind": "push_call",
+   "arg": 7499200,
+   "target": 7501196
+  }
+ ]
+}

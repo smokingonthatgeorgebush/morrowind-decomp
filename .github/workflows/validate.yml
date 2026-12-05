@@ -23,5 +23,7 @@ jobs:
         run: python3 tools/gen_const_returns.py --check
       - name: Check generated leaf accessors are reproducible
         run: python3 tools/gen_leaf_accessors.py --check
+      - name: Check generated call wrappers are reproducible
+        run: python3 tools/gen_call_wrappers.py --check
       - name: Tool tests
         run: python3 -m unittest discover -s tests -v
