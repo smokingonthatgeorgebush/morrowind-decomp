@@ -17,18 +17,19 @@ Early days, but moving fast. The compiler and flags are confirmed, the tooling i
 | Target | `Morrowind.exe` 1.6.1820 (GOTY), x86, linked with Visual C++ 6.0 |
 | Functions found | 31,096 (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE) |
 | Code in scope | 3,210,244 bytes |
-| Source files found | 1,171 original `src/tu/` blocks; 1,315 units in the recipe |
-| Game code hand-written | **712 functions, 64,303 bytes (2.00%)** — includes the zlib functions below — actual hand-decompiled C++ in `src/`, up to the 5,492-byte `UI_GetPaletteColour` |
+| Source files found | 1,171 original `src/tu/` blocks; 1,339 units in the recipe |
+| Game code hand-written | **846 functions, 91,233 bytes (2.84%)** — includes the zlib and libjpeg functions below — actual hand-decompiled C++ in `src/`, up to the 5,492-byte `UI_GetPaletteColour` |
 | Generated C++ wrappers | **1,255 functions, 22,008 bytes (0.69%)** — template-generated getters/setters/constructors from the repository generators |
 | Asm-matched thunks/routines | **2,080 functions, 18,840 bytes (0.59%)** — exact naked-asm bodies for tiny wrappers and library/CRT thunks; byte-correct, but not high-level decompilation |
 | Static initialisers | **17,232 functions, 379,148 bytes (11.8%)** — the original compiler-generated `NI_REGISTER_LOADER` / RTTI / `<iostream>` boilerplate in `src/tu/` |
 | NetImmerse hand-written | **75 functions, 450 bytes (0.01%)** |
 | zlib 1.1.3 | **21/21 linked functions matched** (7,556 bytes) with VC7.1 `/O2 /Os /G5`; the other 74 source functions were link-eliminated (see [docs/zlib.md](docs/zlib.md)) |
-| Matched in total | **21,279 functions, 484,299 bytes (15.1%)** in 1,315 source files |
+| IJG libjpeg 6a | **134 linked functions matched** (26,930 bytes); Microsoft `jpglib6a` build, MMX IDCT notes in [docs/libjpeg.md](docs/libjpeg.md) |
+| Matched in total | **21,413 functions, 511,229 bytes (15.9%)** in 1,339 source files |
 
 The total is intentionally broken out: “hand-written” means reconstructed C++ logic; generated wrappers and asm-matched bodies are kept separate so they do not inflate the game-code number.
 
-### Why the number went down from 24% to 15.1%
+### Why the number went down from 24% to 15.9%
 
 An earlier bulk pass reached roughly 24% by generating 6,000 naked-assembly bodies and counting them as matches. They assembled to the right bytes, but they were not decompiled C++ and could not be reviewed as code, so that batch was removed. Only the hand-written C++ row is reconstructed game logic; generated wrappers, exact asm thunks and the original compiler initialisers are reported separately so the headline number is not inflated. The removed commits and the old `verified-*` tags are still in the history and still verify the commits they were built from.
 

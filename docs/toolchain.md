@@ -57,7 +57,7 @@ Some library code (79 source files around `0x00694000`-`0x006a2000` so far) was 
 
 Library code is built differently. zlib 1.1.3 lives around
 `0x00679000`-`0x00694000` without 16-byte alignment. Its objects were
-compiled with **Visual C++ .NET 2003 (VC7.1, compiler 13.10.3077)** and
+compiled with **Visual C++ .NET 2003 (VC7.1, compiler 13.10.3077)**; a few objects were also checked with VC7.0, and `jcomapi.c` uses VC6. The bulk of the decoder objects use VC7.1 and
 linked into the final VC6 executable. VC6 release, VC6 SP5, the VC6
 Processor Pack, Watcom 10/11 and Borland C++ 5.5 were tried and all fail,
 most visibly on the 901-byte `huft_build`, which uses a calling convention

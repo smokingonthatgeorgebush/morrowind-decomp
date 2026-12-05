@@ -4,6 +4,8 @@ Environment:
   MW_MSVC_ROOT        folder holding the VC6 toolchain: either the "VC98"
                       folder itself or the Visual Studio folder that contains
                       VC98/ and Common/MSDev98/ (it must contain Bin/CL.EXE).
+  MW_MSVC_ROOT_VC70   folder holding the Visual C++ .NET 2002 (VC7.0)
+                      toolchain (it must contain bin/CL.EXE).
   MW_MSVC_ROOT_VC71   folder holding the Visual C++ .NET 2003 (VC7.1)
                       toolchain (it must contain bin/CL.EXE). Needed for the
                       zlib units, which were built with VC7.1.
@@ -29,10 +31,12 @@ class ToolchainMissing(Exception):
 # so every existing recipe keeps working unchanged.
 COMPILER_ENV = {
     "vc6": "MW_MSVC_ROOT",
+    "vc70": "MW_MSVC_ROOT_VC70",
     "vc71": "MW_MSVC_ROOT_VC71",
 }
 COMPILER_LABEL = {
     "vc6": "Visual C++ 6.0",
+    "vc70": "Visual C++ .NET 2002 (VC7.0)",
     "vc71": "Visual C++ .NET 2003 (VC7.1)",
 }
 

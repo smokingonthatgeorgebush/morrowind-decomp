@@ -111248,6 +111248,916 @@
           "name": "_zcfree"
         }
       ]
+    },
+    {
+      "source": "src/libjpeg/jcomapi.c",
+      "module": "libjpeg",
+      "functions": [
+        {
+          "address": "0x0067ebd3",
+          "name": "_jpeg_abort"
+        },
+        {
+          "address": "0x0067ebf5",
+          "name": "_jpeg_destroy"
+        },
+        {
+          "address": "0x0067ec10",
+          "name": "_jpeg_alloc_quant_table"
+        },
+        {
+          "address": "0x0067ec2c",
+          "name": "_jpeg_alloc_huff_table"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G6",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc6"
+    },
+    {
+      "source": "src/libjpeg/jdapimin.c",
+      "module": "libjpeg",
+      "functions": [
+        {
+          "address": "0x006772a2",
+          "name": "_jpeg_CreateDecompress"
+        },
+        {
+          "address": "0x006774da",
+          "name": "_jpeg_consume_input"
+        },
+        {
+          "address": "0x00677574",
+          "name": "_jpeg_finish_decompress"
+        },
+        {
+          "address": "0x0067761b",
+          "name": "_jpeg_read_header"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc71",
+      "data": {
+        "_default_decompress_parms": "0x00677367"
+      }
+    },
+    {
+      "source": "src/libjpeg/jdapistd.c",
+      "module": "libjpeg",
+      "functions": [
+        {
+          "address": "0x0067767e",
+          "name": "_output_pass_setup"
+        },
+        {
+          "address": "0x00677727",
+          "name": "_jpeg_read_scanlines"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc71"
+    },
+    {
+      "source": "src/libjpeg/jdcoefct.c",
+      "module": "libjpeg",
+      "functions": [
+        {
+          "address": "0x00689cc2",
+          "name": "_start_iMCU_row"
+        },
+        {
+          "address": "0x00689d01",
+          "name": "_start_input_pass"
+        },
+        {
+          "address": "0x00689d11",
+          "name": "_decompress_onepass"
+        },
+        {
+          "address": "0x00689eee",
+          "name": "_consume_data"
+        },
+        {
+          "address": "0x0068a08d",
+          "name": "_decompress_data"
+        },
+        {
+          "address": "0x0068a1f3",
+          "name": "_smoothing_ok"
+        },
+        {
+          "address": "0x0068a7f3",
+          "name": "_start_output_pass"
+        },
+        {
+          "address": "0x0068a82e",
+          "name": "_jinit_d_coef_controller"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc71",
+      "data": {
+        "_start_iMCU_row": "0x00689cc2",
+        "_smoothing_ok": "0x0068a1f3",
+        "_decompress_smooth_data": "0x0068a2d6",
+        "_dummy_consume_data": "0x00689eeb",
+        "_decompress_onepass": "0x00689d11",
+        "_start_input_pass": "0x00689d01"
+      }
+    },
+    {
+      "source": "src/libjpeg/jdcolor.c",
+      "module": "libjpeg",
+      "functions": [
+        {
+          "address": "0x0068c8df",
+          "name": "_build_ycc_rgb_table"
+        },
+        {
+          "address": "0x0068c98f",
+          "name": "_null_convert"
+        },
+        {
+          "address": "0x0068c9fa",
+          "name": "_grayscale_convert"
+        },
+        {
+          "address": "0x0068ca1d",
+          "name": "_ycck_cmyk_convert"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc71"
+    },
+    {
+      "source": "src/libjpeg/jdhuff.c",
+      "module": "libjpeg",
+      "functions": [
+        {
+          "address": "0x0068aad0",
+          "name": "_jpeg_fill_bit_buffer"
+        },
+        {
+          "address": "0x0068abba",
+          "name": "_jpeg_huff_decode"
+        },
+        {
+          "address": "0x0068aca4",
+          "name": "_process_restart"
+        },
+        {
+          "address": "0x0068ad02",
+          "name": "_decode_mcu"
+        },
+        {
+          "address": "0x0068b1fe",
+          "name": "_jinit_huff_decoder"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc71",
+      "data": {
+        "_start_pass_huff_decoder": "0x0068b0cf"
+      }
+    },
+    {
+      "source": "src/libjpeg/jdinput.c",
+      "module": "libjpeg",
+      "functions": [
+        {
+          "address": "0x0067de4c",
+          "name": "_per_scan_setup"
+        },
+        {
+          "address": "0x0067dfc2",
+          "name": "_latch_quant_tables"
+        },
+        {
+          "address": "0x0067e054",
+          "name": "_start_input_pass"
+        },
+        {
+          "address": "0x0067e08e",
+          "name": "_consume_markers"
+        },
+        {
+          "address": "0x0067e158",
+          "name": "_finish_input_pass"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc71",
+      "data": {
+        "_start_input_pass": "0x0067e054",
+        "_initial_setup": "0x0067dc91"
+      }
+    },
+    {
+      "source": "src/libjpeg/jdmainct.c",
+      "module": "libjpeg",
+      "functions": [
+        {
+          "address": "0x006896b1",
+          "name": "_alloc_funny_pointers"
+        },
+        {
+          "address": "0x00689759",
+          "name": "_make_funny_pointers"
+        },
+        {
+          "address": "0x0068988a",
+          "name": "_set_wraparound_pointers"
+        },
+        {
+          "address": "0x0068995e",
+          "name": "_set_bottom_pointers"
+        },
+        {
+          "address": "0x00689b64",
+          "name": "_process_data_crank_post"
+        },
+        {
+          "address": "0x00689b87",
+          "name": "_start_pass_main"
+        },
+        {
+          "address": "0x00689bef",
+          "name": "_jinit_d_main_controller"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc71",
+      "data": {
+        "_start_pass_main": "0x00689b87",
+        "_process_data_context_main": "0x00689a5c",
+        "_process_data_simple_main": "0x006899f4"
+      }
+    },
+    {
+      "source": "src/libjpeg/jdmarker.c",
+      "module": "libjpeg",
+      "functions": [
+        {
+          "address": "0x0067786c",
+          "name": "_get_soi"
+        },
+        {
+          "address": "0x006778fa",
+          "name": "_get_sof"
+        },
+        {
+          "address": "0x00677bf5",
+          "name": "_get_sos"
+        },
+        {
+          "address": "0x00677ea7",
+          "name": "_get_app0"
+        },
+        {
+          "address": "0x006780e3",
+          "name": "_get_app14"
+        },
+        {
+          "address": "0x0067825d",
+          "name": "_get_dac"
+        },
+        {
+          "address": "0x00678648",
+          "name": "_get_dqt"
+        },
+        {
+          "address": "0x00678871",
+          "name": "_get_dri"
+        },
+        {
+          "address": "0x00678948",
+          "name": "_skip_variable"
+        },
+        {
+          "address": "0x006789e4",
+          "name": "_next_marker"
+        },
+        {
+          "address": "0x00678abb",
+          "name": "_first_marker"
+        },
+        {
+          "address": "0x00678b52",
+          "name": "_read_markers"
+        },
+        {
+          "address": "0x00678d3f",
+          "name": "_read_restart_marker"
+        },
+        {
+          "address": "0x00678dbd",
+          "name": "_jpeg_resync_to_restart"
+        },
+        {
+          "address": "0x00678eac",
+          "name": "_reset_marker_reader"
+        },
+        {
+          "address": "0x00678ed6",
+          "name": "_jinit_marker_reader"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc71",
+      "data": {
+        "_get_dht": "0x006783b4"
+      }
+    },
+    {
+      "source": "src/libjpeg/jdmaster.c",
+      "module": "libjpeg",
+      "functions": [
+        {
+          "address": "0x0067ec48",
+          "name": "_use_merged_upsample"
+        },
+        {
+          "address": "0x0067ecb9",
+          "name": "_jpeg_calc_output_dimensions"
+        },
+        {
+          "address": "0x0067eea8",
+          "name": "_prepare_range_limit_table"
+        },
+        {
+          "address": "0x0067ef17",
+          "name": "_master_selection"
+        },
+        {
+          "address": "0x0067f0c4",
+          "name": "_prepare_for_output_pass"
+        },
+        {
+          "address": "0x0067f1f1",
+          "name": "_finish_output_pass"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc71"
+    },
+    {
+      "source": "src/libjpeg/jdmerge.c",
+      "module": "libjpeg",
+      "functions": [
+        {
+          "address": "0x0068d136",
+          "name": "_merged_1v_upsample"
+        },
+        {
+          "address": "0x0068d167",
+          "name": "_h2v1_merged_upsample"
+        },
+        {
+          "address": "0x0068d2bd",
+          "name": "_h2v2_merged_upsample"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc71"
+    },
+    {
+      "source": "src/libjpeg/jdphuff.c",
+      "module": "libjpeg",
+      "functions": [
+        {
+          "address": "0x0068b238",
+          "name": "_process_restart"
+        },
+        {
+          "address": "0x0068b293",
+          "name": "_decode_mcu_DC_first"
+        },
+        {
+          "address": "0x0068b490",
+          "name": "_decode_mcu_AC_first"
+        },
+        {
+          "address": "0x0068b6b9",
+          "name": "_decode_mcu_DC_refine"
+        },
+        {
+          "address": "0x0068b79b",
+          "name": "_decode_mcu_AC_refine"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc71"
+    },
+    {
+      "source": "src/libjpeg/jdpostct.c",
+      "module": "libjpeg",
+      "functions": [
+        {
+          "address": "0x0068c038",
+          "name": "_post_process_1pass"
+        },
+        {
+          "address": "0x0068c09d",
+          "name": "_post_process_prepass"
+        },
+        {
+          "address": "0x0068c12d",
+          "name": "_post_process_2pass"
+        },
+        {
+          "address": "0x0068c1b9",
+          "name": "_start_pass_dpost"
+        },
+        {
+          "address": "0x0068c25f",
+          "name": "_jinit_d_post_controller"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc71"
+    },
+    {
+      "source": "src/libjpeg/jdsample.c",
+      "module": "libjpeg",
+      "functions": [
+        {
+          "address": "0x0068c2e2",
+          "name": "_start_pass_upsample"
+        },
+        {
+          "address": "0x0068c2fc",
+          "name": "_sep_upsample"
+        },
+        {
+          "address": "0x0068c3c2",
+          "name": "_fullsize_upsample"
+        },
+        {
+          "address": "0x0068c3cd",
+          "name": "_noop_upsample"
+        },
+        {
+          "address": "0x0068c3d5",
+          "name": "_int_upsample"
+        },
+        {
+          "address": "0x0068c4b2",
+          "name": "_h2v1_upsample"
+        },
+        {
+          "address": "0x0068c509",
+          "name": "_h2v2_upsample"
+        },
+        {
+          "address": "0x0068c573",
+          "name": "_h2v1_fancy_upsample"
+        },
+        {
+          "address": "0x0068c617",
+          "name": "_h2v2_fancy_upsample"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc71"
+    },
+    {
+      "source": "src/libjpeg/jidctfst.c",
+      "module": "libjpeg",
+      "functions": [
+        {
+          "address": "0x00690f94",
+          "name": "_jpeg_idct_ifast"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc71"
+    },
+    {
+      "source": "src/libjpeg/jidctint.c",
+      "module": "libjpeg",
+      "functions": [
+        {
+          "address": "0x00690f48",
+          "name": "_jpeg_idct_islow"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc71"
+    },
+    {
+      "source": "src/libjpeg/jidctred.c",
+      "module": "libjpeg",
+      "functions": [
+        {
+          "address": "0x00690a38",
+          "name": "_jpeg_idct_4x4"
+        },
+        {
+          "address": "0x00690d4d",
+          "name": "_jpeg_idct_2x2"
+        },
+        {
+          "address": "0x00690f0b",
+          "name": "_jpeg_idct_1x1"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc71"
+    },
+    {
+      "source": "src/libjpeg/jmemmgr.c",
+      "module": "libjpeg",
+      "functions": [
+        {
+          "address": "0x0067e1aa",
+          "name": "_out_of_memory"
+        },
+        {
+          "address": "0x0067e1bf",
+          "name": "_alloc_small"
+        },
+        {
+          "address": "0x0067e2bb",
+          "name": "_alloc_large"
+        },
+        {
+          "address": "0x0067e349",
+          "name": "_alloc_sarray"
+        },
+        {
+          "address": "0x0067e3db",
+          "name": "_alloc_barray"
+        },
+        {
+          "address": "0x0067e6ba",
+          "name": "_do_sarray_io"
+        },
+        {
+          "address": "0x0067e742",
+          "name": "_do_barray_io"
+        },
+        {
+          "address": "0x0067eaef",
+          "name": "_self_destruct"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc71",
+      "data": {
+        "_free_pool": "0x0067ea0e"
+      }
+    },
+    {
+      "source": "src/libjpeg/jmemnobs.c",
+      "module": "libjpeg",
+      "functions": [
+        {
+          "address": "0x0068968a",
+          "name": "_jpeg_get_small"
+        },
+        {
+          "address": "0x00689695",
+          "name": "_jpeg_mem_available"
+        },
+        {
+          "address": "0x0068969a",
+          "name": "_jpeg_open_backing_store"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc71"
+    },
+    {
+      "source": "src/libjpeg/jquant1.c",
+      "module": "libjpeg",
+      "functions": [
+        {
+          "address": "0x0068e5f6",
+          "name": "_create_colormap"
+        },
+        {
+          "address": "0x0068e84e",
+          "name": "_create_odither_tables"
+        },
+        {
+          "address": "0x0068e913",
+          "name": "_color_quantize"
+        },
+        {
+          "address": "0x0068e99b",
+          "name": "_color_quantize3"
+        },
+        {
+          "address": "0x0068ea28",
+          "name": "_quantize_ord_dither"
+        },
+        {
+          "address": "0x0068eb13",
+          "name": "_quantize3_ord_dither"
+        },
+        {
+          "address": "0x0068ed96",
+          "name": "_alloc_fs_workspace"
+        },
+        {
+          "address": "0x0068ee96",
+          "name": "_new_color_map_1_quant"
+        },
+        {
+          "address": "0x0068eeaa",
+          "name": "_jinit_1pass_quantizer"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc71",
+      "data": {
+        "_select_ncolors": "0x0068e52b",
+        "_start_pass_1_quant": "0x0068edcc",
+        "_finish_pass_1_quant": "0x0068cb4f",
+        "_create_colorindex": "0x0068e723"
+      }
+    },
+    {
+      "source": "src/libjpeg/jquant2.c",
+      "module": "libjpeg",
+      "functions": [
+        {
+          "address": "0x0068d518",
+          "name": "_prescan_quantize"
+        },
+        {
+          "address": "0x0068d584",
+          "name": "_update_box"
+        },
+        {
+          "address": "0x0068d8bc",
+          "name": "_median_cut"
+        },
+        {
+          "address": "0x0068da0f",
+          "name": "_compute_color"
+        },
+        {
+          "address": "0x0068db47",
+          "name": "_select_colors"
+        },
+        {
+          "address": "0x0068dbd4",
+          "name": "_find_nearby_colors"
+        },
+        {
+          "address": "0x0068dd54",
+          "name": "_find_best_colors"
+        },
+        {
+          "address": "0x0068de6e",
+          "name": "_fill_inverse_cmap"
+        },
+        {
+          "address": "0x0068df3e",
+          "name": "_pass2_no_dither"
+        },
+        {
+          "address": "0x0068e255",
+          "name": "_init_error_limit"
+        },
+        {
+          "address": "0x0068e2e5",
+          "name": "_finish_pass1"
+        },
+        {
+          "address": "0x0068e409",
+          "name": "_new_color_map_2_quant"
+        },
+        {
+          "address": "0x0068e418",
+          "name": "_jinit_2pass_quantizer"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc71",
+      "data": {
+        "_start_pass_2_quant": "0x0068e307"
+      }
+    },
+    {
+      "source": "src/libjpeg/jutils.c",
+      "module": "libjpeg",
+      "functions": [
+        {
+          "address": "0x0067dbb3",
+          "name": "_jdiv_round_up"
+        },
+        {
+          "address": "0x0067dbc3",
+          "name": "_jround_up"
+        },
+        {
+          "address": "0x0067dbdb",
+          "name": "_jcopy_sample_rows"
+        },
+        {
+          "address": "0x0067dc22",
+          "name": "_jcopy_block_row"
+        },
+        {
+          "address": "0x0067dc44",
+          "name": "_jzero_far"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc71"
+    },
+    {
+      "source": "src/libjpeg/jddctmgr.c",
+      "module": "libjpeg",
+      "compiler": "vc71",
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "functions": [
+        {
+          "address": "0x0068be0d",
+          "name": "_start_pass"
+        },
+        {
+          "address": "0x0068bfc4",
+          "name": "_jinit_inverse_dct"
+        }
+      ]
+    },
+    {
+      "source": "src/libjpeg/jerror.c",
+      "module": "libjpeg",
+      "compiler": "vc71",
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MT"
+      ],
+      "functions": [
+        {
+          "address": "0x00678f53",
+          "name": "_error_exit"
+        },
+        {
+          "address": "0x00678f6e",
+          "name": "_output_message"
+        },
+        {
+          "address": "0x00678f8b",
+          "name": "_emit_message"
+        },
+        {
+          "address": "0x00678fbc",
+          "name": "_format_message"
+        },
+        {
+          "address": "0x00679053",
+          "name": "_reset_error_mgr"
+        },
+        {
+          "address": "0x00679064",
+          "name": "_jpeg_std_error"
+        }
+      ]
     }
   ]
 }

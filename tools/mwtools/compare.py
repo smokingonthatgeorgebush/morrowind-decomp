@@ -78,9 +78,18 @@ def _literal_matches(img: PEImage, obj: CoffObject, sym, addend: int, target: in
     sec = obj.section(sym.section)
     start, end = obj.symbol_extent(sym)
     lo = start + addend
-    if not (start <= lo < end):
+    # Local const arrays are often coalesced: the compiler may address a
+    # neighbouring array as "symbol + size".  Allow the addend to land just
+    # past this symbol's extent, but still inside the same section; the bytes
+    # are compared against the object data below.
+    if not (start <= lo <= len(sec.data)):
         return False, "addend points outside the literal"
-    hi = min(end, lo + MAX_LITERAL)
+    hi = min(len(sec.data), lo + MAX_LITERAL)
+    if hi <= lo:
+        if lo == len(sec.data):
+            # one-past-the-end pointer, e.g. a loop bound over a const array
+            return True, "pointer is the end of the literal"
+        return False, "addend points outside the literal"
     want = sec.data[lo:hi]
     try:
         have = img.read(target, len(want))
