@@ -110110,6 +110110,184 @@
           "name": "_FUN_00737000"
         }
       ]
+    },
+    {
+      "source": "src/generated/leaf_accessors.cpp",
+      "module": "library",
+      "functions": [
+        {
+          "address": "0x004678f0",
+          "name": "_FUN_004678f0"
+        },
+        {
+          "address": "0x0050fb20",
+          "name": "@FUN_0050fb20@4"
+        },
+        {
+          "address": "0x005567c0",
+          "name": "_FUN_005567c0"
+        },
+        {
+          "address": "0x00561620",
+          "name": "@FUN_00561620@4"
+        },
+        {
+          "address": "0x00561640",
+          "name": "@FUN_00561640@4"
+        },
+        {
+          "address": "0x005f2160",
+          "name": "_FUN_005f2160"
+        },
+        {
+          "address": "0x00694100",
+          "name": "@FUN_00694100@4"
+        },
+        {
+          "address": "0x006949d0",
+          "name": "@FUN_006949d0@4"
+        },
+        {
+          "address": "0x006a2220",
+          "name": "@FUN_006a2220@4"
+        },
+        {
+          "address": "0x006a2360",
+          "name": "@FUN_006a2360@4"
+        },
+        {
+          "address": "0x006a9d70",
+          "name": "@FUN_006a9d70@4"
+        },
+        {
+          "address": "0x006b6880",
+          "name": "@FUN_006b6880@4"
+        },
+        {
+          "address": "0x006b6890",
+          "name": "@FUN_006b6890@4"
+        },
+        {
+          "address": "0x006b6e00",
+          "name": "@FUN_006b6e00@4"
+        },
+        {
+          "address": "0x006b6e10",
+          "name": "@FUN_006b6e10@4"
+        },
+        {
+          "address": "0x006b6e20",
+          "name": "@FUN_006b6e20@4"
+        },
+        {
+          "address": "0x006b6e30",
+          "name": "@FUN_006b6e30@4"
+        },
+        {
+          "address": "0x006b6e40",
+          "name": "@FUN_006b6e40@4"
+        },
+        {
+          "address": "0x006bff20",
+          "name": "@FUN_006bff20@4"
+        },
+        {
+          "address": "0x006c05b0",
+          "name": "@FUN_006c05b0@4"
+        },
+        {
+          "address": "0x006c09a0",
+          "name": "@FUN_006c09a0@4"
+        },
+        {
+          "address": "0x006c0bb0",
+          "name": "@FUN_006c0bb0@4"
+        },
+        {
+          "address": "0x006c1630",
+          "name": "@FUN_006c1630@4"
+        },
+        {
+          "address": "0x006cfe50",
+          "name": "@FUN_006cfe50@4"
+        },
+        {
+          "address": "0x006d2680",
+          "name": "@FUN_006d2680@4"
+        },
+        {
+          "address": "0x006d26a0",
+          "name": "@FUN_006d26a0@4"
+        },
+        {
+          "address": "0x006dc640",
+          "name": "@FUN_006dc640@4"
+        },
+        {
+          "address": "0x006dc7f0",
+          "name": "@FUN_006dc7f0@4"
+        },
+        {
+          "address": "0x006e4740",
+          "name": "@FUN_006e4740@4"
+        },
+        {
+          "address": "0x006e5a20",
+          "name": "@FUN_006e5a20@4"
+        },
+        {
+          "address": "0x006e5a30",
+          "name": "@FUN_006e5a30@4"
+        },
+        {
+          "address": "0x006ea440",
+          "name": "@FUN_006ea440@4"
+        },
+        {
+          "address": "0x006f5670",
+          "name": "_FUN_006f5670"
+        },
+        {
+          "address": "0x006f57a0",
+          "name": "_FUN_006f57a0"
+        },
+        {
+          "address": "0x006f9190",
+          "name": "@FUN_006f9190@4"
+        },
+        {
+          "address": "0x006fe4e0",
+          "name": "_FUN_006fe4e0"
+        },
+        {
+          "address": "0x006fe4f0",
+          "name": "@FUN_006fe4f0@4"
+        },
+        {
+          "address": "0x006fe500",
+          "name": "_FUN_006fe500"
+        },
+        {
+          "address": "0x006fe510",
+          "name": "_FUN_006fe510"
+        },
+        {
+          "address": "0x00706120",
+          "name": "@FUN_00706120@4"
+        },
+        {
+          "address": "0x00707c00",
+          "name": "@FUN_00707c00@4"
+        },
+        {
+          "address": "0x0070cf30",
+          "name": "_FUN_0070cf30"
+        },
+        {
+          "address": "0x00719e70",
+          "name": "_FUN_00719e70"
+        }
+      ]
     }
   ]
 }

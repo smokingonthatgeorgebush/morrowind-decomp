@@ -1,0 +1,274 @@
+{
+ "version": 1,
+ "generated_by": "tools/gen_leaf_accessors.py",
+ "entries": [
+  {
+   "address": 4618480,
+   "size": 6,
+   "kind": "get_global_dword",
+   "value": 8160288
+  },
+  {
+   "address": 5307168,
+   "size": 8,
+   "kind": "or_dword",
+   "offset": 668,
+   "value": 1
+  },
+  {
+   "address": 5597120,
+   "size": 7,
+   "kind": "get_global_float",
+   "value": 7627880
+  },
+  {
+   "address": 5641760,
+   "size": 5,
+   "kind": "or_dword",
+   "offset": 16,
+   "value": 16
+  },
+  {
+   "address": 5641792,
+   "size": 5,
+   "kind": "or_dword",
+   "offset": 16,
+   "value": 32
+  },
+  {
+   "address": 6234464,
+   "size": 6,
+   "kind": "get_global_dword",
+   "value": 8095936
+  },
+  {
+   "address": 6897920,
+   "size": 4,
+   "kind": "get_byte",
+   "offset": 28
+  },
+  {
+   "address": 6900176,
+   "size": 7,
+   "kind": "set_dword",
+   "offset": 0,
+   "value": 7664136
+  },
+  {
+   "address": 6955552,
+   "size": 4,
+   "kind": "get_dword",
+   "offset": 28
+  },
+  {
+   "address": 6955872,
+   "size": 7,
+   "kind": "set_dword",
+   "offset": 0,
+   "value": 7664220
+  },
+  {
+   "address": 6987120,
+   "size": 7,
+   "kind": "get_dword",
+   "offset": 648
+  },
+  {
+   "address": 7039104,
+   "size": 4,
+   "kind": "get_dword",
+   "offset": 28
+  },
+  {
+   "address": 7039120,
+   "size": 4,
+   "kind": "get_dword",
+   "offset": 32
+  },
+  {
+   "address": 7040512,
+   "size": 4,
+   "kind": "get_dword",
+   "offset": 68
+  },
+  {
+   "address": 7040528,
+   "size": 4,
+   "kind": "get_dword",
+   "offset": 72
+  },
+  {
+   "address": 7040544,
+   "size": 4,
+   "kind": "get_dword",
+   "offset": 76
+  },
+  {
+   "address": 7040560,
+   "size": 4,
+   "kind": "get_addr",
+   "offset": 20
+  },
+  {
+   "address": 7040576,
+   "size": 4,
+   "kind": "get_dword",
+   "offset": 60
+  },
+  {
+   "address": 7077664,
+   "size": 4,
+   "kind": "get_dword",
+   "offset": 96
+  },
+  {
+   "address": 7079344,
+   "size": 4,
+   "kind": "get_dword",
+   "offset": 120
+  },
+  {
+   "address": 7080352,
+   "size": 4,
+   "kind": "get_dword",
+   "offset": 124
+  },
+  {
+   "address": 7080880,
+   "size": 7,
+   "kind": "get_dword",
+   "offset": 128
+  },
+  {
+   "address": 7083568,
+   "size": 4,
+   "kind": "get_dword",
+   "offset": 104
+  },
+  {
+   "address": 7142992,
+   "size": 7,
+   "kind": "set_dword",
+   "offset": 0,
+   "value": 7664492
+  },
+  {
+   "address": 7153280,
+   "size": 5,
+   "kind": "get_word",
+   "offset": 8
+  },
+  {
+   "address": 7153312,
+   "size": 5,
+   "kind": "get_word",
+   "offset": 52
+  },
+  {
+   "address": 7194176,
+   "size": 4,
+   "kind": "get_dword",
+   "offset": 48
+  },
+  {
+   "address": 7194608,
+   "size": 7,
+   "kind": "set_dword",
+   "offset": 0,
+   "value": 7649000
+  },
+  {
+   "address": 7227200,
+   "size": 4,
+   "kind": "get_dword",
+   "offset": 60
+  },
+  {
+   "address": 7232032,
+   "size": 5,
+   "kind": "get_word",
+   "offset": 72
+  },
+  {
+   "address": 7232048,
+   "size": 5,
+   "kind": "get_word",
+   "offset": 74
+  },
+  {
+   "address": 7251008,
+   "size": 4,
+   "kind": "get_dword",
+   "offset": 16
+  },
+  {
+   "address": 7296624,
+   "size": 7,
+   "kind": "get_global_float",
+   "value": 7651292
+  },
+  {
+   "address": 7296928,
+   "size": 6,
+   "kind": "get_global_dword",
+   "value": 8252352
+  },
+  {
+   "address": 7311760,
+   "size": 8,
+   "kind": "set_dword",
+   "offset": 8,
+   "value": 0
+  },
+  {
+   "address": 7333088,
+   "size": 6,
+   "kind": "get_global_dword",
+   "value": 8249728
+  },
+  {
+   "address": 7333104,
+   "size": 4,
+   "kind": "get_dword",
+   "offset": 52
+  },
+  {
+   "address": 7333120,
+   "size": 6,
+   "kind": "get_global_dword",
+   "value": 8250196
+  },
+  {
+   "address": 7333136,
+   "size": 6,
+   "kind": "get_global_dword",
+   "value": 8250328
+  },
+  {
+   "address": 7364896,
+   "size": 7,
+   "kind": "set_dword",
+   "offset": 0,
+   "value": 7672560
+  },
+  {
+   "address": 7371776,
+   "size": 7,
+   "kind": "set_dword",
+   "offset": 0,
+   "value": 7672560
+  },
+  {
+   "address": 7393072,
+   "size": 7,
+   "kind": "get_global_float",
+   "value": 7651312
+  },
+  {
+   "address": 7446128,
+   "size": 7,
+   "kind": "get_global_float",
+   "value": 7651312
+  }
+ ]
+}

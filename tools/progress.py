@@ -41,6 +41,7 @@ GENERATED_SOURCES = {
     "src/game/ui_global_inits.cpp",
     "src/game/ni_register_loaders_00401340.cpp",
     "src/generated/const_returns.cpp",
+    "src/generated/leaf_accessors.cpp",
 }
 # Exact naked-asm bodies/thunks generated from the target instruction stream.
 ASM_SOURCES = {
