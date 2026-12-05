@@ -2088,6 +2088,8 @@
     "?Forward@C0058e9e0@@QAEXH@Z": "0x0058e9e0",
     "?Forward@C00488810@@QAEPAXH@Z": "0x00488810",
     "??1NiStream@@UAE@XZ": "0x006c2dd0",
-    "_inflateInit2_": "0x0067f2bf"
+    "_inflateInit2_": "0x0067f2bf",
+    "_calloc": "0x00727744",
+    "_free": "0x00727732"
   }
 }
