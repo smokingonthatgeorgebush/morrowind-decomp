@@ -4,6 +4,11 @@
  */
 
 #include "zutil.h"
+
+/* NOT MATCHING YET: _inflateInit2_, _inflate, _inflateSetDictionary,
+   _inflateSync and _inflateSyncPoint need the VC6 Processor Pack C2;
+   the release/SP5 C2 emits different register allocation. */
+
 #include "infblock.h"
 
 struct inflate_blocks_state {int dummy;}; /* for buggy compilers */
