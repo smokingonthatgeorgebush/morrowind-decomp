@@ -1540,7 +1540,6 @@
     "?m_RTTI@NiTimeController@@2VNiRTTI@@B": "0x007dedb4",
     "?m_RTTI@NiRenderedCubeMap@@2VNiRTTI@@B": "0x007dee14",
     "?m_RTTI@NiTriBasedGeomData@@2VNiRTTI@@B": "0x007dee7c",
-    "??0InfixToPostfix@@QAE@XZ": "0x00478600",
     "??1InfixToPostfix@@QAE@XZ": "0x006e9a00",
     "?Parse@InfixToPostfix@@QAEPADPBD_N@Z": "0x00478620",
     "?ParseArgument@ScriptCompiler@@QAEHXZ": "0x004fd0c0",
