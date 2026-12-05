@@ -111077,6 +111077,27 @@
           "name": "_inflateInit_"
         }
       ]
+    },
+    {
+      "source": "src/zlib/infblock.c",
+      "module": "zlib",
+      "flags": [
+        "/O1",
+        "/Ob2",
+        "/G6",
+        "/GX",
+        "/MD"
+      ],
+      "functions": [
+        {
+          "address": "0x0068ef31",
+          "name": "_inflate_blocks_reset"
+        },
+        {
+          "address": "0x0068f7c4",
+          "name": "_inflate_blocks_free"
+        }
+      ]
     }
   ]
 }

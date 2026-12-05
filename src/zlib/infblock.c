@@ -4,6 +4,11 @@
  */
 
 #include "zutil.h"
+
+/* NOT MATCHING YET: _inflate_blocks_new, _inflate_blocks,
+   _inflate_set_dictionary and _inflate_blocks_sync_point need the VC6
+   Processor Pack C2; the release/SP5 C2 emits different code. */
+
 #include "infblock.h"
 #include "inftrees.h"
 #include "infcodes.h"
