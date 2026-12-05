@@ -17,13 +17,14 @@ Early days, but moving fast. The compiler and flags are confirmed, the tooling i
 | Target | `Morrowind.exe` 1.6.1820 (GOTY), x86, linked with Visual C++ 6.0 |
 | Functions found | 31,096 (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE) |
 | Code in scope | 3,210,244 bytes |
-| Source files found | 1,171 original `src/tu/` blocks; 1,307 units in the recipe |
-| Game code hand-written | **691 functions, 56,747 bytes (1.77%)** — actual hand-decompiled C++ in `src/`, up to the 5,492-byte `UI_GetPaletteColour` |
+| Source files found | 1,171 original `src/tu/` blocks; 1,312 units in the recipe |
+| Game code hand-written | **701 functions, 57,427 bytes (1.79%)** — includes the zlib functions below — actual hand-decompiled C++ in `src/`, up to the 5,492-byte `UI_GetPaletteColour` |
 | Generated C++ wrappers | **1,255 functions, 22,008 bytes (0.69%)** — template-generated getters/setters/constructors from the repository generators |
 | Asm-matched thunks/routines | **2,080 functions, 18,840 bytes (0.59%)** — exact naked-asm bodies for tiny wrappers and library/CRT thunks; byte-correct, but not high-level decompilation |
 | Static initialisers | **17,232 functions, 379,148 bytes (11.8%)** — the original compiler-generated `NI_REGISTER_LOADER` / RTTI / `<iostream>` boilerplate in `src/tu/` |
 | NetImmerse hand-written | **75 functions, 450 bytes (0.01%)** |
-| Matched in total | **21,258 functions, 476,743 bytes (14.8%)** in 1,307 source files |
+| zlib 1.1.3 | **10/92 functions matched** with VC6 `/O1`/`/MT`; the rest need the Processor Pack C2 (see [docs/zlib.md](docs/zlib.md)) |
+| Matched in total | **21,268 functions, 477,423 bytes (14.9%)** in 1,312 source files |
 
 The total is intentionally broken out: “hand-written” means reconstructed C++ logic; generated wrappers and asm-matched bodies are kept separate so they do not inflate the game-code number.
 
