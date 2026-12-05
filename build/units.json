@@ -3168,7 +3168,21 @@
         {
           "address": "0x0051ad20",
           "name": "??0Stream@TES3@@QAE@XZ"
+        },
+        {
+          "address": "0x0051ad60",
+          "name": "??1Stream@TES3@@UAE@XZ"
         }
+      ],
+      "flags": [
+        "/O2",
+        "/Ob2",
+        "/G6",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
       ]
     },
     {
