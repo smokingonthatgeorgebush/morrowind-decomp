@@ -25,12 +25,12 @@ Linked source modules and approximate ranges:
 | `jdapimin.c` | `0x006772a2`-`0x0067767e` | 4 matched; unused API stripped |
 | `jdapistd.c` | `0x0067767e`-`0x0067786c` | 2 matched; remaining API differs |
 | `jdmarker.c` | `0x0067786c`-`0x00678eac` | 16 matched; `get_dht` differs |
-| `jdinput.c` | `0x0067dc91`-`0x0067e1aa` | 6 matched; 3 differ |
+| `jdinput.c` | `0x0067dc91`-`0x0067e1aa` | 5 matched; 3 differ |
 | `jdmaster.c` | `0x0067ec48`-`0x0067f242` | 6 matched; 2 differ |
 | `jmemmgr.c` | `0x0067e1aa`-`0x0067ebd3` | 8 matched; 7 differ |
 | `jmemnobs.c` | `0x0068968a`-`0x006896b1` | 3 matched; folded/absent helpers |
 | `jdcoefct.c` | `0x00689cc2`-`0x0068a926` | 8 matched; smooth path differs |
-| `jdmainct.c` | `0x006896b1`-`0x00689bef` | 9/9 matched |
+| `jdmainct.c` | `0x006896b1`-`0x00689bef` | 7 matched; 2 differ |
 | `jdhuff.c` | `0x0068a926`-`0x0068b238` | 5 matched; 2 differ |
 | `jdphuff.c` | `0x0068b238`-`0x0068bdac` | 5 matched; 2 differ |
 | `jddctmgr.c` | `0x0068be0d`-`0x0068c038` | 2/2 matched |
