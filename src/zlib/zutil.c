@@ -7,8 +7,9 @@
 
 #include "zutil.h"
 
-/* NOT MATCHING YET: _zlibVersion was link-eliminated; _zError needs
-   the VC6 Processor Pack C2 (the release/SP5 C2 emits different code). */
+/* Only zcalloc and zcfree are linked into Morrowind.exe; zlibVersion and
+   zError are absent.  This file was built with the static CRT (/MT), so the
+   allocators call the local calloc/free directly. */
 
 
 struct internal_state      {int dummy;}; /* for buggy compilers */

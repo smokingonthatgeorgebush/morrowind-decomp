@@ -5,9 +5,9 @@
 
 #include "zutil.h"
 
-/* NOT MATCHING YET: _inflateInit2_, _inflate, _inflateSetDictionary,
-   _inflateSync and _inflateSyncPoint need the VC6 Processor Pack C2;
-   the release/SP5 C2 emits different register allocation. */
+/* The five inflate entry points are present and match VC7.1 (/O2 /Os /G5
+   /GX /MD).  inflateSetDictionary, inflateSync and inflateSyncPoint were
+   link-eliminated; see docs/zlib.md. */
 
 #include "infblock.h"
 
