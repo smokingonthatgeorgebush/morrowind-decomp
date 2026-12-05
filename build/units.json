@@ -111119,6 +111119,24 @@
           "name": "_inflate_codes_free"
         }
       ]
+    },
+    {
+      "source": "src/zlib/infutil.c",
+      "module": "zlib",
+      "flags": [
+        "/O2",
+        "/Ob2",
+        "/G6",
+        "/GX",
+        "/MD",
+        "/Os"
+      ],
+      "functions": [
+        {
+          "address": "0x00691ea0",
+          "name": "_inflate_flush"
+        }
+      ]
     }
   ]
 }
