@@ -5,8 +5,8 @@
 
 #include "zutil.h"
 
-/* NOT MATCHING YET: _inflate_codes needs the VC6 Processor Pack C2;
-   the release/SP5 C2 emits different code. */
+/* All three inflate_codes functions are present and match VC7.1
+   (/O2 /Os /G5 /GX /MD); see docs/zlib.md. */
 
 #include "inftrees.h"
 #include "infblock.h"

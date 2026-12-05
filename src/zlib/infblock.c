@@ -5,9 +5,9 @@
 
 #include "zutil.h"
 
-/* NOT MATCHING YET: _inflate_blocks_new, _inflate_blocks,
-   _inflate_set_dictionary and _inflate_blocks_sync_point need the VC6
-   Processor Pack C2; the release/SP5 C2 emits different code. */
+/* The four block functions are present and match VC7.1 (/O2 /Os /G5 /GX
+   /MD).  inflate_set_dictionary and inflate_blocks_sync_point were
+   link-eliminated; see docs/zlib.md. */
 
 #include "infblock.h"
 #include "inftrees.h"

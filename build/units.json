@@ -111054,12 +111054,105 @@
       ]
     },
     {
+      "source": "src/zlib/adler32.c",
+      "module": "zlib",
+      "compiler": "vc71",
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MD"
+      ],
+      "functions": [
+        {
+          "address": "0x0068f7f8",
+          "name": "_adler32"
+        }
+      ]
+    },
+    {
+      "source": "src/zlib/infblock.c",
+      "module": "zlib",
+      "compiler": "vc71",
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MD"
+      ],
+      "functions": [
+        {
+          "address": "0x0068ef31",
+          "name": "_inflate_blocks_reset"
+        },
+        {
+          "address": "0x0068ef9c",
+          "name": "_inflate_blocks_new"
+        },
+        {
+          "address": "0x0068f029",
+          "name": "_inflate_blocks"
+        },
+        {
+          "address": "0x0068f7c4",
+          "name": "_inflate_blocks_free"
+        }
+      ]
+    },
+    {
+      "source": "src/zlib/infcodes.c",
+      "module": "zlib",
+      "compiler": "vc71",
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MD"
+      ],
+      "functions": [
+        {
+          "address": "0x006913c1",
+          "name": "_inflate_codes_new"
+        },
+        {
+          "address": "0x006913f5",
+          "name": "_inflate_codes"
+        },
+        {
+          "address": "0x00691959",
+          "name": "_inflate_codes_free"
+        }
+      ]
+    },
+    {
+      "source": "src/zlib/inffast.c",
+      "module": "zlib",
+      "compiler": "vc71",
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G5",
+        "/GX",
+        "/MD"
+      ],
+      "functions": [
+        {
+          "address": "0x00693bfd",
+          "name": "_inflate_fast"
+        }
+      ]
+    },
+    {
       "source": "src/zlib/inflate.c",
       "module": "zlib",
+      "compiler": "vc71",
       "flags": [
-        "/O1",
-        "/Ob2",
-        "/G6",
+        "/O2",
+        "/Os",
+        "/G5",
         "/GX",
         "/MD"
       ],
@@ -111073,63 +111166,59 @@
           "name": "_inflateEnd"
         },
         {
+          "address": "0x0067f2bf",
+          "name": "_inflateInit2_"
+        },
+        {
           "address": "0x0067f3a4",
           "name": "_inflateInit_"
+        },
+        {
+          "address": "0x0067f3bb",
+          "name": "_inflate"
         }
       ]
     },
     {
-      "source": "src/zlib/infblock.c",
+      "source": "src/zlib/inftrees.c",
       "module": "zlib",
+      "compiler": "vc71",
       "flags": [
-        "/O1",
-        "/Ob2",
-        "/G6",
+        "/O2",
+        "/Os",
+        "/G5",
         "/GX",
         "/MD"
       ],
       "functions": [
         {
-          "address": "0x0068ef31",
-          "name": "_inflate_blocks_reset"
+          "address": "0x0069196a",
+          "name": "_huft_build"
         },
         {
-          "address": "0x0068f7c4",
-          "name": "_inflate_blocks_free"
-        }
-      ]
-    },
-    {
-      "source": "src/zlib/infcodes.c",
-      "module": "zlib",
-      "flags": [
-        "/O1",
-        "/Ob2",
-        "/G6",
-        "/GX",
-        "/MD"
-      ],
-      "functions": [
-        {
-          "address": "0x006913c1",
-          "name": "_inflate_codes_new"
+          "address": "0x00691cef",
+          "name": "_inflate_trees_bits"
         },
         {
-          "address": "0x00691959",
-          "name": "_inflate_codes_free"
+          "address": "0x00691d6e",
+          "name": "_inflate_trees_dynamic"
+        },
+        {
+          "address": "0x00691e71",
+          "name": "_inflate_trees_fixed"
         }
       ]
     },
     {
       "source": "src/zlib/infutil.c",
       "module": "zlib",
+      "compiler": "vc71",
       "flags": [
         "/O2",
-        "/Ob2",
-        "/G6",
+        "/Os",
+        "/G5",
         "/GX",
-        "/MD",
-        "/Os"
+        "/MD"
       ],
       "functions": [
         {
@@ -111141,10 +111230,11 @@
     {
       "source": "src/zlib/zutil.c",
       "module": "zlib",
+      "compiler": "vc71",
       "flags": [
-        "/O1",
-        "/Ob2",
-        "/G6",
+        "/O2",
+        "/Os",
+        "/G5",
         "/GX",
         "/MT"
       ],

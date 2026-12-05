@@ -17,18 +17,18 @@ Early days, but moving fast. The compiler and flags are confirmed, the tooling i
 | Target | `Morrowind.exe` 1.6.1820 (GOTY), x86, linked with Visual C++ 6.0 |
 | Functions found | 31,096 (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE) |
 | Code in scope | 3,210,244 bytes |
-| Source files found | 1,171 original `src/tu/` blocks; 1,312 units in the recipe |
-| Game code hand-written | **701 functions, 57,427 bytes (1.79%)** — includes the zlib functions below — actual hand-decompiled C++ in `src/`, up to the 5,492-byte `UI_GetPaletteColour` |
+| Source files found | 1,171 original `src/tu/` blocks; 1,315 units in the recipe |
+| Game code hand-written | **712 functions, 64,303 bytes (2.00%)** — includes the zlib functions below — actual hand-decompiled C++ in `src/`, up to the 5,492-byte `UI_GetPaletteColour` |
 | Generated C++ wrappers | **1,255 functions, 22,008 bytes (0.69%)** — template-generated getters/setters/constructors from the repository generators |
 | Asm-matched thunks/routines | **2,080 functions, 18,840 bytes (0.59%)** — exact naked-asm bodies for tiny wrappers and library/CRT thunks; byte-correct, but not high-level decompilation |
 | Static initialisers | **17,232 functions, 379,148 bytes (11.8%)** — the original compiler-generated `NI_REGISTER_LOADER` / RTTI / `<iostream>` boilerplate in `src/tu/` |
 | NetImmerse hand-written | **75 functions, 450 bytes (0.01%)** |
-| zlib 1.1.3 | **10/92 functions matched** with VC6 `/O1`/`/MT`; the rest need the Processor Pack C2 (see [docs/zlib.md](docs/zlib.md)) |
-| Matched in total | **21,268 functions, 477,423 bytes (14.9%)** in 1,312 source files |
+| zlib 1.1.3 | **21/21 linked functions matched** (7,556 bytes) with VC7.1 `/O2 /Os /G5`; the other 74 source functions were link-eliminated (see [docs/zlib.md](docs/zlib.md)) |
+| Matched in total | **21,279 functions, 484,299 bytes (15.1%)** in 1,315 source files |
 
 The total is intentionally broken out: “hand-written” means reconstructed C++ logic; generated wrappers and asm-matched bodies are kept separate so they do not inflate the game-code number.
 
-### Why the number went down from 24% to 14.8%
+### Why the number went down from 24% to 15.1%
 
 An earlier bulk pass reached roughly 24% by generating 6,000 naked-assembly bodies and counting them as matches. They assembled to the right bytes, but they were not decompiled C++ and could not be reviewed as code, so that batch was removed. Only the hand-written C++ row is reconstructed game logic; generated wrappers, exact asm thunks and the original compiler initialisers are reported separately so the headline number is not inflated. The removed commits and the old `verified-*` tags are still in the history and still verify the commits they were built from.
 
@@ -51,6 +51,7 @@ The full list (Wine, Ghidra, reference material, and a `.env.sh` for your paths)
 ```sh
 export MW_IMAGE="$HOME/.local/share/Steam/steamapps/common/Morrowind/Morrowind.exe"
 export MW_MSVC_ROOT=/path/to/VC98        # holds Bin/CL.EXE
+export MW_MSVC_ROOT_VC71=/path/to/vc71   # zlib units only; holds bin/CL.EXE
 
 python3 tools/check_image.py              # is this the right Morrowind.exe?
 python3 tools/diff_function.py 0x00401040 # original assembly of a function
@@ -62,7 +63,7 @@ python3 -m unittest discover -s tests     # tool tests (needs clang)
 
 1. `build/function_index.json` lists every function in the executable by address and size, with no code.
 2. You write C++ under `src/` and add the function's address and decorated name to `build/units.json`.
-3. `tools/build_and_match.py` compiles each unit with VC6 and compares every function with your `Morrowind.exe`:
+3. `tools/build_and_match.py` compiles each unit with the compiler recorded for it (VC6 by default; the zlib units use VC7.1) and compares every function with your `Morrowind.exe`:
    * every byte that is not an address must be identical,
    * every call and data reference must point at the same place: other functions through `build/units.json`, named data through `build/symbols.json`, and DLL imports through the exe's import table,
    * string literals and float constants must have identical contents at the address the original uses,
