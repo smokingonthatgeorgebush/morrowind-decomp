@@ -166,9 +166,12 @@ def main() -> None:
         from mwtools.project import FunctionEntry, Unit, UNITS_JSON, load_json
         src = Path(args.source).resolve().relative_to(ROOT).as_posix()
         base = next((u for u in units if u.source == src), None)
-        flags = base.flags if base else load_json(UNITS_JSON).get("defaults", {}).get("flags", [])
+        defaults = load_json(UNITS_JSON).get("defaults", {})
+        flags = base.flags if base else defaults.get("flags", [])
+        compiler = base.compiler if base else defaults.get("compiler", "vc6")
         unit = Unit(src, flags, base.module if base else "game",
-                    (base.functions if base else []) + [FunctionEntry(addr, args.name)])
+                    (base.functions if base else []) + [FunctionEntry(addr, args.name)],
+                    compiler=compiler)
     if unit is None:
         for a, hx, ins in orig:
             print(f"{a:08x}  {hx:24s} {ins}" if args.bytes else f"{a:08x}  {ins}")
@@ -178,7 +181,8 @@ def main() -> None:
     name = args.name or next(f.name for f in unit.functions if f.address == addr)
     if not args.no_compile:
         try:
-            ok, out = compile_unit(Toolchain.locate(), ROOT / unit.source, unit.obj_path, unit.flags)
+            ok, out = compile_unit(Toolchain.locate(unit.compiler), ROOT / unit.source,
+                                   unit.obj_path, unit.flags)
         except ToolchainMissing as e:
             raise SystemExit(f"error: {e}")
         if not ok:

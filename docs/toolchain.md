@@ -4,7 +4,7 @@
 
 `Morrowind.exe` 1.6.1820 was linked with linker version 6.0 and imports the VC6 runtime DLLs (`MSVCRT.dll`, `MSVCP60.dll`). Byte-identical output needs the same compiler.
 
-The game code matches with **VC6 12.00.8168** (the original release, no service pack) and **`/O2 /Ob2 /G6 /GX /MD`**: `/Ob2` (inline any suitable function) and `/G6` (Pentium Pro scheduling) were confirmed by the Statistic class, where both change the generated code. Third-party libraries were built differently: zlib does not match this compiler with any flags tried, which points to a VC6 service pack (see below).
+The game code matches with **VC6 12.00.8168** (the original release, no service pack) and **`/O2 /Ob2 /G6 /GX /MD`**: `/Ob2` (inline any suitable function) and `/G6` (Pentium Pro scheduling) were confirmed by the Statistic class, where both change the generated code. Third-party libraries were built differently: zlib 1.1.3 matches **Visual C++ .NET 2003 (VC7.1)** exactly (see [zlib.md](zlib.md)).
 The exe carries no Rich header, so the compiler build cannot be read from the file.
 
 ## Getting the compiler
@@ -55,4 +55,30 @@ The defaults are a hypothesis based on the binary:
 
 Some library code (79 source files around `0x00694000`-`0x006a2000` so far) was built **without `/Ob2`**: VC6 then emits each static object's initialiser as four separate functions. Those units carry their own `flags` in `build/units.json`.
 
-Library code is built differently. zlib 1.1.3 lives around `0x00679000`-`0x00694000` without 16-byte alignment; its code uses size-optimization idioms (`push -5; pop edi`) but no frame pointer, which VC6 12.00.8168 does not produce with any flags. VC6 SP5 (12.00.8804 / C2 12.0.8966, installed with `get_vc6.py --service-pack vs6sp5.exe`) gives the same result, so zlib was most likely built with an older compiler (VC5?) by whoever built the libraries. Both the original VC6 release and SP5 match all game code so far; larger functions will decide which one Morrowind used. The `TAKEOUT_` section is a separate code section of about 58 KB.
+Library code is built differently. zlib 1.1.3 lives around
+`0x00679000`-`0x00694000` without 16-byte alignment. Its objects were
+compiled with **Visual C++ .NET 2003 (VC7.1, compiler 13.10.3077)** and
+linked into the final VC6 executable. VC6 release, VC6 SP5, the VC6
+Processor Pack, Watcom 10/11 and Borland C++ 5.5 were tried and all fail,
+most visibly on the 901-byte `huft_build`, which uses a calling convention
+VC6 never emits. See [zlib.md](zlib.md) for the per-file flags.
+
+## Visual C++ .NET 2003 for zlib
+
+The zlib units carry `"compiler": "vc71"` in `build/units.json`. The tools
+read its location from a second environment variable, so VC6 stays the
+default for everything else:
+
+```sh
+export MW_MSVC_ROOT_VC71="$HOME/vc71"       # folder containing bin/CL.EXE
+# Under Wine, either install both toolchains in one prefix, or:
+export MW_WINEPREFIX_VC71="$HOME/.wine-vc71"
+```
+
+A licensed Visual C++ .NET 2003 install or the Microsoft Visual C++ Toolkit
+2003 provides this compiler. The toolkit is a free Microsoft release, but
+it is no longer distributed by Microsoft; use media you already have.
+`tools/build_and_match.py --only src/zlib` then selects VC7.1 automatically
+for those units and VC6 for the rest.
+
+The `TAKEOUT_` section is a separate code section of about 58 KB.
