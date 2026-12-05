@@ -111038,6 +111038,16 @@
           "name": "?AddCollider@NiCollisionGroup@@QAEXPAVNiAVObject@@HH@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/stl_list.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004d4230",
+          "name": "?RemoveAll@StlList@@QAEXXZ"
+        }
+      ]
     }
   ]
 }
