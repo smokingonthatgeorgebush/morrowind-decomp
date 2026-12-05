@@ -111052,6 +111052,31 @@
           "name": "?RemoveAll@StlList@@QAEXXZ"
         }
       ]
+    },
+    {
+      "source": "src/zlib/inflate.c",
+      "module": "zlib",
+      "flags": [
+        "/O1",
+        "/Ob2",
+        "/G6",
+        "/GX",
+        "/MD"
+      ],
+      "functions": [
+        {
+          "address": "0x0067f242",
+          "name": "_inflateReset"
+        },
+        {
+          "address": "0x0067f281",
+          "name": "_inflateEnd"
+        },
+        {
+          "address": "0x0067f3a4",
+          "name": "_inflateInit_"
+        }
+      ]
     }
   ]
 }
