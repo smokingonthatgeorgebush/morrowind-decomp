@@ -20,19 +20,20 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mwtools.coff import CoffObject  # noqa: E402
 from mwtools.compare import Result, compare_function  # noqa: E402
-from mwtools.msvc import Toolchain, ToolchainMissing, compile_unit  # noqa: E402
+from mwtools.msvc import Toolchain, ToolchainMissing, compile_unit, toolchains_for  # noqa: E402
 from mwtools.project import (ROOT, Resolver, Unit, fmt_addr, load_index, load_units,  # noqa: E402
                              open_checked_image)
 
 ICON = {"match": "OK  ", "mismatch": "DIFF", "unresolved": "NAME", "missing": "MISS", "error": "ERR "}
 
 
-def build_unit(tc: Toolchain | None, unit: Unit, no_compile: bool) -> tuple[Unit, CoffObject | None, str]:
+def build_unit(tcs: dict[str, Toolchain] | None, unit: Unit,
+               no_compile: bool) -> tuple[Unit, CoffObject | None, str]:
     src = ROOT / unit.source
     if not src.exists():
         return unit, None, f"source file {unit.source} does not exist"
     if not no_compile:
-        ok, out = compile_unit(tc, src, unit.obj_path, unit.flags)
+        ok, out = compile_unit(tcs[unit.compiler], src, unit.obj_path, unit.flags)
         if not ok:
             return unit, None, out or "compiler failed without output"
     elif not unit.obj_path.exists():
@@ -60,17 +61,17 @@ def main() -> None:
     selected = [u for u in units if not args.only or args.only in u.source]
     if not selected:
         raise SystemExit("no units selected")
-    tc = None
+    tcs = None
     if not args.no_compile:
         try:
-            tc = Toolchain.locate()
+            tcs = toolchains_for(selected)
         except ToolchainMissing as e:
             raise SystemExit(f"error: {e}")
 
     print(f"image: {label}")
     t0 = time.time()
     with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-        built = list(pool.map(lambda u: build_unit(tc, u, args.no_compile), selected))
+        built = list(pool.map(lambda u: build_unit(tcs, u, args.no_compile), selected))
 
     results: list[tuple[Unit, Result]] = []
     for unit, obj, err in built:

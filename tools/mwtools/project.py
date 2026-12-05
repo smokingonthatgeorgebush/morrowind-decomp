@@ -55,6 +55,7 @@ class Unit:
     module: str = "game"
     functions: list[FunctionEntry] = field(default_factory=list)
     data: dict[str, int] = field(default_factory=dict)   # file-local (static) data: name -> address
+    compiler: str = "vc6"                                # "vc6" or "vc71"
 
     @property
     def obj_path(self) -> Path:
@@ -66,12 +67,14 @@ def load_units(path: Path = UNITS_JSON) -> list[Unit]:
     data = load_json(path)
     defaults = data.get("defaults", {})
     base_flags = list(defaults.get("flags", []))
+    base_compiler = defaults.get("compiler", "vc6")
     units = []
     for u in data.get("units", []):
         flags = list(u["flags"]) if "flags" in u else base_flags + list(u.get("extra_flags", []))
         fns = [FunctionEntry(parse_addr(f["address"]), f["name"]) for f in u.get("functions", [])]
         data = {k: parse_addr(v) for k, v in u.get("data", {}).items()}
-        units.append(Unit(u["source"], flags, u.get("module", "game"), fns, data))
+        units.append(Unit(u["source"], flags, u.get("module", "game"), fns, data,
+                          u.get("compiler", base_compiler)))
     return units
 
 

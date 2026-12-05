@@ -268,6 +268,36 @@ class NextTargetsTests(unittest.TestCase):
         self.assertIsNone(nt.header_for_class("NoSuchClass"))
 
 
+class RecipeCompilerTests(unittest.TestCase):
+    """The per-unit compiler field used by the zlib units."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_compiler_defaults_and_overrides(self):
+        from mwtools.project import load_units
+        path = Path(self.tmp.name) / "units.json"
+        path.write_text(json.dumps({
+            "defaults": {"compiler": "vc6", "flags": ["/O2"]},
+            "units": [
+                {"source": "src/game/a.cpp", "functions": []},
+                {"source": "src/zlib/z.c", "compiler": "vc71",
+                 "flags": ["/O2", "/Os"], "functions": []},
+            ],
+        }))
+        units = load_units(path)
+        self.assertEqual([u.compiler for u in units], ["vc6", "vc71"])
+        self.assertEqual(units[1].flags, ["/O2", "/Os"])
+
+    def test_unknown_compiler_is_rejected(self):
+        from mwtools.msvc import Toolchain, ToolchainMissing
+        with self.assertRaises(ToolchainMissing):
+            Toolchain.locate("vc99")
+
+
 class PrGuardTests(unittest.TestCase):
     def _module(self):
         spec = importlib.util.spec_from_file_location("pr_guard", ROOT / ".github" / "pr_guard.py")

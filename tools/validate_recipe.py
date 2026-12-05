@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mwtools.msvc import COMPILER_ENV  # noqa: E402
 from mwtools.project import ROOT, SYMBOLS_JSON, UNITS_JSON, load_index, load_json, parse_addr  # noqa: E402
 
 FORBIDDEN_EXT = {".exe", ".dll", ".bsa", ".esm", ".esp", ".nif", ".kf", ".dds", ".tga", ".bik",
@@ -53,8 +54,12 @@ def main() -> None:
     index = load_index()
 
     units = load_json(UNITS_JSON)
-    if not isinstance(units.get("defaults", {}).get("flags", []), list):
+    defaults = units.get("defaults", {})
+    if not isinstance(defaults.get("flags", []), list):
         errors.append("units.json: defaults.flags must be a list")
+    default_compiler = defaults.get("compiler", "vc6")
+    if default_compiler not in COMPILER_ENV:
+        errors.append(f"units.json: defaults.compiler {default_compiler!r} is unknown")
     seen_addr: dict[int, str] = {}
     seen_name: dict[str, str] = {}
     for u in units.get("units", []):
@@ -66,6 +71,8 @@ def main() -> None:
         for key in ("flags", "extra_flags"):
             if key in u and not all(isinstance(f, str) for f in u[key]):
                 errors.append(f"{src}: {key} must be a list of strings")
+        if u.get("compiler", default_compiler) not in COMPILER_ENV:
+            errors.append(f"{src}: compiler {u.get('compiler')!r} is unknown")
         for k, v in u.get("data", {}).items():
             try:
                 parse_addr(v)

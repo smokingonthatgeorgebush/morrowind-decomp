@@ -1,11 +1,15 @@
-"""Run the Visual C++ 6.0 compiler (CL.EXE), natively on Windows or under Wine.
+"""Run Visual C++ compilers (CL.EXE), natively on Windows or under Wine.
 
 Environment:
-  MW_MSVC_ROOT    folder holding the VC6 toolchain: either the "VC98" folder
-                  itself or the Visual Studio folder that contains VC98/ and
-                  Common/MSDev98/ (it must contain Bin/CL.EXE).
-  MW_WINEPREFIX   optional Wine prefix to use (Linux/macOS only).
-  MW_WINE         optional wine binary (default: wine).
+  MW_MSVC_ROOT        folder holding the VC6 toolchain: either the "VC98"
+                      folder itself or the Visual Studio folder that contains
+                      VC98/ and Common/MSDev98/ (it must contain Bin/CL.EXE).
+  MW_MSVC_ROOT_VC71   folder holding the Visual C++ .NET 2003 (VC7.1)
+                      toolchain (it must contain bin/CL.EXE). Needed for the
+                      zlib units, which were built with VC7.1.
+  MW_WINEPREFIX       optional Wine prefix to use (Linux/macOS only). For
+                      VC7.1, MW_WINEPREFIX_VC71 overrides it.
+  MW_WINE             optional wine binary (default: wine).
 """
 from __future__ import annotations
 
@@ -19,6 +23,18 @@ from .project import ROOT
 
 class ToolchainMissing(Exception):
     pass
+
+
+# The units.json "compiler" key selects one of these. Keep the default at vc6
+# so every existing recipe keeps working unchanged.
+COMPILER_ENV = {
+    "vc6": "MW_MSVC_ROOT",
+    "vc71": "MW_MSVC_ROOT_VC71",
+}
+COMPILER_LABEL = {
+    "vc6": "Visual C++ 6.0",
+    "vc71": "Visual C++ .NET 2003 (VC7.1)",
+}
 
 
 def _ci_find(base: Path, *parts: str) -> Path | None:
@@ -40,12 +56,18 @@ class Toolchain:
     cl: Path
     include: list[Path]
     dll_dirs: list[Path]
+    compiler: str = "vc6"
+    wineprefix: str | None = None
 
     @classmethod
-    def locate(cls) -> "Toolchain":
-        root = os.environ.get("MW_MSVC_ROOT")
+    def locate(cls, compiler: str = "vc6") -> "Toolchain":
+        env = COMPILER_ENV.get(compiler)
+        if env is None:
+            raise ToolchainMissing(f"unknown compiler {compiler!r} (known: {', '.join(sorted(COMPILER_ENV))})")
+        root = os.environ.get(env)
         if not root:
-            raise ToolchainMissing("set MW_MSVC_ROOT to your Visual C++ 6.0 folder (see docs/toolchain.md)")
+            raise ToolchainMissing(
+                f"set {env} to your {COMPILER_LABEL[compiler]} folder (see docs/toolchain.md)")
         root_p = Path(root).expanduser()
         vc98 = root_p if _ci_find(root_p, "Bin", "CL.EXE") else _ci_find(root_p, "VC98")
         cl = _ci_find(vc98, "Bin", "CL.EXE") if vc98 else None
@@ -56,7 +78,14 @@ class Toolchain:
         msdev = _ci_find(vc98.parent, "Common", "MSDev98", "Bin")   # MSPDB60.DLL lives here
         if msdev:
             dll_dirs.append(msdev)
-        return cls(vc98, cl, include, dll_dirs)
+        prefix_var = "MW_WINEPREFIX_VC71" if compiler == "vc71" else "MW_WINEPREFIX"
+        wineprefix = os.environ.get(prefix_var) or os.environ.get("MW_WINEPREFIX")
+        return cls(vc98, cl, include, dll_dirs, compiler, wineprefix)
+
+
+def toolchains_for(units: list) -> dict[str, "Toolchain"]:
+    """Locate only the compilers the selected units actually need."""
+    return {name: Toolchain.locate(name) for name in sorted({u.compiler for u in units})}
 
 
 def _native() -> bool:
@@ -86,8 +115,8 @@ def compile_unit(tc: Toolchain, source: Path, obj: Path, flags: list[str],
     else:
         env["WINEDEBUG"] = "-all"
         env["WINEPATH"] = ";".join(to_host_path(d) for d in tc.dll_dirs)
-        if os.environ.get("MW_WINEPREFIX"):
-            env["WINEPREFIX"] = os.environ["MW_WINEPREFIX"]
+        if tc.wineprefix:
+            env["WINEPREFIX"] = tc.wineprefix
         cmd = [os.environ.get("MW_WINE", "wine"), str(tc.cl), *args]
     proc = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, errors="replace")
     out = (proc.stdout + proc.stderr).strip()

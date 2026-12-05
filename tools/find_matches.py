@@ -35,7 +35,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mwtools.coff import REL_DIR32, SYM_CLASS_STATIC, CoffObject  # noqa: E402
 from mwtools.compare import _is_static_code, _literal_matches, compare_function, function_bytes  # noqa: E402
-from mwtools.msvc import Toolchain, ToolchainMissing, compile_unit  # noqa: E402
+from mwtools.msvc import COMPILER_ENV, Toolchain, ToolchainMissing, compile_unit, toolchains_for  # noqa: E402
 from mwtools.project import (ROOT, SYMBOLS_JSON, UNITS_JSON, FunctionEntry, Resolver, Unit,  # noqa: E402
                              fmt_addr, load_index, load_json, load_units, open_checked_image,
                              parse_addr)
@@ -79,6 +79,8 @@ def main() -> None:
     ap.add_argument("--ranges", metavar="JSON",
                     help="per-source ranges: {\"src/x.cpp\": [\"0xSTART\", \"0xEND\"]} (like --range, per file)")
     ap.add_argument("--apply", action="store_true", help="write verified matches to units.json and symbols.json")
+    ap.add_argument("--compiler", default="vc6", choices=sorted(COMPILER_ENV),
+                    help="compiler for sources without a units.json entry (default: vc6)")
     ap.add_argument("--jobs", "-j", type=int, default=4)
     ap.add_argument("-v", "--verbose", action="store_true", help="list functions that were not found")
     args = ap.parse_args()
@@ -94,20 +96,21 @@ def main() -> None:
     claimed = {f.address: (u.source, f.name) for u in units for f in u.functions}
     symbols = {k: parse_addr(v) for k, v in load_json(SYMBOLS_JSON).get("symbols", {}).items()}
 
-    try:
-        tc = Toolchain.locate()
-    except ToolchainMissing as e:
-        raise SystemExit(f"error: {e}")
-
     # 1. compile -------------------------------------------------------------
     work: list[Unit] = []
     for s in dict.fromkeys(rel_source(s) for s in args.sources):
         base = units_by_src.get(s)
         flags = list(args.flags) if args.flags else (base.flags if base else list(defaults))
-        work.append(Unit(s, flags, base.module if base else args.module, []))
+        compiler = base.compiler if base else args.compiler
+        work.append(Unit(s, flags, base.module if base else args.module, [], compiler=compiler))
+
+    try:
+        tcs = toolchains_for(work)
+    except ToolchainMissing as e:
+        raise SystemExit(f"error: {e}")
 
     def build(u: Unit):
-        ok, out = compile_unit(tc, ROOT / u.source, u.obj_path, u.flags)
+        ok, out = compile_unit(tcs[u.compiler], ROOT / u.source, u.obj_path, u.flags)
         return u, (CoffObject(str(u.obj_path)) if ok else None), out
 
     with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
@@ -362,8 +365,12 @@ def main() -> None:
             e = {"source": u.source, "module": u.module, "functions": []}
             if u.flags != defaults:
                 e["flags"] = u.flags
+            if u.compiler != data.get("defaults", {}).get("compiler", "vc6"):
+                e["compiler"] = u.compiler
             data["units"].append(e)
             entries[u.source] = e
+        elif u.compiler != data.get("defaults", {}).get("compiler", "vc6"):
+            e["compiler"] = u.compiler
         have = {f["name"] for f in e["functions"]}
         e["functions"] += [{"address": fmt_addr(a), "name": n} for a, n in fns if n not in have]
         e["functions"].sort(key=lambda f: parse_addr(f["address"]))
