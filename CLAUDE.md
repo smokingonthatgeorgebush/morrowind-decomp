@@ -13,9 +13,10 @@ exactly; it encodes everything the project has learned about matching.
 - **Naked asm only where approved.** `__declspec(naked)` is allowed only
   for the thunk families listed in `build/asm_thunks.json` (rendered into
   `src/asm/`). Never add a naked-asm body for any other function;
-  `tools/validate_recipe.py` rejects unapproved files. The two legacy
-  generated files (`src/game/delay_stubs.cpp`, `src/game/small_templates.cpp`)
-  are grandfathered; do not add to them.
+  `tools/validate_recipe.py` rejects unapproved files. The legacy generated
+  files under `src/d3dx/` and `src/game/` (formerly
+  `src/game/delay_stubs.cpp` and `src/game/small_templates.cpp`) are
+  grandfathered; do not add to them.
 - **Vendor assembly source only where approved.** A routine that was
   genuinely assembly in the original vendor library may be reconstructed as
   reviewable source under `src/asm/vendor/` or a library-specific

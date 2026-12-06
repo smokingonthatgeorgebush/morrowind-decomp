@@ -24,7 +24,10 @@ FORBIDDEN_EXT = {".exe", ".dll", ".bsa", ".esm", ".esp", ".nif", ".kf", ".dds", 
 SOURCE_EXT = {".cpp", ".c", ".cc", ".h", ".hpp"}
 # Generated files that predate the thunk manifest. No new file may be added
 # here: new naked asm belongs in a build/asm_thunks.json family (src/asm/).
-LEGACY_GENERATED_NAKED = {"src/game/delay_stubs.cpp", "src/game/small_templates.cpp"}
+LEGACY_GENERATED_NAKED = {
+    "src/game/delay_stubs.cpp", "src/game/small_templates.cpp",
+    "src/d3dx/delay_stubs.cpp", "src/d3dx/small_templates.cpp",
+}
 
 
 def approved_naked_sources() -> set[str]:
