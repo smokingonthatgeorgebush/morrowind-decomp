@@ -41,7 +41,7 @@ The Steam copy's entry point is inside `.bind`, and its PE timestamp is scramble
 |---|---|
 | NetImmerse 4.0 (Numerical Design Ltd.) | "Copyright 2001 Numerical Design, Ltd.", 130 `Ni*` class name strings (NiNode, NiAVObject, NiDX8Renderer...) |
 | D3DX8 (statically linked) | no `d3dx8*.dll` import, but D3DX PSGP strings (`DisableD3DXPSGP`), D3DX HRESULTs and the texture/image loader are in `.text`; see [third-party.md](third-party.md) |
-| libpng 1.0.5 | version string `1.0.5` and libpng error messages; used by D3DX's PNG decoder |
+| libpng 1.0.5 | version string `1.0.5` and libpng error messages; used by D3DX's PNG decoder; 56 read-side functions matched, see [libpng.md](libpng.md) |
 | zlib 1.1.3 | version string `1.1.3` next to zlib error messages; matches `ZLIB_VERSION` in the 1.1.3 source |
 | libjpeg 6a (IJG) | "Copyright (C) 1996, Thomas G. Lane" is exactly `JCOPYRIGHT` in 6a (6b says 1998) |
 
