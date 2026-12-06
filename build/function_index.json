@@ -1,7 +1,14 @@
 {
  "target": "Morrowind.exe 1.6.1820",
  "method": "heuristic (16-byte aligned starts after nop padding, plus call/pointer targets), merged with a Ghidra 12 analysis",
- "note": "addresses and sizes only; size excludes trailing nop padding",
+ "note": "addresses and sizes only; size excludes trailing nop padding. Third-party region 0x00667362-0x00693ec0 is statically linked Microsoft D3DX8 with libjpeg 6a, libpng 1.0.5 and zlib 1.1.3; it is not game code (docs/third-party.md).",
+ "third_party_regions": [
+  {
+   "name": "Microsoft D3DX8 (static; includes libjpeg 6a, libpng 1.0.5, zlib 1.1.3)",
+   "start": "0x00667362",
+   "end": "0x00693ec0"
+  }
+ ],
  "sections": {
   ".text": [
    "0x00401000",

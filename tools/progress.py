@@ -57,6 +57,37 @@ ASM_SOURCES = {
     "src/asm/tail_thunks2.cpp",
     "src/game/delay_stubs.cpp",
 }
+# Libraries whose source is public and is compiled into the executable.  Their
+# functions are third-party code, never "game code hand-written".
+THIRD_PARTY_PUBLIC = ("zlib", "libjpeg")
+
+
+def source_kind(src: str) -> str:
+    """Classify one matched function by the source file that produces it.
+
+    Only ``hand-written`` is game code.  NetImmerse and the public libraries
+    (zlib, IJG libjpeg) are third-party code even though they are being
+    reconstructed here.  Vendor MMX sources keep their own category.
+    """
+    if src in VENDOR_SOURCES:
+        return "vendor"
+    if src in ASM_SOURCES:
+        return "asm-matched"
+    if src in GENERATED_SOURCES or src.startswith("src/game/folded_"):
+        return "generated"
+    if src.startswith("src/tu/"):
+        return "initialisers"
+    if src.startswith("src/zlib/"):
+        return "zlib"
+    if src.startswith("src/libjpeg/"):
+        return "libjpeg"
+    if src.startswith("src/ni/"):
+        return "netimmerse"
+    if src.startswith("src/game/"):
+        return "hand-written"
+    return "other"
+
+
 NOREPLY = re.compile(r"^(?:(\d+)\+)?([A-Za-z0-9-]+)@users\.noreply\.github\.com$")
 AUTHOR = re.compile(r"^(.*?)\s*<([^>]*)>$")
 _LOGINS: dict[str, str | None] = {}
@@ -225,19 +256,7 @@ def main() -> None:
         mod = module_of.get(a, "game")
         by_module[mod]["functions"] += 1
         by_module[mod]["bytes"] += index[a]
-        srcf = source_of.get(a, "")
-        if srcf in VENDOR_SOURCES:
-            kind = "vendor"
-        elif srcf in ASM_SOURCES:
-            kind = "asm-matched"
-        elif srcf in GENERATED_SOURCES or srcf.startswith("src/game/folded_"):
-            kind = "generated"
-        elif srcf.startswith("src/tu/"):
-            kind = "initialisers"
-        elif srcf.startswith("src/"):
-            kind = "hand-written"
-        else:
-            kind = "other"
+        kind = source_kind(source_of.get(a, ""))
         by_kind[kind]["functions"] += 1
         by_kind[kind]["bytes"] += index[a]
 

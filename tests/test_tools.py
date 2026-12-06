@@ -13,6 +13,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -325,6 +326,58 @@ class PrGuardTests(unittest.TestCase):
         added, seen = pg.added_unit_addresses([{"filename": "build/units.json"}])
         self.assertEqual(added, set())
         self.assertFalse(seen)
+
+
+class StatusTableTests(unittest.TestCase):
+    """The README status table must not double-count third-party code."""
+
+    CATEGORIES = (
+        "Game code hand-written",
+        "Generated C++ wrappers",
+        "Asm-matched thunks/routines",
+        "Vendor MMX routines",
+        "Third-party libraries (public source)",
+        "Static initialisers",
+        "NetImmerse hand-written",
+    )
+    NUMBER = re.compile(r"\*\*([\d,]+) functions, ([\d,]+) bytes")
+
+    def _rows(self):
+        import update_readme
+        rows = {}
+        for line in update_readme.render().splitlines():
+            parts = line.split("|")
+            if len(parts) < 4:
+                continue
+            label = parts[1].strip()
+            m = self.NUMBER.search(parts[2])
+            if m and label:
+                rows[label] = (int(m.group(1).replace(",", "")), int(m.group(2).replace(",", "")))
+        return rows
+
+    def test_category_rows_sum_to_matched_total(self):
+        rows = self._rows()
+        for label in self.CATEGORIES:
+            self.assertIn(label, rows, f"missing status row: {label}")
+        categories = [label for label in rows if label in self.CATEGORIES or label == "Other/unclassified"]
+        total = rows["Matched in total"]
+        self.assertEqual((sum(rows[c][0] for c in categories), sum(rows[c][1] for c in categories)),
+                         total, "top-level category rows do not sum to 'Matched in total'")
+
+    def test_library_sub_rows_are_included_in_third_party_row(self):
+        rows = self._rows()
+        third = rows["Third-party libraries (public source)"]
+        zlib = rows["↳ zlib 1.1.3"]
+        jpeg = rows["↳ IJG libjpeg 6a (C)"]
+        self.assertEqual((zlib[0] + jpeg[0], zlib[1] + jpeg[1]), third)
+
+    def test_third_party_sources_are_not_hand_written(self):
+        from progress import source_kind
+        self.assertEqual(source_kind("src/game/actor.cpp"), "hand-written")
+        self.assertEqual(source_kind("src/zlib/inflate.c"), "zlib")
+        self.assertEqual(source_kind("src/libjpeg/jdapimin.c"), "libjpeg")
+        self.assertEqual(source_kind("src/libjpeg/vendor/miint.c"), "vendor")
+        self.assertEqual(source_kind("src/ni/ni_point3.cpp"), "netimmerse")
 
 
 @unittest.skipUnless(CLANG and os.environ.get("MW_IMAGE"), "set MW_IMAGE to run against Morrowind.exe")

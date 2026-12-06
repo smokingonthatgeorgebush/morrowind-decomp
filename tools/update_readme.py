@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mwtools.project import ROOT, load_index, load_units  # noqa: E402
-from progress import ASM_SOURCES, GENERATED_SOURCES, VENDOR_SOURCES  # noqa: E402
+from progress import THIRD_PARTY_PUBLIC, source_kind  # noqa: E402
 
 README = ROOT / "README.md"
 START = "<!-- status-table:start -->"
@@ -36,19 +36,7 @@ def stats() -> dict:
         b = index.get(a, 0)
         by_module[module_of.get(a, "game")]["functions"] += 1
         by_module[module_of.get(a, "game")]["bytes"] += b
-        src = source_of.get(a, "")
-        if src in VENDOR_SOURCES:
-            kind = "vendor"
-        elif src in ASM_SOURCES:
-            kind = "asm-matched"
-        elif src in GENERATED_SOURCES or src.startswith("src/game/folded_"):
-            kind = "generated"
-        elif src.startswith("src/tu/"):
-            kind = "initialisers"
-        elif src.startswith("src/"):
-            kind = "hand-written"
-        else:
-            kind = "other"
+        kind = source_kind(source_of.get(a, ""))
         by_kind[kind]["functions"] += 1
         by_kind[kind]["bytes"] += b
     return {
@@ -74,14 +62,17 @@ def _share(part: int, whole: int, digits: int = 2) -> str:
 def render() -> str:
     s = stats()
     total_bytes = s["total_bytes"]
-    hand = s["by_kind"]["hand-written"]
-    generated = s["by_kind"]["generated"]
-    asm = s["by_kind"]["asm-matched"]
-    vendor = s["by_kind"]["vendor"]
-    initial = s["by_kind"]["initialisers"]
-    ni = s["by_module"]["netimmerse"]
-    zlib = s["by_module"]["zlib"]
-    jpeg = s["by_module"]["libjpeg"]
+    kind = s["by_kind"]
+    hand = kind["hand-written"]
+    generated = kind["generated"]
+    asm = kind["asm-matched"]
+    vendor = kind["vendor"]
+    initial = kind["initialisers"]
+    ni = kind["netimmerse"]
+    third = {name: kind[name] for name in THIRD_PARTY_PUBLIC}
+    third_functions = sum(v["functions"] for v in third.values())
+    third_bytes = sum(v["bytes"] for v in third.values())
+    other = kind["other"]
     lines = [
         START,
         "| | |",
@@ -90,17 +81,20 @@ def render() -> str:
         _row("Functions found", f"{s['total_functions']:,} (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE)"),
         _row("Code in scope", f"{total_bytes:,} bytes"),
         _row("Source files found", f"{s['tu_files']:,} original `src/tu/` blocks; {s['units']:,} units in the recipe"),
-        _row("Game code hand-written", f"**{hand['functions']:,} functions, {hand['bytes']:,} bytes ({_share(hand['bytes'], total_bytes)})** — includes the zlib and libjpeg functions below — actual hand-decompiled C++ in `src/`, up to the 5,492-byte `UI_GetPaletteColour`"),
+        _row("Game code hand-written", f"**{hand['functions']:,} functions, {hand['bytes']:,} bytes ({_share(hand['bytes'], total_bytes)})** — hand-decompiled game C++ in `src/game/` only, up to the 5,492-byte `UI_GetPaletteColour`; third-party libraries and NetImmerse are separate rows"),
         _row("Generated C++ wrappers", f"**{generated['functions']:,} functions, {generated['bytes']:,} bytes ({_share(generated['bytes'], total_bytes)})** — template-generated getters/setters/constructors from the repository generators"),
         _row("Asm-matched thunks/routines", f"**{asm['functions']:,} functions, {asm['bytes']:,} bytes ({_share(asm['bytes'], total_bytes)})** — exact naked-asm bodies for tiny wrappers and library/CRT thunks; byte-correct, but not high-level decompilation"),
-        _row("Vendor MMX routines", f"**{vendor['functions']:,} functions, {vendor['bytes']:,} bytes ({_share(vendor['bytes'], total_bytes)})** — approved Intel/D3DX sources under their own notices; not hand-written"),
+        _row("Vendor MMX routines", f"**{vendor['functions']:,} functions, {vendor['bytes']:,} bytes ({_share(vendor['bytes'], total_bytes)})** — approved Intel/D3DX sources under their own notices; not hand-written and not counted in the library row below"),
+        _row("Third-party libraries (public source)", f"**{third_functions:,} functions, {third_bytes:,} bytes ({_share(third_bytes, total_bytes)})** — zlib 1.1.3 and IJG libjpeg 6a C, statically linked; detail rows below are included in this total"),
+        _row("↳ zlib 1.1.3", f"**{third['zlib']['functions']:,} functions, {third['zlib']['bytes']:,} bytes ({_share(third['zlib']['bytes'], total_bytes)})** — all 21 linked functions matched with VC7.1 `/O2 /Os /G5`; 74 other source functions were link-eliminated (see [docs/zlib.md](docs/zlib.md))"),
+        _row("↳ IJG libjpeg 6a (C)", f"**{third['libjpeg']['functions']:,} functions, {third['libjpeg']['bytes']:,} bytes ({_share(third['libjpeg']['bytes'], total_bytes)})** — linked C functions matched with VC7.0 except two VC6 adapters; Microsoft `jpglib6a` build (see [docs/libjpeg.md](docs/libjpeg.md))"),
         _row("Static initialisers", f"**{initial['functions']:,} functions, {initial['bytes']:,} bytes ({_share(initial['bytes'], total_bytes)})** — the original compiler-generated `NI_REGISTER_LOADER` / RTTI / `<iostream>` boilerplate in `src/tu/`"),
-        _row("NetImmerse hand-written", f"**{ni['functions']:,} functions, {ni['bytes']:,} bytes ({_share(ni['bytes'], total_bytes)})**"),
-        _row("zlib 1.1.3", f"**21/21 linked functions matched** (7,556 bytes) with VC7.1 `/O2 /Os /G5`; the other 74 source functions were link-eliminated (see [docs/zlib.md](docs/zlib.md))"),
-        _row("IJG libjpeg 6a", f"**{jpeg['functions']:,} linked functions matched** ({jpeg['bytes']:,} bytes); Microsoft `jpglib6a` build, MMX IDCT notes in [docs/libjpeg.md](docs/libjpeg.md)"),
+        _row("NetImmerse hand-written", f"**{ni['functions']:,} functions, {ni['bytes']:,} bytes ({_share(ni['bytes'], total_bytes)})** — engine code under `src/ni/`; not counted as game code"),
         _row("Matched in total", f"**{s['matched_functions']:,} functions, {s['matched_bytes']:,} bytes ({_share(s['matched_bytes'], total_bytes, 1)})** in {s['units']:,} source files"),
-        END,
     ]
+    if other["functions"]:
+        lines.insert(-1, _row("Other/unclassified", f"**{other['functions']:,} functions, {other['bytes']:,} bytes ({_share(other['bytes'], total_bytes)})**"))
+    lines.append(END)
     return "\n".join(lines)
 
 

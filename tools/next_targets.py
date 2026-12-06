@@ -34,9 +34,9 @@ from mwtools.project import INDEX_JSON, ROOT, UNITS_JSON, fmt_addr, load_json, p
 # The executable's sections (docs/target.md), used to tell agents where a
 # function lives so they can pick a subsystem they recognise.
 REGIONS = [
-    ("game code",           0x00401000, 0x00679000),
-    ("zlib",                0x00679000, 0x00694000),
-    ("library (no /Ob2)",   0x00694000, 0x006A2000),
+    ("game code",           0x00401000, 0x00667362),
+    ("third-party D3DX8",   0x00667362, 0x00693EC0),
+    ("library (no /Ob2)",   0x00693EC0, 0x006A2000),
     ("CRT / import thunks", 0x006A2000, 0x00737000),
     ("TAKEOUT_ section",    0x00737000, 0x00740000),
     ("data (not code)",     0x00740000, 0x00800000),
