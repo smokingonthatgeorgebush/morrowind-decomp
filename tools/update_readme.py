@@ -36,7 +36,7 @@ def stats() -> dict:
         b = index.get(a, 0)
         by_module[module_of.get(a, "game")]["functions"] += 1
         by_module[module_of.get(a, "game")]["bytes"] += b
-        kind = source_kind(source_of.get(a, ""))
+        kind = source_kind(a, source_of.get(a, ""))
         by_kind[kind]["functions"] += 1
         by_kind[kind]["bytes"] += b
     return {
@@ -72,6 +72,7 @@ def render() -> str:
     third = {name: kind[name] for name in THIRD_PARTY_PUBLIC}
     third_functions = sum(v["functions"] for v in third.values())
     third_bytes = sum(v["bytes"] for v in third.values())
+    d3dx = kind["d3dx-support"]
     other = kind["other"]
     lines = [
         START,
@@ -84,10 +85,11 @@ def render() -> str:
         _row("Game code hand-written", f"**{hand['functions']:,} functions, {hand['bytes']:,} bytes ({_share(hand['bytes'], total_bytes)})** — hand-decompiled game C++ in `src/game/` only, up to the 5,492-byte `UI_GetPaletteColour`; third-party libraries and NetImmerse are separate rows"),
         _row("Generated C++ wrappers", f"**{generated['functions']:,} functions, {generated['bytes']:,} bytes ({_share(generated['bytes'], total_bytes)})** — template-generated getters/setters/constructors from the repository generators"),
         _row("Asm-matched thunks/routines", f"**{asm['functions']:,} functions, {asm['bytes']:,} bytes ({_share(asm['bytes'], total_bytes)})** — exact naked-asm bodies for tiny wrappers and library/CRT thunks; byte-correct, but not high-level decompilation"),
-        _row("Vendor MMX routines", f"**{vendor['functions']:,} functions, {vendor['bytes']:,} bytes ({_share(vendor['bytes'], total_bytes)})** — approved Intel/D3DX sources under their own notices; not hand-written and not counted in the library row below"),
+        _row("Vendor MMX routines", f"**{vendor['functions']:,} functions, {vendor['bytes']:,} bytes ({_share(vendor['bytes'], total_bytes)})** — Intel MMX code (Microsoft D3DX build), sourced via nanoFramework (MIT); not hand-written and not counted in the library row below"),
         _row("Third-party libraries (public source)", f"**{third_functions:,} functions, {third_bytes:,} bytes ({_share(third_bytes, total_bytes)})** — zlib 1.1.3 and IJG libjpeg 6a C, statically linked; detail rows below are included in this total"),
         _row("↳ zlib 1.1.3", f"**{third['zlib']['functions']:,} functions, {third['zlib']['bytes']:,} bytes ({_share(third['zlib']['bytes'], total_bytes)})** — all 21 linked functions matched with VC7.1 `/O2 /Os /G5`; 74 other source functions were link-eliminated (see [docs/zlib.md](docs/zlib.md))"),
         _row("↳ IJG libjpeg 6a (C)", f"**{third['libjpeg']['functions']:,} functions, {third['libjpeg']['bytes']:,} bytes ({_share(third['libjpeg']['bytes'], total_bytes)})** — linked C functions matched with VC7.0 except two VC6 adapters; Microsoft `jpglib6a` build (see [docs/libjpeg.md](docs/libjpeg.md))"),
+        _row("D3DX8 support code (generated/asm)", f"**{d3dx['functions']:,} functions, {d3dx['bytes']:,} bytes ({_share(d3dx['bytes'], total_bytes)})** — generated/asm helpers inside the statically linked D3DX8 region; not game code, not public-source code"),
         _row("Static initialisers", f"**{initial['functions']:,} functions, {initial['bytes']:,} bytes ({_share(initial['bytes'], total_bytes)})** — the original compiler-generated `NI_REGISTER_LOADER` / RTTI / `<iostream>` boilerplate in `src/tu/`"),
         _row("NetImmerse hand-written", f"**{ni['functions']:,} functions, {ni['bytes']:,} bytes ({_share(ni['bytes'], total_bytes)})** — engine code under `src/ni/`; not counted as game code"),
         _row("Matched in total", f"**{s['matched_functions']:,} functions, {s['matched_bytes']:,} bytes ({_share(s['matched_bytes'], total_bytes, 1)})** in {s['units']:,} source files"),

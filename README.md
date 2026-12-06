@@ -18,24 +18,25 @@ Early days, but moving fast. The compiler and flags are confirmed, the tooling i
 | Target | `Morrowind.exe` 1.6.1820 (GOTY), x86, linked with Visual C++ 6.0 |
 | Functions found | 31,118 (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE) |
 | Code in scope | 3,210,241 bytes |
-| Source files found | 1,173 original `src/tu/` blocks; 1,345 units in the recipe |
+| Source files found | 1,173 original `src/tu/` blocks; 1,348 units in the recipe |
 | Game code hand-written | **607 functions, 56,023 bytes (1.75%)** — hand-decompiled game C++ in `src/game/` only, up to the 5,492-byte `UI_GetPaletteColour`; third-party libraries and NetImmerse are separate rows |
-| Generated C++ wrappers | **1,252 functions, 21,999 bytes (0.69%)** — template-generated getters/setters/constructors from the repository generators |
-| Asm-matched thunks/routines | **2,080 functions, 18,840 bytes (0.59%)** — exact naked-asm bodies for tiny wrappers and library/CRT thunks; byte-correct, but not high-level decompilation |
-| Vendor MMX routines | **3 functions, 3,158 bytes (0.10%)** — approved Intel/D3DX sources under their own notices; not hand-written and not counted in the library row below |
+| Generated C++ wrappers | **1,145 functions, 19,769 bytes (0.62%)** — template-generated getters/setters/constructors from the repository generators |
+| Asm-matched thunks/routines | **2,065 functions, 18,399 bytes (0.57%)** — exact naked-asm bodies for tiny wrappers and library/CRT thunks; byte-correct, but not high-level decompilation |
+| Vendor MMX routines | **3 functions, 3,158 bytes (0.10%)** — Intel MMX code (Microsoft D3DX build), sourced via nanoFramework (MIT); not hand-written and not counted in the library row below |
 | Third-party libraries (public source) | **192 functions, 45,612 bytes (1.42%)** — zlib 1.1.3 and IJG libjpeg 6a C, statically linked; detail rows below are included in this total |
 | ↳ zlib 1.1.3 | **21 functions, 7,556 bytes (0.24%)** — all 21 linked functions matched with VC7.1 `/O2 /Os /G5`; 74 other source functions were link-eliminated (see [docs/zlib.md](docs/zlib.md)) |
 | ↳ IJG libjpeg 6a (C) | **171 functions, 38,056 bytes (1.19%)** — linked C functions matched with VC7.0 except two VC6 adapters; Microsoft `jpglib6a` build (see [docs/libjpeg.md](docs/libjpeg.md)) |
+| D3DX8 support code (generated/asm) | **124 functions, 2,699 bytes (0.08%)** — generated/asm helpers inside the statically linked D3DX8 region; not game code, not public-source code |
 | Static initialisers | **17,232 functions, 379,148 bytes (11.81%)** — the original compiler-generated `NI_REGISTER_LOADER` / RTTI / `<iostream>` boilerplate in `src/tu/` |
-| NetImmerse hand-written | **84 functions, 724 bytes (0.02%)** — engine code under `src/ni/`; not counted as game code |
-| Matched in total | **21,450 functions, 525,504 bytes (16.4%)** in 1,345 source files |
+| NetImmerse hand-written | **82 functions, 696 bytes (0.02%)** — engine code under `src/ni/`; not counted as game code |
+| Matched in total | **21,450 functions, 525,504 bytes (16.4%)** in 1,348 source files |
 <!-- status-table:end -->
 
-The total is intentionally broken out: “hand-written” means reconstructed **game** C++ logic; third-party libraries, NetImmerse, generated wrappers and asm-matched bodies are kept in separate rows so they do not inflate the game-code number. The top-level category rows add up exactly to “Matched in total”; the `↳` zlib and libjpeg rows are detail lines inside the third-party row, not extra bytes.
+The total is intentionally broken out: “hand-written” means reconstructed **game** C++ logic; third-party libraries, D3DX8 support code (generated/asm), NetImmerse, generated wrappers and asm-matched bodies are kept in separate rows so they do not inflate the game-code number. Classification is by address first: anything in the statically linked D3DX8 region is third-party whatever file it lives in. The top-level category rows add up exactly to “Matched in total”; the `↳` zlib and libjpeg rows are detail lines inside the third-party row, not extra bytes.
 
-### Why the number went down from 24% to 15.9%
+### Why the number went down from the early bulk pass
 
-An earlier bulk pass reached roughly 24% by generating 6,000 naked-assembly bodies and counting them as matches. They assembled to the right bytes, but they were not decompiled C++ and could not be reviewed as code, so that batch was removed. Only the hand-written C++ row is reconstructed game logic; generated wrappers, exact asm thunks and the original compiler initialisers are reported separately so the headline number is not inflated. The removed commits and the old `verified-*` tags are still in the history and still verify the commits they were built from.
+An earlier bulk pass reached roughly 24% by generating 6,000 naked-assembly bodies and counting them as matches. They assembled to the right bytes, but they were not decompiled C++ and could not be reviewed as code, so that batch was removed. Only the hand-written C++ row is reconstructed game logic; generated wrappers, exact asm thunks, D3DX8 support helpers and the original compiler initialisers are reported separately so the headline number is not inflated. The removed commits and the old `verified-*` tags are still in the history and still verify the commits they were built from.
 
 ### Can I trust these numbers?
 
