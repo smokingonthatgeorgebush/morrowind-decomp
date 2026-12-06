@@ -100390,7 +100390,13 @@
         {
           "address": "0x006617b0",
           "name": "?CallArg006617b0@@YAXPAX@Z"
-        },
+        }
+      ]
+    },
+    {
+      "source": "src/d3dx/folded_getters.cpp",
+      "module": "d3dx",
+      "functions": [
         {
           "address": "0x006675ed",
           "name": "?Get@F006675ed@@QAEPAV1@XZ"
@@ -100678,7 +100684,13 @@
         {
           "address": "0x0066735c",
           "name": "_F_0066735c"
-        },
+        }
+      ]
+    },
+    {
+      "source": "src/d3dx/small_templates.cpp",
+      "module": "d3dx",
+      "functions": [
         {
           "address": "0x006685ff",
           "name": "_F_006685ff"
@@ -100902,8 +100914,8 @@
       ]
     },
     {
-      "source": "src/game/ni_ctors_o1.cpp",
-      "module": "game",
+      "source": "src/d3dx/constructors_o1.cpp",
+      "module": "d3dx",
       "functions": [
         {
           "address": "0x0067569d",
@@ -101109,8 +101121,8 @@
       }
     },
     {
-      "source": "src/game/ni_dtors_o1.cpp",
-      "module": "game",
+      "source": "src/d3dx/scalar_dtors_o1.cpp",
+      "module": "d3dx",
       "functions": [
         {
           "address": "0x0066be86",
@@ -101530,7 +101542,13 @@
         {
           "address": "0x004d3fb0",
           "name": "??0C004d3fb0@@QAE@XZ"
-        },
+        }
+      ]
+    },
+    {
+      "source": "src/d3dx/folded_micro.cpp",
+      "module": "d3dx",
+      "functions": [
         {
           "address": "0x0066daea",
           "name": "??0C0066daea@@QAE@XZ"
@@ -101538,8 +101556,8 @@
       ]
     },
     {
-      "source": "src/game/delay_stubs.cpp",
-      "module": "game",
+      "source": "src/d3dx/delay_stubs.cpp",
+      "module": "d3dx",
       "functions": [
         {
           "address": "0x00668bc6",

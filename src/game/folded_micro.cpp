@@ -13,8 +13,6 @@ class C004d3fa0 { public: int m0; int m4; int m8; C004d3fa0(); };
 C004d3fa0::C004d3fa0() { m4 = 0; m8 = 0; m0 = 0; }
 class C004d3fb0 { public: int m0; int m4; int m8; C004d3fb0(); };
 C004d3fb0::C004d3fb0() { m0 = 0; m4 = 0; m8 = 0; }
-class C0066daea { public: int m0; int m4; int m8; C0066daea(); };
-C0066daea::C0066daea() { m0 = 0; m4 = 0; m8 = 0; }
 
 class G00453260 { public: char pad[0x90]; int a, b, c; void Get(V3* out) const; };
 void G00453260::Get(V3* out) const { out->a = a; out->b = b; out->c = c; }

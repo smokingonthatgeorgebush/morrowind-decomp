@@ -31,16 +31,6 @@ public:
     void Set(int, int);
 };
 void F0058d230::Set(int, int) {}// 0x006675ed
-class F006675ed {
-public:
-    F006675ed* Get();
-};
-F006675ed* F006675ed::Get() { return this; }// 0x00671bb7
-class F00671bb7 {
-public:
-    void Set(int, int, int);
-};
-void F00671bb7::Set(int, int, int) {}// 0x0040d3b0
 class F0040d3b0 {
 public:
     float Get();
@@ -1564,36 +1554,6 @@ public:
     void Forward();
 };
 void F0064bb70::Forward() { FUN_0064bb80(); }// 0x0067142c
-extern "C" void FUN_006713a7();
-class F0067142c {
-public:
-    void Forward();
-};
-void F0067142c::Forward() { FUN_006713a7(); }// 0x00671844
-extern "C" void FUN_00671416();
-class F00671844 {
-public:
-    void Forward();
-};
-void F00671844::Forward() { FUN_00671416(); }// 0x0067666a
-extern "C" void FUN_00671ba4();
-class F0067666a {
-public:
-    void Forward();
-};
-void F0067666a::Forward() { FUN_00671ba4(); }// 0x0067669f
-extern "C" void FUN_00671eb1();
-class F0067669f {
-public:
-    void Forward();
-};
-void F0067669f::Forward() { FUN_00671eb1(); }// 0x00676f15
-extern "C" void FUN_00676708();
-class F00676f15 {
-public:
-    void Forward();
-};
-void F00676f15::Forward() { FUN_00676708(); }// 0x00677362
 extern "C" void FUN_0067ebf5();
 class F00677362 {
 public:

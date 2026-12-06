@@ -191,7 +191,7 @@ def main(argv: list[str] | None = None) -> None:
     if args.asm:
         sizes = {parse_addr(a): size for a, size in index}
         asm_sources = {u["source"] for u in units["units"]
-                       if u["source"].startswith("src/asm/") or u["source"] == "src/game/delay_stubs.cpp"}
+                       if u["source"].startswith("src/asm/") or u["source"] in {"src/game/delay_stubs.cpp", "src/d3dx/delay_stubs.cpp"}}
         rows = []
         for u in units["units"]:
             if u["source"] not in asm_sources:

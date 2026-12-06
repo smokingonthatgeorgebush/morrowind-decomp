@@ -29,20 +29,25 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mwtools.project import INDEX_JSON, ROOT, UNITS_JSON, load_json, load_units, parse_addr, save_json  # noqa: E402
+from mwtools.project import (INDEX_JSON, ROOT, UNITS_JSON, in_third_party_region, load_json,  # noqa: E402
+                             load_units, parse_addr, save_json)
 
 DATA = ROOT / "site" / "data"
 ADDR_LINE = re.compile(r'"address":\s*"(0x[0-9a-fA-F]+)"')
 # Sources emitted by the repository's generators, not hand-decompiled C++.
 GENERATED_SOURCES = {
     "src/game/small_templates.cpp",
-    "src/game/ni_ctors_o1.cpp",
-    "src/game/ni_dtors_o1.cpp",
     "src/game/ui_global_inits.cpp",
     "src/game/ni_register_loaders_00401340.cpp",
     "src/generated/const_returns.cpp",
     "src/generated/leaf_accessors.cpp",
     "src/generated/call_wrappers.cpp",
+    "src/d3dx/small_templates.cpp",
+    "src/d3dx/constructors_o1.cpp",
+    "src/d3dx/scalar_dtors_o1.cpp",
+    "src/d3dx/delay_stubs.cpp",
+    "src/d3dx/folded_getters.cpp",
+    "src/d3dx/folded_micro.cpp",
 }
 # Exact naked-asm bodies/thunks generated from the target instruction stream.
 VENDOR_SOURCES = {
@@ -55,32 +60,40 @@ ASM_SOURCES = {
     "src/asm/jump_thunks2.cpp",
     "src/asm/tail_thunks.cpp",
     "src/asm/tail_thunks2.cpp",
-    "src/game/delay_stubs.cpp",
+    "src/d3dx/delay_stubs.cpp",
 }
 # Libraries whose source is public and is compiled into the executable.  Their
 # functions are third-party code, never "game code hand-written".
-THIRD_PARTY_PUBLIC = ("zlib", "libjpeg")
+THIRD_PARTY_PUBLIC = ("zlib", "libjpeg", "libpng")
+PUBLIC_SOURCE_KIND = {
+    "src/zlib/": "zlib",
+    "src/libjpeg/": "libjpeg",
+    "src/libpng/": "libpng",
+}
 
 
-def source_kind(src: str) -> str:
-    """Classify one matched function by the source file that produces it.
+def source_kind(address: int, src: str) -> str:
+    """Classify one matched function by address first, source path second.
 
-    Only ``hand-written`` is game code.  NetImmerse and the public libraries
-    (zlib, IJG libjpeg) are third-party code even though they are being
-    reconstructed here.  Vendor MMX sources keep their own category.
+    Anything in a ``third_party_regions`` range from function_index.json is
+    third-party code, whatever file it happens to live in.  Public-source
+    libraries and vendor MMX keep their own categories; the remaining D3DX
+    support code is reported separately.  Only code outside those regions and
+    under ``src/game/`` is game code.
     """
     if src in VENDOR_SOURCES:
         return "vendor"
+    for prefix, kind in PUBLIC_SOURCE_KIND.items():
+        if src.startswith(prefix):
+            return kind
+    if in_third_party_region(address):
+        return "d3dx-support"
     if src in ASM_SOURCES:
         return "asm-matched"
-    if src in GENERATED_SOURCES or src.startswith("src/game/folded_"):
+    if src in GENERATED_SOURCES or src.startswith("src/game/folded_") or src.startswith("src/d3dx/"):
         return "generated"
     if src.startswith("src/tu/"):
         return "initialisers"
-    if src.startswith("src/zlib/"):
-        return "zlib"
-    if src.startswith("src/libjpeg/"):
-        return "libjpeg"
     if src.startswith("src/ni/"):
         return "netimmerse"
     if src.startswith("src/game/"):
@@ -256,7 +269,7 @@ def main() -> None:
         mod = module_of.get(a, "game")
         by_module[mod]["functions"] += 1
         by_module[mod]["bytes"] += index[a]
-        kind = source_kind(source_of.get(a, ""))
+        kind = source_kind(a, source_of.get(a, ""))
         by_kind[kind]["functions"] += 1
         by_kind[kind]["bytes"] += index[a]
 

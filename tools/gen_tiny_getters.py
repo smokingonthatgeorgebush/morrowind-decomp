@@ -15,8 +15,8 @@ Recognised patterns (each verified byte-for-byte against the compiler):
   xor al,al; ret                          bool Get() { return false; }
   ret N                                   void Set(...N/4 ints) {}
 
-Generated code goes to src/game/folded_getters.cpp; entries are appended to
-build/units.json. The file is ordinary C++: edit or replace any function once
+Generated code goes to src/game/folded_getters.cpp outside the D3DX region and
+src/d3dx/folded_getters.cpp inside it; entries are appended to build/units.json. The file is ordinary C++: edit or replace any function once
 you identify the class it belongs to.
 LEGACY (frozen): image-dependent; no CI --check. See CLAUDE.md/CONTRIBUTING.md.
 """
@@ -31,10 +31,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from diff_function import disasm  # noqa: E402
-from mwtools.project import ROOT, load_index, resolve_image_path  # noqa: E402
+from mwtools.project import ROOT, in_third_party_region, load_index, resolve_image_path  # noqa: E402
 from mwtools.pe import PEImage  # noqa: E402
 
 SOURCE = "src/game/folded_getters.cpp"
+D3DX_SOURCE = "src/d3dx/folded_getters.cpp"
 # Functions whose codegen depends on register allocation we cannot steer yet.
 BLACKLIST = {0x00563CC0, 0x006770A6}
 HEADER = """\
@@ -1119,10 +1120,10 @@ def main() -> None:
     idx = load_index()
     units_doc = json.loads((ROOT / "build/units.json").read_text())
     have = set()
-    unit = None
+    units_by_source = {}
     for u in units_doc["units"]:
-        if u["source"] == SOURCE:
-            unit = u
+        if u["source"] in (SOURCE, D3DX_SOURCE):
+            units_by_source[u["source"]] = u
         for f in u.get("functions", []):
             a = f["address"]
             have.add(int(a, 16) if isinstance(a, str) else a)
@@ -1161,14 +1162,22 @@ def main() -> None:
     if args.dry_run:
         return
 
-    path = ROOT / SOURCE
     # Compute every definition first (no partial writes if one raises), and
-    # skip any address already present in the file from an earlier run, plus
-    # any pattern whose codegen we cannot express (cpp_for returns None).
-    existing = set(re.findall(r"// 0x([0-9a-f]{8})", path.read_text())) if path.exists() else set()
+    # skip any address already present in either file from an earlier run,
+    # plus any pattern whose codegen we cannot express (cpp_for returns None).
     found = [(a, kind, arg) for a, kind, arg in found if cpp_for(a, kind, arg)[0] is not None]
-    defs = [(a, cpp_for(a, kind, arg)[0]) for a, kind, arg in found if f"{a:08x}" not in existing]
-    if defs:
+    defs_by_source = {SOURCE: [], D3DX_SOURCE: []}
+    for a, kind, arg in found:
+        src = D3DX_SOURCE if in_third_party_region(a) else SOURCE
+        path = ROOT / src
+        existing = set(re.findall(r"// 0x([0-9a-f]{8})", path.read_text())) if path.exists() else set()
+        if f"{a:08x}" not in existing:
+            defs_by_source[src].append((a, cpp_for(a, kind, arg)[0]))
+    for src, defs in defs_by_source.items():
+        if not defs:
+            continue
+        path = ROOT / src
+        path.parent.mkdir(parents=True, exist_ok=True)
         with open(path, "a") as f:
             for a, definition in defs:
                 f.write(f"\n// 0x{a:08x}\n{definition}\n")
@@ -1228,13 +1237,24 @@ def main() -> None:
         elif kind == "strorEmpty" and arg[1] != 0x7C6180:
             symbols["symbols"].setdefault(f"_g_szAt{arg[1]:08x}", f"0x{arg[1]:08x}")
     (ROOT / "build/symbols.json").write_text(json.dumps(symbols, indent=2) + "\n")
-    if unit is None:
-        unit = {"source": SOURCE, "module": "game", "functions": []}
-        units_doc["units"].append(unit)
-    unit["functions"] += entries
-    unit["functions"].sort(key=lambda f: int(f["address"], 16))
+    entries_by_source = {SOURCE: [], D3DX_SOURCE: []}
+    for e in entries:
+        src = D3DX_SOURCE if in_third_party_region(int(e["address"], 16)) else SOURCE
+        entries_by_source[src].append(e)
+    for src, new_entries in entries_by_source.items():
+        if not new_entries:
+            continue
+        unit = units_by_source.get(src)
+        if unit is None:
+            unit = {"source": src, "module": "d3dx" if src == D3DX_SOURCE else "game",
+                    "functions": []}
+            units_doc["units"].append(unit)
+            units_by_source[src] = unit
+        unit["functions"] += new_entries
+        unit["functions"].sort(key=lambda f: int(f["address"], 16))
     (ROOT / "build/units.json").write_text(json.dumps(units_doc, indent=2) + "\n")
-    print(f"appended to {SOURCE} and registered in build/units.json")
+    print("appended to " + " and ".join(s for s in (SOURCE, D3DX_SOURCE) if entries_by_source[s])
+          + " and registered in build/units.json")
 
 
 if __name__ == "__main__":
