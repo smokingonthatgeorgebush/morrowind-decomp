@@ -7,15 +7,24 @@
       "sources": [
         {
           "path": "src/libjpeg/vendor/miint.c",
-          "functions": [{"name": "_midct8x8llm", "address": "0x00692417"}]
+          "functions": [{"name": "_midct8x8llm", "address": "0x00692417"}],
+          "upstream_repo": "https://github.com/nanoframework/nf-interpreter",
+          "upstream_path": "src/nanoFramework.Graphics/Graphics/Core/Support/Jpeg/miint.c",
+          "upstream_commit": "bdf2f35da8af65493b6db1a06577b9bb35e4cd0f"
         },
         {
           "path": "src/libjpeg/vendor/piint.c",
-          "functions": [{"name": "_pidct8x8llm", "address": "0x00691fb5"}]
+          "functions": [{"name": "_pidct8x8llm", "address": "0x00691fb5"}],
+          "upstream_repo": "https://github.com/nanoframework/nf-interpreter",
+          "upstream_path": "src/nanoFramework.Graphics/Graphics/Core/Support/Jpeg/piint.c",
+          "upstream_commit": "bdf2f35da8af65493b6db1a06577b9bb35e4cd0f"
         },
         {
           "path": "src/libjpeg/vendor/mcbcr.c",
-          "functions": [{"name": "_MYCbCr2RGB", "address": "0x0068cb50"}]
+          "functions": [{"name": "_MYCbCr2RGB", "address": "0x0068cb50"}],
+          "upstream_repo": "https://github.com/nanoframework/nf-interpreter",
+          "upstream_path": "src/nanoFramework.Graphics/Graphics/Core/Support/Jpeg/mcbcr.c",
+          "upstream_commit": "bdf2f35da8af65493b6db1a06577b9bb35e4cd0f"
         }
       ]
     }
