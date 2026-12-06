@@ -3212,6 +3212,10 @@
           "name": "?Reopen@TES3File@@QAEHHH@Z"
         },
         {
+          "address": "0x004b47c0",
+          "name": "?Close@TES3File@@QAE_NXZ"
+        },
+        {
           "address": "0x004b48f0",
           "name": "?Delete@TES3File@@QAE_NXZ"
         },
@@ -3302,6 +3306,14 @@
         {
           "address": "0x004b6a40",
           "name": "?ReadRecordHeader@TES3File@@QAE_NXZ"
+        },
+        {
+          "address": "0x004b6a70",
+          "name": "?WriteRecordHeader@TES3File@@QAEHH@Z"
+        },
+        {
+          "address": "0x004b6b00",
+          "name": "?WriteRecordHeader@TES3File@@QAEHHI@Z"
         },
         {
           "address": "0x004b6c50",

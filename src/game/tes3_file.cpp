@@ -20,6 +20,47 @@ bool TES3File::Delete() {
     return DeleteFileA(szPath) ? true : false;
 }
 
+// Deletes the stream; when a save temp file is open, deletes the previous
+// file and renames the temp file over it.
+bool TES3File::Close() {
+    if (m_pIOObject) {
+        delete m_pIOObject;
+        m_pIOObject = 0;
+    }
+    if (m_pIOObjectBeforeSave) {
+        char szFilePath[0x104];
+        char szTempFile[0x104];
+        lstrcpyA(szFilePath, m_szPath);
+        lstrcatA(szFilePath, m_szFileName);
+        lstrcpyA(szTempFile, m_szPath);
+        char* pcDot = strchr(m_szFileName, '.');
+        if (pcDot) {
+            *pcDot = 0;
+            lstrcatA(szTempFile, m_szFileName);
+            lstrcatA(szTempFile, ".tes");
+            *pcDot = '.';
+        } else {
+            lstrcatA(szTempFile, m_szFileName);
+            lstrcatA(szTempFile, ".tes");
+        }
+        FileStream* pBeforeSave = m_pIOObjectBeforeSave;
+        if (pBeforeSave) {
+            delete pBeforeSave;
+        }
+        m_pIOObjectBeforeSave = 0;
+        if (!DeleteFileA(szFilePath)) {
+            m_iErrorCode = 9;
+            ReportWarning("Unable to complete operation due to failure removing previous file.\r\nTemp file remains.");
+            return false;
+        }
+        if (rename(szTempFile, szFilePath)) {
+            m_iErrorCode = 9;
+            ReportWarning("Unable to complete operation due to failure renaming temp file.\r\nTemp file remains.");
+        }
+    }
+    return true;
+}
+
 // Seeks to a file position, resets the record state and primes the first
 // subrecord header.
 bool TES3File::SetFilePointer(unsigned int uiOffset) {
@@ -257,15 +298,32 @@ int TES3File::Write(const void* pData, unsigned int uiSize) {
     return 0;
 }
 
+// Starts a record with flags 0.
+int TES3File::WriteRecordHeader(int iTag) {
+    m_kWriteFormHeader.m_uiTag = iTag;
+    m_kWriteFormHeader.m_uiFlags = 0;
+    RecordHeader* pHeader = &m_kWriteFormHeader;
+    m_kWriteFormHeader.m_uiSize = 0;
+    m_kWriteFormHeader.m_uiUnknown = 0;
+    m_pIOObject->Seek(0, g_aiFileSeekOrigins[2]);
+    m_uiFileOffsetCurrentForm = m_pIOObject->GetPosition();
+    m_uiBytesWritten = 0;
+    if (m_pIOObject->Write(pHeader, sizeof(RecordHeader)) < sizeof(RecordHeader)) {
+        errno;
+        m_iErrorCode = 10;
+        ReportWarning("Write Error in TES file");
+        return m_iErrorCode;
+    }
+    m_iErrorCode = 0;
+    return 0;
+}
+
 // Starts a record at the end of the file; its size is filled in by
 // EndRecord.
-// NOT MATCHING YET (0x004b6b00): the original loads the tag first but stores
-// it through edi (the header pointer the Write call uses) after loading the
-// stream; ours stores it through esi before.
 int TES3File::WriteRecordHeader(int iTag, unsigned int uiFlags) {
+    m_kWriteFormHeader.m_uiTag = iTag;
     m_kWriteFormHeader.m_uiFlags = uiFlags;
     RecordHeader* pHeader = &m_kWriteFormHeader;
-    pHeader->m_uiTag = iTag;
     m_kWriteFormHeader.m_uiSize = 0;
     m_kWriteFormHeader.m_uiUnknown = 0;
     m_pIOObject->Seek(0, g_aiFileSeekOrigins[2]);

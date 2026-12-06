@@ -37,7 +37,6 @@
     "?GetTopicName@Dialogue@@QAEPBDXZ": "0x004b3120",
     "?LoadByPath@TES3File@@QAEHPAD0HH@Z": "0x004b4530",
     "?Close@TES3File@@QAEXXZ": "0x004b47c0",
-    "?WriteRecordHeader@TES3File@@QAEHHI@Z": "0x004b6b00",
     "?WriteChunkData@TES3File@@QAEHIPBXI@Z": "0x004b6ba0",
     "?AddTail@StlList@@QAEXPAX@Z": "0x004d3fc0",
     "?GetNextNode@StlList@@QAEPAUNode@1@PAU21@@Z": "0x004d4270",

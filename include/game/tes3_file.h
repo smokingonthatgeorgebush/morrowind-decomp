@@ -22,7 +22,7 @@ struct SubrecordHeader {     // MWSE GameFile::ChunkHeader
 
 class FileStream {
 public:
-    virtual void VirtualSlot0();
+    virtual ~FileStream();     // vtable +0x00 (scalar deleting destructor)
     virtual void VirtualSlot4();
     virtual int Read(void* pBuffer, unsigned int uiSize);                  // +0x08
     virtual unsigned int Write(const void* pBuffer, unsigned int uiSize);  // +0x0C
@@ -41,12 +41,13 @@ class TES3File {
 public:
     int Reopen(int iMode, int iWritable);                                  // 0x004b4510
     int LoadByPath(char* pcPath, char* pcFileName, int iMode, int iWritable);   // 0x004b4530
-    void Close();                                                          // 0x004b47c0
+    bool Close();                                                          // 0x004b47c0
     bool Delete();                                                         // 0x004b48f0
     void GetModifiedTime(_SYSTEMTIME* pTime);                              // 0x004b5ab0: working name
     bool SetFilePointer(unsigned int uiOffset);                            // 0x004b6520
     int WriteRecordCount();                                                // 0x004b5440: working name
     int Write(const void* pData, unsigned int uiSize);                     // 0x004b6cd0
+    int WriteRecordHeader(int iTag);                                       // 0x004b6a70
     int WriteRecordHeader(int iTag, unsigned int uiFlags);                 // 0x004b6b00
     int EndRecord();                                                       // 0x004b6c50
     int WriteChunkData(unsigned int uiTag, const void* pData, unsigned int uiSize);   // 0x004b6ba0
