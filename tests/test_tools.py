@@ -370,7 +370,10 @@ class StatusTableTests(unittest.TestCase):
         third = rows["Third-party libraries (public source)"]
         zlib = rows["↳ zlib 1.1.3"]
         jpeg = rows["↳ IJG libjpeg 6a (C)"]
-        self.assertEqual((zlib[0] + jpeg[0], zlib[1] + jpeg[1]), third)
+        parts = [zlib, jpeg]
+        if "↳ libpng 1.0.5" in rows:
+            parts.append(rows["↳ libpng 1.0.5"])
+        self.assertEqual((sum(p[0] for p in parts), sum(p[1] for p in parts)), third)
 
     def test_third_party_sources_are_not_hand_written(self):
         from progress import source_kind
