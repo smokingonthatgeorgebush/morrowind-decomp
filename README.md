@@ -18,18 +18,19 @@ Early days, but moving fast. The compiler and flags are confirmed, the tooling i
 | Target | `Morrowind.exe` 1.6.1820 (GOTY), x86, linked with Visual C++ 6.0 |
 | Functions found | 31,118 (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE) |
 | Code in scope | 3,210,241 bytes |
-| Source files found | 1,173 original `src/tu/` blocks; 1,348 units in the recipe |
+| Source files found | 1,173 original `src/tu/` blocks; 1,358 units in the recipe |
 | Game code hand-written | **607 functions, 56,023 bytes (1.75%)** — hand-decompiled game C++ in `src/game/` only, up to the 5,492-byte `UI_GetPaletteColour`; third-party libraries and NetImmerse are separate rows |
 | Generated C++ wrappers | **1,145 functions, 19,769 bytes (0.62%)** — template-generated getters/setters/constructors from the repository generators |
 | Asm-matched thunks/routines | **2,065 functions, 18,399 bytes (0.57%)** — exact naked-asm bodies for tiny wrappers and library/CRT thunks; byte-correct, but not high-level decompilation |
 | Vendor MMX routines | **3 functions, 3,158 bytes (0.10%)** — Intel MMX code (Microsoft D3DX build), sourced via nanoFramework (MIT); not hand-written and not counted in the library row below |
-| Third-party libraries (public source) | **192 functions, 45,612 bytes (1.42%)** — zlib 1.1.3 and IJG libjpeg 6a C, statically linked; detail rows below are included in this total |
+| Third-party libraries (public source) | **248 functions, 54,260 bytes (1.69%)** — zlib 1.1.3, IJG libjpeg 6a and libpng 1.0.5 C, statically linked; detail rows below are included in this total |
 | ↳ zlib 1.1.3 | **21 functions, 7,556 bytes (0.24%)** — all 21 linked functions matched with VC7.1 `/O2 /Os /G5`; 74 other source functions were link-eliminated (see [docs/zlib.md](docs/zlib.md)) |
 | ↳ IJG libjpeg 6a (C) | **171 functions, 38,056 bytes (1.19%)** — linked C functions matched with VC7.0 except two VC6 adapters; Microsoft `jpglib6a` build (see [docs/libjpeg.md](docs/libjpeg.md)) |
+| ↳ libpng 1.0.5 | **56 functions, 8,648 bytes (0.27%)** — linked read-side functions matched with VC7.0; Microsoft `pnglib` configuration (see [docs/libpng.md](docs/libpng.md)) |
 | D3DX8 support code (generated/asm) | **124 functions, 2,699 bytes (0.08%)** — generated/asm helpers inside the statically linked D3DX8 region; not game code, not public-source code |
 | Static initialisers | **17,232 functions, 379,148 bytes (11.81%)** — the original compiler-generated `NI_REGISTER_LOADER` / RTTI / `<iostream>` boilerplate in `src/tu/` |
 | NetImmerse hand-written | **82 functions, 696 bytes (0.02%)** — engine code under `src/ni/`; not counted as game code |
-| Matched in total | **21,450 functions, 525,504 bytes (16.4%)** in 1,348 source files |
+| Matched in total | **21,506 functions, 534,152 bytes (16.6%)** in 1,358 source files |
 <!-- status-table:end -->
 
 The total is intentionally broken out: “hand-written” means reconstructed **game** C++ logic; third-party libraries, D3DX8 support code (generated/asm), NetImmerse, generated wrappers and asm-matched bodies are kept in separate rows so they do not inflate the game-code number. Classification is by address first: anything in the statically linked D3DX8 region is third-party whatever file it lives in. The top-level category rows add up exactly to “Matched in total”; the `↳` zlib and libjpeg rows are detail lines inside the third-party row, not extra bytes.

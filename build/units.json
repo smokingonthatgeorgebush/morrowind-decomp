@@ -112444,6 +112444,373 @@
           "name": "_pidct8x8llm"
         }
       ]
+    },
+    {
+      "source": "src/libpng/png.c",
+      "module": "libpng",
+      "functions": [
+        {
+          "address": "0x0067b520",
+          "name": "_png_sig_cmp"
+        },
+        {
+          "address": "0x0067b5c0",
+          "name": "_png_reset_crc"
+        },
+        {
+          "address": "0x0067b5d8",
+          "name": "_png_calculate_crc"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G6",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc70"
+    },
+    {
+      "source": "src/libpng/pngerror.c",
+      "module": "libpng",
+      "functions": [
+        {
+          "address": "0x006790b0",
+          "name": "_png_format_buffer"
+        },
+        {
+          "address": "0x00679137",
+          "name": "_png_set_error_fn"
+        },
+        {
+          "address": "0x00679184",
+          "name": "_png_chunk_error"
+        },
+        {
+          "address": "0x006791a9",
+          "name": "_png_chunk_warning"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G6",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc70"
+    },
+    {
+      "source": "src/libpng/pngget.c",
+      "module": "libpng",
+      "functions": [
+        {
+          "address": "0x006799fc",
+          "name": "_png_get_valid"
+        },
+        {
+          "address": "0x00679a16",
+          "name": "_png_get_rowbytes"
+        },
+        {
+          "address": "0x00679a2c",
+          "name": "_png_get_channels"
+        },
+        {
+          "address": "0x00679a42",
+          "name": "_png_get_gAMA"
+        },
+        {
+          "address": "0x00679a6b",
+          "name": "_png_get_sRGB"
+        },
+        {
+          "address": "0x00679a96",
+          "name": "_png_get_IHDR"
+        },
+        {
+          "address": "0x00679b67",
+          "name": "_png_get_PLTE"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G6",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc70"
+    },
+    {
+      "source": "src/libpng/pngmem.c",
+      "module": "libpng",
+      "functions": [
+        {
+          "address": "0x0067f764",
+          "name": "_png_destroy_struct"
+        },
+        {
+          "address": "0x0067f771",
+          "name": "_png_malloc"
+        },
+        {
+          "address": "0x0067f7a7",
+          "name": "_png_free"
+        },
+        {
+          "address": "0x0067f7c0",
+          "name": "_png_memcpy_check"
+        },
+        {
+          "address": "0x0067f7e3",
+          "name": "_png_memset_check"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G6",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc70"
+    },
+    {
+      "source": "src/libpng/pngread.c",
+      "module": "libpng",
+      "functions": [
+        {
+          "address": "0x006791ce",
+          "name": "_png_create_read_struct"
+        },
+        {
+          "address": "0x006792d1",
+          "name": "_png_read_info"
+        },
+        {
+          "address": "0x00679444",
+          "name": "_png_read_update_info"
+        },
+        {
+          "address": "0x0067980b",
+          "name": "_png_read_image"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G6",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc70"
+    },
+    {
+      "source": "src/libpng/pngrio.c",
+      "module": "libpng",
+      "functions": [
+        {
+          "address": "0x0067b4b9",
+          "name": "_png_read_data"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G6",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc70"
+    },
+    {
+      "source": "src/libpng/pngrtran.c",
+      "module": "libpng",
+      "functions": [
+        {
+          "address": "0x00679d87",
+          "name": "_png_set_gamma"
+        },
+        {
+          "address": "0x00679dbd",
+          "name": "_png_set_expand"
+        },
+        {
+          "address": "0x00679fc1",
+          "name": "_png_do_unshift"
+        },
+        {
+          "address": "0x0067a138",
+          "name": "_png_do_chop"
+        },
+        {
+          "address": "0x0067a17c",
+          "name": "_png_do_read_filler"
+        },
+        {
+          "address": "0x0067a3b4",
+          "name": "_png_do_gamma"
+        },
+        {
+          "address": "0x0067a702",
+          "name": "_png_do_expand_palette"
+        },
+        {
+          "address": "0x0067a90a",
+          "name": "_png_do_expand"
+        },
+        {
+          "address": "0x0067ac5c",
+          "name": "_png_do_dither"
+        },
+        {
+          "address": "0x0067b073",
+          "name": "_png_init_read_transformations"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G6",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc70"
+    },
+    {
+      "source": "src/libpng/pngrutil.c",
+      "module": "libpng",
+      "functions": [
+        {
+          "address": "0x0067f814",
+          "name": "_png_get_uint_32"
+        },
+        {
+          "address": "0x0067f837",
+          "name": "_png_crc_read"
+        },
+        {
+          "address": "0x0067f851",
+          "name": "_png_crc_error"
+        },
+        {
+          "address": "0x0067f8af",
+          "name": "_png_check_chunk_name"
+        },
+        {
+          "address": "0x0067fdf0",
+          "name": "_png_read_filter_row"
+        },
+        {
+          "address": "0x00680107",
+          "name": "_png_crc_finish"
+        },
+        {
+          "address": "0x00680193",
+          "name": "_png_handle_IHDR"
+        },
+        {
+          "address": "0x006804b3",
+          "name": "_png_handle_IEND"
+        },
+        {
+          "address": "0x006806f7",
+          "name": "_png_handle_tRNS"
+        },
+        {
+          "address": "0x006808ae",
+          "name": "_png_handle_unknown"
+        },
+        {
+          "address": "0x006808f8",
+          "name": "_png_read_finish_row"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G6",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc70",
+      "data": {
+        "_png_IDAT": "0x0074e060"
+      }
+    },
+    {
+      "source": "src/libpng/pngset.c",
+      "module": "libpng",
+      "functions": [
+        {
+          "address": "0x0067b33e",
+          "name": "_png_set_gAMA"
+        },
+        {
+          "address": "0x0067b359",
+          "name": "_png_set_IHDR"
+        },
+        {
+          "address": "0x0067b3fa",
+          "name": "_png_set_PLTE"
+        },
+        {
+          "address": "0x0067b41e",
+          "name": "_png_set_sRGB"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G6",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc70"
+    },
+    {
+      "source": "src/libpng/pngtrans.c",
+      "module": "libpng",
+      "functions": [
+        {
+          "address": "0x00679c01",
+          "name": "_png_set_bgr"
+        },
+        {
+          "address": "0x00679c0a",
+          "name": "_png_set_swap"
+        },
+        {
+          "address": "0x00679c1c",
+          "name": "_png_set_packing"
+        },
+        {
+          "address": "0x00679c35",
+          "name": "_png_set_interlace_handling"
+        },
+        {
+          "address": "0x00679c4e",
+          "name": "_png_set_filler"
+        },
+        {
+          "address": "0x00679c9b",
+          "name": "_png_do_swap"
+        },
+        {
+          "address": "0x00679cc8",
+          "name": "_png_do_bgr"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Os",
+        "/G6",
+        "/GX",
+        "/MT"
+      ],
+      "compiler": "vc70"
     }
   ]
 }
