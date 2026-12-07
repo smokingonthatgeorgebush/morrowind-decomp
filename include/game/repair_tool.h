@@ -7,6 +7,7 @@
 
 class RepairTool : public PhysicalObject {
 public:
+    virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004a7160
     virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004a6f10
     RepairTool();                  // 0x004a6de0
     virtual ~RepairTool();         // 0x004a6ea0

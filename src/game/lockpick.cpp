@@ -5,6 +5,7 @@
 #include <game/lockpick.h>
 #include <game/script.h>
 #include <game/tes3_file.h>
+#include <game/record_script.h>
 
 Lockpick::Lockpick() {
     memset(m_szModel, 0, sizeof(m_szModel));
@@ -79,4 +80,27 @@ bool Lockpick::LoadObjectSpecific(TES3File* pFile) {
         iTag = pFile->GetNextSubrecord();
     }
     return true;
+}
+
+void Lockpick::ResolveInternalIDs(NonDynamicData* pData) {
+    ResolveScriptSlot(m_pcScript, this);
+    SetSharedStrings(true);
+}
+
+// The 16-byte data block, assigned as a whole.
+struct ToolData {
+    int m_ai[4];
+};
+
+void Lockpick::Copy(BaseObject* pFrom, int iUnused) {
+    if (pFrom->m_kObjectType.Get() == 'KCOL') {
+        Lockpick* p = (Lockpick*)pFrom;
+        PhysicalObject::SetID(pFrom->GetObjectID());
+        strcpy(m_szName, pFrom->GetName());
+        strcpy(m_szModel, pFrom->GetModelPath());
+        strcpy(m_szIcon, pFrom->GetIconPath());
+        CopyScriptSlot(m_pcScript, this, pFrom);
+        *(ToolData*)&m_fWeight = *(ToolData*)&p->m_fWeight;
+        SetSharedStrings(pFrom->GetSharedStrings());
+    }
 }

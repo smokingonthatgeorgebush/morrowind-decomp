@@ -6,6 +6,8 @@
 
 class Door : public SceneObject {
 public:
+    virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004a56b0
+    virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x004a53d0
     virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004a5420
     Door();                            // 0x004a5300
     virtual ~Door();                   // 0x004a53a0

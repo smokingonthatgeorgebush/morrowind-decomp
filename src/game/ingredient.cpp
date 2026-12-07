@@ -6,6 +6,7 @@
 #include <game/script.h>
 #include <game/tes3_file.h>
 #include <game/debug.h>
+#include <game/record_script.h>
 
 Ingredient::Ingredient() {
     memset(m_szModel, 0, sizeof(m_szModel));
@@ -92,4 +93,22 @@ bool Ingredient::LoadObjectSpecific(TES3File* pFile) {
         iTag = pFile->GetNextSubrecord();
     }
     return true;
+}
+
+void Ingredient::ResolveInternalIDs(NonDynamicData* pData) {
+    ResolveScriptSlot(m_pcScript, this);
+    SetSharedStrings(true);
+}
+
+void Ingredient::Copy(BaseObject* pFrom, int iUnused) {
+    if (pFrom->m_kObjectType.Get() == 'RGNI') {
+        Ingredient* p = (Ingredient*)pFrom;
+        PhysicalObject::SetID(pFrom->GetObjectID());
+        strcpy(m_szName, pFrom->GetName());
+        strcpy(m_szModel, pFrom->GetModelPath());
+        strcpy(m_szIcon, pFrom->GetIconPath());
+        CopyScriptSlot(m_pcScript, this, pFrom);
+        memcpy(&m_fWeight, &p->m_fWeight, 0x38);   // weight, value and effects
+        SetSharedStrings(pFrom->GetSharedStrings());
+    }
 }

@@ -8,6 +8,7 @@
 #include <windows.h>
 #include <game/script.h>
 #include <game/tes3_file.h>
+#include <game/record_script.h>
 
 Misc::Misc() {
     m_pcModel = 0;
@@ -104,4 +105,26 @@ bool Misc::LoadObjectSpecific(TES3File* pFile) {
         iTag = pFile->GetNextSubrecord();
     }
     return true;
+}
+
+void Misc::ResolveInternalIDs(NonDynamicData* pData) {
+    ResolveScriptSlot((char*&)m_pScript, this);
+    SetSharedStrings(true);
+}
+
+struct MiscBlock {
+    int m_ai[3];
+};
+
+void Misc::Copy(BaseObject* pFrom, int iUnused) {
+    if (pFrom->m_kObjectType.Get() == 'CSIM') {
+        Misc* p = (Misc*)pFrom;
+        PhysicalObject::SetID(pFrom->GetObjectID());
+        SetName(pFrom->GetName());
+        SetModelPath(pFrom->GetModelPath());
+        TES3_SetStringSlot(&m_pcIcon, pFrom->GetIconPath());
+        CopyScriptSlot((char*&)m_pScript, this, pFrom);
+        *(MiscBlock*)&m_fWeight = *(MiscBlock*)&p->m_fWeight;
+        SetSharedStrings(pFrom->GetSharedStrings());
+    }
 }

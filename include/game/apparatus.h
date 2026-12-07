@@ -7,6 +7,7 @@
 
 class Apparatus : public PhysicalObject {
 public:
+    virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004a01e0
     Apparatus();                   // 0x0049fe70
     virtual ~Apparatus();          // 0x0049ff30
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a00f0

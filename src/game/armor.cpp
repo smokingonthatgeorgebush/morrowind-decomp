@@ -97,3 +97,21 @@ void Armor::SetupBodyParts(BodyPartManager* pManager, int iFemale, bool bFirstPe
         }
     }
 }
+
+BodyPart* Armor::GetPartBodyPart(int iFemale, int iIndex) {
+    if (iFemale == 1) {
+        BodyPart* pPart = m_akParts[iIndex].m_pFemale;
+        if (pPart) return pPart;
+    }
+    return m_akParts[iIndex].m_pMale;
+}
+
+bool Armor::IsLeftPartOfPair() {
+    switch (m_iSlot) {
+    case 2:
+    case 6:
+    case 9:
+        return true;
+    }
+    return false;
+}

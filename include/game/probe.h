@@ -8,6 +8,7 @@
 
 class Probe : public PhysicalObject {
 public:
+    virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004a6c70
     virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004a6a20
     Probe();                       // 0x004a68f0
     virtual ~Probe();              // 0x004a69b0

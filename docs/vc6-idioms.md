@@ -258,6 +258,14 @@ passes `kParser.m_iError`. Faithful, not beautiful.
   user-defined `operator=` on the element type. A plain POD assignment
   becomes `rep movsd`, and padding declared as a member gets copied.
 
+## Duplicating a string in both arms
+
+* When both arms of an `if` begin with the same virtual call and the original
+  loads the vtable before the branch, keep the string copy as
+  `char* p = malloc(...); strcpy(p, s); slot = p;`. Nesting `strcpy(malloc())`
+  in one expression, or moving the copy into a helper, changes registers or
+  size.
+
 ## Vtable shape and dead stores
 
 * A table can end before the base class header does: `BaseObject`'s has nine

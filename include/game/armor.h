@@ -18,6 +18,9 @@ public:
     Armor();                                                                      // 0x004a0360
     virtual ~Armor();                                                             // 0x004a0450
     const char* GetSlotName();                                                    // 0x004a1270
+    // Working names.
+    BodyPart* GetPartBodyPart(int iFemale, int iIndex);                           // 0x004a12f0: iFemale is compared with 1
+    virtual bool IsLeftPartOfPair();   // 0xB8 (override): 0x004a1310: left pauldron, gauntlet, bracer
     int GetWeightClass();                                                         // 0x004a0f30 (also inlined): 0 light, 1 medium, 2 heavy
     float CalculateArmorRatingForNPC(NPC* pNPC);                                  // 0x004a0fd0: from the record's skills
     float CalculateArmorRating(MobileActor* pMobile);                             // 0x004a1120
