@@ -113867,6 +113867,36 @@
           "name": "?SetAIData@NPCInstance@@QAEXPAXPAVReference@@@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/inventory_stacks.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00497b90",
+          "name": "?RemoveAll@Inventory@@QAEXXZ"
+        },
+        {
+          "address": "0x00499040",
+          "name": "?RemoveStack@Inventory@@QAEXPAUItemStack@@_N@Z"
+        },
+        {
+          "address": "0x0049a0f0",
+          "name": "?Sort@Inventory@@QAEXXZ"
+        },
+        {
+          "address": "0x0049a7d0",
+          "name": "?IsGold@@YA_NPAVPhysicalObject@@@Z"
+        },
+        {
+          "address": "0x0049aae0",
+          "name": "?AddItemWithCondition@Inventory@@QAEXPAVMobileActor@@HPAVBaseObject@@@Z"
+        },
+        {
+          "address": "0x0049b870",
+          "name": "?DestroyAllItemData@Inventory@@QAEXXZ"
+        }
+      ]
     }
   ]
 }

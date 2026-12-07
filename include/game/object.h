@@ -203,7 +203,7 @@ MW_ASSERT_OFFSET(SceneObject, m_pAnimationController, 0x30);
 MW_ASSERT_SIZE(SceneObject, 0x34);
 
 void FUN_00472b70(NiNode* pNode, int i);
-bool FUN_0049a7d0(PhysicalObject* pObject);         // the object can't be marked stolen
+bool IsGold(PhysicalObject* pObject);               // a gold pile, or a reference to one
 
 // The object is one of the built-in markers, effects, gold piles or soul
 // gems.

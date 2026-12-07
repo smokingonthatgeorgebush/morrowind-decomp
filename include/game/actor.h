@@ -38,11 +38,24 @@ enum ClothingSlot {
 
 // The instance data of a stack's items (an NiTArray of ItemData*).
 struct ItemDataArray {
-    void* m_pVirtualTable;        // +0x00
+    virtual ~ItemDataArray();     // +0x00: 0x004974a0 deletes
     ItemData** m_pData;           // +0x04
     unsigned int m_uiMaxSize;     // +0x08
     unsigned int m_uiSize;        // +0x0C
     unsigned int m_uiFilled;      // +0x10
+
+    // NiTArray::RemoveAtAndFill's shape: hands the element back and drops a
+    // trailing slot. Working name.
+    ItemData* Take(unsigned int uiIndex) {
+        ItemData* pItemData = 0;
+        if (uiIndex < m_uiSize) {
+            pItemData = m_pData[uiIndex];
+            m_pData[uiIndex] = 0;
+            if (pItemData) m_uiFilled--;
+            if (uiIndex == m_uiSize - 1) m_uiSize--;
+        }
+        return pItemData;
+    }
 
     // NiTArray::RemoveAt, without shrinking.
     void RemoveAt(unsigned int uiIndex) {
@@ -87,6 +100,13 @@ public:
     void Clear();                                    // 0x00497ad0
     void RemoveStack(ItemStack* pStack, bool bDelete);   // 0x00499040
     void AddStack(ItemStack* pStack);                // 0x00498900
+    void AddItem(MobileActor* pMobile, BaseObject* pObject, int iCount, bool bUnknown, ItemData** ppItemData);   // 0x00498530
+    // The item gets fresh item data holding the condition. Working name.
+    void AddItemWithCondition(MobileActor* pMobile, int iCondition, BaseObject* pObject);   // 0x0049aae0
+    void RemoveAll();                                // 0x00497b90: working name
+    void Sort();                                     // 0x0049a0f0
+    signed char CompareStacks(ItemStack* pFirst, ItemStack* pSecond);   // 0x0049a880: working name
+    void DestroyAllItemData();                       // 0x0049b870: working name
     int GetIndexOf(BaseObject* pObject);             // 0x00497b10: -1 if absent
     ItemData* GetItemData(BaseObject* pObject, int iIndex);   // 0x004997a0
     bool Contains(BaseObject* pObject);              // 0x0049a680

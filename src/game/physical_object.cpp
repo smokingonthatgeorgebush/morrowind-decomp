@@ -27,7 +27,7 @@ bool PhysicalObject::GetStolenFlag(BaseObject* pOwner) {
 
 void PhysicalObject::AddStolenFlag(BaseObject* pOwner) {
     IteratedList* pList = GetStolenList();
-    if (pList && !FUN_0049a7d0(this)) pList->FUN_0047e460(pOwner);
+    if (pList && !IsGold(this)) pList->FUN_0047e460(pOwner);
 }
 
 void PhysicalObject::RemoveStolenFlag(BaseObject* pOwner) {
