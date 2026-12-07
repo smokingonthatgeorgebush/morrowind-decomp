@@ -4,6 +4,8 @@
 
 #include <mw/common.h>
 #include <game/stl_list.h>
+#include <game/iterated_list.h>
+#include <ni/NiRefObject.h>
 
 class Cell;
 struct _SYSTEMTIME;
@@ -28,6 +30,7 @@ public:
     virtual unsigned int Write(const void* pBuffer, unsigned int uiSize);  // +0x0C
     virtual void Seek(unsigned int uiPosition, int iOrigin);              // +0x10
     virtual void VirtualSlot14();
+    virtual unsigned int GetFileSize();                                    // +0x18: working name
     unsigned int GetPosition();   // 0x00475850
     bool IsGood();                // 0x00694100
 };
@@ -47,8 +50,20 @@ inline FileStream* CreateFileStream(const char* pcPath, int iMode, unsigned int 
 // Seek origins by index: SEEK_SET, SEEK_CUR, SEEK_END.
 extern int g_aiFileSeekOrigins[3];   // 0x0074f1e8
 
+extern const char* g_pcAnimGroupListName;   // 0x007c952c: names the list being built
+
+// An entry of m_pAliases: a name and the text that replaces it.
+struct TES3FileAlias {
+    char m_szName[32];   // +0x00
+    char m_szAlias[1];   // +0x20
+};
+
 class TES3File {
 public:
+    TES3File(const char* pcPath, const char* pcFileName, int iMode);   // 0x004b3f10
+    ~TES3File();                                                       // 0x004b4140
+    int ReadHeader();                                                  // 0x004b4940: working name; 0 on success
+    const char* FindAlias(const char* pcName);                         // 0x004b6d20: working name
     bool Reopen(int iMode, bool bWritable);                                  // 0x004b4510
     bool LoadByPath(const char* pcPath, const char* pcFileName, int iMode, bool bWritable);   // 0x004b4530
     bool Close();                                                          // 0x004b47c0
@@ -93,7 +108,10 @@ public:
     FileStream* m_pIOObject;               // +0x008
     char m_szFileName[260];                // +0x00C
     char m_szPath[260];                    // +0x110
-    char m_pad214[0x224 - 0x214];
+    char* m_pBuffer;                       // +0x214: working name
+    unsigned int m_uiBufferSize;           // +0x218
+    int m_i21C;                            // +0x21C
+    int m_i220;                            // +0x220
     Cell* m_pCell224;                      // +0x224
     int m_i228;                            // +0x228
     RecordHeader m_kCurrentFormHeader;     // +0x22C
@@ -107,7 +125,7 @@ public:
     unsigned int m_uiBytesWritten;         // +0x268
     char m_aFindData[0x140];               // +0x26C: WIN32_FIND_DATAA
     float m_fVersion;                      // +0x3AC
-    char m_pad3B0[4];
+    unsigned int m_uiHeaderFlags;          // +0x3B0: HEDR flags
     char m_szAuthor[32];                   // +0x3B4
     char m_szDescription[256];             // +0x3D4
     unsigned int m_uiCountRecords;         // +0x4D4
@@ -116,6 +134,10 @@ public:
     MasterNameList* m_pMasterNames;        // +0x4E0
     MasterNameList* m_pMasterFileSizes;    // +0x4E4
     TES3File** m_ppMasters;                // +0x4E8
+    int m_i4EC;                            // +0x4EC
+    char m_aSaveHeader[0x7C];              // +0x4F0: working name
+    NiPointer<NiRefObject> m_spScreenShot; // +0x56C: working name
+    IteratedList* m_pAliases;              // +0x570: of TES3FileAlias; working name
 };
 MW_ASSERT_OFFSET(TES3File, m_szPath, 0x110);
 MW_ASSERT_OFFSET(TES3File, m_kCurrentFormHeader, 0x22C);
@@ -126,5 +148,6 @@ MW_ASSERT_OFFSET(TES3File, m_fVersion, 0x3AC);
 MW_ASSERT_OFFSET(TES3File, m_uiCountRecords, 0x4D4);
 MW_ASSERT_OFFSET(TES3File, m_pMasterNames, 0x4E0);
 MW_ASSERT_OFFSET(TES3File, m_ppMasters, 0x4E8);
+MW_ASSERT_OFFSET(TES3File, m_pAliases, 0x570);
 
 #endif // GAME_TES3_FILE_H

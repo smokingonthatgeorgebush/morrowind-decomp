@@ -193,6 +193,11 @@ passes `kParser.m_iError`. Faithful, not beautiful.
   Passing the global at the call site, or inside the wrapper body, loads the
   parameter first.
 
+* `if (list) { ... delete list; }` that calls `RemoveAll` before
+  `operator delete` is a plain `delete` of a class with an inline destructor
+  (`~StlList() { RemoveAll(); }`). With its constructor left out of line,
+  `new StlList()` also gives the EH state per allocation.
+
 ## Trivial accessors and folded thunks (generated)
 
 `tools/gen_tiny_getters.py` recognises the small call-free function shapes
