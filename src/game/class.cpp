@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <game/class.h>
+#include <game/debug.h>
 #include <game/tes3_file.h>
 #include <game/data_handler.h>
 
@@ -111,4 +112,50 @@ bool Class::HasUniquePicks() {
         }
     }
     return bUnique;
+}
+
+// An older CLDT is four bytes longer; its tail is dropped.
+bool Class::LoadObjectSpecific(TES3File* pFile) {
+    if (pFile->GetFirstSubrecord() != 'SALC') return false;
+    m_uiObjectFlags = pFile->m_kCurrentFormHeader.m_uiFlags;
+    int iTag = pFile->GetNextSubrecord();
+    while (iTag) {
+        switch (iTag) {
+        case 'ELED':
+            SetDeleted(true);
+            break;
+        case 'CSED':
+            if (m_pcDescription) free(m_pcDescription);
+            if (!g_pDataHandler->m_pNonDynamicData->m_bIsSavingOrLoading) {
+                m_uiDescriptionFileOffset = pFile->m_uiFileOffsetNextForm;
+                m_pcDescription = 0;
+            } else {
+                unsigned int uiSize = pFile->m_kCurrentChunkHeader.m_uiSize + 1;
+                m_pcDescription = (char*)calloc(1, uiSize);
+                pFile->ReadChunkData(m_pcDescription, 0);
+            }
+            break;
+        case 'EMAN':
+            pFile->ReadChunkData(m_szID, 32);
+            break;
+        case 'TDLC':
+            if (pFile->m_kCurrentChunkHeader.m_uiSize == 0x40) {
+                char acData[0x40];
+                pFile->ReadChunkData(acData, pFile->m_kCurrentChunkHeader.m_uiSize);
+                memcpy(m_aiAttributes, acData, 0x3C);
+            } else if (pFile->m_kCurrentChunkHeader.m_uiSize == 0x3C) {
+                pFile->ReadChunkData(m_aiAttributes, pFile->m_kCurrentChunkHeader.m_uiSize);
+            } else {
+                ReportWarning("Unrecognized Class Data format for Class '%s'.", m_szID);
+            }
+            break;
+        case 'MANF':
+            pFile->ReadChunkData(m_szName, 32);
+            break;
+        }
+        if (!pFile->HasNextSubrecord()) break;
+        iTag = pFile->GetNextSubrecord();
+    }
+    if (!HasUniquePicks()) ReportWarning("Class %s contains invalid data. Make sure all attributes and skills are unique.", m_szID);
+    return true;
 }

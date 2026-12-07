@@ -12,6 +12,7 @@ public:
     // False if an attribute or a skill is picked twice. Working name.
     bool HasUniquePicks();                               // 0x004a85a0
     virtual bool SaveRecordSpecific(TES3File* pFile);    // 0x08 (override): 0x004a7fc0
+    virtual bool LoadObjectSpecific(TES3File* pFile);    // 0x04 (override): 0x004a8050
     void Copy(BaseObject* pFrom);                        // 0x004a8490: in no vtable
     const char* LoadDescription();                       // 0x004a81d0
     void SetDescription(const char* pcDescription);      // 0x004a8200
