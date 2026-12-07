@@ -113889,6 +113889,10 @@
           "name": "?IsGold@@YA_NPAVPhysicalObject@@@Z"
         },
         {
+          "address": "0x0049a880",
+          "name": "?CompareStacks@Inventory@@QAECPAUItemStack@@0@Z"
+        },
+        {
           "address": "0x0049aae0",
           "name": "?AddItemWithCondition@Inventory@@QAEXPAVMobileActor@@HPAVBaseObject@@@Z"
         },
