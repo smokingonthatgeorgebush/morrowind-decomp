@@ -2147,6 +2147,8 @@
     "?IsActorInstance@BaseObject@@QAE_NXZ": "0x004f0ff0",
     "??1BodyPartManager@@QAE@XZ": "0x00472b40",
     "?FUN_004dc030@Cell@@QAEXPAVReference@@@Z": "0x004dc030",
-    "?FUN_0049a4c0@Inventory@@QAEXPAVReference@@@Z": "0x0049a4c0"
+    "?FUN_0049a4c0@Inventory@@QAEXPAVReference@@@Z": "0x0049a4c0",
+    "?GetCount@ReferenceList@@QAEHXZ": "0x004ee8b0",
+    "?ProcessMovedReference@Cell@@QAEXPAUCellMovedReference@@@Z": "0x004dc260"
   }
 }

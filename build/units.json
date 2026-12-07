@@ -835,6 +835,14 @@
           "name": "?FindReferenceByTargetID@@YGPAVReference@@I_NPAVReferenceList@@@Z"
         },
         {
+          "address": "0x004dba60",
+          "name": "?FindReferenceBySourceID@@YGPAVReference@@I_NPAVReferenceList@@@Z"
+        },
+        {
+          "address": "0x004dbab0",
+          "name": "?GetReferenceBySourceID@Cell@@QAEPAVReference@@I_N@Z"
+        },
+        {
           "address": "0x004dbb80",
           "name": "?GetFirstReference@Cell@@QAEPAVReference@@XZ"
         },
@@ -843,12 +851,56 @@
           "name": "?InsertReference@Cell@@QAEXPAVReference@@@Z"
         },
         {
+          "address": "0x004dc410",
+          "name": "?ProcessMovedReferences@Cell@@QAEXXZ"
+        },
+        {
+          "address": "0x004dc440",
+          "name": "?FindMovedReference@Cell@@QAEPAUCellMovedReference@@PAVReference@@@Z"
+        },
+        {
+          "address": "0x004dc550",
+          "name": "?RemoveMovedReference@Cell@@QAEXPAUCellMovedReference@@@Z"
+        },
+        {
+          "address": "0x004dc590",
+          "name": "?DeleteMovedReferences@Cell@@QAEXXZ"
+        },
+        {
+          "address": "0x004de040",
+          "name": "?SetFlag10@Cell@@QAEX_N@Z"
+        },
+        {
+          "address": "0x004de070",
+          "name": "?GetReferenceCount@Cell@@QAEHXZ"
+        },
+        {
           "address": "0x004e1cf0",
           "name": "?SetModified@Cell@@QAEX_N@Z"
         },
         {
+          "address": "0x004e2300",
+          "name": "?SetInterior@Cell@@QAEX_N@Z"
+        },
+        {
+          "address": "0x004e2590",
+          "name": "?GetDisplayName@Cell@@QAEPBDXZ"
+        },
+        {
           "address": "0x004e25e0",
           "name": "?SetName@Cell@@UAEXPBD@Z"
+        },
+        {
+          "address": "0x004e2820",
+          "name": "?SetLandscape@Cell@@QAEXPAVLandscape@@@Z"
+        },
+        {
+          "address": "0x004e2860",
+          "name": "?SetPathGrid@Cell@@QAEXPAVPathGrid@@@Z"
+        },
+        {
+          "address": "0x004e2890",
+          "name": "?SetWaterLevel@Cell@@QAEXM@Z"
         },
         {
           "address": "0x004e28d0",

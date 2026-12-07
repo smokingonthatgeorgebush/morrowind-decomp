@@ -236,6 +236,11 @@ passes `kParser.m_iError`. Faithful, not beautiful.
 * Before writing out an attachment search with a type test, look for a matched
   accessor in the same file: it is often what got inlined.
 
+## Summing calls
+
+* `a() + b() + c()` may call in another order than written. To call left to
+  right, accumulate: `int i = a(); i += b(); i += c(); return i;`.
+
 ## Vtable shape and dead stores
 
 * A table can end before the base class header does: `BaseObject`'s has nine
