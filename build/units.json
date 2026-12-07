@@ -3350,6 +3350,24 @@
       ]
     },
     {
+      "source": "src/game/tes3_file_ctor.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b3f10",
+          "name": "??0TES3File@@QAE@PBD0H@Z"
+        },
+        {
+          "address": "0x004b4140",
+          "name": "??1TES3File@@QAE@XZ"
+        },
+        {
+          "address": "0x004b6d20",
+          "name": "?FindAlias@TES3File@@QAEPBDPBD@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/tes3_file_open.cpp",
       "module": "game",
       "functions": [

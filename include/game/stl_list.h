@@ -14,6 +14,9 @@ public:
         Node* m_pNext;     // +0x08
     };
 
+    StlList();                        // 0x004d3fb0 (folded)
+    ~StlList() { RemoveAll(); }       // does not free the data
+
     // The linker folded both with identical one-line getters:
     // 0x004f1ab0 is also ReferenceList::GetHead.
     unsigned int GetCount();          // 0x004ee8b0 (folded)

@@ -20,6 +20,74 @@ bool TES3File::Delete() {
     return DeleteFileA(szPath) ? true : false;
 }
 
+// Reads the TES3 record at the start of the file: the header, the masters
+// and, in a save, the save header. Returns 0, 2 (cannot open) or 11 (not a
+// TES file).
+// NOT MATCHING YET (0x004b4940): the original leaves the GetNextSubrecord
+// inside the first record read as a call; ours inlines it (719 bytes vs 696).
+int TES3File::ReadHeader() {
+    StlList::Node* pNode;
+    for (pNode = m_pMasterNames->GetHead(); pNode; pNode = m_pMasterNames->GetNextNode(pNode)) {
+        if (pNode->m_pData) {
+            operator delete(pNode->m_pData);
+            pNode->m_pData = 0;
+        }
+    }
+    m_pMasterNames->RemoveAll();
+    for (pNode = m_pMasterFileSizes->GetHead(); pNode; pNode = m_pMasterFileSizes->GetNextNode(pNode)) {
+        if (pNode->m_pData) {
+            operator delete(pNode->m_pData);
+            pNode->m_pData = 0;
+        }
+    }
+    m_pMasterFileSizes->RemoveAll();
+
+    if (!m_pIOObject) {
+        if (!Reopen(0, false)) return 2;
+    } else {
+        m_pIOObject->Seek(0, g_aiFileSeekOrigins[0]);
+        m_uiFileOffsetNextForm = 0;
+        m_uiCountFormBytesRead = 0;
+        m_uiChunkBytesRead = 0;
+        memset(&m_kCurrentFormHeader, 0, sizeof(m_kCurrentFormHeader));
+        GetFirstSubrecord();
+    }
+    m_uiFileSize = m_pIOObject->GetFileSize();
+    if (m_kCurrentFormHeader.m_uiTag != '3SET') return 11;
+
+    do {
+        switch ((int)m_kCurrentChunkHeader.m_uiTag) {
+        case 'RDEH':
+            memset(&m_fVersion, 0, 300);
+            if (m_kCurrentChunkHeader.m_uiSize != 300 && m_kCurrentChunkHeader.m_uiSize != 296) return 11;
+            ReadChunkData(&m_fVersion, 0);
+            break;
+        case 'ATAD': {
+            unsigned int* pSize = new unsigned int[2];
+            ReadChunkData(pSize, 8);
+            m_pMasterFileSizes->AddTail(pSize);
+            break;
+        }
+        case 'TDMG':
+            ReadChunkData(m_aSaveHeader, sizeof(m_aSaveHeader));
+            break;
+        case 'TSAM': {
+            char* pcName = new char[m_kCurrentChunkHeader.m_uiSize];
+            ReadChunkData(pcName, 0);
+            m_pMasterNames->AddTail(pcName);
+            break;
+        }
+        }
+    } while (HasNextSubrecord());
+
+    if (m_uiHeaderFlags & 1) m_uiFlags |= 1;
+    else m_uiFlags &= ~1;
+    if (m_uiHeaderFlags & 0x10) m_uiFlags |= 0x10;
+    else m_uiFlags &= ~0x10;
+    m_uiFlags = (m_uiFlags & 0x00FFFFFF) | (m_uiHeaderFlags & 0xFF000000);
+    return 0;
+}
+
 // Deletes the stream; when a save temp file is open, deletes the previous
 // file and renames the temp file over it.
 bool TES3File::Close() {
