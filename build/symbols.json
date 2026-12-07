@@ -2188,6 +2188,10 @@
     "?RemoveStack@Inventory@@QAEXPAUItemStack@@_N@Z": "0x00499040",
     "?AddStack@Inventory@@QAEXPAUItemStack@@@Z": "0x00498900",
     "?RemoveItemData@Inventory@@QAEXPAVMobileActor@@PAVBaseObject@@PAVItemData@@@Z": "0x00499170",
-    "?IsKey@Misc@@QAE_NXZ": "0x004a68c0"
+    "?IsKey@Misc@@QAE_NXZ": "0x004a68c0",
+    "?FUN_004c7d90@@YAXM@Z": "0x004c7d90",
+    "?FUN_004b8840@NonDynamicData@@QAEXPAVBaseObject@@H@Z": "0x004b8840",
+    "?SwapNodes@IteratedList@@QAEXPAUNode@1@0@Z": "0x0047e8f0",
+    "?g_apcDialogueTypeNames@@3PAPBDA": "0x00793200"
   }
 }

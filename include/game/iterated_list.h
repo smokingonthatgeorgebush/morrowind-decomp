@@ -20,6 +20,7 @@ public:
     void InsertAt(void* pData, int iIndex);       // 0x0047e4d0
     void RemoveNode(Node* pNode);                 // 0x0047e610
     void RemoveData(void* pData);                 // 0x0047e6a0
+    void SwapNodes(Node* pFirst, Node* pSecond);  // 0x0047e8f0: working name
     void RemoveAll();                             // 0x0047e6f0
     void Clear();                                 // 0x0047e2f0: working name
     void AddList(IteratedList* pList);            // 0x0047e3c0: working name
