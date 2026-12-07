@@ -71,3 +71,44 @@ bool Class::SaveRecordSpecific(TES3File* pFile) {
     pFile->EndRecord();
     return true;
 }
+
+Class::Class() {
+    memset(m_szID, 0, sizeof(m_szID));
+    memset(m_szName, 0, sizeof(m_szName));
+    memset(m_aiAttributes, 0, 0x3C);   // everything up to the description
+    for (int i = 0; i < 5; i++) {
+        m_aiSkills[i * 2 + 1] = i;
+        m_aiSkills[i * 2] = i + 5;
+    }
+    m_pcDescription = 0;
+    m_uiDescriptionFileOffset = 0;
+    m_aiAttributes[0] = 0;
+    m_aiAttributes[1] = 1;
+    m_kObjectType.m_iType = 'SALC';
+}
+
+Class::~Class() {
+    if (m_pcDescription) free(m_pcDescription);
+}
+
+void Class::SetID(const char* pcID) {
+    strcpy(m_szID, pcID);
+    SetObjectModified(true);
+}
+
+bool Class::HasUniquePicks() {
+    bool bUnique = true;
+    if (m_aiAttributes[0] == m_aiAttributes[1]) bUnique = false;
+    for (int i = 0; i < 5 && bUnique; i++) {
+        int iMajor = m_aiSkills[i * 2 + 1];
+        int iMinor = m_aiSkills[i * 2];
+        if (iMajor == iMinor) bUnique = false;
+        for (int j = 0; j < 5 && bUnique; j++) {
+            if (j != i) {
+                if (iMajor == m_aiSkills[j * 2] || iMajor == m_aiSkills[j * 2 + 1]) bUnique = false;
+                if (iMinor == m_aiSkills[j * 2 + 1] || iMinor == m_aiSkills[j * 2]) bUnique = false;
+            }
+        }
+    }
+    return bUnique;
+}

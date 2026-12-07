@@ -6,6 +6,11 @@
 
 class Class : public BaseObject {
 public:
+    Class();                                             // 0x004a7ee0
+    virtual ~Class();                                    // 0x004a7f90
+    virtual void SetID(const char* pcID);                // 0x28 (override): 0x004a8640
+    // False if an attribute or a skill is picked twice. Working name.
+    bool HasUniquePicks();                               // 0x004a85a0
     virtual bool SaveRecordSpecific(TES3File* pFile);    // 0x08 (override): 0x004a7fc0
     void Copy(BaseObject* pFrom);                        // 0x004a8490: in no vtable
     const char* LoadDescription();                       // 0x004a81d0
@@ -17,7 +22,7 @@ public:
     char m_szName[32];                         // +0x30
     int m_aiAttributes[2];                     // +0x50
     int m_iSpecialization;                     // +0x58
-    int m_aiSkills[10];                        // +0x5C
+    int m_aiSkills[10];                        // +0x5C: five minor/major pairs
     bool m_bPlayable;                          // +0x84 (MWSE: playable)
     unsigned int m_uiServices;                 // +0x88
     char* m_pcDescription;                     // +0x8C

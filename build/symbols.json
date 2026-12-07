@@ -2152,6 +2152,7 @@
     "?ProcessMovedReference@Cell@@QAEXPAUCellMovedReference@@@Z": "0x004dc260",
     "??0Landscape@@QAE@XZ": "0x004c9ff0",
     "??_7FogOfWar@@6B@": "0x0074a11c",
-    "??_7InteriorFogOfWar@@6B@": "0x0074a138"
+    "??_7InteriorFogOfWar@@6B@": "0x0074a138",
+    "?ResolveIDs@SpellList@@QAEXPAVNonDynamicData@@H@Z": "0x004ac980"
   }
 }

@@ -3,6 +3,10 @@
 #include <game/faction.h>
 #include <game/world_controller.h>
 #include <game/mobile.h>
+#include <stdio.h>
+#include <game/game_setting.h>
+#include <game/string_buffer.h>
+#include <game/ui.h>
 
 int Faction::GetAdvancementPotential() {
     int iNextRank = m_iPlayerRank + 1;
@@ -66,4 +70,134 @@ int Faction::GetHighestJoinedReaction(Faction** ppFaction) {
     }
     if (iHighest == 0x80000000) return 0;
     return iHighest;
+}
+
+void Faction::SetPlayerExpelled(bool bExpelled) {
+    char* pcMessage = g_kThreadSafeStringBuffer.Get();
+    if (bExpelled) {
+        m_uiPlayerMembershipFlags |= 2;
+        sprintf(pcMessage, "%s%s", (const char*)g_pWorldController->GetGameSettingValue(75), GetObjectID());
+        UI_ShowMessageBox(pcMessage, 0, true);
+    } else {
+        m_uiPlayerMembershipFlags &= ~2;
+    }
+    UI_UpdateStatsPane();
+}
+
+void Faction::PromotePlayer() {
+    if (!GetPlayerJoined()) {
+        m_uiPlayerMembershipFlags |= 1;
+        return;
+    }
+    int iRank = m_iPlayerRank;
+    if (iRank < 9 && strlen(m_aacRankNames[iRank + 1])) m_iPlayerRank = iRank + 1;
+}
+
+void Faction::SetPlayerRank(int iRank) {
+    if (!GetPlayerJoined()) m_uiPlayerMembershipFlags |= 1;
+    if (iRank < 10 && strlen(m_aacRankNames[iRank])) m_iPlayerRank = iRank;
+}
+
+void Faction::DemotePlayer() {
+    if (GetPlayerJoined() && m_iPlayerRank) m_iPlayerRank--;
+}
+
+int Faction::GetReaction(Faction* pFaction) {
+    if (pFaction) {
+        for (IteratedList::Node* p = m_kReactions.GetFirst(); p; p = m_kReactions.GetNext()) {
+            FactionReaction* pReaction = (FactionReaction*)p->m_pData;
+            if (pReaction->m_pFaction == pFaction) return pReaction->m_iReaction;
+        }
+    }
+    return 0;
+}
+
+// A reaction of 0 removes the entry.
+// NOT MATCHING YET (0x004ad720): the original copies this to ebp and branches
+// before pushing esi and edi; here the pushes come first. Tried: early return,
+// and several loop and declaration shapes.
+void Faction::SetReaction(Faction* pFaction, int iReaction) {
+    if (pFaction) {
+        for (IteratedList::Node* p = m_kReactions.GetFirst(); p; p = m_kReactions.GetNext()) {
+            FactionReaction* pReaction = (FactionReaction*)p->m_pData;
+            if (pReaction->m_pFaction == pFaction) {
+                if (!iReaction) {
+                    m_kReactions.RemoveNode(p);
+                    delete pReaction;
+                } else {
+                    pReaction->m_iReaction = iReaction;
+                }
+                SetObjectModified(true);
+                return;
+            }
+        }
+        if (iReaction) {
+            FactionReaction* pReaction = new FactionReaction;
+            pReaction->m_pFaction = pFaction;
+            pReaction->m_iReaction = iReaction;
+            m_kReactions.AddTail(pReaction);
+        }
+        SetObjectModified(true);
+    }
+}
+
+// Original bug: when the faction has no entry but the list is not empty, the
+// last entry is changed instead.
+void Faction::ModReaction(Faction* pFaction, int iDelta) {
+    if (pFaction && iDelta) {
+        FactionReaction* pReaction = 0;
+        IteratedList::Node* p;
+        for (p = m_kReactions.GetFirst(); p; p = m_kReactions.GetNext()) {
+            pReaction = (FactionReaction*)p->m_pData;
+            if (pReaction->m_pFaction == pFaction) break;
+        }
+        if (!pReaction) {
+            pReaction = new FactionReaction;
+            pReaction->m_pFaction = pFaction;
+            pReaction->m_iReaction = iDelta;
+            m_kReactions.AddTail(pReaction);
+        } else {
+            pReaction->m_iReaction += iDelta;
+            if (!pReaction->m_iReaction) {
+                m_kReactions.RemoveNode(p);
+                delete pReaction;
+            }
+        }
+        SetObjectModified(true);
+    }
+}
+
+int Faction::GetEffectivePlayerRank() {
+    if (!GetPlayerJoined()) return -1;
+    return m_iPlayerRank;
+}
+
+void Faction::ClearPlayerData() {
+    m_iPlayerRank = 0;
+    m_iPlayerReputation = 0;
+    m_uiPlayerMembershipFlags = 0;
+}
+
+void Faction::SavePlayerData(FactionPlayerData* pData) {
+    if (pData) {
+        pData->m_iRank = m_iPlayerRank;
+        pData->m_iReputation = m_iPlayerReputation;
+        pData->m_uiFlags = m_uiPlayerMembershipFlags;
+        strcpy(pData->m_szID, m_acObjectID);
+    }
+}
+
+void Faction::LoadPlayerData(const FactionPlayerData* pData) {
+    if (pData) {
+        m_iPlayerRank = pData->m_iRank;
+        m_iPlayerReputation = pData->m_iReputation;
+        m_uiPlayerMembershipFlags = pData->m_uiFlags;
+        if (m_iPlayerRank < 0) m_iPlayerRank = 0;
+    }
+}
+
+bool Faction::HasNoPlayerData() {
+    if (m_iPlayerRank) return false;
+    if (m_iPlayerReputation) return false;
+    return m_uiPlayerMembershipFlags ? false : true;
 }

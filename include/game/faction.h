@@ -19,6 +19,14 @@ struct FactionRank {
     int m_iReqReputation;       // +0x10
 };
 
+// What a savegame keeps of the player's standing. Working names.
+struct FactionPlayerData {
+    int m_iRank;                       // +0x00
+    int m_iReputation;                 // +0x04
+    unsigned int m_uiFlags;            // +0x08
+    char m_szID[32];                   // +0x0C
+};
+
 class Faction : public BaseObject {
 public:
     bool GetPlayerJoined() { return (m_uiPlayerMembershipFlags & 1) != 0; }
@@ -28,6 +36,19 @@ public:
     int GetAdvancementPotential();                       // 0x004ad420
     int GetLowestJoinedReaction(Faction** ppFaction);    // 0x004ad5e0
     int GetHighestJoinedReaction(Faction** ppFaction);   // 0x004ad650
+    // Working names.
+    void SetPlayerExpelled(bool bExpelled);              // 0x004ad2e0
+    void PromotePlayer();                                // 0x004ad360: joins first
+    void SetPlayerRank(int iRank);                       // 0x004ad3b0
+    void DemotePlayer();                                 // 0x004ad400
+    int GetReaction(Faction* pFaction);                  // 0x004ad6c0
+    void SetReaction(Faction* pFaction, int iReaction);  // 0x004ad720
+    void ModReaction(Faction* pFaction, int iDelta);     // 0x004ad7c0
+    int GetEffectivePlayerRank();                        // 0x004ad880: -1 before joining
+    void ClearPlayerData();                              // 0x004ad8a0
+    void SavePlayerData(FactionPlayerData* pData);       // 0x004ad8c0
+    void LoadPlayerData(const FactionPlayerData* pData); // 0x004ad910
+    bool HasNoPlayerData();                              // 0x004ad950
 
     char m_acObjectID[32];                 // +0x010
     char m_acName[32];                     // +0x030
