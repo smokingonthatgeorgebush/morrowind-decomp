@@ -2188,6 +2188,9 @@
     "??_7Actor@@6B@": "0x007478e0",
     "?FindReferenceOfObject@Cell@@QAEPAVReference@@PAVBaseObject@@_N@Z": "0x004dbd60",
     "?g_aiObjectTypeTags@@3PAHA": "0x007925fc",
-    "?g_apcObjectTypeNames@@3PAPBDA": "0x0079253c"
+    "?g_apcObjectTypeNames@@3PAPBDA": "0x0079253c",
+    "??_7Game@@6B@": "0x0074a920",
+    "?g_fDefaultGamma@@3MB": "0x0074a91c",
+    "?g_iDAT_007de780@@3HA": "0x007de780"
   }
 }

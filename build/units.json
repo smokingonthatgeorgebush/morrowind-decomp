@@ -114145,6 +114145,52 @@
           "name": "?ResolveScript@StartScript@@QAEXPAVNonDynamicData@@@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/game_settings.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f51e0",
+          "name": "??0Game@@QAE@XZ"
+        },
+        {
+          "address": "0x004f5250",
+          "name": "??_GGame@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004f5280",
+          "name": "??1Game@@UAE@XZ"
+        },
+        {
+          "address": "0x004f52a0",
+          "name": "?SetRegistryKey@Game@@UAEXPBD@Z"
+        },
+        {
+          "address": "0x004f5320",
+          "name": "?SetBackbuffers@Game@@UAEXI@Z"
+        },
+        {
+          "address": "0x004f53b0",
+          "name": "?SetMultisamples@Game@@UAEXI@Z"
+        },
+        {
+          "address": "0x004f5420",
+          "name": "?SetGamma@Game@@UAEXM@Z"
+        },
+        {
+          "address": "0x004f54f0",
+          "name": "?ReadSettings@Game@@UAE_NXZ"
+        },
+        {
+          "address": "0x004f5840",
+          "name": "?WriteSettings@Game@@UAEXXZ"
+        },
+        {
+          "address": "0x004f5ed0",
+          "name": "?GetMultisampleType@Game@@QAEHXZ"
+        }
+      ]
     }
   ]
 }
