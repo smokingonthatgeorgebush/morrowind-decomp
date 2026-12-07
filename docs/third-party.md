@@ -12,7 +12,7 @@ marked **HYPOTHESIS**.
 |---|---|---|---|
 | **Microsoft D3DX8** (static) | No `d3dx8*.dll` import (see below); D3DX PSGP strings `Software\Microsoft\Direct3D`, `DisableMMX`, `GenuineIntel`, `DisableD3DXPSGP` at `0x0074c394`-`0x0074c3d3`, referenced from `0x00676f1a`-`0x00677224`; D3DX/D3D HRESULTs `0x88760b59` and `0x8876086c`; the image-format dispatcher at `0x0066d8ed` returns `0x88760b59` (`D3DXERR_INVALIDDATA`) | not established; **HYPOTHESIS:** VC7.0 or VC6 | `0x00667362`-`0x00693ec0` (the whole static block) |
 | **IJG libjpeg 6a** | `JCOPYRIGHT` 6a string; all JPEG error strings at `0x0074c5f0`-`0x0074d628`; 177 linked decoder functions | **VC7.0** (byte-identical rebuild; two routines need the VC6 adapters) | `0x006772a2`-`0x00692e2a` |
-| **libpng 1.0.5** | Version string `1.0.5` at `0x0074d758`; libpng messages `Incompatible libpng version...`, `Not a PNG file`, IHDR/PLTE/tRNS errors at `0x0074d828`-`0x0074e4d8` | not established | roughly `0x006790b0`-`0x00680b1c` (interleaved with libjpeg/zlib objects) |
+| **libpng 1.0.5** | Version string `1.0.5` at `0x0074d758`; libpng messages `Incompatible libpng version...`, `Not a PNG file`, IHDR/PLTE/tRNS errors at `0x0074d828`-`0x0074e4d8`; 56 read-side functions matched | **VC7.0** (byte-identical rebuild; Microsoft read-only `pngconf`) | `0x006790b0`-`0x00680b1c`, plus `0x0067b33e`-`0x0067b625` and `0x0067f764`-`0x0067f7e3` |
 | **zlib 1.1.3** | `1.1.3` at `0x0074d820`; zlib error strings at `0x0074d7e4`-`0x0074d80c` and inflate messages at `0x0074df70`-`0x0074dfc4`; all 21 linked zlib functions matched | **VC7.1** (byte-identical rebuild) | `0x0067f242`-`0x00693bfd` (interleaved) |
 | **NetImmerse 4.0** | The `Ni*` class/RTTI strings and the `NiTGAReader`/`NiDDSReader`/`NiBMPReader` names; engine code is reconstructed under `src/ni/` | VC6 (game toolchain) | outside the D3DX block; not public source |
 
@@ -113,6 +113,9 @@ functions; **no game function calls zlib directly**.  The same is true of
 * The game's own C++ calls D3DX, not libjpeg or zlib.
 * `libjpeg` is linked because D3DX's generic texture loader supports JPEG.
 * `zlib` is linked because D3DX's PNG decoder (libpng) supports PNG.
+* libpng 1.0.5 is the read-only Microsoft build documented in
+  [libpng.md](libpng.md); 56 linked functions are matched, with the remaining
+  linked read-path functions listed there as unmatched.
 * **HYPOTHESIS:** Morrowind's shipped assets use TGA/BMP (plus a NetImmerse
   DDS reader) rather than JPEG/PNG; no `.jpg` or `.png` filename literals
   exist in the game's data sections.  The JPEG/PNG paths are most likely
@@ -128,9 +131,10 @@ functions; **no game function calls zlib directly**.  The same is true of
 * **HYPOTHESIS:** `0x006500c0` is `CA_Water3::LoadTexture`; the name comes
   from its own error string `CA_Water3::LoadTexture error loading texture!`
   and its `textures\NVWater\` path.  MWSE does not name it.
-* **HYPOTHESIS:** the outer D3DX code and libpng were compiled with VC7.0;
-  only libjpeg (VC7.0) and zlib (VC7.1) are confirmed by byte-identical
-  reconstruction.  D3DX could be VC6 plus imported VC7-built codec objects.
+* **HYPOTHESIS:** the outer D3DX code was compiled with VC7.0 or VC6;
+  libjpeg (VC7.0), libpng (VC7.0) and zlib (VC7.1) are confirmed by
+  byte-identical reconstruction.  D3DX could be VC6 plus imported
+  VC7-built codec objects.
 * **HYPOTHESIS:** the internal libpng routine roles (zlib init, row
   decompression, read end) are inferred from their strings and call shape;
   only the zlib entry points and their direct callers were traced.
