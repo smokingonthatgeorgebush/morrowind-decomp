@@ -114201,6 +114201,236 @@
           "name": "?IsItemDataStackable@@YA_NPAVItemData@@PAVBaseObject@@_N@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/spell_effects.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0045f170",
+          "name": "?SpellEffectWaterBreathing@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x0045f1d0",
+          "name": "?SpellEffectSwiftSwim@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x0045f2b0",
+          "name": "?SpellEffectShield@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x0045f310",
+          "name": "?SpellEffectFireShield@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x0045f390",
+          "name": "?SpellEffectFrostShield@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x0045f410",
+          "name": "?SpellEffectLightningShield@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x0045f6f0",
+          "name": "?SpellEffectJump@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x0045ff20",
+          "name": "?SpellEffectFireDamage@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x0045ff80",
+          "name": "?SpellEffectShockDamage@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x0045ffe0",
+          "name": "?SpellEffectFrostDamage@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00460120",
+          "name": "?SpellEffectDamageHealth@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x004603c0",
+          "name": "?SpellEffectPoison@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00460420",
+          "name": "?SpellEffectWeaknessToFire@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00460480",
+          "name": "?SpellEffectWeaknessToFrost@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x004604e0",
+          "name": "?SpellEffectWeaknessToShock@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00460540",
+          "name": "?SpellEffectWeaknessToMagicka@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x004605a0",
+          "name": "?SpellEffectWeaknessToCommonDisease@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00460600",
+          "name": "?SpellEffectWeaknessToBlightDisease@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00460660",
+          "name": "?SpellEffectWeaknessToCorprus@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x004606c0",
+          "name": "?SpellEffectWeaknessToPoison@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00460720",
+          "name": "?SpellEffectWeaknessToNormalWeapons@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00460e70",
+          "name": "?SpellEffectSanctuary@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00461490",
+          "name": "?SpellEffectSilence@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00461800",
+          "name": "?SpellEffectCalmHumanoid@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00461890",
+          "name": "?SpellEffectFrenzyHumanoid@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00461900",
+          "name": "?SpellEffectRallyHumanoid@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00461970",
+          "name": "?SpellEffectDemoralizeHumanoid@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x004619e0",
+          "name": "?SpellEffectCalmCreature@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00461a70",
+          "name": "?SpellEffectFrenzyCreature@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00461ae0",
+          "name": "?SpellEffectRallyCreature@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00461b50",
+          "name": "?SpellEffectDemoralizeCreature@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00461bc0",
+          "name": "?SpellEffectCureCommonDisease@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00461c40",
+          "name": "?SpellEffectCureBlightDisease@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00461cc0",
+          "name": "?SpellEffectDispel@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00461d40",
+          "name": "?SpellEffectRemoveCurse@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00461dc0",
+          "name": "?SpellEffectCureCorprus@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00461e40",
+          "name": "?SpellEffectCureParalyzation@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00461ec0",
+          "name": "?SpellEffectCurePoison@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00462030",
+          "name": "?SpellEffectRestoreHealth@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00462410",
+          "name": "?SpellEffectFortifyHealth@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00462e00",
+          "name": "?SpellEffectResistFire@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00462e60",
+          "name": "?SpellEffectResistFrost@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00462ec0",
+          "name": "?SpellEffectResistShock@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00462f20",
+          "name": "?SpellEffectResistMagicka@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00462f80",
+          "name": "?SpellEffectResistCommonDisease@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00462fe0",
+          "name": "?SpellEffectResistBlightDisease@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00463040",
+          "name": "?SpellEffectResistCorprus@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x004630a0",
+          "name": "?SpellEffectResistPoison@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00463100",
+          "name": "?SpellEffectResistNormalWeapons@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00463160",
+          "name": "?SpellEffectResistParalysis@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00463d00",
+          "name": "?SpellEffectBoundCuirass@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00463d30",
+          "name": "?SpellEffectBoundHelm@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00463d60",
+          "name": "?SpellEffectBoundBoots@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00463d90",
+          "name": "?SpellEffectBoundShield@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00463dc0",
+          "name": "?SpellEffectBoundGloves@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00464220",
+          "name": "?SpellEffectFortifyAttack@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        }
+      ]
     }
   ]
 }

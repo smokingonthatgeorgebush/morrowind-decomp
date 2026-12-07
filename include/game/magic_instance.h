@@ -34,6 +34,10 @@ public:
     void FUN_00454df0(ItemData* pItemData);   // retires an item's constant effect
     void FUN_00454f90(Reference* pReference);   // retires the magic a reference cast
     MagicSourceInstance* GetInstanceFromSerial(unsigned int uiSerial);   // 0x004553b0
+    // Ends the reference's magic from spells of one cast type, each with
+    // iChance percent. 0x004556c0 (MWSE: clearSpellEffect).
+    void ClearSpellEffect(Reference* pReference, int iCastType, int iChance, bool bRemoveSpell);
+    void RemoveSpellsByEffect(Reference* pReference, int iEffectID, int iChance);   // 0x00455880
 
     NiNode* m_pWorldSpellRoot;                                       // +0x00
     bool m_bFlagNoProcess;                                           // +0x04
