@@ -2195,6 +2195,8 @@
     "?GetBoltEffect@MagicEffect@@QAEPAXXZ": "0x004a9ed0",
     "?RemoveItem@Inventory@@QAEPAVItemData@@PAVMobileActor@@PAVBaseObject@@PAV2@@Z": "0x00499370",
     "??_7Actor@@6B@": "0x007478e0",
-    "?FindReferenceOfObject@Cell@@QAEPAVReference@@PAVBaseObject@@_N@Z": "0x004dbd60"
+    "?FindReferenceOfObject@Cell@@QAEPAVReference@@PAVBaseObject@@_N@Z": "0x004dbd60",
+    "?g_aiObjectTypeTags@@3PAHA": "0x007925fc",
+    "?g_apcObjectTypeNames@@3PAPBDA": "0x0079253c"
   }
 }
