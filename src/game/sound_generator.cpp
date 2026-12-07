@@ -62,3 +62,20 @@ bool SoundGenerator::LoadObjectSpecific(TES3File* pFile) {
     }
     return true;
 }
+
+SoundGenerator::SoundGenerator() {
+    memset(m_szID, 0, sizeof(m_szID));
+    m_pCreature = 0;
+    m_pSound = 0;
+    m_iType = 0;
+    m_kObjectType.m_iType = 'GDNS';
+}
+
+void SoundGenerator::Copy(SoundGenerator* pFrom) {
+    if (pFrom) {
+        strcpy(m_szID, pFrom->m_szID);
+        m_pCreature = pFrom->m_pCreature;
+        m_pSound = pFrom->m_pSound;
+        m_iType = pFrom->m_iType;
+    }
+}

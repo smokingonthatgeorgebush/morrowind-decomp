@@ -2183,6 +2183,8 @@
     "?FUN_00491420@@YAXPAVIteratedList@@_N@Z": "0x00491420",
     "??_7Creature@@6B@": "0x00747a74",
     "??_7Birthsign@@6B@": "0x00747644",
-    "??_7Skill@@6B@": "0x007493c0"
+    "??_7Skill@@6B@": "0x007493c0",
+    "??_7GameSetting@@6B@": "0x00749868",
+    "??_7SoundGenerator@@6B@": "0x0074a9ec"
   }
 }

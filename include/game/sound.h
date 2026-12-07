@@ -12,6 +12,8 @@ public:
     Sound();                                     // 0x00510490
     virtual ~Sound();                            // 0x00510500
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x00510610
+    virtual bool LoadObjectSpecific(TES3File* pFile);   // 0x04 (override): 0x00510680
+    void Copy(Sound* pFrom);                     // 0x00510590: working name; drops the buffer
     void LoadBuffer(bool bIs3D);                 // 0x005107e0
     void Release(int iUnused);                   // 0x005109f0
     // Volume 0xFD means the AudioController's default. A buffer made for 3D

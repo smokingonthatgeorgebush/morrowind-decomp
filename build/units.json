@@ -771,6 +771,10 @@
           "name": "??0BodyPart@@QAE@XZ"
         },
         {
+          "address": "0x004a1500",
+          "name": "?LoadObjectSpecific@BodyPart@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004a1670",
           "name": "?SaveRecordSpecific@BodyPart@@UAE_NPAVTES3File@@@Z"
         },
@@ -1739,12 +1743,36 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004b6d80",
+          "name": "??0GameSetting@@QAE@J@Z"
+        },
+        {
           "address": "0x004b6e60",
           "name": "??_GGameSetting@@UAEPAXI@Z"
         },
         {
           "address": "0x004b6e80",
           "name": "??1GameSetting@@UAE@XZ"
+        },
+        {
+          "address": "0x004b6ec0",
+          "name": "?SaveRecordSpecific@GameSetting@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004b6fa0",
+          "name": "?LoadObjectSpecific@GameSetting@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004b7050",
+          "name": "??0GameSettingTable@@QAE@XZ"
+        },
+        {
+          "address": "0x004b70c0",
+          "name": "??1GameSettingTable@@QAE@XZ"
+        },
+        {
+          "address": "0x004b70e0",
+          "name": "?ScaleSettings@GameSettingTable@@QAEXXZ"
         }
       ]
     },
@@ -3672,8 +3700,16 @@
           "name": "??1Sound@@UAE@XZ"
         },
         {
+          "address": "0x00510590",
+          "name": "?Copy@Sound@@QAEXPAV1@@Z"
+        },
+        {
           "address": "0x00510610",
           "name": "?SaveRecordSpecific@Sound@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x00510680",
+          "name": "?LoadObjectSpecific@Sound@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x005109f0",
@@ -3709,6 +3745,14 @@
       "source": "src/game/sound_generator.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00511450",
+          "name": "??0SoundGenerator@@QAE@XZ"
+        },
+        {
+          "address": "0x005114b0",
+          "name": "?Copy@SoundGenerator@@QAEXPAV1@@Z"
+        },
         {
           "address": "0x00511500",
           "name": "?SaveRecordSpecific@SoundGenerator@@UAE_NPAVTES3File@@@Z"
