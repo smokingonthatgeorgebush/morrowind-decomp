@@ -86,3 +86,55 @@ bool LeveledCreature::SaveRecordSpecific(TES3File* pFile) {
     pFile->EndRecord();
     return true;
 }
+
+// While loading, m_pItemList holds the raw id and level array, which is
+// resolved into the list later. A list this object owns is emptied first.
+bool LeveledCreature::LoadObjectSpecific(TES3File* pFile) {
+    LeveledListLoadEntry* pEntries = 0;
+    char szID[32];
+    if (pFile->GetFirstSubrecord() != 'CVEL') return false;
+    int i = 0;
+    do {
+        switch ((int)pFile->GetNextSubrecord()) {
+        case 'MANC':
+            if (pEntries) pFile->ReadChunkData(pEntries[i].m_szID, 32);
+            break;
+        case 'EMAN':
+            pFile->ReadChunkData(szID, sizeof(szID));
+            SceneObject::SetID(szID);
+            break;
+        case 'ATAD':
+            pFile->ReadChunkData(&m_uiFlags, 4);
+            break;
+        case 'MANN':
+            pFile->ReadChunkData(&m_cChanceForNothing, 1);
+            break;
+        case 'XDNI':
+            pFile->ReadChunkData(&m_iItemCount, 4);
+            pEntries = (LeveledListLoadEntry*)malloc(m_iItemCount * sizeof(LeveledListLoadEntry));
+            break;
+        case 'VTNI':
+            if (pEntries) {
+                pFile->ReadChunkData(&pEntries[i].m_usLevel, 2);
+                i++;
+            }
+            break;
+        }
+    } while (pFile->HasNextSubrecord());
+    if (GetSharedStrings()) {
+        if (m_pItemList->m_uiCount) {
+            for (IteratedList::Node* pNode = m_pItemList->GetFirst(); pNode; pNode = m_pItemList->GetNext()) {
+                operator delete(pNode->m_pData);
+                m_pItemList->RemoveNode(pNode);
+            }
+        }
+    } else {
+        free(m_pItemList);
+        m_pItemList = 0;
+    }
+    delete m_pItemList;
+    m_pItemList = (IteratedList*)pEntries;
+    SetSharedStrings(false);
+    m_uiObjectFlags = pFile->m_kCurrentFormHeader.m_uiFlags;
+    return true;
+}

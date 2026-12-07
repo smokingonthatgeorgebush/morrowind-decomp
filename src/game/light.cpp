@@ -60,3 +60,70 @@ bool Light::SaveRecordSpecific(TES3File* pFile) {
     pFile->EndRecord();
     return true;
 }
+
+// The radius is at least 16.
+bool Light::LoadObjectSpecific(TES3File* pFile) {
+    if (pFile->GetFirstSubrecord() != 'HGIL') return false;
+    char szID[32];
+    m_uiObjectFlags = pFile->m_kCurrentFormHeader.m_uiFlags;
+    SetSharedStrings(false);
+    int iTag = pFile->GetNextSubrecord();
+    while (iTag) {
+        switch (iTag) {
+        case 'EMAN':
+            pFile->ReadChunkData(szID, sizeof(szID));
+            SceneObject::SetID(szID);
+            break;
+        case 'ELED':
+            SetDeleted(true);
+            break;
+        case 'IRCS': {
+            unsigned int uiSize = pFile->m_kCurrentChunkHeader.m_uiSize;
+            if (uiSize) {
+                if (m_pScript) {
+                    free(m_pScript);
+                    m_pScript = 0;
+                }
+                char* pcText = (char*)malloc(uiSize + 1);
+                pFile->ReadChunkData(pcText, uiSize);
+                pcText[uiSize] = 0;
+                m_pScript = (Script*)pcText;
+            }
+            break;
+        }
+        case 'LDOM':
+            pFile->ReadChunkData(szID, sizeof(szID));
+            SetModelPath(szID);
+            break;
+        case 'MANF':
+            pFile->ReadChunkData(szID, sizeof(szID));
+            SetName(szID);
+            break;
+        case 'XETI':
+            pFile->ReadChunkData(szID, sizeof(szID));
+            TES3_SetStringSlot(&m_pcIcon, szID);
+            break;
+        case 'TDHL':
+            pFile->ReadChunkData(&m_fWeight, 24);
+            if ((unsigned int)m_iRadius < 16) m_iRadius = 16;
+            break;
+        case 'MANS': {
+            unsigned int uiSize = pFile->m_kCurrentChunkHeader.m_uiSize;
+            if (uiSize) {
+                if (m_pSound) {
+                    free(m_pSound);
+                    m_pSound = 0;
+                }
+                char* pcText = (char*)malloc(uiSize + 1);
+                pFile->ReadChunkData(pcText, uiSize);
+                pcText[uiSize] = 0;
+                m_pSound = (Sound*)pcText;
+            }
+            break;
+        }
+        }
+        if (!pFile->HasNextSubrecord()) break;
+        iTag = pFile->GetNextSubrecord();
+    }
+    return true;
+}

@@ -7,6 +7,8 @@
 #include <game/script.h>
 #include <game/tes3_file.h>
 #include <game/sound.h>
+#include <game/data_handler.h>
+#include <game/string_buffer.h>
 
 Door::Door() {
     memset(m_szModel, 0, sizeof(m_szModel));
@@ -32,5 +34,57 @@ bool Door::SaveRecordSpecific(TES3File* pFile) {
     if (m_pOpenSound) pFile->WriteChunkData('MANS', m_pOpenSound->m_szID, strlen(m_pOpenSound->m_szID) + 1);
     if (m_pCloseSound) pFile->WriteChunkData('MANA', m_pCloseSound->m_szID, strlen(m_pCloseSound->m_szID) + 1);
     pFile->EndRecord();
+    return true;
+}
+
+bool Door::LoadObjectSpecific(TES3File* pFile) {
+    int iRecordTag = pFile->GetFirstSubrecord();
+    char* pcBuffer = g_kThreadSafeStringBuffer.Get();
+    if (iRecordTag != 'ROOD') return false;
+    char szID[32];
+    m_uiObjectFlags = pFile->m_kCurrentFormHeader.m_uiFlags;
+    SetSharedStrings(false);
+    int iTag = pFile->GetNextSubrecord();
+    while (iTag) {
+        switch (iTag) {
+        case 'IRCS': {
+            unsigned int uiSize = pFile->m_kCurrentChunkHeader.m_uiSize;
+            if (uiSize) {
+                if (m_pScript) {
+                    free(m_pScript);
+                    m_pScript = 0;
+                }
+                char* pcScript = (char*)malloc(uiSize + 1);
+                pFile->ReadChunkData(pcScript, uiSize);
+                pcScript[uiSize] = 0;
+                m_pScript = (Script*)pcScript;
+            }
+            break;
+        }
+        case 'EMAN':
+            pFile->ReadChunkData(szID, sizeof(szID));
+            SceneObject::SetID(szID);
+            break;
+        case 'ELED':
+            SetDeleted(true);
+            break;
+        case 'LDOM':
+            pFile->ReadChunkData(m_szModel, sizeof(m_szModel));
+            break;
+        case 'MANS':
+            pFile->ReadChunkData(pcBuffer, 32);
+            m_pOpenSound = g_pDataHandler->m_pNonDynamicData->FindSound(pcBuffer);
+            break;
+        case 'MANF':
+            pFile->ReadChunkData(m_szName, sizeof(m_szName));
+            break;
+        case 'MANA':
+            pFile->ReadChunkData(pcBuffer, 32);
+            m_pCloseSound = g_pDataHandler->m_pNonDynamicData->FindSound(pcBuffer);
+            break;
+        }
+        if (!pFile->HasNextSubrecord()) break;
+        iTag = pFile->GetNextSubrecord();
+    }
     return true;
 }

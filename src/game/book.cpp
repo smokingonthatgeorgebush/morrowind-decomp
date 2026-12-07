@@ -7,6 +7,7 @@
 #include <game/script.h>
 #include <game/tes3_file.h>
 #include <game/magic.h>
+#include <game/string_buffer.h>
 
 Book::Book() {
     m_pcModel = 0;
@@ -45,5 +46,66 @@ bool Book::SaveRecordSpecific(TES3File* pFile) {
     if (GetIconPath()[0] && _stricmp("Inventory Image", GetIconPath())) pFile->WriteChunkData('XETI', GetIconPath(), lstrlenA(GetIconPath()) + 1);
     if (m_pEnchantment) pFile->WriteChunkData('MANE', m_pEnchantment->GetObjectID(), strlen(m_pEnchantment->GetObjectID()) + 1);
     pFile->EndRecord();
+    return true;
+}
+
+// Without file flag 0x20 the record's offset is kept for reading the text.
+bool Book::LoadObjectSpecific(TES3File* pFile) {
+    int iRecordTag = pFile->GetFirstSubrecord();
+    char* pcBuffer = g_kThreadSafeStringBuffer.Get();
+    if (iRecordTag != 'KOOB') return false;
+    if (!pFile->GetFlag20()) m_uiTextFileOffset = pFile->m_uiFileOffsetNextForm;
+    char szID[32];
+    m_uiObjectFlags = pFile->m_kCurrentFormHeader.m_uiFlags;
+    SetSharedStrings(false);
+    int iTag = pFile->GetNextSubrecord();
+    while (iTag) {
+        switch (iTag) {
+        case 'EMAN':
+            pFile->ReadChunkData(szID, sizeof(szID));
+            PhysicalObject::SetID(szID);
+            break;
+        case 'ELED':
+            SetDeleted(true);
+            break;
+        case 'IRCS': {
+            unsigned int uiSize = pFile->m_kCurrentChunkHeader.m_uiSize;
+            if (uiSize) {
+                if (m_pScript) {
+                    free(m_pScript);
+                    m_pScript = 0;
+                }
+                char* pcText = (char*)malloc(uiSize + 1);
+                pFile->ReadChunkData(pcText, uiSize);
+                pcText[uiSize] = 0;
+                m_pScript = (Script*)pcText;
+            }
+            break;
+        }
+        case 'LDOM':
+            pFile->ReadChunkData(szID, sizeof(szID));
+            SetModelPath(szID);
+            break;
+        case 'MANE':
+            if (m_pEnchantment) free(m_pEnchantment);
+            pFile->ReadChunkData(pcBuffer, 0);
+            m_pEnchantment = (Enchantment*)malloc(strlen(pcBuffer) + 1);
+            strcpy((char*)m_pEnchantment, pcBuffer);
+            break;
+        case 'XETI':
+            pFile->ReadChunkData(szID, sizeof(szID));
+            TES3_SetStringSlot(&m_pcIcon, szID);
+            break;
+        case 'TDKB':
+            pFile->ReadChunkData(&m_fWeight, 20);
+            break;
+        case 'MANF':
+            pFile->ReadChunkData(szID, sizeof(szID));
+            SetName(szID);
+            break;
+        }
+        if (!pFile->HasNextSubrecord()) break;
+        iTag = pFile->GetNextSubrecord();
+    }
     return true;
 }

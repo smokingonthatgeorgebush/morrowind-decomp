@@ -7,6 +7,7 @@
 
 class Lockpick : public PhysicalObject {
 public:
+    virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004a5f60
     Lockpick();                    // 0x004a5de0
     virtual ~Lockpick();           // 0x004a5ea0
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a60b0

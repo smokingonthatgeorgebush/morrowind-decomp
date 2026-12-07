@@ -54,3 +54,54 @@ bool Misc::SaveRecordSpecific(TES3File* pFile) {
     pFile->EndRecord();
     return true;
 }
+
+bool Misc::LoadObjectSpecific(TES3File* pFile) {
+    if (pFile->GetFirstSubrecord() != 'CSIM') return false;
+    char szID[32];
+    m_uiObjectFlags = pFile->m_kCurrentFormHeader.m_uiFlags;
+    SetSharedStrings(false);
+    int iTag = pFile->GetNextSubrecord();
+    while (iTag) {
+        switch (iTag) {
+        case 'IRCS': {
+            unsigned int uiSize = pFile->m_kCurrentChunkHeader.m_uiSize;
+            if (uiSize) {
+                if (m_pScript) {
+                    free(m_pScript);
+                    m_pScript = 0;
+                }
+                char* pcScript = (char*)malloc(uiSize + 1);
+                pFile->ReadChunkData(pcScript, uiSize);
+                pcScript[uiSize] = 0;
+                m_pScript = (Script*)pcScript;
+            }
+            break;
+        }
+        case 'EMAN':
+            pFile->ReadChunkData(szID, sizeof(szID));
+            PhysicalObject::SetID(szID);
+            break;
+        case 'ELED':
+            SetDeleted(true);
+            break;
+        case 'LDOM':
+            pFile->ReadChunkData(szID, sizeof(szID));
+            SetModelPath(szID);
+            break;
+        case 'XETI':
+            pFile->ReadChunkData(szID, sizeof(szID));
+            TES3_SetStringSlot(&m_pcIcon, szID);
+            break;
+        case 'TDCM':
+            pFile->ReadChunkData(&m_fWeight, 12);
+            break;
+        case 'MANF':
+            pFile->ReadChunkData(szID, sizeof(szID));
+            SetName(szID);
+            break;
+        }
+        if (!pFile->HasNextSubrecord()) break;
+        iTag = pFile->GetNextSubrecord();
+    }
+    return true;
+}

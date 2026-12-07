@@ -8,6 +8,7 @@
 #include <game/magic.h>
 #include <game/spell_list.h>
 #include <game/tes3_file.h>
+#include <game/activator.h>
 
 void Race::ClearBodyParts() {
     memset(m_apBodyParts, 0, sizeof(m_apBodyParts));
@@ -58,5 +59,52 @@ bool Race::SaveRecordSpecific(TES3File* pFile) {
     }
     if (m_pcDescription) pFile->WriteChunkData('CSED', m_pcDescription, strlen(m_pcDescription));
     pFile->EndRecord();
+    return true;
+}
+
+// The abilities are read as spell ids, to be resolved later.
+// NOT MATCHING YET (0x004a7920): the original keeps the address of calloc in
+// ebx across the loop; ours calls the import directly (358 bytes vs 359).
+// Tried: for, do-while, combined and assigning loop conditions, and an inline
+// helper for the spell id.
+bool Race::LoadObjectSpecific(TES3File* pFile) {
+    if (pFile->GetFirstSubrecord() != 'ECAR') return false;
+    m_uiObjectFlags = pFile->m_kCurrentFormHeader.m_uiFlags;
+    int iTag = pFile->GetNextSubrecord();
+    if (iTag) do {
+        switch (iTag) {
+        case 'EMAN':
+            pFile->ReadChunkData(m_szID, sizeof(m_szID));
+            break;
+        case 'ELED':
+            SetDeleted(true);
+            break;
+        case 'CSED':
+            if (m_pcDescription) free(m_pcDescription);
+            if (!g_pDataHandler->m_pNonDynamicData->m_bIsSavingOrLoading) {
+                m_uiDescriptionFileOffset = pFile->m_uiFileOffsetNextForm;
+                m_pcDescription = 0;
+            } else {
+                m_pcDescription = (char*)calloc(1, pFile->m_kCurrentChunkHeader.m_uiSize + 1);
+                pFile->ReadChunkData(m_pcDescription, 0);
+            }
+            break;
+        case 'MANF':
+            pFile->ReadChunkData(m_szName, sizeof(m_szName));
+            break;
+        case 'TDAR':
+            pFile->ReadChunkData(m_akSkillBonuses, 140);
+            break;
+        case 'SCPN': {
+            g_pcAnimGroupListName = "race spell_list_file load";
+            char* pcSpellID = new char[32];
+            pFile->ReadChunkData(pcSpellID, 0);
+            m_pAbilities->m_kList.AddTail(pcSpellID);
+            break;
+        }
+        }
+        if (!pFile->HasNextSubrecord()) break;
+        iTag = pFile->GetNextSubrecord();
+    } while (iTag);
     return true;
 }

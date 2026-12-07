@@ -7,6 +7,7 @@
 
 class RepairTool : public PhysicalObject {
 public:
+    virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004a6f10
     RepairTool();                  // 0x004a6de0
     virtual ~RepairTool();         // 0x004a6ea0
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a7060

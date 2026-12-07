@@ -13,9 +13,17 @@ struct LeveledListNode {
 };
 MW_ASSERT_SIZE(LeveledListNode, 0x08);
 
+// An entry as read from the file, before its id is resolved.
+struct LeveledListLoadEntry {
+    char m_szID[32];                 // +0x00
+    unsigned short m_usLevel;        // +0x20
+};
+MW_ASSERT_SIZE(LeveledListLoadEntry, 0x22);
+
 // Level 0xFFFF removes the object at any level.
 class LeveledCreature : public SceneObject {
 public:
+    virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004cf420
     LeveledCreature();                 // 0x004cf1a0
     virtual ~LeveledCreature();        // 0x004cf250
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004cf310
@@ -32,6 +40,7 @@ MW_ASSERT_SIZE(LeveledCreature, 0x44);
 
 class LeveledItem : public PhysicalObject {
 public:
+    virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004d0780
     LeveledItem();                     // 0x004d0500
     virtual ~LeveledItem();            // 0x004d05b0
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004d0670

@@ -30,6 +30,29 @@ enum EnchantmentCastType {
     ENCHANTMENT_CAST_CONSTANT = 3
 };
 
+// The 32-byte effect of an older ENAM and SPDT layout.
+struct OldEffect {
+    OldEffect() {
+        m_iEffectID = -1;
+        m_iSkillID = -1;
+        m_iAttributeID = -1;
+        m_iRangeType = -1;
+        m_iRadius = 0;
+        m_iDuration = 0;
+        m_iMagnitudeMin = 0;
+        m_iMagnitudeMax = 0;
+    }
+    int m_iEffectID;
+    int m_iSkillID;
+    int m_iAttributeID;
+    int m_iRangeType;
+    int m_iRadius;
+    int m_iDuration;
+    int m_iMagnitudeMin;
+    int m_iMagnitudeMax;
+};
+MW_ASSERT_SIZE(OldEffect, 0x20);
+
 // MWSE Spell. The effects (8 x 0x18 bytes from +0x34) are not declared yet.
 // One effect of a spell, enchantment or potion (MWSE Effect).
 struct Effect {
@@ -59,6 +82,17 @@ struct Effect {
     // target; then fEffectCostMult. Effects applied once count their
     // duration as given, the rest as at least 1.
     static float CalculateCost(const Effect* pEffect);   // 0x004aa700 (cdecl)
+
+    void Set(const OldEffect& kOld) {
+        m_sEffectID = kOld.m_iEffectID;
+        m_cSkillID = kOld.m_iSkillID;
+        m_cAttributeID = kOld.m_iAttributeID;
+        m_cRangeType = kOld.m_iRangeType;
+        m_iRadius = kOld.m_iRadius;
+        m_iDuration = kOld.m_iDuration;
+        m_iMagnitudeMin = kOld.m_iMagnitudeMin;
+        m_iMagnitudeMax = kOld.m_iMagnitudeMax;
+    }
 };
 MW_ASSERT_SIZE(Effect, 0x18);
 
@@ -66,6 +100,7 @@ class MobileActor;
 
 class Spell : public Object {
 public:
+    virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004aa360
     Spell();                      // 0x004a9fd0
     virtual ~Spell();             // 0x004aa0e0
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004aa280

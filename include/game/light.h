@@ -7,6 +7,7 @@
 
 class Light : public SceneObject {
 public:
+    virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004d1dc0
     Light();                           // 0x004d1ba0
     virtual ~Light();                  // 0x004d1c90
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004d1fc0

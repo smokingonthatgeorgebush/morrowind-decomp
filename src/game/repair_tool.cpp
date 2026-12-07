@@ -32,3 +32,51 @@ bool RepairTool::SaveRecordSpecific(TES3File* pFile) {
     pFile->EndRecord();
     return true;
 }
+
+bool RepairTool::LoadObjectSpecific(TES3File* pFile) {
+    if (pFile->GetFirstSubrecord() != 'APER') return false;
+    char szID[32];
+    m_uiObjectFlags = pFile->m_kCurrentFormHeader.m_uiFlags;
+    SetSharedStrings(false);
+    int iTag = pFile->GetNextSubrecord();
+    while (iTag) {
+        switch (iTag) {
+        case 'IRCS': {
+            unsigned int uiSize = pFile->m_kCurrentChunkHeader.m_uiSize;
+            if (uiSize) {
+                if (m_pcScript) {
+                    free(m_pcScript);
+                    m_pcScript = 0;
+                }
+                char* pcScript = (char*)malloc(uiSize + 1);
+                pFile->ReadChunkData(pcScript, uiSize);
+                pcScript[uiSize] = 0;
+                m_pcScript = pcScript;
+            }
+            break;
+        }
+        case 'EMAN':
+            pFile->ReadChunkData(szID, sizeof(szID));
+            PhysicalObject::SetID(szID);
+            break;
+        case 'ELED':
+            SetDeleted(true);
+            break;
+        case 'LDOM':
+            pFile->ReadChunkData(m_szModel, sizeof(m_szModel));
+            break;
+        case 'XETI':
+            pFile->ReadChunkData(m_szIcon, sizeof(m_szIcon));
+            break;
+        case 'TDIR':
+            pFile->ReadChunkData(&m_fWeight, 16);
+            break;
+        case 'MANF':
+            pFile->ReadChunkData(m_szName, sizeof(m_szName));
+            break;
+        }
+        if (!pFile->HasNextSubrecord()) break;
+        iTag = pFile->GetNextSubrecord();
+    }
+    return true;
+}
