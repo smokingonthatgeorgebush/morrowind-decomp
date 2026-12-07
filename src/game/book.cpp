@@ -3,6 +3,10 @@
 #include <string.h>
 #include <game/book.h>
 #include <game/util.h>
+#include <windows.h>
+#include <game/script.h>
+#include <game/tes3_file.h>
+#include <game/magic.h>
 
 Book::Book() {
     m_pcModel = 0;
@@ -29,4 +33,17 @@ Book::~Book() {
     TES3_SetStringSlot(&m_pcName, 0);
     TES3_SetStringSlot(&m_pcIcon, 0);
     if (!GetSharedStrings() && m_pScript) free(m_pScript);
+}
+
+bool Book::SaveRecordSpecific(TES3File* pFile) {
+    WriteFileHeader(pFile);
+    pFile->WriteChunkData('EMAN', PhysicalObject::GetObjectID(), lstrlenA(PhysicalObject::GetObjectID()) + 1);
+    pFile->WriteChunkData('LDOM', GetModelPath(), lstrlenA(GetModelPath()) + 1);
+    if (strlen(GetName())) pFile->WriteChunkData('MANF', GetName(), lstrlenA(GetName()) + 1);
+    pFile->WriteChunkData('TDKB', &m_fWeight, 20);
+    if (m_pScript) pFile->WriteChunkData('IRCS', m_pScript->GetObjectID(), lstrlenA(m_pScript->GetObjectID()) + 1);
+    if (GetIconPath()[0] && _stricmp("Inventory Image", GetIconPath())) pFile->WriteChunkData('XETI', GetIconPath(), lstrlenA(GetIconPath()) + 1);
+    if (m_pEnchantment) pFile->WriteChunkData('MANE', m_pEnchantment->GetObjectID(), strlen(m_pEnchantment->GetObjectID()) + 1);
+    pFile->EndRecord();
+    return true;
 }

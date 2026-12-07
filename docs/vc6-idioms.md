@@ -198,6 +198,18 @@ passes `kParser.m_iError`. Faithful, not beautiful.
   (`~StlList() { RemoveAll(); }`). With its constructor left out of line,
   `new StlList()` also gives the EH state per allocation.
 
+## Record writers (`SaveRecordSpecific`)
+
+* Chunk tags are multi-character constants written reversed: `'EMAN'` puts
+  `NAME` in the file.
+* `lstrlenA` stays a call through the import; `strlen` is inlined as
+  `repnz scas`. Both appear in one function, so copy what each site does.
+* A pointer stored to the stack and never reread, with the vtable reloaded,
+  means the source repeats `pEntry->m_pObject->...` instead of keeping a local.
+* `this` and a parameter swapped between `ebx` and `ebp` around a list loop:
+  keep the owning object in the local (`SpellList* p = m_pAbilities;`), not a
+  pointer or reference to its embedded list.
+
 ## Trivial accessors and folded thunks (generated)
 
 `tools/gen_tiny_getters.py` recognises the small call-free function shapes

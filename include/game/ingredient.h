@@ -9,6 +9,7 @@ class Ingredient : public PhysicalObject {
 public:
     Ingredient();                  // 0x004a57f0
     virtual ~Ingredient();         // 0x004a5900
+    virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a5b70
 
     IteratedList m_kStolenList;        // +0x30
     char m_szName[32];                 // +0x44

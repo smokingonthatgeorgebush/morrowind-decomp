@@ -10,6 +10,7 @@ class Misc : public PhysicalObject {
 public:
     Misc();                            // 0x004a6320
     virtual ~Misc();                   // 0x004a6400
+    virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a6680
 
     IteratedList m_kStolenList;        // +0x30
     char* m_pcName;                    // +0x44

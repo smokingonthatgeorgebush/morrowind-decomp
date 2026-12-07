@@ -9,6 +9,7 @@ class Book : public PhysicalObject {
 public:
     Book();                            // 0x004a1e90
     virtual ~Book();                   // 0x004a1f70
+    virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a2390
 
     IteratedList m_kStolenList;        // +0x30
     char* m_pcName;                    // +0x44

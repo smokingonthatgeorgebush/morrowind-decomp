@@ -667,6 +667,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00474720",
+          "name": "?SaveRecordSpecific@Birthsign@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x00474990",
           "name": "?GetDescription@Birthsign@@QAEPBDXZ"
         },
@@ -765,6 +769,10 @@
         {
           "address": "0x004a1f70",
           "name": "??1Book@@UAE@XZ"
+        },
+        {
+          "address": "0x004a2390",
+          "name": "?SaveRecordSpecific@Book@@UAE_NPAVTES3File@@@Z"
         }
       ]
     },
@@ -997,6 +1005,10 @@
         {
           "address": "0x004a53a0",
           "name": "??1Door@@UAE@XZ"
+        },
+        {
+          "address": "0x004a55b0",
+          "name": "?SaveRecordSpecific@Door@@UAE_NPAVTES3File@@@Z"
         }
       ]
     },
@@ -1383,6 +1395,10 @@
         {
           "address": "0x004a5900",
           "name": "??1Ingredient@@UAE@XZ"
+        },
+        {
+          "address": "0x004a5b70",
+          "name": "?SaveRecordSpecific@Ingredient@@UAE_NPAVTES3File@@@Z"
         }
       ]
     },
@@ -1471,6 +1487,10 @@
           "name": "??1LeveledCreature@@UAE@XZ"
         },
         {
+          "address": "0x004cf310",
+          "name": "?SaveRecordSpecific@LeveledCreature@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004cfc40",
           "name": "?RemoveEntry@LeveledCreature@@QAE_NPAVBaseObject@@G@Z"
         },
@@ -1497,6 +1517,10 @@
           "name": "??1LeveledItem@@UAE@XZ"
         },
         {
+          "address": "0x004d0670",
+          "name": "?SaveRecordSpecific@LeveledItem@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004d0e60",
           "name": "?RemoveEntry@LeveledItem@@QAE_NPAVBaseObject@@G@Z"
         },
@@ -1521,6 +1545,10 @@
         {
           "address": "0x004d1c90",
           "name": "??1Light@@UAE@XZ"
+        },
+        {
+          "address": "0x004d1fc0",
+          "name": "?SaveRecordSpecific@Light@@UAE_NPAVTES3File@@@Z"
         }
       ]
     },
@@ -1549,6 +1577,10 @@
         {
           "address": "0x004a5ea0",
           "name": "??1Lockpick@@UAE@XZ"
+        },
+        {
+          "address": "0x004a60b0",
+          "name": "?SaveRecordSpecific@Lockpick@@UAE_NPAVTES3File@@@Z"
         }
       ]
     },
@@ -1783,6 +1815,10 @@
         {
           "address": "0x004a6400",
           "name": "??1Misc@@UAE@XZ"
+        },
+        {
+          "address": "0x004a6680",
+          "name": "?SaveRecordSpecific@Misc@@UAE_NPAVTES3File@@@Z"
         }
       ]
     },
@@ -2612,6 +2648,10 @@
         {
           "address": "0x004a69b0",
           "name": "??1Probe@@UAE@XZ"
+        },
+        {
+          "address": "0x004a6b70",
+          "name": "?SaveRecordSpecific@Probe@@UAE_NPAVTES3File@@@Z"
         }
       ]
     },
@@ -2640,6 +2680,10 @@
         {
           "address": "0x004a77e0",
           "name": "?SetBodyPart@Race@@QAEXHHHPAVBodyPart@@@Z"
+        },
+        {
+          "address": "0x004a7810",
+          "name": "?SaveRecordSpecific@Race@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x004a7a90",
@@ -2884,6 +2928,10 @@
         {
           "address": "0x004a6ea0",
           "name": "??1RepairTool@@UAE@XZ"
+        },
+        {
+          "address": "0x004a7060",
+          "name": "?SaveRecordSpecific@RepairTool@@UAE_NPAVTES3File@@@Z"
         }
       ]
     },
@@ -3026,6 +3074,16 @@
       ]
     },
     {
+      "source": "src/game/sound_generator.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00511500",
+          "name": "?SaveRecordSpecific@SoundGenerator@@UAE_NPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/spell.cpp",
       "module": "game",
       "functions": [
@@ -3042,6 +3100,10 @@
           "name": "??1Spell@@UAE@XZ"
         },
         {
+          "address": "0x004aa280",
+          "name": "?SaveRecordSpecific@Spell@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004aa910",
           "name": "?GetLeastProficientSchool@Spell@@QAEHPAVMobileActor@@@Z"
         }
@@ -3054,6 +3116,10 @@
         {
           "address": "0x004ac880",
           "name": "?AddByObject@SpellList@@QAE_NPAVSpell@@@Z"
+        },
+        {
+          "address": "0x004ac8f0",
+          "name": "?Save@SpellList@@QAEXPAVTES3File@@@Z"
         },
         {
           "address": "0x004acb50",

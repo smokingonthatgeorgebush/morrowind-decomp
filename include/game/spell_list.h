@@ -5,9 +5,11 @@
 #include <game/iterated_list.h>
 
 class Spell;
+class TES3File;
 
 class SpellList {
 public:
+    void Save(TES3File* pFile);             // 0x004ac8f0: one NPCS per spell
     bool AddByObject(Spell* pSpell);        // 0x004ac880: only SPEL records; false if already there
     Spell* GetCheapest();                   // 0x004acb90: lowest-cost castable spell
     bool ContainsObject(Spell* pSpell);     // 0x004acb50

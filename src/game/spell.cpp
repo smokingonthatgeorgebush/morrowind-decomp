@@ -4,6 +4,8 @@
 #include <game/data_handler.h>
 #include <game/magic.h>
 #include <game/util.h>
+#include <windows.h>
+#include <game/tes3_file.h>
 
 Spell::Spell() {
     m_pcName = 0;
@@ -33,4 +35,21 @@ int Spell::GetLeastProficientSchool(MobileActor* pMobile) {
         if (pMagicEffect) return pMagicEffect->m_iSchool;
     }
     return -1;
+}
+
+// SPDT widens the cast type, cost and flags to three ints.
+bool Spell::SaveRecordSpecific(TES3File* pFile) {
+    WriteFileHeader(pFile);
+    pFile->WriteChunkData('EMAN', GetObjectID(), lstrlenA(GetObjectID()) + 1);
+    if (strlen(GetName())) pFile->WriteChunkData('MANF', GetName(), lstrlenA(GetName()) + 1);
+    int aiData[3];
+    aiData[0] = m_cCastType;
+    aiData[1] = m_usMagickaCost;
+    aiData[2] = m_usSpellFlags;
+    pFile->WriteChunkData('TDPS', aiData, sizeof(aiData));
+    for (int i = 0; i < 8; i++) {
+        if (m_akEffects[i].m_sEffectID != -1) pFile->WriteChunkData('MANE', &m_akEffects[i], sizeof(Effect));
+    }
+    pFile->EndRecord();
+    return true;
 }

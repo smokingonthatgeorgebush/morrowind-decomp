@@ -9,6 +9,7 @@ class RepairTool : public PhysicalObject {
 public:
     RepairTool();                  // 0x004a6de0
     virtual ~RepairTool();         // 0x004a6ea0
+    virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a7060
 
     IteratedList m_kStolenList;        // +0x30
     char m_szName[32];                 // +0x44

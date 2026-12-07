@@ -1,6 +1,8 @@
 // TES3::SpellList: the spells an actor or birthsign has.
 #include <game/magic.h>
 #include <game/spell_list.h>
+#include <string.h>
+#include <game/tes3_file.h>
 
 bool SpellList::AddByObject(Spell* pSpell) {
     if (pSpell->m_kObjectType.Get() != 0x4C455053 /* SPEL */) return false;
@@ -43,6 +45,19 @@ void SpellList::RemoveByObject(Spell* pSpell) {
         if (p->m_pData == pSpell) {
             m_kList.RemoveNode(p);
             return;
+        }
+    }
+}
+
+// Each spell's id is padded to 32 bytes; deleted spells are skipped.
+void SpellList::Save(TES3File* pFile) {
+    for (IteratedList::Node* pNode = m_kList.GetFirst(); pNode; pNode = m_kList.GetNext()) {
+        Spell* pSpell = (Spell*)pNode->m_pData;
+        if (!pSpell->GetDeleted()) {
+            char szID[32];
+            memset(szID, 0, sizeof(szID));
+            strcpy(szID, pSpell->GetObjectID());
+            pFile->WriteChunkData('SCPN', szID, sizeof(szID));
         }
     }
 }

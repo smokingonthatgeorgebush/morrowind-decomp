@@ -1,6 +1,9 @@
 // TES3::LeveledItem: construction, destruction, adding and removing entries.
 #include <stdlib.h>
 #include <game/leveled_list.h>
+#include <string.h>
+#include <windows.h>
+#include <game/tes3_file.h>
 
 LeveledItem::LeveledItem() {
     PhysicalObject::SetID(0);
@@ -58,5 +61,28 @@ bool LeveledItem::InsertEntry(BaseObject* pItem, unsigned short usLevel) {
     pEntry->m_usLevel = usLevel;
     pEntry->m_pObject = pItem;
     m_pItemList->InsertAt(pEntry, iIndex);
+    return true;
+}
+
+// Saved only while flag bit 3 (GetSharedStrings) is set, as the constructor
+// leaves it.
+bool LeveledItem::SaveRecordSpecific(TES3File* pFile) {
+    if (!GetSharedStrings()) return false;
+    int iCount = m_pItemList->m_uiCount;
+    WriteFileHeader(pFile);
+    pFile->WriteChunkData('EMAN', PhysicalObject::GetObjectID(), lstrlenA(PhysicalObject::GetObjectID()) + 1);
+    pFile->WriteChunkData('ATAD', &m_uiFlags, 4);
+    pFile->WriteChunkData('MANN', &m_cChanceForNothing, 1);
+    if (iCount) {
+        pFile->WriteChunkData('XDNI', &iCount, 4);
+        for (IteratedList::Node* pNode = m_pItemList->GetFirst(); pNode; pNode = m_pItemList->GetNext()) {
+            LeveledListNode* pEntry = (LeveledListNode*)pNode->m_pData;
+            if (pEntry) {
+                pFile->WriteChunkData('MANI', pEntry->m_pObject->GetObjectID(), strlen(pEntry->m_pObject->GetObjectID()) + 1);
+                pFile->WriteChunkData('VTNI', &pEntry->m_usLevel, 2);
+            }
+        }
+    }
+    pFile->EndRecord();
     return true;
 }

@@ -8,6 +8,7 @@ class Door : public SceneObject {
 public:
     Door();                            // 0x004a5300
     virtual ~Door();                   // 0x004a53a0
+    virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a55b0
 
     char m_szName[32];                 // +0x34
     char m_szModel[32];                // +0x54
