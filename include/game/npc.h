@@ -7,6 +7,7 @@
 
 class BodyPart;
 class Class;
+class Reference;
 class Faction;
 class Race;
 
@@ -86,6 +87,15 @@ MW_ASSERT_SIZE(NPC, 0xF0);
 // An NPC placed in the world: its own disposition, reputation and inventory.
 class NPCInstance : public Actor {
 public:
+    NPCInstance();                                            // 0x004d82b0
+    NPCInstance(NPC* pNPC, Reference* pReference);            // 0x004d8300
+    virtual ~NPCInstance();                                   // 0x004d83d0
+    virtual void ReevaluateEquipment();                       // 0x110 (override): 0x004d9a20
+    virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x004d9980
+    // Working names.
+    void SetAIData(void* pData, Reference* pReference);       // 0x004da210
+    void SetDispositionClamped(int iDisposition);             // 0x004da2e0
+    void SetReputationClamped(int iReputation);               // 0x004da310
     virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004d9870
     virtual void SetDispositionRaw(int iDisposition);         // 0x7C (override): 0x004dafd0
     virtual void SetReputation(int iReputation);              // 0x88 (override): 0x004db010
@@ -96,13 +106,14 @@ public:
     short m_sDisposition;               // +0x70
     unsigned char m_ucReputation;       // +0x72
     char m_pad73;
-    void* m_pUnknown74;                 // +0x74
+    void* m_pAIData;                    // +0x74: its current AI package config
 };
-MW_ASSERT_OFFSET(NPCInstance, m_pUnknown74, 0x74);
+MW_ASSERT_OFFSET(NPCInstance, m_pAIData, 0x74);
 
 // AI data helpers shared by the actor records (working names).
 void FUN_00491420(IteratedList* pDestinations, bool bOwned);             // frees travel destinations
 void FUN_00491d40(IteratedList* pPackages);
+void FUN_00491d90(void* pData, IteratedList::Node* pNode);               // resolves one package; clears the node's data on failure
 void FUN_00491a60(IteratedList* pPackages, TES3File* pFile);             // saves the AI packages
 void CopyAIConfig(Actor* pActor, AIConfig* pTo, AIConfig* pFrom);         // 0x00491600
 void FreeAIPackageList(IteratedList* pList, bool bShared);                // 0x00491730

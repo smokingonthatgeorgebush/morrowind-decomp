@@ -308,3 +308,40 @@ void NPCInstance::Copy(BaseObject* pFrom, int iUnused) {
         }
     }
 }
+
+// Non-virtual twins of SetDispositionRaw and SetReputation.
+void NPCInstance::SetDispositionClamped(int iDisposition) {
+    m_sDisposition = ClampInt(iDisposition, -32768, 32767);
+}
+
+void NPCInstance::SetReputationClamped(int iReputation) {
+    m_ucReputation = ClampInt(iReputation, 0, 255);
+}
+
+NPCInstance::NPCInstance() {
+    m_pAIData = 0;
+    m_pNPC = 0;
+    m_sDisposition = 50;
+    m_ucReputation = 50;
+    m_kObjectType.m_iType = '_CPN';
+}
+
+NPCInstance::NPCInstance(NPC* pNPC, Reference* pReference) {
+    m_pAIData = 0;
+    m_pNPC = pNPC;
+    m_kObjectType.m_iType = '_CPN';
+    SetDispositionClamped((unsigned char)pNPC->m_cBaseDisposition);
+    SetReputationClamped(pNPC->m_ucInitialReputation);
+    FUN_00494c70(m_pNPC, 0);
+    if (pReference) {
+        m_kInventory.FUN_0049a190((MobileActor*)pReference->GetAttachedMobileObject());
+    } else {
+        m_kInventory.FUN_0049a190(0);
+    }
+    m_pReferenceToThis = pReference;
+    ReevaluateEquipment();
+}
+
+NPCInstance::~NPCInstance() {
+    SetAIData(0, 0);
+}
