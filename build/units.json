@@ -113979,6 +113979,36 @@
           "name": "?GetScale@BaseObject@@UAEMXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/stl_list_nodes.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004d3fe0",
+          "name": "?InsertAfter@StlList@@QAEPAUNode@1@PAU21@PAX@Z"
+        },
+        {
+          "address": "0x004d4050",
+          "name": "?MoveAfter@StlList@@QAEXPAUNode@1@0@Z"
+        },
+        {
+          "address": "0x004d40d0",
+          "name": "?MoveBefore@StlList@@QAEXPAUNode@1@0@Z"
+        },
+        {
+          "address": "0x004d41a0",
+          "name": "?Remove@StlList@@QAEXPAUNode@1@@Z"
+        },
+        {
+          "address": "0x004d41f0",
+          "name": "?AddNodeTail@StlList@@QAEXPAUNode@1@@Z"
+        },
+        {
+          "address": "0x004d4280",
+          "name": "?FindNode@StlList@@QAEPAUNode@1@PAX@Z"
+        }
+      ]
     }
   ]
 }
