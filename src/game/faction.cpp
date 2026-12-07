@@ -1,4 +1,6 @@
 // TES3::Faction: reactions towards the factions the player has joined.
+#include <game/debug.h>
+#include <game/data_handler.h>
 #include <stdlib.h>
 #include <string.h>
 #include <game/faction.h>
@@ -290,4 +292,25 @@ bool Faction::LoadObjectSpecific(TES3File* pFile) {
         iTag = pFile->GetNextSubrecord();
     }
     return true;
+}
+
+// FindFaction walks the same list the caller is part way through, so its
+// position is put back afterwards. Unknown factions are dropped.
+void Faction::ResolveReactions(NonDynamicData* pData) {
+    SetSharedStrings(true);
+    IteratedList::Node* pCurrent = pData->m_pFactions->m_pCursor;
+    for (IteratedList::Node* pNode = m_kReactions.GetFirst(); pNode; pNode = m_kReactions.GetNext()) {
+        FactionReaction* pReaction = (FactionReaction*)pNode->m_pData;
+        char* pcID = (char*)pReaction->m_pFaction;
+        Faction* pFaction = pData->FindFaction(pcID);
+        if (!pFaction) ReportWarning("Faction \"%s\" not found for reaction of faction \"%s\".\r\n", pcID, m_acObjectID);
+        free(pReaction->m_pFaction);
+        if (pFaction) {
+            pReaction->m_pFaction = pFaction;
+        } else {
+            m_kReactions.RemoveData(pReaction);
+            delete pReaction;
+        }
+    }
+    pData->m_pFactions->m_pCursor = pCurrent;
 }

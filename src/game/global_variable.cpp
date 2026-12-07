@@ -1,4 +1,5 @@
 // TES3::GlobalVariable: a script global.
+#include <float.h>
 #include <windows.h>
 #include <game/global_variable.h>
 #include <game/tes3_file.h>
@@ -27,4 +28,31 @@ void GlobalVariable::CopyFrom(GlobalVariable* pFrom) {
         m_cValueType = pFrom->m_cValueType;
         m_fValue = pFrom->GetFloatValue();
     }
+}
+
+bool GlobalVariable::LoadObjectSpecific(TES3File* pFile) {
+    if (pFile->GetFirstSubrecord() != 'BOLG') return false;
+    m_uiObjectFlags = pFile->m_kCurrentFormHeader.m_uiFlags;
+    int iTag = pFile->GetNextSubrecord();
+    while (iTag) {
+        switch (iTag) {
+        case 'EMAN':
+            pFile->ReadChunkData(m_szName, 32);
+            break;
+        case 'ELED':
+            SetDeleted(true);
+            break;
+        case 'MANF':
+            pFile->ReadChunkData(&m_cValueType, 0);
+            break;
+        case 'VTLF':
+            pFile->ReadChunkData(&m_fValue, 0);
+            if (_isnan(m_fValue)) m_fValue = 0.0f;
+            if (!_finite(m_fValue)) m_fValue = 0.0f;
+            break;
+        }
+        if (!pFile->HasNextSubrecord()) break;
+        iTag = pFile->GetNextSubrecord();
+    }
+    return true;
 }
