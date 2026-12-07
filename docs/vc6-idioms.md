@@ -176,6 +176,23 @@ passes `kParser.m_iError`. Faithful, not beautiful.
 3. After any shared-header change: `python3 tools/rederive_units.py
    <files> --apply`, then a full `build_and_match.py` run.
 
+## Inlined siblings and argument order (TES3File)
+
+* The same error block twice, with both success paths moved to the end of the
+  function, is a sibling method inlined twice. `WriteChunkData` is just
+  `int e = Write(&header, 8); if (e) return e; return Write(data, size);`.
+  Writing the two checks out by hand never produces that layout.
+* A method that calls an inlined reader and then tests the member itself
+  (`GetFirstSubrecord(); if (!m_header.m_uiTag || ...)`) ignores the return
+  value. Using the return value changes where the failure path jumps.
+* For `add eax,-16` followed by a compare against a member, store to the
+  member and compare the member, not a local copy.
+* A global argument pushed *before* the preceding parameter is loaded points
+  to an inline wrapper with a **default argument** equal to that global
+  (`CreateFileStream(path, mode, uiSize = g_uiFileStreamBufferSize)`).
+  Passing the global at the call site, or inside the wrapper body, loads the
+  parameter first.
+
 ## Trivial accessors and folded thunks (generated)
 
 `tools/gen_tiny_getters.py` recognises the small call-free function shapes

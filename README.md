@@ -18,8 +18,8 @@ Early days, but moving fast. The compiler and flags are confirmed, the tooling i
 | Target | `Morrowind.exe` 1.6.1820 (GOTY), x86, linked with Visual C++ 6.0 |
 | Functions found | 31,118 (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE) |
 | Code in scope | 3,210,241 bytes |
-| Source files found | 1,173 original `src/tu/` blocks; 1,345 units in the recipe |
-| Game code hand-written | **610 functions, 56,590 bytes (1.76%)** — hand-decompiled game C++ in `src/game/` only, up to the 5,492-byte `UI_GetPaletteColour`; third-party libraries and NetImmerse are separate rows |
+| Source files found | 1,173 original `src/tu/` blocks; 1,346 units in the recipe |
+| Game code hand-written | **617 functions, 58,712 bytes (1.83%)** — hand-decompiled game C++ in `src/game/` only, up to the 5,492-byte `UI_GetPaletteColour`; third-party libraries and NetImmerse are separate rows |
 | Generated C++ wrappers | **1,252 functions, 21,999 bytes (0.69%)** — template-generated getters/setters/constructors from the repository generators |
 | Asm-matched thunks/routines | **2,080 functions, 18,840 bytes (0.59%)** — exact naked-asm bodies for tiny wrappers and library/CRT thunks; byte-correct, but not high-level decompilation |
 | Vendor MMX routines | **3 functions, 3,158 bytes (0.10%)** — approved Intel/D3DX sources under their own notices; not hand-written and not counted in the library row below |
@@ -28,7 +28,7 @@ Early days, but moving fast. The compiler and flags are confirmed, the tooling i
 | ↳ IJG libjpeg 6a (C) | **171 functions, 38,056 bytes (1.19%)** — linked C functions matched with VC7.0 except two VC6 adapters; Microsoft `jpglib6a` build (see [docs/libjpeg.md](docs/libjpeg.md)) |
 | Static initialisers | **17,232 functions, 379,148 bytes (11.81%)** — the original compiler-generated `NI_REGISTER_LOADER` / RTTI / `<iostream>` boilerplate in `src/tu/` |
 | NetImmerse hand-written | **84 functions, 724 bytes (0.02%)** — engine code under `src/ni/`; not counted as game code |
-| Matched in total | **21,453 functions, 526,071 bytes (16.4%)** in 1,345 source files |
+| Matched in total | **21,460 functions, 528,193 bytes (16.5%)** in 1,346 source files |
 <!-- status-table:end -->
 
 The total is intentionally broken out: “hand-written” means reconstructed **game** C++ logic; third-party libraries, NetImmerse, generated wrappers and asm-matched bodies are kept in separate rows so they do not inflate the game-code number. The top-level category rows add up exactly to “Matched in total”; the `↳` zlib and libjpeg rows are detail lines inside the third-party row, not extra bytes.

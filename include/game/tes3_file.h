@@ -27,20 +27,30 @@ public:
     virtual int Read(void* pBuffer, unsigned int uiSize);                  // +0x08
     virtual unsigned int Write(const void* pBuffer, unsigned int uiSize);  // +0x0C
     virtual void Seek(unsigned int uiPosition, int iOrigin);              // +0x10
+    virtual void VirtualSlot14();
     unsigned int GetPosition();   // 0x00475850
+    bool IsGood();                // 0x00694100
 };
 
 // The master-name and master-size lists use the same container as the
 // rest of the game; GetCount is the folded first-field getter (0x004ee8b0).
 typedef StlList MasterNameList;
 
+// Stream factory and buffer size used when opening a game file.
+extern FileStream* (*g_pfnCreateFileStream)(const char* pcPath, int iMode, unsigned int uiBufferSize);  // 0x007c29e4
+extern unsigned int g_uiFileStreamBufferSize;   // 0x00793eb8
+
+inline FileStream* CreateFileStream(const char* pcPath, int iMode, unsigned int uiBufferSize = g_uiFileStreamBufferSize) {
+    return g_pfnCreateFileStream(pcPath, iMode, uiBufferSize);
+}
+
 // Seek origins by index: SEEK_SET, SEEK_CUR, SEEK_END.
 extern int g_aiFileSeekOrigins[3];   // 0x0074f1e8
 
 class TES3File {
 public:
-    int Reopen(int iMode, int iWritable);                                  // 0x004b4510
-    int LoadByPath(char* pcPath, char* pcFileName, int iMode, int iWritable);   // 0x004b4530
+    bool Reopen(int iMode, bool bWritable);                                  // 0x004b4510
+    bool LoadByPath(const char* pcPath, const char* pcFileName, int iMode, bool bWritable);   // 0x004b4530
     bool Close();                                                          // 0x004b47c0
     bool Delete();                                                         // 0x004b48f0
     void GetModifiedTime(_SYSTEMTIME* pTime);                              // 0x004b5ab0: working name
@@ -57,8 +67,14 @@ public:
     unsigned int GetFirstSubrecord();
     void StartRecord();                      // 0x004b6310: working name
     unsigned int GetSubrecordFileOffset();   // 0x004b6640: working name
+    bool SetSubrecordFileOffset(unsigned int uiOffset);  // 0x004b6660: working name
     TES3File* GetMaster(unsigned int uiIndex);
     int GetMasterIndex(TES3File* pMaster);  // 0x004b5e40: 1-based, 0 if absent
+    bool HasAlteredMasters();                // 0x004b6040: working name
+    bool NextRecord(bool bSkipDeleted);      // 0x004b6380
+    bool ReadChunkData(void* pData, unsigned int uiMaxSize);   // 0x004b6880
+    bool CheckActiveMasters(StlList* pFiles);            // 0x004b5ae0: working name
+    bool CollectActiveMods2(StlList* pFiles, bool bReport);  // 0x004b5bb0
     const char* GetMasterName(unsigned int uiIndex);  // 0x004b5d30: 1-based
     bool HasMaster(const char* pcName);               // 0x004b5dd0
     void ClearMasters();                              // 0x004b5ea0: working name
@@ -70,6 +86,7 @@ public:
     unsigned char GetFlag40();  // 0x004b6240: m_uiFlags bit 6
     unsigned char GetToLoad();  // 0x004b6250: m_uiFlags bit 2
     void SetToLoad(bool bLoad);
+    int GetModIndex();          // 0x004b6d70: working name; top byte of m_uiFlags
 
     int m_iErrorCode;                      // +0x000
     FileStream* m_pIOObjectBeforeSave;     // +0x004
@@ -84,7 +101,7 @@ public:
     unsigned int m_uiFileSize;             // +0x244: upper bound checked by SetFilePointer
     unsigned int m_uiFileOffsetNextForm;   // +0x248
     unsigned int m_uiCountFormBytesRead;   // +0x24C
-    unsigned int m_uiUnknown250;           // +0x250: cleared on each subrecord
+    unsigned int m_uiChunkBytesRead;           // +0x250: bytes read from the current subrecord
     RecordHeader m_kWriteFormHeader;       // +0x254
     unsigned int m_uiFileOffsetCurrentForm;// +0x264
     unsigned int m_uiBytesWritten;         // +0x268
