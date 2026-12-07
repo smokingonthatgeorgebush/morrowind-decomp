@@ -14,7 +14,7 @@ class Race;
 struct NPCLinkedObjectIDs {
     const char* m_pcRaceID;            // +0x00
     const char* m_pcClassID;           // +0x04
-    const char* m_pcBirthsignID;       // +0x08
+    const char* m_pcFactionID;         // +0x08
     const char* m_pcHeadID;            // +0x0C
     const char* m_pcHairID;            // +0x10
 };
@@ -33,6 +33,26 @@ MW_ASSERT_SIZE(AIConfig, 0x10);
 class NPC : public Actor {
 public:
     bool IsGuard();                    // 0x004da5e0
+    virtual const char* GetRaceID();                          // 0x54 (override): 0x004d5ca0
+    virtual const char* GetClassID();                         // 0x58 (override): 0x004d5cc0
+    virtual const char* GetFactionID();                       // 0x5C (override): 0x004d5cf0
+    virtual void ModReputation(int iDelta);                   // 0x90 (override): 0x004dae30
+    // Working names.
+    const char* GetHeadID();                                  // 0x004d5c40
+    const char* GetHairID();                                  // 0x004d5c70
+    void FreeAIPackages();                                    // 0x004d7310
+    void AddSpell(Spell* pSpell);                             // 0x004d7720
+    void SetRaceID(const char* pcID);                         // 0x004d7750
+    void SetClassID(const char* pcID);                        // 0x004d77d0
+    void SetHeadID(const char* pcID);                         // 0x004d7830
+    void SetHairID(const char* pcID);                         // 0x004d7890
+    virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004d7340: a nonzero byte shares the AI packages
+    virtual const char* GetModelPath();                       // 0x48 (override): 0x004d5df0
+    virtual int ModDisposition(int iDelta);                   // 0x80 (override): 0x004d5d20
+    virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x004d7120
+    void AutoCalculate();                                     // 0x004d78f0: working name
+    void ResolveLinkedObjects();                              // 0x004d7060: working name
+    int CalculateDisposition(bool bClamp);                    // 0x004da330 (MWSE)
 
     char* m_pcModel;                   // +0x6C
     char* m_pcName;                    // +0x70
@@ -62,6 +82,28 @@ public:
 MW_ASSERT_OFFSET(NPC, m_aucSkills, 0x86);
 MW_ASSERT_OFFSET(NPC, m_kSpellList, 0xC4);
 MW_ASSERT_SIZE(NPC, 0xF0);
+
+// An NPC placed in the world: its own disposition, reputation and inventory.
+class NPCInstance : public Actor {
+public:
+    virtual void SetDispositionRaw(int iDisposition);         // 0x7C (override): 0x004dafd0
+    virtual void SetReputation(int iReputation);              // 0x88 (override): 0x004db010
+    virtual void ModReputation(int iDelta);                   // 0x90 (override): 0x004db030
+    virtual void SetDurability(int iDurability);              // 0xA4 (override): 0x004daf70
+
+    NPC* m_pNPC;                        // +0x6C: the base record
+    short m_sDisposition;               // +0x70
+    unsigned char m_ucReputation;       // +0x72
+    char m_pad73;
+    void* m_pUnknown74;                 // +0x74
+};
+MW_ASSERT_OFFSET(NPCInstance, m_pUnknown74, 0x74);
+
+// AI data helpers shared by the actor records (working names).
+void FUN_00491d40(IteratedList* pPackages);
+void CopyAIConfig(Actor* pActor, AIConfig* pTo, AIConfig* pFrom);         // 0x00491600
+void FreeAIPackageList(IteratedList* pList, bool bShared);                // 0x00491730
+IteratedList* CloneAIPackageList(IteratedList* pList, bool bShared);      // 0x00491760
 
 // The 'guard' class, looked up the first time it is needed.
 extern Class* g_pGuardClass;   // 0x007cdec0

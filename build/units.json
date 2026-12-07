@@ -2958,8 +2958,88 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004d5c40",
+          "name": "?GetHeadID@NPC@@QAEPBDXZ"
+        },
+        {
+          "address": "0x004d5c70",
+          "name": "?GetHairID@NPC@@QAEPBDXZ"
+        },
+        {
+          "address": "0x004d5ca0",
+          "name": "?GetRaceID@NPC@@UAEPBDXZ"
+        },
+        {
+          "address": "0x004d5cc0",
+          "name": "?GetClassID@NPC@@UAEPBDXZ"
+        },
+        {
+          "address": "0x004d5cf0",
+          "name": "?GetFactionID@NPC@@UAEPBDXZ"
+        },
+        {
+          "address": "0x004d5df0",
+          "name": "?GetModelPath@NPC@@UAEPBDXZ"
+        },
+        {
+          "address": "0x004d7060",
+          "name": "?ResolveLinkedObjects@NPC@@QAEXXZ"
+        },
+        {
+          "address": "0x004d7120",
+          "name": "?ResolveInternalIDs@NPC@@UAEXPAVNonDynamicData@@@Z"
+        },
+        {
+          "address": "0x004d7310",
+          "name": "?FreeAIPackages@NPC@@QAEXXZ"
+        },
+        {
+          "address": "0x004d7340",
+          "name": "?Copy@NPC@@UAEXPAVBaseObject@@H@Z"
+        },
+        {
+          "address": "0x004d7720",
+          "name": "?AddSpell@NPC@@QAEXPAVSpell@@@Z"
+        },
+        {
+          "address": "0x004d7750",
+          "name": "?SetRaceID@NPC@@QAEXPBD@Z"
+        },
+        {
+          "address": "0x004d77d0",
+          "name": "?SetClassID@NPC@@QAEXPBD@Z"
+        },
+        {
+          "address": "0x004d7830",
+          "name": "?SetHeadID@NPC@@QAEXPBD@Z"
+        },
+        {
+          "address": "0x004d7890",
+          "name": "?SetHairID@NPC@@QAEXPBD@Z"
+        },
+        {
           "address": "0x004da5e0",
           "name": "?IsGuard@NPC@@QAE_NXZ"
+        },
+        {
+          "address": "0x004dae30",
+          "name": "?ModReputation@NPC@@UAEXH@Z"
+        },
+        {
+          "address": "0x004daf70",
+          "name": "?SetDurability@NPCInstance@@UAEXH@Z"
+        },
+        {
+          "address": "0x004dafd0",
+          "name": "?SetDispositionRaw@NPCInstance@@UAEXH@Z"
+        },
+        {
+          "address": "0x004db010",
+          "name": "?SetReputation@NPCInstance@@UAEXH@Z"
+        },
+        {
+          "address": "0x004db030",
+          "name": "?ModReputation@NPCInstance@@UAEXH@Z"
         }
       ]
     },

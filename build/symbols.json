@@ -2161,6 +2161,14 @@
     "?Set@ObjectTypeTag@@QAEXH@Z": "0x004ee8c0",
     "?SetFlag400@BaseObject@@QAEX_N@Z": "0x004eed10",
     "?CopyFrom@Inventory@@QAEXPBV1@@Z": "0x0049a000",
-    "?Save@Inventory@@QAE_NPAVTES3File@@H@Z": "0x004998e0"
+    "?Save@Inventory@@QAE_NPAVTES3File@@H@Z": "0x004998e0",
+    "?CopyAIConfig@@YAXPAVActor@@PAUAIConfig@@1@Z": "0x00491600",
+    "?FreeAIPackageList@@YAXPAVIteratedList@@_N@Z": "0x00491730",
+    "?CloneAIPackageList@@YAPAVIteratedList@@PAV1@_N@Z": "0x00491760",
+    "?CalculateDisposition@NPC@@QAEH_N@Z": "0x004da330",
+    "??_C@_00A@?$AA@": "0x007c6180",
+    "?CopyFrom@SpellList@@QAEXPAV1@@Z": "0x004aca60",
+    "?ResolveTravelDestination@@YA_NPAUTravelDestination@@@Z": "0x004e7d70",
+    "?AutoCalculate@NPC@@QAEXXZ": "0x004d78f0"
   }
 }
