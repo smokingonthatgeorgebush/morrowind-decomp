@@ -318,3 +318,12 @@ method; every inline-helper form pointed it at the female slot or changed the
 size. Their loaders keep a part pointer that is set after the first
 `GetNextSubrecord`, which needed `if (iTag) { T* p = ...; do {...} while
 (iTag); }` rather than `while (iTag)`.
+
+## A local for the data pointer before a lookup
+
+`p = g_pDataHandler->m_pNonDynamicData->FindRace(id)` loads the argument
+before dereferencing the handler in one order; the original's order (handler,
+argument, dereference, push) came from
+`NonDynamicData* pData = g_pDataHandler->m_pNonDynamicData; pData->FindRace(id)`.
+The same local is needed when an argument is a virtual call: it keeps the data
+pointer loaded across the call.

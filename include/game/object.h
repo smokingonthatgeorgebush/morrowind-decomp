@@ -62,7 +62,7 @@ public:
     virtual Race* GetRace();                               // 0x60
     virtual Class* GetClass();                             // 0x64
     virtual Faction* GetFaction();                         // 0x68
-    virtual bool IsFemale();                               // 0x6C
+    virtual int IsFemale();                                // 0x6C: callers pass all of eax on
     virtual int GetFactionRank();                          // 0x70
     virtual int GetLevel();                                // 0x74
     virtual void VirtualSlot78();
