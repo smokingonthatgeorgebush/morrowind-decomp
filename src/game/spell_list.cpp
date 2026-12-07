@@ -4,6 +4,7 @@
 #include <string.h>
 #include <game/tes3_file.h>
 #include <game/activator.h>
+#include <stdlib.h>
 
 bool SpellList::AddByObject(Spell* pSpell) {
     if (pSpell->m_kObjectType.Get() != 0x4C455053 /* SPEL */) return false;
@@ -80,5 +81,53 @@ void SpellList::ResolveIDs(NonDynamicData* pData, int iUnused) {
             operator delete(pcID);
         }
         delete pIDs;
+    }
+}
+
+// Original quirk: the memset runs after the list's constructor and wipes it,
+// vtable included.
+SpellList::SpellList() {
+    memset(this, 0, sizeof(SpellList));
+    g_pcAnimGroupListName = "spellList object List";
+}
+
+SpellList::~SpellList() {
+    RemoveAll();
+    m_kList.Clear();
+}
+
+// While the list is unresolved (m_bHasSpells clear) it owns the id strings.
+void SpellList::RemoveAll() {
+    while (m_kList.m_uiCount) {
+        if (m_bHasSpells) {
+            m_kList.RemoveData(m_kList.GetFirst()->m_pData);
+        } else {
+            void* pcID = m_kList.GetFirst()->m_pData;
+            m_kList.RemoveData(pcID);
+            operator delete(pcID);
+        }
+    }
+}
+
+struct SpellListID {
+    char m_szID[32];
+};
+
+// NOT MATCHING YET (0x004aca60): same size, 9 bytes of register choice (the
+// original keeps eax and cl where we get ecx and dl).
+void SpellList::CopyFrom(SpellList* pFrom) {
+    IteratedList* pList = &pFrom->m_kList;
+    RemoveAll();
+    m_bHasSpells = pFrom->m_bHasSpells;
+    for (IteratedList::Node* pNode = pList->GetFirst(); pNode; pNode = pList->GetNext()) {
+        if (m_bHasSpells) {
+            AddByObject((Spell*)pNode->m_pData);
+        } else {
+            SpellListID* pID = (SpellListID*)pNode->m_pData;
+            g_pcAnimGroupListName = "spelllist copy FILE";
+            SpellListID* pCopy = new SpellListID;
+            *pCopy = *pID;
+            m_kList.AddTail(pCopy);
+        }
     }
 }

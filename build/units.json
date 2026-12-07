@@ -1265,6 +1265,14 @@
         {
           "address": "0x004aaf40",
           "name": "?SaveRecordSpecific@Enchantment@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004ab2e0",
+          "name": "?CalculateAutoCost@Enchantment@@QAEXH@Z"
+        },
+        {
+          "address": "0x004ab530",
+          "name": "?Copy@Enchantment@@UAEXPAVBaseObject@@H@Z"
         }
       ]
     },
@@ -3468,8 +3476,24 @@
           "name": "??1Spell@@UAE@XZ"
         },
         {
+          "address": "0x004aa1a0",
+          "name": "?HasOnlyUnflaggedTouchEffects@Spell@@QAE_NXZ"
+        },
+        {
+          "address": "0x004aa1e0",
+          "name": "?SetID@Spell@@UAEXPBD@Z"
+        },
+        {
           "address": "0x004aa280",
           "name": "?SaveRecordSpecific@Spell@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004aa680",
+          "name": "?CalculateAutoCost@Spell@@QAEXH@Z"
+        },
+        {
+          "address": "0x004aa7b0",
+          "name": "?Copy@Spell@@UAEXPAVBaseObject@@H@Z"
         },
         {
           "address": "0x004aa910",
@@ -3481,6 +3505,18 @@
       "source": "src/game/spell_list.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x004ac610",
+          "name": "??0SpellList@@QAE@XZ"
+        },
+        {
+          "address": "0x004ac640",
+          "name": "??1SpellList@@QAE@XZ"
+        },
+        {
+          "address": "0x004ac6e0",
+          "name": "?RemoveAll@SpellList@@QAEXXZ"
+        },
         {
           "address": "0x004ac880",
           "name": "?AddByObject@SpellList@@QAE_NPAVSpell@@@Z"

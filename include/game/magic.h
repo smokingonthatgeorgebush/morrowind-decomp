@@ -71,7 +71,6 @@ struct Effect {
     signed char m_cSkillID;       // +0x02
     signed char m_cAttributeID;   // +0x03
     signed char m_cRangeType;     // +0x04: self, touch, target (the code writes a byte)
-    char m_pad05[3];
     int m_iRadius;                // +0x08
     int m_iDuration;              // +0x0C
     int m_iMagnitudeMin;          // +0x10
@@ -82,6 +81,18 @@ struct Effect {
     // target; then fEffectCostMult. Effects applied once count their
     // duration as given, the rest as at least 1.
     static float CalculateCost(const Effect* pEffect);   // 0x004aa700 (cdecl)
+
+    Effect& operator=(const Effect& kFrom) {
+        m_sEffectID = kFrom.m_sEffectID;
+        m_cSkillID = kFrom.m_cSkillID;
+        m_cAttributeID = kFrom.m_cAttributeID;
+        m_cRangeType = kFrom.m_cRangeType;
+        m_iRadius = kFrom.m_iRadius;
+        m_iDuration = kFrom.m_iDuration;
+        m_iMagnitudeMin = kFrom.m_iMagnitudeMin;
+        m_iMagnitudeMax = kFrom.m_iMagnitudeMax;
+        return *this;
+    }
 
     void Set(const OldEffect& kOld) {
         m_sEffectID = kOld.m_iEffectID;
@@ -98,6 +109,23 @@ MW_ASSERT_SIZE(Effect, 0x18);
 
 class MobileActor;
 
+// The parts of a spell and of an enchantment that Copy assigns as one block.
+// Working names.
+struct SpellData {
+    signed char m_cCastType;
+    unsigned short m_usMagickaCost;
+    Effect m_akEffects[8];
+    unsigned short m_usFlags;
+};
+
+struct EnchantmentBlock {
+    unsigned char m_ucCastType;
+    unsigned short m_usChargeCost;
+    unsigned short m_usMaxCharge;
+    Effect m_akEffects[8];
+    unsigned short m_usFlags;
+};
+
 class Spell : public Object {
 public:
     virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004aa360
@@ -106,6 +134,11 @@ public:
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004aa280
     Effect* GetLeastProficientEffect(MobileActor* pMobile);   // 0x004aa850
     int GetLeastProficientSchool(MobileActor* pMobile);       // 0x004aa910
+    // Working names.
+    bool HasOnlyUnflaggedTouchEffects();                      // 0x004aa1a0
+    virtual void SetID(const char* pcID);                     // 0x28 (override): 0x004aa1e0
+    void CalculateAutoCost(int iUnused);                      // 0x004aa680
+    virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004aa7b0
 
     char* m_pcObjectID;           // +0x28
     char* m_pcName;               // +0x2C
@@ -134,6 +167,11 @@ public:
     Enchantment();                // 0x004aada0
     virtual ~Enchantment();       // 0x004aaea0
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004aaf40
+    // Working names.
+    void CalculateAutoCost(int iUnused);                // 0x004ab2e0
+    void FUN_004ab3f0();                                // sums the effect costs
+    bool CanEnchant(Object* pObject);                   // 0x004ab360
+    virtual void Copy(BaseObject* pFrom, int iUnused);  // 0x24 (override): 0x004ab530
     char* m_pcObjectID;           // +0x28
     unsigned char m_ucCastType;   // +0x2C (EnchantmentCastType)
     char m_pad2D;

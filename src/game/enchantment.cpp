@@ -4,6 +4,9 @@
 #include <string.h>
 #include <game/magic.h>
 #include <game/util.h>
+#include <game/book.h>
+#include <game/data_handler.h>
+#include <game/game_setting.h>
 
 Enchantment::Enchantment() {
     m_pcObjectID = 0;
@@ -43,4 +46,53 @@ bool Enchantment::SaveRecordSpecific(TES3File* pFile) {
     } while (--i);
     pFile->EndRecord();
     return true;
+}
+
+// With auto-calculation on, the charge holds a number of uses set by the
+// cast type.
+void Enchantment::CalculateAutoCost(int iUnused) {
+    if (m_usFlags & 1) {
+        FUN_004ab3f0();
+        m_usMaxCharge = m_usChargeCost;
+        int iUses = 1;
+        switch ((signed char)m_ucCastType) {
+        case 0:
+            iUses = g_pDataHandler->GetGameSetting(1072)->m_lValue;
+            break;
+        case 1:
+            iUses = g_pDataHandler->GetGameSetting(1075)->m_lValue;
+            break;
+        case 2:
+            iUses = g_pDataHandler->GetGameSetting(1074)->m_lValue;
+            break;
+        case 3:
+            iUses = g_pDataHandler->GetGameSetting(1073)->m_lValue;
+            break;
+        }
+        m_usMaxCharge *= iUses;
+    }
+}
+
+// NOT MATCHING YET (0x004ab360): 131 bytes for 136; the original keeps two
+// separate "return false" tails and sets the book result straight in al.
+// Tried: combined and split conditions, break and return forms.
+bool Enchantment::CanEnchant(Object* pObject) {
+    switch (pObject->m_kObjectType.Get()) {
+    case 'KOOB':
+        if (((Book*)pObject)->m_iBookType) return m_ucCastType == 0;
+        break;
+    case 'OMRA':
+    case 'TOLC':
+        if (m_ucCastType && m_ucCastType != 1) return true;
+        return false;
+    case 'OMMA':
+    case 'PAEW':
+        if (m_ucCastType && (!pObject->FUN_004f2480() || m_ucCastType == 1)) return true;
+        return false;
+    }
+    return false;
+}
+
+void Enchantment::Copy(BaseObject* pFrom, int iUnused) {
+    *(EnchantmentBlock*)&m_ucCastType = *(EnchantmentBlock*)&((Enchantment*)pFrom)->m_ucCastType;
 }

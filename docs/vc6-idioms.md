@@ -252,6 +252,12 @@ passes `kParser.m_iError`. Faithful, not beautiful.
 * In a derived constructor, assigning members in the body puts the stores
   after the vtable store; an initializer list can move them before it.
 
+## Struct assignment
+
+* A copy that moves each field and skips the padding comes from a
+  user-defined `operator=` on the element type. A plain POD assignment
+  becomes `rep movsd`, and padding declared as a member gets copied.
+
 ## Vtable shape and dead stores
 
 * A table can end before the base class header does: `BaseObject`'s has nine
