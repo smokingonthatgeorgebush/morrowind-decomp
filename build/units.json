@@ -113949,8 +113949,12 @@
           "name": "?CloseGameFiles@NonDynamicData@@QAEXXZ"
         },
         {
+          "address": "0x004b8f50",
+          "name": "?FindFirstInstanceOfObjectID@NonDynamicData@@QAEPAVReference@@PBD@Z"
+        },
+        {
           "address": "0x004b90f0",
-          "name": "?FindReferenceInWorld@NonDynamicData@@QAEPAVReference@@PBD@Z"
+          "name": "?FindReferenceInWorld@NonDynamicData@@QAEPAVReference@@PAVBaseObject@@@Z"
         },
         {
           "address": "0x004baa80",

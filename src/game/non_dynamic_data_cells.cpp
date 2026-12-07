@@ -1,4 +1,5 @@
 // NonDynamicData: searching the loaded cells and game files.
+#include <stdio.h>
 #include <game/cell.h>
 #include <game/data_handler.h>
 #include <game/reference.h>
@@ -12,14 +13,14 @@ void NonDynamicData::CloseGameFiles() {
     }
 }
 
-Reference* NonDynamicData::FindReferenceInWorld(const char* pcID) {
+Reference* NonDynamicData::FindReferenceInWorld(BaseObject* pObject) {
     Reference* pDeleted = 0;
     for (StlList::Node* p = m_pCells->GetHead(); p; p = m_pCells->GetNextNode(p)) {
         Cell* pCell = (Cell*)p->m_pData;
-        Reference* pReference = pCell->FindReferenceByID(pcID, false);
+        Reference* pReference = pCell->FindReferenceOfObject(pObject, false);
         if (pReference) {
             if (!pReference->GetDeleted()) return pReference;
-            Reference* pLive = pCell->FindReferenceByID(pcID, true);
+            Reference* pLive = pCell->FindReferenceOfObject(pObject, true);
             if (pLive) return pLive;
             if (!pDeleted) pDeleted = pReference;
         }
@@ -27,10 +28,29 @@ Reference* NonDynamicData::FindReferenceInWorld(const char* pcID) {
     return pDeleted;
 }
 
+Reference* NonDynamicData::FindFirstInstanceOfObjectID(const char* pcID) {
+    BaseObject* pObject = m_pAllObjectsById->Find(pcID);
+    if (!pObject) return 0;
+    Reference* pResult = FindReferenceInWorld(pObject);
+    if (!pResult || pResult->GetDeleted()) {
+        int iType = pObject->m_kObjectType.Get();
+        if (iType == 'AERC' || iType == 'TNOC' || iType == '_CPN') {
+            char acInstanceID[40];
+            sprintf(acInstanceID, "%s00000000", pcID);
+            pObject = m_pAllObjectsById->Find(acInstanceID);
+            if (pObject) {
+                Reference* pInstance = FindReferenceInWorld(pObject);
+                if (pInstance) pResult = pInstance;
+            }
+        }
+    }
+    return pResult;
+}
+
 StlList::Node* NonDynamicData::FindExteriorCellNode(int iGridX, int iGridY) {
     for (StlList::Node* p = m_pCells->GetHead(); p; p = m_pCells->GetNextNode(p)) {
         Cell* pCell = (Cell*)p->m_pData;
-        if (!pCell->IsInterior() && pCell->GetGridX() == iGridX && pCell->GetGridY() == iGridY) return p;
+        if (!pCell->IsInterior() && pCell->GetExteriorGridX() == iGridX && pCell->GetExteriorGridY() == iGridY) return p;
     }
     return 0;
 }

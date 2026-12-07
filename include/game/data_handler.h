@@ -67,8 +67,11 @@ public:
     void AddReferenceToCell(Cell* pCell, Reference* pReference);   // 0x004c17f0: working name
     Reference* FindFirstInstanceOfObjectId(const char* pcID);   // 0x004b8f50
     Reference* ResolveReferenceBySourceID(unsigned int uiSourceID);   // 0x004b9180
-    // The first live reference to the id, else the first deleted one.
-    Reference* FindReferenceInWorld(const char* pcID);         // 0x004b90f0
+    // The first live reference to the object, else the first deleted one.
+    Reference* FindReferenceInWorld(BaseObject* pObject);      // 0x004b90f0
+    // For an actor or container id without a live reference, tries its first
+    // instance as well.
+    Reference* FindFirstInstanceOfObjectID(const char* pcID);  // 0x004b8f50
     // The list node of the exterior cell at the grid position. Working names.
     StlList::Node* FindExteriorCellNode(int iGridX, int iGridY);   // 0x004baa80
     void CloseGameFiles();                                     // 0x004b8940
