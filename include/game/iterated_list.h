@@ -16,7 +16,13 @@ public:
     IteratedList();                               // 0x0047e1e0
     virtual ~IteratedList();                      // 0x0047e280
     void AddTail(void* pData);                    // 0x0047e360
-    void FUN_0047e460(void* pData);               // adds pData (used for stolen-from owners)
+    // Working names for those below.
+    void AddUnique(void* pData);                  // 0x0047e460: skips null
+    // Pads with null entries up to the index.
+    void InsertAtPadded(void* pData, unsigned int uiIndex);   // 0x0047e5d0
+    bool Contains(void* pData);                   // 0x0047e7d0
+    int IndexOf(void* pData);                     // 0x0047e820: moves the cursor
+    void SwapData(void* pFirst, void* pSecond);   // 0x0047e860
     void InsertAt(void* pData, int iIndex);       // 0x0047e4d0
     void RemoveNode(Node* pNode);                 // 0x0047e610
     void RemoveData(void* pData);                 // 0x0047e6a0
@@ -26,7 +32,7 @@ public:
     void AddList(IteratedList* pList);            // 0x0047e3c0: working name
     Node* GetFirst();                             // 0x0047e710: also resets the cursor
     Node* GetNext();                              // 0x0047e720: advances the cursor
-    void* FUN_0047e780(void* pData);              // finds pData
+    Node* FindData(void* pData);                  // 0x0047e780
     Node* GetAt(unsigned int uiIndex);            // 0x0047e740: moves the cursor there
 
     unsigned int m_uiCount;   // +0x04
