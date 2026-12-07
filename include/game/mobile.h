@@ -98,6 +98,7 @@ public:
     void SetFootPoint(const NiPoint3& kPoint);                 // 0x00561960
     Inventory* GetInventory();                                 // 0x00521620
     bool GetFlagWerewolf() { return (m_uiActorFlags >> 10) & 1; }
+    bool GetFlagInCombat() { return (m_uiActorFlags >> 16) & 1; }
     // MWSE IsCrittable (0x8000000).
     bool GetFlagCrittable() { return (m_uiActorFlags >> 27) & 1; }
     // Bit 25 (0x2000000) has no MWSE name; with no breath left it means the
@@ -328,6 +329,7 @@ public:
     bool FUN_005293b0(float fDepth);                           // in its cell's water, deeper than fDepth
     float GetActionWeightFight(MobileActor* pTarget);          // 0x00530a20
     void RetireMagic();                                        // 0x0052c990
+    void StopCombat(bool bUnknown);                            // 0x00558720
     void FUN_0052d2f0(int iUnknown);                           // AIPlanner::AssignMobileActor calls it with 0
     void RemoveEquippedConstantEffectEnchs();                  // 0x0052d010
     bool IsAffectedBySpell(Spell* pSpell);                     // 0x0052d0e0

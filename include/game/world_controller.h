@@ -61,7 +61,13 @@ enum GameSettingID {
     GMST_fMinorSkillBonus = 0x48B,
     GMST_fMiscSkillBonus = 0x48C,
     GMST_fWereWolfSilverWeaponDamageMult = 0x4D6,
-    GMST_sMagicTargetResistsWeapons = 0x5AC
+    GMST_sMagicTargetResistsWeapons = 0x5AC,
+    GMST_sMagicBoundCuirassID = 0x5CD,
+    GMST_sMagicBoundHelmID = 0x5CE,
+    GMST_sMagicBoundBootsID = 0x5CF,
+    GMST_sMagicBoundShieldID = 0x5D0,
+    GMST_sMagicBoundLeftGauntletID = 0x5D1,
+    GMST_sMagicBoundRightGauntletID = 0x5D2
 };
 
 // An enchanted item regaining charge.

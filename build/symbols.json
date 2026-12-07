@@ -2191,6 +2191,20 @@
     "?g_apcObjectTypeNames@@3PAPBDA": "0x0079253c",
     "??_7Game@@6B@": "0x0074a920",
     "?g_fDefaultGamma@@3MB": "0x0074a91c",
-    "?g_iDAT_007de780@@3HA": "0x007de780"
+    "?g_iDAT_007de780@@3HA": "0x007de780",
+    "??_R0H@8": "0x007886f0",
+    "??_R0?AVStatistic@@@8": "0x00788760",
+    "?SpellEffectEvent@@YA_NPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H_N2PAXABVtype_info@@H3@Z": "0x00518460",
+    "?ClearSpellEffect@MagicInstanceController@@QAEXPAVReference@@HH_N@Z": "0x004556c0",
+    "?RemoveSpellsByEffect@MagicInstanceController@@QAEXPAVReference@@HH@Z": "0x00455880",
+    "?StopCombat@MobileActor@@QAEX_N@Z": "0x00558720",
+    "?TriggerSpellBoundArmorEvent@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@HPBD2@Z": "0x00466270",
+    "?g_iCureCommonDiseaseValue@@3HA": "0x007c8304",
+    "?g_iCureBlightDiseaseValue@@3HA": "0x007c8308",
+    "?g_iDispelValue@@3HA": "0x007c830c",
+    "?g_iRemoveCurseValue@@3HA": "0x007c8310",
+    "?g_iCureCorprusValue@@3HA": "0x007c8314",
+    "?g_iCureParalyzationValue@@3HA": "0x007c8318",
+    "?g_iCurePoisonValue@@3HA": "0x007c831c"
   }
 }
