@@ -86,6 +86,7 @@ public:
     virtual bool OnWaterCollision(int iCollision);             // 0x8C
     virtual bool OnActivatorCollision(int iCollision);         // 0x90
     virtual void CreateSceneLight();                           // 0x94
+    NiPoint3* GetReferencePosition();                          // 0x0055fe60: folded getter
 
     void SetLightEffectDiffuseCol(float fRed, float fGreen, float fBlue);   // 0x00562350
     void SetLightEffectFalloff(unsigned int uiRadius);         // 0x00562490

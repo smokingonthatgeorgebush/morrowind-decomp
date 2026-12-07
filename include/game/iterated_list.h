@@ -38,4 +38,10 @@ MW_ASSERT_OFFSET(IteratedList, m_uiCount, 0x04);
 MW_ASSERT_OFFSET(IteratedList, m_pCursor, 0x10);
 MW_ASSERT_SIZE(IteratedList, 0x14);
 
+// A node on its own, not in any list. Working name.
+struct StandaloneNode : public IteratedList::Node {
+    StandaloneNode(void* pData);                  // 0x0047e180
+    ~StandaloneNode();                            // 0x0047e1a0: unlinks itself
+};
+
 #endif // GAME_ITERATED_LIST_H

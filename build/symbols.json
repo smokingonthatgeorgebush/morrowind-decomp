@@ -2177,7 +2177,6 @@
     "?FUN_004ef8d0@PhysicalObject@@QAEPAVNiNode@@PAVReference@@H@Z": "0x004ef8d0",
     "?FUN_00472b70@@YAXPAVNiNode@@H@Z": "0x00472b70",
     "??_7CreatureInstance@@6B@": "0x00747bf4",
-    "?SetAIData@CreatureInstance@@QAEXPAXPAVReference@@@Z": "0x0049f090",
     "?ReevaluateEquipment@CreatureInstance@@UAEXXZ": "0x0049ef60",
     "?FUN_00491420@@YAXPAVIteratedList@@_N@Z": "0x00491420",
     "??_7Creature@@6B@": "0x00747a74",
@@ -2192,6 +2191,12 @@
     "?FUN_004c7d90@@YAXM@Z": "0x004c7d90",
     "?FUN_004b8840@NonDynamicData@@QAEXPAVBaseObject@@H@Z": "0x004b8840",
     "?SwapNodes@IteratedList@@QAEXPAUNode@1@0@Z": "0x0047e8f0",
-    "?g_apcDialogueTypeNames@@3PAPBDA": "0x00793200"
+    "?g_apcDialogueTypeNames@@3PAPBDA": "0x00793200",
+    "??0StandaloneNode@@QAE@PAX@Z": "0x0047e180",
+    "??1StandaloneNode@@QAE@XZ": "0x0047e1a0",
+    "?FUN_00491d90@@YAXPAXPAUNode@IteratedList@@@Z": "0x00491d90",
+    "??_7NPCInstance@@6B@": "0x00749f68",
+    "?ReevaluateEquipment@NPCInstance@@UAEXXZ": "0x004d9a20",
+    "?GetReferencePosition@MobileObject@@QAEPAVNiPoint3@@XZ": "0x0055fe60"
   }
 }

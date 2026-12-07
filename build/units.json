@@ -3162,8 +3162,28 @@
           "name": "?SetHairID@NPC@@QAEXPBD@Z"
         },
         {
+          "address": "0x004d82b0",
+          "name": "??0NPCInstance@@QAE@XZ"
+        },
+        {
+          "address": "0x004d8300",
+          "name": "??0NPCInstance@@QAE@PAVNPC@@PAVReference@@@Z"
+        },
+        {
+          "address": "0x004d83d0",
+          "name": "??1NPCInstance@@UAE@XZ"
+        },
+        {
           "address": "0x004d9870",
           "name": "?Copy@NPCInstance@@UAEXPAVBaseObject@@H@Z"
+        },
+        {
+          "address": "0x004da2e0",
+          "name": "?SetDispositionClamped@NPCInstance@@QAEXH@Z"
+        },
+        {
+          "address": "0x004da310",
+          "name": "?SetReputationClamped@NPCInstance@@QAEXH@Z"
         },
         {
           "address": "0x004da5e0",
@@ -113807,6 +113827,28 @@
         {
           "address": "0x0049b600",
           "name": "?UpdateContentFlags@Inventory@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/actor_ai_data.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049e9c0",
+          "name": "?ResolveInternalIDs@CreatureInstance@@UAEXPAVNonDynamicData@@@Z"
+        },
+        {
+          "address": "0x0049f090",
+          "name": "?SetAIData@CreatureInstance@@QAEXPAXPAVReference@@@Z"
+        },
+        {
+          "address": "0x004d9980",
+          "name": "?ResolveInternalIDs@NPCInstance@@UAEXPAVNonDynamicData@@@Z"
+        },
+        {
+          "address": "0x004da210",
+          "name": "?SetAIData@NPCInstance@@QAEXPAXPAVReference@@@Z"
         }
       ]
     }

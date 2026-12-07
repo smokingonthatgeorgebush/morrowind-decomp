@@ -69,6 +69,7 @@ public:
     virtual NiNode* CloneNewModelWithBodyParts(Reference* pReference);   // 0x13C (override): 0x0049f070
     virtual void ReevaluateEquipment();                                  // 0x110 (override): 0x0049ef60
     void SetAIData(void* pData, Reference* pReference);                  // 0x0049f090: working name
+    virtual void ResolveInternalIDs(NonDynamicData* pData);              // 0xE0 (override): 0x0049e9c0
 
     Creature* m_pCreature;             // +0x6C: the base record
     int m_iUnknown70;                  // +0x70
