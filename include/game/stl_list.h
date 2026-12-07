@@ -9,6 +9,7 @@
 class StlList {
 public:
     struct Node {
+        Node() { m_pPrev = 0; m_pNext = 0; m_pData = 0; }
         void* m_pData;     // +0x00
         Node* m_pPrev;     // +0x04
         Node* m_pNext;     // +0x08
@@ -24,6 +25,19 @@ public:
     Node* GetNextNode(Node* pNode);   // 0x004d4270
     void AddTail(void* pData);        // 0x004d3fc0
     void RemoveAll();                 // 0x004d4230: deletes nodes, not data
+    // Working names. A null pAfter inserts at the head, but inserting after a
+    // node does not point the following node back at the new one.
+    Node* InsertAfter(Node* pAfter, void* pData);  // 0x004d3fe0
+    void MoveAfter(Node* pNode, Node* pAfter);     // 0x004d4050
+    // A null pBefore moves the node to the tail. Only the move into the
+    // middle counts the node again.
+    void MoveBefore(Node* pNode, Node* pBefore);   // 0x004d40d0
+    void Remove(Node* pNode);                      // 0x004d41a0: not the data
+    void AddNodeTail(Node* pNode);                 // 0x004d41f0
+    Node* FindNode(void* pData);                   // 0x004d4280
+
+    void Unlink(Node* pNode);
+    void LinkAfter(Node* pNode, Node* pAfter);
 
     unsigned int m_uiCount;   // +0x00
     Node* m_pHead;            // +0x04
