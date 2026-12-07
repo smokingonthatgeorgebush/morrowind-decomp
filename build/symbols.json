@@ -2180,7 +2180,6 @@
     "??_7Skill@@6B@": "0x007493c0",
     "??_7GameSetting@@6B@": "0x00749868",
     "??_7SoundGenerator@@6B@": "0x0074a9ec",
-    "?RemoveStack@Inventory@@QAEXPAUItemStack@@_N@Z": "0x00499040",
     "?AddStack@Inventory@@QAEXPAUItemStack@@@Z": "0x00498900",
     "?RemoveItemData@Inventory@@QAEXPAVMobileActor@@PAVBaseObject@@PAVItemData@@@Z": "0x00499170",
     "?IsKey@Misc@@QAE_NXZ": "0x004a68c0",
@@ -2193,6 +2192,8 @@
     "?FUN_00491d90@@YAXPAXPAUNode@IteratedList@@@Z": "0x00491d90",
     "??_7NPCInstance@@6B@": "0x00749f68",
     "?ReevaluateEquipment@NPCInstance@@UAEXXZ": "0x004d9a20",
-    "?GetReferencePosition@MobileObject@@QAEPAVNiPoint3@@XZ": "0x0055fe60"
+    "?GetReferencePosition@MobileObject@@QAEPAVNiPoint3@@XZ": "0x0055fe60",
+    "?AddItem@Inventory@@QAEXPAVMobileActor@@PAVBaseObject@@H_NPAPAVItemData@@@Z": "0x00498530",
+    "?CompareStacks@Inventory@@QAECPAUItemStack@@0@Z": "0x0049a880"
   }
 }
