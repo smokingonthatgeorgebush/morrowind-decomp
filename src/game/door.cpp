@@ -9,6 +9,7 @@
 #include <game/sound.h>
 #include <game/data_handler.h>
 #include <game/string_buffer.h>
+#include <game/record_script.h>
 
 Door::Door() {
     memset(m_szModel, 0, sizeof(m_szModel));
@@ -87,4 +88,23 @@ bool Door::LoadObjectSpecific(TES3File* pFile) {
         iTag = pFile->GetNextSubrecord();
     }
     return true;
+}
+
+void Door::ResolveInternalIDs(NonDynamicData* pData) {
+    ResolveScriptSlot((char*&)m_pScript, this);
+    SetSharedStrings(true);
+}
+
+void Door::Copy(BaseObject* pFrom, int iUnused) {
+    if (pFrom->m_kObjectType.Get() == 'ROOD') {
+        Door* p = (Door*)pFrom;
+        PhysicalObject::SetID(pFrom->GetObjectID());
+        strcpy(m_szName, pFrom->GetName());
+        FUN_004f02c0();
+        strcpy(m_szModel, pFrom->GetModelPath());
+        CopyScriptSlot((char*&)m_pScript, this, pFrom);
+        m_pOpenSound = p->m_pOpenSound;
+        m_pCloseSound = p->m_pCloseSound;
+        SetSharedStrings(pFrom->GetSharedStrings());
+    }
 }

@@ -190,6 +190,7 @@ MW_ASSERT_SIZE(PhysicalObject, 0x30);
 class SceneObject : public PhysicalObject {
 public:
     SceneObject();                                  // 0x004f0070
+    void FUN_004f02c0();                            // drops the loaded model's animation
     virtual ~SceneObject();                         // 0x004f0140
 
     ActorAnimationController* m_pAnimationController;   // +0x30

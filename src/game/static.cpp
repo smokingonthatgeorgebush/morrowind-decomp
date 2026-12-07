@@ -23,3 +23,28 @@ bool Static::SaveRecordSpecific(TES3File* pFile) {
     pFile->EndRecord();
     return true;
 }
+
+bool Static::LoadObjectSpecific(TES3File* pFile) {
+    if (pFile->GetFirstSubrecord() != 'TATS') return false;
+    char szID[32];
+    m_uiObjectFlags = pFile->m_kCurrentFormHeader.m_uiFlags;
+    int iTag = pFile->GetNextSubrecord();
+    while (iTag) {
+        switch (iTag) {
+        case 'LDOM':
+            pFile->ReadChunkData(szID, sizeof(szID));
+            SetModelPath(szID);
+            break;
+        case 'EMAN':
+            pFile->ReadChunkData(szID, sizeof(szID));
+            PhysicalObject::SetID(szID);
+            break;
+        case 'ELED':
+            SetDeleted(true);
+            break;
+        }
+        if (!pFile->HasNextSubrecord()) break;
+        iTag = pFile->GetNextSubrecord();
+    }
+    return true;
+}

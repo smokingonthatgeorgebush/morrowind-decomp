@@ -5,6 +5,7 @@
 #include <game/script.h>
 #include <game/tes3_file.h>
 #include <game/util.h>
+#include <game/record_script.h>
 
 Activator::Activator() {
     m_pcModel = 0;
@@ -33,4 +34,20 @@ bool Activator::SaveRecordSpecific(TES3File* pFile) {
     if (m_pcScript) pFile->WriteChunkData('IRCS', ((Script*)m_pcScript)->GetObjectID(), lstrlenA(((Script*)m_pcScript)->GetObjectID()) + 1);
     pFile->EndRecord();
     return true;
+}
+
+void Activator::ResolveInternalIDs(NonDynamicData* pData) {
+    ResolveScriptSlot(m_pcScript, this);
+    SetSharedStrings(true);
+}
+
+void Activator::Copy(BaseObject* pFrom, int iUnused) {
+    if (pFrom->m_kObjectType.Get() == 'ITCA') {
+        PhysicalObject::SetID(pFrom->GetObjectID());
+        CopyScriptSlot(m_pcScript, this, pFrom);
+        SetSharedStrings(pFrom->GetSharedStrings());
+        FUN_004f02c0();
+        SetModelPath(pFrom->GetModelPath());
+        SetName(pFrom->GetName());
+    }
 }

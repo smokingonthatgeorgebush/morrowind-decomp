@@ -7,6 +7,7 @@
 class BodyPart : public PhysicalObject {
 public:
     BodyPart();                             // 0x004a1340
+    virtual void Copy(BaseObject* pFrom, int iUnused);   // 0x24 (override): 0x004a1710
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a1670
 
     char* m_pcFileName;                     // +0x30

@@ -61,8 +61,16 @@
           "name": "??1Activator@@UAE@XZ"
         },
         {
+          "address": "0x0049fad0",
+          "name": "?ResolveInternalIDs@Activator@@UAEXPAVNonDynamicData@@@Z"
+        },
+        {
           "address": "0x0049fc70",
           "name": "?SaveRecordSpecific@Activator@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x0049fd20",
+          "name": "?Copy@Activator@@UAEXPAVBaseObject@@H@Z"
         }
       ]
     },
@@ -203,6 +211,10 @@
         {
           "address": "0x004a00f0",
           "name": "?SaveRecordSpecific@Apparatus@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004a01e0",
+          "name": "?Copy@Apparatus@@UAEXPAVBaseObject@@H@Z"
         }
       ]
     },
@@ -237,6 +249,14 @@
         {
           "address": "0x004a1270",
           "name": "?GetSlotName@Armor@@QAEPBDXZ"
+        },
+        {
+          "address": "0x004a12f0",
+          "name": "?GetPartBodyPart@Armor@@QAEPAVBodyPart@@HH@Z"
+        },
+        {
+          "address": "0x004a1310",
+          "name": "?IsLeftPartOfPair@Armor@@UAE_NXZ"
         }
       ]
     },
@@ -725,6 +745,10 @@
         {
           "address": "0x004a1670",
           "name": "?SaveRecordSpecific@BodyPart@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004a1710",
+          "name": "?Copy@BodyPart@@UAEXPAVBaseObject@@H@Z"
         }
       ]
     },
@@ -1227,12 +1251,20 @@
           "name": "??1Door@@UAE@XZ"
         },
         {
+          "address": "0x004a53d0",
+          "name": "?ResolveInternalIDs@Door@@UAEXPAVNonDynamicData@@@Z"
+        },
+        {
           "address": "0x004a5420",
           "name": "?LoadObjectSpecific@Door@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x004a55b0",
           "name": "?SaveRecordSpecific@Door@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004a56b0",
+          "name": "?Copy@Door@@UAEXPAVBaseObject@@H@Z"
         }
       ]
     },
@@ -1689,12 +1721,20 @@
           "name": "??1Ingredient@@UAE@XZ"
         },
         {
+          "address": "0x004a5970",
+          "name": "?ResolveInternalIDs@Ingredient@@UAEXPAVNonDynamicData@@@Z"
+        },
+        {
           "address": "0x004a59d0",
           "name": "?LoadObjectSpecific@Ingredient@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x004a5b70",
           "name": "?SaveRecordSpecific@Ingredient@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004a5c70",
+          "name": "?Copy@Ingredient@@UAEXPAVBaseObject@@H@Z"
         }
       ]
     },
@@ -1895,12 +1935,20 @@
           "name": "??1Lockpick@@UAE@XZ"
         },
         {
+          "address": "0x004a5f10",
+          "name": "?ResolveInternalIDs@Lockpick@@UAEXPAVNonDynamicData@@@Z"
+        },
+        {
           "address": "0x004a5f60",
           "name": "?LoadObjectSpecific@Lockpick@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x004a60b0",
           "name": "?SaveRecordSpecific@Lockpick@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004a61b0",
+          "name": "?Copy@Lockpick@@UAEXPAVBaseObject@@H@Z"
         }
       ]
     },
@@ -2137,12 +2185,20 @@
           "name": "??1Misc@@UAE@XZ"
         },
         {
+          "address": "0x004a64a0",
+          "name": "?ResolveInternalIDs@Misc@@UAEXPAVNonDynamicData@@@Z"
+        },
+        {
           "address": "0x004a64f0",
           "name": "?LoadObjectSpecific@Misc@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x004a6680",
           "name": "?SaveRecordSpecific@Misc@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004a67a0",
+          "name": "?Copy@Misc@@UAEXPAVBaseObject@@H@Z"
         }
       ]
     },
@@ -2980,6 +3036,10 @@
         {
           "address": "0x004a6b70",
           "name": "?SaveRecordSpecific@Probe@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004a6c70",
+          "name": "?Copy@Probe@@UAEXPAVBaseObject@@H@Z"
         }
       ]
     },
@@ -3308,6 +3368,10 @@
         {
           "address": "0x004a7060",
           "name": "?SaveRecordSpecific@RepairTool@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004a7160",
+          "name": "?Copy@RepairTool@@UAEXPAVBaseObject@@H@Z"
         }
       ]
     },
@@ -3554,6 +3618,10 @@
         {
           "address": "0x004a7350",
           "name": "??1Static@@UAE@XZ"
+        },
+        {
+          "address": "0x004a73b0",
+          "name": "?LoadObjectSpecific@Static@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x004a7460",

@@ -5,6 +5,7 @@
 #include <game/repair_tool.h>
 #include <game/script.h>
 #include <game/tes3_file.h>
+#include <game/record_script.h>
 
 RepairTool::RepairTool() {
     memset(m_szModel, 0, sizeof(m_szModel));
@@ -79,4 +80,22 @@ bool RepairTool::LoadObjectSpecific(TES3File* pFile) {
         iTag = pFile->GetNextSubrecord();
     }
     return true;
+}
+
+// The 16-byte data block, assigned as a whole.
+struct ToolData {
+    int m_ai[4];
+};
+
+void RepairTool::Copy(BaseObject* pFrom, int iUnused) {
+    if (pFrom->m_kObjectType.Get() == 'APER') {
+        RepairTool* p = (RepairTool*)pFrom;
+        PhysicalObject::SetID(pFrom->GetObjectID());
+        strcpy(m_szName, pFrom->GetName());
+        strcpy(m_szModel, pFrom->GetModelPath());
+        strcpy(m_szIcon, pFrom->GetIconPath());
+        CopyScriptSlot(m_pcScript, this, pFrom);
+        *(ToolData*)&m_fWeight = *(ToolData*)&p->m_fWeight;
+        SetSharedStrings(pFrom->GetSharedStrings());
+    }
 }

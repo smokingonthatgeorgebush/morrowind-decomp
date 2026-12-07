@@ -6,6 +6,8 @@
 
 class Activator : public SceneObject {
 public:
+    virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x0049fd20
+    virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x0049fad0
     Activator();                 // 0x0049f990
     virtual ~Activator();        // 0x0049fa50
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x0049fc70

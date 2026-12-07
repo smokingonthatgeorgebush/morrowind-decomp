@@ -26,3 +26,11 @@ bool BodyPart::SaveRecordSpecific(TES3File* pFile) {
     pFile->EndRecord();
     return true;
 }
+
+void BodyPart::Copy(BaseObject* pFrom, int iUnused) {
+    if (pFrom->m_kObjectType.Get() == 'YDOB') {
+        TES3_SetStringSlot(&m_pcRaceName, pFrom->GetRaceID());
+        SetModelPath(pFrom->GetModelPath());
+        *(int*)&m_cPart = *(int*)&((BodyPart*)pFrom)->m_cPart;
+    }
+}

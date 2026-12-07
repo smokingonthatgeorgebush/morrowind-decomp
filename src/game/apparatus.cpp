@@ -5,6 +5,7 @@
 #include <game/apparatus.h>
 #include <game/script.h>
 #include <game/tes3_file.h>
+#include <game/record_script.h>
 
 Apparatus::Apparatus() {
     memset(m_szModel, 0, sizeof(m_szModel));
@@ -31,4 +32,21 @@ bool Apparatus::SaveRecordSpecific(TES3File* pFile) {
     if (m_szIcon[0] && _stricmp("Inventory Image", m_szIcon)) pFile->WriteChunkData('XETI', m_szIcon, lstrlenA(m_szIcon) + 1);
     pFile->EndRecord();
     return true;
+}
+
+struct ApparatusBlock {
+    int m_ai[4];
+};
+
+void Apparatus::Copy(BaseObject* pFrom, int iUnused) {
+    if (pFrom->m_kObjectType.Get() == 'APPA') {
+        Apparatus* p = (Apparatus*)pFrom;
+        PhysicalObject::SetID(pFrom->GetObjectID());
+        strcpy(m_szName, pFrom->GetName());
+        strcpy(m_szModel, pFrom->GetModelPath());
+        strcpy(m_szIcon, pFrom->GetIconPath());
+        *(ApparatusBlock*)&m_iType = *(ApparatusBlock*)&p->m_iType;
+        CopyScriptSlot(m_pcScript, this, pFrom);
+        SetSharedStrings(pFrom->GetSharedStrings());
+    }
 }
