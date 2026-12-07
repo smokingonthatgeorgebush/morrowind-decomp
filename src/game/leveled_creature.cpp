@@ -64,7 +64,8 @@ bool LeveledCreature::InsertEntry(BaseObject* pCreature, unsigned short usLevel)
     return true;
 }
 
-// Only a list that owns its strings is saved.
+// Saved only while flag bit 3 (GetSharedStrings) is set, as the constructor
+// leaves it.
 bool LeveledCreature::SaveRecordSpecific(TES3File* pFile) {
     if (!GetSharedStrings()) return false;
     int iCount = m_pItemList->m_uiCount;
