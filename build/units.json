@@ -65,6 +65,10 @@
           "name": "?ResolveInternalIDs@Activator@@UAEXPAVNonDynamicData@@@Z"
         },
         {
+          "address": "0x0049fb20",
+          "name": "?LoadObjectSpecific@Activator@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x0049fc70",
           "name": "?SaveRecordSpecific@Activator@@UAE_NPAVTES3File@@@Z"
         },
@@ -215,6 +219,10 @@
         {
           "address": "0x0049ff30",
           "name": "??1Apparatus@@UAE@XZ"
+        },
+        {
+          "address": "0x0049ffa0",
+          "name": "?LoadObjectSpecific@Apparatus@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x004a00f0",

@@ -10,6 +10,7 @@ public:
     virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004a01e0
     Apparatus();                   // 0x0049fe70
     virtual ~Apparatus();          // 0x0049ff30
+    virtual bool LoadObjectSpecific(TES3File* pFile);   // 0x04 (override): 0x0049ffa0
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a00f0
 
     IteratedList m_kStolenList;        // +0x30

@@ -51,3 +51,48 @@ void Activator::Copy(BaseObject* pFrom, int iUnused) {
         SetName(pFrom->GetName());
     }
 }
+
+bool Activator::LoadObjectSpecific(TES3File* pFile) {
+    int iFirst = pFile->GetFirstSubrecord();
+    m_uiObjectFlags = pFile->m_kCurrentFormHeader.m_uiFlags;
+    SetSharedStrings(false);
+    if (iFirst != 'ITCA') return false;
+    char szID[32];
+    int iTag = pFile->GetNextSubrecord();
+    while (iTag) {
+        switch (iTag) {
+        case 'EMAN':
+            pFile->ReadChunkData(szID, sizeof(szID));
+            PhysicalObject::SetID(szID);
+            break;
+        case 'ELED':
+            SetDeleted(true);
+            break;
+        case 'IRCS': {
+            unsigned int uiSize = pFile->m_kCurrentChunkHeader.m_uiSize;
+            if (uiSize) {
+                if (m_pcScript) {
+                    free(m_pcScript);
+                    m_pcScript = 0;
+                }
+                char* pcScript = (char*)malloc(uiSize + 1);
+                pFile->ReadChunkData(pcScript, uiSize);
+                pcScript[uiSize] = 0;
+                m_pcScript = pcScript;
+            }
+            break;
+        }
+        case 'MANF':
+            pFile->ReadChunkData(szID, sizeof(szID));
+            SetName(szID);
+            break;
+        case 'LDOM':
+            pFile->ReadChunkData(szID, sizeof(szID));
+            SetModelPath(szID);
+            break;
+        }
+        if (!pFile->HasNextSubrecord()) break;
+        iTag = pFile->GetNextSubrecord();
+    }
+    return true;
+}
