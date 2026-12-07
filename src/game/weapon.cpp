@@ -11,6 +11,8 @@
 #include <game/debug.h>
 #include <game/string_buffer.h>
 #include <game/magic.h>
+#include <game/data_handler.h>
+#include <game/magic_effect.h>
 
 Weapon::Weapon() {
     m_pcModel = 0;
@@ -203,4 +205,28 @@ bool Weapon::LoadObjectSpecific(TES3File* pFile) {
         iTag = pFile->GetNextSubrecord();
     }
     return true;
+}
+
+int Weapon::GetAmmoType() {
+    int iType = -1;
+    switch (m_cWeaponType) {
+    case 11:
+        iType = 11;
+        break;
+    case 10:
+        iType = 13;
+        break;
+    case 9:
+        iType = 12;
+        break;
+    }
+    return iType;
+}
+
+// The object is some magic effect's bolt.
+bool Object::IsMagicBoltObject() {
+    for (int i = 0; i < 143; i++) {
+        if ((void*)this == g_pDataHandler->m_pNonDynamicData->GetMagicEffect(i)->GetBoltEffect()) return true;
+    }
+    return false;
 }

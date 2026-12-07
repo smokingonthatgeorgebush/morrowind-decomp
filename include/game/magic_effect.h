@@ -8,6 +8,7 @@ class MagicEffect : public BaseObject {
 public:
     MagicEffect();
     virtual ~MagicEffect();
+    void* GetBoltEffect();              // 0x004a9ed0: folded getter
     void ClearData();   // 0x004a8d20 (MWSE: clearData)
     Sound* GetSpellFailureSound();   // 0x004a9f00: the school's, else "Spell Failure"
     const char* GetCastSoundID();

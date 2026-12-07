@@ -13,6 +13,9 @@ public:
     virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x004f2060
     bool GetSilver() { return (m_ucMaterialFlags >> 1) & 1; }
     Weapon();                            // 0x004f1ee0
+    // The ammunition type a launcher takes (thrown weapons take their own), -1
+    // for the rest. Working name.
+    int GetAmmoType();                   // 0x004f2810
     virtual ~Weapon();                   // 0x004f1fa0
 
     IteratedList m_kStolenList;          // +0x30

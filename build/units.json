@@ -4526,6 +4526,14 @@
         {
           "address": "0x004f2600",
           "name": "?Copy@Weapon@@UAEXPAVBaseObject@@H@Z"
+        },
+        {
+          "address": "0x004f2810",
+          "name": "?GetAmmoType@Weapon@@QAEHXZ"
+        },
+        {
+          "address": "0x004f2840",
+          "name": "?IsMagicBoltObject@Object@@QAE_NXZ"
         }
       ]
     },
