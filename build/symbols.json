@@ -22,8 +22,6 @@
     "?GetAt@IteratedList@@QAEPAUNode@1@I@Z": "0x0047e740",
     "?AddSound@DataHandler@@QAEXPAVSound@@PAVReference@@HEM_NH@Z": "0x0048bd40",
     "?KillSounds@DataHandler@@QAEHH@Z": "0x0048ca60",
-    "??0Actor@@QAE@XZ": "0x00494b50",
-    "??1Actor@@UAE@XZ": "0x00494be0",
     "?UnequipItem@Actor@@QAEPAUEquipmentStack@@PAVBaseObject@@_NPAVMobileActor@@1PAVItemData@@@Z": "0x00496710",
     "?GetSpellFailureSound@MagicEffect@@QAEPAVSound@@XZ": "0x004a9f00",
     "?Dialogue_SortsAfter@@YGHPAVDialogue@@0H@Z": "0x004ae5c0",
@@ -2194,6 +2192,8 @@
     "?ReevaluateEquipment@NPCInstance@@UAEXXZ": "0x004d9a20",
     "?GetReferencePosition@MobileObject@@QAEPAVNiPoint3@@XZ": "0x0055fe60",
     "?AddItem@Inventory@@QAEXPAVMobileActor@@PAVBaseObject@@H_NPAPAVItemData@@@Z": "0x00498530",
-    "?GetBoltEffect@MagicEffect@@QAEPAXXZ": "0x004a9ed0"
+    "?GetBoltEffect@MagicEffect@@QAEPAXXZ": "0x004a9ed0",
+    "?RemoveItem@Inventory@@QAEPAVItemData@@PAVMobileActor@@PAVBaseObject@@PAV2@@Z": "0x00499370",
+    "??_7Actor@@6B@": "0x007478e0"
   }
 }

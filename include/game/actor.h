@@ -115,6 +115,8 @@ public:
     ItemStack* FindStackByCondition(int iCondition);     // 0x0049aa80
     void RemoveItemByCondition(MobileActor* pMobile, int iCondition);   // 0x0049ab60
     void RemoveItemData(MobileActor* pMobile, BaseObject* pObject, ItemData* pItemData);   // 0x00499170
+    // Takes one away and hands back its item data, if any. Working name.
+    ItemData* RemoveItem(MobileActor* pMobile, BaseObject* pObject, ItemData* pItemData);   // 0x00499370
     ItemStack* FindBestAmmo(Weapon* pWeapon);        // 0x0049b570
     void UpdateContentFlags();                       // 0x0049b600
     Apparatus* FindBestApparatus(int iType);         // 0x0049b770
@@ -157,6 +159,10 @@ public:
     EquipmentStack* GetEquippedClothingBySlot(int iSlot);                // 0x00496e00
     EquipmentStack* GetEquippedArmorBySlot(int iSlot);                   // 0x00496e60
     EquipmentStack* GetEquippedWeapon();                                 // 0x00496eb0: also probes and lockpicks
+    EquipmentStack* GetEquippedAmmo();                                   // 0x00496f00
+    EquipmentStack* GetEquippedLight();                                  // 0x00496f40
+    // Unequips it first, then takes one from the inventory. Working name.
+    void RemoveOneItem(BaseObject* pObject);                             // 0x004965d0
 
     unsigned int m_uiActorFlags;    // +0x34
     int m_iCloneCount;              // +0x38

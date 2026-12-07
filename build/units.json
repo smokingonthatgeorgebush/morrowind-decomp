@@ -115,6 +115,14 @@
         {
           "address": "0x00496eb0",
           "name": "?GetEquippedWeapon@Actor@@QAEPAUEquipmentStack@@XZ"
+        },
+        {
+          "address": "0x00496f00",
+          "name": "?GetEquippedAmmo@Actor@@QAEPAUEquipmentStack@@XZ"
+        },
+        {
+          "address": "0x00496f40",
+          "name": "?GetEquippedLight@Actor@@QAEPAUEquipmentStack@@XZ"
         }
       ]
     },
@@ -113915,6 +113923,20 @@
         {
           "address": "0x0049b870",
           "name": "?DestroyAllItemData@Inventory@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/actor_lifecycle.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00494b50",
+          "name": "??0Actor@@QAE@XZ"
+        },
+        {
+          "address": "0x00494be0",
+          "name": "??1Actor@@UAE@XZ"
         }
       ]
     }
