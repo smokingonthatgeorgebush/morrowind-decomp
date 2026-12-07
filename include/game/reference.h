@@ -31,6 +31,8 @@ enum {
     ATTACHMENT_ANIMATION_STATE = 11
 };
 
+class Cell;
+
 struct Attachment {
     int m_iType;             // +0x00
     Attachment* m_pNext;     // +0x04
@@ -89,6 +91,12 @@ struct NewOrientationAttachment {
 // The lower-body animation group and its timing, kept from an actor's
 // animation data (working name).
 struct AnimationStateAttachment {
+    AnimationStateAttachment() {
+        m_iType = ATTACHMENT_ANIMATION_STATE;
+        m_pNext = 0;
+        m_cAnimGroup = -1;
+        m_fTiming = 0.0f;
+    }
     AnimationStateAttachment(AnimationData* pData);   // 0x004e4d70
     int m_iType;             // +0x00
     Attachment* m_pNext;     // +0x04
@@ -109,6 +117,53 @@ struct ActionAttachment {
     Reference* m_pReference; // +0x0C
 };
 
+// MWSE's LockAttachmentNode data.
+struct LockData {
+    int m_iLevel;            // +0x00
+    Object* m_pKey;          // +0x04
+    Object* m_pTrap;         // +0x08
+    int m_iLocked;           // +0x0C
+};
+
+class BodyPartManager {
+public:
+    ~BodyPartManager();      // 0x00472b40
+};
+
+struct LeveledBaseAttachment : public Attachment {
+    LeveledBaseAttachment(Reference* pReference) {
+        m_iType = ATTACHMENT_LEVELED_BASE;
+        m_pNext = 0;
+        m_pData = pReference;
+    }
+};
+
+struct BodyPartManagerAttachment : public Attachment {
+    BodyPartManagerAttachment(BodyPartManager* pManager) {
+        m_iType = ATTACHMENT_BODY_PART_MANAGER;
+        m_pNext = 0;
+        m_pData = pManager;
+    }
+};
+
+struct LockAttachment : public Attachment {
+    LockAttachment(LockData* pLock) {
+        m_iType = ATTACHMENT_LOCK;
+        m_pNext = 0;
+        m_pData = pLock;
+    }
+};
+
+// MWSE's TravelDestination.
+struct TravelDestination {
+    Cell* m_pCell;           // +0x00
+    char* m_pcCellName;      // +0x04: until the cell is resolved
+    Reference* m_pMarker;    // +0x08
+};
+
+// Finds the destination's cell, by name or from the marker's position.
+bool ResolveTravelDestination(TravelDestination* pDestination);   // 0x004e7d70: working name
+
 class Reference : public Object {
 public:
     Reference();                                    // 0x004e4510
@@ -120,6 +175,16 @@ public:
     Reference* GetActionReference();                // 0x004e5650
     Reference* GetLeveledBaseReference();           // 0x004e7ee0: actors placed by a leveled list
     void DetachDynamicLightFromAffectedNodes();     // 0x004eba00
+    // Attachment setters (working names).
+    AnimationStateAttachment* AddAnimationStateAttachment();                                   // 0x004e4d00
+    Attachment* SetAttachedBodyPartManager(BodyPartManager* pManager);    // 0x004e4fb0
+    Attachment* SetAttachedLockData(LockData* pLock);                     // 0x004e5190
+    Attachment* SetLeveledBaseReference(Reference* pReference);           // 0x004e5240
+    void ClearAttachedItemData();                                         // 0x004e7870: does not delete it
+    LockData* GetOrAddLockData();                                         // 0x004e7df0: not on actors
+    bool CanRespawn();                                                    // 0x004e7e80
+    // Prepares the inventory, then runs the item data's script. Working name.
+    void RunItemScript();                                                 // 0x004e7170
     Attachment* GetAttachment(int iType);           // 0x004e4bc0 (also inlined)
     void AppendAttachment(Attachment* pAttachment); // 0x004e4be0 (also inlined)
     // The data of the first attachment of a type (MWSE AttachmentType).

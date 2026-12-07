@@ -2860,12 +2860,20 @@
           "name": "?GetAttachedAnimationData@Reference@@QAEPAVAnimationData@@XZ"
         },
         {
+          "address": "0x004e4d00",
+          "name": "?AddAnimationStateAttachment@Reference@@QAEPAUAnimationStateAttachment@@XZ"
+        },
+        {
           "address": "0x004e4d50",
           "name": "?GetAttachedAnimationStateAttachment@Reference@@QAEPAUAnimationStateAttachment@@XZ"
         },
         {
           "address": "0x004e4d70",
           "name": "??0AnimationStateAttachment@@QAE@PAVAnimationData@@@Z"
+        },
+        {
+          "address": "0x004e4fb0",
+          "name": "?SetAttachedBodyPartManager@Reference@@QAEPAUAttachment@@PAVBodyPartManager@@@Z"
         },
         {
           "address": "0x004e50c0",
@@ -2876,8 +2884,16 @@
           "name": "?GetAttachedLightData@Reference@@QAEPAULightAttachmentData@@XZ"
         },
         {
+          "address": "0x004e5190",
+          "name": "?SetAttachedLockData@Reference@@QAEPAUAttachment@@PAULockData@@@Z"
+        },
+        {
           "address": "0x004e5220",
           "name": "?GetAttachedLockData@Reference@@QAEPAXXZ"
+        },
+        {
+          "address": "0x004e5240",
+          "name": "?SetLeveledBaseReference@Reference@@QAEPAUAttachment@@PAV1@@Z"
         },
         {
           "address": "0x004e52b0",
@@ -2970,6 +2986,22 @@
         {
           "address": "0x004e7020",
           "name": "?GetScriptVariables@Reference@@QAEPAVScriptVariables@@XZ"
+        },
+        {
+          "address": "0x004e7170",
+          "name": "?RunItemScript@Reference@@QAEXXZ"
+        },
+        {
+          "address": "0x004e7870",
+          "name": "?ClearAttachedItemData@Reference@@QAEXXZ"
+        },
+        {
+          "address": "0x004e7df0",
+          "name": "?GetOrAddLockData@Reference@@QAEPAULockData@@XZ"
+        },
+        {
+          "address": "0x004e7e80",
+          "name": "?CanRespawn@Reference@@QAE_NXZ"
         },
         {
           "address": "0x004e7ee0",

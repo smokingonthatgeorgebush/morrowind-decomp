@@ -229,6 +229,13 @@ passes `kParser.m_iError`. Faithful, not beautiful.
 * An allocation made after the node's fields are stored belongs inside a second
   constructor, not in the `new` expression's arguments.
 
+## Zeroing a small struct, and reusing accessors
+
+* `xor eax,eax` followed by several `mov [reg+n],eax` is `memset`; separate
+  `= 0` assignments store immediates and come out longer.
+* Before writing out an attachment search with a type test, look for a matched
+  accessor in the same file: it is often what got inlined.
+
 ## Vtable shape and dead stores
 
 * A table can end before the base class header does: `BaseObject`'s has nine

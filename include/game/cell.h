@@ -38,6 +38,7 @@ public:
 
 class Cell : public BaseObject {
 public:
+    void FUN_004dc030(Reference* pReference);   // 0x004dc030
     CellBorderHost* FUN_004e2790();
     void FUN_004e3550(void* pUnknown);
     void SetModified(bool bModified);                         // 0x004e1cf0: flag 0x8

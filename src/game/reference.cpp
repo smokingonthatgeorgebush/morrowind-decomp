@@ -11,6 +11,11 @@
 #include <game/world_controller.h>
 #include <ni/NiNode.h>
 #include <ni/NiPoint3.h>
+#include <stdlib.h>
+#include <string.h>
+#include <game/data_handler.h>
+#include <game/actor.h>
+#include <game/script.h>
 
 Reference::Reference() {
     memset(&m_pBaseObject, 0, 0x1C);   // base object, orientation, position
@@ -384,4 +389,112 @@ AnimationStateAttachment::AnimationStateAttachment(AnimationData* pData) {
 void Reference::RemoveAnimationStateAttachment() {
     Attachment* p = GetAttachment(ATTACHMENT_ANIMATION_STATE);
     if (p) RemoveAttachment(p);
+}
+
+AnimationStateAttachment* Reference::AddAnimationStateAttachment() {
+    AnimationStateAttachment* p = new AnimationStateAttachment;
+    AppendAttachment((Attachment*)p);
+    return p;
+}
+
+Attachment* Reference::SetAttachedBodyPartManager(BodyPartManager* pManager) {
+    Attachment* p = GetAttachment(ATTACHMENT_BODY_PART_MANAGER);
+    if (p) {
+        BodyPartManager* pOld = (BodyPartManager*)p->m_pData;
+        if (pOld) delete pOld;
+        p->m_pData = pManager;
+        return p;
+    }
+    p = new BodyPartManagerAttachment(pManager);
+    AppendAttachment(p);
+    return p;
+}
+
+Attachment* Reference::SetAttachedLockData(LockData* pLock) {
+    Attachment* p = GetAttachment(ATTACHMENT_LOCK);
+    if (p) {
+        delete (LockData*)p->m_pData;
+        p->m_pData = pLock;
+        return p;
+    }
+    p = new LockAttachment(pLock);
+    AppendAttachment(p);
+    return p;
+}
+
+Attachment* Reference::SetLeveledBaseReference(Reference* pReference) {
+    Attachment* p = GetAttachment(ATTACHMENT_LEVELED_BASE);
+    if (p) {
+        p->m_pData = pReference;
+        return p;
+    }
+    p = new LeveledBaseAttachment(pReference);
+    AppendAttachment(p);
+    return p;
+}
+
+void Reference::ClearAttachedItemData() {
+    Attachment* p = GetAttachment(ATTACHMENT_VARIABLES);
+    if (p) p->m_pData = 0;
+}
+
+// Exterior cells are 8192 units square.
+// NOT MATCHING YET (0x004e7d70): the original loads x then y onto the FPU stack
+// before fetching the data handler. Tried: a marker local and inline helpers
+// taking floats, float references or the point.
+bool ResolveTravelDestination(TravelDestination* pDestination) {
+    if (pDestination && pDestination->m_pMarker) {
+        if (pDestination->m_pcCellName) {
+            pDestination->m_pCell = g_pDataHandler->m_pNonDynamicData->GetCellByName(pDestination->m_pcCellName);
+            free(pDestination->m_pcCellName);
+            pDestination->m_pcCellName = 0;
+        } else {
+            pDestination->m_pCell = g_pDataHandler->m_pNonDynamicData->GetCellByGrid(
+                (int)pDestination->m_pMarker->m_kPosition.x >> 13, (int)pDestination->m_pMarker->m_kPosition.y >> 13);
+        }
+        if (pDestination->m_pCell) {
+            pDestination->m_pCell->FUN_004dc030(pDestination->m_pMarker);
+            return true;
+        }
+    }
+    return false;
+}
+
+LockData* Reference::GetOrAddLockData() {
+    Attachment* p = GetAttachment(ATTACHMENT_LOCK);
+    if (m_pBaseObject->m_kObjectType.Get() == 'CVEL' || m_pBaseObject->m_kObjectType.Get() == 'AERC' ||
+        m_pBaseObject->m_kObjectType.Get() == '_CPN') {
+        return 0;
+    }
+    if (!p) {
+        p = SetAttachedLockData(new LockData);
+        LockData* pLock = (LockData*)p->m_pData;
+        memset(pLock, 0, sizeof(LockData));
+    }
+    return (LockData*)p->m_pData;
+}
+
+bool Reference::CanRespawn() {
+    if (!GetLeveledBaseReference()) return m_pBaseObject->IsRespawn();
+    return false;
+}
+
+void Reference::RunItemScript() {
+    Attachment* pItem = GetAttachment(ATTACHMENT_VARIABLES);
+    if (!GetDeleted()) {
+        switch (m_pBaseObject->m_kObjectType.Get()) {
+        case 'AERC':
+        case '_CPN': {
+            Attachment* pActorData = GetAttachment(ATTACHMENT_ACTOR_DATA);
+            if (!pActorData || !pActorData->m_pData) break;
+        }
+        case 'TNOC':
+            ((Actor*)m_pBaseObject)->m_kInventory.FUN_0049a4c0(this);
+            break;
+        }
+        if (pItem) {
+            ItemData* pData = (ItemData*)pItem->m_pData;
+            if (pData && pData->m_pScript) ((Script*)pData->m_pScript)->Execute(this, pData->m_pVariables, 0, 0);
+        }
+    }
 }
