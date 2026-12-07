@@ -380,6 +380,51 @@ class StatusTableTests(unittest.TestCase):
         self.assertEqual(source_kind("src/ni/ni_point3.cpp"), "netimmerse")
 
 
+class VerifiedRunLabelTests(unittest.TestCase):
+    """A verified run may only be called "main" if its commit is on origin/main."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        base = Path(self.tmp.name)
+        self.repo = base / "work"
+        subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(base / "origin.git")], check=True)
+        subprocess.run(["git", "init", "-q", "-b", "main", str(self.repo)], check=True)
+        self.git("remote", "add", "origin", str(base / "origin.git"))
+        self.first = self.commit("first")
+        self.git("push", "-q", "origin", "main")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def git(self, *args: str) -> str:
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com",
+                               "-c", "commit.gpgsign=false", *args],
+                              cwd=self.repo, check=True, capture_output=True, text=True).stdout.strip()
+
+    def commit(self, message: str) -> str:
+        self.git("commit", "-q", "--allow-empty", "-m", message)
+        return self.git("rev-parse", "HEAD")
+
+    def label(self, commit: str) -> str:
+        from publish_results import source_label
+        return source_label(commit, self.repo)
+
+    def test_commits_on_origin_main(self):
+        self.assertEqual(self.label(self.first), "main")
+
+    def test_branch_commit_uses_branch_name(self):
+        self.git("checkout", "-q", "-b", "feature")
+        self.assertEqual(self.label(self.commit("work")), "feature")
+
+    def test_unpushed_main_commit_is_not_main(self):
+        self.assertEqual(self.label(self.commit("local only")), "unpushed-main")
+
+    def test_unreachable_origin_is_not_main(self):
+        self.git("remote", "set-url", "origin", str(self.repo / "missing"))
+        self.git("checkout", "-q", "--detach")
+        self.assertEqual(self.label(self.first), "detached")
+
+
 @unittest.skipUnless(CLANG and os.environ.get("MW_IMAGE"), "set MW_IMAGE to run against Morrowind.exe")
 class RealImageTests(unittest.TestCase):
     def test_image_is_accepted_and_indexed(self):

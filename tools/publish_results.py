@@ -7,11 +7,14 @@ results to the `verified` git branch, where anyone can re-check them.
   python3 tools/publish_results.py --no-push      # dry run: build, but keep results local
   python3 tools/publish_results.py --force        # push even if the build failed
 
-The verified branch only ever contains the results of the latest run; every
+The verified branch only ever contains the results of the latest run of a
+commit on origin/main. A run of any other commit is labelled with its branch
+name, is published as a tag only, and leaves the verified branch (which the
+progress page reads) alone. Every
 run is also kept permanently as a tag `verified-YYYY-MM-DDTHHMMSS`, so the full
 audit trail survives branch updates. Each run records
 
-  * the exact main-branch commit that was built,
+  * the exact commit that was built and the branch it belongs to,
   * the image fingerprint (version + code/data hashes),
   * the full build log (every function and its status),
   * the generated progress.json / results.json.
@@ -55,6 +58,25 @@ def git_is_clean() -> bool:
               capture_output=True).stdout.strip() == ""
 
 
+def source_label(commit: str, cwd: Path = ROOT) -> str:
+    """"main" only if commit is an ancestor of origin/main, else the branch name.
+
+    origin/main is refreshed first. A failed fetch counts as "not on main".
+    """
+    def git(*args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+
+    fetched = git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main")
+    if fetched.returncode == 0 and git("merge-base", "--is-ancestor", commit,
+                                       "refs/remotes/origin/main").returncode == 0:
+        return "main"
+    branch = git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
+    # A local "main" with unpushed commits must not be reported as main.
+    if branch == "main":
+        return "unpushed-main"
+    return "detached" if branch in ("", "HEAD") else branch
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--image", help="path to your Morrowind.exe (or set MW_IMAGE)")
@@ -76,7 +98,7 @@ def main() -> None:
 
     if not git_is_clean():
         raise SystemExit("error: working tree is dirty - commit or stash first")
-    main_commit = sh(["git", "rev-parse", "HEAD"], capture_output=True, check=True).stdout.strip()
+    commit = sh(["git", "rev-parse", "HEAD"], capture_output=True, check=True).stdout.strip()
 
     # 1. Full build, results and log.
     cmd = [sys.executable, "tools/build_and_match.py", "--image", str(image),
@@ -112,9 +134,15 @@ def main() -> None:
         return
 
     results = json.loads((ROOT / "build/results.json").read_text())
+    source = source_label(commit)
+    on_main = source == "main"
+    # The progress page prints "main @ <main_commit>", so those keys are only
+    # written for commits that really are on main.
+    prefix = "main_" if on_main else ""
     manifest = {
-        "main_commit": main_commit,
-        "main_commit_url": f"https://github.com/smokingonthatgeorgebush/morrowind-decomp/tree/{main_commit}",
+        f"{prefix}commit": commit,
+        f"{prefix}commit_url": f"https://github.com/smokingonthatgeorgebush/morrowind-decomp/tree/{commit}",
+        "source": source,
         "generated": results["generated"],
         "image": results["image"],
         "fingerprint": fp,
@@ -134,13 +162,18 @@ def main() -> None:
         (target / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
         subprocess.run(["git", "add", "-A"], cwd=wt, check=True)
         msg = (f"verified {results['generated']}: {manifest['functions']}"
-               f" ({manifest['matched_bytes']} bytes) - main @ {main_commit[:12]}")
+               f" ({manifest['matched_bytes']} bytes) - {source} @ {commit[:12]}")
         subprocess.run(["git", "commit", "-q", "-m", msg], cwd=wt, check=True)
-        subprocess.run(["git", "branch", "-f", args.branch, "HEAD"], cwd=wt, check=True)
         tag = "verified-" + results["generated"][:19].replace(":", "")  # unique per run
         subprocess.run(["git", "tag", "-f", tag, "HEAD"], cwd=wt, check=True)
-        subprocess.run(["git", "push", "-f", "-q", "origin", args.branch, tag], cwd=wt, check=True)
-        print(f"pushed branch '{args.branch}' and tag {tag}: {msg}")
+        refs = [tag]
+        if on_main:
+            subprocess.run(["git", "branch", "-f", args.branch, "HEAD"], cwd=wt, check=True)
+            refs.insert(0, args.branch)
+        subprocess.run(["git", "push", "-f", "-q", "origin", *refs], cwd=wt, check=True)
+        print(f"pushed {', '.join(refs)}: {msg}")
+        if not on_main:
+            print(f"{commit[:12]} is not on origin/main, so branch '{args.branch}' was not updated")
     finally:
         sh(["git", "worktree", "remove", "--force", str(wt)])
 
