@@ -114191,6 +114191,16 @@
           "name": "?GetMultisampleType@Game@@QAEHXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/item_data.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004e7970",
+          "name": "?IsItemDataStackable@@YA_NPAVItemData@@PAVBaseObject@@_N@Z"
+        }
+      ]
     }
   ]
 }

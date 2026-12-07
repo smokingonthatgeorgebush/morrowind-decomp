@@ -125,7 +125,7 @@ int Inventory::CountItemDataByCondition(int iCondition) {
         if (pArray) {
             for (unsigned int i = 0; i < pArray->m_uiSize; i++) {
                 ItemData* pItemData = pArray->m_pData[i];
-                if (pItemData && *(int*)&pItemData->m_fCondition == iCondition) iCount++;
+                if (pItemData && pItemData->m_iSoul == iCondition) iCount++;
             }
         }
     }
@@ -159,7 +159,7 @@ ItemStack* Inventory::FindStackByCondition(int iCondition) {
             if (pArray) {
                 for (unsigned int i = 0; i < pArray->m_uiSize; i++) {
                     ItemData* pItemData = pArray->m_pData[i];
-                    if (pItemData && *(int*)&pItemData->m_fCondition == iCondition) return pStack;
+                    if (pItemData && pItemData->m_iSoul == iCondition) return pStack;
                 }
             }
         }
@@ -175,7 +175,7 @@ void Inventory::RemoveItemByCondition(MobileActor* pMobile, int iCondition) {
             if (pArray) {
                 for (unsigned int i = 0; i < pArray->m_uiSize; i++) {
                     ItemData* pItemData = pArray->m_pData[i];
-                    if (pItemData && *(int*)&pItemData->m_fCondition == iCondition) {
+                    if (pItemData && pItemData->m_iSoul == iCondition) {
                         RemoveItemData(pMobile, pStack->m_pObject, pItemData);
                         return;
                     }
