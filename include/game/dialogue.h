@@ -9,6 +9,11 @@
 class DialogueInfo;
 class Object;
 class MobileObject;
+class Actor;
+class Cell;
+class Class;
+class Faction;
+class Race;
 class Reference;
 
 // MWSE's DialogueType.
@@ -26,6 +31,7 @@ class Dialogue : public BaseObject {
 public:
     // Its name, or "" if it has none.
     const char* GetTopicName();        // 0x004b3120
+    virtual ~Dialogue();                                // 0x004b22d0
     // The rest are working names.
     explicit Dialogue(unsigned char ucType);            // 0x004b2230
     void LoadInfoIDs();                                 // 0x004b2660
@@ -59,6 +65,7 @@ void StripHyperlinkMarks(char* pcText);           // 0x004b2c30: removes '@' and
 // Wraps characters iStart to iEnd of g_pcHyperlinkText in '@' and '#'.
 void __stdcall MarkHyperlink(int iStart, int iEnd);   // 0x004b20e0
 // Fills pTopics with the player's topics that have a response from pActor.
+void FreeAllLoadLinks();                          // 0x004b2690: of the modified topics
 int CollectTopics(MobileObject* pActor, IteratedList* pTopics);   // 0x004b2f00
 extern char* g_pcHyperlinkText;                   // 0x007ca5ac
 
@@ -69,22 +76,74 @@ struct DialogueLoadLinkNode {
     char* m_pcNext;                    // +0x08
 };
 
+// What a response's condition tests (MWSE's DialogueInfoFilterType).
+enum {
+    DIALOGUE_CONDITION_ACTOR = 0,
+    DIALOGUE_CONDITION_RACE = 1,
+    DIALOGUE_CONDITION_CLASS = 2,
+    DIALOGUE_CONDITION_NPC_FACTION = 3,
+    DIALOGUE_CONDITION_CELL = 4,
+    DIALOGUE_CONDITION_PC_FACTION = 5,
+    DIALOGUE_CONDITION_SOUND_PATH = 6,
+    DIALOGUE_CONDITION_CONDITIONAL = 7   // to 12
+};
+
+struct DialogueConditional {
+    int m_aiData[4];
+};
+
+struct DialogueCondition {
+    DialogueCondition(int iType, void* pValue) {
+        m_iType = iType;
+        m_pNext = 0;
+        m_pValue = pValue;
+    }
+
+    // A conditional is copied; the node owns the copy.
+    DialogueCondition(int iType, const DialogueConditional* pConditional) {
+        m_iType = iType;
+        m_pNext = 0;
+        m_pValue = new DialogueConditional;
+        *(DialogueConditional*)m_pValue = *pConditional;
+    }
+
+    int m_iType;                       // +0x00: DIALOGUE_CONDITION_*
+    DialogueCondition* m_pNext;        // +0x04
+    void* m_pValue;                    // +0x08
+};
+
 class DialogueInfo : public BaseObject {
 public:
+    virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004af3f0
     bool LoadId();                     // 0x004b1a10
+    // Records the first actor to give this response. Working name.
+    void SetFirstHeardFrom(Actor* pActor);   // 0x004b2170
     void UnloadId();                   // 0x004af3a0
+    // Condition list accessors: working names.
+    DialogueCondition* FindCondition(int iType);               // 0x004aea00
+    void RemoveCondition(DialogueCondition* pCondition);       // 0x004aeb60
+    void AppendCondition(DialogueCondition* pCondition);       // inlined only
+    DialogueCondition* SetActorCondition(Actor* pActor);                      // 0x004aef60
+    DialogueCondition* SetRaceCondition(Race* pRace);                        // 0x004aefd0
+    DialogueCondition* SetClassCondition(Class* pClass);                      // 0x004af040
+    DialogueCondition* SetNPCFactionCondition(Faction* pFaction);               // 0x004af0b0
+    DialogueCondition* SetCellCondition(Cell* pCell);                        // 0x004af120
+    DialogueCondition* SetPCFactionCondition(Faction* pFaction);                // 0x004af190
+    DialogueCondition* SetSoundPathCondition(char* pcPath);                  // 0x004af200
+    char* GetSoundPathCondition();                             // 0x004af270
+    DialogueCondition* SetConditional(const DialogueConditional* pConditional, int iIndex);   // 0x004af290
     bool Filter(Object* pActor, Reference* pReference, bool bUnknown, Dialogue* pDialogue);   // 0x004b0190
 
     DialogueLoadLinkNode* m_pLoadLinkNode;   // +0x10
-    int m_iType;                       // +0x14
+    unsigned char m_ucType;            // +0x14: DIALOGUE_*
     int m_iDispositionOrJournalIndex;  // +0x18
     signed char m_cNPCRank;            // +0x1C
     signed char m_cNPCSex;             // +0x1D
     signed char m_cPCRank;             // +0x1E
     char m_pad1F;
-    void* m_pConditions;               // +0x20
+    DialogueCondition* m_pConditions;  // +0x20
     long m_lFileOffset;                // +0x24
-    void* m_pFirstHeardFrom;           // +0x28: Actor
+    Actor* m_pFirstHeardFrom;          // +0x28
 };
 MW_ASSERT_OFFSET(DialogueInfo, m_pLoadLinkNode, 0x10);
 MW_ASSERT_OFFSET(DialogueInfo, m_pFirstHeardFrom, 0x28);

@@ -987,6 +987,10 @@
           "name": "??0Dialogue@@QAE@E@Z"
         },
         {
+          "address": "0x004b22d0",
+          "name": "??1Dialogue@@UAE@XZ"
+        },
+        {
           "address": "0x004b2660",
           "name": "?LoadInfoIDs@Dialogue@@QAEXXZ"
         },
@@ -1025,8 +1029,60 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004aea00",
+          "name": "?FindCondition@DialogueInfo@@QAEPAUDialogueCondition@@H@Z"
+        },
+        {
+          "address": "0x004aef60",
+          "name": "?SetActorCondition@DialogueInfo@@QAEPAUDialogueCondition@@PAVActor@@@Z"
+        },
+        {
+          "address": "0x004aefd0",
+          "name": "?SetRaceCondition@DialogueInfo@@QAEPAUDialogueCondition@@PAVRace@@@Z"
+        },
+        {
+          "address": "0x004af040",
+          "name": "?SetClassCondition@DialogueInfo@@QAEPAUDialogueCondition@@PAVClass@@@Z"
+        },
+        {
+          "address": "0x004af0b0",
+          "name": "?SetNPCFactionCondition@DialogueInfo@@QAEPAUDialogueCondition@@PAVFaction@@@Z"
+        },
+        {
+          "address": "0x004af120",
+          "name": "?SetCellCondition@DialogueInfo@@QAEPAUDialogueCondition@@PAVCell@@@Z"
+        },
+        {
+          "address": "0x004af190",
+          "name": "?SetPCFactionCondition@DialogueInfo@@QAEPAUDialogueCondition@@PAVFaction@@@Z"
+        },
+        {
+          "address": "0x004af200",
+          "name": "?SetSoundPathCondition@DialogueInfo@@QAEPAUDialogueCondition@@PAD@Z"
+        },
+        {
+          "address": "0x004af270",
+          "name": "?GetSoundPathCondition@DialogueInfo@@QAEPADXZ"
+        },
+        {
+          "address": "0x004af290",
+          "name": "?SetConditional@DialogueInfo@@QAEPAUDialogueCondition@@PBUDialogueConditional@@H@Z"
+        },
+        {
           "address": "0x004af3a0",
           "name": "?UnloadId@DialogueInfo@@QAEXXZ"
+        },
+        {
+          "address": "0x004af3f0",
+          "name": "?SaveRecordSpecific@DialogueInfo@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004b2170",
+          "name": "?SetFirstHeardFrom@DialogueInfo@@QAEXPAVActor@@@Z"
+        },
+        {
+          "address": "0x004b2690",
+          "name": "?FreeAllLoadLinks@@YAXXZ"
         }
       ]
     },

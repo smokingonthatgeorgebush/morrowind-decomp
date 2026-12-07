@@ -221,6 +221,14 @@ passes `kParser.m_iError`. Faithful, not beautiful.
 * Case blocks come out in source order, which is not the file's chunk order.
 * A struct with a constructor cannot be an unnamed local type (C2639).
 
+## Find-or-append list setters
+
+* When eax holds the node at every exit, the setter returns it:
+  `p = Find(t); if (p) { p->m_pValue = v; return p; } p = new Node(t, v);
+  Append(p); return p;`. A `void` version is 2 bytes longer.
+* An allocation made after the node's fields are stored belongs inside a second
+  constructor, not in the `new` expression's arguments.
+
 ## Vtable shape and dead stores
 
 * A table can end before the base class header does: `BaseObject`'s has nine

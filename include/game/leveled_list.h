@@ -29,6 +29,7 @@ public:
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004cf310
     virtual void Copy(BaseObject* pFrom, int iUnused);              // 0x24 (override): 0x004cf5c0
     virtual void ResolveInternalIDs(NonDynamicData* pData);          // 0xE0 (override): 0x004cf770
+    BaseObject* Resolve();             // 0x004cf870: a creature for the player's level
     bool RemoveEntry(BaseObject* pCreature, unsigned short usLevel);   // 0x004cfc40
     bool InsertEntry(BaseObject* pCreature, unsigned short usLevel);   // 0x004cfcc0
 
