@@ -503,7 +503,7 @@ bool TES3File::HasAlteredMasters() {
 
 // The original narrows to a byte before shifting; the local keeps the full
 // dword load and lets VC6 use al for the shift and mask.
-unsigned char TES3File::GetFlag01() {
+bool TES3File::GetFlag01() {
     unsigned int uiFlags = m_uiFlags;
     return ((unsigned char)uiFlags & 1) ? true : false;
 }

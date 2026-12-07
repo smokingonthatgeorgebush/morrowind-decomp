@@ -94,7 +94,7 @@ public:
     bool HasMaster(const char* pcName);               // 0x004b5dd0
     void ClearMasters();                              // 0x004b5ea0: working name
     void AddMaster(const char* pcName);               // 0x004b5f50: working name
-    unsigned char GetFlag01();  // 0x004b6190: m_uiFlags bit 0
+    bool GetFlag01();           // 0x004b6190: m_uiFlags bit 0
     unsigned char GetFlag08();  // 0x004b62b0: m_uiFlags bit 3
     unsigned char GetFlag10();  // 0x004b61d0: m_uiFlags bit 4
     unsigned char GetFlag20();  // 0x004b6200: m_uiFlags bit 5

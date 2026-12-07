@@ -296,3 +296,16 @@ Two shapes resist reproduction so far and are skipped by the generator:
 `and al,imm` masks (`mov eax,[ecx+off]; and al,1`) and `and [mem],0`
 zero-stores — no C++ spelling tried produces those encodings.
 
+
+## Where the null test sits around a free
+
+`if (p) { free(p); p = 0; }` jumps past the store; `if (p) free(p); p = 0;`
+jumps to it. The two differ only in the `je` target (2 bytes in a loop over
+two slots), and one function can use both forms.
+
+## A loop in an inline helper or in the method
+
+An inline helper that takes `pFrom`'s array as an extra argument can swap
+the registers of `this` and `pFrom` across the whole function. If a diff is
+only that swap, write that loop directly in the method (Armor::Copy,
+0x004a0bf0).

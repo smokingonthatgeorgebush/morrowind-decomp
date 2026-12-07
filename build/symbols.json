@@ -2156,6 +2156,9 @@
     "?ResolveIDs@SpellList@@QAEXPAVNonDynamicData@@H@Z": "0x004ac980",
     "?FUN_004ab3f0@Enchantment@@QAEXXZ": "0x004ab3f0",
     "?FUN_004f2480@Object@@QAE_NXZ": "0x004f2480",
-    "?FUN_004f02c0@SceneObject@@QAEXXZ": "0x004f02c0"
+    "?FUN_004f02c0@SceneObject@@QAEXXZ": "0x004f02c0",
+    "?CanEnchant@Enchantment@@QAE_NPAVObject@@@Z": "0x004ab360",
+    "?Set@ObjectTypeTag@@QAEXH@Z": "0x004ee8c0",
+    "?SetFlag400@BaseObject@@QAEX_N@Z": "0x004eed10"
   }
 }
