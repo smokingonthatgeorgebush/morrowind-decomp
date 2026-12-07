@@ -112036,12 +112036,20 @@
           "name": "??0IteratedList@@QAE@XZ"
         },
         {
+          "address": "0x0047e6a0",
+          "name": "?RemoveData@IteratedList@@QAEXPAX@Z"
+        },
+        {
           "address": "0x0047e6f0",
           "name": "?RemoveAll@IteratedList@@QAEXXZ"
         },
         {
           "address": "0x0047e720",
           "name": "?GetNext@IteratedList@@QAEPAUNode@1@XZ"
+        },
+        {
+          "address": "0x0047e740",
+          "name": "?GetAt@IteratedList@@QAEPAUNode@1@I@Z"
         }
       ]
     },
@@ -114007,6 +114015,68 @@
         {
           "address": "0x004d4280",
           "name": "?FindNode@StlList@@QAEPAUNode@1@PAX@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/iterated_list_nodes.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0047e180",
+          "name": "??0StandaloneNode@@QAE@PAX@Z"
+        },
+        {
+          "address": "0x0047e1a0",
+          "name": "??1StandaloneNode@@QAE@XZ"
+        },
+        {
+          "address": "0x0047e200",
+          "name": "??_GIteratedList@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x0047e280",
+          "name": "??1IteratedList@@UAE@XZ"
+        },
+        {
+          "address": "0x0047e2f0",
+          "name": "?Clear@IteratedList@@QAEXXZ"
+        },
+        {
+          "address": "0x0047e3c0",
+          "name": "?AddList@IteratedList@@QAEXPAV1@@Z"
+        },
+        {
+          "address": "0x0047e460",
+          "name": "?AddUnique@IteratedList@@QAEXPAX@Z"
+        },
+        {
+          "address": "0x0047e5d0",
+          "name": "?InsertAtPadded@IteratedList@@QAEXPAXI@Z"
+        },
+        {
+          "address": "0x0047e610",
+          "name": "?RemoveNode@IteratedList@@QAEXPAUNode@1@@Z"
+        },
+        {
+          "address": "0x0047e780",
+          "name": "?FindData@IteratedList@@QAEPAUNode@1@PAX@Z"
+        },
+        {
+          "address": "0x0047e7d0",
+          "name": "?Contains@IteratedList@@QAE_NPAX@Z"
+        },
+        {
+          "address": "0x0047e820",
+          "name": "?IndexOf@IteratedList@@QAEHPAX@Z"
+        },
+        {
+          "address": "0x0047e860",
+          "name": "?SwapData@IteratedList@@QAEXPAX0@Z"
+        },
+        {
+          "address": "0x0047e8f0",
+          "name": "?SwapNodes@IteratedList@@QAEXPAUNode@1@0@Z"
         }
       ]
     }

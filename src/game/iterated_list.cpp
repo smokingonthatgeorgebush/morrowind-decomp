@@ -2,9 +2,52 @@
 #include <game/iterated_list.h>
 
 namespace {
+// A node as the list builds it.
+struct ListNode : public IteratedList::Node {
+    ListNode(void* pData) {
+        m_pPrev = 0;
+        m_pNext = 0;
+        m_pData = pData;
+    }
+};
+
 inline IteratedList::Node* GetFirstInline(IteratedList* pList) {
     pList->m_pCursor = pList->m_pHead;
     return pList->m_pHead;
+}
+
+inline IteratedList::Node* GetNextInline(IteratedList* pList) {
+    if (pList->m_pCursor) pList->m_pCursor = pList->m_pCursor->m_pNext;
+    else pList->m_pCursor = pList->m_pHead;
+    return pList->m_pCursor;
+}
+
+// Searches without moving the cursor.
+inline IteratedList::Node* Find(IteratedList* pList, void* pData) {
+    IteratedList::Node* pOldCursor = pList->m_pCursor;
+    for (IteratedList::Node* p = GetFirstInline(pList); p; p = GetNextInline(pList)) {
+        if (pData == p->m_pData) {
+            pList->m_pCursor = pOldCursor;
+            return p;
+        }
+    }
+    pList->m_pCursor = pOldCursor;
+    return 0;
+}
+
+inline void LinkTail(IteratedList* pList, IteratedList::Node* pNode) {
+    if (pList->m_pHead) {
+        IteratedList::Node* pTail = pList->m_pTail;
+        pList->m_pTail = pNode;
+        pTail->m_pNext = pNode;
+        pNode->m_pPrev = pTail;
+        pNode->m_pNext = 0;
+    } else {
+        pList->m_pHead = pNode;
+        pList->m_pTail = pNode;
+        pNode->m_pPrev = 0;
+        pNode->m_pNext = 0;
+    }
 }
 }
 
@@ -18,38 +61,13 @@ IteratedList::IteratedList() {
 // NOT MATCHING YET (0x0047e360): 79 vs 81 bytes; the original keeps a
 // second zero register for the new node's previous pointer.
 void IteratedList::AddTail(void* pData) {
-    Node* pNode = new Node;
-    if (pNode) {
-        pNode->m_pPrev = 0;
-        pNode->m_pNext = 0;
-        pNode->m_pData = pData;
-    }
-    if (m_pHead) {
-        Node* pTail = m_pTail;
-        m_pTail = pNode;
-        pTail->m_pNext = pNode;
-        pNode->m_pPrev = pTail;
-        pNode->m_pNext = 0;
-    } else {
-        m_pHead = pNode;
-        m_pTail = pNode;
-        pNode->m_pPrev = 0;
-        pNode->m_pNext = 0;
-    }
+    LinkTail(this, new ListNode(pData));
     m_uiCount++;
 }
 
-// NOT MATCHING YET (0x0047e6a0): the whole search matches except the
-// found/not-found cursor restore layout.
 void IteratedList::RemoveData(void* pData) {
-    Node* pOldCursor = m_pCursor;
-    Node* p = GetFirst();
-    while (p) {
-        if (pData == p->m_pData) break;
-        p = GetNext();
-    }
-    m_pCursor = pOldCursor;
-    if (pData) RemoveNode(p);
+    Node* pNode = Find(this, pData);
+    if (pData) RemoveNode(pNode);
 }
 
 void IteratedList::RemoveAll() {
@@ -60,16 +78,14 @@ void IteratedList::RemoveAll() {
 }
 
 IteratedList::Node* IteratedList::GetNext() {
-    if (m_pCursor) m_pCursor = m_pCursor->m_pNext;
-    else m_pCursor = m_pHead;
-    return m_pCursor;
+    return GetNextInline(this);
 }
 
-// NOT MATCHING YET (0x0047e740): 42 vs 52 bytes; the original's index
-// loop keeps a decremented copy of the index in eax.
 IteratedList::Node* IteratedList::GetAt(unsigned int uiIndex) {
-    if (uiIndex >= m_uiCount) return 0;
-    m_pCursor = m_pHead;
-    for (unsigned int i = 0; i < uiIndex; i++) m_pCursor = m_pCursor->m_pNext;
-    return m_pCursor;
+    if (uiIndex < m_uiCount && m_uiCount) {
+        m_pCursor = m_pHead;
+        while (uiIndex--) m_pCursor = m_pCursor->m_pNext;
+        return m_pCursor;
+    }
+    return 0;
 }

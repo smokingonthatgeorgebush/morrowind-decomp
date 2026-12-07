@@ -21,13 +21,13 @@ NiPoint3* PhysicalObject::GetBoundingBoxMax(NiPoint3* pResult) {
 
 bool PhysicalObject::GetStolenFlag(BaseObject* pOwner) {
     IteratedList* pList = GetStolenList();
-    if (pList && pList->FUN_0047e780(pOwner)) return true;
+    if (pList && pList->FindData(pOwner)) return true;
     return false;
 }
 
 void PhysicalObject::AddStolenFlag(BaseObject* pOwner) {
     IteratedList* pList = GetStolenList();
-    if (pList && !IsGold(this)) pList->FUN_0047e460(pOwner);
+    if (pList && !IsGold(this)) pList->AddUnique(pOwner);
 }
 
 void PhysicalObject::RemoveStolenFlag(BaseObject* pOwner) {
