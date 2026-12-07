@@ -21,6 +21,9 @@ const int GMST_sDefaultCellname = 952;
 
 class GameSetting : public BaseObject {
 public:
+    GameSetting(long lIndex);          // 0x004b6d80
+    virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004b6ec0
+    virtual bool LoadObjectSpecific(TES3File* pFile);   // 0x04 (override): 0x004b6fa0
     virtual ~GameSetting();            // 0x004b6e80
 
     union {
@@ -31,5 +34,17 @@ public:
     long m_lIndex;                     // +0x14: into g_akGameSettingInfo
 };
 MW_ASSERT_SIZE(GameSetting, 0x18);
+
+const int GAME_SETTING_COUNT = 1521;
+
+// Every setting, in table order (NonDynamicData::m_ppGameSettings). Working
+// names.
+struct GameSettingTable {
+    GameSettingTable();                // 0x004b7050
+    ~GameSettingTable();               // 0x004b70c0
+    void ScaleSettings();              // 0x004b70e0
+
+    GameSetting* m_apSettings[GAME_SETTING_COUNT];
+};
 
 #endif // GAME_GAME_SETTING_H

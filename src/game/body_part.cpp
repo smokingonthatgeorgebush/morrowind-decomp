@@ -4,6 +4,7 @@
 #include <string.h>
 #include <game/body_part.h>
 #include <game/util.h>
+#include <game/debug.h>
 #include <ni/NiNode.h>
 
 BodyPart::BodyPart() {
@@ -33,4 +34,55 @@ void BodyPart::Copy(BaseObject* pFrom, int iUnused) {
         SetModelPath(pFrom->GetModelPath());
         *(int*)&m_cPart = *(int*)&((BodyPart*)pFrom)->m_cPart;
     }
+}
+
+// An older, longer BYDT keeps each field in its own dword.
+bool BodyPart::LoadObjectSpecific(TES3File* pFile) {
+    if (pFile->GetFirstSubrecord() != 'YDOB') return false;
+    m_uiObjectFlags = pFile->m_kCurrentFormHeader.m_uiFlags;
+    char acBuffer[32];
+    int iTag = pFile->GetNextSubrecord();
+    while (iTag) {
+        switch (iTag) {
+        case 'EMAN':
+            pFile->ReadChunkData(acBuffer, 32);
+            PhysicalObject::SetID(acBuffer);
+            break;
+        case 'ELED':
+            SetDeleted(true);
+            break;
+        case 'LDOM':
+            pFile->ReadChunkData(acBuffer, 32);
+            SetModelPath(acBuffer);
+            break;
+        case 'TDYB':
+            switch (pFile->m_kCurrentChunkHeader.m_uiSize) {
+            default:
+                ReportWarning("Unrecognized OBJ_BODY data struct in file '%s'!\r\n", pFile->m_szFileName);
+                break;
+            case 16: {
+                int aiData[4];
+                pFile->ReadChunkData(aiData, 16);
+                m_cPart = aiData[0];
+                m_bVampiric = *(bool*)&aiData[1];
+                m_ucFlags = aiData[2];
+                m_cPartType = aiData[3];
+                break;
+            }
+            case 4:
+                pFile->ReadChunkData(&m_cPart, 4);
+                break;
+            }
+            // Any other value counts as set.
+            if (*(signed char*)&m_bVampiric >= 2) *(signed char*)&m_bVampiric = 1;
+            break;
+        case 'MANF':
+            pFile->ReadChunkData(acBuffer, 32);
+            TES3_SetStringSlot(&m_pcRaceName, acBuffer);
+            break;
+        }
+        if (!pFile->HasNextSubrecord()) break;
+        iTag = pFile->GetNextSubrecord();
+    }
+    return true;
 }

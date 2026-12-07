@@ -7,6 +7,9 @@
 #include <game/sound.h>
 #include <game/tes3_file.h>
 #include <game/world_controller.h>
+#include <string.h>
+#include <game/debug.h>
+#include <game/util.h>
 
 Sound::Sound() {
     memset(m_szID, 0, sizeof(m_szID));
@@ -95,4 +98,64 @@ void Sound::SetVolumeRaw(unsigned char ucVolume) {
         float fVolume = (float)m_ucVolume * ucVolume * 0.004f;
         g_pWorldController->m_pAudioController->SetSoundBufferVolume(m_pSoundBuffer, FloatToInt(fVolume));
     }
+}
+
+void Sound::Copy(Sound* pFrom) {
+    if (pFrom) {
+        strcpy(m_szID, pFrom->m_szID);
+        strcpy(m_szFilename, pFrom->m_szFilename);
+        memcpy(&m_ucVolume, &pFrom->m_ucVolume, 3);
+        m_pSoundBuffer = 0;
+    }
+}
+
+// The older DATA subrecord.
+struct SoundDataFraction {
+    float m_fVolume;
+    unsigned char m_ucMinDistance;
+    unsigned char m_ucMaxDistance;
+};
+
+// DATA is the volume and the distances; older files give the volume as a
+// fraction, with or without the distances.
+bool Sound::LoadObjectSpecific(TES3File* pFile) {
+    if (pFile->GetFirstSubrecord() != 'NUOS') return false;
+    m_uiObjectFlags = pFile->m_kCurrentFormHeader.m_uiFlags;
+    SoundDataFraction kData;
+    SoundDataFraction kVolumeOnly;
+    int iTag = pFile->GetNextSubrecord();
+    while (iTag) {
+        switch (iTag) {
+        case 'ELED':
+            SetDeleted(true);
+            break;
+        case 'ATAD':
+            memset(&m_ucVolume, 0, 3);
+            if (pFile->m_kCurrentChunkHeader.m_uiSize == 3) {
+                pFile->ReadChunkData(&m_ucVolume, pFile->m_kCurrentChunkHeader.m_uiSize);
+            } else if (pFile->m_kCurrentChunkHeader.m_uiSize == 8) {
+                pFile->ReadChunkData(&kData, pFile->m_kCurrentChunkHeader.m_uiSize);
+                m_ucMinDistance = kData.m_ucMinDistance;
+                m_ucMaxDistance = kData.m_ucMaxDistance;
+                m_ucVolume = ClampInt((int)(kData.m_fVolume * 255.0f), 0, 255);
+            } else if (pFile->m_kCurrentChunkHeader.m_uiSize == 4) {
+                pFile->ReadChunkData(&kVolumeOnly.m_fVolume, pFile->m_kCurrentChunkHeader.m_uiSize);
+                m_ucMinDistance = 0;
+                m_ucMaxDistance = 0;
+                m_ucVolume = ClampInt((int)(kVolumeOnly.m_fVolume * 255.0f), 0, 255);
+            } else {
+                ReportWarning("Unrecognized TES3Sound data format in sound '%s'!", m_szID);
+            }
+            break;
+        case 'EMAN':
+            pFile->ReadChunkData(m_szID, 32);
+            break;
+        case 'MANF':
+            pFile->ReadChunkData(m_szFilename, 32);
+            break;
+        }
+        if (!pFile->HasNextSubrecord()) break;
+        iTag = pFile->GetNextSubrecord();
+    }
+    return true;
 }
