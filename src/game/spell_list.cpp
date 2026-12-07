@@ -3,6 +3,7 @@
 #include <game/spell_list.h>
 #include <string.h>
 #include <game/tes3_file.h>
+#include <game/activator.h>
 
 bool SpellList::AddByObject(Spell* pSpell) {
     if (pSpell->m_kObjectType.Get() != 0x4C455053 /* SPEL */) return false;
@@ -59,5 +60,25 @@ void SpellList::Save(TES3File* pFile) {
             strcpy(szID, pSpell->GetObjectID());
             pFile->WriteChunkData('SCPN', szID, sizeof(szID));
         }
+    }
+}
+
+// After loading, the list holds spell ids; replace each with its spell.
+// NOT MATCHING YET (0x004ac980): the original stores m_bHasSpells before
+// loading the count; ours loads first (9 bytes). Tried: count in a local, early
+// return, reference and pointer forms, and joining the store to the condition.
+void SpellList::ResolveIDs(NonDynamicData* pData, int iUnused) {
+    m_bHasSpells = true;
+    if (m_kList.m_uiCount) {
+        IteratedList* pIDs = new IteratedList();
+        pIDs->AddList(&m_kList);
+        g_pcAnimGroupListName = "spellList object List";
+        m_kList.Clear();
+        for (IteratedList::Node* pNode = pIDs->GetFirst(); pNode; pNode = pIDs->GetNext()) {
+            char* pcID = (char*)pNode->m_pData;
+            AddByID(pcID);
+            operator delete(pcID);
+        }
+        delete pIDs;
     }
 }

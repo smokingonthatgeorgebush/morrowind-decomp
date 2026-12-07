@@ -7,6 +7,7 @@
 
 class Book : public PhysicalObject {
 public:
+    virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004a2160
     Book();                            // 0x004a1e90
     virtual ~Book();                   // 0x004a1f70
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a2390
@@ -22,7 +23,7 @@ public:
     int m_iSkillToRaise;               // +0x60
     int m_iEnchantCapacity;            // +0x64
     Enchantment* m_pEnchantment;       // +0x68: the enchantment's id until resolved
-    int m_iUnknown6C;                  // +0x6C
+    unsigned int m_uiTextFileOffset;   // +0x6C: of the record holding the text
 };
 MW_ASSERT_SIZE(Book, 0x70);
 

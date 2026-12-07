@@ -7,6 +7,7 @@
 
 class Ingredient : public PhysicalObject {
 public:
+    virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004a59d0
     Ingredient();                  // 0x004a57f0
     virtual ~Ingredient();         // 0x004a5900
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a5b70

@@ -210,6 +210,17 @@ passes `kParser.m_iError`. Faithful, not beautiful.
   keep the owning object in the local (`SpellList* p = m_pAbilities;`), not a
   pointer or reference to its embedded list.
 
+## Record readers (`LoadObjectSpecific`)
+
+* Most share one loop: read the first tag, then `while (iTag) { switch ...;
+  if (!pFile->HasNextSubrecord()) break; iTag = pFile->GetNextSubrecord(); }`.
+  Birthsign and the leveled lists use `do { switch (GetNextSubrecord()) }
+  while (HasNextSubrecord());` instead (no `test eax,eax` before the switch).
+* `g_kThreadSafeStringBuffer.Get()` called before the record tag is compared
+  means both are locals declared ahead of the `if`.
+* Case blocks come out in source order, which is not the file's chunk order.
+* A struct with a constructor cannot be an unnamed local type (C2639).
+
 ## Trivial accessors and folded thunks (generated)
 
 `tools/gen_tiny_getters.py` recognises the small call-free function shapes

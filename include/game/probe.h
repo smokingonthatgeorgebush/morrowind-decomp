@@ -8,6 +8,7 @@
 
 class Probe : public PhysicalObject {
 public:
+    virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004a6a20
     Probe();                       // 0x004a68f0
     virtual ~Probe();              // 0x004a69b0
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a6b70

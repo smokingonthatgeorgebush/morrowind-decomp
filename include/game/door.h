@@ -6,6 +6,7 @@
 
 class Door : public SceneObject {
 public:
+    virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004a5420
     Door();                            // 0x004a5300
     virtual ~Door();                   // 0x004a53a0
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a55b0

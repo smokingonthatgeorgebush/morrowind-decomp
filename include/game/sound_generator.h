@@ -9,6 +9,7 @@ class Sound;
 
 class SoundGenerator : public BaseObject {
 public:
+    virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x005115f0
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x00511500
 
     char m_szID[32];                   // +0x10

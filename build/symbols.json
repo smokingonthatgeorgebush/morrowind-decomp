@@ -2137,6 +2137,9 @@
     "_png_set_palette_to_rgb": "0x00679dbd",
     "_png_set_gray_1_2_4_to_8": "0x00679dbd",
     "_png_set_tRNS_to_alpha": "0x00679dbd",
-    "?ReadHeader@TES3File@@QAEHXZ": "0x004b4940"
+    "?ReadHeader@TES3File@@QAEHXZ": "0x004b4940",
+    "?AddByID@SpellList@@QAE_NPBD@Z": "0x004ac750",
+    "?Clear@IteratedList@@QAEXXZ": "0x0047e2f0",
+    "?AddList@IteratedList@@QAEXPAV1@@Z": "0x0047e3c0"
   }
 }

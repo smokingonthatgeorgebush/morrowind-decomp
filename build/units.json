@@ -771,6 +771,10 @@
           "name": "??1Book@@UAE@XZ"
         },
         {
+          "address": "0x004a2160",
+          "name": "?LoadObjectSpecific@Book@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004a2390",
           "name": "?SaveRecordSpecific@Book@@UAE_NPAVTES3File@@@Z"
         }
@@ -1005,6 +1009,10 @@
         {
           "address": "0x004a53a0",
           "name": "??1Door@@UAE@XZ"
+        },
+        {
+          "address": "0x004a5420",
+          "name": "?LoadObjectSpecific@Door@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x004a55b0",
@@ -1397,6 +1405,10 @@
           "name": "??1Ingredient@@UAE@XZ"
         },
         {
+          "address": "0x004a59d0",
+          "name": "?LoadObjectSpecific@Ingredient@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004a5b70",
           "name": "?SaveRecordSpecific@Ingredient@@UAE_NPAVTES3File@@@Z"
         }
@@ -1491,6 +1503,10 @@
           "name": "?SaveRecordSpecific@LeveledCreature@@UAE_NPAVTES3File@@@Z"
         },
         {
+          "address": "0x004cf420",
+          "name": "?LoadObjectSpecific@LeveledCreature@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004cfc40",
           "name": "?RemoveEntry@LeveledCreature@@QAE_NPAVBaseObject@@G@Z"
         },
@@ -1521,6 +1537,10 @@
           "name": "?SaveRecordSpecific@LeveledItem@@UAE_NPAVTES3File@@@Z"
         },
         {
+          "address": "0x004d0780",
+          "name": "?LoadObjectSpecific@LeveledItem@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004d0e60",
           "name": "?RemoveEntry@LeveledItem@@QAE_NPAVBaseObject@@G@Z"
         },
@@ -1545,6 +1565,10 @@
         {
           "address": "0x004d1c90",
           "name": "??1Light@@UAE@XZ"
+        },
+        {
+          "address": "0x004d1dc0",
+          "name": "?LoadObjectSpecific@Light@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x004d1fc0",
@@ -1577,6 +1601,10 @@
         {
           "address": "0x004a5ea0",
           "name": "??1Lockpick@@UAE@XZ"
+        },
+        {
+          "address": "0x004a5f60",
+          "name": "?LoadObjectSpecific@Lockpick@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x004a60b0",
@@ -1815,6 +1843,10 @@
         {
           "address": "0x004a6400",
           "name": "??1Misc@@UAE@XZ"
+        },
+        {
+          "address": "0x004a64f0",
+          "name": "?LoadObjectSpecific@Misc@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x004a6680",
@@ -2650,6 +2682,10 @@
           "name": "??1Probe@@UAE@XZ"
         },
         {
+          "address": "0x004a6a20",
+          "name": "?LoadObjectSpecific@Probe@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004a6b70",
           "name": "?SaveRecordSpecific@Probe@@UAE_NPAVTES3File@@@Z"
         }
@@ -2928,6 +2964,10 @@
         {
           "address": "0x004a6ea0",
           "name": "??1RepairTool@@UAE@XZ"
+        },
+        {
+          "address": "0x004a6f10",
+          "name": "?LoadObjectSpecific@RepairTool@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x004a7060",

@@ -21,6 +21,8 @@ public:
     void RemoveNode(Node* pNode);                 // 0x0047e610
     void RemoveData(void* pData);                 // 0x0047e6a0
     void RemoveAll();                             // 0x0047e6f0
+    void Clear();                                 // 0x0047e2f0: working name
+    void AddList(IteratedList* pList);            // 0x0047e3c0: working name
     Node* GetFirst();                             // 0x0047e710: also resets the cursor
     Node* GetNext();                              // 0x0047e720: advances the cursor
     void* FUN_0047e780(void* pData);              // finds pData

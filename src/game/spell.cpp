@@ -6,6 +6,7 @@
 #include <game/util.h>
 #include <windows.h>
 #include <game/tes3_file.h>
+#include <game/debug.h>
 
 Spell::Spell() {
     m_pcName = 0;
@@ -51,5 +52,86 @@ bool Spell::SaveRecordSpecific(TES3File* pFile) {
         if (m_akEffects[i].m_sEffectID != -1) pFile->WriteChunkData('MANE', &m_akEffects[i], sizeof(Effect));
     }
     pFile->EndRecord();
+    return true;
+}
+
+// The 268-byte SPDT of an older layout, effects included.
+struct OldSpellData {
+    int m_iCastType;
+    int m_iCost;
+    OldEffect m_akEffects[8];
+    int m_iFlags;
+};
+
+// Reads the current layouts and two older ones.
+// NOT MATCHING YET (0x004aa360): the original keeps the effect index in edi and
+// zero in ebx, so the 268-byte branch spills the index (788 bytes vs 768).
+// Tried: field-by-field and pointer forms of the conversion loop, reusing the
+// index as its counter, declaration order, index type, and five loop shapes.
+bool Spell::LoadObjectSpecific(TES3File* pFile) {
+    if (pFile->GetFirstSubrecord() != 'LEPS') return false;
+    m_uiObjectFlags = pFile->m_kCurrentFormHeader.m_uiFlags;
+    int iEffect = -1;
+    char szID[32];
+    int iTag = pFile->GetNextSubrecord();
+    while (iTag) {
+        switch (iTag) {
+        case 'EMAN':
+            pFile->ReadChunkData(szID, sizeof(szID));
+            SetID(szID);
+            break;
+        case 'ELED':
+            SetDeleted(true);
+            break;
+        case 'MANE':
+            if (iEffect >= 0 && iEffect < 8) {
+                if (pFile->m_kCurrentChunkHeader.m_uiSize == 32) {
+                    OldEffect kOld;
+                    pFile->ReadChunkData(&kOld, 32);
+                    m_akEffects[iEffect].Set(kOld);
+                    iEffect++;
+                } else if (pFile->m_kCurrentChunkHeader.m_uiSize == sizeof(Effect)) {
+                    pFile->ReadChunkData(&m_akEffects[iEffect], pFile->m_kCurrentChunkHeader.m_uiSize);
+                    iEffect++;
+                } else {
+                    ReportWarning("Unrecognized data format ENAM_ID in spellmaking '%s'.", GetObjectID());
+                    iEffect++;
+                }
+            }
+            break;
+        case 'TDPS':
+            if (pFile->m_kCurrentChunkHeader.m_uiSize == 268) {
+                OldSpellData kData;
+                pFile->ReadChunkData(&kData, 268);
+                m_cCastType = kData.m_iCastType;
+                m_usMagickaCost = kData.m_iCost;
+                for (int i = 0; i < 8; i++) m_akEffects[i].Set(kData.m_akEffects[i]);
+                m_usSpellFlags = kData.m_iFlags;
+            } else if (pFile->m_kCurrentChunkHeader.m_uiSize == 12) {
+                int aiData[3];
+                pFile->ReadChunkData(aiData, pFile->m_kCurrentChunkHeader.m_uiSize);
+                m_cCastType = aiData[0];
+                m_usMagickaCost = aiData[1];
+                m_usSpellFlags = aiData[2];
+                iEffect = 0;
+            } else if (pFile->m_kCurrentChunkHeader.m_uiSize == 200) {
+                pFile->ReadChunkData(&m_cCastType, pFile->m_kCurrentChunkHeader.m_uiSize);
+            } else {
+                ReportWarning("Unrecognized data format in spellmaking '%s'.", GetObjectID());
+            }
+            if (m_cCastType && m_cCastType != 5) {
+                m_usSpellFlags &= ~1;
+            } else if (g_pDataHandler->m_pNonDynamicData->m_bIsSavingOrLoading) {
+                SetAutoCalc(false);
+            }
+            break;
+        case 'MANF':
+            pFile->ReadChunkData(szID, sizeof(szID));
+            SetName(szID);
+            break;
+        }
+        if (!pFile->HasNextSubrecord()) break;
+        iTag = pFile->GetNextSubrecord();
+    }
     return true;
 }
