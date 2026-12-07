@@ -7,6 +7,8 @@
 
 class Weapon : public PhysicalObject {
 public:
+    virtual bool LoadObjectSpecific(TES3File* pFile);         // 0x04 (override): 0x004f2190
+    virtual bool SaveRecordSpecific(TES3File* pFile);        // 0x08 (override): 0x004f2490
     virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004f2600
     virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x004f2060
     bool GetSilver() { return (m_ucMaterialFlags >> 1) & 1; }

@@ -7,6 +7,7 @@
 
 class Alchemy : public PhysicalObject {
 public:
+    virtual bool SaveRecordSpecific(TES3File* pFile);        // 0x08 (override): 0x004abc10
     Alchemy();                         // 0x004aba40
     virtual ~Alchemy();                // 0x004abb70
 

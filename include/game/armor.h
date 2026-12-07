@@ -15,6 +15,8 @@ extern int g_aiArmorSlotWeightGMSTs[];   // 0x007944cc
 
 class Armor : public PhysicalObject {
 public:
+    virtual bool LoadObjectSpecific(TES3File* pFile);         // 0x04 (override): 0x004a06c0
+    virtual bool SaveRecordSpecific(TES3File* pFile);        // 0x08 (override): 0x004a09c0
     virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004a0bf0
     virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x004a0550
     Armor();                                                                      // 0x004a0360

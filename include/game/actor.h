@@ -41,9 +41,13 @@ struct ItemStack {
 
 class Reference;
 
+class TES3File;
+
 class Inventory {
 public:
     float CalculateContainedWeight();                // 0x0049a080
+    void CopyFrom(const Inventory* pFrom);           // 0x0049a000: working name
+    bool Save(TES3File* pFile, int iUnused);         // 0x004998e0: working name
     ItemStack* FindItemStack(BaseObject* pObject);   // 0x0049a6c0
     void FUN_0049a2b0();                             // 0x0049a2b0: working name
     void FUN_0049a4c0(Reference* pReference);        // 0x0049a4c0
