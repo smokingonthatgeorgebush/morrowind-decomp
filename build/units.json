@@ -1851,12 +1851,64 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00497a20",
+          "name": "??0Inventory@@QAE@XZ"
+        },
+        {
+          "address": "0x00497a50",
+          "name": "??1Inventory@@QAE@XZ"
+        },
+        {
+          "address": "0x00497ad0",
+          "name": "?Clear@Inventory@@QAEXXZ"
+        },
+        {
+          "address": "0x00497b10",
+          "name": "?GetIndexOf@Inventory@@QAEHPAVBaseObject@@@Z"
+        },
+        {
+          "address": "0x00497b60",
+          "name": "?FindItemDataIndex@@YAHPAUItemDataArray@@PAVItemData@@@Z"
+        },
+        {
+          "address": "0x0049a000",
+          "name": "?CopyFrom@Inventory@@QAEXPBV1@@Z"
+        },
+        {
           "address": "0x0049a080",
           "name": "?CalculateContainedWeight@Inventory@@QAEMXZ"
         },
         {
+          "address": "0x0049a680",
+          "name": "?Contains@Inventory@@QAE_NPAVBaseObject@@@Z"
+        },
+        {
           "address": "0x0049a6c0",
           "name": "?FindItemStack@Inventory@@QAEPAUItemStack@@PAVBaseObject@@@Z"
+        },
+        {
+          "address": "0x0049a9b0",
+          "name": "?CountItemDataByCondition@Inventory@@QAEHH@Z"
+        },
+        {
+          "address": "0x0049aa10",
+          "name": "?CountSoulGems@Inventory@@QAEHXZ"
+        },
+        {
+          "address": "0x0049aa80",
+          "name": "?FindStackByCondition@Inventory@@QAEPAUItemStack@@H@Z"
+        },
+        {
+          "address": "0x0049ab60",
+          "name": "?RemoveItemByCondition@Inventory@@QAEXPAVMobileActor@@H@Z"
+        },
+        {
+          "address": "0x0049abe0",
+          "name": "?IsSoulGem@@YA_NPAVBaseObject@@@Z"
+        },
+        {
+          "address": "0x0049b570",
+          "name": "?FindBestAmmo@Inventory@@QAEPAUItemStack@@PAVWeapon@@@Z"
         }
       ]
     },
@@ -113713,6 +113765,16 @@
         {
           "address": "0x0049f070",
           "name": "?CloneNewModelWithBodyParts@CreatureInstance@@UAEPAVNiNode@@PAVReference@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/inventory_flags.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049b600",
+          "name": "?UpdateContentFlags@Inventory@@QAEXXZ"
         }
       ]
     }

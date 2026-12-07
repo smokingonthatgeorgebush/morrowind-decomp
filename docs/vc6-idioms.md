@@ -342,3 +342,9 @@ unless the size is first put in a local (Skill load, 0x004a8870). A loader
 that fills the next array element per chunk is `Read(a[i++], n)`: the index is
 advanced before the call, so the call can be shared with other cases. A
 separate pointer bumped afterwards stops that (Faction load, 0x004aceb0).
+
+## A test whose two branches are the same
+
+`al` tested just before a call, with no branch after it, is an `if`/`else` (or
+`?:`) with identical arms that VC6 merged (Inventory removal loops,
+0x00497ad0).

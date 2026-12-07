@@ -12,6 +12,7 @@ public:
     virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x004a64a0
     virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004a64f0
     Misc();                            // 0x004a6320
+    bool IsKey();                      // 0x004a68c0
     virtual ~Misc();                   // 0x004a6400
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a6680
 

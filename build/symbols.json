@@ -2159,7 +2159,6 @@
     "?CanEnchant@Enchantment@@QAE_NPAVObject@@@Z": "0x004ab360",
     "?Set@ObjectTypeTag@@QAEXH@Z": "0x004ee8c0",
     "?SetFlag400@BaseObject@@QAEX_N@Z": "0x004eed10",
-    "?CopyFrom@Inventory@@QAEXPBV1@@Z": "0x0049a000",
     "?Save@Inventory@@QAE_NPAVTES3File@@H@Z": "0x004998e0",
     "?CopyAIConfig@@YAXPAVActor@@PAUAIConfig@@1@Z": "0x00491600",
     "?FreeAIPackageList@@YAXPAVIteratedList@@_N@Z": "0x00491730",
@@ -2185,6 +2184,12 @@
     "??_7Birthsign@@6B@": "0x00747644",
     "??_7Skill@@6B@": "0x007493c0",
     "??_7GameSetting@@6B@": "0x00749868",
-    "??_7SoundGenerator@@6B@": "0x0074a9ec"
+    "??_7SoundGenerator@@6B@": "0x0074a9ec",
+    "?RemoveStack@Inventory@@QAEXPAUItemStack@@_N@Z": "0x00499040",
+    "?AddStack@Inventory@@QAEXPAUItemStack@@@Z": "0x00498900",
+    "?RemoveItemData@Inventory@@QAEXPAVMobileActor@@PAVBaseObject@@PAVItemData@@@Z": "0x00499170",
+    "??0ItemData@@QAE@XZ": "0x004e44b0",
+    "??1ItemData@@QAE@XZ": "0x004e44e0",
+    "?IsKey@Misc@@QAE_NXZ": "0x004a68c0"
   }
 }
