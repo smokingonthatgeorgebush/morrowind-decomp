@@ -146,9 +146,7 @@ public:
     // a match flagged deleted is passed over.
     Reference* GetReferenceBySourceID(unsigned int uiSourceID, bool bSkipDeleted);   // 0x004dbab0
     // Working names.
-    Reference* FindReferenceByID(const char* pcID, bool bSkipDeleted);   // 0x004dbd60
-    int GetGridX();                                           // 0x004db9d0
-    int GetGridY();                                           // 0x004db9f0
+    Reference* FindReferenceOfObject(BaseObject* pObject, bool bSkipDeleted);   // 0x004dbd60
     virtual void SetName(const char* pcName);                 // 0x10C (override): 0x004e25e0
     // Working name: the region of an exterior cell (and of an interior cell
     // flagged to behave like one).
