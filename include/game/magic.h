@@ -68,6 +68,7 @@ class Spell : public Object {
 public:
     Spell();                      // 0x004a9fd0
     virtual ~Spell();             // 0x004aa0e0
+    virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004aa280
     Effect* GetLeastProficientEffect(MobileActor* pMobile);   // 0x004aa850
     int GetLeastProficientSchool(MobileActor* pMobile);       // 0x004aa910
 

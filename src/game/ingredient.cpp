@@ -2,6 +2,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <game/ingredient.h>
+#include <windows.h>
+#include <game/script.h>
+#include <game/tes3_file.h>
 
 Ingredient::Ingredient() {
     memset(m_szModel, 0, sizeof(m_szModel));
@@ -19,4 +22,16 @@ Ingredient::Ingredient() {
 
 Ingredient::~Ingredient() {
     if (!GetSharedStrings() && m_pcScript) free(m_pcScript);
+}
+
+bool Ingredient::SaveRecordSpecific(TES3File* pFile) {
+    WriteFileHeader(pFile);
+    pFile->WriteChunkData('EMAN', PhysicalObject::GetObjectID(), lstrlenA(PhysicalObject::GetObjectID()) + 1);
+    pFile->WriteChunkData('LDOM', m_szModel, lstrlenA(m_szModel) + 1);
+    if (strlen(m_szName)) pFile->WriteChunkData('MANF', m_szName, lstrlenA(m_szName) + 1);
+    pFile->WriteChunkData('TDRI', &m_fWeight, 56);
+    if (m_pcScript) pFile->WriteChunkData('IRCS', ((Script*)m_pcScript)->GetObjectID(), lstrlenA(((Script*)m_pcScript)->GetObjectID()) + 1);
+    if (m_szIcon[0] && _stricmp("Inventory Image", m_szIcon)) pFile->WriteChunkData('XETI', m_szIcon, lstrlenA(m_szIcon) + 1);
+    pFile->EndRecord();
+    return true;
 }

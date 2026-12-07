@@ -9,6 +9,7 @@ class Light : public SceneObject {
 public:
     Light();                           // 0x004d1ba0
     virtual ~Light();                  // 0x004d1c90
+    virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004d1fc0
 
     IteratedList m_kStolenList;        // +0x34
     char* m_pcName;                    // +0x48

@@ -9,6 +9,7 @@ class Lockpick : public PhysicalObject {
 public:
     Lockpick();                    // 0x004a5de0
     virtual ~Lockpick();           // 0x004a5ea0
+    virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a60b0
 
     IteratedList m_kStolenList;        // +0x30
     char m_szName[32];                 // +0x44

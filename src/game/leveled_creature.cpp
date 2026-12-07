@@ -1,6 +1,9 @@
 // TES3::LeveledCreature: construction, destruction, adding and removing entries.
 #include <stdlib.h>
 #include <game/leveled_list.h>
+#include <string.h>
+#include <windows.h>
+#include <game/tes3_file.h>
 
 LeveledCreature::LeveledCreature() {
     PhysicalObject::SetID(0);
@@ -58,5 +61,27 @@ bool LeveledCreature::InsertEntry(BaseObject* pCreature, unsigned short usLevel)
     pEntry->m_usLevel = usLevel;
     pEntry->m_pObject = pCreature;
     m_pItemList->InsertAt(pEntry, iIndex);
+    return true;
+}
+
+// Only a list that owns its strings is saved.
+bool LeveledCreature::SaveRecordSpecific(TES3File* pFile) {
+    if (!GetSharedStrings()) return false;
+    int iCount = m_pItemList->m_uiCount;
+    WriteFileHeader(pFile);
+    pFile->WriteChunkData('EMAN', SceneObject::GetObjectID(), lstrlenA(SceneObject::GetObjectID()) + 1);
+    pFile->WriteChunkData('ATAD', &m_uiFlags, 4);
+    pFile->WriteChunkData('MANN', &m_cChanceForNothing, 1);
+    if (iCount) {
+        pFile->WriteChunkData('XDNI', &iCount, 4);
+        for (IteratedList::Node* pNode = m_pItemList->GetFirst(); pNode; pNode = m_pItemList->GetNext()) {
+            LeveledListNode* pEntry = (LeveledListNode*)pNode->m_pData;
+            if (pEntry) {
+                pFile->WriteChunkData('MANC', pEntry->m_pObject->GetObjectID(), strlen(pEntry->m_pObject->GetObjectID()) + 1);
+                pFile->WriteChunkData('VTNI', &pEntry->m_usLevel, 2);
+            }
+        }
+    }
+    pFile->EndRecord();
     return true;
 }

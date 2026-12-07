@@ -5,6 +5,9 @@
 #include <game/misc_item.h>
 #include <game/string_buffer.h>
 #include <game/util.h>
+#include <windows.h>
+#include <game/script.h>
+#include <game/tes3_file.h>
 
 Misc::Misc() {
     m_pcModel = 0;
@@ -38,4 +41,16 @@ int Misc_GetGoldStackCount(Misc* pMisc) {
         }
     }
     return 1;
+}
+
+bool Misc::SaveRecordSpecific(TES3File* pFile) {
+    WriteFileHeader(pFile);
+    pFile->WriteChunkData('EMAN', PhysicalObject::GetObjectID(), lstrlenA(PhysicalObject::GetObjectID()) + 1);
+    pFile->WriteChunkData('LDOM', GetModelPath(), lstrlenA(GetModelPath()) + 1);
+    if (strlen(GetName())) pFile->WriteChunkData('MANF', GetName(), lstrlenA(GetName()) + 1);
+    pFile->WriteChunkData('TDCM', &m_fWeight, 12);
+    if (m_pScript) pFile->WriteChunkData('IRCS', m_pScript->GetObjectID(), lstrlenA(m_pScript->GetObjectID()) + 1);
+    if (GetIconPath()[0] && _stricmp("Inventory Image", GetIconPath())) pFile->WriteChunkData('XETI', GetIconPath(), lstrlenA(GetIconPath()) + 1);
+    pFile->EndRecord();
+    return true;
 }

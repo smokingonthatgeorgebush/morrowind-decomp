@@ -7,6 +7,7 @@
 
 class Birthsign : public BaseObject {
 public:
+    virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x00474720
     const char* GetDescription();              // 0x00474990
     void ReadDescription();                    // 0x004749b0: from the source file
     void FreeDescription();                    // 0x00474b70

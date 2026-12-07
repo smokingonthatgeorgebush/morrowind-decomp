@@ -4,6 +4,10 @@
 #include <string.h>
 #include <game/data_handler.h>
 #include <game/race.h>
+#include <windows.h>
+#include <game/magic.h>
+#include <game/spell_list.h>
+#include <game/tes3_file.h>
 
 void Race::ClearBodyParts() {
     memset(m_apBodyParts, 0, sizeof(m_apBodyParts));
@@ -33,4 +37,26 @@ void Race::FreeDescription() {
         free(m_pcDescription);
         m_pcDescription = 0;
     }
+}
+
+// Deleted abilities are skipped. The description is written without its
+// terminator.
+bool Race::SaveRecordSpecific(TES3File* pFile) {
+    WriteFileHeader(pFile);
+    pFile->WriteChunkData('EMAN', m_szID, lstrlenA(m_szID) + 1);
+    pFile->WriteChunkData('MANF', m_szName, lstrlenA(m_szName) + 1);
+    pFile->WriteChunkData('TDAR', m_akSkillBonuses, 140);
+    SpellList* pAbilities = m_pAbilities;
+    for (IteratedList::Node* pNode = pAbilities->m_kList.GetFirst(); pNode; pNode = pAbilities->m_kList.GetNext()) {
+        Spell* pSpell = (Spell*)pNode->m_pData;
+        if (!pSpell->GetDeleted()) {
+            char szID[32];
+            memset(szID, 0, sizeof(szID));
+            strcpy(szID, pSpell->GetObjectID());
+            pFile->WriteChunkData('SCPN', szID, sizeof(szID));
+        }
+    }
+    if (m_pcDescription) pFile->WriteChunkData('CSED', m_pcDescription, strlen(m_pcDescription));
+    pFile->EndRecord();
+    return true;
 }
