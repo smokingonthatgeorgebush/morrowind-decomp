@@ -969,6 +969,14 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004a7ee0",
+          "name": "??0Class@@QAE@XZ"
+        },
+        {
+          "address": "0x004a7f90",
+          "name": "??1Class@@UAE@XZ"
+        },
+        {
           "address": "0x004a7fc0",
           "name": "?SaveRecordSpecific@Class@@UAE_NPAVTES3File@@@Z"
         },
@@ -987,6 +995,14 @@
         {
           "address": "0x004a8490",
           "name": "?Copy@Class@@QAEXPAVBaseObject@@@Z"
+        },
+        {
+          "address": "0x004a85a0",
+          "name": "?HasUniquePicks@Class@@QAE_NXZ"
+        },
+        {
+          "address": "0x004a8640",
+          "name": "?SetID@Class@@UAEXPBD@Z"
         }
       ]
     },
@@ -1257,6 +1273,30 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004acc20",
+          "name": "??0Faction@@QAE@XZ"
+        },
+        {
+          "address": "0x004accf0",
+          "name": "??1Faction@@UAE@XZ"
+        },
+        {
+          "address": "0x004ad2e0",
+          "name": "?SetPlayerExpelled@Faction@@QAEX_N@Z"
+        },
+        {
+          "address": "0x004ad360",
+          "name": "?PromotePlayer@Faction@@QAEXXZ"
+        },
+        {
+          "address": "0x004ad3b0",
+          "name": "?SetPlayerRank@Faction@@QAEXH@Z"
+        },
+        {
+          "address": "0x004ad400",
+          "name": "?DemotePlayer@Faction@@QAEXXZ"
+        },
+        {
           "address": "0x004ad420",
           "name": "?GetAdvancementPotential@Faction@@QAEHXZ"
         },
@@ -1267,6 +1307,34 @@
         {
           "address": "0x004ad650",
           "name": "?GetHighestJoinedReaction@Faction@@QAEHPAPAV1@@Z"
+        },
+        {
+          "address": "0x004ad6c0",
+          "name": "?GetReaction@Faction@@QAEHPAV1@@Z"
+        },
+        {
+          "address": "0x004ad7c0",
+          "name": "?ModReaction@Faction@@QAEXPAV1@H@Z"
+        },
+        {
+          "address": "0x004ad880",
+          "name": "?GetEffectivePlayerRank@Faction@@QAEHXZ"
+        },
+        {
+          "address": "0x004ad8a0",
+          "name": "?ClearPlayerData@Faction@@QAEXXZ"
+        },
+        {
+          "address": "0x004ad8c0",
+          "name": "?SavePlayerData@Faction@@QAEXPAUFactionPlayerData@@@Z"
+        },
+        {
+          "address": "0x004ad910",
+          "name": "?LoadPlayerData@Faction@@QAEXPBUFactionPlayerData@@@Z"
+        },
+        {
+          "address": "0x004ad950",
+          "name": "?HasNoPlayerData@Faction@@QAE_NXZ"
         }
       ]
     },
@@ -1565,8 +1633,16 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004ad980",
+          "name": "??0GlobalVariable@@QAE@XZ"
+        },
+        {
           "address": "0x004ada00",
           "name": "?SaveRecordSpecific@GlobalVariable@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004adb80",
+          "name": "?CopyFrom@GlobalVariable@@QAEXPAV1@@Z"
         }
       ]
     },
@@ -2936,6 +3012,18 @@
         {
           "address": "0x004a7c90",
           "name": "?FreeDescription@Race@@QAEXXZ"
+        },
+        {
+          "address": "0x004a7cd0",
+          "name": "?ResolveInternalIDs@Race@@UAEXPAVNonDynamicData@@@Z"
+        },
+        {
+          "address": "0x004a7ea0",
+          "name": "?GetHeight@Race@@QAEMH@Z"
+        },
+        {
+          "address": "0x004a7ec0",
+          "name": "?GetWeightScale@Race@@QAEMH@Z"
         }
       ]
     },

@@ -6,6 +6,9 @@
 
 class GlobalVariable : public BaseObject {
 public:
+    GlobalVariable();                                   // 0x004ad980
+    void CopyFrom(GlobalVariable* pFrom);               // 0x004adb80: working name
+    float GetFloatValue() { return m_fValue; }          // inlined only
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004ada00
 
     char m_szName[32];        // +0x10

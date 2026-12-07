@@ -108,3 +108,24 @@ bool Race::LoadObjectSpecific(TES3File* pFile) {
     } while (iTag);
     return true;
 }
+
+// Resolving the abilities does not count as modifying the race.
+void Race::ResolveInternalIDs(NonDynamicData* pData) {
+    bool bModified = GetModified();
+    m_pAbilities->ResolveIDs(pData, (int)this);
+    for (IteratedList::Node* p = m_pAbilities->m_kList.GetFirst(); p; p = m_pAbilities->m_kList.GetNext()) {
+        Spell* pSpell = (Spell*)p->m_pData;
+        if (pSpell) pSpell->VirtualSlot128();
+    }
+    SetObjectModified(bModified);
+}
+
+float Race::GetHeight(int iFemale) {
+    if (iFemale == 0 || iFemale == 1) return (&m_kHeight.m_fMale)[iFemale];
+    return 1.0f;
+}
+
+float Race::GetWeightScale(int iFemale) {
+    if (iFemale == 0 || iFemale == 1) return (&m_kWeight.m_fMale)[iFemale];
+    return 1.0f;
+}

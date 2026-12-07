@@ -27,6 +27,10 @@ public:
     virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004a7920
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a7810
     void ClearBodyParts();                     // 0x004a7770: zeroes m_apBodyParts
+    virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x004a7cd0
+    // 1.0 for anything but 0 (male) and 1 (female). Working names.
+    float GetHeight(int iFemale);              // 0x004a7ea0
+    float GetWeightScale(int iFemale);         // 0x004a7ec0
     BodyPart* GetBodyPart(int iFemale, int iVampire, int iPart);   // 0x004a7790
     void SetBodyPart(int iFemale, int iVampire, int iPart, BodyPart* pPart);   // 0x004a77e0
     const char* LoadDescription();             // 0x004a7a90

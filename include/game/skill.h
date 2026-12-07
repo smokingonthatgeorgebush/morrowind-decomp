@@ -45,6 +45,7 @@ struct SkillData {
 
 class Skill : public BaseObject {
 public:
+    Skill();                                   // 0x004a8680
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a87d0
     const char* LoadDescription();             // 0x004a8990
     void ReadDescription();                    // 0x004a8a80: from the source file
