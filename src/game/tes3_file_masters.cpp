@@ -7,7 +7,10 @@
 // Points m_ppMasters at the files in pFiles that match the master names.
 // NOT MATCHING YET (0x004b5bb0): only the register assignment differs; the
 // original keeps the master-name node in ebp and the matched file in edi,
-// ours swaps them (279 bytes vs 281).
+// ours swaps them (279 bytes vs 281). Tried: pointer cursor and indexed array,
+// for, while, do-while and goto loops, node and name locals at several scopes,
+// and split declarations. An inline search helper moves the node to ebp but
+// merges the two stores the original keeps apart (291 bytes).
 bool TES3File::CollectActiveMods2(StlList* pFiles, bool bReport) {
     StlList::Node* pFileNode = pFiles->GetHead();
     StlList::Node* pNode = m_pMasterNames->GetHead();

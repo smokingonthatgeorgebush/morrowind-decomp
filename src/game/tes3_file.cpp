@@ -24,7 +24,10 @@ bool TES3File::Delete() {
 // and, in a save, the save header. Returns 0, 2 (cannot open) or 11 (not a
 // TES file).
 // NOT MATCHING YET (0x004b4940): the original leaves the GetNextSubrecord
-// inside the first record read as a call; ours inlines it (719 bytes vs 696).
+// inside the first record read as a call, yet inlines the one in the loop; ours
+// inlines both (719 bytes vs 696). Tried: a signed switch (needed), definition
+// order, writing the read out, SetFilePointer(0), an inline rewind helper, and
+// that helper under #pragma inline_depth(2) and (3), which changed nothing.
 int TES3File::ReadHeader() {
     StlList::Node* pNode;
     for (pNode = m_pMasterNames->GetHead(); pNode; pNode = m_pMasterNames->GetNextNode(pNode)) {
@@ -460,9 +463,11 @@ void TES3File::AddMaster(const char* pcName) {
 }
 
 // True when a master on disk no longer has the size recorded for it.
-// NOT MATCHING YET (0x004b6040): the two GetCount receivers differ; the
-// original keeps the name list in eax and the size list in edi (324 bytes),
-// ours reloads or swaps them (322-325).
+// NOT MATCHING YET (0x004b6040): the original calls GetCount on the name list
+// first, holding that list in eax and the size list in edi (324 bytes); ours
+// call the other first or swap registers (322-325). Tried: swapped comparison,
+// cached counts, nested and early-return conditions, list pointer locals,
+// assignment in the condition, and an inline same-count helper.
 bool TES3File::HasAlteredMasters() {
     if (m_pMasterNames && m_pMasterFileSizes && m_pMasterNames->GetCount() == m_pMasterFileSizes->GetCount()) {
     StlList::Node* pName = m_pMasterNames->GetHead();
