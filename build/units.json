@@ -114079,6 +114079,36 @@
           "name": "?SwapNodes@IteratedList@@QAEXPAUNode@1@0@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/start_script.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00482870",
+          "name": "??0StartScript@@QAE@XZ"
+        },
+        {
+          "address": "0x00482900",
+          "name": "??1StartScript@@UAE@XZ"
+        },
+        {
+          "address": "0x00482930",
+          "name": "?SaveRecordSpecific@StartScript@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x00482a00",
+          "name": "?LoadObjectSpecific@StartScript@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x00482ac0",
+          "name": "?CopyFrom@StartScript@@QAEXPAV1@@Z"
+        },
+        {
+          "address": "0x00482bc0",
+          "name": "?ResolveScript@StartScript@@QAEXPAVNonDynamicData@@@Z"
+        }
+      ]
     }
   ]
 }
