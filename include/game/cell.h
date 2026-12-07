@@ -3,12 +3,14 @@
 #define GAME_CELL_H
 
 #include <stdlib.h>
+#include <string.h>
 #include <game/iterated_list.h>
 #include <game/object.h>
 
 class Cell;
 class Reference;
 class Region;
+class TES3File;
 
 // An intrusive list: the references link through Object's
 // m_pPreviousInCollection/m_pNextInCollection and point back at the list
@@ -31,13 +33,6 @@ public:
 };
 MW_ASSERT_SIZE(ReferenceList, 0x10);
 
-// What Cell::FUN_004e2790 returns; it draws the cell's border lines. Not
-// identified yet.
-class CellBorderHost {
-public:
-    void FUN_004ce0e0(unsigned char ucShow);   // shows or hides the borders
-};
-
 // A reference that has moved into or out of the cell. Working names.
 struct CellMovedReference {
     ~CellMovedReference() {
@@ -56,7 +51,63 @@ struct CellMovedReference {
     };                                 // +0x0C
 };
 
-class Landscape : public BaseObject {};
+// The land under an exterior cell; it also draws the cell's border lines.
+class Landscape : public BaseObject {
+public:
+    Landscape();                                              // 0x004c9ff0
+    void FUN_004ce0e0(unsigned char ucShow);                  // shows or hides the borders
+
+    char m_pad10[0x220];
+    int m_iGridX;                      // +0x230
+    int m_iGridY;                      // +0x234
+    char m_pad238[8];
+};
+MW_ASSERT_OFFSET(Landscape, m_iGridX, 0x230);
+MW_ASSERT_SIZE(Landscape, 0x240);
+
+// One 16x16 bitmap of the map the player has uncovered. Exterior cells keep
+// one; interior cells chain one per map segment. Working names throughout.
+class FogOfWar {
+public:
+    FogOfWar() { memset(m_auiBits, 0, sizeof(m_auiBits)); }
+    ~FogOfWar() {}
+    virtual int Save(TES3File* pFile);                        // 0x004e2cd0
+
+    // Sets or clears a bit and returns whether it was set.
+    bool SetBit(int iX, int iY, bool bSet) {
+        int iBit = (iY << 4) + iX;
+        int iWord = iBit / 32;
+        unsigned int uiMask = 1 << (iBit - iWord * 32);
+        unsigned int uiWord = m_auiBits[iWord];
+        bool bWasSet = (uiWord & uiMask) != 0;
+        if (bSet) m_auiBits[iWord] = uiWord | uiMask;
+        else m_auiBits[iWord] = uiWord & ~uiMask;
+        return bWasSet;
+    }
+
+    unsigned int m_auiBits[8];         // +0x04
+};
+MW_ASSERT_SIZE(FogOfWar, 0x24);
+
+class InteriorFogOfWar : public FogOfWar {
+public:
+    InteriorFogOfWar(int iX, int iY) { m_cX = iX; m_cY = iY; m_pNext = 0; }
+    ~InteriorFogOfWar();                                      // 0x004e2cf0
+    virtual int Save(TES3File* pFile);                        // 0x004e2d50
+
+    signed char m_cX;                  // +0x24
+    signed char m_cY;                  // +0x25
+    InteriorFogOfWar* m_pNext;         // +0x28
+};
+MW_ASSERT_SIZE(InteriorFogOfWar, 0x2C);
+
+// A note the player has put on the map. Working names.
+struct MapNote {
+    float m_fX;                        // +0x00
+    float m_fY;                        // +0x04
+    int m_iUnknown08;                  // +0x08
+    char* m_pcText;                    // +0x0C
+};
 class PathGrid : public BaseObject {};
 
 class Cell : public BaseObject {
@@ -75,7 +126,17 @@ public:
     void RemoveMovedReference(CellMovedReference* pMoved);    // 0x004dc550: does not delete it
     void DeleteMovedReferences();                             // 0x004dc590
     void FUN_004dc030(Reference* pReference);   // 0x004dc030
-    CellBorderHost* FUN_004e2790();
+    Landscape* GetOrCreateLandscape();                        // 0x004e2790: 0 for interiors
+    void ProcessMovedReferenceFor(Reference* pReference);     // 0x004dc200
+    void ClearFogOfWar();                                     // 0x004e2d90
+    bool SetExteriorFogOfWar(int iX, int iY, bool bSet);      // 0x004e2de0
+    bool SetInteriorFogOfWar(int iSegmentX, int iSegmentY, int iX, int iY, bool bSet);   // 0x004e2e80
+    InteriorFogOfWar* FindInteriorFogOfWar(int iSegmentX, int iSegmentY, bool bCreate);  // 0x004e2f00
+    unsigned int* GetInteriorFogOfWarBits(int iSegmentX, int iSegmentY);                 // 0x004e2ff0
+    bool HasSourceMod(TES3File* pFile);                       // 0x004e3010
+    MapNote* FindMapNote(const float* pfPosition);            // 0x004e36d0
+    void RemoveMapNote(const float* pfPosition);              // 0x004e38d0
+    void RemoveAllMapNotes();                                 // 0x004e3950
     void FUN_004e3550(void* pUnknown);
     void SetModified(bool bModified);                         // 0x004e1cf0: flag 0x8
     bool IsInterior();                                        // 0x004e22f0
@@ -110,7 +171,10 @@ public:
     void* m_pMoveRefSourceIDs;         // +0x54
     ReferenceList m_kTemporaryRefs;    // +0x58
     IteratedList m_kAllSourceMods;     // +0x68
-    void* m_pFogOfWarData;             // +0x7C
+    union {
+        FogOfWar* m_pFogOfWar;                 // exteriors
+        InteriorFogOfWar* m_pInteriorFogOfWar; // interiors
+    };                                 // +0x7C
     TES3File* m_pLastModifyingFile;    // +0x80
     void* m_pMappingVisuals;           // +0x84
     IteratedList* m_pMapNotes;         // +0x88

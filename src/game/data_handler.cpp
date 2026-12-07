@@ -42,7 +42,7 @@ void DataHandler::SetDisplayCellBorders(bool bShow) {
                 for (int x = 0; x < 3; x++) {
                     ExteriorCellData* pData = m_apExteriorCellData[y * 3 + x];
                     if (pData->m_iLoadingState == 1 && pData->m_pCell) {
-                        CellBorderHost* pBorders = pData->m_pCell->FUN_004e2790();
+                        Landscape* pBorders = pData->m_pCell->GetOrCreateLandscape();
                         if (pBorders) pBorders->FUN_004ce0e0(m_bShowCellBorders);
                     }
                 }
