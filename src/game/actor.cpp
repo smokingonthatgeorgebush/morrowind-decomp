@@ -65,3 +65,19 @@ EquipmentStack* Actor::GetEquippedWeapon() {
     }
     return 0;
 }
+
+EquipmentStack* Actor::GetEquippedAmmo() {
+    for (IteratedList::Node* pNode = m_kEquipment.GetFirst(); pNode; pNode = m_kEquipment.GetNext()) {
+        EquipmentStack* pStack = (EquipmentStack*)pNode->m_pData;
+        if (pStack->m_pObject->m_kObjectType.Get() == 'OMMA') return pStack;
+    }
+    return 0;
+}
+
+EquipmentStack* Actor::GetEquippedLight() {
+    for (IteratedList::Node* pNode = m_kEquipment.GetFirst(); pNode; pNode = m_kEquipment.GetNext()) {
+        EquipmentStack* pStack = (EquipmentStack*)pNode->m_pData;
+        if (pStack->m_pObject->m_kObjectType.Get() == 'HGIL') return pStack;
+    }
+    return 0;
+}
