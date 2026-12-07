@@ -8,6 +8,8 @@
 
 class Clothing : public PhysicalObject {
 public:
+    virtual bool LoadObjectSpecific(TES3File* pFile);         // 0x04 (override): 0x004a2fd0
+    virtual bool SaveRecordSpecific(TES3File* pFile);        // 0x08 (override): 0x004a3340
     virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004a3590
     virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x004a2e60
     Clothing();                          // 0x004a2c70

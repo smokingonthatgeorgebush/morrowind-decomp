@@ -309,3 +309,12 @@ An inline helper that takes `pFrom`'s array as an extra argument can swap
 the registers of `this` and `pFrom` across the whole function. If a diff is
 only that swap, write that loop directly in the method (Armor::Copy,
 0x004a0bf0).
+
+## Loops over the wearable records' parts
+
+Armor and clothing resolve and save their seven parts with the strength-reduced
+pointer on the male slot. That came out only with the loop written in the
+method; every inline-helper form pointed it at the female slot or changed the
+size. Their loaders keep a part pointer that is set after the first
+`GetNextSubrecord`, which needed `if (iTag) { T* p = ...; do {...} while
+(iTag); }` rather than `while (iTag)`.

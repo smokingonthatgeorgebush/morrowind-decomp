@@ -235,6 +235,18 @@
           "name": "??1Armor@@UAE@XZ"
         },
         {
+          "address": "0x004a0550",
+          "name": "?ResolveInternalIDs@Armor@@UAEXPAVNonDynamicData@@@Z"
+        },
+        {
+          "address": "0x004a06c0",
+          "name": "?LoadObjectSpecific@Armor@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004a09c0",
+          "name": "?SaveRecordSpecific@Armor@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004a0bf0",
           "name": "?Copy@Armor@@UAEXPAVBaseObject@@H@Z"
         },
@@ -1059,6 +1071,14 @@
           "name": "??1Clothing@@UAE@XZ"
         },
         {
+          "address": "0x004a2e60",
+          "name": "?ResolveInternalIDs@Clothing@@UAEXPAVNonDynamicData@@@Z"
+        },
+        {
+          "address": "0x004a3340",
+          "name": "?SaveRecordSpecific@Clothing@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004a3590",
           "name": "?Copy@Clothing@@UAEXPAVBaseObject@@H@Z"
         },
@@ -1083,6 +1103,18 @@
         {
           "address": "0x004a3ca0",
           "name": "??1Container@@UAE@XZ"
+        },
+        {
+          "address": "0x004a3d20",
+          "name": "?LoadObjectSpecific@Container@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004a3f60",
+          "name": "?SaveRecordSpecific@Container@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004a4070",
+          "name": "?Copy@Container@@UAEXPAVBaseObject@@H@Z"
         }
       ]
     },
@@ -4166,6 +4198,14 @@
         {
           "address": "0x004f2060",
           "name": "?ResolveInternalIDs@Weapon@@UAEXPAVNonDynamicData@@@Z"
+        },
+        {
+          "address": "0x004f2190",
+          "name": "?LoadObjectSpecific@Weapon@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004f2490",
+          "name": "?SaveRecordSpecific@Weapon@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x004f2600",

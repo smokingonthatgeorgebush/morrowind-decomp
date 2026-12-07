@@ -1,5 +1,6 @@
 // The enchantment and body part slots of a record, which hold ids until
-// ResolveInternalIDs replaces them with the objects. Inlined into each class
+// ResolveInternalIDs replaces them with the objects. The loops that resolve
+// and save the parts only match written in each method. Inlined into each class
 // that has them. Working names.
 #ifndef GAME_RECORD_LINKS_H
 #define GAME_RECORD_LINKS_H
@@ -31,23 +32,6 @@ inline void CheckEnchantmentSlot(Enchantment*& pSlot, PhysicalObject* pObject) {
     if (pSlot && !pSlot->CanEnchant(pObject)) {
         ReportWarning("Enchanting '%s' has invalid cast type for object '%s'.", pSlot->GetObjectID(), pObject->PhysicalObject::GetObjectID());
         pSlot = 0;
-    }
-}
-
-inline void ResolvePartSlot(BodyPart*& pSlot, NonDynamicData* pData) {
-    char* pcID = (char*)pSlot;
-    if (pcID) {
-        pSlot = (BodyPart*)pData->ResolveObject(pcID);
-        free(pcID);
-    }
-}
-
-inline void ResolveWearableParts(WearablePart* pParts, NonDynamicData* pData) {
-    for (int i = 0; i < 7; i++) {
-        if (pParts[i].m_cPart != -1) {
-            ResolvePartSlot(pParts[i].m_pMale, pData);
-            ResolvePartSlot(pParts[i].m_pFemale, pData);
-        }
     }
 }
 

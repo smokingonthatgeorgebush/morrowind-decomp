@@ -2159,6 +2159,8 @@
     "?FUN_004f02c0@SceneObject@@QAEXXZ": "0x004f02c0",
     "?CanEnchant@Enchantment@@QAE_NPAVObject@@@Z": "0x004ab360",
     "?Set@ObjectTypeTag@@QAEXH@Z": "0x004ee8c0",
-    "?SetFlag400@BaseObject@@QAEX_N@Z": "0x004eed10"
+    "?SetFlag400@BaseObject@@QAEX_N@Z": "0x004eed10",
+    "?CopyFrom@Inventory@@QAEXPBV1@@Z": "0x0049a000",
+    "?Save@Inventory@@QAE_NPAVTES3File@@H@Z": "0x004998e0"
   }
 }
