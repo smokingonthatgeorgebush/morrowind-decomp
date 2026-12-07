@@ -1,4 +1,5 @@
 // TES3::Faction: reactions towards the factions the player has joined.
+#include <stdlib.h>
 #include <string.h>
 #include <game/faction.h>
 #include <game/world_controller.h>
@@ -200,4 +201,27 @@ bool Faction::HasNoPlayerData() {
     if (m_iPlayerRank) return false;
     if (m_iPlayerReputation) return false;
     return m_uiPlayerMembershipFlags ? false : true;
+}
+
+Faction::Faction() {
+    memset(m_acObjectID, 0, sizeof(m_acObjectID));
+    memset(m_acName, 0, sizeof(m_acName));
+    memset(m_aacRankNames, 0, sizeof(m_aacRankNames));
+    memset(m_aiAttributes, 0, 0xF0);   // up to the reactions
+    memset(m_aiSkills, 0xFF, sizeof(m_aiSkills));
+    m_iPlayerRank = 0;
+    m_iPlayerReputation = 0;
+    m_uiPlayerMembershipFlags = 0;
+    m_kObjectType.m_iType = 'TCAF';
+}
+
+// Until the ids are resolved (shared strings clear), each reaction owns the
+// other faction's id.
+Faction::~Faction() {
+    while (m_kReactions.m_uiCount) {
+        FactionReaction* pReaction = (FactionReaction*)m_kReactions.GetFirst()->m_pData;
+        m_kReactions.RemoveData(pReaction);
+        if (!GetSharedStrings()) free(pReaction->m_pFaction);
+        delete pReaction;
+    }
 }
