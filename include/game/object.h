@@ -150,6 +150,7 @@ public:
     Object();                                       // 0x004f0be0
     virtual ~Object();                              // 0x004f0ca0
     ReferenceList* GetOwningCollection();           // 0x004f0fb0
+    bool FUN_004f2480();                            // weapons only
     virtual bool LoadMesh();                        // 0x004f1380 (slot 0x134)
     void SetOwningCollection(ReferenceList* pList); // 0x004f0fc0
 

@@ -10,6 +10,10 @@ class TES3File;
 
 class SpellList {
 public:
+    SpellList();                            // 0x004ac610
+    ~SpellList();                           // 0x004ac640
+    void RemoveAll();                       // 0x004ac6e0: frees the ids if unresolved
+    void CopyFrom(SpellList* pFrom);        // 0x004aca60: working name
     void Save(TES3File* pFile);             // 0x004ac8f0: one NPCS per spell
     bool AddByID(const char* pcID);         // 0x004ac750
     void ResolveIDs(NonDynamicData* pData, int iUnused);   // 0x004ac980: working name

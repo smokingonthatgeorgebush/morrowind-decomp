@@ -7,6 +7,10 @@
 #include <windows.h>
 #include <game/tes3_file.h>
 #include <game/debug.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <game/magic_effect.h>
+#include <game/string_buffer.h>
 
 Spell::Spell() {
     m_pcName = 0;
@@ -134,4 +138,47 @@ bool Spell::LoadObjectSpecific(TES3File* pFile) {
         iTag = pFile->GetNextSubrecord();
     }
     return true;
+}
+
+bool Spell::HasOnlyUnflaggedTouchEffects() {
+    bool bResult = false;
+    for (int i = 0; i < 8; i++) {
+        if (m_akEffects[i].m_sEffectID != -1) {
+            bResult = true;
+            if (m_akEffects[i].m_cRangeType != 1) return false;
+            if (g_auiEffectFlags[m_akEffects[i].m_sEffectID] & 0x20000) return false;
+        }
+    }
+    return bResult;
+}
+
+// The id is cut to 31 characters.
+void Spell::SetID(const char* pcID) {
+    char szID[32];
+    if (pcID && strlen(pcID)) {
+        strncpy(szID, pcID, sizeof(szID) - 1);
+        szID[sizeof(szID) - 1] = 0;
+    } else {
+        strcpy(szID, g_szEmptyString);
+    }
+    TES3_SetStringSlot(&m_pcObjectID, szID);
+}
+
+// With auto-calculation on, the cost is the sum of the effects' costs,
+// rounded by way of a string.
+void Spell::CalculateAutoCost(int iUnused) {
+    if (m_usSpellFlags & 1) {
+        float fCost = 0.0f;
+        for (int i = 0; i < 8; i++) {
+            if (m_akEffects[i].m_sEffectID != -1) fCost += Effect::CalculateCost(&m_akEffects[i]);
+        }
+        char* pcBuffer = g_kThreadSafeStringBuffer.Get();
+        sprintf(pcBuffer, "%.0f", fCost);
+        m_usMagickaCost = atoi(pcBuffer);
+    }
+}
+
+void Spell::Copy(BaseObject* pFrom, int iUnused) {
+    *(SpellData*)&m_cCastType = *(SpellData*)&((Spell*)pFrom)->m_cCastType;
+    SetName(pFrom->GetName());
 }
