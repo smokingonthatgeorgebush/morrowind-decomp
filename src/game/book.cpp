@@ -8,6 +8,8 @@
 #include <game/tes3_file.h>
 #include <game/magic.h>
 #include <game/string_buffer.h>
+#include <game/record_script.h>
+#include <game/record_links.h>
 
 Book::Book() {
     m_pcModel = 0;
@@ -108,4 +110,39 @@ bool Book::LoadObjectSpecific(TES3File* pFile) {
         iTag = pFile->GetNextSubrecord();
     }
     return true;
+}
+
+// Books that are not scrolls lose their enchantment.
+void Book::ResolveInternalIDs(NonDynamicData* pData) {
+    if (m_pEnchantment) ResolveEnchantmentSlot(m_pEnchantment, pData, "Unable to locate Enchanting '%s'.");
+    if (!m_iBookType && m_pEnchantment) {
+        ReportWarning("Only scrolls can be enchanted now.\nEnchanting cleared on book '%s'. ", PhysicalObject::GetObjectID());
+        m_pEnchantment = 0;
+    }
+    CheckEnchantmentSlot(m_pEnchantment, this);
+    ResolveScriptSlot((char*&)m_pScript, this);
+    SetSharedStrings(true);
+}
+
+struct BookBlock {
+    int m_ai[5];
+};
+
+void Book::Copy(BaseObject* pFrom, int iUnused) {
+    if (pFrom->m_kObjectType.Get() == 'KOOB') {
+        Book* p = (Book*)pFrom;
+        PhysicalObject::SetID(pFrom->GetObjectID());
+        SetName(pFrom->GetName());
+        SetModelPath(pFrom->GetModelPath());
+        TES3_SetStringSlot(&m_pcIcon, pFrom->GetIconPath());
+        if (!g_pDataHandler->m_pNonDynamicData->m_bIsSavingOrLoading) {
+            SetSourceMod(pFrom->GetSourceMod());
+            SetFlag01(pFrom->GetSourceMod()->GetFlag01());
+            m_uiTextFileOffset = p->m_uiTextFileOffset;
+        }
+        *(BookBlock*)&m_fWeight = *(BookBlock*)&p->m_fWeight;
+        CopyScriptSlot((char*&)m_pScript, this, pFrom);
+        CopyEnchantmentSlot(m_pEnchantment, this, pFrom);
+        SetSharedStrings(pFrom->GetSharedStrings());
+    }
 }

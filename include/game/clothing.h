@@ -8,6 +8,8 @@
 
 class Clothing : public PhysicalObject {
 public:
+    virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004a3590
+    virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x004a2e60
     Clothing();                          // 0x004a2c70
     virtual ~Clothing();                 // 0x004a2d60
     const char* GetSlotName();           // 0x004a38e0

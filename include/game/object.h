@@ -28,6 +28,7 @@ class ActorAnimationController;
 class ObjectTypeTag {
 public:
     int Get();       // 0x004ee8b0
+    void Set(int iType);   // 0x004ee8c0
     int m_iType;     // a four-character code, e.g. 'ACTI' = 0x49544341
 };
 
@@ -129,6 +130,7 @@ public:
     void SetDeleted(bool bDeleted);                        // 0x004eec70
     void SetFlag100(bool bSet);                            // 0x004eed60
     void SetFlag200(bool bSet);                            // 0x004eed90
+    void SetFlag400(bool bSet);                            // 0x004eed10: working name
     void SetFlag40(bool bSet);                             // 0x004eedc0
     void SetFlag80(bool bSet);                             // 0x004eede0
     void SetDisabled(bool bDisabled);                      // 0x004eee10: flag 0x800

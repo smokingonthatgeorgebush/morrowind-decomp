@@ -9,6 +9,7 @@
 #include <game/script.h>
 #include <game/tes3_file.h>
 #include <game/sound.h>
+#include <game/record_script.h>
 
 Light::Light() {
     m_pcModel = 0;
@@ -126,4 +127,58 @@ bool Light::LoadObjectSpecific(TES3File* pFile) {
         iTag = pFile->GetNextSubrecord();
     }
     return true;
+}
+
+void Light::ResolveInternalIDs(NonDynamicData* pData) {
+    ResolveScriptSlot((char*&)m_pScript, this);
+    const char* pcSound = (const char*)m_pSound;
+    if (pcSound) {
+        m_pSound = g_pDataHandler->m_pNonDynamicData->FindSound(pcSound);
+        if (!m_pSound) ReportWarning("Unable to find sound '%s' on object '%s'.", pcSound, GetObjectID());
+        free((void*)pcSound);
+    }
+    SetSharedStrings(true);
+}
+
+struct LightBlock {
+    int m_ai[6];
+};
+
+void Light::Copy(BaseObject* pFrom, int iUnused) {
+    if (pFrom->m_kObjectType.Get() == 'HGIL') {
+        Light* p = (Light*)pFrom;
+        PhysicalObject::SetID(pFrom->GetObjectID());
+        SetName(pFrom->GetName());
+        FUN_004f02c0();
+        SetModelPath(pFrom->GetModelPath());
+        TES3_SetStringSlot(&m_pcIcon, pFrom->GetIconPath());
+        *(LightBlock*)&m_fWeight = *(LightBlock*)&p->m_fWeight;
+        SetFlag400((pFrom->m_uiObjectFlags >> 10) & 1);
+        if (!GetSharedStrings()) {
+            free(m_pScript);
+            free(m_pSound);
+        }
+        if (!pFrom->GetSharedStrings()) {
+            const char* pcScript = (const char*)pFrom->GetScript();
+            if (pcScript && strlen(pcScript)) {
+                char* pcCopy = (char*)malloc(strlen(pcScript) + 1);
+                strcpy(pcCopy, pcScript);
+                m_pScript = (Script*)pcCopy;
+            } else {
+                m_pScript = 0;
+            }
+            const char* pcSound = (const char*)pFrom->GetSound();
+            if (pcSound && strlen(pcSound)) {
+                char* pcCopy = (char*)malloc(strlen(pcSound) + 1);
+                strcpy(pcCopy, pcSound);
+                m_pSound = (Sound*)pcCopy;
+            } else {
+                m_pSound = 0;
+            }
+        } else {
+            m_pScript = pFrom->GetScript();
+            m_pSound = pFrom->GetSound();
+        }
+        SetSharedStrings(pFrom->GetSharedStrings());
+    }
 }

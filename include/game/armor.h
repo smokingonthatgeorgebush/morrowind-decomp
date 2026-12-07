@@ -15,6 +15,8 @@ extern int g_aiArmorSlotWeightGMSTs[];   // 0x007944cc
 
 class Armor : public PhysicalObject {
 public:
+    virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004a0bf0
+    virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x004a0550
     Armor();                                                                      // 0x004a0360
     virtual ~Armor();                                                             // 0x004a0450
     const char* GetSlotName();                                                    // 0x004a1270

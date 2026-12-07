@@ -7,6 +7,8 @@
 
 class Weapon : public PhysicalObject {
 public:
+    virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004f2600
+    virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x004f2060
     bool GetSilver() { return (m_ucMaterialFlags >> 1) & 1; }
     Weapon();                            // 0x004f1ee0
     virtual ~Weapon();                   // 0x004f1fa0

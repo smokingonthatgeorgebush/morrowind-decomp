@@ -7,6 +7,8 @@
 
 class Book : public PhysicalObject {
 public:
+    virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004a24e0
+    virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x004a2040
     virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004a2160
     Book();                            // 0x004a1e90
     virtual ~Book();                   // 0x004a1f70

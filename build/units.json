@@ -235,6 +235,10 @@
           "name": "??1Armor@@UAE@XZ"
         },
         {
+          "address": "0x004a0bf0",
+          "name": "?Copy@Armor@@UAEXPAVBaseObject@@H@Z"
+        },
+        {
           "address": "0x004a0f30",
           "name": "?GetWeightClass@Armor@@QAEHXZ"
         },
@@ -795,12 +799,20 @@
           "name": "??1Book@@UAE@XZ"
         },
         {
+          "address": "0x004a2040",
+          "name": "?ResolveInternalIDs@Book@@UAEXPAVNonDynamicData@@@Z"
+        },
+        {
           "address": "0x004a2160",
           "name": "?LoadObjectSpecific@Book@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x004a2390",
           "name": "?SaveRecordSpecific@Book@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004a24e0",
+          "name": "?Copy@Book@@UAEXPAVBaseObject@@H@Z"
         }
       ]
     },
@@ -1045,6 +1057,10 @@
         {
           "address": "0x004a2d60",
           "name": "??1Clothing@@UAE@XZ"
+        },
+        {
+          "address": "0x004a3590",
+          "name": "?Copy@Clothing@@UAEXPAVBaseObject@@H@Z"
         },
         {
           "address": "0x004a38e0",
@@ -1899,12 +1915,20 @@
           "name": "??1Light@@UAE@XZ"
         },
         {
+          "address": "0x004d1d30",
+          "name": "?ResolveInternalIDs@Light@@UAEXPAVNonDynamicData@@@Z"
+        },
+        {
           "address": "0x004d1dc0",
           "name": "?LoadObjectSpecific@Light@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x004d1fc0",
           "name": "?SaveRecordSpecific@Light@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004d2120",
+          "name": "?Copy@Light@@UAEXPAVBaseObject@@H@Z"
         }
       ]
     },
@@ -3795,7 +3819,7 @@
         },
         {
           "address": "0x004b6190",
-          "name": "?GetFlag01@TES3File@@QAEEXZ"
+          "name": "?GetFlag01@TES3File@@QAE_NXZ"
         },
         {
           "address": "0x004b61d0",
@@ -4138,6 +4162,14 @@
         {
           "address": "0x004f1fa0",
           "name": "??1Weapon@@UAE@XZ"
+        },
+        {
+          "address": "0x004f2060",
+          "name": "?ResolveInternalIDs@Weapon@@UAEXPAVNonDynamicData@@@Z"
+        },
+        {
+          "address": "0x004f2600",
+          "name": "?Copy@Weapon@@UAEXPAVBaseObject@@H@Z"
         }
       ]
     },
