@@ -157,6 +157,9 @@ public:
     bool IsMagicBoltObject();                       // 0x004f2840: working name
     virtual bool LoadMesh();                        // 0x004f1380 (slot 0x134)
     void SetOwningCollection(ReferenceList* pList); // 0x004f0fc0
+    // m_pReferenceToThis, or 0 for instances and actors that are cloned.
+    // Working name.
+    void* GetUniqueReference();                     // 0x004f10d0
 
     NiPointer<NiNode> m_spSceneNode;                // +0x10
     ReferenceList* m_pOwningCollection;             // +0x14
@@ -202,6 +205,10 @@ public:
 };
 MW_ASSERT_OFFSET(SceneObject, m_pAnimationController, 0x30);
 MW_ASSERT_SIZE(SceneObject, 0x34);
+
+// The record tags with a display name each. Working names.
+extern int g_aiObjectTypeTags[24];                  // 0x007925fc
+extern const char* g_apcObjectTypeNames[];          // 0x0079253c
 
 void FUN_00472b70(NiNode* pNode, int i);
 bool IsGold(PhysicalObject* pObject);               // a gold pile, or a reference to one

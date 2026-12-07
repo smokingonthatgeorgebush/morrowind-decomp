@@ -113965,6 +113965,20 @@
           "name": "?CountGameFiles@NonDynamicData@@QAEHH@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/object_virtuals.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f0e20",
+          "name": "?Copy@BaseObject@@UAEXPAV1@H@Z"
+        },
+        {
+          "address": "0x004f0e60",
+          "name": "?GetScale@BaseObject@@UAEMXZ"
+        }
+      ]
     }
   ]
 }
