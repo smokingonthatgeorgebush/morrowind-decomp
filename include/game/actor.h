@@ -43,6 +43,7 @@ struct ItemStack {
     void* m_pVariables;           // +0x08: an array of ItemData*
 };
 
+class MobileActor;
 class Reference;
 
 class TES3File;
@@ -53,6 +54,7 @@ public:
     void CopyFrom(const Inventory* pFrom);           // 0x0049a000: working name
     bool Save(TES3File* pFile, int iUnused);         // 0x004998e0: working name
     ItemStack* FindItemStack(BaseObject* pObject);   // 0x0049a6c0
+    void FUN_0049a190(MobileActor* pMobile);         // 0x0049a190
     void FUN_0049a2b0();                             // 0x0049a2b0: working name
     void FUN_0049a4c0(Reference* pReference);        // 0x0049a4c0
 
@@ -71,6 +73,7 @@ class Actor : public SceneObject {
 public:
     Actor();                                                             // 0x00494b50
     virtual ~Actor();                                                    // 0x00494be0
+    void FUN_00494c70(Actor* pBase, int i);                             // takes on the base record's data
     // Actor flag bit 3. Working name.
     bool GetCloneShared() { return (m_uiActorFlags >> 3) & 1; }
     virtual void VirtualSlot148();

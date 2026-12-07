@@ -2170,6 +2170,17 @@
     "?ResolveTravelDestination@@YA_NPAUTravelDestination@@@Z": "0x004e7d70",
     "?AutoCalculate@NPC@@QAEXXZ": "0x004d78f0",
     "?FUN_004eecc0@BaseObject@@QAEX_N@Z": "0x004eecc0",
-    "?g_aiSchoolSkills@@3PAHA": "0x007926b8"
+    "?g_aiSchoolSkills@@3PAHA": "0x007926b8",
+    "?AddReferenceToCell@NonDynamicData@@QAEXPAVCell@@PAVReference@@@Z": "0x004c17f0",
+    "?FUN_00491a60@@YAXPAVIteratedList@@PAVTES3File@@@Z": "0x00491a60",
+    "?FUN_00494c70@Actor@@QAEXPAV1@H@Z": "0x00494c70",
+    "?FUN_0049a190@Inventory@@QAEXPAVMobileActor@@@Z": "0x0049a190",
+    "?FUN_004ef8d0@PhysicalObject@@QAEPAVNiNode@@PAVReference@@H@Z": "0x004ef8d0",
+    "?FUN_00472b70@@YAXPAVNiNode@@H@Z": "0x00472b70",
+    "??_7CreatureInstance@@6B@": "0x00747bf4",
+    "?SetAIData@CreatureInstance@@QAEXPAXPAVReference@@@Z": "0x0049f090",
+    "?ReevaluateEquipment@CreatureInstance@@UAEXXZ": "0x0049ef60",
+    "?FUN_00491420@@YAXPAVIteratedList@@_N@Z": "0x00491420",
+    "??_7Creature@@6B@": "0x00747a74"
   }
 }

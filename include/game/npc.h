@@ -101,7 +101,9 @@ public:
 MW_ASSERT_OFFSET(NPCInstance, m_pUnknown74, 0x74);
 
 // AI data helpers shared by the actor records (working names).
+void FUN_00491420(IteratedList* pDestinations, bool bOwned);             // frees travel destinations
 void FUN_00491d40(IteratedList* pPackages);
+void FUN_00491a60(IteratedList* pPackages, TES3File* pFile);             // saves the AI packages
 void CopyAIConfig(Actor* pActor, AIConfig* pTo, AIConfig* pFrom);         // 0x00491600
 void FreeAIPackageList(IteratedList* pList, bool bShared);                // 0x00491730
 IteratedList* CloneAIPackageList(IteratedList* pList, bool bShared);      // 0x00491760

@@ -113589,6 +113589,48 @@
         "/MT"
       ],
       "compiler": "vc70"
+    },
+    {
+      "source": "src/game/creature.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049c0c0",
+          "name": "??0Creature@@QAE@XZ"
+        },
+        {
+          "address": "0x0049c280",
+          "name": "??1Creature@@UAE@XZ"
+        },
+        {
+          "address": "0x0049c3c0",
+          "name": "?IsFlyingNonBiped@Creature@@QAE_NXZ"
+        },
+        {
+          "address": "0x0049d030",
+          "name": "?ResolveInternalIDs@Creature@@UAEXPAVNonDynamicData@@@Z"
+        },
+        {
+          "address": "0x0049d410",
+          "name": "??0CreatureInstance@@QAE@XZ"
+        },
+        {
+          "address": "0x0049d4f0",
+          "name": "??0CreatureInstance@@QAE@PAVCreature@@PAVReference@@@Z"
+        },
+        {
+          "address": "0x0049d5f0",
+          "name": "??1CreatureInstance@@UAE@XZ"
+        },
+        {
+          "address": "0x0049e8b0",
+          "name": "?Copy@CreatureInstance@@UAEXPAVBaseObject@@H@Z"
+        },
+        {
+          "address": "0x0049f070",
+          "name": "?CloneNewModelWithBodyParts@CreatureInstance@@UAEPAVNiNode@@PAVReference@@@Z"
+        }
+      ]
     }
   ]
 }
