@@ -128,3 +128,9 @@ void Misc::Copy(BaseObject* pFrom, int iUnused) {
         SetSharedStrings(pFrom->GetSharedStrings());
     }
 }
+
+// NOT MATCHING YET (0x004a68c0): the original loads the dword and masks al;
+// ours is a byte longer.
+bool Misc::IsKey() {
+    return m_uiFlags & 1;
+}

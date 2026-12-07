@@ -36,11 +36,32 @@ enum ClothingSlot {
     CLOTHING_SLOT_AMULET = 9
 };
 
+// The instance data of a stack's items (an NiTArray of ItemData*).
+struct ItemDataArray {
+    void* m_pVirtualTable;        // +0x00
+    ItemData** m_pData;           // +0x04
+    unsigned int m_uiMaxSize;     // +0x08
+    unsigned int m_uiSize;        // +0x0C
+    unsigned int m_uiFilled;      // +0x10
+
+    // NiTArray::RemoveAt, without shrinking.
+    void RemoveAt(unsigned int uiIndex) {
+        if (uiIndex < m_uiMaxSize) {
+            if (uiIndex >= m_uiSize) {
+                m_uiSize = uiIndex + 1;
+            } else if (m_pData[uiIndex]) {
+                m_uiFilled--;
+            }
+            m_pData[uiIndex] = 0;
+        }
+    }
+};
+
 // A count of one object in an inventory, and the instances' data.
 struct ItemStack {
     int m_iCount;                 // +0x00: negative for restocking merchant items
     BaseObject* m_pObject;        // +0x04
-    void* m_pVariables;           // +0x08: an array of ItemData*
+    ItemDataArray* m_pVariables;  // +0x08
 };
 
 class MobileActor;
@@ -48,8 +69,35 @@ class Reference;
 
 class TES3File;
 
+class Apparatus;
+class Weapon;
+
 class Inventory {
 public:
+    Inventory();                                     // 0x00497a20
+    ~Inventory();                                    // 0x00497a50
+    // Working names.
+    void RemoveAllStacks() {
+        while (m_kItemStacks.m_uiCount) {
+            RemoveStack((m_ucFlags & 1) ? (ItemStack*)m_kItemStacks.GetFirst()->m_pData
+                                        : (ItemStack*)m_kItemStacks.GetFirst()->m_pData,
+                        true);
+        }
+    }
+    void Clear();                                    // 0x00497ad0
+    void RemoveStack(ItemStack* pStack, bool bDelete);   // 0x00499040
+    void AddStack(ItemStack* pStack);                // 0x00498900
+    int GetIndexOf(BaseObject* pObject);             // 0x00497b10: -1 if absent
+    ItemData* GetItemData(BaseObject* pObject, int iIndex);   // 0x004997a0
+    bool Contains(BaseObject* pObject);              // 0x0049a680
+    int CountItemDataByCondition(int iCondition);    // 0x0049a9b0
+    int CountSoulGems();                             // 0x0049aa10
+    ItemStack* FindStackByCondition(int iCondition);     // 0x0049aa80
+    void RemoveItemByCondition(MobileActor* pMobile, int iCondition);   // 0x0049ab60
+    void RemoveItemData(MobileActor* pMobile, BaseObject* pObject, ItemData* pItemData);   // 0x00499170
+    ItemStack* FindBestAmmo(Weapon* pWeapon);        // 0x0049b570
+    void UpdateContentFlags();                       // 0x0049b600
+    Apparatus* FindBestApparatus(int iType);         // 0x0049b770
     float CalculateContainedWeight();                // 0x0049a080
     void CopyFrom(const Inventory* pFrom);           // 0x0049a000: working name
     bool Save(TES3File* pFile, int iUnused);         // 0x004998e0: working name
@@ -61,7 +109,8 @@ public:
     // Bit 0: the stacks point at their objects; while it is clear (just
     // loaded) m_pObject holds the object's id instead.
 
-    unsigned int m_uiFlags;       // +0x00
+    unsigned char m_ucFlags;      // +0x00 (MWSE: unsigned int)
+    char m_pad01[3];
     IteratedList m_kItemStacks;   // +0x04
     void* m_pInternalLight;       // +0x18
 };
@@ -96,5 +145,10 @@ public:
 };
 MW_ASSERT_OFFSET(Actor, m_kInventory, 0x3C);
 MW_ASSERT_OFFSET(Actor, m_kEquipment, 0x58);
+
+// Working names.
+int FindItemDataIndex(ItemDataArray* pArray, ItemData* pItemData);   // 0x00497b60
+void RemoveItemDataFromStack(ItemStack* pStack, ItemData* pItemData, bool bDelete);   // 0x0049b7f0
+bool IsSoulGem(BaseObject* pObject);                                 // 0x0049abe0
 
 #endif // GAME_ACTOR_H
