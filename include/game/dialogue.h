@@ -4,6 +4,21 @@
 #define GAME_DIALOGUE_H
 
 #include <game/object.h>
+#include <game/iterated_list.h>
+
+class DialogueInfo;
+class Object;
+class MobileObject;
+class Reference;
+
+// MWSE's DialogueType.
+enum {
+    DIALOGUE_TOPIC = 0,
+    DIALOGUE_VOICE = 1,
+    DIALOGUE_GREETING = 2,
+    DIALOGUE_PERSUASION = 3,
+    DIALOGUE_JOURNAL = 4
+};
 
 // A dialogue topic, greeting, persuasion response, journal entry or voice
 // line set.
@@ -11,8 +26,21 @@ class Dialogue : public BaseObject {
 public:
     // Its name, or "" if it has none.
     const char* GetTopicName();        // 0x004b3120
+    // The rest are working names.
+    explicit Dialogue(unsigned char ucType);            // 0x004b2230
+    void LoadInfoIDs();                                 // 0x004b2660
+    void FreeLoadLinks(int iUnused);                    // 0x004b2720
+    DialogueInfo* FindInfo(const char* pcID);           // 0x004b2920
+    IteratedList::Node* FindInfoNode(const char* pcID); // 0x004b2980
+    bool HasBeenHeard();                                // 0x004b30f0
+
+    // The first response whose conditions pass.
+    DialogueInfo* GetFilteredInfo(Object* pActor, Reference* pReference, bool bUnknown);   // 0x004b29e0
 
     char* m_pcName;                    // +0x10
+    unsigned char m_ucType;            // +0x14: DIALOGUE_*
+    IteratedList m_kInfos;             // +0x18: DialogueInfo*
+    int m_iJournalIndex;               // +0x2C
 };
 
 // The built-in dialogue entries of each type (1 to 3).
@@ -25,6 +53,14 @@ extern int g_aiDialogueEntryCounts[];             // 0x0079331c
 extern DialogueEntry* g_apDialogueEntries[];      // 0x00793328
 
 Dialogue* GetDialogue(int iType, int iIndex);     // 0x004b2c00
+// The rest are working names.
+void ClearDialogueEntries();                      // 0x004b2bd0
+void StripHyperlinkMarks(char* pcText);           // 0x004b2c30: removes '@' and '#'
+// Wraps characters iStart to iEnd of g_pcHyperlinkText in '@' and '#'.
+void __stdcall MarkHyperlink(int iStart, int iEnd);   // 0x004b20e0
+// Fills pTopics with the player's topics that have a response from pActor.
+int CollectTopics(MobileObject* pActor, IteratedList* pTopics);   // 0x004b2f00
+extern char* g_pcHyperlinkText;                   // 0x007ca5ac
 
 // Where a response sits in its topic's list while loading.
 struct DialogueLoadLinkNode {
@@ -35,7 +71,9 @@ struct DialogueLoadLinkNode {
 
 class DialogueInfo : public BaseObject {
 public:
+    bool LoadId();                     // 0x004b1a10
     void UnloadId();                   // 0x004af3a0
+    bool Filter(Object* pActor, Reference* pReference, bool bUnknown, Dialogue* pDialogue);   // 0x004b0190
 
     DialogueLoadLinkNode* m_pLoadLinkNode;   // +0x10
     int m_iType;                       // +0x14

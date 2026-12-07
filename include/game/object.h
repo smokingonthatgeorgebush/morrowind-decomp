@@ -16,6 +16,7 @@ class Race;
 class Class;
 class Faction;
 class Enchantment;
+class NonDynamicData;
 class Reference;
 class IteratedList;
 class ReferenceList;
@@ -42,7 +43,7 @@ public:
     virtual void SetFlagMovedRef(bool bMoved);             // 0x18
     virtual void VirtualSlot1C();
     virtual const char* GetObjectID();                     // 0x20
-    virtual void Copy(BaseObject* pFrom);                  // 0x24
+    virtual void Copy(BaseObject* pFrom, int iUnused);     // 0x24
     virtual void SetID(const char* pcID);                  // 0x28
     virtual NiNode* GetSceneGraphNode();                   // 0x2C
     virtual void VirtualSlot30();
@@ -89,7 +90,7 @@ public:
     virtual Enchantment* SetEnchantment(Enchantment* p);   // 0xD4
     virtual void* GetAIConfig();                           // 0xD8
     virtual void* GetAIConfigsList();                      // 0xDC
-    virtual void ResolveInternalIDs();                     // 0xE0
+    virtual void ResolveInternalIDs(NonDynamicData* pData); // 0xE0
     virtual void VirtualSlotE4();
     virtual bool GetAutoCalc();                            // 0xE8
     virtual void SetAutoCalc(bool bAutoCalc);              // 0xEC
