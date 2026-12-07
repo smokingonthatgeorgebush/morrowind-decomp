@@ -108,7 +108,7 @@ public:
     virtual void VirtualSlot118();
     virtual void ResetVisualNode();                        // 0x11C
     virtual float GetScale();                              // 0x120
-    virtual void SetScale(float fScale);                   // 0x124
+    virtual void SetScale(float fScale, bool bClamp);      // 0x124
     virtual void VirtualSlot128();
     virtual int VirtualSlot12C();
     virtual bool SaveStolenFlags(TES3File* pFile);         // 0x130
@@ -174,6 +174,7 @@ public:
     virtual ~PhysicalObject();                      // 0x004eef50
     virtual const char* GetObjectID();              // 0x20: 0x004ef8c0 ("" without an id; folded_virtuals.cpp)
     virtual void SetID(const char* pcID);           // 0x28: 0x004ef880
+    NiNode* FUN_004ef8d0(Reference* pReference, int i);   // clones the model for a reference
     NiPoint3* GetBoundingBoxMin(NiPoint3* pResult); // 0x004ef7b0: working name
     NiPoint3* GetBoundingBoxMax(NiPoint3* pResult); // 0x004ef7f0: working name
     bool GetStolenFlag(BaseObject* pOwner);
@@ -201,6 +202,7 @@ public:
 MW_ASSERT_OFFSET(SceneObject, m_pAnimationController, 0x30);
 MW_ASSERT_SIZE(SceneObject, 0x34);
 
+void FUN_00472b70(NiNode* pNode, int i);
 bool FUN_0049a7d0(PhysicalObject* pObject);         // the object can't be marked stolen
 
 // The object is one of the built-in markers, effects, gold piles or soul
