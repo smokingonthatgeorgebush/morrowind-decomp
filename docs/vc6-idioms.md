@@ -241,6 +241,17 @@ passes `kParser.m_iError`. Faithful, not beautiful.
 * `a() + b() + c()` may call in another order than written. To call left to
   right, accumulate: `int i = a(); i += b(); i += c(); return i;`.
 
+## Loop tails, deletes and constructor stores
+
+* A search loop ending `je out; jmp top` (instead of `jne top`) came out of
+  `if (p) { do { ... } while ((p = Next()) != 0); }`, not a `for` loop.
+* `delete p` null-checks only when the type has a destructor. A `free` of a
+  member followed by an unchecked `delete` was written out by hand.
+* `if (a) delete x; else delete y; y = 0;` (x and y one union) stores the zero
+  on every path.
+* In a derived constructor, assigning members in the body puts the stores
+  after the vtable store; an initializer list can move them before it.
+
 ## Vtable shape and dead stores
 
 * A table can end before the base class header does: `BaseObject`'s has nine

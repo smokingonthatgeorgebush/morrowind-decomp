@@ -2149,6 +2149,9 @@
     "?FUN_004dc030@Cell@@QAEXPAVReference@@@Z": "0x004dc030",
     "?FUN_0049a4c0@Inventory@@QAEXPAVReference@@@Z": "0x0049a4c0",
     "?GetCount@ReferenceList@@QAEHXZ": "0x004ee8b0",
-    "?ProcessMovedReference@Cell@@QAEXPAUCellMovedReference@@@Z": "0x004dc260"
+    "?ProcessMovedReference@Cell@@QAEXPAUCellMovedReference@@@Z": "0x004dc260",
+    "??0Landscape@@QAE@XZ": "0x004c9ff0",
+    "??_7FogOfWar@@6B@": "0x0074a11c",
+    "??_7InteriorFogOfWar@@6B@": "0x0074a138"
   }
 }

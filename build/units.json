@@ -851,6 +851,10 @@
           "name": "?InsertReference@Cell@@QAEXPAVReference@@@Z"
         },
         {
+          "address": "0x004dc200",
+          "name": "?ProcessMovedReferenceFor@Cell@@QAEXPAVReference@@@Z"
+        },
+        {
           "address": "0x004dc410",
           "name": "?ProcessMovedReferences@Cell@@QAEXXZ"
         },
@@ -891,6 +895,10 @@
           "name": "?SetName@Cell@@UAEXPBD@Z"
         },
         {
+          "address": "0x004e2790",
+          "name": "?GetOrCreateLandscape@Cell@@QAEPAVLandscape@@XZ"
+        },
+        {
           "address": "0x004e2820",
           "name": "?SetLandscape@Cell@@QAEXPAVLandscape@@@Z"
         },
@@ -905,6 +913,54 @@
         {
           "address": "0x004e28d0",
           "name": "?GetRegion@Cell@@QAEPAVRegion@@XZ"
+        },
+        {
+          "address": "0x004e2cd0",
+          "name": "?Save@FogOfWar@@UAEHPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004e2cf0",
+          "name": "??1InteriorFogOfWar@@QAE@XZ"
+        },
+        {
+          "address": "0x004e2d50",
+          "name": "?Save@InteriorFogOfWar@@UAEHPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004e2d90",
+          "name": "?ClearFogOfWar@Cell@@QAEXXZ"
+        },
+        {
+          "address": "0x004e2de0",
+          "name": "?SetExteriorFogOfWar@Cell@@QAE_NHH_N@Z"
+        },
+        {
+          "address": "0x004e2e80",
+          "name": "?SetInteriorFogOfWar@Cell@@QAE_NHHHH_N@Z"
+        },
+        {
+          "address": "0x004e2f00",
+          "name": "?FindInteriorFogOfWar@Cell@@QAEPAVInteriorFogOfWar@@HH_N@Z"
+        },
+        {
+          "address": "0x004e2ff0",
+          "name": "?GetInteriorFogOfWarBits@Cell@@QAEPAIHH@Z"
+        },
+        {
+          "address": "0x004e3010",
+          "name": "?HasSourceMod@Cell@@QAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004e36d0",
+          "name": "?FindMapNote@Cell@@QAEPAUMapNote@@PBM@Z"
+        },
+        {
+          "address": "0x004e38d0",
+          "name": "?RemoveMapNote@Cell@@QAEXPBM@Z"
+        },
+        {
+          "address": "0x004e3950",
+          "name": "?RemoveAllMapNotes@Cell@@QAEXXZ"
         }
       ]
     },

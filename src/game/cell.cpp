@@ -4,6 +4,7 @@
 #include <game/cell.h>
 #include <game/reference.h>
 #include <game/region.h>
+#include <game/tes3_file.h>
 #include <game/util.h>
 #include <game/data_handler.h>
 #include <game/game_setting.h>
@@ -202,4 +203,127 @@ void Cell::SetPathGrid(PathGrid* pPathGrid) {
 void Cell::SetWaterLevel(float fWaterLevel) {
     unsigned char ucFlags = (unsigned char)m_uiCellFlags;
     if ((ucFlags & 1) && !(ucFlags & 0x80)) m_fWaterLevel = fWaterLevel;
+}
+
+void Cell::ProcessMovedReferenceFor(Reference* pReference) {
+    if (pReference) {
+        bool bMoved = (pReference->m_uiObjectFlags >> 6) & 1;
+        if (bMoved) {
+            CellMovedReference* pMoved = FindMovedReference(pReference);
+            if (pMoved) ProcessMovedReference(pMoved);
+        }
+    }
+}
+
+Landscape* Cell::GetOrCreateLandscape() {
+    if (m_uiCellFlags & 1) return 0;
+    if (!m_pLandscape) {
+        m_pLandscape = new Landscape;
+        m_pLandscape->m_iGridX = m_iGridX;
+        m_pLandscape->m_iGridY = m_iGridY;
+    }
+    return m_pLandscape;
+}
+
+int FogOfWar::Save(TES3File* pFile) {
+    return pFile->WriteChunkData('8MAN', m_auiBits, sizeof(m_auiBits));
+}
+
+InteriorFogOfWar::~InteriorFogOfWar() {
+    delete m_pNext;
+}
+
+int InteriorFogOfWar::Save(TES3File* pFile) {
+    struct {
+        signed char m_cX;
+        signed char m_cY;
+        unsigned int m_auiBits[8];
+    } kChunk;
+    kChunk.m_cX = m_cX;
+    kChunk.m_cY = m_cY;
+    memcpy(kChunk.m_auiBits, m_auiBits, sizeof(m_auiBits));
+    return pFile->WriteChunkData('8MAN', &kChunk, sizeof(kChunk));
+}
+
+void Cell::ClearFogOfWar() {
+    if (m_uiCellFlags & 1) delete m_pInteriorFogOfWar;
+    else delete m_pFogOfWar;
+    m_pFogOfWar = 0;
+}
+
+bool Cell::SetExteriorFogOfWar(int iX, int iY, bool bSet) {
+    if (!m_pFogOfWar) m_pFogOfWar = new FogOfWar;
+    bool bWasSet = m_pFogOfWar->SetBit(iX, iY, bSet);
+    if (bWasSet != bSet) SetObjectModified(true);
+    return bWasSet;
+}
+
+bool Cell::SetInteriorFogOfWar(int iSegmentX, int iSegmentY, int iX, int iY, bool bSet) {
+    bool bWasSet = FindInteriorFogOfWar(iSegmentX, iSegmentY, true)->SetBit(iX, iY, bSet);
+    if (bWasSet != bSet) SetObjectModified(true);
+    return bWasSet;
+}
+
+InteriorFogOfWar* Cell::FindInteriorFogOfWar(int iSegmentX, int iSegmentY, bool bCreate) {
+    InteriorFogOfWar* pLast = 0;
+    InteriorFogOfWar* pFog;
+    for (pFog = m_pInteriorFogOfWar; pFog; pFog = pFog->m_pNext) {
+        if (pFog->m_cX == iSegmentX && pFog->m_cY == iSegmentY) break;
+        pLast = pFog;
+    }
+    if (!pFog && bCreate) {
+        if (pLast) {
+            pLast->m_pNext = new InteriorFogOfWar(iSegmentX, iSegmentY);
+            return pLast->m_pNext;
+        }
+        m_pInteriorFogOfWar = new InteriorFogOfWar(iSegmentX, iSegmentY);
+        return m_pInteriorFogOfWar;
+    }
+    return pFog;
+}
+
+unsigned int* Cell::GetInteriorFogOfWarBits(int iSegmentX, int iSegmentY) {
+    InteriorFogOfWar* pFog = FindInteriorFogOfWar(iSegmentX, iSegmentY, false);
+    if (pFog) return pFog->m_auiBits;
+    return 0;
+}
+
+bool Cell::HasSourceMod(TES3File* pFile) {
+    for (IteratedList::Node* pNode = m_kAllSourceMods.GetFirst(); pNode; pNode = m_kAllSourceMods.GetNext()) {
+        if (*(TES3File**)pNode->m_pData == pFile) return true;
+    }
+    return false;
+}
+
+MapNote* Cell::FindMapNote(const float* pfPosition) {
+    if (m_pMapNotes) {
+        IteratedList::Node* pNode = m_pMapNotes->GetFirst();
+        if (pNode) {
+            do {
+                MapNote* pNote = (MapNote*)pNode->m_pData;
+                if (pNote->m_fX == pfPosition[0] && pNote->m_fY == pfPosition[1]) return pNote;
+            } while ((pNode = m_pMapNotes->GetNext()) != 0);
+        }
+    }
+    return 0;
+}
+
+void Cell::RemoveMapNote(const float* pfPosition) {
+    MapNote* pNote = FindMapNote(pfPosition);
+    if (pNote) {
+        m_pMapNotes->RemoveData(pNote);
+        free(pNote->m_pcText);
+        delete pNote;
+    }
+}
+
+void Cell::RemoveAllMapNotes() {
+    if (m_pMapNotes) {
+        for (IteratedList::Node* pNode = m_pMapNotes->GetFirst(); pNode; pNode = m_pMapNotes->GetFirst()) {
+            MapNote* pNote = (MapNote*)pNode->m_pData;
+            m_pMapNotes->RemoveNode(pNode);
+            free(pNote->m_pcText);
+            delete pNote;
+        }
+    }
 }
