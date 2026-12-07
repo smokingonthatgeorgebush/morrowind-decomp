@@ -348,3 +348,13 @@ separate pointer bumped afterwards stops that (Faction load, 0x004aceb0).
 `al` tested just before a call, with no branch after it, is an `if`/`else` (or
 `?:`) with identical arms that VC6 merged (Inventory removal loops,
 0x00497ad0).
+
+## Early returns past a local with a destructor
+
+When two failure paths each destroy a stack object and return, VC6 can merge
+them in the first such function of a file and keep them apart in later ones. If
+the original keeps both, define the function after other code in its class file.
+
+In the same functions (`ReadDescription`), passing a member to a call through a
+one-line `static inline` helper chose the original's register where passing it
+directly did not.

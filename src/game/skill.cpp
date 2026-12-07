@@ -133,3 +133,33 @@ void Skill::Copy(BaseObject* pFrom) {
     SetSourceMod(pSkill->GetSourceMod());
     m_uiDescriptionFileOffset = pSkill->m_uiDescriptionFileOffset;
 }
+
+static inline bool SeekTo(TES3File& kFile, unsigned int uiOffset) {
+    return kFile.SetFilePointer(uiOffset);
+}
+
+// LoadDescription calls this.
+void Skill::ReadDescription() {
+    if (m_pcDescription) return;
+    TES3File* pSource = GetSourceMod();
+    if (!pSource || !m_uiDescriptionFileOffset) return;
+    TES3File kFile(pSource->m_szPath, pSource->m_szFileName, 0);
+    StlList* pFiles = g_pDataHandler->m_pNonDynamicData->m_pGameFiles;
+    kFile.CollectActiveMods2(pFiles, false);
+    if (!kFile.Reopen(0, false)) return;
+    if (!SeekTo(kFile, m_uiDescriptionFileOffset)) {
+        kFile.Close();
+        return;
+    }
+    if (kFile.GetFirstSubrecord() != 'LIKS') {
+        kFile.Close();
+        return;
+    }
+    do {
+        if (kFile.GetNextSubrecord() == 'CSED') {
+            m_pcDescription = (char*)calloc(1, kFile.m_kCurrentChunkHeader.m_uiSize + 1);
+            kFile.ReadChunkData(m_pcDescription, 0);
+            kFile.Close();
+        }
+    } while (!m_pcDescription && kFile.HasNextSubrecord());
+}
