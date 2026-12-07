@@ -38,8 +38,8 @@ ItemData::ItemData() {
     m_iCount = 1;
     m_pOwner = 0;
     m_pRequirement = 0;
-    m_iUnknown0C = 0;
-    m_fCondition = -1.0f;
+    m_iCondition = 0;
+    m_fCharge = -1.0f;
     m_pScript = 0;
     m_pVariables = 0;
 }

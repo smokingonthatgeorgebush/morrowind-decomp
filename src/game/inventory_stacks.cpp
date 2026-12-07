@@ -74,7 +74,7 @@ bool IsGold(PhysicalObject* pObject) {
 
 void Inventory::AddItemWithCondition(MobileActor* pMobile, int iCondition, BaseObject* pObject) {
     ItemData* pItemData = new ItemData;
-    *(int*)&pItemData->m_fCondition = iCondition;
+    pItemData->m_iSoul = iCondition;
     AddItem(pMobile, pObject, 1, false, &pItemData);
 }
 
