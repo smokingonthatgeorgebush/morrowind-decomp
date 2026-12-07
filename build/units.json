@@ -3676,6 +3676,34 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00480c40",
+          "name": "??0Region@@QAE@XZ"
+        },
+        {
+          "address": "0x00480d10",
+          "name": "??1Region@@UAE@XZ"
+        },
+        {
+          "address": "0x00480dc0",
+          "name": "?ResolveSleepCreature@Region@@QAEXPAVNonDynamicData@@@Z"
+        },
+        {
+          "address": "0x00480e10",
+          "name": "?CopyFrom@Region@@QAEXPAV1@@Z"
+        },
+        {
+          "address": "0x00480fc0",
+          "name": "?LoadObjectSpecific@Region@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x00481230",
+          "name": "?SetWeatherChance@Region@@QAE_NHC@Z"
+        },
+        {
+          "address": "0x00481250",
+          "name": "?GetRandomSound@Region@@QAEPAVSound@@XZ"
+        },
+        {
           "address": "0x00481310",
           "name": "?SaveRecordSpecific@Region@@UAE_NPAVTES3File@@@Z"
         }
