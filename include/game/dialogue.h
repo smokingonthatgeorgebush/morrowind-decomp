@@ -34,6 +34,12 @@ public:
     virtual ~Dialogue();                                // 0x004b22d0
     // The rest are working names.
     explicit Dialogue(unsigned char ucType);            // 0x004b2230
+    virtual bool LoadObjectSpecific(TES3File* pFile);   // 0x04 (override): 0x004b2460
+    virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004b2380
+    void Copy(Dialogue* pFrom);                         // 0x004b2790
+    // Places the response after the one it names as previous, or at the end.
+    void AddInfo(DialogueInfo* pInfo, bool bAppend);    // 0x004b2840
+    void ResetResponses();                              // 0x004b2e00
     void LoadInfoIDs();                                 // 0x004b2660
     void FreeLoadLinks(int iUnused);                    // 0x004b2720
     DialogueInfo* FindInfo(const char* pcID);           // 0x004b2920
@@ -52,7 +58,7 @@ public:
 // The built-in dialogue entries of each type (1 to 3).
 struct DialogueEntry {
     Dialogue* m_pDialogue;             // +0x00
-    int m_iUnknown04;                  // +0x04
+    const char* m_pcName;              // +0x04
 };
 
 extern int g_aiDialogueEntryCounts[];             // 0x0079331c
@@ -61,6 +67,10 @@ extern DialogueEntry* g_apDialogueEntries[];      // 0x00793328
 Dialogue* GetDialogue(int iType, int iIndex);     // 0x004b2c00
 // The rest are working names.
 void ClearDialogueEntries();                      // 0x004b2bd0
+void CreateBuiltInDialogues();                    // 0x004b2aa0
+void SortDialoguesByNameLength();                 // 0x004b2c90: longest first
+void ResetModifiedDialogues();                    // 0x004b2d70
+extern const char* g_apcDialogueTypeNames[];      // 0x00793200
 void StripHyperlinkMarks(char* pcText);           // 0x004b2c30: removes '@' and '#'
 // Wraps characters iStart to iEnd of g_pcHyperlinkText in '@' and '#'.
 void __stdcall MarkHyperlink(int iStart, int iEnd);   // 0x004b20e0

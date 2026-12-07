@@ -1215,12 +1215,28 @@
           "name": "??1Dialogue@@UAE@XZ"
         },
         {
+          "address": "0x004b2380",
+          "name": "?SaveRecordSpecific@Dialogue@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004b2460",
+          "name": "?LoadObjectSpecific@Dialogue@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004b2660",
           "name": "?LoadInfoIDs@Dialogue@@QAEXXZ"
         },
         {
           "address": "0x004b2720",
           "name": "?FreeLoadLinks@Dialogue@@QAEXH@Z"
+        },
+        {
+          "address": "0x004b2790",
+          "name": "?Copy@Dialogue@@QAEXPAV1@@Z"
+        },
+        {
+          "address": "0x004b2840",
+          "name": "?AddInfo@Dialogue@@QAEXPAVDialogueInfo@@_N@Z"
         },
         {
           "address": "0x004b2920",
@@ -1235,12 +1251,28 @@
           "name": "?GetFilteredInfo@Dialogue@@QAEPAVDialogueInfo@@PAVObject@@PAVReference@@_N@Z"
         },
         {
+          "address": "0x004b2aa0",
+          "name": "?CreateBuiltInDialogues@@YAXXZ"
+        },
+        {
           "address": "0x004b2bd0",
           "name": "?ClearDialogueEntries@@YAXXZ"
         },
         {
           "address": "0x004b2c00",
           "name": "?GetDialogue@@YAPAVDialogue@@HH@Z"
+        },
+        {
+          "address": "0x004b2c90",
+          "name": "?SortDialoguesByNameLength@@YAXXZ"
+        },
+        {
+          "address": "0x004b2d70",
+          "name": "?ResetModifiedDialogues@@YAXXZ"
+        },
+        {
+          "address": "0x004b2e00",
+          "name": "?ResetResponses@Dialogue@@QAEXXZ"
         },
         {
           "address": "0x004b30f0",
