@@ -5,6 +5,8 @@
 #include <game/reference.h>
 #include <game/region.h>
 #include <game/util.h>
+#include <game/data_handler.h>
+#include <game/game_setting.h>
 
 void Cell::SetModified(bool bModified) {
     unsigned char* pucFlags = (unsigned char*)&m_uiCellFlags;
@@ -91,4 +93,113 @@ Reference* __stdcall FindReferenceByTargetID(unsigned int uiTargetID, bool bSkip
         pReference = pList->GetNext(pReference);
     }
     return 0;
+}
+
+Reference* __stdcall FindReferenceBySourceID(unsigned int uiSourceID, bool bSkipDeleted, ReferenceList* pList) {
+    if (!pList) return 0;
+    Reference* pReference = pList->GetHead();
+    while (pReference) {
+        if (pReference->m_uiSourceID == uiSourceID) {
+            if (!bSkipDeleted) return pReference;
+            bool bDeleted = (pReference->m_uiObjectFlags >> 5) & 1;
+            if (!bDeleted) return pReference;
+        }
+        pReference = pList->GetNext(pReference);
+    }
+    return 0;
+}
+
+Reference* Cell::GetReferenceBySourceID(unsigned int uiSourceID, bool bSkipDeleted) {
+    Reference* pReference = FindReferenceBySourceID(uiSourceID, bSkipDeleted, &m_kActors);
+    if (pReference) return pReference;
+    pReference = FindReferenceBySourceID(uiSourceID, bSkipDeleted, &m_kPersistentRefs);
+    if (pReference) return pReference;
+    pReference = FindReferenceBySourceID(uiSourceID, bSkipDeleted, &m_kTemporaryRefs);
+    if (pReference) return pReference;
+    return 0;
+}
+
+void Cell::ProcessMovedReferences() {
+    if (m_pMovedReferences) {
+        for (IteratedList::Node* pNode = m_pMovedReferences->GetFirst(); pNode; pNode = m_pMovedReferences->GetNext()) {
+            ProcessMovedReference((CellMovedReference*)pNode->m_pData);
+        }
+    }
+}
+
+CellMovedReference* Cell::FindMovedReference(Reference* pReference) {
+    if (m_pMovedReferences) {
+        for (IteratedList::Node* pNode = m_pMovedReferences->GetFirst(); pNode; pNode = m_pMovedReferences->GetNext()) {
+            CellMovedReference* pMoved = (CellMovedReference*)pNode->m_pData;
+            if (pMoved && pMoved->m_pReference == pReference) return pMoved;
+        }
+    }
+    return 0;
+}
+
+void Cell::RemoveMovedReference(CellMovedReference* pMoved) {
+    if (pMoved) {
+        m_pMovedReferences->RemoveData(pMoved);
+        if (!m_pMovedReferences->m_uiCount) {
+            delete m_pMovedReferences;
+            m_pMovedReferences = 0;
+        }
+    }
+}
+
+void Cell::DeleteMovedReferences() {
+    if (m_pMovedReferences) {
+        for (IteratedList::Node* pNode = m_pMovedReferences->GetFirst(); pNode; pNode = m_pMovedReferences->GetFirst()) {
+            delete (CellMovedReference*)pNode->m_pData;
+            m_pMovedReferences->RemoveNode(pNode);
+        }
+        delete m_pMovedReferences;
+        m_pMovedReferences = 0;
+    }
+}
+
+void Cell::SetFlag10(bool bSet) {
+    unsigned char* pucFlags = (unsigned char*)&m_uiCellFlags;
+    if (bSet) *pucFlags |= 0x10;
+    else *pucFlags &= ~0x10;
+}
+
+int Cell::GetReferenceCount() {
+    int iCount = m_kActors.GetCount();
+    iCount += m_kPersistentRefs.GetCount();
+    iCount += m_kTemporaryRefs.GetCount();
+    return iCount;
+}
+
+void Cell::SetInterior(bool bInterior) {
+    unsigned char* pucFlags = (unsigned char*)&m_uiCellFlags;
+    if (bInterior) *pucFlags |= 0x1;
+    else *pucFlags &= ~0x1;
+}
+
+// An unnamed exterior cell shows its region's name, or the default cell name.
+const char* Cell::GetDisplayName() {
+    if (!(m_uiCellFlags & 1) && (!m_pcName || !*m_pcName)) {
+        if (m_pRegion) return m_pRegion->m_szName;
+        return g_pDataHandler->m_pNonDynamicData->m_ppGameSettings[GMST_sDefaultCellname]->m_pcValue;
+    }
+    if (m_pcName) return m_pcName;
+    return g_szEmptyString;
+}
+
+void Cell::SetLandscape(Landscape* pLandscape) {
+    if (m_pLandscape) delete m_pLandscape;
+    m_pLandscape = pLandscape;
+}
+
+void Cell::SetPathGrid(PathGrid* pPathGrid) {
+    if (pPathGrid) {
+        delete m_pPathGrid;
+        m_pPathGrid = pPathGrid;
+    }
+}
+
+void Cell::SetWaterLevel(float fWaterLevel) {
+    unsigned char ucFlags = (unsigned char)m_uiCellFlags;
+    if ((ucFlags & 1) && !(ucFlags & 0x80)) m_fWaterLevel = fWaterLevel;
 }

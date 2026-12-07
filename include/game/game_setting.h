@@ -16,6 +16,9 @@ MW_ASSERT_SIZE(GameSettingInfo, 0x14);
 
 extern GameSettingInfo g_akGameSettingInfo[];   // 0x00794800
 
+// Index of a setting in NonDynamicData::m_ppGameSettings.
+const int GMST_sDefaultCellname = 952;
+
 class GameSetting : public BaseObject {
 public:
     virtual ~GameSetting();            // 0x004b6e80
