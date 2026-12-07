@@ -7,7 +7,7 @@
 class Class : public BaseObject {
 public:
     virtual bool SaveRecordSpecific(TES3File* pFile);    // 0x08 (override): 0x004a7fc0
-    virtual void Copy(BaseObject* pFrom);                // 0x24 (override): 0x004a8490
+    void Copy(BaseObject* pFrom);                        // 0x004a8490: in no vtable
     const char* LoadDescription();                       // 0x004a81d0
     void SetDescription(const char* pcDescription);      // 0x004a8200
     void ReadDescription();                              // 0x004a8280: from the source file

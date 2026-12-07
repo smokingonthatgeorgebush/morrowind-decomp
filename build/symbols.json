@@ -2140,6 +2140,9 @@
     "?ReadHeader@TES3File@@QAEHXZ": "0x004b4940",
     "?AddByID@SpellList@@QAE_NPBD@Z": "0x004ac750",
     "?Clear@IteratedList@@QAEXXZ": "0x0047e2f0",
-    "?AddList@IteratedList@@QAEXPAV1@@Z": "0x0047e3c0"
+    "?AddList@IteratedList@@QAEXPAV1@@Z": "0x0047e3c0",
+    "?Filter@DialogueInfo@@QAE_NPAVObject@@PAVReference@@_NPAVDialogue@@@Z": "0x004b0190",
+    "?g_pcHyperlinkText@@3PADA": "0x007ca5ac",
+    "?LoadId@DialogueInfo@@QAE_NXZ": "0x004b1a10"
   }
 }

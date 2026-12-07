@@ -878,7 +878,7 @@
         },
         {
           "address": "0x004a8490",
-          "name": "?Copy@Class@@UAEXPAVBaseObject@@@Z"
+          "name": "?Copy@Class@@QAEXPAVBaseObject@@@Z"
         }
       ]
     },
@@ -979,8 +979,44 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004b20e0",
+          "name": "?MarkHyperlink@@YGXHH@Z"
+        },
+        {
+          "address": "0x004b2230",
+          "name": "??0Dialogue@@QAE@E@Z"
+        },
+        {
+          "address": "0x004b2660",
+          "name": "?LoadInfoIDs@Dialogue@@QAEXXZ"
+        },
+        {
+          "address": "0x004b2720",
+          "name": "?FreeLoadLinks@Dialogue@@QAEXH@Z"
+        },
+        {
+          "address": "0x004b2920",
+          "name": "?FindInfo@Dialogue@@QAEPAVDialogueInfo@@PBD@Z"
+        },
+        {
+          "address": "0x004b2980",
+          "name": "?FindInfoNode@Dialogue@@QAEPAUNode@IteratedList@@PBD@Z"
+        },
+        {
+          "address": "0x004b29e0",
+          "name": "?GetFilteredInfo@Dialogue@@QAEPAVDialogueInfo@@PAVObject@@PAVReference@@_N@Z"
+        },
+        {
+          "address": "0x004b2bd0",
+          "name": "?ClearDialogueEntries@@YAXXZ"
+        },
+        {
           "address": "0x004b2c00",
           "name": "?GetDialogue@@YAPAVDialogue@@HH@Z"
+        },
+        {
+          "address": "0x004b30f0",
+          "name": "?HasBeenHeard@Dialogue@@QAE_NXZ"
         }
       ]
     },
@@ -1507,6 +1543,10 @@
           "name": "?LoadObjectSpecific@LeveledCreature@@UAE_NPAVTES3File@@@Z"
         },
         {
+          "address": "0x004cf770",
+          "name": "?ResolveInternalIDs@LeveledCreature@@UAEXPAVNonDynamicData@@@Z"
+        },
+        {
           "address": "0x004cfc40",
           "name": "?RemoveEntry@LeveledCreature@@QAE_NPAVBaseObject@@G@Z"
         },
@@ -1539,6 +1579,10 @@
         {
           "address": "0x004d0780",
           "name": "?LoadObjectSpecific@LeveledItem@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004d0ad0",
+          "name": "?ResolveInternalIDs@LeveledItem@@UAEXPAVNonDynamicData@@@Z"
         },
         {
           "address": "0x004d0e60",

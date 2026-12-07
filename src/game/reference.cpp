@@ -85,7 +85,8 @@ void* Reference::GetAttachedTravelDestination() {
 }
 
 // NOT MATCHING YET (0x004e4c10): right shape; the original keeps the
-// attachment in edi and its type in esi (ours swaps them).
+// attachment in edi and its type in esi (ours swaps them). A local for the
+// type does not change this.
 void Reference::RemoveAttachment(Attachment* pAttachment) {
     Attachment* pPrev = 0;
     for (Attachment* p = m_pAttachments; p; p = p->m_pNext) {

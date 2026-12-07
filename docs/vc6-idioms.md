@@ -221,6 +221,14 @@ passes `kParser.m_iError`. Faithful, not beautiful.
 * Case blocks come out in source order, which is not the file's chunk order.
 * A struct with a constructor cannot be an unnamed local type (C2639).
 
+## Vtable shape and dead stores
+
+* A table can end before the base class header does: `BaseObject`'s has nine
+  slots (to 0x20). A `ret 4` "override" past that is the next table's deleting
+  destructor, so check the slot's pop size across several real tables.
+* Two stores to the same byte surviving (`mov [x],0; mov [x],al`) came from
+  `memset(&m_ucType, 0, 1);` before the assignment; a plain `= 0` is removed.
+
 ## Trivial accessors and folded thunks (generated)
 
 `tools/gen_tiny_getters.py` recognises the small call-free function shapes

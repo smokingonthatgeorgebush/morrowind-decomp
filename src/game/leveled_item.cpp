@@ -4,6 +4,8 @@
 #include <string.h>
 #include <windows.h>
 #include <game/tes3_file.h>
+#include <game/data_handler.h>
+#include <game/debug.h>
 
 LeveledItem::LeveledItem() {
     PhysicalObject::SetID(0);
@@ -137,4 +139,70 @@ bool LeveledItem::LoadObjectSpecific(TES3File* pFile) {
     SetSharedStrings(false);
     m_uiObjectFlags = pFile->m_kCurrentFormHeader.m_uiFlags;
     return true;
+}
+
+// A resolved list is copied entry by entry; an unresolved one as its raw array.
+// NOT MATCHING YET (0x004d0920): 6 bytes, scratch registers only (ours uses cl and
+// edx where the original reuses eax). Tried: early return, other casts of
+// pFrom, an id local, and helper forms of the cleanup and the copy loop.
+void LeveledItem::Copy(BaseObject* pFrom, int iUnused) {
+    if (pFrom) {
+        LeveledItem* pList = (LeveledItem*)pFrom;
+        m_uiFlags = pList->m_uiFlags;
+        m_cChanceForNothing = pList->m_cChanceForNothing;
+        PhysicalObject::SetID(pFrom->GetObjectID());
+        m_iItemCount = pList->m_iItemCount;
+        if (GetSharedStrings()) {
+            if (m_pItemList->m_uiCount) {
+                for (IteratedList::Node* pNode = m_pItemList->GetFirst(); pNode; pNode = m_pItemList->GetNext()) {
+                    operator delete(pNode->m_pData);
+                    m_pItemList->RemoveNode(pNode);
+                }
+            }
+        } else {
+            free(m_pItemList);
+            m_pItemList = 0;
+        }
+        delete m_pItemList;
+        SetSharedStrings(pFrom->GetSharedStrings());
+        if (GetSharedStrings()) {
+            m_pItemList = new IteratedList;
+            IteratedList* pEntries = pList->m_pItemList;
+            if (pEntries->m_uiCount) {
+                for (IteratedList::Node* pNode = pEntries->GetFirst(); pNode; pNode = pEntries->GetNext()) {
+                    LeveledListNode* pNew = new LeveledListNode;
+                    LeveledListNode* pEntry = (LeveledListNode*)pNode->m_pData;
+                    pNew->m_usLevel = pEntry->m_usLevel;
+                    pNew->m_pObject = pEntry->m_pObject;
+                    m_pItemList->AddTail(pNew);
+                }
+            }
+        } else {
+            void* pEntries = malloc(m_iItemCount * sizeof(LeveledListLoadEntry));
+            memcpy(pEntries, pList->m_pItemList, m_iItemCount * sizeof(LeveledListLoadEntry));
+            m_pItemList = (IteratedList*)pEntries;
+        }
+    }
+}
+
+// Turns the id and level array read from the file into the entry list.
+void LeveledItem::ResolveInternalIDs(NonDynamicData* pData) {
+    if (!GetSharedStrings()) {
+        LeveledListLoadEntry* pEntries = (LeveledListLoadEntry*)m_pItemList;
+        m_pItemList = new IteratedList;
+        for (int i = 0; i < m_iItemCount; i++) {
+            LeveledListNode* pNew = new LeveledListNode;
+            pNew->m_usLevel = pEntries[i].m_usLevel;
+            pNew->m_pObject = g_pDataHandler->m_pNonDynamicData->ResolveObject(pEntries[i].m_szID);
+            if (!pNew->m_pObject) {
+                ReportWarning("Unable to locate object '%s' in Leveled Item '%s'.", pEntries[i].m_szID, PhysicalObject::GetObjectID());
+                delete pNew;
+            } else {
+                pNew->m_pObject->VirtualSlot128();
+                m_pItemList->AddTail(pNew);
+            }
+        }
+        free(pEntries);
+        SetSharedStrings(true);
+    }
 }
