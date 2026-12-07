@@ -7,11 +7,14 @@
 
 class Birthsign : public BaseObject {
 public:
+    Birthsign();                               // 0x004745c0
+    virtual ~Birthsign();                      // 0x00474680
     virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x00474840
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x00474720
     const char* GetDescription();              // 0x00474990
     void ReadDescription();                    // 0x004749b0: from the source file
     void FreeDescription();                    // 0x00474b70
+    void ResolveSpells(NonDynamicData* pData); // 0x00474cd0: working name
 
     char m_szID[32];                           // +0x10
     char* m_pcName;                            // +0x30

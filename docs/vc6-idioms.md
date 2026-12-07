@@ -334,3 +334,11 @@ A strength-reduced loop that copies two-field entries keeps a second source
 pointer for the second field only when both fields are assigned one by one in
 the method (Race::CopyFrom, 0x004a7d40). A `float` field copied with `fld` and
 `fstp` rather than `mov` went through an inline helper taking `float` by value.
+
+## Loaders: sizes and running indexes
+
+`calloc(1, size + 1)` for a chunk-sized string takes a different register
+unless the size is first put in a local (Skill load, 0x004a8870). A loader
+that fills the next array element per chunk is `Read(a[i++], n)`: the index is
+advanced before the call, so the call can be shared with other cases. A
+separate pointer bumped afterwards stops that (Faction load, 0x004aceb0).

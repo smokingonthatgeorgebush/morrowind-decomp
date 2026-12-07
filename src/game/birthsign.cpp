@@ -8,6 +8,26 @@
 #include <game/util.h>
 #include <game/string_buffer.h>
 
+Birthsign::Birthsign() {
+    memset(m_szID, 0, sizeof(m_szID));
+    m_pcName = 0;
+    m_pcTexturePath = 0;
+    TES3_SetStringSlot(&m_pcName, 0);
+    TES3_SetStringSlot(&m_pcTexturePath, 0);
+    m_pcDescription = 0;
+    m_kObjectType.m_iType = 'NGSB';
+    SetSharedStrings(true);
+    m_uiDescriptionFileOffset = 0;
+}
+
+Birthsign::~Birthsign() {
+    if (m_pcDescription) free(m_pcDescription);
+    m_pcDescription = 0;
+    m_kSpells.RemoveAll();
+    TES3_SetStringSlot(&m_pcName, 0);
+    TES3_SetStringSlot(&m_pcTexturePath, 0);
+}
+
 const char* Birthsign::GetDescription() {
     if (!g_pDataHandler->m_pNonDynamicData->m_bIsModifyingMasters) ReadDescription();
     return m_pcDescription;
@@ -87,4 +107,11 @@ bool Birthsign::LoadObjectSpecific(TES3File* pFile) {
     } while (pFile->HasNextSubrecord());
     SetSharedStrings(false);
     return true;
+}
+
+void Birthsign::ResolveSpells(NonDynamicData* pData) {
+    if (!GetSharedStrings()) {
+        m_kSpells.ResolveIDs(pData, 0);
+        SetSharedStrings(true);
+    }
 }

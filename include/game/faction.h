@@ -31,6 +31,8 @@ class Faction : public BaseObject {
 public:
     Faction();                                           // 0x004acc20
     virtual ~Faction();                                  // 0x004accf0
+    virtual bool SaveRecordSpecific(TES3File* pFile);    // 0x08 (override): 0x004acda0
+    virtual bool LoadObjectSpecific(TES3File* pFile);    // 0x04 (override): 0x004aceb0
     bool GetPlayerJoined() { return (m_uiPlayerMembershipFlags & 1) != 0; }
     bool GetPlayerExpelled() { return (m_uiPlayerMembershipFlags >> 1) & 1; }
     // What the player meets for the next rank: 0 nothing, 1 the attributes

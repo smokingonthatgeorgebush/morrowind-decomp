@@ -8,6 +8,8 @@
 #include <game/game_setting.h>
 #include <game/string_buffer.h>
 #include <game/ui.h>
+#include <windows.h>
+#include <game/tes3_file.h>
 
 int Faction::GetAdvancementPotential() {
     int iNextRank = m_iPlayerRank + 1;
@@ -224,4 +226,68 @@ Faction::~Faction() {
         if (!GetSharedStrings()) free(pReaction->m_pFaction);
         delete pReaction;
     }
+}
+
+// An ANAM and INTV pair for each reaction to a faction that still exists.
+bool Faction::SaveRecordSpecific(TES3File* pFile) {
+    WriteFileHeader(pFile);
+    pFile->WriteChunkData('EMAN', m_acObjectID, lstrlenA(m_acObjectID) + 1);
+    pFile->WriteChunkData('MANF', m_acName, lstrlenA(m_acName) + 1);
+    for (int i = 0; i < 10; i++) {
+        if (strlen(m_aacRankNames[i])) pFile->WriteChunkData('MANR', m_aacRankNames[i], 32);
+    }
+    pFile->WriteChunkData('TDAF', m_aiAttributes, 0xF0);
+    for (IteratedList::Node* p = m_kReactions.GetFirst(); p; p = m_kReactions.GetNext()) {
+        FactionReaction* pReaction = (FactionReaction*)p->m_pData;
+        if (!pReaction->m_pFaction->GetDeleted() && strlen(pReaction->m_pFaction->m_acObjectID)) {
+            pFile->WriteChunkData('MANA', pReaction->m_pFaction->m_acObjectID, strlen(pReaction->m_pFaction->m_acObjectID));
+            pFile->WriteChunkData('VTNI', &pReaction->m_iReaction, 4);
+        }
+    }
+    pFile->EndRecord();
+    return true;
+}
+
+// An ANAM waits in the string buffer until the INTV that goes with it.
+bool Faction::LoadObjectSpecific(TES3File* pFile) {
+    char* pcBuffer = g_kThreadSafeStringBuffer.Get();
+    if (pFile->GetFirstSubrecord() != 'TCAF') return false;
+    m_uiObjectFlags = pFile->m_kCurrentFormHeader.m_uiFlags;
+    int iRank = 0;
+    int iTag = pFile->GetNextSubrecord();
+    while (iTag) {
+            switch (iTag) {
+            case 'MANA':
+                memset(pcBuffer, 0, 0x200);
+                pFile->ReadChunkData(pcBuffer, 32);
+                break;
+            case 'EMAN':
+                pFile->ReadChunkData(m_acObjectID, 32);
+                break;
+            case 'ELED':
+                SetDeleted(true);
+                break;
+            case 'MANF':
+                pFile->ReadChunkData(m_acName, 32);
+                break;
+            case 'VTNI': {
+                FactionReaction* pReaction = new FactionReaction;
+                pFile->ReadChunkData(&pReaction->m_iReaction, 0);
+                pReaction->m_pFaction = (Faction*)calloc(1, strlen(pcBuffer) + 1);
+                strcpy((char*)pReaction->m_pFaction, pcBuffer);
+                m_kReactions.AddTail(pReaction);
+                break;
+            }
+            case 'TDAF':
+                memset(m_aiAttributes, 0, 0xF0);
+                pFile->ReadChunkData(m_aiAttributes, 0xF0);
+                break;
+            case 'MANR':
+                pFile->ReadChunkData(m_aacRankNames[iRank++], 32);
+                break;
+            }
+        if (!pFile->HasNextSubrecord()) break;
+        iTag = pFile->GetNextSubrecord();
+    }
+    return true;
 }

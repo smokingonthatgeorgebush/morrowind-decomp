@@ -703,6 +703,14 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004745c0",
+          "name": "??0Birthsign@@QAE@XZ"
+        },
+        {
+          "address": "0x00474680",
+          "name": "??1Birthsign@@UAE@XZ"
+        },
+        {
           "address": "0x00474720",
           "name": "?SaveRecordSpecific@Birthsign@@UAE_NPAVTES3File@@@Z"
         },
@@ -713,6 +721,10 @@
         {
           "address": "0x00474b70",
           "name": "?FreeDescription@Birthsign@@QAEXXZ"
+        },
+        {
+          "address": "0x00474cd0",
+          "name": "?ResolveSpells@Birthsign@@QAEXPAVNonDynamicData@@@Z"
         }
       ]
     },
@@ -1027,6 +1039,10 @@
         {
           "address": "0x004a7fc0",
           "name": "?SaveRecordSpecific@Class@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004a8050",
+          "name": "?LoadObjectSpecific@Class@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x004a81d0",
@@ -1375,6 +1391,14 @@
         {
           "address": "0x004accf0",
           "name": "??1Faction@@UAE@XZ"
+        },
+        {
+          "address": "0x004acda0",
+          "name": "?SaveRecordSpecific@Faction@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004aceb0",
+          "name": "?LoadObjectSpecific@Faction@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x004ad2e0",
@@ -3602,12 +3626,28 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004a8730",
+          "name": "?Clear@Skill@@QAEXXZ"
+        },
+        {
+          "address": "0x004a87a0",
+          "name": "??1Skill@@UAE@XZ"
+        },
+        {
           "address": "0x004a87d0",
           "name": "?SaveRecordSpecific@Skill@@UAE_NPAVTES3File@@@Z"
         },
         {
+          "address": "0x004a8870",
+          "name": "?LoadObjectSpecific@Skill@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004a8990",
           "name": "?LoadDescription@Skill@@QAEPBDXZ"
+        },
+        {
+          "address": "0x004a89b0",
+          "name": "?Copy@Skill@@QAEXPAVBaseObject@@@Z"
         },
         {
           "address": "0x004a8c60",
