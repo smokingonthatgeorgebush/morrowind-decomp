@@ -1115,6 +1115,14 @@
         {
           "address": "0x004a4070",
           "name": "?Copy@Container@@UAEXPAVBaseObject@@H@Z"
+        },
+        {
+          "address": "0x004a4410",
+          "name": "??0ContainerInstance@@QAE@XZ"
+        },
+        {
+          "address": "0x004a5250",
+          "name": "?Copy@ContainerInstance@@UAEXPAVBaseObject@@H@Z"
         }
       ]
     },
@@ -3018,6 +3026,10 @@
           "name": "?SetHairID@NPC@@QAEXPBD@Z"
         },
         {
+          "address": "0x004d9870",
+          "name": "?Copy@NPCInstance@@UAEXPAVBaseObject@@H@Z"
+        },
+        {
           "address": "0x004da5e0",
           "name": "?IsGuard@NPC@@QAE_NXZ"
         },
@@ -3220,6 +3232,10 @@
         {
           "address": "0x004a7cd0",
           "name": "?ResolveInternalIDs@Race@@UAEXPAVNonDynamicData@@@Z"
+        },
+        {
+          "address": "0x004a7d40",
+          "name": "?CopyFrom@Race@@QAEXPAV1@@Z"
         },
         {
           "address": "0x004a7ea0",
@@ -3696,8 +3712,12 @@
           "name": "?Copy@Spell@@UAEXPAVBaseObject@@H@Z"
         },
         {
+          "address": "0x004aa850",
+          "name": "?GetLeastProficientEffect@Spell@@QAEPAUEffect@@PAVNPC@@@Z"
+        },
+        {
           "address": "0x004aa910",
-          "name": "?GetLeastProficientSchool@Spell@@QAEHPAVMobileActor@@@Z"
+          "name": "?GetLeastProficientSchool@Spell@@QAEHPAVNPC@@@Z"
         }
       ]
     },
@@ -3762,6 +3782,10 @@
         {
           "address": "0x004a7460",
           "name": "?SaveRecordSpecific@Static@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004a74d0",
+          "name": "?Copy@Static@@UAEXPAVBaseObject@@H@Z"
         }
       ]
     },

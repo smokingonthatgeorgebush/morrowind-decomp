@@ -327,3 +327,10 @@ argument, dereference, push) came from
 `NonDynamicData* pData = g_pDataHandler->m_pNonDynamicData; pData->FindRace(id)`.
 The same local is needed when an argument is a virtual call: it keeps the data
 pointer loaded across the call.
+
+## Pairs copied in a loop
+
+A strength-reduced loop that copies two-field entries keeps a second source
+pointer for the second field only when both fields are assigned one by one in
+the method (Race::CopyFrom, 0x004a7d40). A `float` field copied with `fld` and
+`fstp` rather than `mov` went through an inline helper taking `float` by value.

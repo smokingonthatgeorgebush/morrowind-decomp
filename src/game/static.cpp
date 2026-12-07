@@ -48,3 +48,10 @@ bool Static::LoadObjectSpecific(TES3File* pFile) {
     }
     return true;
 }
+
+void Static::Copy(BaseObject* pFrom, int iUnused) {
+    if (pFrom->m_kObjectType.Get() == 'TATS') {
+        PhysicalObject::SetID(pFrom->GetObjectID());
+        SetModelPath(pFrom->GetModelPath());
+    }
+}

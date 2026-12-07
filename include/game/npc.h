@@ -86,6 +86,7 @@ MW_ASSERT_SIZE(NPC, 0xF0);
 // An NPC placed in the world: its own disposition, reputation and inventory.
 class NPCInstance : public Actor {
 public:
+    virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004d9870
     virtual void SetDispositionRaw(int iDisposition);         // 0x7C (override): 0x004dafd0
     virtual void SetReputation(int iReputation);              // 0x88 (override): 0x004db010
     virtual void ModReputation(int iDelta);                   // 0x90 (override): 0x004db030
