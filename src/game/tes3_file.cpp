@@ -8,8 +8,8 @@
 #include <game/string_buffer.h>
 #include <game/tes3_file.h>
 
-int TES3File::Reopen(int iMode, int iWritable) {
-    return LoadByPath(m_szPath, m_szFileName, iMode, iWritable);
+bool TES3File::Reopen(int iMode, bool bWritable) {
+    return LoadByPath(m_szPath, m_szFileName, iMode, bWritable);
 }
 
 bool TES3File::Delete() {
@@ -18,6 +18,47 @@ bool TES3File::Delete() {
     lstrcpyA(szPath, m_szPath);
     lstrcatA(szPath, m_szFileName);
     return DeleteFileA(szPath) ? true : false;
+}
+
+// Deletes the stream; when a save temp file is open, deletes the previous
+// file and renames the temp file over it.
+bool TES3File::Close() {
+    if (m_pIOObject) {
+        delete m_pIOObject;
+        m_pIOObject = 0;
+    }
+    if (m_pIOObjectBeforeSave) {
+        char szFilePath[0x104];
+        char szTempFile[0x104];
+        lstrcpyA(szFilePath, m_szPath);
+        lstrcatA(szFilePath, m_szFileName);
+        lstrcpyA(szTempFile, m_szPath);
+        char* pcDot = strchr(m_szFileName, '.');
+        if (pcDot) {
+            *pcDot = 0;
+            lstrcatA(szTempFile, m_szFileName);
+            lstrcatA(szTempFile, ".tes");
+            *pcDot = '.';
+        } else {
+            lstrcatA(szTempFile, m_szFileName);
+            lstrcatA(szTempFile, ".tes");
+        }
+        FileStream* pBeforeSave = m_pIOObjectBeforeSave;
+        if (pBeforeSave) {
+            delete pBeforeSave;
+        }
+        m_pIOObjectBeforeSave = 0;
+        if (!DeleteFileA(szFilePath)) {
+            m_iErrorCode = 9;
+            ReportWarning("Unable to complete operation due to failure removing previous file.\r\nTemp file remains.");
+            return false;
+        }
+        if (rename(szTempFile, szFilePath)) {
+            m_iErrorCode = 9;
+            ReportWarning("Unable to complete operation due to failure renaming temp file.\r\nTemp file remains.");
+        }
+    }
+    return true;
 }
 
 // Seeks to a file position, resets the record state and primes the first
@@ -39,7 +80,7 @@ bool TES3File::SetFilePointer(unsigned int uiOffset) {
         return false;
     }
     m_uiCountFormBytesRead = 0;
-    m_uiUnknown250 = 0;
+    m_uiChunkBytesRead = 0;
     memset(&m_kCurrentFormHeader, 0, sizeof(m_kCurrentFormHeader));
     if (!m_kCurrentFormHeader.m_uiTag) {
         if (!m_pIOObject->Read(&m_kCurrentFormHeader, sizeof(m_kCurrentFormHeader))) {
@@ -80,6 +121,33 @@ unsigned int TES3File::GetSubrecordFileOffset() {
     return m_uiCountFormBytesRead + m_uiFileOffsetNextForm + sizeof(RecordHeader);
 }
 
+// Seeks to a subrecord by absolute file offset.
+bool TES3File::SetSubrecordFileOffset(unsigned int uiOffset) {
+    m_uiCountFormBytesRead = uiOffset - m_uiFileOffsetNextForm - sizeof(RecordHeader);
+    if (m_uiCountFormBytesRead >= m_kCurrentFormHeader.m_uiSize) {
+        memset(&m_kCurrentChunkHeader, 0, sizeof(m_kCurrentChunkHeader));
+        memset(&m_kCurrentFormHeader, 0, sizeof(m_kCurrentFormHeader));
+        return false;
+    }
+    m_pIOObject->Seek(uiOffset, g_aiFileSeekOrigins[0]);
+    if (m_pIOObject->GetPosition() == 0xFFFFFFFF) {
+        char* pcMessage;
+        FormatMessageA(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
+                       0, GetLastError(), 0x400, (char*)&pcMessage, 0, 0);
+        ReportWarning("SetFilePointer() in SetOffsetChunk failed with error:\n%s", pcMessage);
+        LocalFree(pcMessage);
+        return false;
+    }
+    m_uiChunkBytesRead = 0;
+    memset(&m_kCurrentChunkHeader, 0, sizeof(m_kCurrentChunkHeader));
+    if (!m_kCurrentChunkHeader.m_uiTag) {
+        if (!m_pIOObject->Read(&m_kCurrentChunkHeader, sizeof(m_kCurrentChunkHeader))) {
+            memset(&m_kCurrentChunkHeader, 0, sizeof(m_kCurrentChunkHeader));
+        }
+    }
+    return true;
+}
+
 unsigned int TES3File::GetNextSubrecord() {
     if (!m_kCurrentChunkHeader.m_uiTag) {
         if (!m_pIOObject->Read(&m_kCurrentChunkHeader, 8)) {
@@ -90,6 +158,85 @@ unsigned int TES3File::GetNextSubrecord() {
     return m_kCurrentChunkHeader.m_uiTag;
 }
 
+// Advances to the next record, optionally skipping ones flagged deleted
+// (header flag 0x1000).
+bool TES3File::NextRecord(bool bSkipDeleted) {
+    do {
+        m_uiFileOffsetNextForm += m_kCurrentFormHeader.m_uiSize + sizeof(RecordHeader);
+        if (m_uiFileOffsetNextForm >= m_uiFileSize) {
+            memset(&m_kCurrentFormHeader, 0, sizeof(m_kCurrentFormHeader));
+            return false;
+        }
+        m_pIOObject->Seek(m_uiFileOffsetNextForm, g_aiFileSeekOrigins[0]);
+        m_uiFileOffsetNextForm = m_pIOObject->GetPosition();
+        if (m_uiFileOffsetNextForm == 0xFFFFFFFF) {
+            char* pcMessage;
+            FormatMessageA(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
+                           0, GetLastError(), 0x400, (char*)&pcMessage, 0, 0);
+            ReportWarning("SetFilePointer() in NextForm failed with error:\n%s", pcMessage);
+            LocalFree(pcMessage);
+            return false;
+        }
+        m_uiCountFormBytesRead = 0;
+        m_uiChunkBytesRead = 0;
+        memset(&m_kCurrentFormHeader, 0, sizeof(m_kCurrentFormHeader));
+        GetFirstSubrecord();
+        if (!m_kCurrentFormHeader.m_uiTag || !m_kCurrentFormHeader.m_uiSize) {
+            ReportWarning("Trying to load a bad form in TES3File::NextForm.\r\nFile = %s\r\nOffset = %d",
+                          m_szFileName, m_uiFileOffsetNextForm);
+            return false;
+        }
+    } while (bSkipDeleted && (m_kCurrentFormHeader.m_uiFlags & 0x1000));
+    return true;
+}
+
+// Reads the current subrecord's data, rewinding first if part of it was
+// already read. Data larger than the buffer is truncated and terminated.
+bool TES3File::ReadChunkData(void* pData, unsigned int uiMaxSize) {
+    if (m_uiChunkBytesRead > 0) {
+        m_pIOObject->Seek(m_uiCountFormBytesRead + m_uiFileOffsetNextForm + sizeof(RecordHeader) + sizeof(SubrecordHeader),
+                          g_aiFileSeekOrigins[0]);
+        m_uiChunkBytesRead = 0;
+    }
+    if (uiMaxSize && m_kCurrentChunkHeader.m_uiSize > uiMaxSize) {
+        ((char*)pData)[uiMaxSize - 1] = 0;
+        m_uiChunkBytesRead = m_pIOObject->Read(pData, uiMaxSize - 1);
+        if (m_uiChunkBytesRead != uiMaxSize - 1) {
+            char* pcMessage;
+            FormatMessageA(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
+                           0, GetLastError(), 0x400, (char*)&pcMessage, 0, 0);
+            ReportWarning("First ReadFile() in GetChunkData failed with error:\n%s", pcMessage);
+            LocalFree(pcMessage);
+            return false;
+        }
+        char szChunk[5];
+        char szForm[5];
+        szChunk[0] = (char)m_kCurrentChunkHeader.m_uiTag;
+        szChunk[1] = (char)((int)m_kCurrentChunkHeader.m_uiTag >> 8);
+        szChunk[2] = (char)((int)m_kCurrentChunkHeader.m_uiTag >> 16);
+        szChunk[3] = (char)(m_kCurrentChunkHeader.m_uiTag >> 24);
+        szChunk[4] = 0;
+        szForm[0] = (char)m_kCurrentFormHeader.m_uiTag;
+        szForm[1] = (char)((int)m_kCurrentFormHeader.m_uiTag >> 8);
+        szForm[2] = (char)((int)m_kCurrentFormHeader.m_uiTag >> 16);
+        szForm[3] = (char)(m_kCurrentFormHeader.m_uiTag >> 24);
+        szForm[4] = 0;
+        ReportWarning("Chunk size %d too big in chunk %s_ID in form %s_ID.\r\nMax size is %d, data truncated to \"%s\".\r\n",
+                      m_kCurrentChunkHeader.m_uiSize, szChunk, szForm, uiMaxSize, pData);
+    } else {
+        m_uiChunkBytesRead = m_pIOObject->Read(pData, m_kCurrentChunkHeader.m_uiSize);
+        if (m_uiChunkBytesRead != m_kCurrentChunkHeader.m_uiSize) {
+            char* pcMessage;
+            FormatMessageA(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
+                           0, GetLastError(), 0x400, (char*)&pcMessage, 0, 0);
+            ReportWarning("Second ReadFile() in GetChunkData failed with error:\n%s", pcMessage);
+            LocalFree(pcMessage);
+            return false;
+        }
+    }
+    return true;
+}
+
 // Moves past the current subrecord; false at the end of the record.
 bool TES3File::HasNextSubrecord() {
     m_uiCountFormBytesRead += m_kCurrentChunkHeader.m_uiSize + sizeof(SubrecordHeader);
@@ -98,7 +245,7 @@ bool TES3File::HasNextSubrecord() {
         return false;
     }
     m_pIOObject->Seek(m_uiFileOffsetNextForm + m_uiCountFormBytesRead + sizeof(RecordHeader), g_aiFileSeekOrigins[0]);
-    m_uiUnknown250 = 0;
+    m_uiChunkBytesRead = 0;
     memset(&m_kCurrentChunkHeader, 0, sizeof(m_kCurrentChunkHeader));
     GetNextSubrecord();
     return true;
@@ -107,7 +254,7 @@ bool TES3File::HasNextSubrecord() {
 // Rewinds to the first subrecord of the current form.
 void TES3File::StartRecord() {
     m_uiCountFormBytesRead = 0;
-    m_uiUnknown250 = 0;
+    m_uiChunkBytesRead = 0;
     m_pIOObject->Seek(m_uiFileOffsetNextForm + sizeof(RecordHeader), g_aiFileSeekOrigins[0]);
     m_pIOObject->GetPosition();
     memset(&m_kCurrentChunkHeader, 0, sizeof(m_kCurrentChunkHeader));
@@ -129,6 +276,37 @@ unsigned int TES3File::GetFirstSubrecord() {
         GetNextSubrecord();
     }
     return m_kCurrentFormHeader.m_uiTag;
+}
+
+extern bool g_bSuppressWarningDialog;
+
+// Resolves the masters with warnings suppressed, then reports every master
+// that is missing or not set to load.
+bool TES3File::CheckActiveMasters(StlList* pFiles) {
+    bool bOldSuppress = g_bSuppressWarningDialog;
+    g_bSuppressWarningDialog = true;
+    if (!CollectActiveMods2(pFiles, false)) {
+        g_bSuppressWarningDialog = bOldSuppress;
+        return false;
+    }
+    if (!m_ppMasters) {
+        ReportWarning("No master files selected.");
+        g_bSuppressWarningDialog = bOldSuppress;
+        return false;
+    }
+    bool bResult = true;
+    int iCount = m_pMasterNames->GetCount();
+    StlList::Node* pNode = m_pMasterNames->GetHead();
+    for (int i = 0; i < iCount; i++) {
+        if (!m_ppMasters[i] || !(m_ppMasters[i]->m_uiFlags & 4)) {
+            bResult = false;
+            ReportWarning("Required plugin / master file '%s' not found or not currently loaded.",
+                          pNode->m_pData ? (const char*)pNode->m_pData : "UNKNOWN");
+        }
+        pNode = pNode->m_pNext;
+    }
+    g_bSuppressWarningDialog = bOldSuppress;
+    return bResult;
 }
 
 // Master 0 is the file itself.
@@ -213,6 +391,43 @@ void TES3File::AddMaster(const char* pcName) {
     m_pMasterFileSizes->AddTail(pSize);
 }
 
+// True when a master on disk no longer has the size recorded for it.
+// NOT MATCHING YET (0x004b6040): the two GetCount receivers differ; the
+// original keeps the name list in eax and the size list in edi (324 bytes),
+// ours reloads or swaps them (322-325).
+bool TES3File::HasAlteredMasters() {
+    if (m_pMasterNames && m_pMasterFileSizes && m_pMasterNames->GetCount() == m_pMasterFileSizes->GetCount()) {
+    StlList::Node* pName = m_pMasterNames->GetHead();
+    StlList::Node* pSize = m_pMasterFileSizes->GetHead();
+    bool bAltered = false;
+    while (pName) {
+        char* pcBuffer = g_kThreadSafeStringBuffer.Get();
+        sprintf(pcBuffer, "Data Files\\%s", pName->m_pData);
+        unsigned int* pRecorded = (unsigned int*)pSize->m_pData;
+        WIN32_FIND_DATAA kFindData;
+        HANDLE hFind = FindFirstFileA(pcBuffer, &kFindData);
+        if (hFind != INVALID_HANDLE_VALUE) {
+            FindClose(hFind);
+            if (kFindData.nFileSizeLow != pRecorded[0] || kFindData.nFileSizeHigh != pRecorded[1]) {
+                if (m_uiFlags & 0x20) {
+                    bool bOldSuppress = g_bSuppressWarningDialog;
+                    g_bSuppressWarningDialog = true;
+                    ReportWarning("Required file '%s' has been altered since this file was saved.", pName->m_pData);
+                    g_bSuppressWarningDialog = bOldSuppress;
+                }
+                bAltered = true;
+            }
+        } else if (pRecorded[0] || pRecorded[1]) {
+            bAltered = true;
+        }
+        pName = m_pMasterNames->GetNextNode(pName);
+        pSize = m_pMasterFileSizes->GetNextNode(pSize);
+    }
+    return bAltered;
+    }
+    return false;
+}
+
 // The original narrows to a byte before shifting; the local keeps the full
 // dword load and lets VC6 use al for the shift and mask.
 unsigned char TES3File::GetFlag01() {
@@ -257,15 +472,11 @@ int TES3File::Write(const void* pData, unsigned int uiSize) {
     return 0;
 }
 
-// Starts a record at the end of the file; its size is filled in by
-// EndRecord.
-// NOT MATCHING YET (0x004b6b00): the original loads the tag first but stores
-// it through edi (the header pointer the Write call uses) after loading the
-// stream; ours stores it through esi before.
-int TES3File::WriteRecordHeader(int iTag, unsigned int uiFlags) {
-    m_kWriteFormHeader.m_uiFlags = uiFlags;
+// Starts a record with flags 0.
+int TES3File::WriteRecordHeader(int iTag) {
+    m_kWriteFormHeader.m_uiTag = iTag;
+    m_kWriteFormHeader.m_uiFlags = 0;
     RecordHeader* pHeader = &m_kWriteFormHeader;
-    pHeader->m_uiTag = iTag;
     m_kWriteFormHeader.m_uiSize = 0;
     m_kWriteFormHeader.m_uiUnknown = 0;
     m_pIOObject->Seek(0, g_aiFileSeekOrigins[2]);
@@ -279,6 +490,38 @@ int TES3File::WriteRecordHeader(int iTag, unsigned int uiFlags) {
     }
     m_iErrorCode = 0;
     return 0;
+}
+
+// Starts a record at the end of the file; its size is filled in by
+// EndRecord.
+int TES3File::WriteRecordHeader(int iTag, unsigned int uiFlags) {
+    m_kWriteFormHeader.m_uiTag = iTag;
+    m_kWriteFormHeader.m_uiFlags = uiFlags;
+    RecordHeader* pHeader = &m_kWriteFormHeader;
+    m_kWriteFormHeader.m_uiSize = 0;
+    m_kWriteFormHeader.m_uiUnknown = 0;
+    m_pIOObject->Seek(0, g_aiFileSeekOrigins[2]);
+    m_uiFileOffsetCurrentForm = m_pIOObject->GetPosition();
+    m_uiBytesWritten = 0;
+    if (m_pIOObject->Write(pHeader, sizeof(RecordHeader)) < sizeof(RecordHeader)) {
+        errno;
+        m_iErrorCode = 10;
+        ReportWarning("Write Error in TES file");
+        return m_iErrorCode;
+    }
+    m_iErrorCode = 0;
+    return 0;
+}
+
+// Writes a subrecord header and its data; both writes are Write() inlined.
+int TES3File::WriteChunkData(unsigned int uiTag, const void* pData, unsigned int uiSize) {
+    SubrecordHeader kHeader;
+    kHeader.m_uiTag = uiTag;
+    kHeader.m_uiSize = uiSize;
+    m_uiBytesWritten += uiSize + sizeof(SubrecordHeader);
+    int iError = Write(&kHeader, sizeof(kHeader));
+    if (iError) return iError;
+    return Write(pData, uiSize);
 }
 
 // Rewrites the record's header now that its size is known.
@@ -303,4 +546,9 @@ bool TES3File::ReadRecordHeader() {
         return false;
     }
     return true;
+}
+
+// The load index lives in the top byte of the flags, sign extended.
+int TES3File::GetModIndex() {
+    return (int)m_uiFlags >> 24;
 }

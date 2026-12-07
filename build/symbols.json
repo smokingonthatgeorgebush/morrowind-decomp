@@ -35,10 +35,7 @@
     "?GetLeastProficientEffect@Spell@@QAEPAUEffect@@PAVMobileActor@@@Z": "0x004aa850",
     "?Dialogue_SortsAfter@@YGHPAVDialogue@@0H@Z": "0x004ae5c0",
     "?GetTopicName@Dialogue@@QAEPBDXZ": "0x004b3120",
-    "?LoadByPath@TES3File@@QAEHPAD0HH@Z": "0x004b4530",
     "?Close@TES3File@@QAEXXZ": "0x004b47c0",
-    "?WriteRecordHeader@TES3File@@QAEHHI@Z": "0x004b6b00",
-    "?WriteChunkData@TES3File@@QAEHIPBXI@Z": "0x004b6ba0",
     "?AddTail@StlList@@QAEXPAX@Z": "0x004d3fc0",
     "?GetNextNode@StlList@@QAEPAUNode@1@PAU21@@Z": "0x004d4270",
     "?IsInterior@Cell@@QAE_NXZ": "0x004e22f0",
@@ -2106,6 +2103,10 @@
     "_sprintf": "0x007276aa",
     "_malloc": "0x00727738",
     "_jpeg_free_large": "0x0068f921",
-    "__ftol2": "0x0072769e"
+    "__ftol2": "0x0072769e",
+    "?CollectActiveMods2@TES3File@@QAE_NPAVStlList@@_N@Z": "0x004b5bb0",
+    "?IsGood@FileStream@@QAE_NXZ": "0x00694100",
+    "?g_pfnCreateFileStream@@3P6APAVFileStream@@PBDHI@ZA": "0x007c29e4",
+    "?g_uiFileStreamBufferSize@@3IA": "0x00793eb8"
   }
 }

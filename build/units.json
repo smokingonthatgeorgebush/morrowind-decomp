@@ -3209,7 +3209,11 @@
       "functions": [
         {
           "address": "0x004b4510",
-          "name": "?Reopen@TES3File@@QAEHHH@Z"
+          "name": "?Reopen@TES3File@@QAE_NH_N@Z"
+        },
+        {
+          "address": "0x004b47c0",
+          "name": "?Close@TES3File@@QAE_NXZ"
         },
         {
           "address": "0x004b48f0",
@@ -3222,6 +3226,10 @@
         {
           "address": "0x004b5ab0",
           "name": "?GetModifiedTime@TES3File@@QAEXPAU_SYSTEMTIME@@@Z"
+        },
+        {
+          "address": "0x004b5ae0",
+          "name": "?CheckActiveMasters@TES3File@@QAE_NPAVStlList@@@Z"
         },
         {
           "address": "0x004b5cf0",
@@ -3280,12 +3288,20 @@
           "name": "?StartRecord@TES3File@@QAEXXZ"
         },
         {
+          "address": "0x004b6380",
+          "name": "?NextRecord@TES3File@@QAE_N_N@Z"
+        },
+        {
           "address": "0x004b6520",
           "name": "?SetFilePointer@TES3File@@QAE_NI@Z"
         },
         {
           "address": "0x004b6640",
           "name": "?GetSubrecordFileOffset@TES3File@@QAEIXZ"
+        },
+        {
+          "address": "0x004b6660",
+          "name": "?SetSubrecordFileOffset@TES3File@@QAE_NI@Z"
         },
         {
           "address": "0x004b6750",
@@ -3300,8 +3316,24 @@
           "name": "?HasNextSubrecord@TES3File@@QAE_NXZ"
         },
         {
+          "address": "0x004b6880",
+          "name": "?ReadChunkData@TES3File@@QAE_NPAXI@Z"
+        },
+        {
           "address": "0x004b6a40",
           "name": "?ReadRecordHeader@TES3File@@QAE_NXZ"
+        },
+        {
+          "address": "0x004b6a70",
+          "name": "?WriteRecordHeader@TES3File@@QAEHH@Z"
+        },
+        {
+          "address": "0x004b6b00",
+          "name": "?WriteRecordHeader@TES3File@@QAEHHI@Z"
+        },
+        {
+          "address": "0x004b6ba0",
+          "name": "?WriteChunkData@TES3File@@QAEHIPBXI@Z"
         },
         {
           "address": "0x004b6c50",
@@ -3310,6 +3342,20 @@
         {
           "address": "0x004b6cd0",
           "name": "?Write@TES3File@@QAEHPBXI@Z"
+        },
+        {
+          "address": "0x004b6d70",
+          "name": "?GetModIndex@TES3File@@QAEHXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/tes3_file_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b4530",
+          "name": "?LoadByPath@TES3File@@QAE_NPBD0H_N@Z"
         }
       ]
     },
