@@ -6,6 +6,8 @@
 #include <string.h>
 #include <game/reference.h>
 #include <game/util.h>
+#include <game/data_handler.h>
+#include <game/actor.h>
 
 Dialogue* GetDialogue(int iType, int iIndex) {
     if (iType >= 1 && iType <= 3 && iIndex >= 0 && iIndex < g_aiDialogueEntryCounts[iType]) return g_apDialogueEntries[iType][iIndex].m_pDialogue;
@@ -146,4 +148,14 @@ bool Dialogue::HasBeenHeard() {
         if (((DialogueInfo*)pNode->m_pData)->m_pFirstHeardFrom) return true;
     }
     return false;
+}
+
+Dialogue::~Dialogue() {
+    while (m_kInfos.m_uiCount) {
+        DialogueInfo* pInfo = (DialogueInfo*)m_kInfos.GetFirst()->m_pData;
+        m_kInfos.RemoveData(pInfo);
+        delete pInfo;
+    }
+    m_kInfos.Clear();
+    TES3_SetStringSlot(&m_pcName, 0);
 }

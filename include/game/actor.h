@@ -60,6 +60,8 @@ class Actor : public SceneObject {
 public:
     Actor();                                                             // 0x00494b50
     virtual ~Actor();                                                    // 0x00494be0
+    virtual void VirtualSlot148();
+    virtual Actor* GetBaseActor();                                       // 0x14C: working name
     // Without a mobile the stacks are simply dropped.
     void UnequipAllItems(MobileActor* pMobile);                          // 0x00496680
     EquipmentStack* UnequipItem(BaseObject* pObject, bool bDeleteStack, MobileActor* pMobile,

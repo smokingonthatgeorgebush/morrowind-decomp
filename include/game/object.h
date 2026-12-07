@@ -120,6 +120,10 @@ public:
     // Bit 3 of the flags: the object's strings belong to someone else.
     bool GetSharedStrings() { return (m_uiObjectFlags >> 3) & 1; }
     bool GetDeleted() { return (m_uiObjectFlags >> 5) & 1; }
+    bool GetModified() { return (m_uiObjectFlags >> 1) & 1; }
+    // True for actor and container instances, and for base ones without actor
+    // flag 8. Working name.
+    bool IsActorInstance();                         // 0x004f0ff0
     void SetSharedStrings(bool bShared);            // 0x004eed40
     void SetFlag01(bool bSet);                             // 0x004eec00: working name
     void SetDeleted(bool bDeleted);                        // 0x004eec70

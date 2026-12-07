@@ -6,6 +6,12 @@
 #include <game/tes3_file.h>
 #include <game/data_handler.h>
 #include <game/debug.h>
+#include <game/actor.h>
+#include <game/mobile.h>
+#include <game/script.h>
+#include <game/ui.h>
+#include <game/util.h>
+#include <game/world_controller.h>
 
 LeveledCreature::LeveledCreature() {
     PhysicalObject::SetID(0);
@@ -205,4 +211,66 @@ void LeveledCreature::ResolveInternalIDs(NonDynamicData* pData) {
         free(pEntries);
         SetSharedStrings(true);
     }
+}
+
+// Picks among the entries at the highest level the player has reached (or at
+// every level up to it, with flag 1). Bit 24 of the gameplay flags traces it.
+// NOT MATCHING YET (0x004cf870): the original keeps the player's level on the
+// stack and the best level and start index in ebx and edi; ours keeps the level
+// in ebx (527 bytes vs 530). Tried: declaration orders, the condition inverted
+// and reversed, and the level's type.
+BaseObject* LeveledCreature::Resolve() {
+    if (!GetSharedStrings() || !m_pItemList || !m_pItemList->m_uiCount) return 0;
+    if (m_cChanceForNothing > 0) {
+        int iRand = TES3_Rand(0);
+        int iRoll = iRand % 100;
+        if (iRoll < m_cChanceForNothing) {
+            if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & 0x1000000) {
+                FUN_0040f970(g_pWorldController, "ILC '%s' - rand %i, shift %i/%i -NO CREA-", GetObjectID(), iRand, iRoll, 100);
+            }
+            return 0;
+        }
+    }
+    int iLevel = g_pWorldController->GetMobilePlayer()->m_pNPCInstance->GetLevel();
+    int iCount = 1;
+    int iBestLevel = 0;
+    int iStart = -1;
+    int iIndex = 0;
+    for (IteratedList::Node* pNode = m_pItemList->GetFirst(); pNode; pNode = m_pItemList->GetNext()) {
+        LeveledListNode* pEntry = (LeveledListNode*)pNode->m_pData;
+        if (pEntry) {
+            int iEntryLevel = pEntry->m_usLevel;
+            if (iEntryLevel > iLevel) break;
+            if (iEntryLevel > iBestLevel && (!iBestLevel || !(m_uiFlags & 1))) {
+                iCount = 1;
+                iStart = iIndex;
+                iBestLevel = iEntryLevel;
+            } else {
+                iCount++;
+            }
+        }
+        iIndex++;
+    }
+    BaseObject* pResult = 0;
+    if (iStart != -1) {
+        int iRand = TES3_Rand(0);
+        int iShift = iRand % iCount;
+        BaseObject* pObject = ((LeveledListNode*)m_pItemList->GetAt(iStart + iShift)->m_pData)->m_pObject;
+        if (pObject && pObject->m_kObjectType.Get() == 'CVEL') {
+            if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & 0x1000000) {
+                FUN_0040f970(g_pWorldController, "ILC '%s'- '%s' recalc", GetObjectID(), pObject->GetObjectID());
+            }
+            pResult = ((LeveledCreature*)pObject)->Resolve();
+        } else {
+            pResult = pObject;
+            if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & 0x1000000) {
+                FUN_0040f970(g_pWorldController, "ILC '%s'- rand %i, shift %i/%i -%s-", GetObjectID(), iRand, iShift, iCount, pObject->GetObjectID());
+            }
+        }
+    } else {
+        if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & 0x1000000) {
+            FUN_0040f970(g_pWorldController, "ILC '%s' failed level check. -NO CREA-", GetObjectID());
+        }
+    }
+    return pResult;
 }
