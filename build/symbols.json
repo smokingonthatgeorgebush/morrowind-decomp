@@ -2188,8 +2188,6 @@
     "?RemoveStack@Inventory@@QAEXPAUItemStack@@_N@Z": "0x00499040",
     "?AddStack@Inventory@@QAEXPAUItemStack@@@Z": "0x00498900",
     "?RemoveItemData@Inventory@@QAEXPAVMobileActor@@PAVBaseObject@@PAVItemData@@@Z": "0x00499170",
-    "??0ItemData@@QAE@XZ": "0x004e44b0",
-    "??1ItemData@@QAE@XZ": "0x004e44e0",
     "?IsKey@Misc@@QAE_NXZ": "0x004a68c0"
   }
 }
