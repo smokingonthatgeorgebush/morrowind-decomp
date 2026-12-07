@@ -2,6 +2,9 @@
 // because its functions call these.
 #include <stdlib.h>
 #include <game/actor.h>
+#include <game/armor.h>
+#include <game/clothing.h>
+#include <game/weapon.h>
 #include <game/item_data.h>
 #include <game/misc_item.h>
 #include <game/reference.h>
@@ -94,4 +97,74 @@ void Inventory::DestroyAllItemData() {
             pStack->m_pVariables = 0;
         }
     }
+}
+
+// Negative when the second stack belongs before the first: weapons and
+// ammunition, then armor, then clothing, then the rest by record type.
+signed char Inventory::CompareStacks(ItemStack* pFirst, ItemStack* pSecond) {
+    if (!(m_ucFlags & 1) || !pFirst || !pSecond) return 0;
+    signed char cResult = 1;
+    int iFirst = pFirst->m_pObject->m_kObjectType.Get();
+    int iSecond = pSecond->m_pObject->m_kObjectType.Get();
+    switch (iFirst) {
+    case 'OMRA':
+        switch (iSecond) {
+        case 'OMRA': {
+            int iA = ((Armor*)pFirst->m_pObject)->m_iSlot;
+            int iB = ((Armor*)pSecond->m_pObject)->m_iSlot;
+            if (iB > iA) cResult = -1;
+            else if (iB == iA) cResult = 0;
+            break;
+        }
+        case 'PAEW':
+        case 'OMMA':
+        case 'TOLC':
+            cResult = -1;
+            break;
+        }
+        break;
+    case 'PAEW':
+    case 'OMMA':
+        switch (iSecond) {
+        case 'PAEW':
+        case 'OMMA': {
+            int iA = ((Weapon*)pFirst->m_pObject)->m_cWeaponType;
+            int iB = ((Weapon*)pSecond->m_pObject)->m_cWeaponType;
+            if (iB > iA) cResult = -1;
+            else if (iB == iA) cResult = 0;
+            break;
+        }
+        }
+        break;
+    default:
+        switch (iSecond) {
+        case 'PAEW':
+        case 'OMMA':
+        case 'OMRA':
+        case 'TOLC':
+            cResult = -1;
+            break;
+        default:
+            if (iSecond > iFirst) cResult = -1;
+            else if (iSecond == iFirst) cResult = 0;
+            break;
+        }
+        break;
+    case 'TOLC':
+        switch (iSecond) {
+        case 'OMMA':
+        case 'PAEW':
+            cResult = -1;
+            break;
+        case 'TOLC': {
+            int iA = ((Clothing*)pFirst->m_pObject)->m_cSlot;
+            int iB = ((Clothing*)pSecond->m_pObject)->m_cSlot;
+            if (iB > iA) cResult = -1;
+            else if (iB == iA) cResult = 0;
+            break;
+        }
+        }
+        break;
+    }
+    return cResult;
 }

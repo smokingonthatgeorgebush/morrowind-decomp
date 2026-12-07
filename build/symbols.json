@@ -2193,7 +2193,6 @@
     "??_7NPCInstance@@6B@": "0x00749f68",
     "?ReevaluateEquipment@NPCInstance@@UAEXXZ": "0x004d9a20",
     "?GetReferencePosition@MobileObject@@QAEPAVNiPoint3@@XZ": "0x0055fe60",
-    "?AddItem@Inventory@@QAEXPAVMobileActor@@PAVBaseObject@@H_NPAPAVItemData@@@Z": "0x00498530",
-    "?CompareStacks@Inventory@@QAECPAUItemStack@@0@Z": "0x0049a880"
+    "?AddItem@Inventory@@QAEXPAVMobileActor@@PAVBaseObject@@H_NPAPAVItemData@@@Z": "0x00498530"
   }
 }
