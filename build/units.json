@@ -113939,6 +113939,28 @@
           "name": "??1Actor@@UAE@XZ"
         }
       ]
+    },
+    {
+      "source": "src/game/non_dynamic_data_cells.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b8940",
+          "name": "?CloseGameFiles@NonDynamicData@@QAEXXZ"
+        },
+        {
+          "address": "0x004b90f0",
+          "name": "?FindReferenceInWorld@NonDynamicData@@QAEPAVReference@@PBD@Z"
+        },
+        {
+          "address": "0x004baa80",
+          "name": "?FindExteriorCellNode@NonDynamicData@@QAEPAUNode@StlList@@HH@Z"
+        },
+        {
+          "address": "0x004bafe0",
+          "name": "?CountGameFiles@NonDynamicData@@QAEHH@Z"
+        }
+      ]
     }
   ]
 }

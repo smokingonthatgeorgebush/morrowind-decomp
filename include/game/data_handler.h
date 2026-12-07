@@ -6,6 +6,7 @@
 #include <game/iterated_list.h>
 #include <game/magic_effect.h>
 #include <game/skill.h>
+#include <game/stl_list.h>
 #include <ni/NiTMap.h>
 
 class Birthsign;
@@ -26,7 +27,6 @@ class ReferenceList;
 class Region;
 class Script;
 class Sound;
-class StlList;
 class TES3File;
 class WaterController;
 
@@ -67,6 +67,13 @@ public:
     void AddReferenceToCell(Cell* pCell, Reference* pReference);   // 0x004c17f0: working name
     Reference* FindFirstInstanceOfObjectId(const char* pcID);   // 0x004b8f50
     Reference* ResolveReferenceBySourceID(unsigned int uiSourceID);   // 0x004b9180
+    // The first live reference to the id, else the first deleted one.
+    Reference* FindReferenceInWorld(const char* pcID);         // 0x004b90f0
+    // The list node of the exterior cell at the grid position. Working names.
+    StlList::Node* FindExteriorCellNode(int iGridX, int iGridY);   // 0x004baa80
+    void CloseGameFiles();                                     // 0x004b8940
+    // How many files are of a kind (0 to 4).
+    int CountGameFiles(int iKind);                             // 0x004bafe0
     Skill* GetSkill(int iSkill);                               // 0x004ba570: 0 out of range
     MagicEffect* GetMagicEffect(int iEffectID);                // 0x004ba590
     Race* FindRace(const char* pcID);                          // 0x004ba5c0
