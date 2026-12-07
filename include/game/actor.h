@@ -39,11 +39,14 @@ struct ItemStack {
     void* m_pVariables;           // +0x08: an array of ItemData*
 };
 
+class Reference;
+
 class Inventory {
 public:
     float CalculateContainedWeight();                // 0x0049a080
     ItemStack* FindItemStack(BaseObject* pObject);   // 0x0049a6c0
     void FUN_0049a2b0();                             // 0x0049a2b0: working name
+    void FUN_0049a4c0(Reference* pReference);        // 0x0049a4c0
 
     // Bit 0: the stacks point at their objects; while it is clear (just
     // loaded) m_pObject holds the object's id instead.
