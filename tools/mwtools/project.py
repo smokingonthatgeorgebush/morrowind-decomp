@@ -5,6 +5,7 @@ import json
 import os
 import re
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 
 from .pe import PEImage
@@ -84,6 +85,20 @@ def load_index(path: Path = INDEX_JSON) -> dict[int, int]:
         return {}
     data = load_json(path)
     return {parse_addr(a): int(s) for a, s in data["functions"]}
+
+
+@lru_cache(maxsize=None)
+def third_party_regions(path: Path = INDEX_JSON) -> tuple[tuple[int, int], ...]:
+    """Half-open [start, end) regions of statically linked third-party code."""
+    if not path.exists():
+        return ()
+    data = load_json(path)
+    return tuple((parse_addr(r["start"]), parse_addr(r["end"]))
+                 for r in data.get("third_party_regions", []))
+
+
+def in_third_party_region(address: int, path: Path = INDEX_JSON) -> bool:
+    return any(lo <= address < hi for lo, hi in third_party_regions(path))
 
 
 # ------------------------------------------------------------ image checking

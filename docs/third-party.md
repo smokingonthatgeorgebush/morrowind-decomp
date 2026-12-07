@@ -52,7 +52,11 @@ a static library whose public names were not exported in the final link.
   linker's padding, not from a symbol table.
 
 The function index notes record this as a separate third-party region; do not
-add matches inside it.
+add matches inside it.  Progress reporting classifies by address first: every
+matched function in this range is third-party, whatever source file it lives
+in.  The 121 generated helpers formerly under `src/game/` were moved to
+`src/d3dx/` and are reported as “D3DX8 support code (generated/asm)”, not as
+game code or NetImmerse.
 
 ## Call graph: how game code reaches libjpeg and zlib
 

@@ -337,6 +337,7 @@ class StatusTableTests(unittest.TestCase):
         "Asm-matched thunks/routines",
         "Vendor MMX routines",
         "Third-party libraries (public source)",
+        "D3DX8 support code (generated/asm)",
         "Static initialisers",
         "NetImmerse hand-written",
     )
@@ -373,11 +374,23 @@ class StatusTableTests(unittest.TestCase):
 
     def test_third_party_sources_are_not_hand_written(self):
         from progress import source_kind
-        self.assertEqual(source_kind("src/game/actor.cpp"), "hand-written")
-        self.assertEqual(source_kind("src/zlib/inflate.c"), "zlib")
-        self.assertEqual(source_kind("src/libjpeg/jdapimin.c"), "libjpeg")
-        self.assertEqual(source_kind("src/libjpeg/vendor/miint.c"), "vendor")
-        self.assertEqual(source_kind("src/ni/ni_point3.cpp"), "netimmerse")
+        self.assertEqual(source_kind(0x00401000, "src/game/actor.cpp"), "hand-written")
+        self.assertEqual(source_kind(0x0068f029, "src/zlib/infblock.c"), "zlib")
+        self.assertEqual(source_kind(0x006772a2, "src/libjpeg/jdapimin.c"), "libjpeg")
+        self.assertEqual(source_kind(0x00692417, "src/libjpeg/vendor/miint.c"), "vendor")
+        self.assertEqual(source_kind(0x006675ed, "src/d3dx/folded_getters.cpp"), "d3dx-support")
+        self.assertEqual(source_kind(0x006675ed, "src/game/folded_getters.cpp"), "d3dx-support")
+        self.assertEqual(source_kind(0x00438820, "src/ni/ni_point3.cpp"), "netimmerse")
+
+    def test_no_region_function_is_counted_as_game_code(self):
+        from mwtools.project import in_third_party_region, load_units
+        from progress import source_kind
+        game_kinds = {"hand-written", "generated", "asm-matched", "initialisers", "netimmerse"}
+        for unit in load_units():
+            for f in unit.functions:
+                if in_third_party_region(f.address):
+                    self.assertNotIn(source_kind(f.address, unit.source), game_kinds,
+                                     f"{f.address:#x} in {unit.source}")
 
 
 @unittest.skipUnless(CLANG and os.environ.get("MW_IMAGE"), "set MW_IMAGE to run against Morrowind.exe")
