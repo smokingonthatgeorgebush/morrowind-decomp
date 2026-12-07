@@ -719,6 +719,10 @@
           "name": "?GetDescription@Birthsign@@QAEPBDXZ"
         },
         {
+          "address": "0x004749b0",
+          "name": "?ReadDescription@Birthsign@@QAEXXZ"
+        },
+        {
           "address": "0x00474b70",
           "name": "?FreeDescription@Birthsign@@QAEXXZ"
         },
@@ -1055,6 +1059,10 @@
         {
           "address": "0x004a8200",
           "name": "?SetDescription@Class@@QAEXPBD@Z"
+        },
+        {
+          "address": "0x004a8280",
+          "name": "?ReadDescription@Class@@QAEXXZ"
         },
         {
           "address": "0x004a8450",
@@ -3382,6 +3390,10 @@
           "name": "?LoadDescription@Race@@QAEPBDXZ"
         },
         {
+          "address": "0x004a7ac0",
+          "name": "?ReadDescription@Race@@QAEXXZ"
+        },
+        {
           "address": "0x004a7c90",
           "name": "?FreeDescription@Race@@QAEXXZ"
         },
@@ -3780,6 +3792,10 @@
         {
           "address": "0x004a89b0",
           "name": "?Copy@Skill@@QAEXPAVBaseObject@@@Z"
+        },
+        {
+          "address": "0x004a8a80",
+          "name": "?ReadDescription@Skill@@QAEXXZ"
         },
         {
           "address": "0x004a8c60",
