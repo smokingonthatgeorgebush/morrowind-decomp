@@ -129,3 +129,37 @@ float Race::GetWeightScale(int iFemale) {
     if (iFemale == 0 || iFemale == 1) return (&m_kWeight.m_fMale)[iFemale];
     return 1.0f;
 }
+
+static inline void CopyFloat(float& fTo, float fFrom) { fTo = fFrom; }
+
+// The name gets the other race's id, not its name, as in the original.
+void Race::CopyFrom(Race* pFrom) {
+    memcpy(m_szName, pFrom->GetObjectID(), sizeof(m_szName));
+    int i;
+    for (i = 0; i < 7; i++) {
+        m_akSkillBonuses[i].m_iSkill = pFrom->m_akSkillBonuses[i].m_iSkill;
+        m_akSkillBonuses[i].m_uiBonus = pFrom->m_akSkillBonuses[i].m_uiBonus;
+    }
+    for (i = 0; i < 8; i++) {
+        m_akBaseAttributes[i].m_uiMale = pFrom->m_akBaseAttributes[i].m_uiMale;
+        m_akBaseAttributes[i].m_uiFemale = pFrom->m_akBaseAttributes[i].m_uiFemale;
+    }
+    CopyFloat(m_kHeight.m_fMale, pFrom->m_kHeight.m_fMale);
+    CopyFloat(m_kWeight.m_fMale, pFrom->m_kWeight.m_fMale);
+    CopyFloat(m_kHeight.m_fFemale, pFrom->m_kHeight.m_fFemale);
+    CopyFloat(m_kWeight.m_fFemale, pFrom->m_kWeight.m_fFemale);
+    m_uiFlags = pFrom->m_uiFlags;
+    if (!g_pDataHandler->m_pNonDynamicData->m_bIsModifyingMasters) pFrom->ReadDescription();
+    const char* pcDescription = pFrom->m_pcDescription;
+    m_pAbilities->CopyFrom(pFrom->m_pAbilities);
+    if (m_pcDescription) free(m_pcDescription);
+    m_pcDescription = 0;
+    unsigned int uiLength;
+    if (pcDescription && (uiLength = strlen(pcDescription)) != 0) {
+        m_pcDescription = (char*)calloc(1, uiLength + 1);
+        strcpy(m_pcDescription, pcDescription);
+    }
+    SetSourceMod(pFrom->GetSourceMod());
+    m_uiDescriptionFileOffset = pFrom->m_uiDescriptionFileOffset;
+}
+

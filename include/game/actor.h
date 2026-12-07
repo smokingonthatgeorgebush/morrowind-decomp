@@ -11,6 +11,10 @@ class ItemData;
 
 // An item and its instance data, as equipped or held in an inventory.
 struct EquipmentStack {
+    EquipmentStack() {
+        m_pObject = 0;
+        m_pItemData = 0;
+    }
     ~EquipmentStack() {
         m_pObject = 0;
         m_pItemData = 0;
@@ -67,6 +71,8 @@ class Actor : public SceneObject {
 public:
     Actor();                                                             // 0x00494b50
     virtual ~Actor();                                                    // 0x00494be0
+    // Actor flag bit 3. Working name.
+    bool GetCloneShared() { return (m_uiActorFlags >> 3) & 1; }
     virtual void VirtualSlot148();
     virtual Actor* GetBaseActor();                                       // 0x14C: working name
     // Without a mobile the stacks are simply dropped.

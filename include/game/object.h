@@ -129,6 +129,7 @@ public:
     void SetFlag01(bool bSet);                             // 0x004eec00: working name
     void SetDeleted(bool bDeleted);                        // 0x004eec70
     void SetFlag100(bool bSet);                            // 0x004eed60
+    void FUN_004eecc0(bool bSet);
     void SetFlag200(bool bSet);                            // 0x004eed90
     void SetFlag400(bool bSet);                            // 0x004eed10: working name
     void SetFlag40(bool bSet);                             // 0x004eedc0

@@ -36,6 +36,7 @@ public:
     const char* LoadDescription();             // 0x004a7a90
     void ReadDescription();                    // 0x004a7ac0: from the source file
     void FreeDescription();                    // 0x004a7c90
+    void CopyFrom(Race* pFrom);                // 0x004a7d40: working name
 
     char m_szID[32];                           // +0x010
     char m_szName[32];                         // +0x030

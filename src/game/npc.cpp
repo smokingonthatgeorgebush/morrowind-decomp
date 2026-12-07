@@ -13,6 +13,7 @@
 #include <game/reference.h>
 #include <game/spell_list.h>
 #include <game/world_controller.h>
+#include <game/debug.h>
 
 bool NPC::IsGuard() {
     if (!g_pGuardClass) g_pGuardClass = g_pDataHandler->m_pNonDynamicData->FindClass("guard");
@@ -277,4 +278,33 @@ void NPCInstance::ModReputation(int iDelta) {
 
 void NPCInstance::SetDurability(int iDurability) {
     m_pNPC->SetDurability(iDurability);
+}
+
+void NPCInstance::Copy(BaseObject* pFrom, int iUnused) {
+    if (pFrom->m_kObjectType.Get() == '_CPN' || pFrom->m_kObjectType.Get() == 'CCPN') {
+        NPCInstance* p = (NPCInstance*)pFrom;
+        if (!p->GetCloneShared()) {
+            ReportWarning("Copying ClonedNPC %s. Save game may contain invalid data.", PhysicalObject::GetObjectID());
+            m_kInventory.CopyFrom(&p->m_kInventory);
+            m_iCloneCount = p->m_iCloneCount;
+            m_uiActorFlags = p->m_uiActorFlags;
+            PhysicalObject::SetID(pFrom->GetObjectID());
+            m_pReferenceToThis = p->m_pReferenceToThis;
+            UnequipAllItems(0);
+            IteratedList::Node* pNode = p->m_kEquipment.GetFirst();
+            if (pNode) {
+                do {
+                    EquipmentStack* pStack = (EquipmentStack*)pNode->m_pData;
+                    if (pStack) {
+                        EquipmentStack* pCopy = new EquipmentStack;
+                        pCopy->m_pItemData = pStack->m_pItemData;
+                        pCopy->m_pObject = pStack->m_pObject;
+                        m_kEquipment.AddTail(pCopy);
+                    }
+                } while ((pNode = p->m_kEquipment.GetNext()) != 0);
+            }
+            SetSharedStrings(pFrom->GetSharedStrings());
+            SetDeleted(pFrom->GetDeleted());
+        }
+    }
 }

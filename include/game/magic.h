@@ -108,6 +108,7 @@ struct Effect {
 MW_ASSERT_SIZE(Effect, 0x18);
 
 class MobileActor;
+class NPC;
 
 // The parts of a spell and of an enchantment that Copy assigns as one block.
 // Working names.
@@ -132,8 +133,8 @@ public:
     Spell();                      // 0x004a9fd0
     virtual ~Spell();             // 0x004aa0e0
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004aa280
-    Effect* GetLeastProficientEffect(MobileActor* pMobile);   // 0x004aa850
-    int GetLeastProficientSchool(MobileActor* pMobile);       // 0x004aa910
+    Effect* GetLeastProficientEffect(NPC* pNPC);              // 0x004aa850
+    int GetLeastProficientSchool(NPC* pNPC);                  // 0x004aa910
     // Working names.
     bool HasOnlyUnflaggedTouchEffects();                      // 0x004aa1a0
     virtual void SetID(const char* pcID);                     // 0x28 (override): 0x004aa1e0

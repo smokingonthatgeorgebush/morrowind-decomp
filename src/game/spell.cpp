@@ -1,5 +1,7 @@
 // TES3::Spell: construction, destruction and the school of the effect the
 // caster is worst at.
+#include <game/npc.h>
+#include <float.h>
 #include <string.h>
 #include <game/data_handler.h>
 #include <game/magic.h>
@@ -32,8 +34,8 @@ Spell::~Spell() {
     TES3_SetStringSlot(&m_pcObjectID, szEmpty);
 }
 
-int Spell::GetLeastProficientSchool(MobileActor* pMobile) {
-    Effect* pEffect = GetLeastProficientEffect(pMobile);
+int Spell::GetLeastProficientSchool(NPC* pNPC) {
+    Effect* pEffect = GetLeastProficientEffect(pNPC);
     if (pEffect && pEffect->m_sEffectID != -1) {
         NonDynamicData* pNonDynamicData = g_pDataHandler->m_pNonDynamicData;
         MagicEffect* pMagicEffect = pNonDynamicData->GetMagicEffect(pEffect->m_sEffectID);
@@ -181,4 +183,29 @@ void Spell::CalculateAutoCost(int iUnused) {
 void Spell::Copy(BaseObject* pFrom, int iUnused) {
     *(SpellData*)&m_cCastType = *(SpellData*)&((Spell*)pFrom)->m_cCastType;
     SetName(pFrom->GetName());
+}
+
+// The skill of each magic school.
+extern int g_aiSchoolSkills[];   // 0x007926b8
+
+// The effect the NPC is least likely to cast: twice the school's skill less
+// the effect's cost.
+Effect* Spell::GetLeastProficientEffect(NPC* pNPC) {
+    Effect* pResult = 0;
+    if (pNPC) {
+        float fLowest = FLT_MAX;
+    for (int i = 0; i < 8; i++) {
+        int iEffectID = m_akEffects[i].m_sEffectID;
+        if (iEffectID != -1) {
+            float fCost = Effect::CalculateCost(&m_akEffects[i]);
+            MagicEffect* pMagicEffect = g_pDataHandler->m_pNonDynamicData->GetMagicEffect(iEffectID);
+            float fChance = (float)pNPC->m_aucSkills[g_aiSchoolSkills[pMagicEffect->m_iSchool]] * 2.0f - fCost;
+            if (fChance < fLowest) {
+                fLowest = fChance;
+                pResult = &m_akEffects[i];
+            }
+        }
+    }
+    }
+    return pResult;
 }

@@ -10,6 +10,7 @@
 #include <game/record_script.h>
 #include <game/debug.h>
 #include <game/string_buffer.h>
+#include <game/reference.h>
 
 Container::Container() {
     m_pcModel = 0;
@@ -142,4 +143,50 @@ bool Container::LoadObjectSpecific(TES3File* pFile) {
         iTag = pFile->GetNextSubrecord();
     }
     return true;
+}
+
+ContainerInstance::ContainerInstance() {
+    m_pContainer = 0;
+    m_kObjectType.m_iType = 'TNOC';
+}
+
+// An empty clone is not saved: its reference goes back to the base record.
+// NOT MATCHING YET (0x004a51a0): the original keeps the reference in edi
+// across the GetBaseActor call (4 bytes). Tried: a local, a reference to the
+// field, casts and calling through the base record.
+bool ContainerInstance::SaveRecordSpecific(TES3File* pFile) {
+    if (!m_kInventory.m_kItemStacks.m_uiCount) {
+        if (m_pReferenceToThis) {
+            ((Reference*)m_pReferenceToThis)->FUN_004eecc0(true);
+            Reference* pReference = (Reference*)m_pReferenceToThis;
+            pReference->m_pBaseObject = (PhysicalObject*)GetBaseActor();
+            m_pReferenceToThis = 0;
+        }
+        return true;
+    }
+    m_kObjectType.m_iType = 'CTNC';
+    WriteFileHeader(pFile);
+    m_kObjectType.m_iType = 'TNOC';
+    Container* pContainer = m_pContainer;
+    pFile->WriteChunkData('EMAN', pContainer->GetObjectID(), lstrlenA(pContainer->GetObjectID()) + 1);
+    pFile->WriteChunkData('XDNI', &m_iCloneCount, 4);
+    m_kInventory.Save(pFile, 1);
+    pFile->EndRecord();
+    return true;
+}
+
+void ContainerInstance::Copy(BaseObject* pFrom, int iUnused) {
+    if (pFrom->m_kObjectType.Get() == 'TNOC' || pFrom->m_kObjectType.Get() == 'CTNC') {
+        ContainerInstance* p = (ContainerInstance*)pFrom;
+        if (!p->GetCloneShared()) {
+            ReportWarning("Copying ClonedContainer %s. Save game may contain invalid data.", PhysicalObject::GetObjectID());
+            m_kInventory.CopyFrom(&p->m_kInventory);
+            m_iCloneCount = p->m_iCloneCount;
+            m_uiActorFlags = p->m_uiActorFlags;
+            PhysicalObject::SetID(pFrom->GetObjectID());
+            m_pReferenceToThis = p->m_pReferenceToThis;
+            SetSharedStrings(pFrom->GetSharedStrings());
+            SetDeleted(pFrom->GetDeleted());
+        }
+    }
 }

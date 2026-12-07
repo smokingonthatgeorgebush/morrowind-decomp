@@ -30,7 +30,6 @@
     "?ReadDescription@Class@@QAEXXZ": "0x004a8280",
     "?ReadDescription@Skill@@QAEXXZ": "0x004a8a80",
     "?GetSpellFailureSound@MagicEffect@@QAEPAVSound@@XZ": "0x004a9f00",
-    "?GetLeastProficientEffect@Spell@@QAEPAUEffect@@PAVMobileActor@@@Z": "0x004aa850",
     "?Dialogue_SortsAfter@@YGHPAVDialogue@@0H@Z": "0x004ae5c0",
     "?GetTopicName@Dialogue@@QAEPBDXZ": "0x004b3120",
     "?Close@TES3File@@QAEXXZ": "0x004b47c0",
@@ -2169,6 +2168,8 @@
     "??_C@_00A@?$AA@": "0x007c6180",
     "?CopyFrom@SpellList@@QAEXPAV1@@Z": "0x004aca60",
     "?ResolveTravelDestination@@YA_NPAUTravelDestination@@@Z": "0x004e7d70",
-    "?AutoCalculate@NPC@@QAEXXZ": "0x004d78f0"
+    "?AutoCalculate@NPC@@QAEXXZ": "0x004d78f0",
+    "?FUN_004eecc0@BaseObject@@QAEX_N@Z": "0x004eecc0",
+    "?g_aiSchoolSkills@@3PAHA": "0x007926b8"
   }
 }
