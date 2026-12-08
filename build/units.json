@@ -115011,6 +115011,16 @@
           "name": "?UI_ShowStatReviewMenu@@YA_NXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/inventory_leveled.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049a190",
+          "name": "?ResolveLeveledLists@Inventory@@QAEXPAVMobileActor@@@Z"
+        }
+      ]
     }
   ]
 }

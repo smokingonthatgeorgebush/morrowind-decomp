@@ -11,12 +11,19 @@ class NiCollisionGroup;
 class ProjectileManager;
 class Reference;
 
+class MobileActor;
+
 class ProcessManager {
 public:
     void FUN_0056f040(Reference* pReference);   // forgets an actor's AI
     void CheckPlayerDist();               // 0x0056f730
     // False when an active actor nearby forbids resting.
     bool CheckIfCanRest();                // 0x0056f810
+    // Whether pTarget detects pActor... Working names.
+    bool DetectByActor(MobileActor* pActor, MobileActor* pTarget);   // 0x00570960
+    bool RollDetection(MobileActor* pActor, MobileActor* pTarget, int iUnknown);   // 0x00570600
+    // Appends the planners of the actors within fAlarmRadius of pActor.
+    void CheckAlarmRadius(MobileActor* pActor, IteratedList* pResults);   // 0x005704b0
     void Lock(const char* pcOwner);       // 0x00571170
     void Unlock();                        // 0x00571180
 

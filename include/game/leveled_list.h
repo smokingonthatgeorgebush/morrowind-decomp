@@ -49,6 +49,8 @@ public:
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004d0670
     virtual void Copy(BaseObject* pFrom, int iUnused);              // 0x24 (override): 0x004d0920
     virtual void ResolveInternalIDs(NonDynamicData* pData);          // 0xE0 (override): 0x004d0ad0
+    // An item for the player's level, or 0. Working name.
+    BaseObject* PickItem();                                             // 0x004d0bd0
     bool RemoveEntry(BaseObject* pItem, unsigned short usLevel);       // 0x004d0e60
     bool InsertEntry(BaseObject* pItem, unsigned short usLevel);       // 0x004d0ee0
 
