@@ -269,6 +269,8 @@ public:
     virtual void WaterImpact(bool bEntering);                  // 0x6C (override): 0x00529880
     virtual void SetActorFlag40(bool bSet);                    // 0x78 (override): 0x00525200
     void ReleaseNockedProjectile();                            // 0x00528200: working name
+    ActorAnimationController* GetAnimationController();        // 0x005264b0: working name
+    void StopMoving();                                         // 0x00561a20: working name
     virtual void InitializeStats();                            // 0x98
     virtual int GetDispositionRaw();                           // 0x9C
     virtual void CalculateNPCWidth();                          // 0xA0
@@ -489,6 +491,7 @@ public:
     void SetTelekinesis(int iDistance);                        // 0x0056b810
     int GetTelekinesis();                                      // 0x0056b820
     void SetNightEye(float fNightEye);                         // 0x0056b830: working name
+    void UpdateCrosshairTarget();                              // 0x00568910: working name
     float GetNightEye();                                       // 0x0056b8a0: working name
     void SetMarkLocation();                                    // 0x0056b710: working name
     void RecallToMarkLocation();                               // 0x0056b770: working name

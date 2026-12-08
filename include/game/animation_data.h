@@ -12,6 +12,7 @@ class NiNode;
 
 class AnimationData {
 public:
+    void UpdateTextKeys(int iUnknown);   // 0x0046e970: working name
     AnimationData();                         // 0x0046b7a0
     // -1 stops lip movement.
     void SetLipsyncLevel(float fLevel);      // 0x004706a0

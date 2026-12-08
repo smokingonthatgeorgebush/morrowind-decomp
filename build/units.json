@@ -114653,6 +114653,46 @@
           "name": "?SetLevitating@MobileObject@@UAEX_N@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/ai_package_walk.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00532f50",
+          "name": "?IsRunning@AIPackage@@QAE_NXZ"
+        },
+        {
+          "address": "0x005331b0",
+          "name": "?WalkToTarget@AIPackage@@QAE_NXZ"
+        },
+        {
+          "address": "0x00534080",
+          "name": "?Finalize@AIPathPackage@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/player_animation_controller.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005424c0",
+          "name": "?ResetCamera@PlayerAnimationController@@QAEXXZ"
+        },
+        {
+          "address": "0x00542e20",
+          "name": "?UpdatePlayerSounds@PlayerAnimationController@@QAEXXZ"
+        },
+        {
+          "address": "0x005439c0",
+          "name": "?ProcessPlayerActions@PlayerAnimationController@@QAEXM@Z"
+        },
+        {
+          "address": "0x00543b30",
+          "name": "?SetPlayerModelNode@PlayerAnimationController@@QAEXPAVNiNode@@@Z"
+        }
+      ]
     }
   ]
 }
