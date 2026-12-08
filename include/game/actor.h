@@ -135,6 +135,8 @@ public:
     void CopyFrom(const Inventory* pFrom);           // 0x0049a000: working name
     bool Save(TES3File* pFile, int iUnused);         // 0x004998e0: working name
     ItemStack* FindItemStack(BaseObject* pObject);   // 0x0049a6c0
+    // Replaces every leveled item stack with items picked from the list.
+    void ResolveLeveledLists(MobileActor* pMobile);   // 0x0049a190
     // Adds without item data. Working name.
     void AddItemCount(MobileActor* pMobile, BaseObject* pObject, int iCount, int iUnknown);   // 0x00497cd0
     // Deletes one instance's data from its stack.

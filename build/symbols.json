@@ -2335,6 +2335,10 @@
     "?g_akQuickKeys@@3PAUQuickKeySlot@@A": "0x007d56a0",
     "?UI_QuickMenuShowSpell@@YAXPAVElement@@PAX@Z": "0x00607a40",
     "?UI_QuickMenuShowItem@@YAXPAVElement@@PAX1H@Z": "0x00607830",
-    "?GetNameOrEmpty@Cell@@QAEPBDXZ": "0x004b3120"
+    "?GetNameOrEmpty@Cell@@QAEPBDXZ": "0x004b3120",
+    "?PickItem@LeveledItem@@QAEPAVBaseObject@@XZ": "0x004d0bd0",
+    "?RollDetection@ProcessManager@@QAE_NPAVMobileActor@@0H@Z": "0x00570600",
+    "?GetDistance@@YAMPBVNiPoint3@@0@Z": "0x0053ad70",
+    "?CanSee@@YA_NPBVNiPoint3@@M0M@Z": "0x0053b200"
   }
 }
