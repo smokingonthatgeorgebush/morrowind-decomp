@@ -67,7 +67,7 @@ public:
     virtual void SetPosition(float* pPosition);                // 0x40
     virtual void SetFacing(float fFacing);                     // 0x44
     virtual void* GetOrientation(void* pMatrix);               // 0x48
-    virtual void SetReference();                               // 0x4C
+    virtual void SetReference(BaseObject* pObject);            // 0x4C
     virtual void JumpingFalling(bool b);                       // 0x50
     virtual void SetSlopeSliding(bool b);                      // 0x54
     virtual void SetCrouching(bool b);                         // 0x58
@@ -86,6 +86,7 @@ public:
     virtual bool OnWaterCollision(int iCollision);             // 0x8C
     virtual bool OnActivatorCollision(int iCollision);         // 0x90
     virtual void CreateSceneLight();                           // 0x94
+    void SetImpulseVelocity(const NiPoint3& kVelocity);        // 0x0055e960: working name
     NiPoint3* GetReferencePosition();                          // 0x0055fe60: folded getter
 
     void SetLightEffectDiffuseCol(float fRed, float fGreen, float fBlue);   // 0x00562350
@@ -99,6 +100,11 @@ public:
     Inventory* GetInventory();                                 // 0x00521620
     bool GetFlagWerewolf() { return (m_uiActorFlags >> 10) & 1; }
     bool GetFlagInCombat() { return (m_uiActorFlags >> 16) & 1; }
+    bool GetFlagBit4() { return (m_uiActorFlags >> 4) & 1; }
+    bool GetFlagBit6() { return (m_uiActorFlags >> 6) & 1; }
+    bool GetFlagUnderwater() { return (m_uiActorFlags >> 11) & 1; }
+    // A bit of m_usMovementFlags.
+    bool GetMovementBit(int iBit) { return (m_usMovementFlags >> iBit) & 1; }
     // MWSE IsCrittable (0x8000000).
     bool GetFlagCrittable() { return (m_uiActorFlags >> 27) & 1; }
     // Bit 25 (0x2000000) has no MWSE name; with no breath left it means the
@@ -258,6 +264,9 @@ struct ActiveMagicEffectList {
 
 class MobileActor : public MobileObject {
 public:
+    virtual void SetReference(BaseObject* pObject);            // 0x4C (override): 0x005218f0
+    virtual void WaterImpact(bool bEntering);                  // 0x6C (override): 0x00529880
+    virtual void SetActorFlag40(bool bSet);                    // 0x78 (override): 0x00525200
     virtual void InitializeStats();                            // 0x98
     virtual int GetDispositionRaw();                           // 0x9C
     virtual void CalculateNPCWidth();                          // 0xA0
@@ -428,6 +437,19 @@ class MobileNPC : public MobileActor {
 public:
     SkillStatistic m_akSkills[27];         // +0x3B0
     Actor* m_pNPCInstance;                 // +0x560: an NPC instance
+    virtual void SetReference(BaseObject* pObject);            // 0x4C (override): 0x0054caf0
+    virtual int GetDispositionRaw();                           // 0x9C (override): 0x0054dbf0
+    virtual void CalculateNPCWidth();                          // 0xA0 (override): 0x0054cc10
+    virtual void CalculateNPCHeight();                         // 0xA4 (override): 0x0054cc70
+    virtual float GetWeaponSwingWeightProduct();               // 0xC8 (override): 0x0054d0d0
+    virtual SkillStatistic* GetSkillStatistic(int iSkill);     // 0xD0 (override): 0x0054d110
+    virtual float GetSkillValue(int iSkill);                   // 0xD4 (override): 0x0054d130
+    virtual float GetReadiedWeaponCurrentSkill();              // 0xE8 (override): 0x0054d380
+    virtual unsigned char GetReadiedWeaponAnimationGroup();    // 0xEC (override): 0x0054d330
+    // Takes each skill's current and base value. 0x0054cbc0 (vtable 0x108):
+    // working name.
+    void SetSkillValues(const int* piValues);
+    void InitializeFromInstance();                             // 0x0054ccc0: working name
     char m_cUnknown564;                    // +0x564
     bool m_bFlagForceSneak;                // +0x565
     bool m_bFlagForceRun;                  // +0x566
