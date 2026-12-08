@@ -263,14 +263,43 @@ struct ActiveMagicEffectList {
     unsigned int m_uiCount;                  // +0x08
 };
 
+// What a moving actor does about each thing it hits, by how it is moving (the
+// movement flag in the name). Several are the same code, which the linker
+// folded. Working names throughout.
+class MobileCollisionHandler {
+public:
+    bool TerrainGround(MobileObject* pMobile, Collision* pCollision);   // 0x0054ec30
+    bool TerrainSwimming(MobileObject* pMobile, Collision* pCollision);   // 0x0054f560
+    bool Terrain1000(MobileObject* pMobile, Collision* pCollision);   // 0x0054f120
+    bool Terrain2000(MobileObject* pMobile, Collision* pCollision);   // 0x0054f560
+    bool TerrainFalling(MobileObject* pMobile, Collision* pCollision);   // 0x0054f140
+    bool ObjectGround(MobileObject* pMobile, Collision* pCollision, bool b);   // 0x0054f940
+    bool ObjectSwimming(MobileObject* pMobile, Collision* pCollision, bool b);   // 0x005509a0
+    bool Object1000(MobileObject* pMobile, Collision* pCollision, bool b);   // 0x0054ffc0
+    bool Object2000(MobileObject* pMobile, Collision* pCollision, bool b);   // 0x005504c0
+    bool ObjectFalling(MobileObject* pMobile, Collision* pCollision, bool b);   // 0x0054ffe0
+    bool Object8000(MobileObject* pMobile, Collision* pCollision, bool b);   // 0x0054ffe0
+    void ActorGround(MobileObject* pMobile, Collision* pCollision);   // 0x005511d0
+    void ActorSwimming(MobileObject* pMobile, Collision* pCollision);   // 0x005516f0
+    void Actor1000(MobileObject* pMobile, Collision* pCollision);   // 0x005516f0
+    void Actor2000(MobileObject* pMobile, Collision* pCollision);   // 0x005516f0
+    void ActorFalling(MobileObject* pMobile, Collision* pCollision);   // 0x00551710
+};
+extern MobileCollisionHandler g_kMobileCollisionHandler;   // 0x007cf5b8: working name
+
 class MobileActor : public MobileObject {
 public:
+    virtual bool OnObjectCollision(int iCollision, bool b);    // 0x84 (override): 0x005233b0
+    virtual bool OnTerrainCollision(int iCollision);           // 0x88 (override): 0x00523310
+    virtual void OnActorCollision(int iCollision);             // 0x80 (override): 0x005234a0
     virtual void SetReference(BaseObject* pObject);            // 0x4C (override): 0x005218f0
     virtual void WaterImpact(bool bEntering);                  // 0x6C (override): 0x00529880
     virtual void SetActorFlag40(bool bSet);                    // 0x78 (override): 0x00525200
     void ReleaseNockedProjectile();                            // 0x00528200: working name
     ActorAnimationController* GetAnimationController();        // 0x005264b0: working name
     void StopMoving();                                         // 0x00561a20: working name
+    // The one movement kind among the flags. Working name.
+    int GetMovementKind(int iFlags);                           // 0x00561e80
     virtual void InitializeStats();                            // 0x98
     virtual int GetDispositionRaw();                           // 0x9C
     virtual void CalculateNPCWidth();                          // 0xA0
@@ -328,6 +357,7 @@ public:
     void SetCurrentMagicFromSpell(Spell* pSpell);              // 0x0052b390
     IteratedList* GetCombatSpellList();                        // 0x0052b3c0
     SpellList* GetSpellList();                                 // 0x0052b3d0
+    void ApplyShieldWear(float fDamage);                       // 0x00558690
     void FUN_00521b70(MobileActor* pFriend);                   // adds a friendly actor
     void PlayVoiceover(int iVoiceover);                        // 0x00528f80
     void FUN_0052d360(int iUnknown);                           // ApplyHealthDamage calls it with 0 on death

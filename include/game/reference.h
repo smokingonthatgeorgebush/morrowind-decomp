@@ -169,6 +169,7 @@ public:
     Reference();                                    // 0x004e4510
     // A modified reference also marks its cell modified.
     virtual void SetObjectModified(bool bModified); // 0x14 (override): 0x004e5a40
+    void UpdateShield();                            // 0x004e9390: working name
     void RemoveAttachment(Attachment* pAttachment); // 0x004e4c10
     void DeleteDynamicLightAttachment();            // 0x004e50f0
     void RemoveAnimationStateAttachment();          // 0x004e4f50

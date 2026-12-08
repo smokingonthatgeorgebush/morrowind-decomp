@@ -114751,6 +114751,54 @@
           "name": "?GetRotation@ActorAnimationController@@QAE?AVNiMatrix3@@XZ"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_toggles.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005968d0",
+          "name": "?SetInventoryMenuEnabled@MenuController@@QAEX_N@Z"
+        },
+        {
+          "address": "0x005969b0",
+          "name": "?SetStatsMenuEnabled@MenuController@@QAEX_N@Z"
+        },
+        {
+          "address": "0x00596a90",
+          "name": "?SetMagicMenuEnabled@MenuController@@QAEX_N@Z"
+        },
+        {
+          "address": "0x00596b70",
+          "name": "?SetMapMenuEnabled@MenuController@@QAEX_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_collisions.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00523310",
+          "name": "?OnTerrainCollision@MobileActor@@UAE_NH@Z"
+        },
+        {
+          "address": "0x005233b0",
+          "name": "?OnObjectCollision@MobileActor@@UAE_NH_N@Z"
+        },
+        {
+          "address": "0x005234a0",
+          "name": "?OnActorCollision@MobileActor@@UAEXH@Z"
+        },
+        {
+          "address": "0x0052b3d0",
+          "name": "?GetSpellList@MobileActor@@QAEPAVSpellList@@XZ"
+        },
+        {
+          "address": "0x00558690",
+          "name": "?ApplyShieldWear@MobileActor@@QAEXM@Z"
+        }
+      ]
     }
   ]
 }
