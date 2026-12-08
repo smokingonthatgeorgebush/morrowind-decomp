@@ -11,6 +11,7 @@
 #include <game/statistic.h>
 #include <ni/NiPoint3.h>
 
+class AnimationData;
 class Reference;
 class Dialogue;
 class TES3File;
@@ -86,6 +87,9 @@ public:
     virtual bool OnWaterCollision(int iCollision);             // 0x8C
     virtual bool OnActivatorCollision(int iCollision);         // 0x90
     virtual void CreateSceneLight();                           // 0x94
+    // Working names. Of several movement flags the one that counts.
+    unsigned int GetPrimaryMovementFlag(unsigned int uiFlags);   // 0x00561e80
+    void ClearMovementFlags();                                 // 0x00561a20: actors keep the top five
     void SetImpulseVelocity(const NiPoint3& kVelocity);        // 0x0055e960: working name
     void SetInstantVelocity(const NiPoint3& kVelocity);        // 0x0055eba0
     void EnterLeaveSimulationByDistance();                     // 0x0055ffc0
@@ -396,6 +400,10 @@ public:
     void RetireMagic();                                        // 0x0052c990
     void StopCombat(bool bUnknown);                            // 0x00558720
     IteratedList* GetTargetActorList();                        // 0x00521b60: folded getter
+    // Working names. True with a thrown weapon, or ammunition that fits.
+    bool HasUsableAmmo();                                      // 0x00528070
+    void ResetFriendlyActors();                                // 0x00521c80: leaves only itself
+    void RestoreStatistics();                                  // 0x0052b970: unless dying or dead
     void ProcessCommittedCrimes();                             // 0x00521eb0: working name
     void SetCorpseHourstamp(float fHour);                      // 0x0052d2f0: working name
     // Working names. The first three follow the base actor's movement flags.
@@ -559,8 +567,21 @@ public:
     void FUN_0055bd90(int iValue);             // sets the bounty
 };
 
+// Where Recall takes the player. Working names.
+struct MarkLocation {
+    NiPoint3 m_kPosition;   // +0x00
+    float m_fFacing;        // +0x0C
+    Cell* m_pCell;          // +0x10
+};
+
 class MobilePlayer : public MobileNPC {
 public:
+    // Working names for the next four.
+    AnimationData* GetActiveAnimationData();                   // 0x00568740
+    void ReleaseThrownWeapon();                                // 0x0056a320
+    void SpendLevelUpProgress();                               // 0x0056bdd0
+    bool IsKnownWerewolf();                                    // 0x0056dd20
+    void SetKnownWerewolf(unsigned char ucValue);              // 0x0056dd40
     virtual bool Is3rdPerson();                                // 0xAC (override): 0x00567940
     void SetTelekinesis(int iDistance);                        // 0x0056b810
     int GetTelekinesis();                                      // 0x0056b820
@@ -605,7 +626,8 @@ public:
     char m_cUnknown5BC;                    // +0x5BC
     bool m_bWeaponReady;                   // +0x5BD
     bool m_bCastReady;                     // +0x5BE
-    char m_pad5BF[0x5EC - 0x5BF];
+    char m_pad5BF[0x5E8 - 0x5BF];
+    int m_iLevelUpProgress;                // +0x5E8
     int m_iRestHoursRemaining;             // +0x5EC
     int m_iLastUsedAmmoCount;              // +0x5F0
     float m_afSkillProgress[27];           // +0x5F4
@@ -616,7 +638,7 @@ public:
     void* m_pUnknown66C;                   // +0x66C
     void* m_pBirthsign;                    // +0x670
     IteratedList* m_pDialogueList;         // +0x674
-    void* m_pMarkLocation;                 // +0x678
+    MarkLocation* m_pMarkLocation;         // +0x678
     float m_afLastPositionOfFogOfWarUpdate[3];   // +0x67C
     int m_iInactivityTime;                 // +0x688: reset when vanity mode ends (MWSE: a float at 0x684)
     float* m_pfHumanStatsBackup;           // +0x68C

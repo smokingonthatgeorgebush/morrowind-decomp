@@ -2196,7 +2196,6 @@
     "?UI_UpdatePlayerAttribute@@YAXMH@Z": "0x00626410",
     "?SetTelekinesis@MobilePlayer@@QAEXH@Z": "0x0056b810",
     "?GetTelekinesis@MobilePlayer@@QAEHXZ": "0x0056b820",
-    "?SetMarkLocation@MobilePlayer@@QAEXXZ": "0x0056b710",
     "?RecallToMarkLocation@MobilePlayer@@QAEXXZ": "0x0056b770",
     "?TriggerDetectEvent@@YAXPAVMagicSourceInstance@@PAUMagicEffectInstance@@HHH@Z": "0x004652c0",
     "?TriggerCommandEvent@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H_N@Z": "0x004651c0",
@@ -2376,6 +2375,8 @@
     "?EnterLeaveSimulationByDistance@MobileObject@@QAEXXZ": "0x0055ffc0",
     "?GetTargetActorList@MobileActor@@QAEPAVIteratedList@@XZ": "0x00521b60",
     "?RemovePackages@AIPlanner@@QAEX_N@Z": "0x00564b30",
-    "?RemoveCurrentPackage@AIPlanner@@QAEXXZ": "0x00564c50"
+    "?RemoveCurrentPackage@AIPlanner@@QAEXXZ": "0x00564c50",
+    "?RemoveThrownWeapon@BodyPartManager@@QAEXXZ": "0x00473100",
+    "?OnReleaseProjectile@MobileActor@@UAEXXZ": "0x005590e0"
   }
 }
