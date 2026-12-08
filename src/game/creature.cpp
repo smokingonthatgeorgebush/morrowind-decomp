@@ -280,7 +280,7 @@ void CreatureInstance::Copy(BaseObject* pFrom, int iUnused) {
 }
 
 NiNode* CreatureInstance::CloneNewModelWithBodyParts(Reference* pReference) {
-    NiNode* pNode = FUN_004ef8d0(pReference, 0);
+    NiNode* pNode = CloneModelForReference(pReference, 0);
     FUN_00472b70(pNode, 0);
     return pNode;
 }

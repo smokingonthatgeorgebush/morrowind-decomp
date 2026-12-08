@@ -79,7 +79,7 @@ int UI_IsMenuVisible(UI_ID id) {
 Element* UI_CreateMenu(UI_ID id) {
     UI_FindMenu(id);
     Element* pMenu = g_pUIMainRoot->CreateChild();
-    pMenu->FUN_00589680(id);
+    pMenu->SetMenuID(id);
     return pMenu;
 }
 
@@ -87,16 +87,16 @@ Element* UI_CreateMenu(UI_ID id) {
 void UI_MoveMenuToFront(Element* pElement) {
     Element* pMenu = pElement->GetTopLevelParent();
     if (UI_GetMenuOnTop() != pMenu) {
-        if (pMenu->m_pParent) pMenu->FUN_00583300(pMenu->m_pParent, 0);
+        if (pMenu->m_pParent) pMenu->MoveToParent(pMenu->m_pParent, 0);
         else DebugTrace("@#$ MoveToTop: NO PARENT!!!");
-        FUN_005958e0();
+        UpdateMenuFocus();
     }
 }
 
 // Working name: brings the element's top-level menu to the front of its parent.
 void FUN_00595350(Element* pElement) {
     Element* pTop = pElement->GetTopLevelParent();
-    pTop->FUN_00583300(pTop->m_pParent, 0);
+    pTop->MoveToParent(pTop->m_pParent, 0);
 }
 
 Element* UI_FindHelpLayerMenu(UI_ID id) {

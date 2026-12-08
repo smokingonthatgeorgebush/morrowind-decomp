@@ -236,8 +236,8 @@ public:
     NiPoint3& GetAttachedPosition(NiPoint3& kOut);      // 0x004e5930
     // Set the new-orientation attachment's values (adding it if missing);
     // they return the value set.
-    NiPoint3 SetAttachedOrientation(NiPoint3 kOrientation);   // 0x004e59a0
-    NiPoint3 SetAttachedPosition(NiPoint3 kPosition);         // 0x004e59f0
+    NiPoint3* SetAttachedOrientation(NiPoint3* pResult, NiPoint3 kOrientation);   // 0x004e59a0
+    NiPoint3* SetAttachedPosition(NiPoint3* pResult, NiPoint3 kPosition); // 0x004e59f0
     const char* GetBaseObjectID();                  // 0x004e5a70: "" without a base object
     ScriptVariables* GetScriptVariables();   // 0x004e7020
     void FUN_004e7050();                     // 0x004e7050 (MWSE: ensureScriptDataIsInstanced)

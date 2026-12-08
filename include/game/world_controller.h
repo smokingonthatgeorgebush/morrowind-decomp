@@ -128,10 +128,10 @@ public:
     void ProcessGlobalScripts();                   // 0x0040fbe0
     MobilePlayer* GetMobilePlayer();               // 0x0040ff20
     float FUN_0040ff30();                          // 0x0040ff30: working name
-    void FUN_00410740(ItemData* pItemData);        // forgets references to an item data
+    void ForgetItemData(ItemData* pItemData);      // 0x00410740: working name; forgets references to an item data
     // The setting's raw value: a long, or a string setting's char*.
     long GetGameSettingValue(int iGameSetting);    // 0x0040f930
-    void FUN_004117d0(float fUnused);              // flashes the hit fader (the player was hurt)
+    void FlashHitFader(float fUnused);             // 0x004117d0: working name; flashes the hit fader (the player was hurt)
     // The cursor stays hidden while m_bCursorOff is set.
     void SetCursorHidden(bool bHidden);            // 0x004106c0
     void ClearRecharger();                         // 0x00410700

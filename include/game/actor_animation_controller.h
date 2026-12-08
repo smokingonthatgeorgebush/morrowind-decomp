@@ -25,7 +25,7 @@ public:
     float CalculateMovementSpeed();              // 0x0053e1a0
     void SetOpacity(float fOpacity);             // 0x00542030
     float GetFacingTo(NiPoint3* pPoint);         // 0x0053efa0: working name, radians
-    void FUN_0053f120();                         // called when its actor dies
+    void OnActorDeath();                           // 0x0053f120: working name; called when its actor dies
     // Working names.
     bool TurnToward(NiPoint3* pFrom, NiPoint3* pTo, int iUnknown);   // 0x0053ed30
     void StopTurning();                          // 0x0053e020

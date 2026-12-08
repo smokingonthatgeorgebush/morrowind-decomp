@@ -15,7 +15,7 @@ void Inventory::ResolveLeveledLists(MobileActor* pMobile) {
         if (pList->m_uiFlags & 1) {
             int iCount = abs(pStack->m_iCount);
             if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & 0x1000000) {
-                FUN_0040f970(g_pWorldController, "Container---%i calculated items", iCount);
+                ConsolePrintf(g_pWorldController, "Container---%i calculated items", iCount);
             }
             for (; iCount > 0; iCount--) {
                 BaseObject* pItem = pList->PickItem();
@@ -26,7 +26,7 @@ void Inventory::ResolveLeveledLists(MobileActor* pMobile) {
             }
         } else {
             if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & 0x1000000) {
-                FUN_0040f970(g_pWorldController, "Container---%i duplicate items", pStack->m_iCount);
+                ConsolePrintf(g_pWorldController, "Container---%i duplicate items", pStack->m_iCount);
             }
             BaseObject* pItem = pList->PickItem();
             if (pItem) AddItemCount(pMobile, pItem, pStack->m_iCount, 0);

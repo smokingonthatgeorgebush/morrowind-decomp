@@ -77,22 +77,22 @@ public:
     void ShowWithEvent(bool bFireEvent);            // 0x00582f20 (MWSE setMenuVisibleWithEvent)
     void HideWithEvent(bool bFireEvent);            // 0x00582fb0
     bool CheckMouseEventInElement(int iX, int iY);  // 0x00587730
-    void FUN_00587050();                            // updates the position
-    void FUN_005871b0();                            // updates the scene node
+    void UpdateScreenPosition();                   // 0x00587050: working name; updates the position
+    void UpdateElementSceneNode();                 // 0x005871b0: working name; updates the scene node
     void FUN_0057b880();
     void FUN_0057c3e0(int iUnknown);
     void FUN_0057d170();
     void FUN_0057dca0();
     void FUN_005837e0(Element* pElement);
-    void FUN_00589680(UI_ID id);                    // makes this a menu with the given id
+    void SetMenuID(UI_ID id);                      // 0x00589680: working name; makes this a menu with the given id
     void ReattachToParent(Element* pParent);
     void SetAutoWidth(bool bAuto);
     void SetAutoHeight(bool bAuto);
-    Element* FUN_0057b390();                        // allocates a child
+    Element* AllocateChild();                      // 0x0057b390: working name; allocates a child
     void AttachChild(Element* pChild, int iUnknown);   // adds a child
     short RemoveChild(Element* pChild);             // 0x0057b4a0 (working name): 0x8002/0x8003 on failure
-    void FUN_00583400();                            // takes itself out of its parent and adds itself back
-    void FUN_00583300(Element* pParent, int iUnknown);  // moves to the top of the parent
+    void ReaddToParent();                          // 0x00583400: working name; takes itself out of its parent and adds itself back
+    void MoveToParent(Element* pParent, int iUnknown);   // 0x00583300: working name; moves to the top of the parent
 
     char m_cTag;                                    // +0x000: 'X' alive, 'x' destroyed
     char m_pad001[3];
@@ -380,7 +380,7 @@ void UI_MoveMenuToFront(Element* pElement);
 bool UI_RequestMenuModeOn(UI_ID idMenu);
 bool UI_RequestMenuModeOff(UI_ID idMenu);      // 0x00595270: the id is unused
 const char* UI_GetIDName(UI_ID id);            // 0x0057b220
-void FUN_005958e0();                           // updates the menu focus
+void UpdateMenuFocus();                            // 0x005958e0: working name; updates the menu focus
 void UI_SaveMenuPosition(Element* pMenu, int iUnknown);   // 0x00596fa0
 void UI_UpdateInventoryTiles();                // 0x005cc910
 // The message for gold gained or lost. Working name.
@@ -512,7 +512,7 @@ extern UI_ID g_idMenuStat_magic_fillbar;        // 0x007d6d44
 extern UI_ID g_idMenuStat_fatigue_fillbar;
 extern bool g_bMenuInventoryUpdateRequested;    // 0x007d3b65: set before the inventory menu's update event
 Element* UI_ShowMessageBox(const char* pcMessage, const char* pcImage, bool bShowInDialog);   // 0x005f90c0
-void FUN_005f73d0(Statistic* pHealth);          // updates the HUD's enemy health bar
+void UpdateEnemyHealthBar(Statistic* pHealth);     // 0x005f73d0: working name; updates the HUD's enemy health bar
 void UI_ConsoleLogResult(const char* pcText, bool bUnknown);   // 0x005b2c20
 void UI_ScrollPane_UpdateScrollBars(Element* pScrollPane);   // 0x00649e40
 bool FUN_00727b50(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // a folded "return true" event handler

@@ -3648,6 +3648,14 @@
           "name": "?GetOrCreateOrientationFromAttachment@Reference@@QAEPAVNiPoint3@@XZ"
         },
         {
+          "address": "0x004e59a0",
+          "name": "?SetAttachedOrientation@Reference@@QAEPAVNiPoint3@@PAV2@V2@@Z"
+        },
+        {
+          "address": "0x004e59f0",
+          "name": "?SetAttachedPosition@Reference@@QAEPAVNiPoint3@@PAV2@V2@@Z"
+        },
+        {
           "address": "0x004e5a40",
           "name": "?SetObjectModified@Reference@@UAEX_N@Z"
         },
@@ -4491,7 +4499,7 @@
         },
         {
           "address": "0x00583400",
-          "name": "?FUN_00583400@Element@@QAEXXZ"
+          "name": "?ReaddToParent@Element@@QAEXXZ"
         },
         {
           "address": "0x00583760",

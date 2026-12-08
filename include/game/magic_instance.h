@@ -34,8 +34,8 @@ MW_ASSERT_OFFSET(MagicSourceInstance, m_uiSerialNumber, 0xA8);
 
 class MagicInstanceController {
 public:
-    void FUN_00454df0(ItemData* pItemData);   // retires an item's constant effect
-    void FUN_00454f90(Reference* pReference);   // retires the magic a reference cast
+    void RetireItemConstantEffect(ItemData* pItemData);   // 0x00454df0: working name; retires an item's constant effect
+    void RetireMagicCastByReference(Reference* pReference);   // 0x00454f90: working name; retires the magic a reference cast
     MagicSourceInstance* GetInstanceFromSerial(unsigned int uiSerial);   // 0x004553b0
     // Starts a cast from a source held by an equipped item. Working name.
     void ActivateEquippedMagic(Reference* pCaster, EquipmentStack* pStack, MagicSourceCombo* pCombo);   // 0x00454a60

@@ -9,6 +9,6 @@ public:
     void OnPlayerWakeUp();   // called when the player wakes up
 };
 
-float FUN_0051d760();   // the water level
+float GetCurrentWaterLevel();                      // 0x0051d760: working name; the water level
 
 #endif // GAME_WATER_CONTROLLER_H
