@@ -7,6 +7,8 @@
 
 class Actor;
 
+class TES3File;
+
 struct KillCounterNode {
     int m_iCount;                      // +0x00
     Actor* m_pActor;                   // +0x04
@@ -18,6 +20,8 @@ public:
     ~KillCounter();                    // 0x0055d7d0
     void Clear();                      // 0x0055dbd0
     int GetKillCount(Actor* pActor);   // 0x0055d900
+    void Save(TES3File* pFile);        // 0x0055d950
+    void Load(TES3File* pFile);        // 0x0055da90
 
     int m_iWerewolfKills;              // +0x00
     int m_iTotalKills;                 // +0x04

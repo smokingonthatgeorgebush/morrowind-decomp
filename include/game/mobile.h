@@ -373,6 +373,7 @@ public:
     IteratedList* GetCombatSpellList();                        // 0x0052b3c0
     SpellList* GetSpellList();                                 // 0x0052b3d0
     void ApplyShieldWear(float fDamage);                       // 0x00558690
+    void ModGoldHeld(int iAmount);                             // 0x0052b480
     void FUN_00521b70(MobileActor* pFriend);                   // adds a friendly actor
     void PlayVoiceover(int iVoiceover);                        // 0x00528f80
     void FUN_0052d360(int iUnknown);                           // ApplyHealthDamage calls it with 0 on death

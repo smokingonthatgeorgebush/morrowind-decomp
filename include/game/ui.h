@@ -10,6 +10,7 @@
 #include <mw/common.h>
 #include <game/ui_id.h>
 
+class BaseObject;
 class MobileActor;
 class Reference;
 class Statistic;
@@ -58,6 +59,8 @@ public:
     PropertyValue GetProperty(int iProperty, int iType, int iUnknown1, int iUnknown2);           // 0x00581440
     void SetProperty(Property eProperty, int iValue, int iType);   // 0x00581f30
     void SetProperty(Property eProperty, PropertyValue kValue, int iType);   // 0x00581f30 (MWSE's signature)
+    // Changes places with the sibling before it. Working name.
+    void SwapWithPrevious(int iUnknown);            // 0x00583420
     void PerformLayout(int bUpdateTimestamp);       // 0x00583b70
     // Hides the element (flagging the change) unless bVisible is true; it
     // never shows one.
@@ -375,6 +378,9 @@ const char* UI_GetIDName(UI_ID id);            // 0x0057b220
 void FUN_005958e0();                           // updates the menu focus
 void UI_SaveMenuPosition(Element* pMenu, int iUnknown);   // 0x00596fa0
 void UI_UpdateInventoryTiles();                // 0x005cc910
+// The message for gold gained or lost. Working name.
+void UI_ShowItemRemovedMessage(BaseObject* pItem, int iUnknown, int iCount);   // 0x005d2150
+extern BaseObject* g_pGoldItem;                 // 0x00791c60: working name
 void UI_UpdateStatsPane();                     // 0x006266d0
 void UI_UpdateFillBar(UI_ID id, float fCurrent, float fMax);   // 0x006262d0
 void UI_UpdatePlayerAttribute(float fValue, int iAttribute);        // 0x00626410
@@ -413,6 +419,16 @@ void UI_AlchemyMenuEvent();                     // 0x00649bb0: working name
 void UI_ShowInventoryFor(int i1, int i2, int i3, int i4, int i5);   // 0x005d1a80: working name
 void UI_ArrangeContentsMenu(Element* pMenu, int i1, int i2, int i3, Element* pOther);   // 0x005b7330: working name
 void UI_UpdateAlchemyMenu();                    // 0x0059d730: working name
+extern UI_ID g_idMenuEnchantment;   // 0x007d36bc
+extern UI_ID g_idMenuEnchantment_EffectsScroll;   // 0x007d35ac
+extern UI_ID g_idMenuEnchantment_Effect;   // 0x007d36ba
+extern UI_ID g_idMenuSpellmaking;   // 0x007d698c
+Element* WidgetScrollPane_GetContentPane(Element* pScrollPane);   // 0x00649ca0
+void UI_SortEnchantingMenu();                   // 0x005c36d0
+void UI_SortSpellmakingMenu();                  // 0x00621eb0
+extern UI_ID g_idMenuSpellmaking_EffectsScroll;   // 0x007d6990: working name
+extern UI_ID g_idMenuSpellmaking_Effect;          // 0x007d698e: working name
+extern int g_aiMagicEffectNameSettings[];       // 0x0079454c: working name, GMST per effect
 void UI_DeselectMagic();                        // 0x005e4500
 // Each menu's builder and first refresh. Working names.
 void UI_CreateInventoryMenu();                  // 0x005caaa0

@@ -114909,6 +114909,30 @@
           "name": "?SyncRotation@PlayerAnimationController@@QAEXXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/kill_counter_io.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0055d950",
+          "name": "?Save@KillCounter@@QAEXPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x0055da90",
+          "name": "?Load@KillCounter@@QAEXPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_gold.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052b480",
+          "name": "?ModGoldHeld@MobileActor@@QAEXH@Z"
+        }
+      ]
     }
   ]
 }
