@@ -2222,6 +2222,13 @@
     "?g_bDivineInterventionRunning@@3_NA": "0x007c8321",
     "?g_bAlmsiviInterventionRunning@@3_NA": "0x007c8322",
     "?SetNightEye@MobilePlayer@@QAEXM@Z": "0x0056b830",
-    "?GetNightEye@MobilePlayer@@QAEMXZ": "0x0056b8a0"
+    "?GetNightEye@MobilePlayer@@QAEMXZ": "0x0056b8a0",
+    "?SetReference@MobileActor@@UAEXPAVBaseObject@@@Z": "0x005218f0",
+    "?InitializeFromInstance@MobileNPC@@QAEXXZ": "0x0054ccc0",
+    "?SetImpulseVelocity@MobileObject@@QAEXABVNiPoint3@@@Z": "0x0055e960",
+    "?WaterImpact@MobileObject@@UAEX_N@Z": "0x005620d0",
+    "?SetActorFlag40@MobileObject@@UAEX_N@Z": "0x00561680",
+    "?g_aucWeaponTypeAnimationGroups@@3PAEA": "0x007a8c44",
+    "?g_aiWeaponTypeSkills@@3PAHA": "0x007a8c0c"
   }
 }

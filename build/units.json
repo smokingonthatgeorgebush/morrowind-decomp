@@ -114547,6 +114547,72 @@
           "name": "?SpellEffectStuntedMagicka@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/mobile_virtuals.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00525200",
+          "name": "?SetActorFlag40@MobileActor@@UAEX_N@Z"
+        },
+        {
+          "address": "0x00529880",
+          "name": "?WaterImpact@MobileActor@@UAEX_N@Z"
+        },
+        {
+          "address": "0x0054caf0",
+          "name": "?SetReference@MobileNPC@@UAEXPAVBaseObject@@@Z"
+        },
+        {
+          "address": "0x0054cbc0",
+          "name": "?SetSkillValues@MobileNPC@@QAEXPBH@Z"
+        },
+        {
+          "address": "0x0054cc10",
+          "name": "?CalculateNPCWidth@MobileNPC@@UAEXXZ"
+        },
+        {
+          "address": "0x0054cc70",
+          "name": "?CalculateNPCHeight@MobileNPC@@UAEXXZ"
+        },
+        {
+          "address": "0x0054d0d0",
+          "name": "?GetWeaponSwingWeightProduct@MobileNPC@@UAEMXZ"
+        },
+        {
+          "address": "0x0054d110",
+          "name": "?GetSkillStatistic@MobileNPC@@UAEPAVSkillStatistic@@H@Z"
+        },
+        {
+          "address": "0x0054d130",
+          "name": "?GetSkillValue@MobileNPC@@UAEMH@Z"
+        },
+        {
+          "address": "0x0054d330",
+          "name": "?GetReadiedWeaponAnimationGroup@MobileNPC@@UAEEXZ"
+        },
+        {
+          "address": "0x0054d380",
+          "name": "?GetReadiedWeaponCurrentSkill@MobileNPC@@UAEMXZ"
+        },
+        {
+          "address": "0x0054dbf0",
+          "name": "?GetDispositionRaw@MobileNPC@@UAEHXZ"
+        },
+        {
+          "address": "0x00561f50",
+          "name": "?SetSlopeSliding@MobileObject@@UAEX_N@Z"
+        },
+        {
+          "address": "0x00562000",
+          "name": "?SetJumping@MobileObject@@UAEX_N@Z"
+        },
+        {
+          "address": "0x00562030",
+          "name": "?SetLevitating@MobileObject@@UAEX_N@Z"
+        }
+      ]
     }
   ]
 }
