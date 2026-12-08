@@ -22,6 +22,8 @@ public:
     void Shutdown();                                // 0x00564af0
     void RemovePackages(bool bAll);                 // 0x00564b30
     void RemoveCurrentPackage();                    // 0x00564c50
+    // Appends the package and makes it the current one.
+    void AddPackage(AIPackage* pPackage);           // 0x00564d60
     void CompactPackages();                         // 0x00564cb0
     void AddPackageAtEnd(AIPackage* pPackage);      // 0x00564d10
     void RemoveMobileActor(MobileActor* pMobile);   // 0x00564e70

@@ -27,23 +27,6 @@ void AIPlanner::Shutdown() {
     m_pCurrentPackageConfig = 0;
 }
 
-// NOT MATCHING YET (0x00564c50): the original sets the done flag before loading
-// the vtable (5 bytes). Tried: an inline helper and a typed interface pointer.
-void AIPlanner::RemoveCurrentPackage() {
-    if (m_iCurrentPackageIndex > -1) {
-        if (m_iNextOpenPackageIndex) {
-            AIPackage* pPackage = m_apPackages[m_iCurrentPackageIndex];
-            if (pPackage) {
-                pPackage->m_bDone = true;
-                ((AIPackageInterface*)pPackage)->VirtualSlot10();
-            }
-        }
-        delete (AIPackageInterface*)m_apPackages[m_iCurrentPackageIndex];
-        m_apPackages[m_iCurrentPackageIndex] = 0;
-        CompactPackages();
-    }
-}
-
 void AIPlanner::CompactPackages() {
     if (m_iNextOpenPackageIndex) {
         int i = 0;
