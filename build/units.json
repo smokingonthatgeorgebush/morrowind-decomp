@@ -3994,6 +3994,10 @@
           "name": "?RemoveAll@SpellList@@QAEXXZ"
         },
         {
+          "address": "0x004ac750",
+          "name": "?AddByID@SpellList@@QAE_NPBD@Z"
+        },
+        {
           "address": "0x004ac880",
           "name": "?AddByObject@SpellList@@QAE_NPAVSpell@@@Z"
         },
@@ -114931,6 +114935,26 @@
         {
           "address": "0x0052b480",
           "name": "?ModGoldHeld@MobileActor@@QAEXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/data_handler_idles.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0048aed0",
+          "name": "?UpdateAllIdles@DataHandler@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/object_mobile.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00494e70",
+          "name": "?GetMobile@PhysicalObject@@QAEPAVMobileObject@@XZ"
         }
       ]
     }

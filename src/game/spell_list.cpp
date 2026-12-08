@@ -4,6 +4,7 @@
 #include <string.h>
 #include <game/tes3_file.h>
 #include <game/activator.h>
+#include <game/data_handler.h>
 #include <stdlib.h>
 
 bool SpellList::AddByObject(Spell* pSpell) {
@@ -49,6 +50,24 @@ void SpellList::RemoveByObject(Spell* pSpell) {
             return;
         }
     }
+}
+
+bool SpellList::AddByID(const char* pcID) {
+    if (!strlen(pcID)) return false;
+    if (m_bHasSpells) {
+        BaseObject* pObject = g_pDataHandler->m_pNonDynamicData->ResolveObject(pcID);
+        if (!pObject || pObject->m_kObjectType.Get() != 0x4C455053 /* SPEL */) return false;
+        return AddByObject((Spell*)pObject);
+    }
+    for (IteratedList::Node* pNode = m_kList.GetFirst(); pNode; pNode = m_kList.GetNext()) {
+        const char* pcName = (const char*)pNode->m_pData;
+        if (!_stricmp(pcName, pcID)) return false;
+    }
+    g_pcAnimGroupListName = "spelllist addspell FILE";
+    char* pcCopy = new char[32];
+    strcpy(pcCopy, pcID);
+    m_kList.AddTail(pcCopy);
+    return true;
 }
 
 // Each spell's id is padded to 32 bytes; deleted spells are skipped.

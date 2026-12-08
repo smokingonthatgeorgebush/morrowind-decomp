@@ -175,6 +175,8 @@ public:
     // A modified reference also marks its cell modified.
     virtual void SetObjectModified(bool bModified); // 0x14 (override): 0x004e5a40
     void UpdateShield();                            // 0x004e9390: working name
+    // Rebuilds the equipped item's scene graph. Working name.
+    void UpdateEquippedModel();                     // 0x004e9170
     void RemoveAttachment(Attachment* pAttachment); // 0x004e4c10
     void DeleteDynamicLightAttachment();            // 0x004e50f0
     void RemoveAnimationStateAttachment();          // 0x004e4f50
@@ -208,6 +210,8 @@ public:
     void FUN_004e9080(int iUnknown);
     Attachment* FUN_004e5670(MobileObject* pMobile);   // 0x004e5670: sets the actor data attachment (working name)
     MobileObject* SetMobile(MobileObject* pMobile);    // 0x004e5770 (MWSE name)
+    void AnimIdleUpdate();                          // 0x004e6e20
+    Reference* GetNextInList();                     // 0x006b6890 (folded): m_pNextInCollection
     MobileObject* GetAttachedMobileObject();        // 0x004e5750: the actor data attachment's mobile
     unsigned int GetActionFlags();                  // 0x004e54f0: 1 without an action attachment
     void SetActionFlags(unsigned int uiFlags);      // 0x004e5560

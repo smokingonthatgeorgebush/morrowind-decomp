@@ -2125,7 +2125,6 @@
     "_png_set_gray_1_2_4_to_8": "0x00679dbd",
     "_png_set_tRNS_to_alpha": "0x00679dbd",
     "?ReadHeader@TES3File@@QAEHXZ": "0x004b4940",
-    "?AddByID@SpellList@@QAE_NPBD@Z": "0x004ac750",
     "?Filter@DialogueInfo@@QAE_NPAVObject@@PAVReference@@_NPAVDialogue@@@Z": "0x004b0190",
     "?g_pcHyperlinkText@@3PADA": "0x007ca5ac",
     "?LoadId@DialogueInfo@@QAE_NXZ": "0x004b1a10",
@@ -2313,6 +2312,11 @@
     "?SwapWithPrevious@Element@@QAEXH@Z": "0x00583420",
     "?AddItemCount@Inventory@@QAEXPAVMobileActor@@PAVBaseObject@@HH@Z": "0x00497cd0",
     "?UI_ShowItemRemovedMessage@@YAXPAVBaseObject@@HH@Z": "0x005d2150",
-    "?g_pGoldItem@@3PAVBaseObject@@A": "0x00791c60"
+    "?g_pGoldItem@@3PAVBaseObject@@A": "0x00791c60",
+    "?UpdateCellLighting@DataHandler@@SGXPAVCell@@0@Z": "0x00485a70",
+    "?GetTemporaryRefs@Cell@@QAEPAVReferenceList@@XZ": "0x004de060",
+    "?AnimIdleUpdate@Reference@@QAEXXZ": "0x004e6e20",
+    "?GetNextInList@Reference@@QAEPAV1@XZ": "0x006b6890",
+    "?UpdateEquippedModel@Reference@@QAEXXZ": "0x004e9170"
   }
 }
