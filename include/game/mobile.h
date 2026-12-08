@@ -52,7 +52,7 @@ public:
     virtual void Save(TES3File* pFile);                        // 0x04
     virtual void Physics8(float fDeltaTime);                   // 0x08
     virtual void PhysicsC();                                   // 0x0C
-    virtual void ProcessMovement(float fDeltaTime);            // 0x10
+    virtual void ProcessMovement(float fDeltaTime);            // 0x10: 0x0055ef10
     virtual void GatherCollisions(float fDeltaTime);           // 0x14
     virtual void ResolveCollisions();                          // 0x18
     virtual void UpdateVisuals();                              // 0x1C
@@ -578,6 +578,8 @@ public:
     float m_afVelocity[3];                 // +0x98
     float m_fDamage;                       // +0xA4
     float m_fAnimTime;                     // +0xA8
+
+    void SaveProjectile(void* pRecord);    // 0x00573e80: working name
 };
 MW_ASSERT_OFFSET(MobileProjectile, m_ucFlagExpire, 0x88);
 MW_ASSERT_OFFSET(MobileProjectile, m_fAnimTime, 0xA8);
@@ -591,6 +593,9 @@ public:
     virtual void SetMagicInstanceSerial(unsigned int uiSerial);   // 0xA4
     virtual void SetRotationSpeed(float fSpeed);               // 0xA8
     virtual void LaunchProjectile();                           // 0xAC
+
+    // Fills a save record. 0x00574150 (vtable 0xA0): working name.
+    void SaveSpellProjectile(char* pcRecord);
 
     unsigned int m_uiSpellInstanceSerial;  // +0xAC
     float m_fRotationSpeed;                // +0xB0

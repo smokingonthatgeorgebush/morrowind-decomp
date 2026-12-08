@@ -39,16 +39,7 @@ struct DSBUFFERDESC7 {
 #define DSBPLAY_TERMINATEBY_DISTANCE 0x00000010
 #endif
 
-// NetImmerse's NiMatrix3 (only what this file needs).
-class NiMatrix3 {
-public:
-    NiMatrix3() {}
-    NiMatrix3(const NiMatrix3& kMat);
-    void MakeXRotation(float fAngle);
-    NiMatrix3 operator*(const NiMatrix3& kMat) const;
-    float GetEntry(unsigned int uiRow, unsigned int uiCol) const { return m_pEntry[uiRow][uiCol]; }
-    float m_pEntry[3][3];
-};
+#include <game/ni_matrix.h>
 
 // Macros, not const floats: a const float computed from another becomes a
 // run-time static initialiser in VC6.

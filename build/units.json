@@ -114693,6 +114693,64 @@
           "name": "?SetPlayerModelNode@PlayerAnimationController@@QAEXPAVNiNode@@@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/object_model_paths.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004adf40",
+          "name": "?SetModelPath@Apparatus@@UAEXPBD@Z"
+        },
+        {
+          "address": "0x004adff0",
+          "name": "?SetModelPath@Door@@UAEXPBD@Z"
+        },
+        {
+          "address": "0x004ae020",
+          "name": "?SetModelPath@Ingredient@@UAEXPBD@Z"
+        },
+        {
+          "address": "0x004ae090",
+          "name": "?SetModelPath@Lockpick@@UAEXPBD@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_object_virtuals.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0055e740",
+          "name": "?SetReference@MobileObject@@UAEXPAVBaseObject@@@Z"
+        },
+        {
+          "address": "0x0055ef10",
+          "name": "?ProcessMovement@MobileObject@@UAEXM@Z"
+        },
+        {
+          "address": "0x00561ee0",
+          "name": "?JumpingFalling@MobileObject@@UAEX_N@Z"
+        },
+        {
+          "address": "0x00574150",
+          "name": "?SaveSpellProjectile@MobileSpellProjectile@@QAEXPAD@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/animation_controller_virtuals.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053eeb0",
+          "name": "?UpdateRotation@ActorAnimationController@@QAEXXZ"
+        },
+        {
+          "address": "0x0053f100",
+          "name": "?GetRotation@ActorAnimationController@@QAE?AVNiMatrix3@@XZ"
+        }
+      ]
     }
   ]
 }
