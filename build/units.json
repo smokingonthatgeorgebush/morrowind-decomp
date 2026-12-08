@@ -114957,6 +114957,36 @@
           "name": "?GetMobile@PhysicalObject@@QAEPAVMobileObject@@XZ"
         }
       ]
+    },
+    {
+      "source": "src/game/data_handler_cell_lighting.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00485a70",
+          "name": "?UpdateCellLighting@DataHandler@@SGXPAVCell@@0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_loading_progress.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c7d90",
+          "name": "?UI_UpdateLoadingMenu@@YA_NH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_current_magic_icon.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f4db0",
+          "name": "?UI_UpdateCurrentMagicFromEquipmentStack@@YAXPAX0PAUEquipmentStack@@@Z"
+        }
+      ]
     }
   ]
 }

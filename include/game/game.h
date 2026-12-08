@@ -6,6 +6,17 @@
 
 class Reference;
 
+class LoadScreenManager {
+public:
+    // Always false in this build. Working name.
+    bool IsBusy();                           // 0x00459c70
+    // Working names.
+    void GetNextTip(char* pcBuffer, int iKind);   // 0x00459830
+    void SetTip(const char* pcText);         // 0x00459420
+
+    int m_iMode;                             // +0x00
+};
+
 class Game {
 public:
     void RenderNextFrame(int iRenderType);   // 0x0041be90
@@ -65,6 +76,8 @@ public:
     void* m_pPlayerTargetPick;               // +0xE4: NiPick
     Reference* m_pPlayerTarget;              // +0xE8
     Reference* m_pTooltipTarget;             // +0xEC
+    char m_pad0F0[0x108 - 0xF0];
+    class LoadScreenManager* m_pLoadScreenManager;   // +0x108
 };
 MW_ASSERT_OFFSET(Game, m_fGamma, 0x3C);
 MW_ASSERT_OFFSET(Game, m_pPlayerTarget, 0xE8);
