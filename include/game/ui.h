@@ -327,6 +327,10 @@ NiPoint3& UI_GetPaletteColour(NiPoint3& kOut, UI_ID idProperty);   // 0x0057f610
 class MenuController {
 public:
     void FUN_00596790();                    // closes the loading screen's menu mode
+    void SetInventoryMenuEnabled(bool bEnabled);   // 0x005968d0
+    void SetStatsMenuEnabled(bool bEnabled);       // 0x005969b0
+    void SetMagicMenuEnabled(bool bEnabled);       // 0x00596a90
+    void SetMapMenuEnabled(bool bEnabled);         // 0x00596b70
 
     Element* m_pMainRoot;                   // +0x00
     Element* m_pHelpRoot;                   // +0x04
@@ -381,6 +385,20 @@ void UI_UpdateEncumbrance();                    // 0x005cd1b0
 void UI_UpdateInventoryWindowTitle();           // 0x005ce080
 bool MenuInventory_OnUpdate(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // 0x005cadd0
 extern UI_ID g_idMenuInventory;                 // 0x007d3988
+extern UI_ID g_idMenuStat;                      // 0x007d6b9c
+extern UI_ID g_idMenuMagic;                     // 0x007d431e
+extern UI_ID g_idMenuMap;                       // 0x007d45f2
+// Each menu's builder and first refresh. Working names.
+void UI_CreateInventoryMenu();                  // 0x005caaa0
+void UI_RefreshInventoryMenu();                 // 0x005ca900
+void UI_CreateStatsMenu();                      // 0x00626280
+void UI_RefreshStatsMenu();                     // 0x00626220
+void UI_CreateMagicMenu();                      // 0x005e13a0
+void UI_RefreshMagicMenu();                     // 0x005e1330
+void UI_CreateMapMenu();                        // 0x005e97a0
+void UI_RefreshMapMenu();                       // 0x005e95a0
+void UI_UpdateMapMenu();                        // 0x005e9890
+void UI_UpdateMapMarkers(int i1, int i2);       // 0x005ebca0
 extern UI_ID g_idMenuDialog;                    // 0x007d3442
 // The dialogue menu.
 extern UI_ID g_idPartHyperText_actor;           // 0x007d7c78
