@@ -29,6 +29,7 @@ class SpellList;
 struct LightData {
     NiPointer<NiPointLight> m_spLight;   // +0x00
     unsigned int m_uiRadius;   // +0x04
+    float m_fDimmer;           // +0x08: working name
 };
 
 // One collision result (0x40 bytes); a mobile keeps an array of 30.
@@ -44,11 +45,15 @@ struct Collision {
     short m_asQuantizedNormal[3];     // +0x38
     unsigned char m_ucCollisionType;  // +0x3E
     unsigned char m_ucProcessingState;// +0x3F
+
+    // Working name.
+    void SetNormal(const class NiPoint3& kNormal);             // 0x00562d60
 };
 MW_ASSERT_SIZE(Collision, 0x40);
 
 class MobileObject {
 public:
+    MobileObject(Reference* pReference);                       // 0x0055e3e0
     virtual ~MobileObject();                                   // 0x00
     virtual void Save(TES3File* pFile);                        // 0x04
     virtual void Physics8(float fDeltaTime);                   // 0x08
@@ -237,6 +242,7 @@ struct ActionData {
 
     // Working names; the second argument is unused.
     void SetTarget(MobileActor* pActor, int iUnused);      // 0x0052e870
+    void SetHitAngle(const NiPoint3& kAngle);              // 0x00532120
     void SetHitTarget(MobileActor* pActor, int iUnused);   // 0x0052e890
 };
 MW_ASSERT_OFFSET(ActionData, m_ucAnimStateAttack, 0x11);
@@ -404,7 +410,14 @@ public:
     bool HasUsableAmmo();                                      // 0x00528070
     void ResetFriendlyActors();                                // 0x00521c80: leaves only itself
     void RestoreStatistics();                                  // 0x0052b970: unless dying or dead
-    int FUN_0052d310();                                        // 0x0052d310
+    // Working names for those below.
+    void* GetBaseAIPackageConfig();                            // 0x0052d310
+    bool IsCorpseExpired(float fHour);                         // 0x0052d280
+    bool GetBaseSlot164();                                     // 0x0052d770
+    void CalculateWidth();                                     // 0x0055a4b0
+    void CalculateHeight();                                    // 0x0055a4e0
+    void ModFight(int iDelta);                                 // 0x0054dcb0
+    void ModFlee(int iDelta);                                  // 0x0054dce0
     void FUN_00521ce0();                                       // 0x00521ce0
     void FUN_0052e9c0();                                       // 0x0052e9c0
     void FUN_0052d7a0();                                       // 0x0052d7a0
@@ -536,6 +549,7 @@ public:
 
 class MobileNPC : public MobileActor {
 public:
+    int GetInstanceReputation();                               // 0x0054dc50: working name
     virtual float CalculateWalkSpeed();                        // 0xB4 (override): 0x00526f70
     virtual void VirtualSlot108();                             // 0x108: SetSkillValues
     virtual int GetDisposition();                              // 0x10C: working name
@@ -601,6 +615,10 @@ public:
     void SetDetectionDistance(int iType, int iDistance);       // 0x0056b8b0
     void ServeJailTime(int iDays);                             // 0x0056b5d0
     void UpdateHealthState();                                  // 0x005679c0
+    void StopPlayerCombat();                                   // 0x00568780: working name
+    // The player's magic light follows whichever body is shown.
+    void RemoveSceneLight();                                   // 0x0056ba20: working name
+    void ReattachSceneLight(bool bKeepAttached);               // 0x0056bb40: working name
     void SetVanityState(int iState);                           // 0x00567960
     int GetVanityState();                                      // 0x00567990
     int GetBounty();                                           // 0x005688b0
@@ -669,6 +687,8 @@ MW_ASSERT_OFFSET(MobilePlayer, m_iInactivityTime, 0x688);
 
 class MobileProjectile : public MobileObject {
 public:
+    MobileProjectile(Reference* pReference, MobileActor* pFiringActor);   // 0x00572340
+    virtual ~MobileProjectile();                               // 0x00 (override): 0x00572600
     virtual void InitStats(float fSwing, float fDamage);       // 0x98
     virtual void InitPhysics();                                // 0x9C
     virtual void SerializeExtraData(char* pcRecord);           // 0xA0
@@ -685,7 +705,7 @@ public:
     char m_pad8A[2];
     float m_fAttackSwing;                  // +0x8C
     float m_fInitialSpeed;                 // +0x90
-    char m_pad94[4];
+    float m_fUnknown94;                    // +0x94
     float m_afVelocity[3];                 // +0x98
     float m_fDamage;                       // +0xA4
     float m_fAnimTime;                     // +0xA8

@@ -19,7 +19,7 @@ static inline void DeletePackage(AIPackage* pPackage) {
 // loads the vtable; ours loads first. Tried an inline helper by pointer and by
 // reference, a separate interface local and writing through the slot.
 void AIPlanner::RemovePackages(bool bAll) {
-    if (!bAll && m_iNextOpenPackageIndex == 1 && m_pMobileActor && m_pMobileActor->FUN_0052d310()) return;
+    if (!bAll && m_iNextOpenPackageIndex == 1 && m_pMobileActor && m_pMobileActor->GetBaseAIPackageConfig()) return;
     if (m_iNextOpenPackageIndex && m_iCurrentPackageIndex != -1) {
         AIPackage* pPackage = m_apPackages[m_iCurrentPackageIndex];
         if (pPackage) {

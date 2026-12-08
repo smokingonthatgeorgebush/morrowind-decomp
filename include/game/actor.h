@@ -192,11 +192,13 @@ public:
     virtual void VirtualSlot158();
     virtual void InitializeReference(Reference* pReference);             // 0x15C: working name
     virtual void VirtualSlot160();
-    virtual void VirtualSlot164();
+    virtual bool VirtualSlot164();
     // Creature's answers come from its record flags; NPCs swim and walk.
     virtual bool CanSwim();                                              // 0x168: working name
     virtual bool CanWalk();                                              // 0x16C: working name
     virtual bool CanFly();                                               // 0x170: working name
+    virtual void VirtualSlot174();
+    virtual void* GetAIPackageConfig();                                  // 0x178: working name
     // Without a mobile the stacks are simply dropped.
     void UnequipAllItems(MobileActor* pMobile);                          // 0x00496680
     // Gives a placed base actor its own instance; null if it shares the base.

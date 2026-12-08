@@ -33,6 +33,9 @@ public:
     // Working names for the next five.
     ProcessManager();                                // 0x0056e880
     void DeletePlayer();                             // 0x0056ebd0
+    // Working names: gives the actor the packages its record lists.
+    void SetupPackages(MobileActor* pActor);         // 0x0056eeb0
+    void AddConfiguredPackage(void* pConfig, MobileActor* pActor);   // 0x0056ebf0
     void SetAIDistanceScale(float fScale);           // 0x00571510
     void CreatePlayer();                             // 0x0056eae0
     void AddPlanner(MobileActor* pActor);            // 0x0056ef60
@@ -72,6 +75,7 @@ public:
     void RemoveProps();                   // 0x005639a0
     bool ContainsCollider(NiAVObject* pCollider);   // 0x00563d00
     void RemoveAllMobs();                 // 0x00563c10
+    void AddPlayerToSimulation();         // 0x005635d0: working name
 
     NiCollisionGroup* m_pMobCollisionGroup;   // +0x00
     float m_afGravity[3];                 // +0x04

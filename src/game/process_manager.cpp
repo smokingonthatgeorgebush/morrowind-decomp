@@ -1,4 +1,5 @@
 // TES3::ProcessManager: setup and the actors it simulates.
+#include <game/actor.h>
 #include <game/ai_planner.h>
 #include <game/data_handler.h>
 #include <game/global_variable.h>
@@ -100,4 +101,23 @@ bool ProcessManager::IsWithinRange(MobileActor* pActor, MobileActor* pTarget, fl
         }
     }
     return false;
+}
+
+// An actor with no packages yet takes them from its record.
+void ProcessManager::SetupPackages(MobileActor* pActor) {
+    if (!(short)pActor->m_pAIPlanner->m_iNextOpenPackageIndex) {
+        Actor* pBase = pActor->GetActorBase();
+        if (pBase->GetAIPackageConfig()) {
+            pActor->m_pAIPlanner->m_pCurrentPackageConfig = pBase->GetAIPackageConfig();
+        } else {
+            IteratedList* pConfigs = (IteratedList*)pActor->m_pReference->m_pBaseObject->GetAIConfigsList();
+            if (pConfigs) {
+                for (IteratedList::Node* p = pConfigs->GetFirst(); p; p = pConfigs->GetNext()) {
+                    AddConfiguredPackage(p->m_pData, pActor);
+                }
+                if (pActor->m_kActionData.m_sCountAIPackages == -1) pActor->m_kActionData.m_sCountAIPackages = 0;
+            }
+        }
+    }
+    pActor->m_pAIPlanner->m_iCurrentPackageIndex = pActor->m_kActionData.m_sCountAIPackages;
 }

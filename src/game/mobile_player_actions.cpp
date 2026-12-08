@@ -64,3 +64,29 @@ void MobilePlayer::SetDetectionDistance(int iType, int iDistance) {
         break;
     }
 }
+
+// Combat ends for the player only: the others forget the player as a target.
+void MobilePlayer::StopPlayerCombat() {
+    bool bDead = (m_uiActorFlags >> 15) & 1;
+    if (bDead) {
+        StopCombat(false);
+        return;
+    }
+    bool bInCombat = (m_uiActorFlags >> 16) & 1;
+    m_cUnknown224 = -1;
+    if (bInCombat) {
+        m_kActionData.SetTarget(0, 0);
+        if (GetTargetActorList()->m_uiCount) {
+            IteratedList::Node* pCursor = GetTargetActorList()->m_pCursor;
+            for (IteratedList::Node* p = GetTargetActorList()->GetFirst(); p; p = GetTargetActorList()->GetNext()) {
+                MobileActor* pTarget = (MobileActor*)p->m_pData;
+                if (pTarget && pTarget->GetTargetActorList()->Contains(this)) {
+                    pTarget->GetTargetActorList()->RemoveData(this);
+                }
+            }
+            GetTargetActorList()->m_pCursor = pCursor;
+            GetTargetActorList()->RemoveAll();
+        }
+        m_uiActorFlags &= ~0x10000;
+    }
+}

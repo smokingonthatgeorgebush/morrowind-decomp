@@ -3428,6 +3428,10 @@
           "name": "?ClearProjectileList@ProjectileManager@@QAEXXZ"
         },
         {
+          "address": "0x00575100",
+          "name": "?CreateProjectile@ProjectileManager@@QAEPAVMobileProjectile@@PAVObject@@PAVMobileActor@@@Z"
+        },
+        {
           "address": "0x00575310",
           "name": "?DisableProjectile@ProjectileManager@@QAEXPAVMobileProjectile@@@Z"
         },
@@ -115831,6 +115835,10 @@
           "name": "?DeletePlayer@ProcessManager@@QAEXXZ"
         },
         {
+          "address": "0x0056eeb0",
+          "name": "?SetupPackages@ProcessManager@@QAEXPAVMobileActor@@@Z"
+        },
+        {
           "address": "0x0056ef60",
           "name": "?AddPlanner@ProcessManager@@QAEXPAVMobileActor@@@Z"
         },
@@ -115857,6 +115865,10 @@
           "name": "?UpdateHealthState@MobilePlayer@@QAEXXZ"
         },
         {
+          "address": "0x00568780",
+          "name": "?StopPlayerCombat@MobilePlayer@@QAEXXZ"
+        },
+        {
           "address": "0x0056b5d0",
           "name": "?ServeJailTime@MobilePlayer@@QAEXH@Z"
         },
@@ -115871,6 +115883,72 @@
         {
           "address": "0x0056b8b0",
           "name": "?SetDetectionDistance@MobilePlayer@@QAEXHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_values.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052d280",
+          "name": "?IsCorpseExpired@MobileActor@@QAE_NM@Z"
+        },
+        {
+          "address": "0x0052d310",
+          "name": "?GetBaseAIPackageConfig@MobileActor@@QAEPAXXZ"
+        },
+        {
+          "address": "0x0052d770",
+          "name": "?GetBaseSlot164@MobileActor@@QAE_NXZ"
+        },
+        {
+          "address": "0x00532120",
+          "name": "?SetHitAngle@ActionData@@QAEXABVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x0054dc50",
+          "name": "?GetInstanceReputation@MobileNPC@@QAEHXZ"
+        },
+        {
+          "address": "0x0054dcb0",
+          "name": "?ModFight@MobileActor@@QAEXH@Z"
+        },
+        {
+          "address": "0x0054dce0",
+          "name": "?ModFlee@MobileActor@@QAEXH@Z"
+        },
+        {
+          "address": "0x00562d60",
+          "name": "?SetNormal@Collision@@QAEXABVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_player_light.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0056ba20",
+          "name": "?RemoveSceneLight@MobilePlayer@@QAEXXZ"
+        },
+        {
+          "address": "0x0056bb40",
+          "name": "?ReattachSceneLight@MobilePlayer@@QAEX_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_projectile_object.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00572340",
+          "name": "??0MobileProjectile@@QAE@PAVReference@@PAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x00572600",
+          "name": "??1MobileProjectile@@UAE@XZ"
         }
       ]
     }
