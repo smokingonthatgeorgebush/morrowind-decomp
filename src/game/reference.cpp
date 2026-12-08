@@ -196,7 +196,7 @@ MobileObject* Reference::GetAttachedMobileObject() {
 
 // The actor-data attachment, added when missing; a different mobile replaces
 // (and deletes) the old one. Only actor-like base objects may carry one.
-Attachment* Reference::FUN_004e5670(MobileObject* pMobile) {
+Attachment* Reference::SetMobileActorAttachment(MobileObject* pMobile) {
     if (m_pBaseObject && pMobile) {
         switch (m_pBaseObject->m_kObjectType.Get()) {
         case 0x50414557:  // WEAP
@@ -243,7 +243,7 @@ MobileObject* Reference::SetMobile(MobileObject* pMobile) {
         }
     }
     if (pMobile) {
-        FUN_004e5670(pMobile);
+        SetMobileActorAttachment(pMobile);
     } else {
         Attachment* pAttachment = GetAttachment(ATTACHMENT_ACTOR_DATA);
         if (pAttachment) RemoveAttachment(pAttachment);

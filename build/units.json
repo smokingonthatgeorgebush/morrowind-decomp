@@ -2290,7 +2290,7 @@
         },
         {
           "address": "0x005bfee0",
-          "name": "?FUN_005bfee0@@YAXPBD@Z"
+          "name": "?UI_SelectDialogueMenuTopic@@YAXPBD@Z"
         },
         {
           "address": "0x005c0050",
@@ -3581,7 +3581,7 @@
         },
         {
           "address": "0x004e5670",
-          "name": "?FUN_004e5670@Reference@@QAEPAUAttachment@@PAVMobileObject@@@Z"
+          "name": "?SetMobileActorAttachment@Reference@@QAEPAUAttachment@@PAVMobileObject@@@Z"
         },
         {
           "address": "0x004e5750",

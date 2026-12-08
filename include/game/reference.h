@@ -217,7 +217,7 @@ public:
     ActionAttachment* GetOrAddActionAttachment();   // 0x004e5480
 
     void FUN_004e9080(int iUnknown);
-    Attachment* FUN_004e5670(MobileObject* pMobile);   // 0x004e5670: sets the actor data attachment (working name)
+    Attachment* SetMobileActorAttachment(MobileObject* pMobile);   // 0x004e5670: sets the actor data attachment (working name)
     MobileObject* SetMobile(MobileObject* pMobile);    // 0x004e5770 (MWSE name)
     void AnimIdleUpdate();                          // 0x004e6e20
     Reference* GetNextInList();                     // 0x006b6890 (folded): m_pNextInCollection

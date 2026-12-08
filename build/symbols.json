@@ -72,7 +72,7 @@
     "?PerformLayout@Element@@QAEXH@Z": "0x00583b70",
     "?SetText@Element@@QAEXPBD@Z": "0x0058ad30",
     "?UI_SaveMenuPosition@@YAXPAVElement@@H@Z": "0x00596fa0",
-    "?FUN_005bff00@@YAXPAVElement@@PBD@Z": "0x005bff00",
+    "?UI_SelectDialogueTopic@@YAXPAVElement@@PBD@Z": "0x005bff00",
     "?UI_CreateResponseText@@YAXPAVElement@@PBDHH@Z": "0x005c00d0",
     "?MenuInventory_OnUpdate@@YA_NPAVElement@@HHH0@Z": "0x005cadd0",
     "?UI_UpdateInventoryTiles@@YAXXZ": "0x005cc910",
@@ -2367,6 +2367,7 @@
     "?SetInventoryTileCount@@YAXPAVInventoryTile@@H@Z": "0x005d0fc0",
     "?RemoveItem@Inventory@@QAEPAVItemData@@PAVMobileActor@@PAVBaseObject@@I@Z": "0x00499370",
     "?GetBarterActor@@YAPAVMobileActor@@XZ": "0x005bfea0",
-    "?FindTileForItem@InventoryData@@QAEPAVInventoryTile@@PAVBaseObject@@PAVItemData@@H@Z": "0x00633d90"
+    "?FindTileForItem@InventoryData@@QAEPAVInventoryTile@@PAVBaseObject@@PAVItemData@@H@Z": "0x00633d90",
+    "?UI_LookUpID@@YAFV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z": "0x0057b290"
   }
 }

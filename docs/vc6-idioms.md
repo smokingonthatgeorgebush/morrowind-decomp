@@ -391,3 +391,44 @@ is declared at the top and set to `true` only after the rejections
 `NiPoint3 p = other;` took the source's address first; declaring `p` and
 assigning on the next line loads the three members straight from the object
 (`Cell::CreateLootBag`, 0x004ddc70).
+
+## Setters that must share a file with their helper
+
+A method that opens with inlined stores before its first real call usually
+inlines a small sibling (a `Reset()`), so it belongs in the sibling's file.
+Written elsewhere it calls the sibling and every register after that moves
+(InventoryTile::SetFromStack, 0x006313e0).
+
+## Comparison call order through an inline helper
+
+When the original makes the two calls of a comparison in the other order, put
+the comparison in an inline helper and pick its parameter order:
+
+```cpp
+static inline bool IsKindAfter(Tile* pOther, BaseObject* pObject) {
+    return pObject->type > pOther->type;
+}
+```
+
+## One test for two flag bits
+
+`if ((f & 1) || (f & 0x10)) return true; return false;` gives
+`test byte, 0x11; jne`. `return (f & 0x11) != 0;` gives `setne`.
+
+## A null test on the address of a member
+
+A four-byte shortfall in a list walk can be a test of the list pointer, even
+though the list is a member and the pointer cannot be null:
+
+```cpp
+IteratedList* pList = &m_kEquipment;
+if (pList) {
+    for (IteratedList::Node* pNode = pList->GetFirst(); pNode; pNode = pList->GetNext()) ...
+}
+```
+
+## A local for a type field used by an inlined method
+
+`int iType = pAttachment->m_iType;` before a search can be what makes the
+inlined copies of a method match, even when the out-of-line copy is
+unaffected (Reference::RemoveAttachment).

@@ -467,7 +467,10 @@ void TES3File::AddMaster(const char* pcName) {
 // first, holding that list in eax and the size list in edi (324 bytes); ours
 // call the other first or swap registers (322-325). Tried: swapped comparison,
 // cached counts, nested and early-return conditions, list pointer locals,
-// assignment in the condition, and an inline same-count helper.
+// assignment in the condition, and an inline same-count helper. Retried with
+// helpers fixing the parameter and call order (322 or 327); writing the test as
+// a difference against 0 leaves one byte (sub for cmp), so the order of the
+// calls is right-hand first.
 bool TES3File::HasAlteredMasters() {
     if (m_pMasterNames && m_pMasterFileSizes && m_pMasterNames->GetCount() == m_pMasterFileSizes->GetCount()) {
     StlList::Node* pName = m_pMasterNames->GetHead();
