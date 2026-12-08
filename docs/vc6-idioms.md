@@ -552,3 +552,15 @@ explicit result pointer it returns (`T* f(T* pResult)`, ending
 A struct copied field by field in one place and as whole dwords (passing it by
 value) in another has no `operator=` or copy constructor: the field copy is an
 ordinary member function (`CombatSession`, `ActiveMagicEffect::CopyFrom`).
+
+## The order of a floating-point sum
+
+VC6 reorders the terms of one sum expression, whatever order they are written
+in. To fix the order of the additions, build the sum up a statement at a time:
+
+```cpp
+float fSum = fZ * fZ;
+fSum += fX * fX;
+fSum += fY * fY;
+return (float)sqrt(fSum);
+```

@@ -2433,6 +2433,7 @@
     "?UpdateElementSceneNode@Element@@QAEXXZ": "0x005871b0",
     "?MoveToParent@Element@@QAEXPAV1@H@Z": "0x00583300",
     "?UpdateMenuFocus@@YAXXZ": "0x005958e0",
-    "?ConsolePrintf@@YAXPAXPBDZZ": "0x0040f970"
+    "?ConsolePrintf@@YAXPAXPBDZZ": "0x0040f970",
+    "?CalculateCastChance@Spell@@QAEMPAVMobileActor@@_NPAH@Z": "0x004aa950"
   }
 }

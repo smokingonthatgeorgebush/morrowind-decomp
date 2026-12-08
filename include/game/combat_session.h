@@ -4,16 +4,46 @@
 #define GAME_COMBAT_SESSION_H
 
 #include <game/mobile.h>
+#include <list>
+
+class Spell;
+struct EquipmentStack;
+class IteratedList;
 
 // The start of a weapon record's stats, from Weapon::m_fWeight on.
 struct WeaponStats {
     float m_fWeight;             // +0x00
     int m_iValue;                // +0x04
     signed char m_cWeaponType;   // +0x08
+    char m_pad09;
+    unsigned short m_usMaxCondition;   // +0x0A
+    float m_fSpeed;                    // +0x0C
+    float m_fReach;                    // +0x10
+    unsigned short m_usEnchantCapacity;   // +0x14
+    unsigned char m_ucChopMin;         // +0x16
+    unsigned char m_ucChopMax;         // +0x17
+    unsigned char m_ucSlashMin;        // +0x18
+    unsigned char m_ucSlashMax;        // +0x19
+    unsigned char m_ucThrustMin;       // +0x1A
+    unsigned char m_ucThrustMax;       // +0x1B
 };
+
+// Which counter-effects a magic effect has, 143 where there is none.
+extern int g_aiCounterEffects[][5];   // 0x00787950: working name
+
+// Straight-line and height distances between two points. Working names.
+float GetPointDistance(const NiPoint3* pFirst, const NiPoint3* pSecond);   // 0x0053ad70
+float GetHeightDifference(const NiPoint3* pFirst, const NiPoint3* pSecond);   // 0x0053adb0
 
 class CombatSession {
 public:
+    ~CombatSession();                                                // 0x005372f0
+    // 1 slash, 2 chop, 3 thrust: mostly the strongest of the weapon's.
+    int ChooseAttackDirection();                                     // 0x005373b0
+    // Adds the spells not already known.
+    void AddSpells(IteratedList* pSpells, std::list<Spell*>& kSpells);   // 0x00538ae0
+    // Drops the selected action once it can no longer be done.
+    void RecheckAction();                                            // 0x00539410
     // True for a thrown weapon, and for a launcher with ammunition in the
     // inventory; remembers that ammunition's damage.
     bool FindAmmoFor(const WeaponStats* pWeapon);                    // 0x005374d0
@@ -43,16 +73,16 @@ public:
     char m_pad05[3];
     int m_iAmmoDamage;               // +0x08
     MobileActor* m_pActor;           // +0x0C
-    ItemStack* m_pUnknown10;         // +0x10
+    EquipmentStack* m_pUnknown10;    // +0x10: owned
     int m_iUnknown14;                // +0x14
-    ItemStack* m_pUnknown18;         // +0x18
+    EquipmentStack* m_pUnknown18;    // +0x18: owned
     ItemStack* m_pBestPotion;        // +0x1C
-    int m_iUnknown20;                // +0x20
+    Spell* m_pBestSpell;             // +0x20
     void* m_pUnknown24;              // +0x24
     int m_iSelectedAction;           // +0x28
-    float m_fUnknown2C;              // +0x2C
+    float m_fBestSpellWeight;        // +0x2C
     float m_fBestPotionWeight;       // +0x30
-    char m_aSpells[0xC];             // +0x34: a std::list of Spell pointers
+    std::list<Spell*> m_kSpells;     // +0x34
     int m_iUnknown40;                // +0x40
     int m_iUnknown44;                // +0x44
     signed char m_cHasPotions;       // +0x48: -1 until looked for
