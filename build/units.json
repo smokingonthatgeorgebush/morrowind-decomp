@@ -115021,6 +115021,100 @@
           "name": "?ResolveLeveledLists@Inventory@@QAEXPAVMobileActor@@@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/birthsign_save.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c9850",
+          "name": "?SaveObject@Birthsign@@UAE_NPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/map_destructors.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004822b0",
+          "name": "??_G?$NiTMapBase@PBDPAVBaseObject@@@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x0051a730",
+          "name": "??_G?$NiTMapBase@IUMagicEffectInstance@@@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x0052e340",
+          "name": "??_G?$NiTMapBase@PAXN@@UAEPAXI@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/map_set_value.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0051a450",
+          "name": "?SetValue@MagicEffectInstanceMap@@UAEXPAV?$NiTMapItem@IUMagicEffectInstance@@@@IUMagicEffectInstance@@@Z"
+        },
+        {
+          "address": "0x0052e2a0",
+          "name": "?SetValue@PowerUseMap@@UAEXPAV?$NiTMapItem@PAXN@@PAXN@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/movie_player.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00424cb0",
+          "name": "?SetupSound@MoviePlayer@@UAEXXZ"
+        },
+        {
+          "address": "0x00424fb0",
+          "name": "?TogglePause@MoviePlayer@@UAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/object_id_map.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00482160",
+          "name": "?KeyToHashIndex@ObjectIdMap@@UAEIPBD@Z"
+        },
+        {
+          "address": "0x004821a0",
+          "name": "?SetValue@ObjectIdMap@@UAEXPAV?$NiTMapItem@PBDPAVBaseObject@@@@PBDPAVBaseObject@@@Z"
+        },
+        {
+          "address": "0x004f1b80",
+          "name": "?IsKeysEqual@ObjectIdMap@@UAE_NPBD0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/path_grid_modified.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f3ce0",
+          "name": "?SetObjectModified@PathGrid@@UAEX_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_sound.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00451350",
+          "name": "?StopAmbientSound@WeatherWithSound@@QAEXXZ"
+        }
+      ]
     }
   ]
 }
