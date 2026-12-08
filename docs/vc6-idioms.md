@@ -539,3 +539,16 @@ compares with `fcompp`.
 float fHour = pHour->GetFloatValue();
 if ((float)(m_iHourOfDay * 0.01) == fHour) m_bDone = true;
 ```
+
+## A struct result with no temporary, then passed by value
+
+`T x = f();` on a returned struct can build it in a temporary and copy it into
+`x`. When the caller's frame holds only one copy, declare the callee with an
+explicit result pointer it returns (`T* f(T* pResult)`, ending
+`*pResult = kLocal; return pResult;`). The callee's code is the same.
+
+## Member-by-member copies against dword copies
+
+A struct copied field by field in one place and as whole dwords (passing it by
+value) in another has no `operator=` or copy constructor: the field copy is an
+ordinary member function (`CombatSession`, `ActiveMagicEffect::CopyFrom`).

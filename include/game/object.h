@@ -139,7 +139,7 @@ public:
     void SetFlag80(bool bSet);                             // 0x004eede0
     void SetDisabled(bool bDisabled);                      // 0x004eee10: flag 0x800
 
-    Inventory* GetInventory();                      // the inventory (actors and containers)
+    IteratedList* GetItemStacks();                  // the inventory's stacks (actors and containers)
     TES3File* GetSourceMod();                       // 0x004eee40
     bool WriteFileHeader(TES3File* pFile);          // 0x004eee60
 
