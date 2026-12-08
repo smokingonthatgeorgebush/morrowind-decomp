@@ -1,0 +1,22 @@
+{
+ "main_commit": "844c120d78fc344b758994e57c011a0fe0a4a55f",
+ "main_commit_url": "https://github.com/smokingonthatgeorgebush/morrowind-decomp/tree/844c120d78fc344b758994e57c011a0fe0a4a55f",
+ "source": "main",
+ "generated": "2026-12-08T08:04:43Z",
+ "image": "Steam GOTY (Steam DRM wrapper in .bind; code sections are plain)",
+ "fingerprint": {
+  "file_sha256": "eac72e1b3524ee0012d080d3c2e2e00e401464e41ee54f9afd6aaaadf2c221f5",
+  "file_version": "1.6.1820",
+  "sections": {
+   ".text": "db77dcf9c3d8aa4f3b35e6563c039c4c4b323cc8b9a457a15f61546092fe9d32",
+   "TAKEOUT_": "08eecc2f24c1e4f52d5bbf04d514216ab1e253e1bb92e5d5c27b2c4ec5b45693",
+   ".rdata": "02e6840ccc349f2cd123c4c1989ac80b8a0d2584e65903594ca26ca760dc7411",
+   ".data": "3388d1b97083b2e4b41ee9be4a0ba02822154415b589ad848439f4eba2067ed9"
+  }
+ },
+ "functions": {
+  "match": 22077
+ },
+ "matched_bytes": 630649,
+ "all_match": true
+}
