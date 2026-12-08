@@ -242,6 +242,13 @@ public:
     void* GetItemDataScript();               // 0x004e6ff0: 0 without item data
     ItemData* GetAttachedItemData();         // 0x004e5460: the variables attachment's data
     Attachment* SetAttachedItemData(ItemData* pItemData);   // 0x004e5360
+    ItemData* GetOrAddAttachedItemData();                   // 0x004e7640: working name
+    void ReplaceAttachedItemData(ItemData* pItemData);      // 0x004e7890: working name
+    void DeleteAttachedTravelDestination();                 // 0x004e7ab0: working name
+    // Each deletes the attachment and its data. Working names.
+    void RemoveAnimationDataAttachment();                   // 0x004e4c60
+    void RemoveBodyPartManagerAttachment();                 // 0x004e5040
+    void RemoveTravelDestinationAttachment();               // 0x004e52d0: leaves the marker
     void ClearActionFlag(unsigned int uiFlag);
     void SetActionFlag(unsigned int uiFlag);
     bool TestActionFlag(unsigned int uiFlag);

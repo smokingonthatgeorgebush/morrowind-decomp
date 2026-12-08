@@ -2361,6 +2361,10 @@
     "?g_akGoldPiles@@3PAUGoldPile@@A": "0x00791c58",
     "?UI_UpdateContainerContents@@YAXH@Z": "0x005e3070",
     "?LightActor@Light@@QAEXPAVMobileActor@@@Z": "0x004d3580",
-    "?AddItemByReference@Inventory@@QAEPAVItemData@@PAVMobileActor@@PAVReference@@PAH@Z": "0x00497bc0"
+    "?AddItemByReference@Inventory@@QAEPAVItemData@@PAVMobileActor@@PAVReference@@PAH@Z": "0x00497bc0",
+    "??1AnimationData@@QAE@XZ": "0x0046b830",
+    "?RemoveTile@InventoryData@@QAEXPAVInventoryTile@@_N@Z": "0x00632330",
+    "?SetInventoryTileCount@@YAXPAVInventoryTile@@H@Z": "0x005d0fc0",
+    "?RemoveItem@Inventory@@QAEPAVItemData@@PAVMobileActor@@PAVBaseObject@@I@Z": "0x00499370"
   }
 }

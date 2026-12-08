@@ -2011,6 +2011,10 @@
         {
           "address": "0x00633e80",
           "name": "?FindTile@InventoryData@@QAEPAVInventoryTile@@PAVBaseObject@@@Z"
+        },
+        {
+          "address": "0x00633ec0",
+          "name": "?SetItemTileCount@InventoryData@@QAEXPAVBaseObject@@H@Z"
         }
       ]
     },
@@ -3528,6 +3532,10 @@
           "name": "??0TravelDestinationAttachment@@QAE@PAX@Z"
         },
         {
+          "address": "0x004e52d0",
+          "name": "?RemoveTravelDestinationAttachment@Reference@@QAEXXZ"
+        },
+        {
           "address": "0x004e5340",
           "name": "?GetAttachedTravelDestination@Reference@@QAEPAXXZ"
         },
@@ -3620,8 +3628,20 @@
           "name": "?RunItemScript@Reference@@QAEXXZ"
         },
         {
+          "address": "0x004e7640",
+          "name": "?GetOrAddAttachedItemData@Reference@@QAEPAVItemData@@XZ"
+        },
+        {
+          "address": "0x004e7750",
+          "name": "?CreateItemData@@YAPAVItemData@@PAVBaseObject@@@Z"
+        },
+        {
           "address": "0x004e7870",
           "name": "?ClearAttachedItemData@Reference@@QAEXXZ"
+        },
+        {
+          "address": "0x004e7ab0",
+          "name": "?DeleteAttachedTravelDestination@Reference@@QAEXXZ"
         },
         {
           "address": "0x004e7df0",
