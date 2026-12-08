@@ -114,6 +114,7 @@ class Cell : public BaseObject {
 public:
     // Working names.
     void SetFlag10(bool bSet);                                // 0x004de040
+    const char* GetNameOrEmpty();                             // 0x004b3120 (folded)
     ReferenceList* GetTemporaryRefs();                        // 0x004de060
     int GetReferenceCount();                                  // 0x004de070
     void SetInterior(bool bInterior);                         // 0x004e2300

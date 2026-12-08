@@ -148,6 +148,16 @@ Cell* NonDynamicData::GetCellByIndex(unsigned int uiIndex) {
     return (Cell*)p->m_pData;
 }
 
+void NonDynamicData::ShowLocationOnMap(const char* pcName) {
+    unsigned int uiCount = m_pCells->GetCount();
+    for (unsigned int i = 0; i < uiCount; i++) {
+        Cell* pCell = GetCellByIndex(i);
+        if (!pCell->IsInterior() && !_strnicmp(pCell->GetNameOrEmpty(), pcName, strlen(pcName))) {
+            DrawCellMapMarker(pCell, 0);
+        }
+    }
+}
+
 Cell* NonDynamicData::GetCellByName(const char* pcName) {
     for (StlList::Node* p = m_pCells->GetHead(); p; p = m_pCells->GetNextNode(p)) {
         Cell* pCell = (Cell*)p->m_pData;

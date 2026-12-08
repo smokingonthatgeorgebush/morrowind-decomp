@@ -445,6 +445,24 @@ extern UI_ID g_idMenuMulti_magic_icon;     // 0x007d4b54
 void UI_UpdateCurrentMagicFromEquipmentStack(void* pUnused1, void* pUnused2, struct EquipmentStack* pStack);   // 0x005f4db0
 void UI_SetCurrentMagicIcon(struct EquipmentStack* pStack);   // 0x005f48a0: working name
 bool UI_CurrentMagicHelpEvent(Element* pSource, int iEvent, int iData0, int iData1, Element* pWidget);   // 0x005f6ee0: working name
+extern UI_ID g_idMenuStatReview;   // 0x007d6f1e
+extern UI_ID g_idMenuQuick;   // 0x007d55cc
+extern UI_ID g_idMenuQuick_selectedquickkey;   // 0x007d55fa
+extern UI_ID g_idMenuQuick_quickobject;   // 0x007d55ec
+// Stores what the quick key being edited holds and redraws its icon.
+bool UI_QuickMenuSetSlot(int iType, void* pObject, void* pItemData, void* pSpell);   // 0x006084e0
+bool UI_ShowStatReviewMenu();                   // 0x0062ce60
+void UI_BuildStatReviewMenu(Element* pMenu);    // 0x0062af20: working name
+// What a quick key holds; kept per slot. Working names.
+struct QuickKeySlot {
+    int m_iType;                // +0x00: 1 is a spell
+    void* m_pSpell;             // +0x04
+    void* m_pObject;            // +0x08
+    void* m_pItemData;          // +0x0C
+};
+extern QuickKeySlot g_akQuickKeys[];            // 0x007d56a0: working name
+void UI_QuickMenuShowSpell(Element* pIcon, void* pSpell);   // 0x00607a40: working name
+void UI_QuickMenuShowItem(Element* pIcon, void* pObject, void* pData, int iUnknown);   // 0x00607830: working name
 void UI_UpdateAlchemyMenu();                    // 0x0059d730: working name
 extern UI_ID g_idMenuEnchantment;   // 0x007d36bc
 extern UI_ID g_idMenuEnchantment_EffectsScroll;   // 0x007d35ac

@@ -93,6 +93,9 @@ public:
     void FUN_004b8840(BaseObject* pObject, int i);             // writes the object's record
     Cell* GetCellByIndex(unsigned int uiIndex);                // 0x004ba950
     Cell* GetCellByName(const char* pcName);                   // 0x004ba9b0
+    // Marks every exterior cell whose name starts with pcName.
+    void ShowLocationOnMap(const char* pcName);                // 0x004c8480
+    void DrawCellMapMarker(Cell* pCell, int iUnknown);         // 0x004c8540
     void FUN_004baba0();                                       // calls Cell::FUN_004e3550(0) on every cell
     Cell* GetCellByGrid(int iX, int iY);                       // 0x004baa10
     TES3File* GetGameFile(const char* pcName);                 // 0x004baf80
