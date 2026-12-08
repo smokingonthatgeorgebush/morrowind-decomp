@@ -2229,6 +2229,10 @@
     "?WaterImpact@MobileObject@@UAEX_N@Z": "0x005620d0",
     "?SetActorFlag40@MobileObject@@UAEX_N@Z": "0x00561680",
     "?g_aucWeaponTypeAnimationGroups@@3PAEA": "0x007a8c44",
-    "?g_aiWeaponTypeSkills@@3PAHA": "0x007a8c0c"
+    "?g_aiWeaponTypeSkills@@3PAHA": "0x007a8c0c",
+    "?GetWeaponAttackMin@MobileActor@@UAEHXZ": "0x005565a0",
+    "?GetWeaponAttackMax@MobileActor@@UAEHXZ": "0x00556600",
+    "?CalculateWeaponDamage@MobileActor@@UAEXXZ": "0x00556660",
+    "?ReleaseNockedProjectile@MobileActor@@QAEXXZ": "0x00528200"
   }
 }

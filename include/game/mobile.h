@@ -105,6 +105,7 @@ public:
     bool GetFlagUnderwater() { return (m_uiActorFlags >> 11) & 1; }
     // A bit of m_usMovementFlags.
     bool GetMovementBit(int iBit) { return (m_usMovementFlags >> iBit) & 1; }
+    bool GetMovementSwimming() { return (m_usMovementFlags >> 11) & 1; }
     // MWSE IsCrittable (0x8000000).
     bool GetFlagCrittable() { return (m_uiActorFlags >> 27) & 1; }
     // Bit 25 (0x2000000) has no MWSE name; with no breath left it means the
@@ -267,6 +268,7 @@ public:
     virtual void SetReference(BaseObject* pObject);            // 0x4C (override): 0x005218f0
     virtual void WaterImpact(bool bEntering);                  // 0x6C (override): 0x00529880
     virtual void SetActorFlag40(bool bSet);                    // 0x78 (override): 0x00525200
+    void ReleaseNockedProjectile();                            // 0x00528200: working name
     virtual void InitializeStats();                            // 0x98
     virtual int GetDispositionRaw();                           // 0x9C
     virtual void CalculateNPCWidth();                          // 0xA0
@@ -430,7 +432,20 @@ public:
     // Between fMin- and fMaxWalkSpeedCreature by Speed; 0 when overburdened.
     virtual float CalculateWalkSpeed();                        // 0x0055aaf0
 
+    virtual int GetWeaponAttackMin();                          // 0xBC (override): 0x0055a8c0
+    virtual int GetWeaponAttackMax();                          // 0xC0 (override): 0x0055a950
+    virtual void CalculateWeaponDamage();                      // 0xC4 (override): 0x0055a9e0
+    virtual float GetSkillValue(int iSkill);                   // 0xD4 (override): 0x0055a880
+    virtual float ApplyArmorRating(float fDamage, float fSwing, bool bDamageEquipment);   // 0xE0 (override): 0x00558660
+    virtual float GetReadiedWeaponCurrentSkill();              // 0xE8 (override): 0x0055a8b0
+    virtual unsigned char GetReadiedWeaponAnimationGroup();    // 0xEC (override): 0x0055aa70
+    virtual void OnReleaseProjectile();                        // 0xF4 (override): 0x005590e0
+    // Takes each skill group's current and base value. 0x0055a460 (vtable
+    // 0x108): working name.
+    void SetSkillValues(const int* piValues);
+
     Actor* m_pCreatureInstance;            // +0x3B0: a creature instance
+    Statistic m_akSkillGroups[3];          // +0x3B4: combat, magic, stealth
 };
 
 class MobileNPC : public MobileActor {
@@ -540,7 +555,7 @@ MW_ASSERT_OFFSET(MobilePlayer, m_iInactivityTime, 0x688);
 
 class MobileProjectile : public MobileObject {
 public:
-    virtual void InitStats();                                  // 0x98
+    virtual void InitStats(float fSwing, float fDamage);       // 0x98
     virtual void InitPhysics();                                // 0x9C
     virtual void SerializeExtraData();                         // 0xA0
     virtual bool OnObjectCollision(int iCollision, bool b);    // 0x84 (overrides)

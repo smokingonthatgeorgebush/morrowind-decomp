@@ -1,10 +1,13 @@
 // Small virtual functions of the mobile classes.
 #include <game/actor.h>
+#include <game/creature.h>
+#include <game/data_handler.h>
 #include <game/mobile.h>
 #include <game/npc.h>
 #include <game/object.h>
 #include <game/race.h>
 #include <game/reference.h>
+#include <game/skill.h>
 #include <game/weapon.h>
 #include <game/world_controller.h>
 
@@ -137,5 +140,108 @@ void MobileActor::SetActorFlag40(bool bSet) {
     if (GetFlagBit6()) {
         m_uiActorFlags &= ~0x200000;
         m_pCollidingReference = 0;
+    }
+}
+
+AnimationData* MobileActor::GetAnimationAttachment() {
+    if (!m_pReference) return 0;
+    return m_pReference->GetAttachedAnimationData();
+}
+
+// Attack types 5 to 7 are the creature's own attacks; the others use a weapon
+// when it holds one.
+int MobileCreature::GetWeaponAttackMin() {
+    switch (m_kActionData.m_ucPhysicalAttackType) {
+    case 5:
+    case 6:
+    case 7:
+        return ((CreatureInstance*)m_pCreatureInstance)->m_pCreature->m_kData.m_aiAttacks[m_kActionData.m_ucPhysicalAttackType - 5][0];
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        if (m_pReadiedWeapon) return MobileActor::GetWeaponAttackMin();
+        return (int)(m_akSkillGroups[0].GetCurrent() * g_pWorldController->GetFloatGameSetting(GMST_fCreatureWeaponDamageMinMult));
+    }
+    return 0;
+}
+
+// Attack types 5 to 7 are the creature's own attacks; the others use a weapon
+// when it holds one.
+int MobileCreature::GetWeaponAttackMax() {
+    switch (m_kActionData.m_ucPhysicalAttackType) {
+    case 5:
+    case 6:
+    case 7:
+        return ((CreatureInstance*)m_pCreatureInstance)->m_pCreature->m_kData.m_aiAttacks[m_kActionData.m_ucPhysicalAttackType - 5][1];
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        if (m_pReadiedWeapon) return MobileActor::GetWeaponAttackMax();
+        return (int)(m_akSkillGroups[0].GetCurrent() * g_pWorldController->GetFloatGameSetting(GMST_fCreatureWeaponDamageMaxMult));
+    }
+    return 0;
+}
+
+void MobileCreature::CalculateWeaponDamage() {
+    m_kActionData.m_fPhysicalDamage = 0.0f;
+    int iMin = GetWeaponAttackMin();
+    int iMax = GetWeaponAttackMax();
+    switch (m_kActionData.m_ucPhysicalAttackType) {
+    case 5:
+    case 6:
+    case 7:
+        m_kActionData.m_fPhysicalDamage = (iMax - iMin) * m_kActionData.m_fAttackSwing + iMin;
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        MobileActor::CalculateWeaponDamage();
+        break;
+    }
+}
+
+float MobileCreature::GetSkillValue(int iSkill) {
+    NonDynamicData* pData = g_pDataHandler->m_pNonDynamicData;
+    return (m_akSkillGroups + pData->GetSkill(iSkill)->m_iSpecialization)->GetCurrent();
+}
+
+// Creatures take at least one point and wear no armour.
+float MobileCreature::ApplyArmorRating(float fDamage, float fSwing, bool bDamageEquipment) {
+    if (fDamage < 1.0f) return 1.0f;
+    return fDamage;
+}
+
+float MobileCreature::GetReadiedWeaponCurrentSkill() {
+    return (float)((CreatureInstance*)m_pCreatureInstance)->m_pCreature->m_kData.m_aiSkills[0];
+}
+
+// Bipeds hold nothing as the others do; the rest pick by attack, with separate
+// groups for swimming.
+unsigned char MobileCreature::GetReadiedWeaponAnimationGroup() {
+    if (m_pReadiedWeapon)
+        return g_aucWeaponTypeAnimationGroups[((Weapon*)m_pReadiedWeapon->m_pObject)->m_cWeaponType];
+    if (m_pCreatureInstance->GetBaseActor()->m_uiActorFlags & 1) return 0x89;
+    if (m_kActionData.m_ucPhysicalAttackType == 5) return GetMovementSwimming() ? (unsigned char)0x86 : (unsigned char)0x83;
+    if (m_kActionData.m_ucPhysicalAttackType == 6) return GetMovementSwimming() ? (unsigned char)0x87 : (unsigned char)0x84;
+    return GetMovementSwimming() ? (unsigned char)0x88 : (unsigned char)0x85;
+}
+
+void MobileCreature::OnReleaseProjectile() {
+    if (m_kActionData.m_pNockedProjectile) {
+        CalculateWeaponDamage();
+        m_kActionData.m_pNockedProjectile->InitStats(m_kActionData.m_fAttackSwing, m_kActionData.m_fPhysicalDamage);
+    }
+    ReleaseNockedProjectile();
+}
+
+void MobileCreature::SetSkillValues(const int* piValues) {
+    if (piValues) {
+        for (int i = 0; i < 3; i++) {
+            m_akSkillGroups[i].SetBase((float)piValues[2 * i + 1]);
+            m_akSkillGroups[i].SetCurrentCapped((float)piValues[2 * i], false);
+        }
     }
 }
