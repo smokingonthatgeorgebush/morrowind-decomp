@@ -2459,6 +2459,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x005637f0",
+          "name": "?RemoveMob@MobManager@@QAEXPAVReference@@@Z"
+        },
+        {
           "address": "0x005639a0",
           "name": "?RemoveProps@MobManager@@QAEXXZ"
         },
@@ -115917,6 +115921,14 @@
         {
           "address": "0x0054dce0",
           "name": "?ModFlee@MobileActor@@QAEXH@Z"
+        },
+        {
+          "address": "0x0055a4b0",
+          "name": "?CalculateWidth@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x0055a4e0",
+          "name": "?CalculateHeight@MobileActor@@QAEXXZ"
         },
         {
           "address": "0x00562d60",

@@ -23,7 +23,7 @@ void AIPlanner::RemovePackages(bool bAll) {
     if (m_iNextOpenPackageIndex && m_iCurrentPackageIndex != -1) {
         AIPackage* pPackage = m_apPackages[m_iCurrentPackageIndex];
         if (pPackage) {
-            if (!m_pMobileActor) pPackage->FUN_004f5380(0);
+            if (!m_pMobileActor) pPackage->SetOwningActor(0);
             NotifyDone(&m_apPackages[m_iCurrentPackageIndex], pPackage);
         }
     }

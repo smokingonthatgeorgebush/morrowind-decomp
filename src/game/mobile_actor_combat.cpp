@@ -51,7 +51,7 @@ void MobileActor::ApplyPhysicalHit(MobileActor* pAttacker, MobileActor* pDefende
                 }
             }
         }
-        if (fFinalDamage > 0.001f) g_pWorldController->m_pSplashController->FUN_0054b8b0(pDefender, pAttacker);
+        if (fFinalDamage > 0.001f) g_pWorldController->m_pSplashController->SpawnBloodSplash(pDefender, pAttacker);
     }
     if (pDefender->GetFlagWerewolf()) {   // silver hurts a werewolf more
         if (pProjectile) {
@@ -119,7 +119,7 @@ void MobileActor::ApplyPhysicalHit(MobileActor* pAttacker, MobileActor* pDefende
     }
 }
 
-bool FUN_0053b4c0(MobileActor* pMobile);   // the body should float (WaterImpact) on death
+bool ShouldBodyFloat(MobileActor* pMobile);   // the body should float (WaterImpact) on death
 
 // The volume of a hit sound: the effects volume, louder with a harder swing.
 static inline unsigned char HitSoundVolume(float fSwingVolume) {
@@ -170,7 +170,7 @@ bool MobileActor::ApplyHealthDamage(float fDamage, bool bIsPlayerAttack, bool bS
             !g_pDataHandler->GetSoundPlaying(g_pWorldController->m_pSoundDrown, m_pReference)) {
             g_pDataHandler->AddSound(g_pWorldController->m_pSoundDrown, m_pReference, 0, HitSoundVolume(fSwingVolume), 1.0f, false, 0);
         }
-        if (FUN_0053b4c0(this)) WaterImpact(true);
+        if (ShouldBodyFloat(this)) WaterImpact(true);
         if (m_pActorAnimationController) m_pActorAnimationController->FUN_0053f120();
         m_kActionData.m_ucAnimStateAttack = 0x12;   // dying
         m_kHealth.SetCurrentCapped(0.0f, true);

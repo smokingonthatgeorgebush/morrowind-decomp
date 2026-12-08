@@ -31,18 +31,16 @@ bool MobileActor::GetBaseSlot164() {
     return false;
 }
 
-// NOT MATCHING YET (0x0055a4b0): the reference chain lands in different registers.
-// Tried a local reference, a local result and an inline helper.
 void MobileActor::CalculateWidth() {
+    PhysicalObject* pBase = m_pReference->m_pBaseObject;
     NiPoint3 kMax;
-    m_usWidthRescaled = (unsigned short)(m_pReference->m_pBaseObject->GetBoundingBoxMax(&kMax)->y * 32.0f);
+    m_usWidthRescaled = (unsigned short)(pBase->GetBoundingBoxMax(&kMax)->y * 32.0f);
 }
 
-// NOT MATCHING YET (0x0055a4e0): the reference chain lands in different registers.
-// Tried a local reference, a local result and an inline helper.
 void MobileActor::CalculateHeight() {
+    PhysicalObject* pBase = m_pReference->m_pBaseObject;
     NiPoint3 kMax;
-    m_fHeight = m_pReference->m_pBaseObject->GetBoundingBoxMax(&kMax)->z;
+    m_fHeight = pBase->GetBoundingBoxMax(&kMax)->z;
 }
 
 void MobileActor::ModFight(int iDelta) {

@@ -474,3 +474,37 @@ index (AIPlanner::CompactPackages, 0x00564cb0).
 
 `unsigned int uiFlags = p->m_uiFlags & ~mask;`, then the other field's store,
 then `p->m_uiFlags = uiFlags;` reproduces a read-modify-write split around it.
+
+## A pointer chain that lands in the wrong registers
+
+Hold the middle of the chain in a local of the member's own class before the
+next statement or local that needs it:
+
+```cpp
+PhysicalObject* pBase = m_pReference->m_pBaseObject;
+NiPoint3 kMax;
+m_fHeight = pBase->GetBoundingBoxMax(&kMax)->z;
+```
+
+The order of the two locals matters. The same local fixed a swapped esi/edi in
+MobManager::RemoveMob (0x005637f0) and the load order in
+ProcessManager::CreatePlayer (0x0056eae0, `NonDynamicData*`).
+
+## The same member read twice in one inlined body
+
+If an inlined copy of a loop schedules a second read of a member differently
+from the original, give each read its own local
+(ProjectileManager's destructor, 0x00574f80):
+
+```cpp
+Reference* pReference = pProjectile->m_pReference;
+pMobManager->RemoveMob(pReference);
+Reference* pStillThere = pProjectile->m_pReference;
+if (!pMobManager->ContainsCollider(pStillThere->m_spSceneNode)) { ... }
+```
+
+## A store that must come before the vtable load
+
+`p->m_bDone = true; p->VirtualCall();` loads the vtable first. Writing the flag
+through the array slot while calling through the local keeps the store first
+(AIPlanner::RemoveCurrentPackage, 0x00564c50).

@@ -6,7 +6,7 @@ class MobileActor;
 
 class SplashController {
 public:
-    void FUN_0054b8b0(MobileActor* pDefender, MobileActor* pAttacker);   // a hit that drew blood
+    void SpawnBloodSplash(MobileActor* pDefender, MobileActor* pAttacker);   // a hit that drew blood
 };
 
 #endif // GAME_SPLASH_CONTROLLER_H
