@@ -290,7 +290,7 @@ unsigned int* Cell::GetInteriorFogOfWarBits(int iSegmentX, int iSegmentY) {
 
 bool Cell::HasSourceMod(TES3File* pFile) {
     for (IteratedList::Node* pNode = m_kAllSourceMods.GetFirst(); pNode; pNode = m_kAllSourceMods.GetNext()) {
-        if (*(TES3File**)pNode->m_pData == pFile) return true;
+        if (((CellSourceMod*)pNode->m_pData)->m_pFile == pFile) return true;
     }
     return false;
 }
@@ -325,5 +325,20 @@ void Cell::RemoveAllMapNotes() {
             free(pNote->m_pcText);
             delete pNote;
         }
+    }
+}
+
+void Cell::AddMovedReference(Reference* pReference) {
+    CellMovedReference* pMoved = FindMovedReference(pReference);
+    if (pMoved) {
+        pMoved->m_ucFlags &= ~1;
+        return;
+    }
+    pMoved = new CellMovedReference;
+    pMoved->m_uiSourceID = pReference->m_uiSourceID;
+    pMoved->m_pReference = pReference;
+    if (pMoved) {
+        if (!m_pMovedReferences) m_pMovedReferences = new IteratedList;
+        m_pMovedReferences->AddTail(pMoved);
     }
 }

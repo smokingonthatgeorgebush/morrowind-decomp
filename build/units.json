@@ -947,6 +947,10 @@
           "name": "?FindMovedReference@Cell@@QAEPAUCellMovedReference@@PAVReference@@@Z"
         },
         {
+          "address": "0x004dc480",
+          "name": "?AddMovedReference@Cell@@QAEXPAVReference@@@Z"
+        },
+        {
           "address": "0x004dc550",
           "name": "?RemoveMovedReference@Cell@@QAEXPAUCellMovedReference@@@Z"
         },
@@ -115113,6 +115117,92 @@
         {
           "address": "0x00451350",
           "name": "?StopAmbientSound@WeatherWithSound@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/cell_environment.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004e2030",
+          "name": "?GetAmbientColor@Cell@@QAEXPAVNiColor@@@Z"
+        },
+        {
+          "address": "0x004e20f0",
+          "name": "?GetSunColor@Cell@@QAEXPAVNiColor@@@Z"
+        },
+        {
+          "address": "0x004e21c0",
+          "name": "?GetFogColor@Cell@@QAEXPAVNiColor@@@Z"
+        },
+        {
+          "address": "0x004e2280",
+          "name": "?GetFogDensity@Cell@@QAEMXZ"
+        },
+        {
+          "address": "0x004e28b0",
+          "name": "?GetWaterLevel@Cell@@QAEMXZ"
+        },
+        {
+          "address": "0x004e2fe0",
+          "name": "?GetExteriorFogOfWarBits@Cell@@QAEPAIXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/cell_loading.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004dd650",
+          "name": "?LoadAllReferences@Cell@@QAE_NXZ"
+        },
+        {
+          "address": "0x004e0990",
+          "name": "?LoadWaterLevel@Cell@@QAE_NXZ"
+        },
+        {
+          "address": "0x004e31e0",
+          "name": "?SetLastModifyingFile@Cell@@QAEXPAVTES3File@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/cell_map_image.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004e3550",
+          "name": "?DeleteMapImage@Cell@@QAEXPAUCellMapImage@@@Z"
+        },
+        {
+          "address": "0x004e3640",
+          "name": "??1CellMapImage@@QAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/cell_map_textures.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004e3660",
+          "name": "?PurgeMapTextures@Cell@@QAEXPAUCellMapImage@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/cell_resolve.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004db8c0",
+          "name": "?ResolveReferences@Cell@@QAEXPAVNonDynamicData@@@Z"
+        },
+        {
+          "address": "0x004e2ba0",
+          "name": "?GetNorthMarker@Cell@@QAEPAVReference@@XZ"
         }
       ]
     }

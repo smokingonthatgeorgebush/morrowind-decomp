@@ -358,3 +358,23 @@ the original keeps both, define the function after other code in its class file.
 In the same functions (`ReadDescription`), passing a member to a call through a
 one-line `static inline` helper chose the original's register where passing it
 directly did not.
+
+## A struct argument copied one member at a time
+
+`sub esp,N; mov eax,esp` followed by alternating loads and stores through `eax`
+is a by-value parameter whose type has a copy or converting constructor
+(`Cell::GetAmbientColor`, 0x004e2030). A plain struct copies through a second
+pointer register instead.
+
+## A value stored to the stack as it is pushed
+
+`mov eax,edx; push eax; mov [esp+8],edx` came from passing a value through an
+inline getter (`GetFloatValue()`) where reading the member directly pushes it
+once (`Cell::GetFogDensity`, 0x004e2280).
+
+## Leaving a loop from inside a switch
+
+When a loop ends `jne top; jmp past` and a `goto` out of the switch gives
+`je past; jmp top`, try a `bool bDone` set by the case and tested in the loop
+condition. VC6 removes the flag and keeps the original layout
+(`Cell::LoadWaterLevel`, 0x004e0990).

@@ -64,6 +64,7 @@ public:
     ~TES3File();                                                       // 0x004b4140
     int ReadHeader();                                                  // 0x004b4940: working name; 0 on success
     const char* FindAlias(const char* pcName);                         // 0x004b6d20: working name
+    bool IsOpen();                                                         // 0x004b4500 (folded)
     bool Reopen(int iMode, bool bWritable);                                  // 0x004b4510
     bool LoadByPath(const char* pcPath, const char* pcFileName, int iMode, bool bWritable);   // 0x004b4530
     bool Close();                                                          // 0x004b47c0

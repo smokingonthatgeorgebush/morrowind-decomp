@@ -177,7 +177,7 @@ Cell* NonDynamicData::GetCellByGrid(int iX, int iY) {
 }
 
 void NonDynamicData::FUN_004baba0() {
-    for (StlList::Node* p = m_pCells->GetHead(); p; p = m_pCells->GetNextNode(p)) ((Cell*)p->m_pData)->FUN_004e3550(0);
+    for (StlList::Node* p = m_pCells->GetHead(); p; p = m_pCells->GetNextNode(p)) ((Cell*)p->m_pData)->DeleteMapImage(0);
 }
 
 TES3File* NonDynamicData::GetGameFile(const char* pcName) {

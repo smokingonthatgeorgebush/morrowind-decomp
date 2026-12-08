@@ -35,6 +35,14 @@ public:
     Sound* m_pSound;                       // +0x314
 };
 
+// A colour passed by value: the original copies it a member at a time.
+struct WeatherColor {
+    WeatherColor(const NiColor& kColor) : r(kColor.r), g(kColor.g), b(kColor.b) {}
+    float r;
+    float g;
+    float b;
+};
+
 // The cloud fields of a Weather, further along than Weather declares.
 struct WeatherClouds {
     char m_pad00[0xF0];
@@ -52,6 +60,9 @@ public:
     void SetFogColour(NiPointer<NiFogProperty> spFog);           // 0x0043eb80
     void EnableSky();                      // 0x00440820
     void DisableSky();                     // 0x00440870
+    // Working names.
+    float GetUnderwaterFogDensity(float fGameHour);        // 0x00444250
+    NiColor ApplyUnderwaterColor(WeatherColor kColor);     // 0x004532a0
 
     NiNode* m_pSunVis;                     // +0x000
     NiNode* m_pSunBase;                    // +0x004
