@@ -1,0 +1,605 @@
+{
+  "generated": "2026-12-08T07:20:32Z",
+  "target": "Morrowind.exe 1.6.1820",
+  "total": {
+    "functions": 31118,
+    "bytes": 3210241
+  },
+  "matched": {
+    "functions": 22067,
+    "bytes": 626740
+  },
+  "units": 1434,
+  "by_section": [
+    {
+      "section": ".text",
+      "functions": 30951,
+      "bytes": 3152251,
+      "matched_functions": 22054,
+      "matched_bytes": 626681
+    },
+    {
+      "section": "TAKEOUT_",
+      "functions": 167,
+      "bytes": 57990,
+      "matched_functions": 13,
+      "matched_bytes": 59
+    }
+  ],
+  "by_module": [
+    {
+      "module": "game",
+      "functions": 19280,
+      "bytes": 545316
+    },
+    {
+      "module": "libjpeg",
+      "functions": 174,
+      "bytes": 41214
+    },
+    {
+      "module": "library",
+      "functions": 2339,
+      "bytes": 20866
+    },
+    {
+      "module": "libpng",
+      "functions": 56,
+      "bytes": 8648
+    },
+    {
+      "module": "zlib",
+      "functions": 21,
+      "bytes": 7556
+    },
+    {
+      "module": "d3dx",
+      "functions": 121,
+      "bytes": 2666
+    },
+    {
+      "module": "netimmerse",
+      "functions": 76,
+      "bytes": 474
+    }
+  ],
+  "by_kind": [
+    {
+      "kind": "initialisers",
+      "functions": 17232,
+      "bytes": 379148
+    },
+    {
+      "kind": "hand-written",
+      "functions": 1168,
+      "bytes": 148611
+    },
+    {
+      "kind": "libjpeg",
+      "functions": 171,
+      "bytes": 38056
+    },
+    {
+      "kind": "generated",
+      "functions": 1145,
+      "bytes": 19769
+    },
+    {
+      "kind": "asm-matched",
+      "functions": 2065,
+      "bytes": 18399
+    },
+    {
+      "kind": "libpng",
+      "functions": 56,
+      "bytes": 8648
+    },
+    {
+      "kind": "zlib",
+      "functions": 21,
+      "bytes": 7556
+    },
+    {
+      "kind": "vendor",
+      "functions": 3,
+      "bytes": 3158
+    },
+    {
+      "kind": "d3dx-support",
+      "functions": 124,
+      "bytes": 2699
+    },
+    {
+      "kind": "netimmerse",
+      "functions": 82,
+      "bytes": 696
+    }
+  ],
+  "wip": [
+    {
+      "address": "0x004957f0",
+      "file": "src/game/actor_add_item.cpp",
+      "note": "ours loads the reference into ecx after the"
+    },
+    {
+      "address": "0x00541c30",
+      "file": "src/game/actor_animation_controller.cpp",
+      "note": "in case 10 the original keeps the timing on"
+    },
+    {
+      "address": "0x00496ff0",
+      "file": "src/game/actor_instance.cpp",
+      "note": "in the creature branch ours materialises a"
+    },
+    {
+      "address": "0x004965d0",
+      "file": "src/game/actor_lifecycle.cpp",
+      "note": "165 of 168 bytes. The original places the"
+    },
+    {
+      "address": "0x00535730",
+      "file": "src/game/ai_package.cpp",
+      "note": "the original inlines IsActive (sharing one"
+    },
+    {
+      "address": "0x00564fa0",
+      "file": "src/game/ai_planner.cpp",
+      "note": "the inlined active test. The original keeps"
+    },
+    {
+      "address": "0x004abc10",
+      "file": "src/game/alchemy.cpp",
+      "note": "the three values copied into the ALDT block"
+    },
+    {
+      "address": "0x00542030",
+      "file": "src/game/animation_rotation_sync.cpp",
+      "note": "the original saves ebx and edi before the"
+    },
+    {
+      "address": "0x004a1280",
+      "file": "src/game/armor.cpp",
+      "note": "the original keeps a second pointer (to the"
+    },
+    {
+      "address": "0x00474840",
+      "file": "src/game/birthsign.cpp",
+      "note": "`this` and pFile swap esi and edi. Tried:"
+    },
+    {
+      "address": "0x004a2a90",
+      "file": "src/game/book_text.cpp",
+      "note": "the original gives each failure return its own"
+    },
+    {
+      "address": "0x00404960",
+      "file": "src/game/camera_data.cpp",
+      "note": ", 200 bytes; this version is 178). The logic is"
+    },
+    {
+      "address": "0x004dc0a0",
+      "file": "src/game/cell.cpp",
+      "note": "the same code with the reference and the"
+    },
+    {
+      "address": "0x004db660",
+      "file": "src/game/cell.cpp",
+      "note": "the last NiPointer release must call"
+    },
+    {
+      "address": "0x004dbd60",
+      "file": "src/game/cell_resolve.cpp",
+      "note": "Cell::FindReferenceOfObject searches the"
+    },
+    {
+      "address": "0x004a2fd0",
+      "file": "src/game/clothing.cpp",
+      "note": "4 bytes: at the top of the loop the original"
+    },
+    {
+      "address": "0x004a51a0",
+      "file": "src/game/container.cpp",
+      "note": "the original keeps the reference in edi"
+    },
+    {
+      "address": "0x0049c3f0",
+      "file": "src/game/creature.cpp",
+      "note": "16 bytes short in the travel destinations:"
+    },
+    {
+      "address": "0x0049d190",
+      "file": "src/game/creature.cpp",
+      "note": "the original loads the sound generator"
+    },
+    {
+      "address": "0x0049d1b0",
+      "file": "src/game/creature.cpp",
+      "note": "only the two inlined GetSoundGenCreature"
+    },
+    {
+      "address": "0x0051f250",
+      "file": "src/game/crime_event.cpp",
+      "note": "all but the tail. Ours reuses ebp at the"
+    },
+    {
+      "address": "0x00693f00",
+      "file": "src/game/critical_section.cpp",
+      "note": "the original reuses the argument slot and"
+    },
+    {
+      "address": "0x0052b2a0",
+      "file": "src/game/current_magic.cpp",
+      "note": "VC6 keeps a zero in ebx for our stores; the"
+    },
+    {
+      "address": "0x00484af0",
+      "file": "src/game/data_handler_cells.cpp",
+      "note": "the original keeps a separate epilogue for"
+    },
+    {
+      "address": "0x00485c50",
+      "file": "src/game/data_handler_idles.cpp",
+      "note": "eax and ecx are swapped in the neighbour cell"
+    },
+    {
+      "address": "0x004b2c30",
+      "file": "src/game/dialogue.cpp",
+      "note": "right size; the mark count and first loop"
+    },
+    {
+      "address": "0x004b2f00",
+      "file": "src/game/dialogue.cpp",
+      "note": "the topic list and the actor are swapped"
+    },
+    {
+      "address": "0x004aeb60",
+      "file": "src/game/dialogue_info.cpp",
+      "note": "the original reloads the type (a dead"
+    },
+    {
+      "address": "0x004b1a10",
+      "file": "src/game/dialogue_info_id.cpp",
+      "note": "VC6 moves the new file into esi after the"
+    },
+    {
+      "address": "0x004ab360",
+      "file": "src/game/enchantment.cpp",
+      "note": "131 bytes for 136; the original keeps two"
+    },
+    {
+      "address": "0x004ad720",
+      "file": "src/game/faction.cpp",
+      "note": "the original copies this to ebp and branches"
+    },
+    {
+      "address": "0x00406950",
+      "file": "src/game/input_controller.cpp",
+      "note": "the original loads the button state before"
+    },
+    {
+      "address": "0x004997a0",
+      "file": "src/game/inventory.cpp",
+      "note": "ours reloads the data array through the"
+    },
+    {
+      "address": "0x0049b770",
+      "file": "src/game/inventory.cpp",
+      "note": "5 bytes long; the best and the candidate"
+    },
+    {
+      "address": "0x0049b7f0",
+      "file": "src/game/inventory.cpp",
+      "note": "ours keeps the data pointer in a register"
+    },
+    {
+      "address": "0x00497bc0",
+      "file": "src/game/inventory_add_reference.cpp",
+      "note": "ours keeps piCount in ebp and spills this,"
+    },
+    {
+      "address": "0x00633d10",
+      "file": "src/game/inventory_data.cpp",
+      "note": "ours keeps the tile type in ebp and reloads"
+    },
+    {
+      "address": "0x00499170",
+      "file": "src/game/inventory_remove.cpp",
+      "note": "register allocation and the inlined array"
+    },
+    {
+      "address": "0x00499370",
+      "file": "src/game/inventory_remove.cpp",
+      "note": "register allocation and the inlined array"
+    },
+    {
+      "address": "0x00499550",
+      "file": "src/game/inventory_remove.cpp",
+      "note": "register allocation and the inlined array"
+    },
+    {
+      "address": "0x0047e360",
+      "file": "src/game/iterated_list.cpp",
+      "note": "79 vs 81 bytes; the original keeps a"
+    },
+    {
+      "address": "0x004cf5c0",
+      "file": "src/game/leveled_creature.cpp",
+      "note": "6 bytes, scratch registers only (ours uses cl and"
+    },
+    {
+      "address": "0x004cf870",
+      "file": "src/game/leveled_creature.cpp",
+      "note": "the original keeps the player's level on the"
+    },
+    {
+      "address": "0x004d0920",
+      "file": "src/game/leveled_item.cpp",
+      "note": "6 bytes, scratch registers only (ours uses cl and"
+    },
+    {
+      "address": "0x004a9f00",
+      "file": "src/game/magic_effect.cpp",
+      "note": "ours is 8 bytes short: VC6 cross-jumps the"
+    },
+    {
+      "address": "0x005c36d0",
+      "file": "src/game/menu_effect_sort.cpp",
+      "note": ", 0x00621eb0): the same instructions with eax,"
+    },
+    {
+      "address": "0x0058ede0",
+      "file": "src/game/menu_input_controller.cpp",
+      "note": "3 bytes; the original reads the first"
+    },
+    {
+      "address": "0x005ded20",
+      "file": "src/game/menu_loading_screen.cpp",
+      "note": "the original also stores the fill amount to a"
+    },
+    {
+      "address": "0x006084e0",
+      "file": "src/game/menu_quick_slot.cpp",
+      "note": "the second property id is loaded through ecx"
+    },
+    {
+      "address": "0x004a68c0",
+      "file": "src/game/misc_item.cpp",
+      "note": "the original loads the dword and masks al;"
+    },
+    {
+      "address": "0x00563640",
+      "file": "src/game/mob_manager.cpp",
+      "note": "same code, different registers for the"
+    },
+    {
+      "address": "0x005637f0",
+      "file": "src/game/mob_manager.cpp",
+      "note": "the reference and the mobile object are in"
+    },
+    {
+      "address": "0x0056f810",
+      "file": "src/game/mob_manager.cpp",
+      "note": "the original keeps the inlined"
+    },
+    {
+      "address": "0x00529540",
+      "file": "src/game/mobile_actor.cpp",
+      "note": "the first, inlined GetCell is only tested,"
+    },
+    {
+      "address": "0x005568f0",
+      "file": "src/game/mobile_actor_combat.cpp",
+      "note": ", 1253 bytes; ours 1241): all sections line up"
+    },
+    {
+      "address": "0x00526f70",
+      "file": "src/game/mobile_actor_notices.cpp",
+      "note": "same instructions, but the stack slots of"
+    },
+    {
+      "address": "0x0052d5b0",
+      "file": "src/game/mobile_offhand.cpp",
+      "note": "the original keeps the block that clears the"
+    },
+    {
+      "address": "0x00574da0",
+      "file": "src/game/mobile_projectile.cpp",
+      "note": ", 0x00574e40, 0x00574eb0): in all three"
+    },
+    {
+      "address": "0x00410ea0",
+      "file": "src/game/music_select.cpp",
+      "note": "VC6 keeps the pattern in ebp and gives the"
+    },
+    {
+      "address": "0x004b9180",
+      "file": "src/game/non_dynamic_data.cpp",
+      "note": "this and the id are in swapped registers"
+    },
+    {
+      "address": "0x004d5d20",
+      "file": "src/game/npc.cpp",
+      "note": "4 bytes short: the original reloads the"
+    },
+    {
+      "address": "0x004f0ff0",
+      "file": "src/game/object_virtuals.cpp",
+      "note": "65 bytes against 64. The original inverts and"
+    },
+    {
+      "address": "0x004f10d0",
+      "file": "src/game/object_virtuals.cpp",
+      "note": "the original shares one `return 0` between"
+    },
+    {
+      "address": "0x00570960",
+      "file": "src/game/process_manager_detection.cpp",
+      "note": "the inlined activity check spills its bool and"
+    },
+    {
+      "address": "0x005704b0",
+      "file": "src/game/process_manager_detection.cpp",
+      "note": "the same inlined activity check as above (328"
+    },
+    {
+      "address": "0x004a7920",
+      "file": "src/game/race.cpp",
+      "note": "the original keeps the address of calloc in"
+    },
+    {
+      "address": "0x004e4c10",
+      "file": "src/game/reference.cpp",
+      "note": "right shape; the original keeps the"
+    },
+    {
+      "address": "0x004e50f0",
+      "file": "src/game/reference.cpp",
+      "note": "inlines RemoveAttachment; the original saves"
+    },
+    {
+      "address": "0x004e5770",
+      "file": "src/game/reference.cpp",
+      "note": "identical body except the inlined"
+    },
+    {
+      "address": "0x004e59a0",
+      "file": "src/game/reference.cpp",
+      "note": ", 0x004e59f0; ours 80 bytes, the original 70):"
+    },
+    {
+      "address": "0x004e4f50",
+      "file": "src/game/reference.cpp",
+      "note": "inlines RemoveAttachment; the original"
+    },
+    {
+      "address": "0x004e7d70",
+      "file": "src/game/reference.cpp",
+      "note": "the original loads x then y onto the FPU stack"
+    },
+    {
+      "address": "0x004e7890",
+      "file": "src/game/reference.cpp",
+      "note": "ours saves edi in the prologue; the original"
+    },
+    {
+      "address": "0x004e4c60",
+      "file": "src/game/reference.cpp",
+      "note": "ours saves edi in the prologue; the original"
+    },
+    {
+      "address": "0x004e5040",
+      "file": "src/game/reference.cpp",
+      "note": "as 0x004e4c60."
+    },
+    {
+      "address": "0x004812a0",
+      "file": "src/game/region.cpp",
+      "note": "only this/esi and the chance/edi registers"
+    },
+    {
+      "address": "0x005028a0",
+      "file": "src/game/script.cpp",
+      "note": "the 61-case dispatch and all case bodies"
+    },
+    {
+      "address": "0x004f73e0",
+      "file": "src/game/script_compiler.cpp",
+      "note": "all 0x11BD cases are in place and the"
+    },
+    {
+      "address": "0x004fce50",
+      "file": "src/game/script_line.cpp",
+      "note": "306 bytes against 307. The original keeps"
+    },
+    {
+      "address": "0x004ff700",
+      "file": "src/game/script_load.cpp",
+      "note": "665 bytes against 679. The original keeps"
+    },
+    {
+      "address": "0x004ff9d0",
+      "file": "src/game/script_reload.cpp",
+      "note": "283 bytes against 320. Each reading loop in"
+    },
+    {
+      "address": "0x004a8680",
+      "file": "src/game/skill.cpp",
+      "note": "the original calls SetObjectModified through"
+    },
+    {
+      "address": "0x005115f0",
+      "file": "src/game/sound_generator.cpp",
+      "note": "`this` and the string buffer swap ebx and ebp."
+    },
+    {
+      "address": "0x004aa360",
+      "file": "src/game/spell.cpp",
+      "note": "the original keeps the effect index in edi and"
+    },
+    {
+      "address": "0x00460040",
+      "file": "src/game/spell_effects.cpp",
+      "note": "VC6 gives the statistic, the attribute and the"
+    },
+    {
+      "address": "0x00462330",
+      "file": "src/game/spell_effects.cpp",
+      "note": "the same, and the original also keeps the"
+    },
+    {
+      "address": "0x00461f40",
+      "file": "src/game/spell_effects.cpp",
+      "note": "the same register choice, three bytes shorter."
+    },
+    {
+      "address": "0x004627f0",
+      "file": "src/game/spell_effects.cpp",
+      "note": "the instance and the player swap esi and edi in"
+    },
+    {
+      "address": "0x00462cc0",
+      "file": "src/game/spell_effects.cpp",
+      "note": "the same register choice as Absorb Attribute,"
+    },
+    {
+      "address": "0x004ac980",
+      "file": "src/game/spell_list.cpp",
+      "note": "the original stores m_bHasSpells before"
+    },
+    {
+      "address": "0x004aca60",
+      "file": "src/game/spell_list.cpp",
+      "note": "same size, 9 bytes of register choice (the"
+    },
+    {
+      "address": "0x004b4940",
+      "file": "src/game/tes3_file.cpp",
+      "note": "the original leaves the GetNextSubrecord"
+    },
+    {
+      "address": "0x004b6040",
+      "file": "src/game/tes3_file.cpp",
+      "note": "the original calls GetCount on the name list"
+    },
+    {
+      "address": "0x004b5bb0",
+      "file": "src/game/tes3_file_masters.cpp",
+      "note": "only the register assignment differs; the"
+    },
+    {
+      "address": "0x00582a70",
+      "file": "src/game/ui_element.cpp",
+      "note": "identical apart from this/esi and the"
+    },
+    {
+      "address": "0x00582ad0",
+      "file": "src/game/ui_element.cpp",
+      "note": "checked after RemoveProperty's register swap"
+    },
+    {
+      "address": "0x0043eb80",
+      "file": "src/game/weather_controller.cpp",
+      "note": "the original builds the packed colour in"
+    }
+  ]
+}
