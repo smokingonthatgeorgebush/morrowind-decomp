@@ -33,7 +33,13 @@ class ScriptVariables {
 public:
     ScriptVariables();    // 0x004fd360
     ~ScriptVariables();   // 0x004fd380
-    WeaponHitFlags* FUN_004fd7f0(Weapon* pWeapon);   // the weapon's entry in m_pHitWeapons
+    void Save(TES3File* pFile, const ScriptHeader* pHeader);   // 0x004fd3f0
+    // Working names: the bits of a weapon's WeaponHitFlags.
+    void SetWeaponHit01(Weapon* pWeapon);            // 0x004fd480
+    void SetWeaponHit04(Weapon* pWeapon);            // 0x004fd550
+    void SetWeaponHit08(Weapon* pWeapon);            // 0x004fd620
+    void CopyHitFlags(const ScriptVariables* pFrom);   // 0x004fd6f0
+    WeaponHitFlags* FindHitFlags(Weapon* pWeapon);   // 0x004fd7f0: the weapon's entry in m_pHitWeapons
 
     short* m_psShortValues;            // +0x00
     long* m_plLongValues;              // +0x04
@@ -51,7 +57,12 @@ public:
     Script();                                                        // 0x004fd830
     virtual ~Script();                                               // 0x004fd8e0
     void Execute(Reference* pReference, ScriptVariables* pVariables, DialogueInfo* pInfo, Reference* pReference2);   // 0x005028a0
-    ScriptVariables* FUN_004ff600();                                 // 0x004ff600: working name
+    // A copy of the script's variables for one reference, or 0 if it has none.
+    ScriptVariables* CreateVariables();                              // 0x004ff600
+    virtual bool LoadObjectSpecific(TES3File* pFile);                // 0x04 (override): 0x004ff700
+    virtual bool SaveRecordSpecific(TES3File* pFile);                // 0x08 (override): 0x004ffb10
+    // Reads the compiled code again from the script's plugin.
+    bool ReloadMachineCode();                                        // 0x004ff9d0: working name
     int FUN_004ffcc0();                                              // 0x004ffcc0: evaluate the current condition
     void FUN_00500510(int iUnknown);                                 // 0x00500510: fetch and decode the next opcode
     float executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseObject* pObjectParam);   // 0x00505770
@@ -119,6 +130,11 @@ public:
     ~ScriptCompiler();                 // 0x004f72c0
     bool compileFunction(int function);   // 0x004f73e0
 
+    // Reading the source: the next command line (false at the end), the
+    // "object->" prefix of a command, and the command's opcode (0xFFFF if none).
+    bool ReadLine();                   // 0x004fce50: working name
+    void ParseReference();             // 0x004fcf90: working name
+    int ParseFunctionName();           // 0x004fcd10
     // Compiler helpers (defined in script_parser.cpp).
     int ParseArgument();               // 0x004fd0c0: next argument into m_acTokenBuffer, returns its length
     char ParseVariableReference(int* pIndex, int bFlag);   // 0x004fc900
@@ -186,6 +202,19 @@ MW_ASSERT_SIZE(ScriptCompiler, 0x47C);
 
 // The error reporter used by the compiler; the first argument is ignored.
 void ReportScriptError(ScriptCompiler* pCompiler, const char* pcFormat, ...);   // 0x004f72e0
+// The same, from a second place in the original; working name.
+void ReportScriptSyntaxError(ScriptCompiler* pCompiler, const char* pcFormat, ...);   // 0x004fd9c0
+// Set by either of them.
+extern char DAT_007cec10;            // 0x007cec10
+// A script command's long and short names and its opcode.
+struct ScriptCommandName {
+    const char* m_pcName;
+    const char* m_pcShortName;
+    int m_iOpCode;
+};
+extern ScriptCommandName g_akScriptStatements[66];    // 0x007a9228: working name
+extern ScriptCommandName g_akScriptFunctions[445];    // 0x007a9540: working name
+extern const char* g_pcScriptReferenceOperator;       // 0x007a92b8: "->"; working name
 
 // The interpreter's state (see src/game/script.cpp). The program counter,
 // the decoded operand of the current opcode, and the reference the script

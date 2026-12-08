@@ -53,7 +53,6 @@
     "?GetOwningCollection@Object@@QAEPAVReferenceList@@XZ": "0x004f0fb0",
     "?GetHead@StlList@@QAEPAUNode@1@XZ": "0x004f1ab0",
     "?FUN_004fdb00@Script@@QAEXXZ": "0x004fdb00",
-    "?ResetEventsAndVars@Script@@QAEXXZ": "0x004ff450",
     "?Execute@Script@@QAEXPAVReference@@PAVScriptVariables@@PAVDialogueInfo@@0@Z": "0x005028a0",
     "?SetVelocity@NiAVObject@@QAEXABVNiPoint3@@@Z": "0x0050e040",
     "?LoadBuffer@Sound@@QAEX_N@Z": "0x005107e0",
@@ -1528,7 +1527,6 @@
     "?GetVariableType@ScriptCompiler@@QAEHPBD@Z": "0x004fc090",
     "?ParseExpression@ScriptCompiler@@QAEHXZ": "0x004fbf20",
     "?ParseFloatExpression@ScriptCompiler@@QAEHXZ": "0x004fbfe0",
-    "?ReportScriptError@@YAXPAVScriptCompiler@@PBDZZ": "0x004f72e0",
     "?FindFirstInstanceOfObjectId@NonDynamicData@@QAEPAVReference@@PBD@Z": "0x004b8f50",
     "?executeScriptOpCode@Script@@QAEMIDPAVBaseObject@@@Z": "0x00505770",
     "?FUN_004ffcc0@Script@@QAEHXZ": "0x004ffcc0",
@@ -2350,6 +2348,12 @@
     "?SetLeveledBaseReference@Reference@@QAEXPAV1@_N@Z": "0x004e7f30",
     "??_7Cell@@6B@": "0x0074a0f8",
     "?GetCamera@CameraData@WorldControllerRenderCamera@@QAE?AV?$NiPointer@VNiCamera@@@@XZ": "0x00430f70",
-    "?Display@CellSceneNode@@QAEXPAXPAVNiCamera@@@Z": "0x006ee690"
+    "?Display@CellSceneNode@@QAEXPAXPAVNiCamera@@@Z": "0x006ee690",
+    "?GetGlobalScriptTarget@WorldController@@QAEHPAVScript@@@Z": "0x0040fa30",
+    "?DAT_007cec10@@3DA": "0x007cec10",
+    "?g_akScriptStatements@@3PAUScriptCommandName@@A": "0x007a9228",
+    "?g_akScriptFunctions@@3PAUScriptCommandName@@A": "0x007a9540",
+    "?g_pcScriptReferenceOperator@@3PBDB": "0x007a92b8",
+    "?ReadLine@ScriptCompiler@@QAE_NXZ": "0x004fce50"
   }
 }

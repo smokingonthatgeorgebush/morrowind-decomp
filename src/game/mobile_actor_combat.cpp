@@ -81,7 +81,7 @@ void MobileActor::ApplyPhysicalHit(MobileActor* pAttacker, MobileActor* pDefende
     }
     ItemData* pItemData = pDefender->m_pReference->GetAttachedItemData();
     if (pItemData && pItemData->m_pVariables && pWeapon) {
-        WeaponHitFlags* pHit = pItemData->m_pVariables->FUN_004fd7f0(pWeapon);
+        WeaponHitFlags* pHit = pItemData->m_pVariables->FindHitFlags(pWeapon);
         if (pHit && (pHit->m_ucFlags & 4)) pHit->m_ucFlags = (pHit->m_ucFlags & ~0x20) | 0x10;
     }
     if (pAttacker && !IsDeadOrDying(pAttacker) && fDamage > 1.0f && pAttacker->m_cActorType == 2) {
