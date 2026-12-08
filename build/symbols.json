@@ -2244,6 +2244,9 @@
     "?GetAnimationController@MobileActor@@QAEPAVActorAnimationController@@XZ": "0x005264b0",
     "?StopMoving@MobileActor@@QAEXXZ": "0x00561a20",
     "?UpdateCrosshairTarget@MobilePlayer@@QAEXXZ": "0x00568910",
-    "?UpdateTextKeys@AnimationData@@QAEXH@Z": "0x0046e970"
+    "?UpdateTextKeys@AnimationData@@QAEXH@Z": "0x0046e970",
+    "?g_kIdentityMatrix@@3VNiMatrix3@@B": "0x007de664",
+    "?SaveProjectile@MobileProjectile@@QAEXPAX@Z": "0x00573e80",
+    "??4NiMatrix3@@QAEAAV0@ABV0@@Z": "0x006e7cd0"
   }
 }

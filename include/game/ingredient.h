@@ -7,6 +7,7 @@
 
 class Ingredient : public PhysicalObject {
 public:
+    virtual void SetModelPath(const char* pcPath);   // 0xFC (override)
     virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004a5c70
     virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x004a5970
     virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004a59d0

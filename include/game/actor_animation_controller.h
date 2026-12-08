@@ -3,6 +3,8 @@
 #ifndef GAME_ACTOR_ANIMATION_CONTROLLER_H
 #define GAME_ACTOR_ANIMATION_CONTROLLER_H
 
+#include <game/ni_matrix.h>
+#include <ni/NiPoint3.h>
 #include <mw/common.h>
 #include <game/animation_data.h>
 
@@ -24,6 +26,9 @@ public:
     void ProcessActions(float fDeltaTime);       // 0x0053e070
     void UpdateSounds();                         // 0x0053e160
     void SetModelNode(NiNode* pNode);            // 0x00542150
+    // Virtuals, declared as plain methods. Working names.
+    void UpdateRotation();                       // 0x0053eeb0
+    NiMatrix3 GetRotation();                     // 0x0053f100
 
     unsigned char m_ucUseAnimationDelta;         // +0x04
     char m_pad05[3];
@@ -45,7 +50,8 @@ public:
     void* m_pAlphaProperty;                      // +0x40 (an NiPointer)
     NiMaterialProperty* m_pMaterialProperty;     // +0x44 (an NiPointer)
     void* m_pVertexColorProperty;                // +0x48 (an NiPointer)
-    char m_pad4C[0xD4 - 0x4C];
+    NiMatrix3 m_kRotation;                       // +0x4C
+    char m_pad70[0xD4 - 0x70];
 };
 MW_ASSERT_OFFSET(ActorAnimationController, m_pMobileActor, 0x38);
 MW_ASSERT_OFFSET(ActorAnimationController, m_pMaterialProperty, 0x44);

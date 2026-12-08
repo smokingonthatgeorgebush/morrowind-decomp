@@ -1,0 +1,19 @@
+#ifndef GAME_NI_MATRIX_H
+#define GAME_NI_MATRIX_H
+
+// NetImmerse's NiMatrix3 (only what the game files need).
+class NiMatrix3 {
+public:
+    NiMatrix3() {}
+    NiMatrix3(const NiMatrix3& kMat);
+    // The linker folded it with the copy constructor.
+    NiMatrix3& operator=(const NiMatrix3& kMat);
+    void MakeXRotation(float fAngle);
+    NiMatrix3 operator*(const NiMatrix3& kMat) const;
+    float GetEntry(unsigned int uiRow, unsigned int uiCol) const { return m_pEntry[uiRow][uiCol]; }
+    float m_pEntry[3][3];
+};
+
+extern const NiMatrix3 g_kIdentityMatrix;   // 0x007de664: working name
+
+#endif // GAME_NI_MATRIX_H
