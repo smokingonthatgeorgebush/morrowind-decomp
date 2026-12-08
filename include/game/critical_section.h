@@ -8,6 +8,7 @@
 class CriticalSection {
 public:
     CriticalSection();                 // 0x00693ed0
+    ~CriticalSection();                // 0x00693ef0
     void Enter(const char* pcOwner);   // 0x00693f00
     void Leave();                      // 0x00693f10
 

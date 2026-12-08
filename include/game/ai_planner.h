@@ -28,6 +28,7 @@ public:
     void AddPackageAtEnd(AIPackage* pPackage);      // 0x00564d10
     void RemoveMobileActor(MobileActor* pMobile);   // 0x00564e70
     void ResetMovement();                           // 0x00564ef0
+    void WitnessCrime(class CrimeEvent kEvent);     // 0x00565020
     void ProcessMovement(float fTime);              // 0x00564f20
     void ProcessCollisions(float fDeltaTime);       // 0x00564f40
     void Simulate();                                // 0x00564f60

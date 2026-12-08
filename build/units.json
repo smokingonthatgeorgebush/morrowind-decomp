@@ -3416,8 +3416,32 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00574f30",
+          "name": "??0ProjectileManager@@QAE@XZ"
+        },
+        {
+          "address": "0x00574f80",
+          "name": "??1ProjectileManager@@QAE@XZ"
+        },
+        {
+          "address": "0x00575060",
+          "name": "?ClearProjectileList@ProjectileManager@@QAEXXZ"
+        },
+        {
+          "address": "0x00575310",
+          "name": "?DisableProjectile@ProjectileManager@@QAEXPAVMobileProjectile@@@Z"
+        },
+        {
+          "address": "0x00575350",
+          "name": "?CalculateMovement@ProjectileManager@@QAEXXZ"
+        },
+        {
           "address": "0x005753a0",
           "name": "?ResolveCollisions@ProjectileManager@@QAEXM@Z"
+        },
+        {
+          "address": "0x005754f0",
+          "name": "?SaveProjectiles@ProjectileManager@@QAEXPAVTES3File@@@Z"
         }
       ]
     },
@@ -115821,6 +115845,32 @@
         {
           "address": "0x00571510",
           "name": "?SetAIDistanceScale@ProcessManager@@QAEXM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_player_actions.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005679c0",
+          "name": "?UpdateHealthState@MobilePlayer@@QAEXXZ"
+        },
+        {
+          "address": "0x0056b5d0",
+          "name": "?ServeJailTime@MobilePlayer@@QAEXH@Z"
+        },
+        {
+          "address": "0x0056b770",
+          "name": "?RecallToMarkLocation@MobilePlayer@@QAE_NXZ"
+        },
+        {
+          "address": "0x0056b830",
+          "name": "?SetNightEye@MobilePlayer@@QAEXM@Z"
+        },
+        {
+          "address": "0x0056b8b0",
+          "name": "?SetDetectionDistance@MobilePlayer@@QAEXHH@Z"
         }
       ]
     }

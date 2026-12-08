@@ -13,6 +13,8 @@ class Reference;
 
 class MobileActor;
 class AIPlanner;
+class NiAVObject;
+class CrimeEvent;
 
 class ProcessManager {
 public:
@@ -21,6 +23,9 @@ public:
     void ResolveCollisions(float fDeltaTime);        // 0x0056f440
     bool IsFighting();                               // 0x0056f780
     void ResetMovement();                            // 0x0056f9e0
+    // Names from the lock labels: only simulated witnesses of the event react.
+    void SinglecastMessage(CrimeEvent kEvent);   // 0x0056fb20
+    void MulticastMessage(CrimeEvent kEvent);      // 0x0056fbf0
     void ResetCollisionGroup();                      // 0x0056fa80
     void ClampAllActors();                           // 0x00570ea0
     void ResetActors();                              // 0x00571110
@@ -65,6 +70,7 @@ public:
     void AddPlayerAsCollider();           // 0x00563640
     void RemoveMob(Reference* pReference);   // 0x005637f0
     void RemoveProps();                   // 0x005639a0
+    bool ContainsCollider(NiAVObject* pCollider);   // 0x00563d00
     void RemoveAllMobs();                 // 0x00563c10
 
     NiCollisionGroup* m_pMobCollisionGroup;   // +0x00

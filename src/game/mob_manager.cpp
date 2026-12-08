@@ -1,6 +1,7 @@
 // The mob and process managers: adding and removing actors from the
 // simulation, and the AI's distance checks.
 #include <game/ai_planner.h>
+#include <game/crime_event.h>
 #include <game/mob_manager.h>
 #include <game/mobile.h>
 #include <game/reference.h>
@@ -221,4 +222,35 @@ void MobManager::RemoveAllMobs() {
     RemoveProps();
     m_pProcessManager->ClearPlanners();
     if (m_pProcessManager->m_pMobilePlayer) m_pProcessManager->m_pMobilePlayer->ResetCollisionGroup();
+}
+
+// NOT MATCHING YET (0x0056fb20): the inlined activity test spills its bool, as in
+// CheckIfCanRest.
+void ProcessManager::SinglecastMessage(CrimeEvent kEvent) {
+    if (kEvent.m_pWitnesses->m_uiCount) {
+        AIPlanner* pPlanner = (AIPlanner*)kEvent.m_pWitnesses->GetFirst()->m_pData;
+        if (pPlanner && pPlanner->m_pMobileActor && IsMobileActive(pPlanner->m_pMobileActor)) {
+            m_kCriticalSection.Enter("ProcessManager::SinglecastMessage");
+            if (pPlanner == m_pMobilePlayer->m_pAIPlanner || m_kAIPlanners.Contains(pPlanner)) {
+                pPlanner->WitnessCrime(kEvent);
+            }
+            m_kCriticalSection.Leave();
+        }
+    }
+}
+
+// NOT MATCHING YET (0x0056fbf0): the inlined activity test spills its bool, as in
+// CheckIfCanRest.
+void ProcessManager::MulticastMessage(CrimeEvent kEvent) {
+    m_kCriticalSection.Enter("ProcessManager::MulticastMessage");
+    IteratedList::Node* pCursor = m_kAIPlanners.m_pCursor;
+    for (IteratedList::Node* p = m_kAIPlanners.GetFirst(); p; p = m_kAIPlanners.GetNext()) {
+        AIPlanner* pPlanner = (AIPlanner*)p->m_pData;
+        if (pPlanner && pPlanner->m_pMobileActor && IsMobileActive(pPlanner->m_pMobileActor)
+            && kEvent.m_pWitnesses->Contains(pPlanner)) {
+            pPlanner->WitnessCrime(kEvent);
+        }
+    }
+    m_kAIPlanners.m_pCursor = pCursor;
+    m_kCriticalSection.Leave();
 }
