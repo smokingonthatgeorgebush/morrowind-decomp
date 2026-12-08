@@ -197,6 +197,9 @@ public:
     Actor* CreateInstance(Reference* pReference);                        // 0x00496ff0: working name
     // Adds to the inventory, with the actor's mobile if it has one; returns the count.
     int AddToInventory(BaseObject* pObject, int iCount, int iUnknown);   // 0x004957f0: working name
+    // While loading, an equipment entry holds its item's position in the
+    // inventory; drops that position and shifts the later ones. Working name.
+    void RemoveEquipmentIndex(int iIndex);                               // 0x00495630
     EquipmentStack* UnequipItem(BaseObject* pObject, bool bDeleteStack, MobileActor* pMobile,
                                 bool bUpdateGUI, ItemData* pItemData);   // 0x00496710
     EquipmentStack* GetEquippedItemExact(BaseObject* pObject, ItemData* pItemData);   // 0x00496d90

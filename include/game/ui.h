@@ -412,6 +412,9 @@ extern UI_ID g_idMenuMulti_magic;               // 0x007d4a9c: working name
 extern UI_ID g_idMenuDialog_disposition;   // 0x007d3544
 extern UI_ID g_idMenuAlchemy;   // 0x007d225c
 extern UI_ID g_idMenuContents;   // 0x007d3098
+extern UI_ID g_idMenuContents_Container;   // 0x007d3072
+extern UI_ID g_idMenuBarter;               // 0x007d2704
+extern UI_ID g_idMenuBarter_Container;     // 0x007d2822
 extern UI_ID g_idPartFillbar_max;   // 0x007d7ad6
 extern UI_ID g_idPartFillbar_current;   // 0x007d7ad8
 extern UI_ID g_idPartFillbar_red;   // 0x007d7b44

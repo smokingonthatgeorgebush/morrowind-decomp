@@ -2367,7 +2367,6 @@
     "?SetInventoryTileCount@@YAXPAVInventoryTile@@H@Z": "0x005d0fc0",
     "?RemoveItem@Inventory@@QAEPAVItemData@@PAVMobileActor@@PAVBaseObject@@I@Z": "0x00499370",
     "?GetBarterActor@@YAPAVMobileActor@@XZ": "0x005bfea0",
-    "?CompareInventoryTiles@@YA_NPAVInventoryTile@@0@Z": "0x006319f0",
-    "?AddTile@InventoryData@@QAEPAVInventoryTile@@PAVBaseObject@@PAVItemData@@HHHHPAV2@@Z": "0x00632830"
+    "?FindTileForItem@InventoryData@@QAEPAVInventoryTile@@PAVBaseObject@@PAVItemData@@H@Z": "0x00633d90"
   }
 }

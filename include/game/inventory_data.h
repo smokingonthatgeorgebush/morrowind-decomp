@@ -11,11 +11,39 @@ class Element;
 class ItemData;
 struct ItemStack;
 
+class Inventory;
+class Reference;
+
+// Where some of a tile's items come from. Working name and members.
+struct InventoryTileSource {
+    Inventory* m_pInventory;        // +0x00
+    Inventory* m_pOwnerInventory;   // +0x04
+    Reference* m_pReference;        // +0x08
+    int m_iCount;                   // +0x0C
+    int m_iTotal;                   // +0x10
+};
+MW_ASSERT_SIZE(InventoryTileSource, 0x14);
+
 class InventoryTile {
 public:
+    // Fill the tile from a stack in an inventory, or from a placed reference.
+    // Working names.
+    void SetFromStack(BaseObject* pItem, ItemData* pItemData, int iTileType, Inventory* pInventory, int iCount,
+                      unsigned int uiFlags);   // 0x006313e0
+    void SetFromReference(Reference* pReference, int iTileType, unsigned int uiFlags, int iCount);   // 0x00631680
+    void ClearSources() {
+        for (IteratedList::Node* p = m_pUnknown08->GetFirst(); p; p = m_pUnknown08->GetNext()) delete p->m_pData;
+        m_pUnknown08->RemoveAll();
+    }
     InventoryTile();   // 0x00631350
+    // Inlined into AddTile.
+    InventoryTile(BaseObject* pItem, ItemData* pItemData, int iTileType, Inventory* pInventory, int iCount,
+                  unsigned int uiFlags);
     // Clears everything but the list. Working name.
     void Reset();      // 0x006313c0
+    // The sort order as a method; removes a tile that has lost its item.
+    // Working name.
+    bool IsSortedBefore(InventoryTile* pOther);   // 0x00631c10
     ~InventoryTile() {
         for (IteratedList::Node* p = m_pUnknown08->GetFirst(); p; p = m_pUnknown08->GetNext()) delete p->m_pData;
         m_pUnknown08->RemoveAll();
@@ -40,7 +68,6 @@ MW_ASSERT_OFFSET(InventoryTile, m_iTileType, 0x3C);
 
 class Actor;
 class MobileActor;
-class Inventory;
 
 bool CompareInventoryTiles(InventoryTile* pLeft, InventoryTile* pRight);   // 0x006319f0: working name
 
@@ -62,10 +89,11 @@ public:
     bool IsTradedKind(int iTileType, int iObjectType);   // 0x006331e0
     // Working names. FindTileForItem also finds a shield by its body part.
     InventoryTile* FindTileForItem(BaseObject* pItem, ItemData* pItemData, int iTileType);   // 0x00633d90
-    InventoryTile* AddTile(BaseObject* pItem, ItemData* pItemData, int iTileType, int iUnknown, int iCount,
-                           int iTraded, InventoryTile* pSource);   // 0x00632830
+    // Fills pTile, or a new one, and appends it.
+    InventoryTile* AddTile(BaseObject* pItem, ItemData* pItemData, int iTileType, Inventory* pInventory, int iCount,
+                           int iFlags, InventoryTile* pTile);   // 0x00632830
     // One tile for each item with data and one for the rest; returns how many.
-    int AddStackTiles(ItemStack* pStack, int iTileType, int iUnknown, int iUnused, InventoryTile* pSource);   // 0x00633400
+    int AddStackTiles(ItemStack* pStack, int iTileType, Inventory* pInventory, int iUnused, InventoryTile* pSource);   // 0x00633400
     void SortTiles();   // 0x00631ea0: working name
     void AddInventoryItems(Inventory* pInventory, int iTileType);   // 0x00633510
 
