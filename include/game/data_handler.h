@@ -165,6 +165,10 @@ struct ExteriorCellData {
 
 struct SoundBuffer;
 
+// How many cells the two buffers hold. Working names.
+extern unsigned int g_uiExteriorCellBufferSize;   // 0x007c9b48
+extern unsigned int g_uiInteriorCellBufferSize;   // 0x007c9b10
+
 extern bool g_bSoundsUnderwater;   // 0x007c9c9c: SetSoundsUnderwater's state
 
 // A sound playing on a reference (MWSE SoundEvent; only the start declared).
@@ -193,6 +197,10 @@ public:
     void FUN_0048dd10(NiNode* pRoot);        // shows or hides the collision boxes under a root
     void SetDisplayCellBorders(bool bShow);  // 0x0048e0e0
     Cell* FUN_0048e350();                    // the cell the player is in
+    // Loaded, or (unless bCurrentOnly) still held in a cell buffer.
+    bool IsCellInMemory(Cell* pCell, bool bCurrentOnly);     // 0x00484af0
+    void RemoveMobilesFromCell(Cell* pCell);                 // 0x00484d80
+    void SetDynamicLightingForReference(Reference* pReference);   // 0x00485b00
     void IncrementLoadedRecords(int iCount); // 0x0048ed70
     float GetTotalLoadedRecordsFraction();   // 0x0048ed90: -1 when not loading
 

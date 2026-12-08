@@ -366,7 +366,10 @@ public:
     float FUN_00528f40(float fValue);                          // 0x00528f40: working name
     bool GetBasePositionIsUnderwater();                        // 0x00529540
     void SetCurrentMagicFromSourceCombo(MagicSourceCombo kSource);   // 0x0052b220
+    // The same function, for callers that push the pair as two constants.
+    void SetCurrentMagicFromSourceCombo(void* pSource, int iType);   // 0x0052b220
     void SetCurrentMagicFromSpell(Spell* pSpell);              // 0x0052b390
+    void SetCurrentMagicFromEquipmentStack(EquipmentStack* pStack);   // 0x0052b2a0
     IteratedList* GetCombatSpellList();                        // 0x0052b3c0
     SpellList* GetSpellList();                                 // 0x0052b3d0
     void ApplyShieldWear(float fDamage);                       // 0x00558690

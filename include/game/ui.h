@@ -388,6 +388,12 @@ extern UI_ID g_idMenuInventory;                 // 0x007d3988
 extern UI_ID g_idMenuStat;                      // 0x007d6b9c
 extern UI_ID g_idMenuMagic;                     // 0x007d431e
 extern UI_ID g_idMenuMap;                       // 0x007d45f2
+extern UI_ID g_idMenuMulti;                     // 0x007d4ab0
+// The magic menu's selected-item property. Working name.
+extern UI_ID g_idMagicSelectedProperty;         // 0x007d4448
+void UI_SetHudMagicText(const char* pcIcon, const char* pcName, int iUnknown);   // 0x005f4e70: working name
+void UI_UpdateCurrentMagicFillBar(int iUnknown, int iUnknown2, float f1, float f2, float f3);   // 0x005f5500
+void UI_DeselectMagic();                        // 0x005e4500
 // Each menu's builder and first refresh. Working names.
 void UI_CreateInventoryMenu();                  // 0x005caaa0
 void UI_RefreshInventoryMenu();                 // 0x005ca900

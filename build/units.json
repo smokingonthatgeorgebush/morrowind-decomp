@@ -114837,6 +114837,30 @@
           "name": "?DeleteItemData@Inventory@@QAEXPAVBaseObject@@PAVItemData@@@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/data_handler_cells.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00484d80",
+          "name": "?RemoveMobilesFromCell@DataHandler@@QAEXPAVCell@@@Z"
+        },
+        {
+          "address": "0x00485b00",
+          "name": "?SetDynamicLightingForReference@DataHandler@@QAEXPAVReference@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_deselect.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e4500",
+          "name": "?UI_DeselectMagic@@YAXXZ"
+        }
+      ]
     }
   ]
 }
