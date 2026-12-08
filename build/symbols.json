@@ -26,7 +26,6 @@
     "?AddTail@StlList@@QAEXPAX@Z": "0x004d3fc0",
     "?GetNextNode@StlList@@QAEPAUNode@1@PAU21@@Z": "0x004d4270",
     "?IsInterior@Cell@@QAE_NXZ": "0x004e22f0",
-    "?FUN_004e3550@Cell@@QAEXPAX@Z": "0x004e3550",
     "?RemoveAttachment@Reference@@QAEXPAUAttachment@@@Z": "0x004e4c10",
     "?RemoveAnimationStateAttachment@Reference@@QAEXXZ": "0x004e4f50",
     "?LoadMesh@MeshData@@QAEPAVNiNode@@PBD@Z": "0x004ee0a0",
@@ -2339,6 +2338,11 @@
     "?PickItem@LeveledItem@@QAEPAVBaseObject@@XZ": "0x004d0bd0",
     "?RollDetection@ProcessManager@@QAE_NPAVMobileActor@@0H@Z": "0x00570600",
     "?GetDistance@@YAMPBVNiPoint3@@0@Z": "0x0053ad70",
-    "?CanSee@@YA_NPBVNiPoint3@@M0M@Z": "0x0053b200"
+    "?CanSee@@YA_NPBVNiPoint3@@M0M@Z": "0x0053b200",
+    "?IsOpen@TES3File@@QAE_NXZ": "0x004b4500",
+    "?LoadReferences@Cell@@QAE_NPAUCellSourceMod@@@Z": "0x004dd6a0",
+    "?ApplyUnderwaterColor@WeatherController@@QAE?AVNiColor@@UWeatherColor@@@Z": "0x004532a0",
+    "?GetUnderwaterFogDensity@WeatherController@@QAEMM@Z": "0x00444250",
+    "?ResolveCell004dc610@Cell@@QAEXXZ": "0x004dc610"
   }
 }

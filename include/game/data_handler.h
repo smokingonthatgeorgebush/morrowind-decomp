@@ -96,7 +96,7 @@ public:
     // Marks every exterior cell whose name starts with pcName.
     void ShowLocationOnMap(const char* pcName);                // 0x004c8480
     void DrawCellMapMarker(Cell* pCell, int iUnknown);         // 0x004c8540
-    void FUN_004baba0();                                       // calls Cell::FUN_004e3550(0) on every cell
+    void FUN_004baba0();                                       // calls Cell::DeleteMapImage(0) on every cell
     Cell* GetCellByGrid(int iX, int iY);                       // 0x004baa10
     TES3File* GetGameFile(const char* pcName);                 // 0x004baf80
     const char* GetBaseAnimationFile(int iSex, int iFirstPerson);   // 0x004c2720

@@ -6,8 +6,11 @@
 #include <string.h>
 #include <game/iterated_list.h>
 #include <game/object.h>
+#include <ni/NiColor.h>
+#include <ni/NiRefObject.h>
 
 class Cell;
+class NonDynamicData;
 class Reference;
 class Region;
 class TES3File;
@@ -35,6 +38,7 @@ MW_ASSERT_SIZE(ReferenceList, 0x10);
 
 // A reference that has moved into or out of the cell. Working names.
 struct CellMovedReference {
+    CellMovedReference() : m_ucFlags(0), m_pReference(0), m_uiSourceID(0), m_pUnknown0C(0) {}
     ~CellMovedReference() {
         if (m_ucFlags & 2) {
             if (m_ucFlags & 4) free(m_pcUnknown0C);
@@ -44,7 +48,7 @@ struct CellMovedReference {
 
     unsigned char m_ucFlags;           // +0x00: 2 owns the string at +0x0C
     Reference* m_pReference;           // +0x04
-    int m_iUnknown08;                  // +0x08
+    unsigned int m_uiSourceID;         // +0x08
     union {
         char* m_pcUnknown0C;
         void* m_pUnknown0C;
@@ -101,6 +105,24 @@ public:
 };
 MW_ASSERT_SIZE(InteriorFogOfWar, 0x2C);
 
+// A plugin the cell was read from, and where its record starts there.
+struct CellSourceMod {
+    TES3File* m_pFile;                 // +0x00
+    unsigned int m_uiFileOffset;       // +0x04
+};
+
+// The picture of a cell on the map. An interior cell has one with a list of
+// segments, each of the same type. Working names throughout.
+struct CellMapImage {
+    char* m_pcPixels;                  // +0x00
+    int m_iX;                          // +0x04
+    int m_iY;                          // +0x08
+    unsigned short m_usSegmentsX;      // +0x0C
+    unsigned short m_usSegmentsY;      // +0x0E
+    IteratedList* m_pSegments;         // +0x10: interiors only
+    NiPointer<NiRefObject> m_spTexture;   // +0x14
+};
+
 // A note the player has put on the map. Working names.
 struct MapNote {
     float m_fX;                        // +0x00
@@ -145,7 +167,30 @@ public:
     MapNote* FindMapNote(const float* pfPosition);            // 0x004e36d0
     void RemoveMapNote(const float* pfPosition);              // 0x004e38d0
     void RemoveAllMapNotes();                                 // 0x004e3950
-    void FUN_004e3550(void* pUnknown);
+    // With no image, these two use the cell's own.
+    void DeleteMapImage(CellMapImage* pImage);                // 0x004e3550
+    void PurgeMapTextures(CellMapImage* pImage);              // 0x004e3660
+    // The interior colours, tinted when the camera is under water.
+    void GetAmbientColor(NiColor* pColor);                    // 0x004e2030
+    void GetSunColor(NiColor* pColor);                        // 0x004e20f0
+    void GetFogColor(NiColor* pColor);                        // 0x004e21c0
+    float GetFogDensity();                                    // 0x004e2280
+    float GetWaterLevel();                                    // 0x004e28b0
+    unsigned int* GetExteriorFogOfWarBits();                  // 0x004e2fe0
+    void SetLastModifyingFile(TES3File* pFile, int iUnused);  // 0x004e31e0
+    void AddMovedReference(Reference* pReference);            // 0x004dc480
+    // Resolves the object ids of the references after loading.
+    void ResolveReferences(NonDynamicData* pData);            // 0x004db8c0
+    void ResolveCell004dc610();                               // 0x004dc610
+    bool LoadReferences(CellSourceMod* pMod);                 // 0x004dd6a0
+    bool LoadAllReferences();                                 // 0x004dd650
+    bool LoadWaterLevel();                                    // 0x004e0990
+    // An interior that does not behave like an exterior.
+    bool HasOwnWater() {
+        unsigned char ucFlags = (unsigned char)m_uiCellFlags;
+        return (ucFlags & 1) && !(ucFlags & 0x80);
+    }
+    Reference* GetNorthMarker();                              // 0x004e2ba0
     void SetModified(bool bModified);                         // 0x004e1cf0: flag 0x8
     bool IsInterior();                                        // 0x004e22f0
     // The first persistent, temporary or actor reference.
@@ -170,10 +215,22 @@ public:
     unsigned int m_uiCellFlags;        // +0x18: bit 0 interior, bit 1 has water
     // +0x1C..+0x2B: exterior cells keep these; interior cells reuse the
     // bytes for their ambient/sun/fog colours and fog density.
-    unsigned int m_uiRegionMapColor;   // +0x1C
-    Landscape* m_pLandscape;           // +0x20
-    int m_iGridX;                      // +0x24
-    int m_iGridY;                      // +0x28
+    union {
+        unsigned int m_uiRegionMapColor;   // exteriors
+        unsigned int m_uiAmbientColor;     // interiors
+    };                                 // +0x1C
+    union {
+        Landscape* m_pLandscape;           // exteriors
+        unsigned int m_uiSunColor;         // interiors
+    };                                 // +0x20
+    union {
+        int m_iGridX;                      // exteriors
+        unsigned int m_uiFogColor;         // interiors
+    };                                 // +0x24
+    union {
+        int m_iGridY;                      // exteriors
+        float m_fFogDensity;               // interiors
+    };                                 // +0x28
     NiNode* m_pStaticObjectsRoot;      // +0x2C
     ReferenceList m_kActors;           // +0x30
     ReferenceList m_kPersistentRefs;   // +0x40
@@ -186,7 +243,7 @@ public:
         InteriorFogOfWar* m_pInteriorFogOfWar; // interiors
     };                                 // +0x7C
     TES3File* m_pLastModifyingFile;    // +0x80
-    void* m_pMappingVisuals;           // +0x84
+    CellMapImage* m_pMapImage;         // +0x84
     IteratedList* m_pMapNotes;         // +0x88
     PathGrid* m_pPathGrid;             // +0x8C
     union {
