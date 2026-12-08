@@ -1,10 +1,14 @@
 // The projectile manager: steps, saves and clears the active projectiles.
+#include <game/data_handler.h>
 #include <game/mob_manager.h>
 #include <game/object.h>
 #include <game/projectile_manager.h>
 #include <game/reference.h>
 #include <game/tes3_file.h>
 #include <game/world_controller.h>
+#include <ni/NiPoint3.h>
+
+extern unsigned char g_bUpdatingProjectiles;   // 0x007d1870: working name
 
 static inline void RemoveProjectileNode(ProjectileManager* pManager, IteratedList::Node* pNode) {
     pManager->m_kCriticalSection.Enter("ProjectileManager::RemoveProjectile");
@@ -89,4 +93,39 @@ void ProjectileManager::SaveProjectiles(TES3File* pFile) {
     }
     m_kCriticalSection.Leave();
     pFile->EndRecord();
+}
+
+MobileProjectile* ProjectileManager::CreateProjectile(Object* pObject, MobileActor* pFiringActor) {
+    NiPoint3 kPosition = NiPoint3::ZERO;
+    NiPoint3 kOrientation = NiPoint3::ZERO;
+    NonDynamicData* pData = g_pDataHandler->m_pNonDynamicData;
+    Reference* pReference = pData->CreateReference(pObject, &kPosition, &kOrientation);
+    return new MobileProjectile(pReference, pFiringActor);
+}
+
+// NOT MATCHING YET (0x00575410): the inlined activity test spills its bool, as
+// in ProcessManager::CheckIfCanRest.
+void ProjectileManager::Update() {
+    g_bUpdatingProjectiles = true;
+    m_kCriticalSection.Enter("ProjectileManager::Update");
+    for (IteratedList::Node* p = m_kActiveProjectiles.GetFirst(); p; p = m_kActiveProjectiles.GetNext()) {
+        MobileProjectile* pProjectile = (MobileProjectile*)p->m_pData;
+        if (pProjectile) {
+            bool bActive = (pProjectile->m_uiActorFlags >> 2) & 1;
+            if (bActive && pProjectile->m_pReference) {
+                bool bDisabled = (pProjectile->m_pReference->m_uiObjectFlags >> 11) & 1;
+                if (bDisabled) bActive = false;
+            }
+            if (bActive) pProjectile->UpdateVisuals();
+            if (pProjectile->m_ucFlagExpire && p) {
+                g_pWorldController->m_pMobManager->RemoveMob(pProjectile->m_pReference);
+                if (!g_pWorldController->m_pMobManager->ContainsCollider(pProjectile->m_pReference->m_spSceneNode)) {
+                    delete pProjectile;
+                    RemoveProjectileNode(this, p);
+                }
+            }
+        }
+    }
+    m_kCriticalSection.Leave();
+    g_bUpdatingProjectiles = false;
 }

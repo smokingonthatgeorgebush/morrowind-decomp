@@ -2390,7 +2390,6 @@
     "?ResetActor@ProcessManager@@QAEXPAVMobileActor@@@Z": "0x00570f40",
     "?RemoveCollider@NiCollisionGroup@@QAEXPAVNiAVObject@@@Z": "0x006fd5a0",
     "?ClearPlanners@ProcessManager@@QAEXXZ": "0x0056f0d0",
-    "?FUN_0052d310@MobileActor@@QAEHXZ": "0x0052d310",
     "?FUN_004f5380@AIPackage@@QAEXH@Z": "0x004f5380",
     "??0CriticalSection@@QAE@XZ": "0x00693ed0",
     "??0MobilePlayer@@QAE@XZ": "0x00565b80",
@@ -2406,6 +2405,13 @@
     "?FUN_0048f900@DataHandler@@QAEXXZ": "0x0048f900",
     "?UpdateInteriorLighting@DataHandler@@QAEXPAVCell@@@Z": "0x0048a2d0",
     "??1CriticalSection@@QAE@XZ": "0x00693ef0",
-    "?ContainsCollider@MobManager@@QAE_NPAVNiAVObject@@@Z": "0x00563d00"
+    "?ContainsCollider@MobManager@@QAE_NPAVNiAVObject@@@Z": "0x00563d00",
+    "??0MobileObject@@QAE@PAVReference@@@Z": "0x0055e3e0",
+    "?SetMobile@Reference@@QAEPAVMobileObject@@PAV2@@Z": "0x004e5770",
+    "??1MobileObject@@UAE@XZ": "0x0055e490",
+    "??_7MobileProjectile@@6B@": "0x0074b2b4",
+    "?CreateReference@NonDynamicData@@QAEPAVReference@@PAVObject@@PAVNiPoint3@@1@Z": "0x004c1320",
+    "?g_bUpdatingProjectiles@@3EA": "0x007d1870",
+    "?AddConfiguredPackage@ProcessManager@@QAEXPAXPAVMobileActor@@@Z": "0x0056ebf0"
   }
 }
