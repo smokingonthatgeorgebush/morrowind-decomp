@@ -2276,6 +2276,14 @@
     "?ActorSwimming@MobileCollisionHandler@@QAEXPAVMobileObject@@PAUCollision@@@Z": "0x005516f0",
     "?Actor1000@MobileCollisionHandler@@QAEXPAVMobileObject@@PAUCollision@@@Z": "0x005516f0",
     "?Actor2000@MobileCollisionHandler@@QAEXPAVMobileObject@@PAUCollision@@@Z": "0x005516f0",
-    "?ActorFalling@MobileCollisionHandler@@QAEXPAVMobileObject@@PAUCollision@@@Z": "0x00551710"
+    "?ActorFalling@MobileCollisionHandler@@QAEXPAVMobileObject@@PAUCollision@@@Z": "0x00551710",
+    "?CalculateSwimRunSpeed@MobileActor@@QAEMXZ": "0x00527130",
+    "?SetTarget@ActionData@@QAEXPAVMobileActor@@H@Z": "0x0052e870",
+    "?SetHitTarget@ActionData@@QAEXPAVMobileActor@@H@Z": "0x0052e890",
+    "?FUN_0052fbb0@MobileActor@@QAEXXZ": "0x0052fbb0",
+    "?FUN_00530390@MobileActor@@QAEXH@Z": "0x00530390",
+    "?RemovePackage@AIPlanner@@QAEXH@Z": "0x00564bd0",
+    "?GetFacingTo@ActorAnimationController@@QAEMPAVNiPoint3@@@Z": "0x0053efa0",
+    "?ActivateEquippedMagic@MagicInstanceController@@QAEXPAVReference@@PAUEquipmentStack@@PAUMagicSourceCombo@@@Z": "0x00454a60"
   }
 }

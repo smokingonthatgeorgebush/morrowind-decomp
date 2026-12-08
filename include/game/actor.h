@@ -57,6 +57,17 @@ struct ItemDataArray {
         return pItemData;
     }
 
+    // NiTArray::RemoveAtAndFill: the last element fills the hole. Working name.
+    void RemoveAndFill(unsigned int uiIndex) {
+        if (uiIndex < m_uiSize) {
+            m_uiSize--;
+            ItemData* pItemData = m_pData[uiIndex];
+            m_pData[uiIndex] = m_pData[m_uiSize];
+            m_pData[m_uiSize] = 0;
+            if (pItemData) m_uiFilled--;
+        }
+    }
+
     // NiTArray::RemoveAt, without shrinking.
     void RemoveAt(unsigned int uiIndex) {
         if (uiIndex < m_uiMaxSize) {
@@ -124,6 +135,8 @@ public:
     void CopyFrom(const Inventory* pFrom);           // 0x0049a000: working name
     bool Save(TES3File* pFile, int iUnused);         // 0x004998e0: working name
     ItemStack* FindItemStack(BaseObject* pObject);   // 0x0049a6c0
+    // Deletes one instance's data from its stack.
+    void DeleteItemData(BaseObject* pObject, ItemData* pItemData);   // 0x004997f0
     void FUN_0049a190(MobileActor* pMobile);         // 0x0049a190
     void FUN_0049a2b0();                             // 0x0049a2b0: working name
     void FUN_0049a4c0(Reference* pReference);        // 0x0049a4c0

@@ -10,6 +10,10 @@ class MobileActor;
 class AIPlanner {
 public:
     AIPackage* GetActivePackage();      // 0x00564df0
+    unsigned short GetCurrentPackageIndex() {
+        return m_iNextOpenPackageIndex ? m_iCurrentPackageIndex : -1;
+    }
+    void RemovePackage(int iIndex);   // 0x00564bd0: working name
     // With no active package, done when no package config is set either.
     bool IsActivePackageDone();                     // 0x00564e10
     void AssignMobileActor(MobileActor* pMobile);   // 0x00564e40

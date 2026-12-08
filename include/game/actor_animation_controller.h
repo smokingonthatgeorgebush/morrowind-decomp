@@ -19,6 +19,8 @@ public:
 
     void CastAnimationStateMachine();            // 0x00541c30
     float GetOpacity();                          // 0x00542130
+    float CalculateMovementSpeed();              // 0x0053e1a0
+    float GetFacingTo(NiPoint3* pPoint);         // 0x0053efa0: working name, radians
     void FUN_0053f120();                         // called when its actor dies
     // Working names.
     bool TurnToward(NiPoint3* pFrom, NiPoint3* pTo, int iUnknown);   // 0x0053ed30

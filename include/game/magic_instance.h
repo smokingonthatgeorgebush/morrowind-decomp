@@ -8,6 +8,7 @@
 
 struct Collision;
 class ItemData;
+struct EquipmentStack;
 class MobileProjectile;
 class MobileActor;
 
@@ -36,6 +37,8 @@ public:
     void FUN_00454df0(ItemData* pItemData);   // retires an item's constant effect
     void FUN_00454f90(Reference* pReference);   // retires the magic a reference cast
     MagicSourceInstance* GetInstanceFromSerial(unsigned int uiSerial);   // 0x004553b0
+    // Starts a cast from a source held by an equipped item. Working name.
+    void ActivateEquippedMagic(Reference* pCaster, EquipmentStack* pStack, MagicSourceCombo* pCombo);   // 0x00454a60
     // Ends the reference's magic from spells of one cast type, each with
     // iChance percent. 0x004556c0 (MWSE: clearSpellEffect).
     void ClearSpellEffect(Reference* pReference, int iCastType, int iChance, bool bRemoveSpell);
