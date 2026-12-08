@@ -13,6 +13,7 @@ public:
         if (!pActor) m_bDone = true;
         m_pTargetActor = pActor;
     }
+    void FUN_004f5380(int iUnknown);                            // 0x004f5380
     void SetTargetActorAsFriend(MobileActor* pActor);           // 0x00534d70
     void SetTargetActorAsFriendIfActive(MobileActor* pActor);   // 0x00535730
     // Virtuals of the walking packages, declared here as plain methods since the

@@ -2459,8 +2459,16 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x005639a0",
+          "name": "?RemoveProps@MobManager@@QAEXXZ"
+        },
+        {
           "address": "0x0056f730",
           "name": "?CheckPlayerDist@ProcessManager@@QAEXXZ"
+        },
+        {
+          "address": "0x00571110",
+          "name": "?ResetActors@ProcessManager@@QAEXXZ"
         },
         {
           "address": "0x00571170",
@@ -115765,6 +115773,54 @@
         {
           "address": "0x0056dd40",
           "name": "?SetKnownWerewolf@MobilePlayer@@QAEXE@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ai_planner_remove.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00564c50",
+          "name": "?RemoveCurrentPackage@AIPlanner@@QAEXXZ"
+        },
+        {
+          "address": "0x00564d60",
+          "name": "?AddPackage@AIPlanner@@QAEXPAVAIPackage@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/process_manager.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0056e880",
+          "name": "??0ProcessManager@@QAE@XZ"
+        },
+        {
+          "address": "0x0056eae0",
+          "name": "?CreatePlayer@ProcessManager@@QAEXXZ"
+        },
+        {
+          "address": "0x0056ebd0",
+          "name": "?DeletePlayer@ProcessManager@@QAEXXZ"
+        },
+        {
+          "address": "0x0056ef60",
+          "name": "?AddPlanner@ProcessManager@@QAEXPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x0056f040",
+          "name": "?ForgetActor@ProcessManager@@QAEXPAVReference@@@Z"
+        },
+        {
+          "address": "0x00570440",
+          "name": "?IsWithinRange@ProcessManager@@QAE_NPAVMobileActor@@0M@Z"
+        },
+        {
+          "address": "0x00571510",
+          "name": "?SetAIDistanceScale@ProcessManager@@QAEXM@Z"
         }
       ]
     }

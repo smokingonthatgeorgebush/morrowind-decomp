@@ -93,3 +93,132 @@ bool ProcessManager::CheckIfCanRest() {
     m_kCriticalSection.Leave();
     return true;
 }
+
+// A copy of MobileActor::IsActive, which these loops inline.
+static inline bool IsMobileActive(MobileActor* pMobile) {
+    bool bActive = (pMobile->m_uiActorFlags >> 2) & 1;
+    if (bActive && pMobile->m_pReference) {
+        bool bDisabled = (pMobile->m_pReference->m_uiObjectFlags >> 11) & 1;
+        if (bDisabled) bActive = false;
+    }
+    return bActive;
+}
+
+// NOT MATCHING YET (0x0056f1d0): the inlined activity test, as in CheckIfCanRest.
+void ProcessManager::ResetConstantVelocities() {
+    if (m_pMobilePlayer->m_pAIPlanner) m_pMobilePlayer->m_pAIPlanner->StopImpulse();
+    m_kCriticalSection.Enter("ProcessManager::ResetConstantVelocities");
+    for (IteratedList::Node* p = m_kAIPlanners.GetFirst(); p; p = m_kAIPlanners.GetNext()) {
+        AIPlanner* pPlanner = (AIPlanner*)p->m_pData;
+        if (pPlanner && pPlanner->m_pMobileActor && IsMobileActive(pPlanner->m_pMobileActor)) pPlanner->StopImpulse();
+    }
+    m_kCriticalSection.Leave();
+}
+
+// NOT MATCHING YET (0x0056f440): the inlined activity test, as in CheckIfCanRest.
+void ProcessManager::ResolveCollisions(float fDeltaTime) {
+    if (m_pMobilePlayer->m_pAIPlanner) m_pMobilePlayer->m_pAIPlanner->ProcessCollisions(fDeltaTime);
+    m_kCriticalSection.Enter("ProcessManager::ResolveCollisions");
+    for (int i = 0; i < m_iActivePlannerCount; i++) {
+        AIPlanner* pPlanner = m_apActivePlanners[i];
+        if (pPlanner && pPlanner->m_pMobileActor && IsMobileActive(pPlanner->m_pMobileActor)) {
+            pPlanner->ProcessCollisions(fDeltaTime);
+        }
+    }
+    m_kCriticalSection.Leave();
+}
+
+// NOT MATCHING YET (0x0056f780): the inlined activity test, as in CheckIfCanRest.
+bool ProcessManager::IsFighting() {
+    m_kCriticalSection.Enter("ProcessManager::IsFighting");
+    IteratedList::Node* pCursor = m_kAIPlanners.m_pCursor;
+    for (IteratedList::Node* p = m_kAIPlanners.GetFirst(); p; p = m_kAIPlanners.GetNext()) {
+        AIPlanner* pPlanner = (AIPlanner*)p->m_pData;
+        if (pPlanner && pPlanner->m_pMobileActor && IsMobileActive(pPlanner->m_pMobileActor)
+            && pPlanner->m_pMobileActor->GetFlagInCombat()) {
+            m_kAIPlanners.m_pCursor = pCursor;
+            m_kCriticalSection.Leave();
+            return true;
+        }
+    }
+    m_kAIPlanners.m_pCursor = pCursor;
+    m_kCriticalSection.Leave();
+    return false;
+}
+
+// NOT MATCHING YET (0x0056f9e0): the inlined activity test, as in CheckIfCanRest.
+void ProcessManager::ResetMovement() {
+    if (m_pMobilePlayer->m_pAIPlanner) m_pMobilePlayer->m_pAIPlanner->StopMovement();
+    m_kCriticalSection.Enter("ProcessManager::ResetMovement");
+    IteratedList::Node* pCursor = m_kAIPlanners.m_pCursor;
+    for (IteratedList::Node* p = m_kAIPlanners.GetFirst(); p; p = m_kAIPlanners.GetNext()) {
+        AIPlanner* pPlanner = (AIPlanner*)p->m_pData;
+        if (pPlanner && pPlanner->m_pMobileActor && IsMobileActive(pPlanner->m_pMobileActor)) pPlanner->StopMovement();
+    }
+    m_kAIPlanners.m_pCursor = pCursor;
+    m_kCriticalSection.Leave();
+}
+
+// NOT MATCHING YET (0x0056fa80): the inlined activity test, as in CheckIfCanRest.
+void ProcessManager::ResetCollisionGroup() {
+    if (m_pMobilePlayer->m_pAIPlanner) m_pMobilePlayer->m_pAIPlanner->ResetCollisionGroup();
+    m_kCriticalSection.Enter("ProcessManager::ResetCollisionGroup");
+    IteratedList::Node* pCursor = m_kAIPlanners.m_pCursor;
+    for (IteratedList::Node* p = m_kAIPlanners.GetFirst(); p; p = m_kAIPlanners.GetNext()) {
+        AIPlanner* pPlanner = (AIPlanner*)p->m_pData;
+        if (pPlanner && pPlanner->m_pMobileActor && IsMobileActive(pPlanner->m_pMobileActor)) pPlanner->ResetCollisionGroup();
+    }
+    m_kAIPlanners.m_pCursor = pCursor;
+    m_kCriticalSection.Leave();
+}
+
+// NOT MATCHING YET (0x00570ea0): the inlined activity test, as in CheckIfCanRest.
+void ProcessManager::ClampAllActors() {
+    if (m_pMobilePlayer && m_pMobilePlayer->m_pAIPlanner) m_pMobilePlayer->m_pAIPlanner->ClearCollidingReference();
+    m_kCriticalSection.Enter("ProcessManager::ClampAllActors");
+    IteratedList::Node* pCursor = m_kAIPlanners.m_pCursor;
+    for (IteratedList::Node* p = m_kAIPlanners.GetFirst(); p; p = m_kAIPlanners.GetNext()) {
+        AIPlanner* pPlanner = (AIPlanner*)p->m_pData;
+        if (pPlanner && pPlanner->m_pMobileActor && IsMobileActive(pPlanner->m_pMobileActor)) pPlanner->ClearCollidingReference();
+    }
+    m_kAIPlanners.m_pCursor = pCursor;
+    m_kCriticalSection.Leave();
+}
+
+void ProcessManager::ResetActors() {
+    m_kCriticalSection.Enter("ProcessManager::ResetActors");
+    IteratedList::Node* pCursor = m_kAIPlanners.m_pCursor;
+    for (IteratedList::Node* p = m_kAIPlanners.GetFirst(); p; p = m_kAIPlanners.GetNext()) {
+        AIPlanner* pPlanner = (AIPlanner*)p->m_pData;
+        if (pPlanner) ResetActor(pPlanner->m_pMobileActor);
+    }
+    m_kAIPlanners.m_pCursor = pCursor;
+    m_kCriticalSection.Leave();
+}
+
+void MobManager::RemoveProps() {
+    m_kCriticalSectionProps.Enter("MobManager::RemoveProps");
+    while (m_kListMovingProps.m_uiCount) {
+        IteratedList::Node* pNode = m_kListMovingProps.GetFirst();
+        Reference* pReference = (Reference*)pNode->m_pData;
+        NiNode* pCollider = pReference->m_spSceneCollisionRoot;
+        if (!pCollider) pCollider = pReference->m_spSceneNode;
+        m_kCriticalSectionMobs.Enter("MobManager::RemoveProps(pMovingCollisions)");
+        m_pMobCollisionGroup->RemoveCollider(pCollider);
+        m_kCriticalSectionMobs.Leave();
+        m_kListMovingProps.RemoveNode(pNode);
+    }
+    m_kCriticalSectionProps.Leave();
+}
+
+// NOT MATCHING YET (0x00563c10): the original calls the last
+// ResetCollisionGroup instead of jumping to it (2 bytes). Tried: a reference or
+// pointer to the process manager, GetMobilePlayer and an inline helper.
+void MobManager::RemoveAllMobs() {
+    m_kCriticalSectionMobs.Enter("MobManager::RemoveAllMobs(pMovingCollisions)");
+    if (m_pMobCollisionGroup) m_pMobCollisionGroup->RemoveAll();
+    m_kCriticalSectionMobs.Leave();
+    RemoveProps();
+    m_pProcessManager->ClearPlanners();
+    if (m_pProcessManager->m_pMobilePlayer) m_pProcessManager->m_pMobilePlayer->ResetCollisionGroup();
+}

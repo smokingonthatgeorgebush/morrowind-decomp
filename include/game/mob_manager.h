@@ -12,9 +12,27 @@ class ProjectileManager;
 class Reference;
 
 class MobileActor;
+class AIPlanner;
 
 class ProcessManager {
 public:
+    // Names from the lock labels each one passes.
+    void ResetConstantVelocities();                  // 0x0056f1d0
+    void ResolveCollisions(float fDeltaTime);        // 0x0056f440
+    bool IsFighting();                               // 0x0056f780
+    void ResetMovement();                            // 0x0056f9e0
+    void ResetCollisionGroup();                      // 0x0056fa80
+    void ClampAllActors();                           // 0x00570ea0
+    void ResetActors();                              // 0x00571110
+    void ResetActor(MobileActor* pActor);            // 0x00570f40: working name
+    // Working names for the next five.
+    ProcessManager();                                // 0x0056e880
+    void DeletePlayer();                             // 0x0056ebd0
+    void SetAIDistanceScale(float fScale);           // 0x00571510
+    void CreatePlayer();                             // 0x0056eae0
+    void AddPlanner(MobileActor* pActor);            // 0x0056ef60
+    bool IsWithinRange(MobileActor* pActor, MobileActor* pTarget, float fRange);   // 0x00570440
+    void ClearPlanners();                            // 0x0056f0d0: working name
     void ForgetActor(Reference* pReference);   // forgets an actor's AI
     void CheckPlayerDist();               // 0x0056f730
     // False when an active actor nearby forbids resting.
@@ -33,6 +51,11 @@ public:
     bool m_bUnknown19;                    // +0x19
     char m_pad1A[2];
     CriticalSection m_kCriticalSection;   // +0x1C
+    int m_aiUnknown40[5];                 // +0x40
+    int m_iUnknown54;                     // +0x54
+    int m_iActivePlannerCount;            // +0x58: working name
+    AIPlanner* m_apActivePlanners[500];   // +0x5C: working name
+    float m_fAIDistance;                  // +0x82C: working name
 };
 MW_ASSERT_OFFSET(ProcessManager, m_kCriticalSection, 0x1C);
 
@@ -41,6 +64,8 @@ public:
     MobilePlayer* GetMobilePlayer();      // 0x00563cc0
     void AddPlayerAsCollider();           // 0x00563640
     void RemoveMob(Reference* pReference);   // 0x005637f0
+    void RemoveProps();                   // 0x005639a0
+    void RemoveAllMobs();                 // 0x00563c10
 
     NiCollisionGroup* m_pMobCollisionGroup;   // +0x00
     float m_afGravity[3];                 // +0x04

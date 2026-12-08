@@ -404,6 +404,7 @@ public:
     bool HasUsableAmmo();                                      // 0x00528070
     void ResetFriendlyActors();                                // 0x00521c80: leaves only itself
     void RestoreStatistics();                                  // 0x0052b970: unless dying or dead
+    int FUN_0052d310();                                        // 0x0052d310
     void ProcessCommittedCrimes();                             // 0x00521eb0: working name
     void SetCorpseHourstamp(float fHour);                      // 0x0052d2f0: working name
     // Working names. The first three follow the base actor's movement flags.
@@ -580,6 +581,8 @@ public:
     AnimationData* GetActiveAnimationData();                   // 0x00568740
     void ReleaseThrownWeapon();                                // 0x0056a320
     void SpendLevelUpProgress();                               // 0x0056bdd0
+    MobilePlayer();                                            // 0x00565b80
+    void FUN_00565f70(int iUnknown);                           // 0x00565f70
     bool IsKnownWerewolf();                                    // 0x0056dd20
     void SetKnownWerewolf(unsigned char ucValue);              // 0x0056dd40
     virtual bool Is3rdPerson();                                // 0xAC (override): 0x00567940
