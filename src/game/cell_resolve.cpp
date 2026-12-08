@@ -62,3 +62,8 @@ Reference* Cell::GetNorthMarker() {
     }
     return 0;
 }
+
+// NOT MATCHING YET (0x004dbd60): Cell::FindReferenceOfObject searches the
+// actor list for actors, else the persistent then temporary lists, with
+// FindReferenceOf and a skip-deleted argument. The loops match; the switch's
+// exits are laid out 2 to 8 bytes longer than the original in every shape tried.

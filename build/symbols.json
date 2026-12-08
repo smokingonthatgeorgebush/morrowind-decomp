@@ -2343,6 +2343,13 @@
     "?LoadReferences@Cell@@QAE_NPAUCellSourceMod@@@Z": "0x004dd6a0",
     "?ApplyUnderwaterColor@WeatherController@@QAE?AVNiColor@@UWeatherColor@@@Z": "0x004532a0",
     "?GetUnderwaterFogDensity@WeatherController@@QAEMM@Z": "0x00444250",
-    "?ResolveCell004dc610@Cell@@QAEXXZ": "0x004dc610"
+    "?ResolveCell004dc610@Cell@@QAEXXZ": "0x004dc610",
+    "?GetCell@Reference@@QAEPAVCell@@XZ": "0x004eb670",
+    "?GetActorBase@MobileActor@@QAEPAVActor@@XZ": "0x00521610",
+    "?Resurrect@MobileActor@@QAEX_N@Z": "0x00529af0",
+    "?SetLeveledBaseReference@Reference@@QAEXPAV1@_N@Z": "0x004e7f30",
+    "??_7Cell@@6B@": "0x0074a0f8",
+    "?GetCamera@CameraData@WorldControllerRenderCamera@@QAE?AV?$NiPointer@VNiCamera@@@@XZ": "0x00430f70",
+    "?Display@CellSceneNode@@QAEXPAXPAVNiCamera@@@Z": "0x006ee690"
   }
 }

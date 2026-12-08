@@ -12,6 +12,8 @@
 class Cell;
 class NonDynamicData;
 class Reference;
+class NiNode;
+class MobileActor;
 class Region;
 class TES3File;
 
@@ -21,6 +23,8 @@ class TES3File;
 // same functions.
 class ReferenceList {
 public:
+    ReferenceList(Cell* pCell);                               // 0x004f1980: the argument is unused
+    ~ReferenceList() { Clear(); }
     void Remove(Reference* pReference);                       // 0x004f19a0
     void InsertAfter(Reference* pAfter, Reference* pReference);   // 0x004f19f0
     void PushBack(Reference* pReference);                     // 0x004f1a40
@@ -123,6 +127,24 @@ struct CellMapImage {
     NiPointer<NiRefObject> m_spTexture;   // +0x14
 };
 
+// What to do with a corpse in a cell. Working names.
+enum CorpseState {
+    CORPSE_KEEP = 0,
+    CORPSE_CLEAR = 1,
+    CORPSE_RESPAWN = 2
+};
+int GetCorpseState(MobileActor* pActor, float fHoursPassed, bool bIncludeLeveled);   // 0x004e28f0
+
+// The header chunk of a saved map image.
+struct CellMapImageHeader {
+    char m_bInterior;                  // +0x00
+    char m_szName[0x43];               // +0x01
+    int m_iCellX;                      // +0x44: for an interior, the segment counts
+    int m_iCellY;                      // +0x48
+    int m_iImageX;                     // +0x4C
+    int m_iImageY;                     // +0x50
+};
+
 // A note the player has put on the map. Working names.
 struct MapNote {
     float m_fX;                        // +0x00
@@ -140,6 +162,8 @@ public:
 
 class Cell : public BaseObject {
 public:
+    Cell();                                                   // 0x004db500
+    virtual ~Cell();                                          // 0x004db660
     // Working names.
     void SetFlag10(bool bSet);                                // 0x004de040
     const char* GetNameOrEmpty();                             // 0x004b3120 (folded)
@@ -185,12 +209,28 @@ public:
     bool LoadReferences(CellSourceMod* pMod);                 // 0x004dd6a0
     bool LoadAllReferences();                                 // 0x004dd650
     bool LoadWaterLevel();                                    // 0x004e0990
+    bool GetInteriorFlag() { return m_uiCellFlags & 1; }
     // An interior that does not behave like an exterior.
     bool HasOwnWater() {
         unsigned char ucFlags = (unsigned char)m_uiCellFlags;
         return (ucFlags & 1) && !(ucFlags & 0x80);
     }
     Reference* GetNorthMarker();                              // 0x004e2ba0
+    // Whether a reference belongs in the cell's saved record.
+    static bool __cdecl ShouldSaveReference(bool bChangesOnly, Reference* pReference, TES3File* pFile,
+        bool bKeepLeveled, bool bKeepMoved);                  // 0x004e12f0: working names
+    // Takes the reference out of its list into this cell's, keeping track of
+    // the cell it came from.
+    void AddReference(Reference* pReference);                 // 0x004dc0a0
+    // Clears or respawns the corpses that are due; returns how many
+    // references it touched.
+    int UpdateCorpses();                                      // 0x004e29b0: working name
+    // Draws the cell's object roots from the camera in use. Working name.
+    void DisplayObjects(void* pTarget);                       // 0x004e3490
+    // Puts the loot bag where the object was, resting on the same ground.
+    Reference* CreateLootBag(Reference* pReference);          // 0x004ddc70: working name
+    void AddMapNote(const float* pfPosition, int iUnknown08, const char* pcText);   // 0x004e3730
+    void SaveMapImage(TES3File* pFile);                       // 0x004e3050
     void SetModified(bool bModified);                         // 0x004e1cf0: flag 0x8
     bool IsInterior();                                        // 0x004e22f0
     // The first persistent, temporary or actor reference.
@@ -211,7 +251,7 @@ public:
     void InsertReference(Reference* pReference);
 
     char* m_pcName;                    // +0x10
-    NiNode* m_pPickObjectsRoot;        // +0x14
+    NiPointer<NiNode> m_pPickObjectsRoot;     // +0x14
     unsigned int m_uiCellFlags;        // +0x18: bit 0 interior, bit 1 has water
     // +0x1C..+0x2B: exterior cells keep these; interior cells reuse the
     // bytes for their ambient/sun/fog colours and fog density.
@@ -231,11 +271,11 @@ public:
         int m_iGridY;                      // exteriors
         float m_fFogDensity;               // interiors
     };                                 // +0x28
-    NiNode* m_pStaticObjectsRoot;      // +0x2C
+    NiPointer<NiNode> m_pStaticObjectsRoot;   // +0x2C
     ReferenceList m_kActors;           // +0x30
     ReferenceList m_kPersistentRefs;   // +0x40
     IteratedList* m_pMovedReferences;  // +0x50: CellMovedReference*
-    void* m_pMoveRefSourceIDs;         // +0x54
+    IteratedList* m_pMoveRefSourceIDs; // +0x54
     ReferenceList m_kTemporaryRefs;    // +0x58
     IteratedList m_kAllSourceMods;     // +0x68
     union {

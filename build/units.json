@@ -899,6 +899,14 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004db4d0",
+          "name": "??1CellMovedReference@@QAE@XZ"
+        },
+        {
+          "address": "0x004db500",
+          "name": "??0Cell@@QAE@XZ"
+        },
+        {
           "address": "0x004db9d0",
           "name": "?GetExteriorGridX@Cell@@QAEHXZ"
         },
@@ -959,6 +967,10 @@
           "name": "?DeleteMovedReferences@Cell@@QAEXXZ"
         },
         {
+          "address": "0x004ddc70",
+          "name": "?CreateLootBag@Cell@@QAEPAVReference@@PAV2@@Z"
+        },
+        {
           "address": "0x004de040",
           "name": "?SetFlag10@Cell@@QAEX_N@Z"
         },
@@ -1007,10 +1019,6 @@
           "name": "?Save@FogOfWar@@UAEHPAVTES3File@@@Z"
         },
         {
-          "address": "0x004e2cf0",
-          "name": "??1InteriorFogOfWar@@QAE@XZ"
-        },
-        {
           "address": "0x004e2d50",
           "name": "?Save@InteriorFogOfWar@@UAEHPAVTES3File@@@Z"
         },
@@ -1041,6 +1049,10 @@
         {
           "address": "0x004e36d0",
           "name": "?FindMapNote@Cell@@QAEPAUMapNote@@PBM@Z"
+        },
+        {
+          "address": "0x004e3730",
+          "name": "?AddMapNote@Cell@@QAEXPBMHPBD@Z"
         },
         {
           "address": "0x004e38d0",
@@ -115203,6 +115215,70 @@
         {
           "address": "0x004e2ba0",
           "name": "?GetNorthMarker@Cell@@QAEPAVReference@@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/cell_corpses.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004e28f0",
+          "name": "?GetCorpseState@@YAHPAVMobileActor@@M_N@Z"
+        },
+        {
+          "address": "0x004e29b0",
+          "name": "?UpdateCorpses@Cell@@QAEHXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/cell_display.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004e3490",
+          "name": "?DisplayObjects@Cell@@QAEXPAX@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/cell_fog_delete.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004e2cf0",
+          "name": "??1InteriorFogOfWar@@QAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/cell_map_save.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004e3050",
+          "name": "?SaveMapImage@Cell@@QAEXPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/cell_save_filter.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004e12f0",
+          "name": "?ShouldSaveReference@Cell@@SA_N_NPAVReference@@PAVTES3File@@00@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/reference_list_ctor.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f1980",
+          "name": "??0ReferenceList@@QAE@PAVCell@@@Z"
         }
       ]
     }

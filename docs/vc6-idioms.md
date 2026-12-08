@@ -378,3 +378,16 @@ When a loop ends `jne top; jmp past` and a `goto` out of the switch gives
 `je past; jmp top`, try a `bool bDone` set by the case and tested in the loop
 condition. VC6 removes the flag and keeps the original layout
 (`Cell::LoadWaterLevel`, 0x004e0990).
+
+## Failures that share the last test's body
+
+When every early rejection jumps to the `result = false` of the function's last
+test, a `goto` to a label inside that `if` reproduces it. The result variable
+is declared at the top and set to `true` only after the rejections
+(`Cell::ShouldSaveReference`, 0x004e12f0).
+
+## Copying a point: initialise or assign
+
+`NiPoint3 p = other;` took the source's address first; declaring `p` and
+assigning on the next line loads the three members straight from the object
+(`Cell::CreateLootBag`, 0x004ddc70).
