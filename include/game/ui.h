@@ -127,7 +127,10 @@ public:
     char m_pad0FC[0x114 - 0xFC];
     bool m_bFlagAutoWidth;                          // +0x114
     bool m_bFlagAutoHeight;                         // +0x115
-    char m_pad116[0x15C - 0x116];
+    char m_pad116[0x120 - 0x116];
+    float m_fAbsolutePositionAlignX;                // +0x120
+    float m_fAbsolutePositionAlignY;                // +0x124
+    char m_pad128[0x15C - 0x128];
     void* m_pUnknown15C;                            // +0x15C
     int m_iContentType;                             // +0x160 (a Property)
     std::string m_strRawText;                       // +0x164 (MWSE rawText)
@@ -331,6 +334,9 @@ class MenuController {
 public:
     void FUN_00596790();                    // closes the loading screen's menu mode
     void SetInventoryMenuEnabled(bool bEnabled);   // 0x005968d0
+    // Whether the HUD is to be shown. Working name.
+    bool IsHudVisible();                    // 0x00596840
+    void HideAllMenus();                    // 0x005966f0: HideCursor, called on the controller
     void SetStatsMenuEnabled(bool bEnabled);       // 0x005969b0
     void SetMagicMenuEnabled(bool bEnabled);       // 0x00596a90
     void SetMapMenuEnabled(bool bEnabled);         // 0x00596b70
@@ -418,6 +424,27 @@ void UI_BuildAlchemyMenu(Element* pMenu);       // 0x00599040: working name
 void UI_AlchemyMenuEvent();                     // 0x00649bb0: working name
 void UI_ShowInventoryFor(int i1, int i2, int i3, int i4, int i5);   // 0x005d1a80: working name
 void UI_ArrangeContentsMenu(Element* pMenu, int i1, int i2, int i3, Element* pOther);   // 0x005b7330: working name
+extern UI_ID g_idMenuLoading;         // 0x007d4238
+extern UI_ID g_idMenuLoading_label;   // 0x007d4204
+extern UI_ID g_idMenuLoading_fill;    // 0x007d41ea
+extern UI_ID g_idMenuNotify3;         // 0x007d4d10
+extern UI_ID g_idMenuMulti_button_info;   // 0x007d4a64
+// Opens the loading screen's menu with a message and a fill amount.
+void UI_ShowLoadingMenu(const char* pcText, int iProgress);   // 0x005ded20
+void UI_SetupLoadingMenu(Element* pMenu);       // 0x005deb50: working name
+extern bool g_bLoadingMenuShown;                // 0x007d4294: working name
+// Advances the loading bar; redraws the screen. Working names.
+bool UI_UpdateLoadingMenu(int iProgress);       // 0x004c7d90
+bool UI_SetLoadingProgress(int iProgress);      // 0x005def50
+extern float g_fLoadingTipTimer;                // 0x007ca9b0: working name
+extern UI_ID g_idMenuMulti_magic_layout;   // 0x007d4a74
+extern UI_ID g_idMenuMulti_weapon_icon;    // 0x007d4aa8
+extern UI_ID g_idMenuMulti_magic_icon;     // 0x007d4b54
+// Shows the readied magic's icon on the HUD.
+// The first two arguments are not read.
+void UI_UpdateCurrentMagicFromEquipmentStack(void* pUnused1, void* pUnused2, struct EquipmentStack* pStack);   // 0x005f4db0
+void UI_SetCurrentMagicIcon(struct EquipmentStack* pStack);   // 0x005f48a0: working name
+bool UI_CurrentMagicHelpEvent(Element* pSource, int iEvent, int iData0, int iData1, Element* pWidget);   // 0x005f6ee0: working name
 void UI_UpdateAlchemyMenu();                    // 0x0059d730: working name
 extern UI_ID g_idMenuEnchantment;   // 0x007d36bc
 extern UI_ID g_idMenuEnchantment_EffectsScroll;   // 0x007d35ac
