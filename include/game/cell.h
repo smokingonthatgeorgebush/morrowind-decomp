@@ -108,7 +108,13 @@ struct MapNote {
     int m_iUnknown08;                  // +0x08
     char* m_pcText;                    // +0x0C
 };
-class PathGrid : public BaseObject {};
+class PathGrid : public BaseObject {
+public:
+    virtual void SetObjectModified(bool bModified);   // 0x14 (override): 0x004f3ce0
+
+    char m_pad10[8];
+    class Cell* m_pCell;               // +0x18
+};
 
 class Cell : public BaseObject {
 public:

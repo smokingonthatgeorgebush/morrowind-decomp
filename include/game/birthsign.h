@@ -11,6 +11,7 @@ public:
     virtual ~Birthsign();                      // 0x00474680
     virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x00474840
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x00474720
+    virtual bool SaveObject(TES3File* pFile);           // 0x10 (override): 0x004c9850
     const char* GetDescription();              // 0x00474990
     void ReadDescription();                    // 0x004749b0: from the source file
     void FreeDescription();                    // 0x00474b70

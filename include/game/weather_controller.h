@@ -24,6 +24,17 @@ public:
     WeatherController* m_pController;      // +0x10
 };
 
+// A weather with a looping sound. Working names.
+class WeatherWithSound : public Weather {
+public:
+    void StopAmbientSound();               // 0x00451350
+
+    char m_pad14[0x20C - 0x14];
+    bool m_bSoundPlaying;                  // +0x20C
+    char m_pad20D[0x314 - 0x20D];
+    Sound* m_pSound;                       // +0x314
+};
+
 // The cloud fields of a Weather, further along than Weather declares.
 struct WeatherClouds {
     char m_pad00[0xF0];
