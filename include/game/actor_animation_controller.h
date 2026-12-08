@@ -13,6 +13,9 @@ class NiNode;
 class NiPoint3;
 class NiMaterialProperty;
 
+// Applies an alpha to a scene graph. Working name.
+void SetNodeAlpha(NiNode* pNode, float fAlpha);      // 0x00467790
+
 class ActorAnimationController {
 public:
     virtual ~ActorAnimationController();
@@ -20,6 +23,7 @@ public:
     void CastAnimationStateMachine();            // 0x00541c30
     float GetOpacity();                          // 0x00542130
     float CalculateMovementSpeed();              // 0x0053e1a0
+    void SetOpacity(float fOpacity);             // 0x00542030
     float GetFacingTo(NiPoint3* pPoint);         // 0x0053efa0: working name, radians
     void FUN_0053f120();                         // called when its actor dies
     // Working names.
@@ -53,7 +57,8 @@ public:
     NiMaterialProperty* m_pMaterialProperty;     // +0x44 (an NiPointer)
     void* m_pVertexColorProperty;                // +0x48 (an NiPointer)
     NiMatrix3 m_kRotation;                       // +0x4C
-    char m_pad70[0xD4 - 0x70];
+    NiMatrix3 m_kUnknown70;                      // +0x70
+    char m_pad94[0xD4 - 0x94];
 };
 MW_ASSERT_OFFSET(ActorAnimationController, m_pMobileActor, 0x38);
 MW_ASSERT_OFFSET(ActorAnimationController, m_pMaterialProperty, 0x44);
@@ -67,6 +72,7 @@ public:
     void UpdatePlayerSounds();                   // 0x00542e20
     void SetPlayerModelNode(NiNode* pNode);      // 0x00543b30
     void ResetCamera();                          // 0x005424c0
+    void SyncRotation();                         // 0x005438f0
     void UpdateCameraMode();                     // 0x00542570
 
     void* m_pFirstPersonHeadCameraNode;          // +0xD4

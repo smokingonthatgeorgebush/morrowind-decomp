@@ -167,6 +167,8 @@ struct TravelDestination {
 // Finds the destination's cell, by name or from the marker's position.
 bool ResolveTravelDestination(TravelDestination* pDestination);   // 0x004e7d70: working name
 
+class NiMatrix3;
+
 class Reference : public Object {
 public:
     Reference();                                    // 0x004e4510
@@ -180,6 +182,7 @@ public:
     Reference* GetLeveledBaseReference();           // 0x004e7ee0: actors placed by a leveled list
     void DetachDynamicLightFromAffectedNodes();     // 0x004eba00
     void UpdateLightingInCell(Cell* pCell);         // 0x004eb7b0: working name
+    NiMatrix3 GetAdjustedRotation(const NiMatrix3& kRotation, int iUnknown);   // 0x004e86b0: working name
     // Attachment setters (working names).
     AnimationStateAttachment* AddAnimationStateAttachment();                                   // 0x004e4d00
     Attachment* SetAttachedBodyPartManager(BodyPartManager* pManager);    // 0x004e4fb0

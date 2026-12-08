@@ -114861,6 +114861,54 @@
           "name": "?UI_DeselectMagic@@YAXXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/input_keybinds.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00406f40",
+          "name": "?KeybindTest@InputController@@QAEHHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_bar_updates.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00599a30",
+          "name": "?UI_ShowAlchemyMenu@@YAXXZ"
+        },
+        {
+          "address": "0x005c0780",
+          "name": "?UI_UpdateDialogDisposition@@YAXXZ"
+        },
+        {
+          "address": "0x005f5500",
+          "name": "?UI_UpdateCurrentMagicFillBar@@YAXHHMMM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_clouds.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0043ec20",
+          "name": "?UpdateClouds@WeatherController@@QAEXM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/animation_rotation_sync.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005438f0",
+          "name": "?SyncRotation@PlayerAnimationController@@QAEXXZ"
+        }
+      ]
     }
   ]
 }

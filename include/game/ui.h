@@ -392,7 +392,27 @@ extern UI_ID g_idMenuMulti;                     // 0x007d4ab0
 // The magic menu's selected-item property. Working name.
 extern UI_ID g_idMagicSelectedProperty;         // 0x007d4448
 void UI_SetHudMagicText(const char* pcIcon, const char* pcName, int iUnknown);   // 0x005f4e70: working name
-void UI_UpdateCurrentMagicFillBar(int iUnknown, int iUnknown2, float f1, float f2, float f3);   // 0x005f5500
+void UI_UpdateCurrentMagicFillBar(int iCurrent, int iMax, float f1, float f2, float f3);   // 0x005f5500
+// A game colour's channels. Working names.
+float UI_GetColorRed(int iColor);               // 0x0057f4f0
+float UI_GetColorGreen(int iColor);             // 0x0057f530
+float UI_GetColorBlue(int iColor);              // 0x0057f570
+extern UI_ID g_idMenuMulti_magic;               // 0x007d4a9c: working name
+extern UI_ID g_idMenuDialog_disposition;   // 0x007d3544
+extern UI_ID g_idMenuAlchemy;   // 0x007d225c
+extern UI_ID g_idMenuContents;   // 0x007d3098
+extern UI_ID g_idPartFillbar_max;   // 0x007d7ad6
+extern UI_ID g_idPartFillbar_current;   // 0x007d7ad8
+extern UI_ID g_idPartFillbar_red;   // 0x007d7b44
+extern UI_ID g_idPartFillbar_green;   // 0x007d7ad4
+extern UI_ID g_idPartFillbar_blue;   // 0x007d7a6c
+void UI_UpdateDialogDisposition();              // 0x005c0780
+void UI_ShowAlchemyMenu();                      // 0x00599a30
+void UI_BuildAlchemyMenu(Element* pMenu);       // 0x00599040: working name
+void UI_AlchemyMenuEvent();                     // 0x00649bb0: working name
+void UI_ShowInventoryFor(int i1, int i2, int i3, int i4, int i5);   // 0x005d1a80: working name
+void UI_ArrangeContentsMenu(Element* pMenu, int i1, int i2, int i3, Element* pOther);   // 0x005b7330: working name
+void UI_UpdateAlchemyMenu();                    // 0x0059d730: working name
 void UI_DeselectMagic();                        // 0x005e4500
 // Each menu's builder and first refresh. Working names.
 void UI_CreateInventoryMenu();                  // 0x005caaa0
