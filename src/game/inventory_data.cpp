@@ -1,5 +1,7 @@
 // The inventory menus' tiles: finding an item's tile.
 #include <game/actor.h>
+#include <game/armor.h>
+#include <game/mobile.h>
 #include <game/inventory_data.h>
 #include <game/object.h>
 #include <game/world_controller.h>
@@ -68,4 +70,21 @@ int InventoryData::RemoveEquippedTiles(Actor* pActor, int iTileType) {
         }
     }
     return iRemoved;
+}
+
+// NOT MATCHING YET (0x00633d90): ours loads the NPC instance into eax and
+// moves it to ecx; the original loads ecx directly (2 bytes longer).
+InventoryTile* InventoryData::FindTileForItem(BaseObject* pItem, ItemData* pItemData, int iTileType) {
+    for (std::vector<InventoryTile*>::iterator it = m_vecTiles.begin(); it != m_vecTiles.end(); it++) {
+        BaseObject* pObject = (*it)->m_pItem;
+        if (pObject->m_kObjectType.Get() == 'OMRA' && ((Armor*)pObject)->m_iSlot == 8) {
+            if (pObject == pItem && ((*it)->m_pItemData == pItemData || !pItemData)
+                && (*it)->m_iTileType == iTileType) return *it;
+            pObject = (BaseObject*)((Armor*)pObject)->GetPartBodyPart(
+                g_pWorldController->GetMobilePlayer()->m_pNPCInstance->IsFemale(), 0);
+        }
+        if (pObject == pItem && ((*it)->m_pItemData == pItemData || !pItemData)
+            && (*it)->m_iTileType == iTileType) return *it;
+    }
+    return 0;
 }

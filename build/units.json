@@ -115511,6 +115511,76 @@
           "name": "?UpdateInternalLight@Inventory@@QAEXPAVMobileActor@@@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/inventory_barter.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006331e0",
+          "name": "?IsTradedKind@InventoryData@@QAE_NHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/inventory_sort.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00634370",
+          "name": "?_Sort@std@@YAXPAPAVInventoryTile@@0UInventoryTileLess@@0@Z"
+        },
+        {
+          "address": "0x006344d0",
+          "name": "?_Unguarded_partition@std@@YAPAPAVInventoryTile@@PAPAV2@0PAV2@UInventoryTileLess@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/inventory_tile.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00631350",
+          "name": "??0InventoryTile@@QAE@XZ"
+        },
+        {
+          "address": "0x006313c0",
+          "name": "?Reset@InventoryTile@@QAEXXZ"
+        },
+        {
+          "address": "0x006313e0",
+          "name": "?SetFromStack@InventoryTile@@QAEXPAVBaseObject@@PAVItemData@@HPAVInventory@@HI@Z"
+        },
+        {
+          "address": "0x00631680",
+          "name": "?SetFromReference@InventoryTile@@QAEXPAVReference@@HIH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/inventory_compare.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006319f0",
+          "name": "?CompareInventoryTiles@@YA_NPAVInventoryTile@@0@Z"
+        },
+        {
+          "address": "0x00631c10",
+          "name": "?IsSortedBefore@InventoryTile@@QAE_NPAV1@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/actor_equipment_index.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00495630",
+          "name": "?RemoveEquipmentIndex@Actor@@QAEXH@Z"
+        }
+      ]
     }
   ]
 }
