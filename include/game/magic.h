@@ -135,6 +135,7 @@ public:
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004aa280
     Effect* GetLeastProficientEffect(NPC* pNPC);              // 0x004aa850
     int GetLeastProficientSchool(NPC* pNPC);                  // 0x004aa910
+    float CalculateCastChance(MobileActor* pCaster, bool bUnknown, int* piSchool);   // 0x004aa950: working name
     // Working names.
     bool HasOnlyUnflaggedTouchEffects();                      // 0x004aa1a0
     virtual void SetID(const char* pcID);                     // 0x28 (override): 0x004aa1e0

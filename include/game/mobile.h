@@ -428,6 +428,7 @@ public:
     void ApplyPhysicalHit(MobileActor* pAttacker, MobileActor* pDefender, float fDamage, float fSwing, MobileProjectile* pProjectile, bool bAlwaysPlayHitVoice);   // 0x005568f0
     bool IsInWaterDeeperThan(float fDepth);                           // in its cell's water, deeper than fDepth
     float GetActionWeightFight(MobileActor* pTarget);          // 0x00530a20
+    bool FUN_005588f0(MobileActor* pTarget, int iUnknown);     // 0x005588f0
     void RetireMagic();                                        // 0x0052c990
     void StopCombat(bool bUnknown);                            // 0x00558720
     IteratedList* GetTargetActorList();                        // 0x00521b60: folded getter

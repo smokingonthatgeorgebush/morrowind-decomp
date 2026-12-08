@@ -116177,6 +116177,64 @@
           "name": "?ChooseAlchemyWithEffect@CombatSession@@QAEMF@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/combat_session_distance.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053ad70",
+          "name": "?GetPointDistance@@YAMPBVNiPoint3@@0@Z"
+        },
+        {
+          "address": "0x0053adb0",
+          "name": "?GetHeightDifference@@YAMPBVNiPoint3@@0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/combat_session_spells.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005365c0",
+          "name": "?erase@?$list@PAVSpell@@V?$allocator@PAVSpell@@@std@@@std@@QAE?AViterator@12@V312@@Z"
+        },
+        {
+          "address": "0x005372f0",
+          "name": "??1CombatSession@@QAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/periodic_timers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053a1b0",
+          "name": "??1PeriodicTimer@@QAE@XZ"
+        },
+        {
+          "address": "0x0053a370",
+          "name": "??1PeriodicTimers@@QAE@XZ"
+        },
+        {
+          "address": "0x0053a4c0",
+          "name": "??1?$list@UPeriodicTimer@@V?$allocator@UPeriodicTimer@@@std@@@std@@QAE@XZ"
+        },
+        {
+          "address": "0x0053a5e0",
+          "name": "?_Buynode@?$list@UPeriodicTimer@@V?$allocator@UPeriodicTimer@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z"
+        },
+        {
+          "address": "0x0053a630",
+          "name": "?erase@?$list@UPeriodicTimer@@V?$allocator@UPeriodicTimer@@@std@@@std@@QAE?AViterator@12@V312@@Z"
+        },
+        {
+          "address": "0x00653de0",
+          "name": "?_Construct@std@@YAXPAUPeriodicTimer@@ABU2@@Z"
+        }
+      ]
     }
   ]
 }
