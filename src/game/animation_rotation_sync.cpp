@@ -1,6 +1,7 @@
 // PlayerAnimationController::SyncRotation and actor opacity.
 #include <game/actor_animation_controller.h>
 #include <game/mobile.h>
+#include <game/node_rotation.h>
 #include <game/reference.h>
 #include <game/world_controller.h>
 #include <ni/NiMaterialProperty.h>
@@ -8,7 +9,7 @@
 
 // The local rotation of a node.
 static inline NiMatrix3* LocalRotation(NiNode* pNode) {
-    return (NiMatrix3*)((char*)pNode + 0x2C);
+    return (NiMatrix3*)&((NodeRotationView*)pNode)->m_pLocalRotation;
 }
 
 static inline Reference* GetMobileReference(MobileActor* pMobile) {

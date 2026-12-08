@@ -27,9 +27,9 @@ MobileActor* UI_GetServiceActor() {
     return (MobileActor*)pMenu->GetProperty(kProperty, 8, 0, 0).m_pPointer;
 }
 
-void FUN_005bfee0(const char* pcText) {
+void UI_SelectDialogueMenuTopic(const char* pcText) {
     Element* pMenu = UI_FindMenu(g_idMenuDialog);
-    FUN_005bff00(pMenu, pcText);
+    UI_SelectDialogueTopic(pMenu, pcText);
 }
 
 bool UI_WasDialogMenuVisible() {

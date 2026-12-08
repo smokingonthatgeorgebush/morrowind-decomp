@@ -496,8 +496,8 @@ void UI_CreateResponseText(Element* pMenu, const char* pcText, int iUnknown1, in
 void ShowDialogueMessage(const char* pcText, int iUnknown1, int iUnknown2);
 // ShowDialogueMessage, first storing pDialogue in the menu's dialog property.
 void FUN_005c0050(const char* pcText, void* pDialogue, int iUnknown1, int iUnknown2);
-void FUN_005bff00(Element* pMenu, const char* pcText);   // looks pcText up as a topic
-void FUN_005bfee0(const char* pcText);          // FUN_005bff00 on the dialogue menu
+void UI_SelectDialogueTopic(Element* pMenu, const char* pcText);   // looks pcText up as a topic
+void UI_SelectDialogueMenuTopic(const char* pcText);          // UI_SelectDialogueTopic on the dialogue menu
 bool UI_WasDialogMenuVisible();                 // 0x005c0840: at its last update
 extern UI_ID g_idMenuMagicSelect;               // 0x007d4570
 void UI_ShowMagicSelectMenu();
