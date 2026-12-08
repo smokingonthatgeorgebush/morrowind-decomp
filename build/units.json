@@ -114215,6 +114215,10 @@
           "name": "?SpellEffectSwiftSwim@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         },
         {
+          "address": "0x0045f230",
+          "name": "?SpellEffectWaterWalking@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
           "address": "0x0045f2b0",
           "name": "?SpellEffectShield@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         },
@@ -114229,6 +114233,14 @@
         {
           "address": "0x0045f410",
           "name": "?SpellEffectLightningShield@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x0045f490",
+          "name": "?SpellEffectBurden@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x0045f5c0",
+          "name": "?SpellEffectFeather@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         },
         {
           "address": "0x0045f6f0",
@@ -114307,6 +114319,10 @@
           "name": "?SpellEffectSanctuary@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         },
         {
+          "address": "0x004610f0",
+          "name": "?SpellEffectNightEye@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
           "address": "0x00461490",
           "name": "?SpellEffectSilence@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         },
@@ -114383,6 +114399,10 @@
           "name": "?SpellEffectRestoreFatigue@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         },
         {
+          "address": "0x00462250",
+          "name": "?SpellEffectRestoreSkill@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
           "address": "0x00462410",
           "name": "?SpellEffectFortifyHealth@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         },
@@ -114397,6 +114417,10 @@
         {
           "address": "0x004625f0",
           "name": "?SpellEffectFortifySkill@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x004626e0",
+          "name": "?SpellEffectFortifyMagickaMultiplier@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         },
         {
           "address": "0x00462940",
@@ -114473,6 +114497,14 @@
         {
           "address": "0x00463650",
           "name": "?SpellEffectRecall@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00463820",
+          "name": "?SpellEffectDivineIntervention@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00463900",
+          "name": "?SpellEffectAlmsiviIntervention@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         },
         {
           "address": "0x004639e0",
