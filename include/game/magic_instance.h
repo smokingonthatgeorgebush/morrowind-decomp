@@ -42,6 +42,7 @@ public:
     // Ends the reference's magic from spells of one cast type, each with
     // iChance percent. 0x004556c0 (MWSE: clearSpellEffect).
     void ClearSpellEffect(Reference* pReference, int iCastType, int iChance, bool bRemoveSpell);
+    void ProcessInstances(float fDeltaTime);   // 0x00455290: working name
     void RemoveSpellsByEffect(Reference* pReference, int iEffectID, int iChance);   // 0x00455880
 
     NiNode* m_pWorldSpellRoot;                                       // +0x00

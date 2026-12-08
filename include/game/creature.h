@@ -40,8 +40,8 @@ class Creature : public Actor {
 public:
     Creature();                                               // 0x0049c0c0
     virtual ~Creature();                                      // 0x0049c280
-    bool CanSwim();                                           // 0x0049c3a0: working name
-    bool CanWalk();                                           // 0x0049c3b0: working name
+    virtual bool CanSwim();                                   // 0x168 (override): 0x0049c3a0
+    virtual bool CanWalk();                                   // 0x16C (override): 0x0049c3b0
     bool IsFlyingNonBiped();                                  // 0x0049c3c0: working name
     virtual bool SaveRecordSpecific(TES3File* pFile);         // 0x08 (override): 0x0049c3f0
     virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x0049d1b0: a nonzero byte shares the AI packages

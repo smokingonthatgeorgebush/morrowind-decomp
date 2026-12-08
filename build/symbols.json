@@ -2368,6 +2368,8 @@
     "?RemoveItem@Inventory@@QAEPAVItemData@@PAVMobileActor@@PAVBaseObject@@I@Z": "0x00499370",
     "?GetBarterActor@@YAPAVMobileActor@@XZ": "0x005bfea0",
     "?FindTileForItem@InventoryData@@QAEPAVInventoryTile@@PAVBaseObject@@PAVItemData@@H@Z": "0x00633d90",
-    "?UI_LookUpID@@YAFV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z": "0x0057b290"
+    "?UI_LookUpID@@YAFV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z": "0x0057b290",
+    "?CanEndWaterWalking@@YA_NPAVMobileActor@@@Z": "0x00466a60",
+    "?ProcessInstances@MagicInstanceController@@QAEXM@Z": "0x00455290"
   }
 }
