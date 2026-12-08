@@ -43,6 +43,17 @@ public:
 MW_ASSERT_OFFSET(AIPackage, m_bDone, 0x30);
 MW_ASSERT_OFFSET(AIPackage, m_pOwningActor, 0x34);
 
+// The vtable of a package, for calls through it while AIPackage still keeps
+// the pointer as a field. Working names.
+class AIPackageInterface {
+public:
+    virtual ~AIPackageInterface();
+    virtual void VirtualSlot04();
+    virtual void VirtualSlot08();
+    virtual void VirtualSlot0C();
+    virtual void VirtualSlot10();       // called before a package is removed
+};
+
 class AIPath;
 
 // A package that follows a path. Only the fields used so far are declared.

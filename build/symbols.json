@@ -2370,6 +2370,12 @@
     "?FindTileForItem@InventoryData@@QAEPAVInventoryTile@@PAVBaseObject@@PAVItemData@@H@Z": "0x00633d90",
     "?UI_LookUpID@@YAFV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z": "0x0057b290",
     "?CanEndWaterWalking@@YA_NPAVMobileActor@@@Z": "0x00466a60",
-    "?ProcessInstances@MagicInstanceController@@QAEXM@Z": "0x00455290"
+    "?ProcessInstances@MagicInstanceController@@QAEXM@Z": "0x00455290",
+    "?SetInstantVelocity@MobileObject@@QAEXABVNiPoint3@@@Z": "0x0055eba0",
+    "?ProcessCommittedCrimes@MobileActor@@QAEXXZ": "0x00521eb0",
+    "?EnterLeaveSimulationByDistance@MobileObject@@QAEXXZ": "0x0055ffc0",
+    "?GetTargetActorList@MobileActor@@QAEPAVIteratedList@@XZ": "0x00521b60",
+    "?RemovePackages@AIPlanner@@QAEX_N@Z": "0x00564b30",
+    "?RemoveCurrentPackage@AIPlanner@@QAEXXZ": "0x00564c50"
   }
 }

@@ -115655,6 +115655,68 @@
           "name": "?ResetScanTimer@MobileActor@@QAEXXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/ai_planner_methods.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00564ab0",
+          "name": "??0AIPlanner@@QAE@XZ"
+        },
+        {
+          "address": "0x00564af0",
+          "name": "?Shutdown@AIPlanner@@QAEXXZ"
+        },
+        {
+          "address": "0x00564cb0",
+          "name": "?CompactPackages@AIPlanner@@QAEXXZ"
+        },
+        {
+          "address": "0x00564d10",
+          "name": "?AddPackageAtEnd@AIPlanner@@QAEXPAVAIPackage@@@Z"
+        },
+        {
+          "address": "0x00564e70",
+          "name": "?RemoveMobileActor@AIPlanner@@QAEXPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x00564ef0",
+          "name": "?ResetMovement@AIPlanner@@QAEXXZ"
+        },
+        {
+          "address": "0x00564f20",
+          "name": "?ProcessMovement@AIPlanner@@QAEXM@Z"
+        },
+        {
+          "address": "0x00564f40",
+          "name": "?ProcessCollisions@AIPlanner@@QAEXM@Z"
+        },
+        {
+          "address": "0x00564f60",
+          "name": "?Simulate@AIPlanner@@QAEXXZ"
+        },
+        {
+          "address": "0x00564f70",
+          "name": "?StopMovement@AIPlanner@@QAEXXZ"
+        },
+        {
+          "address": "0x00564f90",
+          "name": "?FUN_00564f90@AIPlanner@@QAEXXZ"
+        },
+        {
+          "address": "0x00565320",
+          "name": "?StopImpulse@AIPlanner@@QAEXXZ"
+        },
+        {
+          "address": "0x00565340",
+          "name": "?ResetCollisionGroup@AIPlanner@@QAEXXZ"
+        },
+        {
+          "address": "0x00565380",
+          "name": "?ClearCollidingReference@AIPlanner@@QAEXXZ"
+        }
+      ]
     }
   ]
 }
