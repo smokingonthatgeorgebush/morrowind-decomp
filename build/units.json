@@ -115977,8 +115977,16 @@
           "name": "??1AIPackage@@UAE@XZ"
         },
         {
+          "address": "0x00533270",
+          "name": "??0AIPackageWander@@QAE@XZ"
+        },
+        {
           "address": "0x00533340",
           "name": "??1AIPackageWander@@UAE@XZ"
+        },
+        {
+          "address": "0x005341e0",
+          "name": "??0AIPackageTravel@@QAE@MMM@Z"
         },
         {
           "address": "0x005342c0",
@@ -115991,6 +115999,10 @@
         {
           "address": "0x00534ad0",
           "name": "??1AIPackageEscort@@UAE@XZ"
+        },
+        {
+          "address": "0x00535420",
+          "name": "??0AIPackageFollow@@QAE@XZ"
         },
         {
           "address": "0x00535540",
@@ -116029,6 +116041,54 @@
         {
           "address": "0x005363f0",
           "name": "?Finalize@AIPackageActivate@@UAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ai_package_setters.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00532f70",
+          "name": "?SetStartPosition@AIPackage@@QAEXPAVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x00533bb0",
+          "name": "?SetIdleChance@AIPackageWander@@QAEXEC@Z"
+        },
+        {
+          "address": "0x00534d40",
+          "name": "?SetTargetFromObject@AIPackageEscort@@QAEXPAVPhysicalObject@@@Z"
+        },
+        {
+          "address": "0x00535790",
+          "name": "?SetStayPoint@AIPackageFollow@@QAEXPBVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x005357e0",
+          "name": "?SetDestinationCell@AIPackageFollow@@QAEXPAVCell@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ai_package_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00532ff0",
+          "name": "?IsDurationOver@AIPackage@@QAE_NXZ"
+        },
+        {
+          "address": "0x005340f0",
+          "name": "?Update@AIPackageWander@@UAEXXZ"
+        },
+        {
+          "address": "0x00535330",
+          "name": "?Update@AIPackageEscort@@UAEXXZ"
+        },
+        {
+          "address": "0x00536480",
+          "name": "?Update@AIPackageActivate@@UAEXXZ"
         }
       ]
     }
