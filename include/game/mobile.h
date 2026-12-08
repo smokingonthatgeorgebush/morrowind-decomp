@@ -420,6 +420,8 @@ class MobileCreature : public MobileActor {
 public:
     // Between fMin- and fMaxWalkSpeedCreature by Speed; 0 when overburdened.
     virtual float CalculateWalkSpeed();                        // 0x0055aaf0
+
+    Actor* m_pCreatureInstance;            // +0x3B0: a creature instance
 };
 
 class MobileNPC : public MobileActor {
@@ -447,6 +449,10 @@ public:
 class MobilePlayer : public MobileNPC {
 public:
     virtual bool Is3rdPerson();                                // 0xAC (override): 0x00567940
+    void SetTelekinesis(int iDistance);                        // 0x0056b810
+    int GetTelekinesis();                                      // 0x0056b820
+    void SetMarkLocation();                                    // 0x0056b710: working name
+    void RecallToMarkLocation();                               // 0x0056b770: working name
     void SetVanityState(int iState);                           // 0x00567960
     int GetVanityState();                                      // 0x00567990
     int GetBounty();                                           // 0x005688b0

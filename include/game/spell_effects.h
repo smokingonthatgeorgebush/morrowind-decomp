@@ -17,6 +17,8 @@ struct MagicEffectInstance {
 
 // Setting an instance to this state ends it. Working name.
 const int MAGIC_EFFECT_STATE_RETIRED = 7;
+// A one-shot effect that has done its work. Working name.
+const int MAGIC_EFFECT_STATE_ENDING = 6;
 
 // The resistance that opposes an effect is an EffectAttribute (game/mobile.h);
 // this value means nothing opposes it. Working name.
@@ -32,6 +34,17 @@ bool SpellEffectEvent(MagicSourceInstance* pSource, float fDeltaTime, MagicEffec
 // lasts. 0x00466270.
 void TriggerSpellBoundArmorEvent(MagicSourceInstance* pSource, float fDeltaTime, MagicEffectInstance* pInstance,
                                  int iEffectIndex, const char* pcItemID, const char* pcPairedItemID);
+
+// Marks what the detect effect of this strength finds. 0x004652c0: working
+// name.
+void TriggerDetectEvent(MagicSourceInstance* pSource, MagicEffectInstance* pInstance, int iMagnitude, int iObjectType,
+                        int iEffectIndex);
+// Command Creature and Command Humanoid. 0x004651c0: working name.
+void TriggerCommandEvent(MagicSourceInstance* pSource, float fDeltaTime, MagicEffectInstance* pInstance, int iEffectIndex,
+                         bool bHumanoid);
+
+// Set while Recall is being applied, so that it cannot start again from inside.
+extern bool g_bRecallRunning;             // 0x007c8320: working name
 
 // The cure effects gather their magnitude here. Working names.
 extern int g_iCureCommonDiseaseValue;     // 0x007c8304

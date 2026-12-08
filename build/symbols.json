@@ -2205,6 +2205,15 @@
     "?g_iRemoveCurseValue@@3HA": "0x007c8310",
     "?g_iCureCorprusValue@@3HA": "0x007c8314",
     "?g_iCureParalyzationValue@@3HA": "0x007c8318",
-    "?g_iCurePoisonValue@@3HA": "0x007c831c"
+    "?g_iCurePoisonValue@@3HA": "0x007c831c",
+    "??_R0PAVStatistic@@@8": "0x00788790",
+    "?UI_UpdatePlayerAttribute@@YAXMH@Z": "0x00626410",
+    "?SetTelekinesis@MobilePlayer@@QAEXH@Z": "0x0056b810",
+    "?GetTelekinesis@MobilePlayer@@QAEHXZ": "0x0056b820",
+    "?SetMarkLocation@MobilePlayer@@QAEXXZ": "0x0056b710",
+    "?RecallToMarkLocation@MobilePlayer@@QAEXXZ": "0x0056b770",
+    "?TriggerDetectEvent@@YAXPAVMagicSourceInstance@@PAUMagicEffectInstance@@HHH@Z": "0x004652c0",
+    "?TriggerCommandEvent@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H_N@Z": "0x004651c0",
+    "?g_bRecallRunning@@3_NA": "0x007c8320"
   }
 }

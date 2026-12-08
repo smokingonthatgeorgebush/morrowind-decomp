@@ -62,6 +62,7 @@ enum GameSettingID {
     GMST_fMiscSkillBonus = 0x48C,
     GMST_fWereWolfSilverWeaponDamageMult = 0x4D6,
     GMST_sMagicTargetResistsWeapons = 0x5AC,
+    GMST_sTeleportDisabled = 0x241,
     GMST_sMagicBoundCuirassID = 0x5CD,
     GMST_sMagicBoundHelmID = 0x5CE,
     GMST_sMagicBoundBootsID = 0x5CF,

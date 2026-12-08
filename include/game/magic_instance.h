@@ -25,6 +25,8 @@ public:
     MobileProjectile* m_pMagicProjectile;   // +0x9C
     MagicSourceCombo m_kSourceCombo;        // +0xA0
     unsigned int m_uiSerialNumber;          // +0xA8
+    char m_padAC[0xB8 - 0xAC];
+    Reference* m_pCaster;                   // +0xB8
 };
 MW_ASSERT_OFFSET(MagicSourceInstance, m_kSourceCombo, 0xA0);
 MW_ASSERT_OFFSET(MagicSourceInstance, m_uiSerialNumber, 0xA8);
