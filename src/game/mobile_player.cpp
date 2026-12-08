@@ -19,7 +19,7 @@ bool MobilePlayer::Is3rdPerson() {
 void MobilePlayer::SetVanityState(int iState) {
     if (m_pPlayerAnimationController) {
         if (!iState) m_iInactivityTime = iState;
-        m_pPlayerAnimationController->FUN_00542530(iState);
+        m_pPlayerAnimationController->SetVanityCameraState(iState);
     }
 }
 
@@ -28,15 +28,15 @@ int MobilePlayer::GetVanityState() {
     return m_pPlayerAnimationController->m_iVanityCameraEnabled;
 }
 
-int MobilePlayer::GetBounty() { return m_pBounty->FUN_00532df0("bounty"); }
+int MobilePlayer::GetBounty() { return m_pBounty->GetValueByName("bounty"); }
 
 void MobilePlayer::SetBounty(int iValue) {
-    m_pBounty->FUN_0055bd90(iValue);
+    m_pBounty->SetBountyValue(iValue);
     UI_UpdateStatsPane();
 }
 
 void MobilePlayer::ModBounty(int iDelta) {
-    m_pBounty->FUN_0055bbd0(iDelta);
+    m_pBounty->ModBountyValue(iDelta);
     UI_UpdateStatsPane();
 }
 
@@ -88,5 +88,5 @@ void MobilePlayer::WakeUp() {
     m_bSleeping = false;
     m_bWaiting = false;
     m_cUnknown5BA = 0;
-    g_pDataHandler->m_pWaterController->FUN_0051e150();
+    g_pDataHandler->m_pWaterController->OnPlayerWakeUp();
 }

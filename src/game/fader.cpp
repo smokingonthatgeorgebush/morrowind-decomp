@@ -3,7 +3,7 @@
 #include <game/world_controller.h>
 
 Fader::Fader(int iUnknown1, int iUnknown2) {
-    FUN_00409ae0(iUnknown1, iUnknown2);
+    SetUpSceneGraph(iUnknown1, iUnknown2);
 }
 
 Fader::~Fader() {

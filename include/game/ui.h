@@ -331,7 +331,7 @@ NiPoint3& UI_GetPaletteColour(NiPoint3& kOut, UI_ID idProperty);   // 0x0057f610
 
 class MenuController {
 public:
-    void FUN_00596790();                    // closes the loading screen's menu mode
+    void LeaveLoadingMenuMode();                    // closes the loading screen's menu mode
     void SetInventoryMenuEnabled(bool bEnabled);   // 0x005968d0
     // Whether the HUD is to be shown. Working name.
     bool IsHudVisible();                    // 0x00596840

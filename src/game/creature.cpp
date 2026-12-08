@@ -234,7 +234,7 @@ CreatureInstance::CreatureInstance(Creature* pCreature, Reference* pReference) {
     m_iUnknown70 = 0;
     m_iUnknown78 = 0;
     m_iUnknown80 = 0;
-    FUN_00494c70(m_pCreature, 0);
+    CopyFromBaseActor(m_pCreature, 0);
     m_pReferenceToThis = pReference;
     if (pReference) {
         m_kInventory.ResolveLeveledLists((MobileActor*)pReference->GetAttachedMobileObject());

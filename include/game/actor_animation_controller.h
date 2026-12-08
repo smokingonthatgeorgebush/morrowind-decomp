@@ -66,7 +66,7 @@ MW_ASSERT_SIZE(ActorAnimationController, 0xD4);
 
 class PlayerAnimationController : public ActorAnimationController {
 public:
-    void FUN_00542530(int iState);               // sets the vanity camera state
+    void SetVanityCameraState(int iState);               // sets the vanity camera state
     // Overrides of the controller's virtuals. Working names.
     void ProcessPlayerActions(float fDeltaTime); // 0x005439c0
     void UpdatePlayerSounds();                   // 0x00542e20

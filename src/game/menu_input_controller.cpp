@@ -4,7 +4,7 @@
 #include <game/world_controller.h>
 
 void MenuInputController::FlushBufferedTextEvents() {
-    g_pWorldController->m_pInputController->FUN_00406920();
+    g_pWorldController->m_pInputController->FlushKeyboardInput();
     m_iRepeatKeyCode = 0;
 }
 

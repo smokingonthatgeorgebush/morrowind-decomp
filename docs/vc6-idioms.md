@@ -432,3 +432,45 @@ if (pList) {
 `int iType = pAttachment->m_iType;` before a search can be what makes the
 inlined copies of a method match, even when the out-of-line copy is
 unaffected (Reference::RemoveAttachment).
+
+## A two-value test through an inline bool helper
+
+When the first branch's body should stay next to the test instead of being
+merged with a later identical return, wrap the test:
+
+```cpp
+static inline bool IsDyingState(unsigned char ucState) {
+    return ucState == 19 || ucState == 18;
+}
+```
+
+A `switch` on the two values gives a range test (`jb`/`ja`) instead
+(MobilePlayer::GetActiveAnimationData, 0x00568740).
+
+## Setting or clearing bits from a bool
+
+`flags = b ? flags | mask : flags & ~mask;` loads the field into the register
+it stores from in both arms. `if (b) flags |= mask; else flags &= ~mask;` is
+two bytes longer.
+
+## A float built up in one variable
+
+If two stack slots are swapped between a base value and a factor, load the
+base into the result variable and add to it:
+
+```cpp
+float fCost = GetSetting(BASE);
+float fLoad = GetLoad();
+fCost += GetSetting(MULT) * fLoad;
+```
+
+## A search whose found path is out of line
+
+`goto found;` from the inner loop, with the not-found statements falling out
+of it, puts the move after the loop's exit and leaves no second test of the
+index (AIPlanner::CompactPackages, 0x00564cb0).
+
+## Delaying a store past a neighbouring one
+
+`unsigned int uiFlags = p->m_uiFlags & ~mask;`, then the other field's store,
+then `p->m_uiFlags = uiFlags;` reproduces a read-modify-write split around it.

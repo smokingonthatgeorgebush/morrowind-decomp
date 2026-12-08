@@ -7,7 +7,7 @@ extern bool DAT_007d4294;   // the loading menu is up
 
 void UI_DestroyLoadingMenu() {
     DAT_007d4294 = false;
-    g_pWorldController->m_pMenuController->FUN_00596790();
+    g_pWorldController->m_pMenuController->LeaveLoadingMenuMode();
     Element* pMenu = UI_FindMenu(g_idMenuLoading);
     if (pMenu) delete pMenu;
 }

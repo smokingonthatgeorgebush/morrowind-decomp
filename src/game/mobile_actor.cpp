@@ -133,7 +133,7 @@ void MobileActor::ApplyJumpFatigueCost() {
     float fJumpBase = g_pWorldController->GetFloatGameSetting(GMST_fFatigueJumpBase);
     float fEncumbrance = m_kEncumbrance.GetNormalized();
     float fCost = fJumpBase + g_pWorldController->GetFloatGameSetting(GMST_fFatigueJumpMult) * fEncumbrance;
-    FUN_00527680(-fCost, 1);
+    ModFatigue(-fCost, 1);
 }
 
 void MobileActor::UnreadyWeapon() {
@@ -153,6 +153,7 @@ bool MobileActor::IsWeaponAnimNotCreatureAttack() { return DAT_0078b0a8[GetReadi
 
 // NOT MATCHING YET (0x00529540): the first, inlined GetCell is only tested,
 // without keeping the cell in a register as ours does.
+// Retried with an inline bool helper around the first test (144 bytes).
 bool MobileActor::GetBasePositionIsUnderwater() {
     if (GetCell()) {
         Cell* pCell = GetCell();

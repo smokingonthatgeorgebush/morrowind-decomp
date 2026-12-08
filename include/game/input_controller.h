@@ -47,7 +47,7 @@ public:
     int KeybindTest(int iAction, int iTransition);      // 0x00406f40
     int TestBinding(InputCode kCode, int iTransition);   // 0x00406dc0
     int TestKey(int iScanCode, int iTransition);        // 0x00406c30
-    void FUN_00406920();                         // flushes buffered keyboard input
+    void FlushKeyboardInput();                         // flushes buffered keyboard input
     int ReadButtonPressed(DWORD* pdwButton);     // 0x00406950: 1 pressed, 2 released, 0 nothing
 
     int m_iUnknown00;                            // +0x00
