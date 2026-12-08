@@ -6,6 +6,7 @@
 #include <game/magic_effect.h>
 #include <game/mobile.h>
 #include <game/spell_effects.h>
+#include <game/static.h>
 #include <game/statistic.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
@@ -404,3 +405,128 @@ SPELL_EFFECT(SpellEffectRecall) {
     }
     g_bRecallRunning = false;
 }
+
+// Written as "not negligible", in place: the other forms tried give different
+// branches.
+#define IS_SIGNIFICANT(fValue) (!((fValue) > 0.0f ? (fValue) < 0.001f : -(fValue) < 0.001f))
+
+#define IS_ABILITY (pSource->m_kSourceCombo.m_pSpell->m_cCastType == 1)
+
+// Burden adds to the encumbrance and Feather takes from it.
+#define ENCUMBRANCE_EFFECT(name, bIncreases, eResist) \
+    SPELL_EFFECT(name) { \
+        float fMagnitude = 0.0f; \
+        CHANGE_VALUE(bIncreases, &fMagnitude, typeid(float), eResist); \
+        if (IS_SIGNIFICANT(fMagnitude)) { \
+            Statistic* pEncumbrance = &Target(pInstance)->m_kEncumbrance; \
+            if (pEncumbrance) { \
+                bool bAbility = IS_ABILITY; \
+                ModStatisticByEffect(pEncumbrance, fMagnitude, bAbility, false, !APPLIED_ONCE); \
+                if (pInstance->m_pTarget->GetAttachedMobileObject()) \
+                    ((MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject())->CalcDerivedStats(pEncumbrance); \
+            } \
+            if (IS_PLAYER(pInstance->m_pTarget)) UI_UpdateEncumbrance(); \
+        } \
+    }
+
+ENCUMBRANCE_EFFECT(SpellEffectBurden, true, EFFECT_ATTRIBUTE_RESIST_MAGICKA)
+ENCUMBRANCE_EFFECT(SpellEffectFeather, false, NO_RESIST_ATTRIBUTE)
+
+// A tenth of the magnitude goes to the magicka multiplier.
+SPELL_EFFECT(SpellEffectFortifyMagickaMultiplier) {
+    float fMagnitude = 0.0f;
+    CHANGE_VALUE(true, &fMagnitude, typeid(float), NO_RESIST_ATTRIBUTE);
+    if (IS_SIGNIFICANT(fMagnitude)) {
+        Statistic* pMultiplier = &Target(pInstance)->m_kMagickaMultiplier;
+        ModStatisticByEffect(pMultiplier, fMagnitude * 0.1f, IS_ABILITY, false, false);
+        ((MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject())->CalcDerivedStats(pMultiplier);
+    }
+}
+
+SPELL_EFFECT(SpellEffectWaterWalking) {
+    SpellEffectEvent(pSource, fDeltaTime, pInstance, iEffectIndex, true, APPLIED_ONCE,
+                     &Target(pInstance)->m_aiEffectAttributes[EFFECT_ATTRIBUTE_WATER_WALKING], typeid(int),
+                     NO_RESIST_ATTRIBUTE, &CheckWaterWalking);
+    if (pInstance->m_iState >= MAGIC_EFFECT_STATE_ENDING)
+        pInstance->m_pTarget->GetAttachedMobileObject()->SetActorFlag8(true);
+}
+
+// Only the player can see in the dark; the magnitude is a percentage.
+SPELL_EFFECT(SpellEffectNightEye) {
+    int iMagnitude = 0;
+    MobileActor* pMobile = Target(pInstance);
+    GATHER_VALUE(iMagnitude);
+    if (iMagnitude > 0 && pMobile != g_pWorldController->GetMobilePlayer()) {
+        pInstance->m_iState = MAGIC_EFFECT_STATE_RETIRED;
+        return;
+    }
+    if (iMagnitude) {
+        float fNightEye = iMagnitude * 0.01f;
+        if (fNightEye > 1.0f)
+            fNightEye = 1.0f;
+        else if (fNightEye < -1.0f)
+            fNightEye = -1.0f;
+        fNightEye += ((MobilePlayer*)pMobile)->GetNightEye();
+        if (pMobile == g_pWorldController->GetMobilePlayer()) ((MobilePlayer*)pMobile)->SetNightEye(fNightEye);
+    }
+}
+
+SPELL_EFFECT(SpellEffectRestoreSkill) {
+    CHOSEN_OR_RETIRE(iSkill, m_cSkillID)
+    SkillStatistic* pSkill = Target(pInstance)->GetSkillStatistic(iSkill);
+    if (CHANGE_VALUE(true, pSkill, typeid(Statistic), NO_RESIST_ATTRIBUTE)) {
+        if (pInstance->m_pTarget->GetAttachedMobileObject())
+            ((MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject())->CalcDerivedStats(pSkill);
+        if (IS_PLAYER(pInstance->m_pTarget)) UI_FlagSkillUpdated(1);
+    }
+}
+
+// NOT MATCHING YET (0x004627f0): the instance and the player swap esi and edi in
+// the first player test (5 bytes). Tried locals, a reference to the caster and
+// both operand orders.
+SPELL_EFFECT(SpellEffectAbsorbAttribute) {
+    int iAttribute = pSource->m_kSourceCombo.GetSourceEffects()[iEffectIndex].m_cAttributeID;
+    ABSORB_PAIR(m_akAttributes[iAttribute])
+    bool bChanged = CHANGE_VALUE(false, apStats, typeid(Statistic*), EFFECT_ATTRIBUTE_RESIST_MAGICKA);
+    if (IS_PLAYER(pInstance->m_pTarget) && bChanged) UI_UpdatePlayerAttribute(apStats[0]->GetCurrent(), iAttribute);
+    MobileObject* pCasterMobile = pSource->m_pCaster->GetAttachedMobileObject();
+    if (pCasterMobile == g_pWorldController->GetMobilePlayer() && bChanged) UI_UpdatePlayerAttribute(apStats[1]->GetCurrent(), iAttribute);
+}
+
+// NOT MATCHING YET (0x00462cc0): the same register choice as Absorb Attribute,
+// one byte longer.
+SPELL_EFFECT(SpellEffectAbsorbSkill) {
+    int iSkill = pSource->m_kSourceCombo.GetSourceEffects()[iEffectIndex].m_cSkillID;
+    Statistic* apStats[2];
+    apStats[0] = Target(pInstance)->GetSkillStatistic(iSkill);
+    if (pSource->m_pCaster && pSource->m_pCaster->GetAttachedMobileObject()
+        && pSource->m_pCaster->GetAttachedMobileObject()->IsActor())
+        apStats[1] = ((MobileActor*)pSource->m_pCaster->GetAttachedMobileObject())->GetSkillStatistic(iSkill);
+    else
+        apStats[1] = 0;
+    bool bChanged = CHANGE_VALUE(false, apStats, typeid(Statistic*), EFFECT_ATTRIBUTE_RESIST_MAGICKA);
+    if (IS_PLAYER(pInstance->m_pTarget) && bChanged) UI_FlagSkillUpdated(1);
+    MobileObject* pCasterMobile = pSource->m_pCaster->GetAttachedMobileObject();
+    if (pCasterMobile == g_pWorldController->GetMobilePlayer() && bChanged) UI_FlagSkillUpdated(1);
+}
+
+#define INTERVENTION_EFFECT(name, bRunning, pMarker) \
+    SPELL_EFFECT(name) { \
+        if (bRunning) return; \
+        bRunning = true; \
+        int iMagnitude = 0; \
+        CHANGE_VALUE(false, &iMagnitude, typeid(int), NO_RESIST_ATTRIBUTE); \
+        if (iMagnitude < 0) { \
+            if (IS_PLAYER(pInstance->m_pTarget)) { \
+                if (!g_pWorldController->m_bFlagTeleportingDisabled) \
+                    TeleportToNearestMarker(pSource, pMarker, iEffectIndex); \
+                else \
+                    SHOW_TELEPORT_DISABLED(); \
+            } \
+            pInstance->m_iState = MAGIC_EFFECT_STATE_ENDING; \
+        } \
+        bRunning = false; \
+    }
+
+INTERVENTION_EFFECT(SpellEffectDivineIntervention, g_bDivineInterventionRunning, g_pDivineMarker)
+INTERVENTION_EFFECT(SpellEffectAlmsiviIntervention, g_bAlmsiviInterventionRunning, g_pTempleMarker)

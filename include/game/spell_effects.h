@@ -8,6 +8,9 @@
 #include <game/magic_instance.h>
 #include <game/reference.h>
 
+class Statistic;
+class Static;
+
 // One effect applied to one target. Only the fields used here are declared.
 struct MagicEffectInstance {
     Reference* m_pTarget;     // +0x00
@@ -45,6 +48,18 @@ void TriggerCommandEvent(MagicSourceInstance* pSource, float fDeltaTime, MagicEf
 
 // Set while Recall is being applied, so that it cannot start again from inside.
 extern bool g_bRecallRunning;             // 0x007c8320: working name
+
+// Adds fDelta to a statistic, to its base too for an ability. 0x00519850:
+// working name.
+void ModStatisticByEffect(Statistic* pStat, float fDelta, bool bModBase, bool bUnknown, bool bClamp);
+// Moves the caster's target to the nearest reference of the marker.
+// 0x00463740: working name.
+void TeleportToNearestMarker(MagicSourceInstance* pSource, Static* pMarker, int iEffectIndex);
+// The resistance check of Water Walking. 0x00466a10: working name.
+void CheckWaterWalking();
+
+extern bool g_bDivineInterventionRunning;    // 0x007c8321: working name
+extern bool g_bAlmsiviInterventionRunning;   // 0x007c8322: working name
 
 // The cure effects gather their magnitude here. Working names.
 extern int g_iCureCommonDiseaseValue;     // 0x007c8304

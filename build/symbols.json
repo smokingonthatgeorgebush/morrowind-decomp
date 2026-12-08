@@ -2214,6 +2214,14 @@
     "?RecallToMarkLocation@MobilePlayer@@QAEXXZ": "0x0056b770",
     "?TriggerDetectEvent@@YAXPAVMagicSourceInstance@@PAUMagicEffectInstance@@HHH@Z": "0x004652c0",
     "?TriggerCommandEvent@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H_N@Z": "0x004651c0",
-    "?g_bRecallRunning@@3_NA": "0x007c8320"
+    "?g_bRecallRunning@@3_NA": "0x007c8320",
+    "??_R0M@8": "0x00788700",
+    "?ModStatisticByEffect@@YAXPAVStatistic@@M_N11@Z": "0x00519850",
+    "?TeleportToNearestMarker@@YAXPAVMagicSourceInstance@@PAVStatic@@H@Z": "0x00463740",
+    "?CheckWaterWalking@@YAXXZ": "0x00466a10",
+    "?g_bDivineInterventionRunning@@3_NA": "0x007c8321",
+    "?g_bAlmsiviInterventionRunning@@3_NA": "0x007c8322",
+    "?SetNightEye@MobilePlayer@@QAEXM@Z": "0x0056b830",
+    "?GetNightEye@MobilePlayer@@QAEMXZ": "0x0056b8a0"
   }
 }

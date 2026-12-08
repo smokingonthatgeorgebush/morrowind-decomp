@@ -451,6 +451,8 @@ public:
     virtual bool Is3rdPerson();                                // 0xAC (override): 0x00567940
     void SetTelekinesis(int iDistance);                        // 0x0056b810
     int GetTelekinesis();                                      // 0x0056b820
+    void SetNightEye(float fNightEye);                         // 0x0056b830: working name
+    float GetNightEye();                                       // 0x0056b8a0: working name
     void SetMarkLocation();                                    // 0x0056b710: working name
     void RecallToMarkLocation();                               // 0x0056b770: working name
     void SetVanityState(int iState);                           // 0x00567960
