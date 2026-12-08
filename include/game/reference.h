@@ -183,6 +183,7 @@ public:
     // A modified reference also marks its cell modified.
     virtual void SetObjectModified(bool bModified); // 0x14 (override): 0x004e5a40
     void UpdateShield();                            // 0x004e9390: working name
+    void Activate(Reference* pActivator, int iDefault);   // 0x004e9610: working name
     Cell* GetCell();                                // 0x004eb670: working name
     void SetLeveledBaseReference(Reference* pReference, bool bUnknown);   // 0x004e7f30: working name
     // Rebuilds the equipped item's scene graph. Working name.

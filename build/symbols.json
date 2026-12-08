@@ -2415,6 +2415,9 @@
     "?IsInWaterDeeperThan@MobileActor@@QAE_NM@Z": "0x005293b0",
     "?SetOwningActor@AIPackage@@QAEXPAVMobileActor@@@Z": "0x004f5380",
     "?SpawnBloodSplash@SplashController@@QAEXPAVMobileActor@@0@Z": "0x0054b8b0",
-    "?erase@?$list@PAXV?$allocator@PAX@std@@@std@@QAE?AViterator@12@V312@@Z": "0x005365c0"
+    "?erase@?$list@VNiPoint3@@V?$allocator@VNiPoint3@@@std@@@std@@QAE?AViterator@12@V312@@Z": "0x005365c0",
+    "?Activate@Reference@@QAEXPAV1@H@Z": "0x004e9610",
+    "?ChooseDestination@AIPackageWander@@QAEXXZ": "0x00533f10",
+    "?ChooseDestination@AIPackageEscort@@QAEXXZ": "0x00535250"
   }
 }

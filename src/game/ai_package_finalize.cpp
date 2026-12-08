@@ -33,7 +33,7 @@ void AIPackageTravel::Finalize() {
         m_pPath = 0;
     }
     if (m_pOwningActor) {
-        SetReturnPoint(this, m_kReturnPoint);
+        SetReturnPoint(this, m_kStayPoint);
         ReleaseActor(this);
     }
     m_bDone = true;
@@ -48,7 +48,7 @@ void AIPackageEscort::Finalize() {
         m_pPath = 0;
     }
     if (m_pOwningActor) {
-        SetReturnPoint(this, m_kReturnPoint);
+        SetReturnPoint(this, m_kStayPoint);
         ReleaseActor(this);
     }
     m_bDone = true;
@@ -59,10 +59,10 @@ void AIPackageFollow::Finalize() {
     if (m_bFinalized) return;
     m_bFinalized = true;
     if (m_pOwningActor) {
-        SetReturnPoint(this, m_kReturnPoint);
+        SetReturnPoint(this, m_kStayPoint);
         ReleaseActor(this);
     }
-    m_kListUnknown4C.clear();
+    m_kPoints.clear();
     m_bDone = true;
     m_fStartGameHour = 0.0f;
 }

@@ -528,3 +528,14 @@ store, include `<new>` so it is declared `throw()`.
 
 An inline helper that takes the owning object, not the member pointer, makes
 VC6 reload the member after each call (the AIPackage `Finalize` overrides).
+
+## A double product compared against a float in memory
+
+`fcomp DWORD PTR [local]` after `fmul QWORD PTR` comes from casting the product
+back to float. Without the cast VC6 keeps the float local on the FPU stack and
+compares with `fcompp`.
+
+```cpp
+float fHour = pHour->GetFloatValue();
+if ((float)(m_iHourOfDay * 0.01) == fHour) m_bDone = true;
+```
