@@ -31,6 +31,8 @@ static inline bool ReadScriptData(Script* pScript, TES3File* pFile, bool& bFound
 // the original keeps a second, always-true flag in al and tests the found flag
 // twice. Tried: break, a bool set in the body, an inline always-true function,
 // and an inline reader for each subrecord.
+// A bool tested in the loop condition (per loop or shared, with if or switch)
+// gives 291 or 337 bytes.
 bool Script::ReloadMachineCode() {
     if (!m_pucMachineCode) return true;
     TES3File* pFile = GetSourceMod();

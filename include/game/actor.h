@@ -141,7 +141,6 @@ public:
     void AddItemCount(MobileActor* pMobile, BaseObject* pObject, int iCount, int iUnknown);   // 0x00497cd0
     // Deletes one instance's data from its stack.
     void DeleteItemData(BaseObject* pObject, ItemData* pItemData);   // 0x004997f0
-    void FUN_0049a190(MobileActor* pMobile);         // 0x0049a190
     void FUN_0049a2b0();                             // 0x0049a2b0: working name
     void FUN_0049a4c0(Reference* pReference);        // 0x0049a4c0
 

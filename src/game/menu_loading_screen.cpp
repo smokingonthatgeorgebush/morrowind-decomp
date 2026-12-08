@@ -6,6 +6,9 @@
 
 // NOT MATCHING YET (0x005ded20): the original also stores the fill amount to a
 // stack slot before passing it (362 bytes against 369).
+// Retried with the inline-getter idiom: an inline setter helper, the int
+// overload through getters, a helper returning the PropertyValue and an extra
+// local all give the same 362 bytes.
 void UI_ShowLoadingMenu(const char* pcText, int iProgress) {
     g_bLoadingMenuShown = true;
     if (g_pGame->m_pLoadScreenManager->IsBusy()) return;

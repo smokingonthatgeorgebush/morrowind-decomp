@@ -50,7 +50,7 @@ struct LightAttachmentData {
 float GetLightRadius(NiLight* pLight);              // 0x004d1b80
 void AttachLightToNodes(NiLight* pLight, NiNode* pNode, int iRadius, int i1, int i2, int i3);   // 0x004d2f40
 // Removes a dynamic light from the nodes it affects.
-void FUN_004d3360(NiLight* pLight);
+void DetachAffectedNodes(NiLight* pLight);
 
 // A variables attachment, as Reference::SetAttachedItemData creates it.
 struct VariablesAttachment : public Attachment {

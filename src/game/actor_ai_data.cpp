@@ -78,7 +78,7 @@ void NPCInstance::ResolveInternalIDs(NonDynamicData* pData) {
     if (m_pAIData) {
         StandaloneNode kNode(0);
         kNode.m_pData = m_pAIData;
-        FUN_00491d90(m_pAIData, &kNode);
+        ResolvePackage(m_pAIData, &kNode);
         if (!kNode.m_pData) {
             ReportWarning("Error initializing AI Pack on clone '%s'.", GetObjectID());
             m_pAIData = 0;
@@ -90,7 +90,7 @@ void CreatureInstance::ResolveInternalIDs(NonDynamicData* pData) {
     if (m_pAIData) {
         StandaloneNode kNode(0);
         kNode.m_pData = m_pAIData;
-        FUN_00491d90(m_pAIData, &kNode);
+        ResolvePackage(m_pAIData, &kNode);
         if (!kNode.m_pData) {
             ReportWarning("Error initializing AI Pack on clone '%s'.", GetObjectID());
             m_pAIData = 0;

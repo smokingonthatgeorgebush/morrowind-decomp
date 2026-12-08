@@ -50,7 +50,7 @@ void Container::Copy(BaseObject* pFrom, int iUnused) {
         Container* p = (Container*)pFrom;
         PhysicalObject::SetID(pFrom->GetObjectID());
         SetName(pFrom->GetName());
-        FUN_004f02c0();
+        ReleaseModelAnimation();
         SetModelPath(pFrom->GetModelPath());
         CopyScriptSlot(m_pcScript, this, pFrom);
         m_kInventory.CopyFrom(&p->m_kInventory);
@@ -157,7 +157,7 @@ ContainerInstance::ContainerInstance() {
 bool ContainerInstance::SaveRecordSpecific(TES3File* pFile) {
     if (!m_kInventory.m_kItemStacks.m_uiCount) {
         if (m_pReferenceToThis) {
-            ((Reference*)m_pReferenceToThis)->FUN_004eecc0(true);
+            ((Reference*)m_pReferenceToThis)->SetEmptyInventory(true);
             Reference* pReference = (Reference*)m_pReferenceToThis;
             pReference->m_pBaseObject = (PhysicalObject*)GetBaseActor();
             m_pReferenceToThis = 0;

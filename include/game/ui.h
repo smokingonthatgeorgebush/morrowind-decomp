@@ -85,12 +85,11 @@ public:
     void FUN_0057dca0();
     void FUN_005837e0(Element* pElement);
     void FUN_00589680(UI_ID id);                    // makes this a menu with the given id
-    void FUN_0057f270(int iUnknown);
     void ReattachToParent(Element* pParent);
     void SetAutoWidth(bool bAuto);
     void SetAutoHeight(bool bAuto);
     Element* FUN_0057b390();                        // allocates a child
-    void FUN_0057b740(Element* pChild, int iUnknown);   // adds a child
+    void AttachChild(Element* pChild, int iUnknown);   // adds a child
     short RemoveChild(Element* pChild);             // 0x0057b4a0 (working name): 0x8002/0x8003 on failure
     void FUN_00583400();                            // takes itself out of its parent and adds itself back
     void FUN_00583300(Element* pParent, int iUnknown);  // moves to the top of the parent

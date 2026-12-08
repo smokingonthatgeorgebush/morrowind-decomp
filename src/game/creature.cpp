@@ -56,9 +56,9 @@ Creature::~Creature() {
     delete m_pSpellList;
     if (m_pAIConfig->m_pTravelDestinations) {
         if (GetSharedStrings()) {
-            FUN_00491420(m_pAIConfig->m_pTravelDestinations, false);
+            FreeTravelDestinations(m_pAIConfig->m_pTravelDestinations, false);
         } else {
-            FUN_00491420(m_pAIConfig->m_pTravelDestinations, true);
+            FreeTravelDestinations(m_pAIConfig->m_pTravelDestinations, true);
         }
         delete m_pAIConfig->m_pTravelDestinations;
         m_pAIConfig->m_pTravelDestinations = 0;
@@ -127,7 +127,7 @@ bool Creature::SaveRecordSpecific(TES3File* pFile) {
 
 void Creature::ResolveInternalIDs(NonDynamicData* pData) {
     m_pSpellList->ResolveIDs(pData, (int)this);
-    FUN_00491d40(m_pAIPackageList);
+    ResolvePackages(m_pAIPackageList);
     if (m_pAIConfig->m_pTravelDestinations) {
         for (IteratedList::Node* pNode = m_pAIConfig->m_pTravelDestinations->GetFirst(); pNode;
              pNode = m_pAIConfig->m_pTravelDestinations->GetNext()) {
@@ -191,7 +191,7 @@ void Creature::Copy(BaseObject* pFrom, int iUnused) {
             m_pScript = pFrom->GetScript();
             m_pSoundGen = p->GetSoundGenCreature();
         }
-        FUN_004f02c0();
+        ReleaseModelAnimation();
         SetModelPath(pFrom->GetModelPath());
         m_kData = p->m_kData;
         m_uiActorFlags = p->m_uiActorFlags;
@@ -237,9 +237,9 @@ CreatureInstance::CreatureInstance(Creature* pCreature, Reference* pReference) {
     FUN_00494c70(m_pCreature, 0);
     m_pReferenceToThis = pReference;
     if (pReference) {
-        m_kInventory.FUN_0049a190((MobileActor*)pReference->GetAttachedMobileObject());
+        m_kInventory.ResolveLeveledLists((MobileActor*)pReference->GetAttachedMobileObject());
     } else {
-        m_kInventory.FUN_0049a190(0);
+        m_kInventory.ResolveLeveledLists(0);
     }
     ReevaluateEquipment();
 }

@@ -87,7 +87,7 @@ void NPC::Copy(BaseObject* pFrom, int iUnused) {
     if (pFrom->m_kObjectType.Get() == '_CPN') {
         NPC* p = (NPC*)pFrom;
         if (_stricmp(GetObjectID(), pFrom->GetObjectID())) PhysicalObject::SetID(pFrom->GetObjectID());
-        FUN_004f02c0();
+        ReleaseModelAnimation();
         const char* pcModel = pFrom->GetModelPath();
         NonDynamicData* pData;
         if (_stricmp(pcModel, "man_size_test.nif")
@@ -146,7 +146,7 @@ void NPC::ResolveInternalIDs(NonDynamicData* pData) {
     ResolveLinkedObjects();
     // A player record with its own stats keeps them and its AI untouched.
     if (!((m_sHealth || m_sMagicka || m_sFatigue) && !_stricmp("Player", PhysicalObject::GetObjectID()))) {
-        FUN_00491d40((IteratedList*)m_pAIPackageList);
+        ResolvePackages((IteratedList*)m_pAIPackageList);
         if (((AIConfig*)GetAIConfig())->m_pTravelDestinations) {
             for (IteratedList::Node* pNode = ((AIConfig*)GetAIConfig())->m_pTravelDestinations->GetFirst();
                  GetAIConfig(), pNode;
@@ -334,9 +334,9 @@ NPCInstance::NPCInstance(NPC* pNPC, Reference* pReference) {
     SetReputationClamped(pNPC->m_ucInitialReputation);
     FUN_00494c70(m_pNPC, 0);
     if (pReference) {
-        m_kInventory.FUN_0049a190((MobileActor*)pReference->GetAttachedMobileObject());
+        m_kInventory.ResolveLeveledLists((MobileActor*)pReference->GetAttachedMobileObject());
     } else {
-        m_kInventory.FUN_0049a190(0);
+        m_kInventory.ResolveLeveledLists(0);
     }
     m_pReferenceToThis = pReference;
     ReevaluateEquipment();

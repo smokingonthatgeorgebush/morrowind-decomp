@@ -46,7 +46,7 @@ void Activator::Copy(BaseObject* pFrom, int iUnused) {
         PhysicalObject::SetID(pFrom->GetObjectID());
         CopyScriptSlot(m_pcScript, this, pFrom);
         SetSharedStrings(pFrom->GetSharedStrings());
-        FUN_004f02c0();
+        ReleaseModelAnimation();
         SetModelPath(pFrom->GetModelPath());
         SetName(pFrom->GetName());
     }

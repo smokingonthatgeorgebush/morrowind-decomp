@@ -349,7 +349,7 @@ void Reference::DetachDynamicLightFromAffectedNodes() {
     Attachment* p = GetAttachment(ATTACHMENT_LIGHT);
     if (p) {
         NiLight* pLight = ((LightAttachmentData*)p->m_pData)->m_pLight;
-        if (pLight) FUN_004d3360(pLight);
+        if (pLight) DetachAffectedNodes(pLight);
     }
 }
 
@@ -453,7 +453,7 @@ bool ResolveTravelDestination(TravelDestination* pDestination) {
                 (int)pDestination->m_pMarker->m_kPosition.x >> 13, (int)pDestination->m_pMarker->m_kPosition.y >> 13);
         }
         if (pDestination->m_pCell) {
-            pDestination->m_pCell->FUN_004dc030(pDestination->m_pMarker);
+            pDestination->m_pCell->InsertReference(pDestination->m_pMarker);
             return true;
         }
     }

@@ -29,8 +29,8 @@ GameSetting* DataHandler::GetGameSetting(int iID) {
 void DataHandler::SetActorCollisionBoxesDisplay(bool bShow, bool bWireframe) {
     m_bShowActorDrawBounds = bShow;
     g_pDataHandler->m_pNonDynamicData->m_spCollisionWireframeProperty->SetWireframe(bWireframe);
-    FUN_0048dd10(m_pWorldObjectRoot);
-    FUN_0048dd10(m_pWorldPickObjectRoot);
+    UpdateCollisionBoxes(m_pWorldObjectRoot);
+    UpdateCollisionBoxes(m_pWorldPickObjectRoot);
 }
 
 // Only exteriors have borders: the loaded cells of the 3x3 grid.

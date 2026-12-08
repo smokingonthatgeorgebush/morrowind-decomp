@@ -19,7 +19,7 @@ void Element::ReattachToParent(Element* pParent) {
     for (Element** pp = pParent->m_vChildren.begin(); pp != pParent->m_vChildren.end(); ) {
         if (*pp++ == this) return;
     }
-    pParent->FUN_0057b740(this, 0);
+    pParent->AttachChild(this, 0);
 }
 
 void Element::SetAutoWidth(bool bAuto) {
@@ -61,7 +61,7 @@ short Element::GetPropertyType(Property eProperty) {
 
 Element* Element::CreateChild() {
     Element* pChild = FUN_0057b390();
-    FUN_0057b740(pChild, 0);
+    AttachChild(pChild, 0);
     pChild->m_iUpdateReqTimestamp = clock();
     return pChild;
 }
@@ -70,7 +70,7 @@ Element* Element::CreateChild() {
 // parameter and recurses with the positive id.
 Element* Element::FindChild(UI_ID id) {
     if (!this || m_cTag == 'x') return 0;
-    if (m_cTag != 'X') FUN_00476e20("Menu Error: Bad memory pointer.");
+    if (m_cTag != 'X') ReportError("Menu Error: Bad memory pointer.");
     UI_ID idPositive = id;
     if (id < 0) idPositive = -idPositive;
     else id = -id;
@@ -202,6 +202,6 @@ void Element::FUN_00583400() {
     Element* pParent = m_pParent;
     if (pParent) {
         pParent->RemoveChild(this);
-        pParent->FUN_0057b740(this, 0);
+        pParent->AttachChild(this, 0);
     }
 }

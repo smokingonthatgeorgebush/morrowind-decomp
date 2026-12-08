@@ -37,6 +37,9 @@ bool BaseObject::IsActorInstance() {
 // NOT MATCHING YET (0x004f10d0): the original shares one `return 0` between
 // the instance tags and the flag test, ahead of the second comparison branch;
 // a switch duplicates it and calling IsActorInstance() compiles longer.
+// Also tried: goto into the flag test, an inline predicate, a result local and
+// if chains. Only putting the three instance cases inside an `if (0)` ahead of
+// the `return 0` matched, which is not plausible source, so it is not used.
 void* Object::GetUniqueReference() {
     switch (m_kObjectType.m_iType) {
     case 'CTNC':

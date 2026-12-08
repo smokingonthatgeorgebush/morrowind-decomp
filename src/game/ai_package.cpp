@@ -4,7 +4,7 @@
 
 void AIPackage::SetTargetActorAsFriend(MobileActor* pActor) {
     SetTargetActor(pActor);
-    if (pActor) pActor->FUN_00521b70(m_pOwningActor);
+    if (pActor) pActor->AddFriendlyActor(m_pOwningActor);
     else m_bDone = true;
 }
 
@@ -13,6 +13,6 @@ void AIPackage::SetTargetActorAsFriend(MobileActor* pActor) {
 // declares it out of line.
 void AIPackage::SetTargetActorAsFriendIfActive(MobileActor* pActor) {
     SetTargetActor(pActor);
-    if (pActor && pActor->IsActive()) pActor->FUN_00521b70(m_pOwningActor);
+    if (pActor && pActor->IsActive()) pActor->AddFriendlyActor(m_pOwningActor);
     else m_bDone = true;
 }

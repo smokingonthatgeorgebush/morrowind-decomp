@@ -100,7 +100,7 @@ void Door::Copy(BaseObject* pFrom, int iUnused) {
         Door* p = (Door*)pFrom;
         PhysicalObject::SetID(pFrom->GetObjectID());
         strcpy(m_szName, pFrom->GetName());
-        FUN_004f02c0();
+        ReleaseModelAnimation();
         strcpy(m_szModel, pFrom->GetModelPath());
         CopyScriptSlot((char*&)m_pScript, this, pFrom);
         m_pOpenSound = p->m_pOpenSound;

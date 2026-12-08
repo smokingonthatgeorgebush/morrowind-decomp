@@ -378,7 +378,7 @@ public:
     // Puts up the shield or light that goes with what is readied.
     void UpdateOffhand();                                      // 0x0052d5b0
     void ModGoldHeld(int iAmount);                             // 0x0052b480
-    void FUN_00521b70(MobileActor* pFriend);                   // adds a friendly actor
+    void AddFriendlyActor(MobileActor* pFriend);                   // adds a friendly actor
     void PlayVoiceover(int iVoiceover);                        // 0x00528f80
     void FUN_0052d360(int iUnknown);                           // ApplyHealthDamage calls it with 0 on death
     // Takes the damage (scaled by the difficulty for the player and for the
@@ -618,7 +618,7 @@ public:
     virtual bool OnTerrainCollision(int iCollision);           // 0x88 (overrides)
     virtual bool OnWaterCollision(int iCollision);             // 0x8C (overrides)
 
-    void FUN_00573670(Collision* pCollision);                  // moves to the collision point
+    void MoveToCollision(Collision* pCollision);                  // moves to the collision point
 
     MobileActor* m_pFiringActor;           // +0x80
     Weapon* m_pFiringWeapon;               // +0x84
@@ -638,6 +638,13 @@ MW_ASSERT_OFFSET(MobileProjectile, m_ucFlagExpire, 0x88);
 MW_ASSERT_OFFSET(MobileProjectile, m_fAnimTime, 0xA8);
 
 // A spell's projectile; it hands its hits to the cast's MagicSourceInstance.
+// What a spell projectile adds to a projectile's saved data.
+struct SpellProjectileSaveData {
+    char m_acProjectile[0x14];             // +0x00: written by SaveProjectile
+    unsigned int m_uiSpellInstanceSerial;  // +0x14
+    float m_fRotationSpeed;                // +0x18
+};
+
 class MobileSpellProjectile : public MobileProjectile {
 public:
     virtual bool OnObjectCollision(int iCollision, bool b);    // 0x84 (overrides): 0x00574eb0
