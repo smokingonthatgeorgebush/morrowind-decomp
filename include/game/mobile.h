@@ -373,6 +373,8 @@ public:
     IteratedList* GetCombatSpellList();                        // 0x0052b3c0
     SpellList* GetSpellList();                                 // 0x0052b3d0
     void ApplyShieldWear(float fDamage);                       // 0x00558690
+    // Puts up the shield or light that goes with what is readied.
+    void UpdateOffhand();                                      // 0x0052d5b0
     void ModGoldHeld(int iAmount);                             // 0x0052b480
     void FUN_00521b70(MobileActor* pFriend);                   // adds a friendly actor
     void PlayVoiceover(int iVoiceover);                        // 0x00528f80

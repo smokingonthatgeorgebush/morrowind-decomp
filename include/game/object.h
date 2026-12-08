@@ -184,6 +184,8 @@ public:
     bool GetStolenFlag(BaseObject* pOwner);
     void AddStolenFlag(BaseObject* pOwner);
     void RemoveStolenFlag(BaseObject* pOwner);
+    // The mobile simulating this object (the player's for the player ids).
+    class MobileObject* GetMobile();                // 0x00494e70
 
     void* m_pBoundingBox;                           // +0x28
     char* m_pcObjectID;                             // +0x2C

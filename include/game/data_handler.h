@@ -196,6 +196,11 @@ public:
     void SetActorCollisionBoxesDisplay(bool bShow, bool bWireframe);   // 0x0048dcc0
     void FUN_0048dd10(NiNode* pRoot);        // shows or hides the collision boxes under a root
     void SetDisplayCellBorders(bool bShow);  // 0x0048e0e0
+    void UpdateAllIdles();                   // 0x0048aed0
+    // Reattaches the dynamic lights of the loaded exterior cells.
+    void UpdateAllLights();                  // 0x00485c50
+    // Lights pCell's references with the lights of pFrom. Working name.
+    static void __stdcall UpdateCellLighting(Cell* pCell, Cell* pFrom);   // 0x00485a70
     Cell* FUN_0048e350();                    // the cell the player is in
     // Loaded, or (unless bCurrentOnly) still held in a cell buffer.
     bool IsCellInMemory(Cell* pCell, bool bCurrentOnly);     // 0x00484af0

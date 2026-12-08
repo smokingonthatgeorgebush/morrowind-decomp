@@ -122,6 +122,8 @@ public:
     void SetCursorHidden(bool bHidden);            // 0x004106c0
     void ClearRecharger();                         // 0x00410700
     void RechargerAddItem(Object* pItem, Enchantment* pEnchantment, ItemData* pItemData);   // 0x00410790
+    // Picks a random battle (0) or explore track into the string buffer.
+    bool SelectNextMusicTrack(int iSituation);                  // 0x00410ea0
     void PlayEventMusic(const char* pcPath, bool bCrossfade);   // 0x00410fa0
     float GetSimulationTimestamp();                // 0x00411000: hours since the start of year 0
     void UpdateTiming();                           // 0x00453610
