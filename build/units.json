@@ -115717,6 +115717,56 @@
           "name": "?ClearCollidingReference@AIPlanner@@QAEXXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/mobile_state_methods.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00521c80",
+          "name": "?ResetFriendlyActors@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x00528070",
+          "name": "?HasUsableAmmo@MobileActor@@QAE_NXZ"
+        },
+        {
+          "address": "0x0052b970",
+          "name": "?RestoreStatistics@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x00561a20",
+          "name": "?ClearMovementFlags@MobileObject@@QAEXXZ"
+        },
+        {
+          "address": "0x00561e80",
+          "name": "?GetPrimaryMovementFlag@MobileObject@@QAEII@Z"
+        },
+        {
+          "address": "0x00568740",
+          "name": "?GetActiveAnimationData@MobilePlayer@@QAEPAVAnimationData@@XZ"
+        },
+        {
+          "address": "0x0056a320",
+          "name": "?ReleaseThrownWeapon@MobilePlayer@@QAEXXZ"
+        },
+        {
+          "address": "0x0056b710",
+          "name": "?SetMarkLocation@MobilePlayer@@QAEXXZ"
+        },
+        {
+          "address": "0x0056bdd0",
+          "name": "?SpendLevelUpProgress@MobilePlayer@@QAEXXZ"
+        },
+        {
+          "address": "0x0056dd20",
+          "name": "?IsKnownWerewolf@MobilePlayer@@QAE_NXZ"
+        },
+        {
+          "address": "0x0056dd40",
+          "name": "?SetKnownWerewolf@MobilePlayer@@QAEXE@Z"
+        }
+      ]
     }
   ]
 }

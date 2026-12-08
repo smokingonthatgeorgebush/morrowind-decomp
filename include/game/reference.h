@@ -130,6 +130,7 @@ struct LockData {
 
 class BodyPartManager {
 public:
+    void RemoveThrownWeapon();   // 0x00473100: working name
     ~BodyPartManager();      // 0x00472b40
 };
 

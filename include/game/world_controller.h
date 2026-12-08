@@ -52,6 +52,7 @@ enum GameSettingID {
     GMST_fFatigueBase = 0x3EE,
     GMST_fFatigueMult = 0x3EF,
     GMST_fFatigueAttackBase = 0x3F3,
+    GMST_iLevelupTotal = 0x440,
     GMST_fFatigueAttackMult = 0x3F4,
     GMST_fWeaponFatigueMult = 0x3F5,
     GMST_fFatigueBlockBase = 0x3F6,
