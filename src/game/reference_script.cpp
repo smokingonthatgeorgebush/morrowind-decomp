@@ -42,7 +42,7 @@ void Reference::FUN_004e7050() {
     ((ItemData*)pAttachment->m_pData)->m_pScript = pScript;
     if (((ItemData*)pAttachment->m_pData)->m_pScript) {
         ((ItemData*)pAttachment->m_pData)->m_pVariables =
-            ((Script*)((ItemData*)pAttachment->m_pData)->m_pScript)->CreateVariables();
+            ((Script*)((ItemData*)pAttachment->m_pData)->m_pScript)->FUN_004ff600();
     }
 tail:
     int iType = pBaseObject->m_kObjectType.Get();

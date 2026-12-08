@@ -58,7 +58,7 @@ public:
     virtual ~Script();                                               // 0x004fd8e0
     void Execute(Reference* pReference, ScriptVariables* pVariables, DialogueInfo* pInfo, Reference* pReference2);   // 0x005028a0
     // A copy of the script's variables for one reference, or 0 if it has none.
-    ScriptVariables* CreateVariables();                              // 0x004ff600
+    ScriptVariables* FUN_004ff600();   // 0x004ff600: keeps this name while its caller is claimed (#6)
     virtual bool LoadObjectSpecific(TES3File* pFile);                // 0x04 (override): 0x004ff700
     virtual bool SaveRecordSpecific(TES3File* pFile);                // 0x08 (override): 0x004ffb10
     // Reads the compiled code again from the script's plugin.
