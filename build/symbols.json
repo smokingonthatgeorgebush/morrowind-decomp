@@ -2308,6 +2308,11 @@
     "?UpdateCloudLayer@WeatherController@@QAEXMPAX0M@Z": "0x0043ed00",
     "?Assign@NiMatrix3@@QAEXABV1@@Z": "0x006e93d0",
     "?GetAdjustedRotation@Reference@@QAE?AVNiMatrix3@@ABV2@H@Z": "0x004e86b0",
-    "?SetNodeAlpha@@YAXPAVNiNode@@M@Z": "0x00467790"
+    "?SetNodeAlpha@@YAXPAVNiNode@@M@Z": "0x00467790",
+    "?g_aiMagicEffectNameSettings@@3PAHA": "0x0079454c",
+    "?SwapWithPrevious@Element@@QAEXH@Z": "0x00583420",
+    "?AddItemCount@Inventory@@QAEXPAVMobileActor@@PAVBaseObject@@HH@Z": "0x00497cd0",
+    "?UI_ShowItemRemovedMessage@@YAXPAVBaseObject@@HH@Z": "0x005d2150",
+    "?g_pGoldItem@@3PAVBaseObject@@A": "0x00791c60"
   }
 }

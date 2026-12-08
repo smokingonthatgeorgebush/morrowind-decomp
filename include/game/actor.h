@@ -135,6 +135,8 @@ public:
     void CopyFrom(const Inventory* pFrom);           // 0x0049a000: working name
     bool Save(TES3File* pFile, int iUnused);         // 0x004998e0: working name
     ItemStack* FindItemStack(BaseObject* pObject);   // 0x0049a6c0
+    // Adds without item data. Working name.
+    void AddItemCount(MobileActor* pMobile, BaseObject* pObject, int iCount, int iUnknown);   // 0x00497cd0
     // Deletes one instance's data from its stack.
     void DeleteItemData(BaseObject* pObject, ItemData* pItemData);   // 0x004997f0
     void FUN_0049a190(MobileActor* pMobile);         // 0x0049a190
