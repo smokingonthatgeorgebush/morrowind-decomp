@@ -2141,9 +2141,6 @@
     "?Set@ObjectTypeTag@@QAEXH@Z": "0x004ee8c0",
     "?SetFlag400@BaseObject@@QAEX_N@Z": "0x004eed10",
     "?Save@Inventory@@QAE_NPAVTES3File@@H@Z": "0x004998e0",
-    "?CopyAIConfig@@YAXPAVActor@@PAUAIConfig@@1@Z": "0x00491600",
-    "?FreeAIPackageList@@YAXPAVIteratedList@@_N@Z": "0x00491730",
-    "?CloneAIPackageList@@YAPAVIteratedList@@PAV1@_N@Z": "0x00491760",
     "?CalculateDisposition@NPC@@QAEH_N@Z": "0x004da330",
     "??_C@_00A@?$AA@": "0x007c6180",
     "?CopyFrom@SpellList@@QAEXPAV1@@Z": "0x004aca60",
@@ -2158,7 +2155,6 @@
     "?FUN_00472b70@@YAXPAVNiNode@@H@Z": "0x00472b70",
     "??_7CreatureInstance@@6B@": "0x00747bf4",
     "?ReevaluateEquipment@CreatureInstance@@UAEXXZ": "0x0049ef60",
-    "?FreeTravelDestinations@@YAXPAVIteratedList@@_N@Z": "0x00491420",
     "??_7Creature@@6B@": "0x00747a74",
     "??_7Birthsign@@6B@": "0x00747644",
     "??_7Skill@@6B@": "0x007493c0",
@@ -2170,7 +2166,6 @@
     "?FUN_004c7d90@@YAXM@Z": "0x004c7d90",
     "?FUN_004b8840@NonDynamicData@@QAEXPAVBaseObject@@H@Z": "0x004b8840",
     "?g_apcDialogueTypeNames@@3PAPBDA": "0x00793200",
-    "?ResolvePackage@@YAXPAXPAUNode@IteratedList@@@Z": "0x00491d90",
     "??_7NPCInstance@@6B@": "0x00749f68",
     "?ReevaluateEquipment@NPCInstance@@UAEXXZ": "0x004d9a20",
     "?GetReferencePosition@MobileObject@@QAEPAVNiPoint3@@XZ": "0x0055fe60",
@@ -2360,7 +2355,8 @@
     "?GetInventory@BaseObject@@QAEPAVInventory@@XZ": "0x004957e0",
     "?DetachAffectedNodes@@YAXPAVNiLight@@@Z": "0x004d3360",
     "?MoveToCollision@MobileProjectile@@QAEXPAUCollision@@@Z": "0x00573670",
-    "?ResolvePackages@@YAXPAVIteratedList@@@Z": "0x00491d40",
-    "?AttachChild@Element@@QAEXPAV1@H@Z": "0x0057b740"
+    "?AttachChild@Element@@QAEXPAV1@H@Z": "0x0057b740",
+    "?g_pTravelMarkerObject@@3PAVPhysicalObject@@A": "0x007ce210",
+    "?PlaceReference@NonDynamicData@@QAEXPAVPhysicalObject@@PAVNiPoint3@@1AA_NPAVReference@@PAVCell@@@Z": "0x004c0e80"
   }
 }

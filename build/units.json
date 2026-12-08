@@ -115369,6 +115369,90 @@
           "name": "?FindHitFlags@ScriptVariables@@QAEPAUWeaponHitFlags@@PAVWeapon@@@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/ai_config_clone.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004914a0",
+          "name": "?CloneTravelDestinations@@YAPAVIteratedList@@PAXPAV1@@Z"
+        },
+        {
+          "address": "0x00491760",
+          "name": "?CloneAIPackageList@@YAPAVIteratedList@@PAV1@_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ai_config.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00491600",
+          "name": "?CopyAIConfig@@YAXPAVActor@@PAUAIConfig@@1@Z"
+        },
+        {
+          "address": "0x00491730",
+          "name": "?FreeAIPackageList@@YAXPAVIteratedList@@_N@Z"
+        },
+        {
+          "address": "0x00491a60",
+          "name": "?SaveAIPackages@@YAXPAVIteratedList@@PAVTES3File@@@Z"
+        },
+        {
+          "address": "0x00491d40",
+          "name": "?ResolvePackages@@YAXPAVIteratedList@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ai_config_free.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00491420",
+          "name": "?FreeTravelDestinations@@YAXPAVIteratedList@@_N@Z"
+        },
+        {
+          "address": "0x00491680",
+          "name": "?ClearAIPackageList@@YAXPAVIteratedList@@_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ai_config_marker.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004911b0",
+          "name": "?CreateTravelDestination@@YAPAUTravelDestination@@PAVCell@@PBVNiPoint3@@1@Z"
+        },
+        {
+          "address": "0x00491330",
+          "name": "?CreateTravelMarker@@YAPAUTravelDestination@@PBVNiPoint3@@0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ai_config_resolve.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00491d90",
+          "name": "?ResolvePackage@@YAXPAXPAUNode@IteratedList@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ai_config_save.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00491aa0",
+          "name": "?SaveAIPackage@@YAXPAUAIPackageConfig@@PAVTES3File@@@Z"
+        }
+      ]
     }
   ]
 }

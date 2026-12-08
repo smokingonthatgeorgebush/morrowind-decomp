@@ -64,6 +64,9 @@ class NonDynamicData {
 public:
     void DeleteObject(Object* pObject);                        // 0x004b8b20
     BaseObject* ResolveObject(const char* pcID);               // 0x004b8b60
+    // Working name: sets a new reference up from its record and puts it in a cell.
+    void PlaceReference(PhysicalObject* pObject, NiPoint3* pPosition, NiPoint3* pOrientation, bool& rbResult,
+                        Reference* pReference, Cell* pCell);   // 0x004c0e80
     void AddReferenceToCell(Cell* pCell, Reference* pReference);   // 0x004c17f0: working name
     Reference* FindFirstInstanceOfObjectId(const char* pcID);   // 0x004b8f50
     Reference* ResolveReferenceBySourceID(unsigned int uiSourceID);   // 0x004b9180

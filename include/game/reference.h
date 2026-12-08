@@ -169,6 +169,13 @@ bool ResolveTravelDestination(TravelDestination* pDestination);   // 0x004e7d70:
 
 class NiMatrix3;
 
+// Working name.
+struct ReferencePlacement {
+    PhysicalObject* m_pBaseObject;
+    NiPoint3 m_kOrientation;
+    NiPoint3 m_kPosition;
+};
+
 class Reference : public Object {
 public:
     Reference();                                    // 0x004e4510
@@ -239,6 +246,8 @@ public:
     void SetActionFlag(unsigned int uiFlag);
     bool TestActionFlag(unsigned int uiFlag);
     void SetActionReference(Reference* pReference);
+    // The record, orientation and position, read as one block.
+    ReferencePlacement* GetPlacement() { return (ReferencePlacement*)&m_pBaseObject; }
 
     PhysicalObject* m_pBaseObject;   // +0x28
     NiPoint3 m_kOrientation;         // +0x2C
