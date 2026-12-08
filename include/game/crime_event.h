@@ -12,6 +12,7 @@ class MobileActor;
 class CrimeEvent {
 public:
     CrimeEvent();                      // 0x0051f250
+    CrimeEvent(const CrimeEvent& kOther);   // 0x0051f3a0
     ~CrimeEvent();                     // 0x0051f580
 
     int m_iType;                       // +0x00: MWSE CrimeType

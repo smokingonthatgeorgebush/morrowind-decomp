@@ -405,6 +405,10 @@ public:
     void ResetFriendlyActors();                                // 0x00521c80: leaves only itself
     void RestoreStatistics();                                  // 0x0052b970: unless dying or dead
     int FUN_0052d310();                                        // 0x0052d310
+    void FUN_00521ce0();                                       // 0x00521ce0
+    void FUN_0052e9c0();                                       // 0x0052e9c0
+    void FUN_0052d7a0();                                       // 0x0052d7a0
+    void FUN_00531b60();                                       // 0x00531b60
     void ProcessCommittedCrimes();                             // 0x00521eb0: working name
     void SetCorpseHourstamp(float fHour);                      // 0x0052d2f0: working name
     // Working names. The first three follow the base actor's movement flags.
@@ -592,7 +596,11 @@ public:
     void UpdateCrosshairTarget();                              // 0x00568910: working name
     float GetNightEye();                                       // 0x0056b8a0: working name
     void SetMarkLocation();                                    // 0x0056b710: working name
-    void RecallToMarkLocation();                               // 0x0056b770: working name
+    bool RecallToMarkLocation();                               // 0x0056b770: working name
+    // Working names. A key for 'LOCK', an enchantment for 'ENCH', and actors.
+    void SetDetectionDistance(int iType, int iDistance);       // 0x0056b8b0
+    void ServeJailTime(int iDays);                             // 0x0056b5d0
+    void UpdateHealthState();                                  // 0x005679c0
     void SetVanityState(int iState);                           // 0x00567960
     int GetVanityState();                                      // 0x00567990
     int GetBounty();                                           // 0x005688b0
@@ -629,7 +637,14 @@ public:
     char m_cUnknown5BC;                    // +0x5BC
     bool m_bWeaponReady;                   // +0x5BD
     bool m_bCastReady;                     // +0x5BE
-    char m_pad5BF[0x5E8 - 0x5BF];
+    char m_pad5BF;                         // +0x5BF
+    bool m_bUnknown5C0;                    // +0x5C0: set on release from jail
+    char m_pad5C1[0x5C8 - 0x5C1];
+    float m_fNightEye;                     // +0x5C8: 0 to 1
+    int m_iDetectKeyDistance;              // +0x5CC
+    int m_iDetectEnchantmentDistance;      // +0x5D0
+    int m_iDetectAnimalDistance;           // +0x5D4
+    char m_pad5D8[0x5E8 - 0x5D8];
     int m_iLevelUpProgress;                // +0x5E8
     int m_iRestHoursRemaining;             // +0x5EC
     int m_iLastUsedAmmoCount;              // +0x5F0
@@ -656,7 +671,7 @@ class MobileProjectile : public MobileObject {
 public:
     virtual void InitStats(float fSwing, float fDamage);       // 0x98
     virtual void InitPhysics();                                // 0x9C
-    virtual void SerializeExtraData();                         // 0xA0
+    virtual void SerializeExtraData(char* pcRecord);           // 0xA0
     virtual bool OnObjectCollision(int iCollision, bool b);    // 0x84 (overrides)
     virtual bool OnTerrainCollision(int iCollision);           // 0x88 (overrides)
     virtual bool OnWaterCollision(int iCollision);             // 0x8C (overrides)

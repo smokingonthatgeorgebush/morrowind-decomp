@@ -8,7 +8,14 @@
 
 class ProjectileManager {
 public:
-    void ResolveCollisions(float fDeltaTime);
+    // Names from the lock labels.
+    ProjectileManager();                           // 0x00574f30
+    ~ProjectileManager();                          // 0x00574f80
+    void ClearProjectileList();                    // 0x00575060
+    void DisableProjectile(MobileProjectile* pProjectile);   // 0x00575310
+    void CalculateMovement();                      // 0x00575350
+    void ResolveCollisions(float fDeltaTime);      // 0x005753a0
+    void SaveProjectiles(TES3File* pFile);         // 0x005754f0
 
     IteratedList m_kActiveProjectiles;   // +0x00 (MobileProjectile*)
     int m_iUnknown14;                    // +0x14

@@ -186,6 +186,8 @@ struct SoundEvent {
 
 class DataHandler {
 public:
+    void FUN_0048f900();                       // 0x0048f900
+    void UpdateInteriorLighting(Cell* pCell);  // 0x0048a2d0: working name
     Sound* AddSoundById(const char* pcID, Reference* pReference, int iPlaybackFlags, unsigned char ucVolume, float fPitch, int iUnused);   // 0x0048bcb0
     // The playing event for a sound (on pReference, or on any reference when
     // it is 0), from the sound events and then the temporary ones.

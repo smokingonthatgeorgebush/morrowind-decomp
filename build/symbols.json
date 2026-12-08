@@ -2206,7 +2206,6 @@
     "?CheckWaterWalking@@YAXXZ": "0x00466a10",
     "?g_bDivineInterventionRunning@@3_NA": "0x007c8321",
     "?g_bAlmsiviInterventionRunning@@3_NA": "0x007c8322",
-    "?SetNightEye@MobilePlayer@@QAEXM@Z": "0x0056b830",
     "?GetNightEye@MobilePlayer@@QAEMXZ": "0x0056b8a0",
     "?SetReference@MobileActor@@UAEXPAVBaseObject@@@Z": "0x005218f0",
     "?InitializeFromInstance@MobileNPC@@QAEXXZ": "0x0054ccc0",
@@ -2395,6 +2394,18 @@
     "?FUN_004f5380@AIPackage@@QAEXH@Z": "0x004f5380",
     "??0CriticalSection@@QAE@XZ": "0x00693ed0",
     "??0MobilePlayer@@QAE@XZ": "0x00565b80",
-    "?FUN_00565f70@MobilePlayer@@QAEXH@Z": "0x00565f70"
+    "?FUN_00565f70@MobilePlayer@@QAEXH@Z": "0x00565f70",
+    "??0CrimeEvent@@QAE@ABV0@@Z": "0x0051f3a0",
+    "?WitnessCrime@AIPlanner@@QAEXVCrimeEvent@@@Z": "0x00565020",
+    "??0PointArgument@@QAE@ABVNiPoint3@@@Z": "0x0040a7e0",
+    "?CellChange@@YAXVPointArgument@@0PAVCell@@H@Z": "0x0045cef0",
+    "?FUN_00521ce0@MobileActor@@QAEXXZ": "0x00521ce0",
+    "?FUN_0052e9c0@MobileActor@@QAEXXZ": "0x0052e9c0",
+    "?FUN_0052d7a0@MobileActor@@QAEXXZ": "0x0052d7a0",
+    "?FUN_00531b60@MobileActor@@QAEXXZ": "0x00531b60",
+    "?FUN_0048f900@DataHandler@@QAEXXZ": "0x0048f900",
+    "?UpdateInteriorLighting@DataHandler@@QAEXPAVCell@@@Z": "0x0048a2d0",
+    "??1CriticalSection@@QAE@XZ": "0x00693ef0",
+    "?ContainsCollider@MobManager@@QAE_NPAVNiAVObject@@@Z": "0x00563d00"
   }
 }
