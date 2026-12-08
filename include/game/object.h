@@ -181,7 +181,7 @@ public:
     virtual ~PhysicalObject();                      // 0x004eef50
     virtual const char* GetObjectID();              // 0x20: 0x004ef8c0 ("" without an id; folded_virtuals.cpp)
     virtual void SetID(const char* pcID);           // 0x28: 0x004ef880
-    NiNode* FUN_004ef8d0(Reference* pReference, int i);   // clones the model for a reference
+    NiNode* CloneModelForReference(Reference* pReference, int i);   // 0x004ef8d0: working name; clones the model for a reference
     NiPoint3* GetBoundingBoxMin(NiPoint3* pResult); // 0x004ef7b0: working name
     NiPoint3* GetBoundingBoxMax(NiPoint3* pResult); // 0x004ef7f0: working name
     bool GetStolenFlag(BaseObject* pOwner);

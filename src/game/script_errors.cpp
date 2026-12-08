@@ -11,7 +11,7 @@ void ReportScriptError(ScriptCompiler* pCompiler, const char* pcFormat, ...) {
     va_start(args, pcFormat);
     vsprintf(acBuffer, pcFormat, args);
     if (DAT_007cec0c == 1) {
-        FUN_0040f970(g_pWorldController, acBuffer);
+        ConsolePrintf(g_pWorldController, acBuffer);
     } else {
         ReportWarning(acBuffer);
     }
@@ -24,7 +24,7 @@ void ReportScriptSyntaxError(ScriptCompiler* pCompiler, const char* pcFormat, ..
     va_start(args, pcFormat);
     vsprintf(acBuffer, pcFormat, args);
     if (DAT_007cec0c == 1) {
-        FUN_0040f970(g_pWorldController, acBuffer);
+        ConsolePrintf(g_pWorldController, acBuffer);
     } else {
         ReportWarning(acBuffer);
     }

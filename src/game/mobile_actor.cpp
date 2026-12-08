@@ -157,7 +157,7 @@ bool MobileActor::IsWeaponAnimNotCreatureAttack() { return DAT_0078b0a8[GetReadi
 bool MobileActor::GetBasePositionIsUnderwater() {
     if (GetCell()) {
         Cell* pCell = GetCell();
-        if ((pCell->m_uiCellFlags & 2) && FUN_0051d760() > m_pReference->m_kPosition.z) return true;
+        if ((pCell->m_uiCellFlags & 2) && GetCurrentWaterLevel() > m_pReference->m_kPosition.z) return true;
     }
     return false;
 }
@@ -206,7 +206,7 @@ int MobileActor::GetGoldHeld() {
     return iGold;
 }
 
-void MobileActor::RetireMagic() { g_pWorldController->m_pMagicInstanceController->FUN_00454f90(m_pReference); }
+void MobileActor::RetireMagic() { g_pWorldController->m_pMagicInstanceController->RetireMagicCastByReference(m_pReference); }
 
 void MobileActor::RemoveEquippedConstantEffectEnchs() {
     if (m_pReference && m_pReference->m_pBaseObject) {
@@ -216,7 +216,7 @@ void MobileActor::RemoveEquippedConstantEffectEnchs() {
             if (pStack) {
                 Enchantment* pEnchantment = pStack->m_pObject->GetEnchantment();
                 if (pEnchantment && pEnchantment->m_ucCastType == ENCHANTMENT_CAST_CONSTANT) {
-                    g_pWorldController->m_pMagicInstanceController->FUN_00454df0(pStack->m_pItemData);
+                    g_pWorldController->m_pMagicInstanceController->RetireItemConstantEffect(pStack->m_pItemData);
                 }
             }
         }

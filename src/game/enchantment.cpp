@@ -52,7 +52,7 @@ bool Enchantment::SaveRecordSpecific(TES3File* pFile) {
 // cast type.
 void Enchantment::CalculateAutoCost(int iUnused) {
     if (m_usFlags & 1) {
-        FUN_004ab3f0();
+        CalculateEffectCost();
         m_usMaxCharge = m_usChargeCost;
         int iUses = 1;
         switch ((signed char)m_ucCastType) {
@@ -75,7 +75,8 @@ void Enchantment::CalculateAutoCost(int iUnused) {
 
 // NOT MATCHING YET (0x004ab360): 131 bytes for 136; the original keeps two
 // separate "return false" tails and sets the book result straight in al.
-// Tried: combined and split conditions, break and return forms.
+// Tried: combined and split conditions, break and return forms, a result
+// variable, negated tests and a break to a shared tail.
 bool Enchantment::CanEnchant(Object* pObject) {
     switch (pObject->m_kObjectType.Get()) {
     case 'KOOB':

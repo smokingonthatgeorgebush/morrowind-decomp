@@ -243,6 +243,6 @@ extern int DAT_007cebdc_holder;      // placeholder
 
 // The runtime trace logger (0x0040f970): prints the current instruction
 // when tracing is on.
-void FUN_0040f970(void* pWorldController, const char* pcFormat, ...);   // 0x0040f970
+void ConsolePrintf(void* pWorldController, const char* pcFormat, ...);   // 0x0040f970
 
 #endif // GAME_SCRIPT_H

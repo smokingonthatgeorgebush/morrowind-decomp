@@ -63,7 +63,7 @@ struct CellMovedReference {
 class Landscape : public BaseObject {
 public:
     Landscape();                                              // 0x004c9ff0
-    void FUN_004ce0e0(unsigned char ucShow);                  // shows or hides the borders
+    void ShowBorders(unsigned char ucShow);        // 0x004ce0e0: working name; shows or hides the borders
 
     char m_pad10[0x220];
     int m_iGridX;                      // +0x230

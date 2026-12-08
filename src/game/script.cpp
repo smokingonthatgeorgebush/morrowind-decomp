@@ -364,15 +364,15 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                 switch (DAT_007ceba8) {
                 case 'L':
                     DAT_007cec00 = (void*)DAT_007cebb4;
-                    FUN_0040f970(g_pWorldController, "%s", ((BaseObject*)DAT_007cebb4)->GetObjectID());
+                    ConsolePrintf(g_pWorldController, "%s", ((BaseObject*)DAT_007cebb4)->GetObjectID());
                     break;
                 case 'F':
                     DAT_007cec00 = (void*)DAT_007cebb4;
-                    FUN_0040f970(g_pWorldController, "%s", ((BaseObject*)DAT_007cebb4)->GetObjectID());
+                    ConsolePrintf(g_pWorldController, "%s", ((BaseObject*)DAT_007cebb4)->GetObjectID());
                     break;
                 case 'S':
                     DAT_007cec00 = (void*)DAT_007cebb4;
-                    FUN_0040f970(g_pWorldController, "%s", ((BaseObject*)DAT_007cebb4)->GetObjectID());
+                    ConsolePrintf(g_pWorldController, "%s", ((BaseObject*)DAT_007cebb4)->GetObjectID());
                     break;
                 case 'f':
                     if (DAT_007cec04 == 0) {
@@ -382,7 +382,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                                 ReportWarning("");
                             }
                             pVars = DAT_007cebec->GetItemDataScript();
-                            FUN_0040f970(g_pWorldController, "%s", ((BaseObject*)*(int*)((char*)pVars + 0x64))->GetObjectID());
+                            ConsolePrintf(g_pWorldController, "%s", ((BaseObject*)*(int*)((char*)pVars + 0x64))->GetObjectID());
                         }
                         else {
                             if (DAT_007cebb4 >= *(int*)((char*)DAT_007cec08 + 0x34)) {
@@ -391,7 +391,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                             if (DAT_007cebb4 >= *(int*)((char*)DAT_007cec08 + 0x38)) {
                                 ReportWarning("");
                             }
-                            FUN_0040f970(g_pWorldController, "%s", ((BaseObject*)*(int*)((char*)DAT_007cec08 + 0x64))->GetObjectID());
+                            ConsolePrintf(g_pWorldController, "%s", ((BaseObject*)*(int*)((char*)DAT_007cec08 + 0x64))->GetObjectID());
                         }
                     }
                     else {
@@ -401,7 +401,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                         }
                         pVars = DAT_007cebec->GetItemDataScript();
                         ((Reference*)DAT_007cec04)->GetScriptVariables();
-                        FUN_0040f970(g_pWorldController, "%s", ((BaseObject*)*(int*)((char*)pVars + 0x64))->GetObjectID());
+                        ConsolePrintf(g_pWorldController, "%s", ((BaseObject*)*(int*)((char*)pVars + 0x64))->GetObjectID());
                     }
                     break;
                 case 'l':
@@ -412,7 +412,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                                 ReportWarning("");
                             }
                             pVars = DAT_007cebec->GetItemDataScript();
-                            FUN_0040f970(g_pWorldController, "%s", ((BaseObject*)*(int*)((char*)pVars + 0x60))->GetObjectID());
+                            ConsolePrintf(g_pWorldController, "%s", ((BaseObject*)*(int*)((char*)pVars + 0x60))->GetObjectID());
                         }
                         else {
                             if (DAT_007cebb4 >= *(int*)((char*)DAT_007cec08 + 0x34)) {
@@ -421,7 +421,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                             if (DAT_007cebb4 >= *(int*)((char*)DAT_007cec08 + 0x34)) {
                                 ReportWarning("");
                             }
-                            FUN_0040f970(g_pWorldController, "%s", ((BaseObject*)*(int*)((char*)DAT_007cec08 + 0x60))->GetObjectID());
+                            ConsolePrintf(g_pWorldController, "%s", ((BaseObject*)*(int*)((char*)DAT_007cec08 + 0x60))->GetObjectID());
                         }
                     }
                     else {
@@ -431,7 +431,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                         }
                         pVars = DAT_007cebec->GetItemDataScript();
                         ((Reference*)DAT_007cec04)->GetScriptVariables();
-                        FUN_0040f970(g_pWorldController, "%s", ((BaseObject*)*(int*)((char*)pVars + 0x60))->GetObjectID());
+                        ConsolePrintf(g_pWorldController, "%s", ((BaseObject*)*(int*)((char*)pVars + 0x60))->GetObjectID());
                     }
                     break;
                 case 's':
@@ -442,7 +442,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                                 ReportWarning("");
                             }
                             pVars = DAT_007cebec->GetItemDataScript();
-                            FUN_0040f970(g_pWorldController, "%s", ((BaseObject*)*(int*)((char*)pVars + 0x5c))->GetObjectID());
+                            ConsolePrintf(g_pWorldController, "%s", ((BaseObject*)*(int*)((char*)pVars + 0x5c))->GetObjectID());
                         }
                         else {
                             if (DAT_007cebb4 >= *(int*)((char*)DAT_007cec08 + 0x30)) {
@@ -451,7 +451,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                             if (DAT_007cebb4 >= *(int*)((char*)DAT_007cec08 + 0x30)) {
                                 ReportWarning("");
                             }
-                            FUN_0040f970(g_pWorldController, "%s", ((BaseObject*)*(int*)((char*)DAT_007cec08 + 0x5c))->GetObjectID());
+                            ConsolePrintf(g_pWorldController, "%s", ((BaseObject*)*(int*)((char*)DAT_007cec08 + 0x5c))->GetObjectID());
                         }
                     }
                     else {
@@ -461,7 +461,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                         }
                         pVars = DAT_007cebec->GetItemDataScript();
                         ((Reference*)DAT_007cec04)->GetScriptVariables();
-                        FUN_0040f970(g_pWorldController, "%s", ((BaseObject*)*(int*)((char*)pVars + 0x5c))->GetObjectID());
+                        ConsolePrintf(g_pWorldController, "%s", ((BaseObject*)*(int*)((char*)pVars + 0x5c))->GetObjectID());
                     }
                     break;
                 }
@@ -474,16 +474,16 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                 *(unsigned int*)(*(int*)((char*)g_pWorldController + 0x2e4) + 0x24) ^= 0x80000;
                 *(unsigned int*)(*(int*)((char*)g_pWorldController + 0x2e4) + 0x24) ^= 0x100000;
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
-                    FUN_0040f970(g_pWorldController, "%s", "");
-                    FUN_0040f970(g_pWorldController, "%s", "");
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x110:
                 *(unsigned int*)(*(int*)((char*)g_pWorldController + 0x2e4) + 0x24) ^= 1;
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x111:
@@ -491,14 +491,14 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
             case 0x112:
                 *(unsigned int*)(*(int*)((char*)g_pWorldController + 0x2e4) + 0x24) ^= 4;
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x113:
                 *(unsigned int*)(*(int*)((char*)g_pWorldController + 0x2e4) + 0x24) ^= 8;
                 *(unsigned char*)((char*)g_pDataHandler + 0xda) = (*(unsigned int*)(*(int*)((char*)g_pWorldController + 0x2e4) + 0x24) >> 3) & 1;
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x114:
@@ -507,7 +507,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                     g_pDataHandler->SetDisplayCellBorders(false);
                 }
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x115:
@@ -519,7 +519,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                     (*(void(**)(void))(*(void**)((char*)g_pWorldController + 0x2e4)))();
                 }
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x116:
@@ -534,7 +534,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                 }
                 (*(void(**)(void))((char*)*(void**)((char*)*(void**)((char*)g_pDataHandler + 0x94) + 0x0) + 0x50))();
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x117:
@@ -546,7 +546,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                     *(unsigned char*)(*(int*)((char*)g_pGame + 0xb0) + 0x14) |= 1;
                 }
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x118:
@@ -560,7 +560,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                     TES3_MobManager_resetConstantVelocities();
                 }
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x119:
@@ -575,7 +575,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                 }
                 FUN_0041c780(g_pDataHandler);
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x11a:
@@ -587,21 +587,21 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                     (*(void(**)(void))((char*)*(void**)((char*)*(void**)((char*)g_pGame + 0xbc) + 0x0) + 0x50))();
                 }
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x11b:
                 *(unsigned int*)(*(int*)((char*)g_pWorldController + 0x2e4) + 0x24) ^= 0x800;
                 (*(void(**)(void))((char*)*(void**)((char*)*(void**)((char*)g_pGame + 0xac) + 0x0) + 0x50))();
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x11c:
                 *(unsigned int*)(*(int*)((char*)g_pWorldController + 0x2e4) + 0x24) ^= 0x1000;
                 (*(void(**)(void))((char*)*(void**)((char*)*(void**)((char*)g_pGame + 0xc8) + 0x0) + 0x50))();
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x11d:
@@ -614,7 +614,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                     *(unsigned char*)((char*)g_pDataHandler + 0x2d43) = 1;
                 }
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x11e:
@@ -624,7 +624,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                     CloseDialogueMenu();
                 }
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x11f:
@@ -675,7 +675,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                 if (DAT_007cec0c == 1) {
                     *(unsigned int*)(*(int*)((char*)g_pWorldController + 0x2e4) + 0x24) ^= 0x8000;
                     if (DAT_007cebdc != 0) {
-                        FUN_0040f970(g_pWorldController, "%s", "");
+                        ConsolePrintf(g_pWorldController, "%s", "");
                     }
                 }
                 else if ((*(unsigned char*)((char*)g_pScriptLocalVariables + 3) & 2) == 0) {
@@ -691,7 +691,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
             case 0x127:
                 *(unsigned int*)(*(int*)((char*)g_pWorldController + 0x2e4) + 0x24) ^= 0x10000;
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x128:
@@ -700,11 +700,11 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                     g_pWorldController->GetMobilePlayer()->SetVanityState(0);
                     if (DAT_007cebdc != 0) {
                         g_pWorldController->GetMobilePlayer()->GetVanityState();
-                        FUN_0040f970(g_pWorldController, "%s", "");
+                        ConsolePrintf(g_pWorldController, "%s", "");
                     }
                 }
                 else if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x129:
@@ -716,7 +716,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                     (*(void(**)(void))((char*)*(void**)((char*)*(void**)((char*)g_pDataHandler + 0x2d3b) + 0xb4) + 0x50))();
                 }
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x12a:
@@ -727,19 +727,19 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
             case 0x12b:
                 *(unsigned int*)(*(int*)((char*)g_pWorldController + 0x2e4) + 0x24) ^= 0x40000;
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x12c:
                 *(unsigned int*)(*(int*)((char*)g_pWorldController + 0x2e4) + 0x24) ^= 0x80000;
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x12d:
                 *(unsigned int*)(*(int*)((char*)g_pWorldController + 0x2e4) + 0x24) ^= 0x100000;
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x12e:
@@ -752,34 +752,34 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                     void* pAnim = DAT_007cebec->GetAttachedAnimationData();
                     MobileObject* pMobile = DAT_007cebec->GetAttachedMobileObject();
                     if (pMobile != 0 && (*(char(**)(void))(*(void**)((char*)*(void**)pMobile + 0x24)))() != 0) {
-                        FUN_0040f970(g_pWorldController, "%s", "");
-                        FUN_0040f970(g_pWorldController, "%s", "");
-                        FUN_0040f970(g_pWorldController, "%s", "");
+                        ConsolePrintf(g_pWorldController, "%s", "");
+                        ConsolePrintf(g_pWorldController, "%s", "");
+                        ConsolePrintf(g_pWorldController, "%s", "");
                     }
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                     FUN_00470400(0);
                     if (pMobile == 0 || (*(char(**)(void))(*(void**)((char*)*(void**)pMobile + 0x24)))() == 0 || (char*)*(void**)((char*)pMobile + 0x14) == 0) {
-                        FUN_0040f970(g_pWorldController, "%s", "");
+                        ConsolePrintf(g_pWorldController, "%s", "");
                     }
                     else {
                         (*(void(**)(void))((char*)*(void**)((char*)*(void**)((char*)pMobile + 0x14) + 0x0) + 0x2c))();
-                        FUN_0040f970(g_pWorldController, "Move / Attack / Delta /");
+                        ConsolePrintf(g_pWorldController, "Move / Attack / Delta /");
                     }
                     if (*(char*)((char*)pAnim + 0x38) != -1) {
-                        FUN_0040f970(g_pWorldController, "%s", "");
+                        ConsolePrintf(g_pWorldController, "%s", "");
                     }
                     if (*(char*)((char*)pAnim + 0x39) != -1) {
-                        FUN_0040f970(g_pWorldController, "%s", "");
+                        ConsolePrintf(g_pWorldController, "%s", "");
                     }
                     if (*(char*)((char*)pAnim + 0x3a) != -1) {
-                        FUN_0040f970(g_pWorldController, "%s", "");
+                        ConsolePrintf(g_pWorldController, "%s", "");
                     }
                 }
                 break;
             case 0x130:
                 *(unsigned int*)(*(int*)((char*)g_pWorldController + 0x2e4) + 0x24) ^= 0x400000;
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x131: {
@@ -808,7 +808,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                         void* pSaved = (char*)*(void**)((char*)pList + 0x10);
                         for (IteratedList::Node* pNode = g_pScriptLocalVariables->m_pHitWeapons->GetFirst(); pNode != 0; pNode = g_pScriptLocalVariables->m_pHitWeapons->GetNext()) {
                             if (pNode->m_pData != 0) {
-                                FUN_0040f970(g_pWorldController, "%s", ((BaseObject*)*(void**)((char*)*(void**)((char*)pNode->m_pData + 0x14) + 0x28))->GetObjectID());
+                                ConsolePrintf(g_pWorldController, "%s", ((BaseObject*)*(void**)((char*)*(void**)((char*)pNode->m_pData + 0x14) + 0x28))->GetObjectID());
                             }
                         }
                         *(void**)((char*)pList + 0x10) = pSaved;
@@ -823,7 +823,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                         void* pSaved = (char*)*(void**)((char*)pList + 0x10);
                         for (IteratedList::Node* pNode = g_pScriptLocalVariables->m_pHitWeapons->GetFirst(); pNode != 0; pNode = g_pScriptLocalVariables->m_pHitWeapons->GetNext()) {
                             if (pNode->m_pData != 0) {
-                                FUN_0040f970(g_pWorldController, "%s", ((BaseObject*)*(void**)((char*)*(void**)((char*)pNode->m_pData + 0x14) + 0x28))->GetObjectID());
+                                ConsolePrintf(g_pWorldController, "%s", ((BaseObject*)*(void**)((char*)*(void**)((char*)pNode->m_pData + 0x14) + 0x28))->GetObjectID());
                             }
                         }
                         *(void**)((char*)pList + 0x10) = pSaved;
@@ -831,48 +831,48 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                 }
                 break;
             case 0x135:
-                FUN_0040f970(g_pWorldController, "ToggleScripts - toggle scripts");
-                FUN_0040f970(g_pWorldController, "TestInteriorCells\t- start interior cell test");
-                FUN_0040f970(g_pWorldController, "TestCells\t- start exterior cell test");
-                FUN_0040f970(g_pWorldController, "FixMe\t- Fix Me");
-                FUN_0040f970(g_pWorldController, "TFOW\t- toggle fog of war");
-                FUN_0040f970(g_pWorldController, "MOTO\t- move one to one");
-                FUN_0040f970(g_pWorldController, "TWF\t- toggle wireframe");
-                FUN_0040f970(g_pWorldController, "TWA\t- toggle water");
-                FUN_0040f970(g_pWorldController, "TVM\t- toggle vanity mode");
-                FUN_0040f970(g_pWorldController, "TTS\t- toggle texture string");
-                FUN_0040f970(g_pWorldController, "TST\t- toggle stats");
-                FUN_0040f970(g_pWorldController, "TSO\t- toggle script output");
-                FUN_0040f970(g_pWorldController, "TPG\t- toggle path grid display");
-                FUN_0040f970(g_pWorldController, "TMS\t- toggle magic stats");
-                FUN_0040f970(g_pWorldController, "TLF\t- toggle load fade");
-                FUN_0040f970(g_pWorldController, "TKS\t- toggle kill stats");
-                FUN_0040f970(g_pWorldController, "TGM\t- toggle god mode");
-                FUN_0040f970(g_pWorldController, "TDT\t- toggle debug text");
-                FUN_0040f970(g_pWorldController, "TDS\t- toggle dialog stats");
-                FUN_0040f970(g_pWorldController, "TFH\t- toggle full help");
-                FUN_0040f970(g_pWorldController, "TCS\t- toggle combat stats");
-                FUN_0040f970(g_pWorldController, "TCL\t- toggle collision");
-                FUN_0040f970(g_pWorldController, "TCG\t- toggle collision grid");
-                FUN_0040f970(g_pWorldController, "TCB\t- toggle collision boxes");
-                FUN_0040f970(g_pWorldController, "TAI\t- toggle AI");
-                FUN_0040f970(g_pWorldController, "T3D\t- test models");
-                FUN_0040f970(g_pWorldController, "SSG\t- show scene graph");
-                FUN_0040f970(g_pWorldController, "SCT\t- stop cell test");
-                FUN_0040f970(g_pWorldController, "ORI\t- output reference info");
-                FUN_0040f970(g_pWorldController, "TW\t\t- toggle world");
-                FUN_0040f970(g_pWorldController, "TS\t\t- toggle sky");
-                FUN_0040f970(g_pWorldController, "TM\t\t- toggle menus");
-                FUN_0040f970(g_pWorldController, "TL\t\t- toggle lights");
-                FUN_0040f970(g_pWorldController, "TG\t\t- toggle grid");
-                FUN_0040f970(g_pWorldController, "TB\t\t- toggle borders");
-                FUN_0040f970(g_pWorldController, "SV\t\t- show variables");
-                FUN_0040f970(g_pWorldController, "ST\t\t- show targets");
-                FUN_0040f970(g_pWorldController, "SG\t\t- show group");
-                FUN_0040f970(g_pWorldController, "SA\t\t- show animation");
-                FUN_0040f970(g_pWorldController, "RA\t\t- reset actors");
-                FUN_0040f970(g_pWorldController, "PT\t\t- purge textures");
-                FUN_0040f970(g_pWorldController, "BC\t\t- beta comment");
+                ConsolePrintf(g_pWorldController, "ToggleScripts - toggle scripts");
+                ConsolePrintf(g_pWorldController, "TestInteriorCells\t- start interior cell test");
+                ConsolePrintf(g_pWorldController, "TestCells\t- start exterior cell test");
+                ConsolePrintf(g_pWorldController, "FixMe\t- Fix Me");
+                ConsolePrintf(g_pWorldController, "TFOW\t- toggle fog of war");
+                ConsolePrintf(g_pWorldController, "MOTO\t- move one to one");
+                ConsolePrintf(g_pWorldController, "TWF\t- toggle wireframe");
+                ConsolePrintf(g_pWorldController, "TWA\t- toggle water");
+                ConsolePrintf(g_pWorldController, "TVM\t- toggle vanity mode");
+                ConsolePrintf(g_pWorldController, "TTS\t- toggle texture string");
+                ConsolePrintf(g_pWorldController, "TST\t- toggle stats");
+                ConsolePrintf(g_pWorldController, "TSO\t- toggle script output");
+                ConsolePrintf(g_pWorldController, "TPG\t- toggle path grid display");
+                ConsolePrintf(g_pWorldController, "TMS\t- toggle magic stats");
+                ConsolePrintf(g_pWorldController, "TLF\t- toggle load fade");
+                ConsolePrintf(g_pWorldController, "TKS\t- toggle kill stats");
+                ConsolePrintf(g_pWorldController, "TGM\t- toggle god mode");
+                ConsolePrintf(g_pWorldController, "TDT\t- toggle debug text");
+                ConsolePrintf(g_pWorldController, "TDS\t- toggle dialog stats");
+                ConsolePrintf(g_pWorldController, "TFH\t- toggle full help");
+                ConsolePrintf(g_pWorldController, "TCS\t- toggle combat stats");
+                ConsolePrintf(g_pWorldController, "TCL\t- toggle collision");
+                ConsolePrintf(g_pWorldController, "TCG\t- toggle collision grid");
+                ConsolePrintf(g_pWorldController, "TCB\t- toggle collision boxes");
+                ConsolePrintf(g_pWorldController, "TAI\t- toggle AI");
+                ConsolePrintf(g_pWorldController, "T3D\t- test models");
+                ConsolePrintf(g_pWorldController, "SSG\t- show scene graph");
+                ConsolePrintf(g_pWorldController, "SCT\t- stop cell test");
+                ConsolePrintf(g_pWorldController, "ORI\t- output reference info");
+                ConsolePrintf(g_pWorldController, "TW\t\t- toggle world");
+                ConsolePrintf(g_pWorldController, "TS\t\t- toggle sky");
+                ConsolePrintf(g_pWorldController, "TM\t\t- toggle menus");
+                ConsolePrintf(g_pWorldController, "TL\t\t- toggle lights");
+                ConsolePrintf(g_pWorldController, "TG\t\t- toggle grid");
+                ConsolePrintf(g_pWorldController, "TB\t\t- toggle borders");
+                ConsolePrintf(g_pWorldController, "SV\t\t- show variables");
+                ConsolePrintf(g_pWorldController, "ST\t\t- show targets");
+                ConsolePrintf(g_pWorldController, "SG\t\t- show group");
+                ConsolePrintf(g_pWorldController, "SA\t\t- show animation");
+                ConsolePrintf(g_pWorldController, "RA\t\t- reset actors");
+                ConsolePrintf(g_pWorldController, "PT\t\t- purge textures");
+                ConsolePrintf(g_pWorldController, "BC\t\t- beta comment");
                 break;
             case 0x136:
                 *(unsigned int*)(*(int*)((char*)g_pWorldController + 0x2e4) + 0x24) ^= 0x800000;
@@ -901,13 +901,13 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                     }
                 }
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x137:
                 *(unsigned int*)(*(int*)((char*)g_pWorldController + 0x2e4) + 0x24) ^= 0x1000000;
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x138:
@@ -925,86 +925,86 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
                 *(unsigned int*)(*(int*)((char*)g_pWorldController + 0x2e4) + 0x24) ^= 0x2000000;
                 TES3_updateFogOfWarRenderState();
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x13b:
                 if (DAT_007cebec == 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 else {
-                    FUN_0040f970(g_pWorldController, "%s", "");
-                    FUN_0040f970(g_pWorldController, "%s", ((BaseObject*)DAT_007cebf4)->GetObjectID());
-                    FUN_0040f970(g_pWorldController, "%s", "");
-                    FUN_0040f970(g_pWorldController, "%s", "");
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", ((BaseObject*)DAT_007cebf4)->GetObjectID());
+                    ConsolePrintf(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                     if (DAT_007cebf4->GetSourceMod() == 0) {
-                        FUN_0040f970(g_pWorldController, "%s", "");
+                        ConsolePrintf(g_pWorldController, "%s", "");
                     }
                     else {
-                        FUN_0040f970(g_pWorldController, "%s", DAT_007cebf4->GetSourceMod());
+                        ConsolePrintf(g_pWorldController, "%s", DAT_007cebf4->GetSourceMod());
                     }
                     void* pCell = FUN_004eb670(DAT_007cebec);
                     if (pCell == 0) {
-                        FUN_0040f970(g_pWorldController, "%s", "");
+                        ConsolePrintf(g_pWorldController, "%s", "");
                     }
                     else {
                         if (((Cell*)pCell)->IsInterior() == 0) {
                             ((Cell*)pCell)->GetExteriorGridY();
                             ((Cell*)pCell)->GetExteriorGridX();
-                            FUN_0040f970(g_pWorldController, "%s", ((BaseObject*)pCell)->GetObjectID());
+                            ConsolePrintf(g_pWorldController, "%s", ((BaseObject*)pCell)->GetObjectID());
                         }
                         else {
-                            FUN_0040f970(g_pWorldController, "%s", ((BaseObject*)pCell)->GetObjectID());
+                            ConsolePrintf(g_pWorldController, "%s", ((BaseObject*)pCell)->GetObjectID());
                         }
                     }
                     void* pStack = (char*)*(void**)((char*)DAT_007cebec + 0x10);
                     if (pStack == 0) {
-                        FUN_0040f970(g_pWorldController, "%s", "");
+                        ConsolePrintf(g_pWorldController, "%s", "");
                     }
                     else {
                         if (*(int*)((char*)pStack + 0x18) == 0) {
-                            FUN_0040f970(g_pWorldController, "%s", "");
+                            ConsolePrintf(g_pWorldController, "%s", "");
                         }
                         if (((BaseObject*)pStack)->GetRaceID() != 0) {
-                            FUN_0040f970(g_pWorldController, "%s", "");
+                            ConsolePrintf(g_pWorldController, "%s", "");
                         }
                     }
                     Reference* pBase = DAT_007cebec->GetLeveledBaseReference();
                     if (pBase != 0) {
                         pBase = DAT_007cebec->GetLeveledBaseReference();
-                        FUN_0040f970(g_pWorldController, "%s", ((BaseObject*)pBase->m_pBaseObject)->GetObjectID());
-                        FUN_0040f970(g_pWorldController, "%s", "");
-                        FUN_0040f970(g_pWorldController, "%s", "");
-                        FUN_0040f970(g_pWorldController, "%s", "");
+                        ConsolePrintf(g_pWorldController, "%s", ((BaseObject*)pBase->m_pBaseObject)->GetObjectID());
+                        ConsolePrintf(g_pWorldController, "%s", "");
+                        ConsolePrintf(g_pWorldController, "%s", "");
+                        ConsolePrintf(g_pWorldController, "%s", "");
                         if (pBase->m_pBaseObject->GetSourceMod() == 0) {
-                            FUN_0040f970(g_pWorldController, "%s", "");
+                            ConsolePrintf(g_pWorldController, "%s", "");
                         }
                         else {
-                            FUN_0040f970(g_pWorldController, "%s", pBase->m_pBaseObject->GetSourceMod());
+                            ConsolePrintf(g_pWorldController, "%s", pBase->m_pBaseObject->GetSourceMod());
                         }
                         void* pCell2 = FUN_004eb670(pBase);
                         if (pCell2 == 0) {
-                            FUN_0040f970(g_pWorldController, "%s", "");
+                            ConsolePrintf(g_pWorldController, "%s", "");
                         }
                         else {
                             if (((Cell*)pCell2)->IsInterior() == 0) {
                                 ((Cell*)pCell2)->GetExteriorGridY();
                                 ((Cell*)pCell2)->GetExteriorGridX();
-                                FUN_0040f970(g_pWorldController, "%s", ((BaseObject*)pCell2)->GetObjectID());
+                                ConsolePrintf(g_pWorldController, "%s", ((BaseObject*)pCell2)->GetObjectID());
                             }
                             else {
-                                FUN_0040f970(g_pWorldController, "%s", ((BaseObject*)pCell2)->GetObjectID());
+                                ConsolePrintf(g_pWorldController, "%s", ((BaseObject*)pCell2)->GetObjectID());
                             }
                         }
                     }
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x13c:
                 FUN_00571110(0);
                 if (DAT_007cebdc != 0) {
-                    FUN_0040f970(g_pWorldController, "%s", "");
+                    ConsolePrintf(g_pWorldController, "%s", "");
                 }
                 break;
             case 0x13d:

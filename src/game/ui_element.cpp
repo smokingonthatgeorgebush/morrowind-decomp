@@ -60,7 +60,7 @@ short Element::GetPropertyType(Property eProperty) {
 }
 
 Element* Element::CreateChild() {
-    Element* pChild = FUN_0057b390();
+    Element* pChild = AllocateChild();
     AttachChild(pChild, 0);
     pChild->m_iUpdateReqTimestamp = clock();
     return pChild;
@@ -189,8 +189,8 @@ const char* Element::GetText() {
 
 void Element::UpdateSceneGraph() {
     if (m_bVisible) {
-        if (m_bFlagPosChanged) FUN_00587050();
-        if (m_pSceneNode) FUN_005871b0();
+        if (m_bFlagPosChanged) UpdateScreenPosition();
+        if (m_pSceneNode) UpdateElementSceneNode();
         for (Element** pp = m_vChildren.begin(); pp != m_vChildren.end(); ) (*pp++)->UpdateSceneGraph();
         m_bFlagPosChanged = false;
         m_bFlagSizeChanged = false;
@@ -198,7 +198,7 @@ void Element::UpdateSceneGraph() {
     }
 }
 
-void Element::FUN_00583400() {
+void Element::ReaddToParent() {
     Element* pParent = m_pParent;
     if (pParent) {
         pParent->RemoveChild(this);

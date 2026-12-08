@@ -164,14 +164,14 @@ bool MobileActor::ApplyHealthDamage(float fDamage, bool bIsPlayerAttack, bool bS
             }
         }
     }
-    if (m_cActorType == 2 && !bIsPlayerAttack) g_pWorldController->FUN_004117d0(fDamage);
+    if (m_cActorType == 2 && !bIsPlayerAttack) g_pWorldController->FlashHitFader(fDamage);
     if (m_kHealth.GetCurrent() <= 1.0f) {
         if (GetFlagBit25() && m_fHoldBreathTime < 0.0f &&
             !g_pDataHandler->GetSoundPlaying(g_pWorldController->m_pSoundDrown, m_pReference)) {
             g_pDataHandler->AddSound(g_pWorldController->m_pSoundDrown, m_pReference, 0, HitSoundVolume(fSwingVolume), 1.0f, false, 0);
         }
         if (ShouldBodyFloat(this)) WaterImpact(true);
-        if (m_pActorAnimationController) m_pActorAnimationController->FUN_0053f120();
+        if (m_pActorAnimationController) m_pActorAnimationController->OnActorDeath();
         m_kActionData.m_ucAnimStateAttack = 0x12;   // dying
         m_kHealth.SetCurrentCapped(0.0f, true);
         FUN_0052d360(0);
@@ -190,6 +190,6 @@ bool MobileActor::ApplyHealthDamage(float fDamage, bool bIsPlayerAttack, bool bS
         float fCurrent = m_kHealth.GetCurrent();
         UI_UpdateFillBar(g_idMenuStat_health_fillbar, fCurrent, fBase);
     }
-    if (m_cActorType != 2 && bIsPlayerAttack) FUN_005f73d0(&m_kHealth);
+    if (m_cActorType != 2 && bIsPlayerAttack) UpdateEnemyHealthBar(&m_kHealth);
     return bKilled;
 }

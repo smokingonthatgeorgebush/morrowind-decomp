@@ -170,7 +170,7 @@ public:
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004aaf40
     // Working names.
     void CalculateAutoCost(int iUnused);                // 0x004ab2e0
-    void FUN_004ab3f0();                                // sums the effect costs
+    void CalculateEffectCost();                    // 0x004ab3f0: working name; sums the effect costs
     bool CanEnchant(Object* pObject);                   // 0x004ab360
     virtual void Copy(BaseObject* pFrom, int iUnused);  // 0x24 (override): 0x004ab530
     char* m_pcObjectID;           // +0x28

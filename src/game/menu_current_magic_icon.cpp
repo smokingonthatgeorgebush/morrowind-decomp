@@ -9,10 +9,10 @@ void UI_UpdateCurrentMagicFromEquipmentStack(void* pUnused1, void* pUnused2, Equ
         pLayout->SetProperty((Property)0xFFFF8063, (int)&UI_CurrentMagicHelpEvent, 0x20);
         Element* pWeapon = pMenu->FindChild(g_idMenuMulti_weapon_icon);
         Element* pMagic = pMenu->FindChild(g_idMenuMulti_magic_icon);
-        pWeapon->FUN_00589680(g_idMenuMulti_magic_icon);
-        pMagic->FUN_00589680(g_idMenuMulti_weapon_icon);
+        pWeapon->SetMenuID(g_idMenuMulti_magic_icon);
+        pMagic->SetMenuID(g_idMenuMulti_weapon_icon);
         UI_SetCurrentMagicIcon(pStack);
-        pWeapon->FUN_00589680(g_idMenuMulti_weapon_icon);
-        pMagic->FUN_00589680(g_idMenuMulti_magic_icon);
+        pWeapon->SetMenuID(g_idMenuMulti_weapon_icon);
+        pMagic->SetMenuID(g_idMenuMulti_magic_icon);
     }
 }
