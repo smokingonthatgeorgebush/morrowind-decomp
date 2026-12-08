@@ -355,8 +355,8 @@ public:
     void ApplyEquippedConstantEffectEnchantments();            // 0x0052cf40
     // The signed angle in degrees from a facing to a point.
     float GetViewToPointWithFacing(float fFacing, NiPoint3* pPoint);   // 0x005264c0
-    void FUN_0052fbb0();                                       // drops what +0x1B8 refers to
-    void FUN_00530390(int iUnknown);                           // drops what +0x1BC refers to
+    void ClearUnknown1B8();                                       // drops what +0x1B8 refers to
+    void ClearUnknown1BC(int iUnknown);                           // drops what +0x1BC refers to
     float CalculateSwimSpeed();                                // 0x005270b0
     float CalculateFlySpeed();                                 // 0x005271f0
     // Magicka, encumbrance and fatigue from the attributes; pChanged limits
@@ -367,7 +367,7 @@ public:
     bool IsKnockedDown();                                      // 0x005275d0
     bool IsKnockedOut();                                       // 0x005275f0
     float GetFatigueTerm();                                    // 0x00527610
-    void FUN_00527680(float fDelta, int iUnknown);             // changes the fatigue
+    void ModFatigue(float fDelta, int iUnknown);             // changes the fatigue
     void ApplyJumpFatigueCost();                               // 0x00527a60
     void UnreadyWeapon();                                      // 0x00528000
     bool IsWeaponAnimNotCreatureAttack();                      // 0x00528050
@@ -562,9 +562,9 @@ MW_ASSERT_SIZE(MobileNPC, 0x56C);
 // The player's bounty and other crime statistics.
 class PlayerBounty {
 public:
-    int FUN_00532df0(const char* pcName);      // a value by name
-    void FUN_0055bbd0(int iDelta);             // changes the bounty
-    void FUN_0055bd90(int iValue);             // sets the bounty
+    int GetValueByName(const char* pcName);      // a value by name
+    void ModBountyValue(int iDelta);             // changes the bounty
+    void SetBountyValue(int iValue);             // sets the bounty
 };
 
 // Where Recall takes the player. Working names.

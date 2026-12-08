@@ -15,7 +15,7 @@ class MobileActor;
 
 class ProcessManager {
 public:
-    void FUN_0056f040(Reference* pReference);   // forgets an actor's AI
+    void ForgetActor(Reference* pReference);   // forgets an actor's AI
     void CheckPlayerDist();               // 0x0056f730
     // False when an active actor nearby forbids resting.
     bool CheckIfCanRest();                // 0x0056f810

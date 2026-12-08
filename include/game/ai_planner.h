@@ -33,7 +33,7 @@ public:
     void StopImpulse();                             // 0x00565320
     void ResetCollisionGroup();                     // 0x00565340
     void ClearCollidingReference();                 // 0x00565380
-    void FUN_00564f90();                // checks the distance to the player
+    void UpdateSimulationByDistance();                // checks the distance to the player
     bool AllowRestingNear();                        // 0x00564fa0
     void EnterLeaveSimulation(bool bEnter);         // 0x00565350
 

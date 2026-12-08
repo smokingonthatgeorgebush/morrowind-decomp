@@ -45,7 +45,7 @@ void WeatherController::DisableSky() {
     m_spSkyRoot->SetAppCulled(true);
     m_spRainRoot->SetAppCulled(true);
     m_spSnowRoot->SetAppCulled(true);
-    if (g_pDataHandler && g_pDataHandler->m_pWaterController) g_pDataHandler->m_pWaterController->FUN_0051dab0(0);
+    if (g_pDataHandler && g_pDataHandler->m_pWaterController) g_pDataHandler->m_pWaterController->SetRipplesShown(0);
     m_spStormRoot->SetAppCulled(true);
     m_pSunGlare->SetAppCulled(true);
     m_fSmoothedSunglareVis = 0.0f;

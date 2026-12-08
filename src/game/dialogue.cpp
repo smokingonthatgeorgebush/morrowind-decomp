@@ -163,7 +163,7 @@ Dialogue::~Dialogue() {
     TES3_SetStringSlot(&m_pcName, 0);
 }
 
-void FUN_004c7d90(float fPercent);   // moves the loading bar
+void UI_SetLoadingBarPosition(float fPercent);   // moves the loading bar
 
 static inline const char* TopicName(Dialogue* pDialogue) {
     return pDialogue->m_pcName ? pDialogue->m_pcName : g_szEmptyString;
@@ -178,7 +178,7 @@ bool Dialogue::SaveRecordSpecific(TES3File* pFile) {
     for (IteratedList::Node* pNode = m_kInfos.GetFirst(); pNode; pNode = m_kInfos.GetNext()) {
         DialogueInfo* pInfo = (DialogueInfo*)pNode->m_pData;
         if (pInfo->GetModified()) {
-            if (pInfo->LoadId()) g_pDataHandler->m_pNonDynamicData->FUN_004b8840(pInfo, 0);
+            if (pInfo->LoadId()) g_pDataHandler->m_pNonDynamicData->SaveObjectRecord(pInfo, 0);
             if (pInfo->m_pLoadLinkNode) {
                 free(pInfo->m_pLoadLinkNode->m_pcName);
                 pInfo->m_pLoadLinkNode->m_pcName = 0;
@@ -303,7 +303,7 @@ void SortDialoguesByNameLength() {
             }
         }
         g_pDataHandler->IncrementLoadedRecords(1);
-        FUN_004c7d90(g_pDataHandler->GetTotalLoadedRecordsFraction() * 100.0f);
+        UI_SetLoadingBarPosition(g_pDataHandler->GetTotalLoadedRecordsFraction() * 100.0f);
     }
 }
 
@@ -312,7 +312,7 @@ static inline void StepLoadingBar(int& iLastPercent) {
     g_pDataHandler->IncrementLoadedRecords(1);
     int iPercent = (int)(g_pDataHandler->GetTotalLoadedRecordsFraction() * 100.0f);
     if (iPercent != iLastPercent) {
-        FUN_004c7d90((float)iPercent);
+        UI_SetLoadingBarPosition((float)iPercent);
         iLastPercent = iPercent;
     }
 }

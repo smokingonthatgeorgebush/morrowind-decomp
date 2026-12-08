@@ -90,7 +90,7 @@ void MobileActor::ApplyRunFatigueCost() {
     float fEncumbrance = m_kEncumbrance.GetNormalized();
     fCost += g_pWorldController->GetFloatGameSetting(GMST_fFatigueRunMult) * fEncumbrance;
     float fDeltaTime = g_pWorldController->m_fDeltaTime;
-    FUN_00527680(-(fDeltaTime * fCost), 1);
+    ModFatigue(-(fDeltaTime * fCost), 1);
 }
 
 void MobileActor::ApplyAttackFatigueCost() {
@@ -99,7 +99,7 @@ void MobileActor::ApplyAttackFatigueCost() {
     fCost += g_pWorldController->GetFloatGameSetting(GMST_fFatigueAttackMult) * fEncumbrance;
     float fWeaponMult = g_pWorldController->GetFloatGameSetting(GMST_fWeaponFatigueMult);
     float fTotal = fCost + GetWeaponSwingWeightProduct() * fWeaponMult;
-    FUN_00527680(-fTotal, 1);
+    ModFatigue(-fTotal, 1);
 }
 
 void MobileActor::ApplyBlockFatigueCost(float fWeaponWeight) {
@@ -107,5 +107,5 @@ void MobileActor::ApplyBlockFatigueCost(float fWeaponWeight) {
     float fEncumbrance = m_kEncumbrance.GetNormalized();
     fCost += g_pWorldController->GetFloatGameSetting(GMST_fFatigueBlockMult) * fEncumbrance;
     float fWeaponMult = g_pWorldController->GetFloatGameSetting(GMST_fWeaponFatigueBlockMult);
-    FUN_00527680(-(fCost + fWeaponWeight * fWeaponMult), 1);
+    ModFatigue(-(fCost + fWeaponWeight * fWeaponMult), 1);
 }

@@ -128,7 +128,7 @@ void AIPlanner::ResetCollisionGroup() {
     if (m_pMobileActor) m_pMobileActor->ResetCollisionGroup();
 }
 
-void AIPlanner::FUN_00564f90() {
+void AIPlanner::UpdateSimulationByDistance() {
     if (m_pMobileActor) m_pMobileActor->EnterLeaveSimulationByDistance();
 }
 

@@ -93,13 +93,13 @@ public:
     Dialogue* FindDialogue(const char* pcID);                  // 0x004ba8d0
     // Topics already known by id are not added again.
     void AddDialogue(Dialogue* pDialogue);                     // 0x004ba8f0
-    void FUN_004b8840(BaseObject* pObject, int i);             // writes the object's record
+    void SaveObjectRecord(BaseObject* pObject, int i);             // writes the object's record
     Cell* GetCellByIndex(unsigned int uiIndex);                // 0x004ba950
     Cell* GetCellByName(const char* pcName);                   // 0x004ba9b0
     // Marks every exterior cell whose name starts with pcName.
     void ShowLocationOnMap(const char* pcName);                // 0x004c8480
     void DrawCellMapMarker(Cell* pCell, int iUnknown);         // 0x004c8540
-    void FUN_004baba0();                                       // calls Cell::DeleteMapImage(0) on every cell
+    void DeleteAllCellMapImages();                                       // calls Cell::DeleteMapImage(0) on every cell
     Cell* GetCellByGrid(int iX, int iY);                       // 0x004baa10
     TES3File* GetGameFile(const char* pcName);                 // 0x004baf80
     const char* GetBaseAnimationFile(int iSex, int iFirstPerson);   // 0x004c2720

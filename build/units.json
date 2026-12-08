@@ -3133,7 +3133,7 @@
         },
         {
           "address": "0x004baba0",
-          "name": "?FUN_004baba0@NonDynamicData@@QAEXXZ"
+          "name": "?DeleteAllCellMapImages@NonDynamicData@@QAEXXZ"
         },
         {
           "address": "0x004baf80",
@@ -115702,7 +115702,7 @@
         },
         {
           "address": "0x00564f90",
-          "name": "?FUN_00564f90@AIPlanner@@QAEXXZ"
+          "name": "?UpdateSimulationByDistance@AIPlanner@@QAEXXZ"
         },
         {
           "address": "0x00565320",

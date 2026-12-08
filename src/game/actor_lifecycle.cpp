@@ -31,6 +31,8 @@ static inline EquipmentStack* FindEquipped(IteratedList& kEquipment, BaseObject*
 // Tried: a ternary, nested and inverted ifs, one call or two, and the search as
 // an inline helper or as GetEquippedItem.
 // Also tried a goto into the found test and the two calls the other way round.
+// Retried with a goto out of the search (165) and the item data taken inside
+// the loop (167, in other registers).
 void Actor::RemoveOneItem(BaseObject* pObject) {
     if (IsActorInstance()) {
         EquipmentStack* pStack = 0;

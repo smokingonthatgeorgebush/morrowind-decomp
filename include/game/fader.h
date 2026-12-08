@@ -25,7 +25,7 @@ public:
     void FadeTo(float fTarget, float fDuration, FaderCallback pfnCallback);   // 0x004096b0
     void AddToQueue(float fTarget, float fDuration, FaderCallback pfnCallback);   // 0x0040a180
     void UpdateMaterialProperty(float fAlpha);    // 0x004098f0: sets m_fCurrentAlpha
-    void FUN_00409ae0(int iUnknown1, int iUnknown2);   // sets up the scene graph
+    void SetUpSceneGraph(int iUnknown1, int iUnknown2);   // sets up the scene graph
     void Destroy();                               // 0x0040a0b0: detaches from the scene, frees the queue
 
     bool m_bActive;                               // +0x00

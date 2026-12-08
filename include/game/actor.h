@@ -182,7 +182,7 @@ class Actor : public SceneObject {
 public:
     Actor();                                                             // 0x00494b50
     virtual ~Actor();                                                    // 0x00494be0
-    void FUN_00494c70(Actor* pBase, int i);                             // takes on the base record's data
+    void CopyFromBaseActor(Actor* pBase, int i);                             // takes on the base record's data
     // Actor flag bit 3. Working name.
     bool GetCloneShared() { return (m_uiActorFlags >> 3) & 1; }
     virtual void VirtualSlot148();

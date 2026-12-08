@@ -42,7 +42,7 @@ void MobManager::RemoveMob(Reference* pReference) {
             switch (pReference->m_pBaseObject->m_kObjectType.Get()) {
             case 0x41455243:   // CREA
             case 0x5F43504E:   // NPC_
-                m_pProcessManager->FUN_0056f040(pReference);
+                m_pProcessManager->ForgetActor(pReference);
                 break;
             }
             m_kCriticalSectionMobs.Enter("MobManager::RemoveMob");
@@ -58,7 +58,7 @@ void ProcessManager::CheckPlayerDist() {
     m_kCriticalSection.Enter("ProcessManager::CheckPlayerDistance");
     IteratedList::Node* pCursor = m_kAIPlanners.m_pCursor;
     for (IteratedList::Node* p = m_kAIPlanners.GetFirst(); p; p = m_kAIPlanners.GetNext()) {
-        if (p->m_pData) ((AIPlanner*)p->m_pData)->FUN_00564f90();
+        if (p->m_pData) ((AIPlanner*)p->m_pData)->UpdateSimulationByDistance();
     }
     m_kAIPlanners.m_pCursor = pCursor;
     m_kCriticalSection.Leave();

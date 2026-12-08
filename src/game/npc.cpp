@@ -332,7 +332,7 @@ NPCInstance::NPCInstance(NPC* pNPC, Reference* pReference) {
     m_kObjectType.m_iType = '_CPN';
     SetDispositionClamped((unsigned char)pNPC->m_cBaseDisposition);
     SetReputationClamped(pNPC->m_ucInitialReputation);
-    FUN_00494c70(m_pNPC, 0);
+    CopyFromBaseActor(m_pNPC, 0);
     if (pReference) {
         m_kInventory.ResolveLeveledLists((MobileActor*)pReference->GetAttachedMobileObject());
     } else {
