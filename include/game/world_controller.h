@@ -33,6 +33,8 @@ class NiNode;
 
 // Game setting (GMST) indices used by the decompiled code.
 enum GameSettingID {
+    GMST_fCorpseClearDelay = 0x435,
+    GMST_fCorpseRespawnDelay = 0x436,
     GMST_sSkillHandtohand = 0x39A,
     GMST_fMinWalkSpeedCreature = 0x3BB,
     GMST_fMaxWalkSpeedCreature = 0x3BC,
@@ -96,6 +98,8 @@ struct WorldControllerRenderCamera {
         float m_fFarPlaneDistance;           // +0x10
         unsigned int m_uiViewportWidth;      // +0x14
         unsigned int m_uiViewportHeight;     // +0x18
+
+        NiPointer<NiCamera> GetCamera();     // 0x00430f70 (folded)
     };
     void* m_pVTable;                         // +0x00
     NiPointer<NiRenderer> m_spRenderer;      // +0x04
@@ -203,7 +207,10 @@ public:
     WorldControllerRenderCamera m_kArmCamera;            // +0x150
     WorldControllerRenderCamera m_kMenuCamera;           // +0x17C
     char m_aCharacterRenderTarget[0x84];                 // +0x1A8: a render target, not declared yet
-    char m_aMapRenderTarget[0x84];                       // +0x22C: a render target, not declared yet
+    char m_aMapRenderTargetHead[0x40];                   // +0x22C: a render target, not declared yet
+    int m_iMapImageWidth;                                // +0x26C
+    int m_iMapImageHeight;                               // +0x270
+    char m_aMapRenderTargetTail[0x84 - 0x48];            // +0x274
     WorldControllerRenderCamera m_kShadowCamera;         // +0x2B0
     void* m_pShadowManager;                  // +0x2DC
     void* m_pMapController;                  // +0x2E0

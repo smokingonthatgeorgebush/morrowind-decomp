@@ -166,6 +166,10 @@ public:
     bool GetCloneShared() { return (m_uiActorFlags >> 3) & 1; }
     virtual void VirtualSlot148();
     virtual Actor* GetBaseActor();                                       // 0x14C: working name
+    virtual void VirtualSlot150();
+    virtual void VirtualSlot154();
+    virtual void VirtualSlot158();
+    virtual void InitializeReference(Reference* pReference);             // 0x15C: working name
     // Without a mobile the stacks are simply dropped.
     void UnequipAllItems(MobileActor* pMobile);                          // 0x00496680
     EquipmentStack* UnequipItem(BaseObject* pObject, bool bDeleteStack, MobileActor* pMobile,

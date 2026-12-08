@@ -1,6 +1,7 @@
 // TES3::Cell: the name, grid coordinates (interior cells reuse the memory, so the
 // accessors check the interior flag first) and adding references.
 #include <string.h>
+#include <ni/NiNode.h>
 #include <game/cell.h>
 #include <game/reference.h>
 #include <game/region.h>
@@ -8,6 +9,8 @@
 #include <game/util.h>
 #include <game/data_handler.h>
 #include <game/game_setting.h>
+#include <game/container.h>
+#include <game/static.h>
 
 void Cell::SetModified(bool bModified) {
     unsigned char* pucFlags = (unsigned char*)&m_uiCellFlags;
@@ -229,10 +232,6 @@ int FogOfWar::Save(TES3File* pFile) {
     return pFile->WriteChunkData('8MAN', m_auiBits, sizeof(m_auiBits));
 }
 
-InteriorFogOfWar::~InteriorFogOfWar() {
-    delete m_pNext;
-}
-
 int InteriorFogOfWar::Save(TES3File* pFile) {
     struct {
         signed char m_cX;
@@ -341,4 +340,121 @@ void Cell::AddMovedReference(Reference* pReference) {
         if (!m_pMovedReferences) m_pMovedReferences = new IteratedList;
         m_pMovedReferences->AddTail(pMoved);
     }
+}
+
+// NOT MATCHING YET (0x004dc0a0): the same code with the reference and the
+// moved-reference entry in each other's registers, 4 bytes longer.
+void Cell::AddReference(Reference* pReference) {
+    if (!pReference) return;
+    if (pReference->GetFromMaster() || pReference->GetLeveledBaseReference()) {
+        if (pReference->GetMovedReference()) {
+            CellMovedReference* pMoved = FindMovedReference(pReference);
+            if (pMoved) {
+                pReference->SetFlagMovedRef(false);
+                RemoveMovedReference(pMoved);
+                delete pMoved;
+            }
+        } else {
+            Cell* pOriginal = pReference->GetCell();
+            if (pOriginal != this && pOriginal) {
+                pReference->SetFlagMovedRef(true);
+                pOriginal->SetObjectModified(true);
+                pOriginal->AddMovedReference(pReference);
+            }
+        }
+    }
+    if (pReference->GetOwningCollection()) pReference->GetOwningCollection()->Remove(pReference);
+    InsertReference(pReference);
+}
+
+void Cell::AddMapNote(const float* pfPosition, int iUnknown08, const char* pcText) {
+    if (!pcText) return;
+    int iLength = strlen(pcText);
+    if (!iLength) return;
+    if (!m_pMapNotes) m_pMapNotes = new IteratedList;
+    else RemoveMapNote(pfPosition);
+    MapNote* pNote = new MapNote;
+    pNote->m_fX = pfPosition[0];
+    pNote->m_fY = pfPosition[1];
+    pNote->m_iUnknown08 = iUnknown08;
+    pNote->m_pcText = (char*)malloc(iLength + 1);
+    memset(pNote->m_pcText, 0, iLength + 1);
+    strcpy(pNote->m_pcText, pcText);
+    m_pMapNotes->AddTail(pNote);
+    SetObjectModified(true);
+}
+
+Reference* Cell::CreateLootBag(Reference* pReference) {
+    Reference* pBag = 0;
+    if (g_pLootBag && pReference) {
+        pBag = new Reference;
+        pBag->m_pBaseObject = (PhysicalObject*)g_pLootBag;
+        NiPoint3 kPosition;
+        kPosition = pReference->m_kPosition;
+        NiPoint3 kMinimum;
+        kPosition.z += pReference->m_pBaseObject->GetBoundingBoxMin(&kMinimum)->z;
+        if (!g_pLootBag->GetSceneGraphNode()) pBag->GetSceneGraphNode();
+        NiPoint3 kBagMinimum;
+        kPosition.z -= g_pLootBag->GetBoundingBoxMin(&kBagMinimum)->z;
+        pBag->m_kPosition = kPosition;
+        g_pLootBag->InitializeReference(pBag);
+        pBag->SetObjectModified(true);
+        pBag->m_pBaseObject->SetObjectModified(true);
+        InsertReference(pBag);
+        pBag->ResetVisualNode(false);
+    }
+    return pBag;
+}
+
+Cell::Cell() : m_kActors(0), m_kPersistentRefs(0), m_kTemporaryRefs(0) {
+    memset(&m_uiCellFlags, 0, 5 * sizeof(unsigned int));
+    m_kPersistentRefs.m_pCell = this;
+    m_kActors.m_pCell = this;
+    g_pcAnimGroupListName = "CELL constructor tempobjlist";
+    m_kTemporaryRefs.m_pCell = this;
+    m_pFogOfWar = 0;
+    m_pMoveRefSourceIDs = 0;
+    m_pMapImage = 0;
+    m_pLastModifyingFile = 0;
+    m_pMovedReferences = 0;
+    m_kObjectType.m_iType = 'LLEC';
+    m_pStaticObjectsRoot = 0;
+    m_pPathGrid = 0;
+    m_fWaterLevel = 0.0f;
+    m_pcName = 0;
+    char szName[64];
+    strcpy(szName, g_szEmptyString);
+    TES3_SetStringSlot(&m_pcName, szName);
+    m_pMapNotes = 0;
+}
+
+// NOT MATCHING YET (0x004db660): the last NiPointer release must call
+// NiRefObject::DecRefCount (VC6's inline budget runs out there); ours
+// inlines it, 10 bytes longer.
+Cell::~Cell() {
+    m_pPickObjectsRoot = 0;
+    if (!GetInteriorFlag() && m_pLandscape) delete m_pLandscape;
+    if (m_pPathGrid) delete m_pPathGrid;
+    m_kPersistentRefs.Clear();
+    m_kActors.Clear();
+    DeleteMapImage(0);
+    m_kTemporaryRefs.Clear();
+    while (m_kAllSourceMods.m_uiCount) {
+        IteratedList::Node* pNode = m_kAllSourceMods.GetFirst();
+        delete (CellSourceMod*)pNode->m_pData;
+        m_kAllSourceMods.RemoveNode(pNode);
+    }
+    if (m_pMoveRefSourceIDs) delete m_pMoveRefSourceIDs;
+    if (GetInteriorFlag()) {
+        if (m_pInteriorFogOfWar) delete m_pInteriorFogOfWar;
+    } else {
+        if (m_pFogOfWar) delete m_pFogOfWar;
+    }
+    m_pFogOfWar = 0;
+    DeleteMovedReferences();
+    char szName[64];
+    strcpy(szName, g_szEmptyString);
+    TES3_SetStringSlot(&m_pcName, szName);
+    RemoveAllMapNotes();
+    delete m_pMapNotes;
 }

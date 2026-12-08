@@ -293,6 +293,8 @@ extern MobileCollisionHandler g_kMobileCollisionHandler;   // 0x007cf5b8: workin
 
 class MobileActor : public MobileObject {
 public:
+    Actor* GetActorBase();                                     // 0x00521610: working name
+    void Resurrect(bool bResetState);                          // 0x00529af0: working name
     virtual bool OnObjectCollision(int iCollision, bool b);    // 0x84 (override): 0x005233b0
     virtual bool OnTerrainCollision(int iCollision);           // 0x88 (override): 0x00523310
     virtual void OnActorCollision(int iCollision);             // 0x80 (override): 0x005234a0

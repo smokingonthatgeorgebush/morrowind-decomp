@@ -106,7 +106,7 @@ public:
     virtual void ReevaluateEquipment();                    // 0x110
     virtual void VirtualSlot114();
     virtual void VirtualSlot118();
-    virtual void ResetVisualNode();                        // 0x11C
+    virtual void ResetVisualNode(bool bUnknown);           // 0x11C
     virtual float GetScale();                              // 0x120
     virtual void SetScale(float fScale, bool bClamp);      // 0x124
     virtual void VirtualSlot128();
@@ -122,6 +122,9 @@ public:
     bool GetSharedStrings() { return (m_uiObjectFlags >> 3) & 1; }
     bool GetDeleted() { return (m_uiObjectFlags >> 5) & 1; }
     bool GetModified() { return (m_uiObjectFlags >> 1) & 1; }
+    bool GetFromMaster() { return m_uiObjectFlags & 1; }
+    bool GetMovedReference() { return (m_uiObjectFlags >> 6) & 1; }
+    bool GetPersistent() { return (m_uiObjectFlags >> 10) & 1; }
     // True for actor and container instances, and for base ones without actor
     // flag 8. Working name.
     bool IsActorInstance();                         // 0x004f0ff0
