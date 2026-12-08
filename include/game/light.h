@@ -5,8 +5,11 @@
 #include <game/iterated_list.h>
 #include <game/object.h>
 
+class MobileActor;
+
 class Light : public SceneObject {
 public:
+    void LightActor(MobileActor* pMobile);   // 0x004d3580: working name
     virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004d2120
     virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x004d1d30
     virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004d1dc0
@@ -24,7 +27,7 @@ public:
     int m_iTime;                       // +0x60
     int m_iRadius;                     // +0x64
     unsigned char m_aucColor[4];       // +0x68
-    unsigned int m_uiFlags;            // +0x6C
+    unsigned int m_uiFlags;            // +0x6C: bit 1 is "can be carried"
     Sound* m_pSound;                   // +0x70: the sound's id until resolved
 };
 MW_ASSERT_OFFSET(Light, m_kStolenList, 0x34);

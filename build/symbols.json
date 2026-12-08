@@ -2171,7 +2171,6 @@
     "?GetReferencePosition@MobileObject@@QAEPAVNiPoint3@@XZ": "0x0055fe60",
     "?AddItem@Inventory@@QAEXPAVMobileActor@@PAVBaseObject@@H_NPAPAVItemData@@@Z": "0x00498530",
     "?GetBoltEffect@MagicEffect@@QAEPAXXZ": "0x004a9ed0",
-    "?RemoveItem@Inventory@@QAEPAVItemData@@PAVMobileActor@@PAVBaseObject@@PAV2@@Z": "0x00499370",
     "??_7Actor@@6B@": "0x007478e0",
     "?FindReferenceOfObject@Cell@@QAEPAVReference@@PAVBaseObject@@_N@Z": "0x004dbd60",
     "?g_aiObjectTypeTags@@3PAHA": "0x007925fc",
@@ -2300,7 +2299,6 @@
     "?SetNodeAlpha@@YAXPAVNiNode@@M@Z": "0x00467790",
     "?g_aiMagicEffectNameSettings@@3PAHA": "0x0079454c",
     "?SwapWithPrevious@Element@@QAEXH@Z": "0x00583420",
-    "?AddItemCount@Inventory@@QAEXPAVMobileActor@@PAVBaseObject@@HH@Z": "0x00497cd0",
     "?UI_ShowItemRemovedMessage@@YAXPAVBaseObject@@HH@Z": "0x005d2150",
     "?g_pGoldItem@@3PAVBaseObject@@A": "0x00791c60",
     "?GetTemporaryRefs@Cell@@QAEPAVReferenceList@@XZ": "0x004de060",
@@ -2357,6 +2355,12 @@
     "?MoveToCollision@MobileProjectile@@QAEXPAUCollision@@@Z": "0x00573670",
     "?AttachChild@Element@@QAEXPAV1@H@Z": "0x0057b740",
     "?g_pTravelMarkerObject@@3PAVPhysicalObject@@A": "0x007ce210",
-    "?PlaceReference@NonDynamicData@@QAEXPAVPhysicalObject@@PAVNiPoint3@@1AA_NPAVReference@@PAVCell@@@Z": "0x004c0e80"
+    "?PlaceReference@NonDynamicData@@QAEXPAVPhysicalObject@@PAVNiPoint3@@1AA_NPAVReference@@PAVCell@@@Z": "0x004c0e80",
+    "?AddItemCount@Inventory@@QAEHPAVMobileActor@@PAVBaseObject@@HH@Z": "0x00497cd0",
+    "?DAT_007d3b30@@3VIteratedList@@A": "0x007d3b30",
+    "?g_akGoldPiles@@3PAUGoldPile@@A": "0x00791c58",
+    "?UI_UpdateContainerContents@@YAXH@Z": "0x005e3070",
+    "?LightActor@Light@@QAEXPAVMobileActor@@@Z": "0x004d3580",
+    "?AddItemByReference@Inventory@@QAEPAVItemData@@PAVMobileActor@@PAVReference@@PAH@Z": "0x00497bc0"
   }
 }

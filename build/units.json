@@ -115453,6 +115453,44 @@
           "name": "?SaveAIPackage@@YAXPAUAIPackageConfig@@PAVTES3File@@@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/item_data_array.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004974a0",
+          "name": "??_GItemDataArray@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004975d0",
+          "name": "?SetAt@ItemDataArray@@QAEXIABQAVItemData@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/creature_flags.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049c3a0",
+          "name": "?CanSwim@Creature@@QAE_NXZ"
+        },
+        {
+          "address": "0x0049c3b0",
+          "name": "?CanWalk@Creature@@QAE_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/inventory_light.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049b670",
+          "name": "?UpdateInternalLight@Inventory@@QAEXPAVMobileActor@@@Z"
+        }
+      ]
     }
   ]
 }
