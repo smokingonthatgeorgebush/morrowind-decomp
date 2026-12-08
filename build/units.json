@@ -114557,6 +114557,10 @@
           "name": "?SetActorFlag40@MobileActor@@UAEX_N@Z"
         },
         {
+          "address": "0x005264a0",
+          "name": "?GetAnimationAttachment@MobileActor@@UAEPAVAnimationData@@XZ"
+        },
+        {
           "address": "0x00529880",
           "name": "?WaterImpact@MobileActor@@UAEX_N@Z"
         },
@@ -114599,6 +114603,42 @@
         {
           "address": "0x0054dbf0",
           "name": "?GetDispositionRaw@MobileNPC@@UAEHXZ"
+        },
+        {
+          "address": "0x00558660",
+          "name": "?ApplyArmorRating@MobileCreature@@UAEMMM_N@Z"
+        },
+        {
+          "address": "0x005590e0",
+          "name": "?OnReleaseProjectile@MobileCreature@@UAEXXZ"
+        },
+        {
+          "address": "0x0055a460",
+          "name": "?SetSkillValues@MobileCreature@@QAEXPBH@Z"
+        },
+        {
+          "address": "0x0055a880",
+          "name": "?GetSkillValue@MobileCreature@@UAEMH@Z"
+        },
+        {
+          "address": "0x0055a8b0",
+          "name": "?GetReadiedWeaponCurrentSkill@MobileCreature@@UAEMXZ"
+        },
+        {
+          "address": "0x0055a8c0",
+          "name": "?GetWeaponAttackMin@MobileCreature@@UAEHXZ"
+        },
+        {
+          "address": "0x0055a950",
+          "name": "?GetWeaponAttackMax@MobileCreature@@UAEHXZ"
+        },
+        {
+          "address": "0x0055a9e0",
+          "name": "?CalculateWeaponDamage@MobileCreature@@UAEXXZ"
+        },
+        {
+          "address": "0x0055aa70",
+          "name": "?GetReadiedWeaponAnimationGroup@MobileCreature@@UAEEXZ"
         },
         {
           "address": "0x00561f50",
