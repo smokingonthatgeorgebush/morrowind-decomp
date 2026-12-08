@@ -114799,6 +114799,44 @@
           "name": "?ApplyShieldWear@MobileActor@@QAEXM@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/mobile_actor_notices.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0051feb0",
+          "name": "?NotifyActorDeadOrDestroyed@MobileActor@@QAEXPAV1@@Z"
+        },
+        {
+          "address": "0x005264c0",
+          "name": "?GetViewToPointWithFacing@MobileActor@@QAEMMPAVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x0052cf40",
+          "name": "?ApplyEquippedConstantEffectEnchantments@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/animation_movement_speed.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053e1a0",
+          "name": "?CalculateMovementSpeed@ActorAnimationController@@QAEMXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/inventory_item_data.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004997f0",
+          "name": "?DeleteItemData@Inventory@@QAEXPAVBaseObject@@PAVItemData@@@Z"
+        }
+      ]
     }
   ]
 }

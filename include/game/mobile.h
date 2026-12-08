@@ -228,6 +228,10 @@ struct ActionData {
     NiPoint3 m_kLastPositionBeforeCombat;    // +0x54
     NiPoint3 m_kWalkDestination;             // +0x60
     float m_fLastWitnessedCrimeTimestamp;    // +0x6C
+
+    // Working names; the second argument is unused.
+    void SetTarget(MobileActor* pActor, int iUnused);      // 0x0052e870
+    void SetHitTarget(MobileActor* pActor, int iUnused);   // 0x0052e890
 };
 MW_ASSERT_OFFSET(ActionData, m_ucAnimStateAttack, 0x11);
 MW_ASSERT_OFFSET(ActionData, m_pNockedProjectile, 0x34);
@@ -337,6 +341,14 @@ public:
     Cell* GetCell();                                           // 0x00521630
     float GetBootsWeight();                                    // 0x00526f30
     float CalculateRunSpeed();                                 // 0x00527050
+    float CalculateSwimRunSpeed();                             // 0x00527130: working name
+    // Another actor died or is going away: forget about it.
+    void NotifyActorDeadOrDestroyed(MobileActor* pActor);      // 0x0051feb0
+    void ApplyEquippedConstantEffectEnchantments();            // 0x0052cf40
+    // The signed angle in degrees from a facing to a point.
+    float GetViewToPointWithFacing(float fFacing, NiPoint3* pPoint);   // 0x005264c0
+    void FUN_0052fbb0();                                       // drops what +0x1B8 refers to
+    void FUN_00530390(int iUnknown);                           // drops what +0x1BC refers to
     float CalculateSwimSpeed();                                // 0x005270b0
     float CalculateFlySpeed();                                 // 0x005271f0
     // Magicka, encumbrance and fatigue from the attributes; pChanged limits
@@ -482,6 +494,7 @@ public:
 
 class MobileNPC : public MobileActor {
 public:
+    virtual float CalculateWalkSpeed();                        // 0xB4 (override): 0x00526f70
     SkillStatistic m_akSkills[27];         // +0x3B0
     Actor* m_pNPCInstance;                 // +0x560: an NPC instance
     virtual void SetReference(BaseObject* pObject);            // 0x4C (override): 0x0054caf0
