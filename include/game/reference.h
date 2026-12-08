@@ -46,6 +46,9 @@ struct LightAttachmentData {
     NiLight* m_pLight;       // +0x00
 };
 
+// Working names: a light's radius, and lighting what is under a node.
+float GetLightRadius(NiLight* pLight);              // 0x004d1b80
+void AttachLightToNodes(NiLight* pLight, NiNode* pNode, int iRadius, int i1, int i2, int i3);   // 0x004d2f40
 // Removes a dynamic light from the nodes it affects.
 void FUN_004d3360(NiLight* pLight);
 
@@ -176,6 +179,7 @@ public:
     Reference* GetActionReference();                // 0x004e5650
     Reference* GetLeveledBaseReference();           // 0x004e7ee0: actors placed by a leveled list
     void DetachDynamicLightFromAffectedNodes();     // 0x004eba00
+    void UpdateLightingInCell(Cell* pCell);         // 0x004eb7b0: working name
     // Attachment setters (working names).
     AnimationStateAttachment* AddAnimationStateAttachment();                                   // 0x004e4d00
     Attachment* SetAttachedBodyPartManager(BodyPartManager* pManager);    // 0x004e4fb0

@@ -2284,6 +2284,17 @@
     "?FUN_00530390@MobileActor@@QAEXH@Z": "0x00530390",
     "?RemovePackage@AIPlanner@@QAEXH@Z": "0x00564bd0",
     "?GetFacingTo@ActorAnimationController@@QAEMPAVNiPoint3@@@Z": "0x0053efa0",
-    "?ActivateEquippedMagic@MagicInstanceController@@QAEXPAVReference@@PAUEquipmentStack@@PAUMagicSourceCombo@@@Z": "0x00454a60"
+    "?ActivateEquippedMagic@MagicInstanceController@@QAEXPAVReference@@PAUEquipmentStack@@PAUMagicSourceCombo@@@Z": "0x00454a60",
+    "?g_uiExteriorCellBufferSize@@3IA": "0x007c9b48",
+    "?g_uiInteriorCellBufferSize@@3IA": "0x007c9b10",
+    "?UpdateLightingInCell@Reference@@QAEXPAVCell@@@Z": "0x004eb7b0",
+    "?GetLightRadius@@YAMPAVNiLight@@@Z": "0x004d1b80",
+    "?AttachLightToNodes@@YAXPAVNiLight@@PAVNiNode@@HHHH@Z": "0x004d2f40",
+    "?g_idMagicSelectedProperty@@3FA": "0x007d4448",
+    "?UI_SetHudMagicText@@YAXPBD0H@Z": "0x005f4e70",
+    "?UI_UpdateCurrentMagicFillBar@@YAXHHMMM@Z": "0x005f5500",
+    "?RemoveMob@MobManager@@QAEXPAVReference@@@Z": "0x005637f0",
+    "?SetCurrentMagicFromSourceCombo@MobileActor@@QAEXPAXH@Z": "0x0052b220",
+    "?SetCurrentMagicFromEquipmentStack@MobileActor@@QAEXPAUEquipmentStack@@@Z": "0x0052b2a0"
   }
 }
