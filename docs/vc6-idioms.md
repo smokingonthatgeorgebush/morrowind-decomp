@@ -508,3 +508,23 @@ if (!pMobManager->ContainsCollider(pStillThere->m_spSceneNode)) { ... }
 `p->m_bDone = true; p->VirtualCall();` loads the vtable first. Writing the flag
 through the array slot while calling through the local keeps the store first
 (AIPlanner::RemoveCurrentPackage, 0x00564c50).
+
+## A destructor whose base class stores come after the cleanup
+
+If the original inlines the base destructor but writes the base vtable after the
+cleanup code, the cleanup is also written in the derived destructor body, through
+a shared inline member (AIPackage::Release). VC6 then drops the base class's
+second copy as dead.
+
+```cpp
+AIPackage::~AIPackage() { m_bDone = true; Release(); m_iPackageType = -1; }
+AIPackageTravel::~AIPackageTravel() { Finalize(); Release(); }
+```
+
+If instead an `operator delete` in the cleanup leaves an extra exception state
+store, include `<new>` so it is declared `throw()`.
+
+## A member read again after every call
+
+An inline helper that takes the owning object, not the member pointer, makes
+VC6 reload the member after each call (the AIPackage `Finalize` overrides).

@@ -114748,15 +114748,15 @@
       "functions": [
         {
           "address": "0x00532f50",
-          "name": "?IsRunning@AIPackage@@QAE_NXZ"
+          "name": "?IsRunning@AIPackage@@UAE_NXZ"
         },
         {
           "address": "0x005331b0",
-          "name": "?WalkToTarget@AIPackage@@QAE_NXZ"
+          "name": "?WalkToTarget@AIPackage@@UAE_NXZ"
         },
         {
           "address": "0x00534080",
-          "name": "?Finalize@AIPathPackage@@QAEXXZ"
+          "name": "?Finalize@AIPackageWander@@UAEXXZ"
         }
       ]
     },
@@ -115961,6 +115961,74 @@
         {
           "address": "0x00572600",
           "name": "??1MobileProjectile@@UAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ai_package_classes.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00532ec0",
+          "name": "??_GAIPackage@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x00532f10",
+          "name": "??1AIPackage@@UAE@XZ"
+        },
+        {
+          "address": "0x00533340",
+          "name": "??1AIPackageWander@@UAE@XZ"
+        },
+        {
+          "address": "0x005342c0",
+          "name": "??1AIPackageTravel@@UAE@XZ"
+        },
+        {
+          "address": "0x00534a40",
+          "name": "??0AIPackageEscort@@QAE@XZ"
+        },
+        {
+          "address": "0x00534ad0",
+          "name": "??1AIPackageEscort@@UAE@XZ"
+        },
+        {
+          "address": "0x00535540",
+          "name": "??1AIPackageFollow@@UAE@XZ"
+        },
+        {
+          "address": "0x005361c0",
+          "name": "??0AIPackageActivate@@QAE@XZ"
+        },
+        {
+          "address": "0x00536220",
+          "name": "??1AIPackageActivate@@UAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ai_package_finalize.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00534900",
+          "name": "?Finalize@AIPackageTravel@@UAEXXZ"
+        },
+        {
+          "address": "0x00535190",
+          "name": "?Finalize@AIPackageEscort@@UAEXXZ"
+        },
+        {
+          "address": "0x00535610",
+          "name": "?Finalize@AIPackageFollow@@UAEXXZ"
+        },
+        {
+          "address": "0x00536290",
+          "name": "?SetTargetReference@AIPackageActivate@@QAEXPAVReference@@@Z"
+        },
+        {
+          "address": "0x005363f0",
+          "name": "?Finalize@AIPackageActivate@@UAEXXZ"
         }
       ]
     }

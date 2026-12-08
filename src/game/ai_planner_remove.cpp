@@ -8,11 +8,11 @@
 // before the store.
 static inline void NotifyDone(AIPackage** ppSlot, AIPackage* pPackage) {
     (*ppSlot)->m_bDone = true;
-    ((AIPackageInterface*)pPackage)->VirtualSlot10();
+    pPackage->Finalize();
 }
 
 static inline void DeletePackage(AIPackage* pPackage) {
-    delete (AIPackageInterface*)pPackage;
+    delete pPackage;
 }
 
 // NOT MATCHING YET (0x00564b30): the original stores the done flag before it
