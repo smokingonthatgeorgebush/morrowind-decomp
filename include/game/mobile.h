@@ -567,10 +567,7 @@ public:
     int m_aiLevelupPerAttributeCount[8];   // +0x56C
     int m_aiLevelupPerSpecialization[3];   // +0x58C
     PlayerBounty* m_pBounty;               // +0x598
-    void* m_pLastUsedMortar;               // +0x59C
-    void* m_pLastUsedAlembic;              // +0x5A0
-    void* m_pLastUsedCalcinator;           // +0x5A4
-    void* m_pLastUsedRetort;               // +0x5A8
+    void* m_apLastUsedApparatus[4];        // +0x59C: mortar, alembic, calcinator, retort
     void* m_pClawMultiplier;               // +0x5AC: a GlobalVariable
     bool m_bControlsDisabled;              // +0x5B0
     bool m_bJumpingDisabled;               // +0x5B1

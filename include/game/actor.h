@@ -68,6 +68,19 @@ struct ItemDataArray {
         }
     }
 
+    // The same, handing the removed element back.
+    ItemData* TakeAndFill(unsigned int uiIndex) {
+        if (uiIndex >= m_uiSize) return 0;
+        m_uiSize--;
+        ItemData* pItemData = m_pData[uiIndex];
+        m_pData[uiIndex] = m_pData[m_uiSize];
+        m_pData[m_uiSize] = 0;
+        if (pItemData) m_uiFilled--;
+        return pItemData;
+    }
+
+    void SetAt(unsigned int uiIndex, ItemData* const& rpItemData);   // 0x004975d0
+
     // NiTArray::RemoveAt, without shrinking.
     void RemoveAt(unsigned int uiIndex) {
         if (uiIndex < m_uiMaxSize) {
@@ -127,7 +140,14 @@ public:
     void RemoveItemByCondition(MobileActor* pMobile, int iCondition);   // 0x0049ab60
     void RemoveItemData(MobileActor* pMobile, BaseObject* pObject, ItemData* pItemData);   // 0x00499170
     // Takes one away and hands back its item data, if any. Working name.
-    ItemData* RemoveItem(MobileActor* pMobile, BaseObject* pObject, ItemData* pItemData);   // 0x00499370
+    ItemData* RemoveItem(MobileActor* pMobile, BaseObject* pObject, unsigned int uiIndex);   // 0x00499370
+    // Takes iCount away, or the one holding pItemData; returns the count taken. Working name.
+    int RemoveItemCount(MobileActor* pMobile, BaseObject* pObject, ItemData* pItemData, int iCount,
+                        bool bDeleteItemData);       // 0x00499550
+    // Adds what a placed reference stands for. Working name.
+    ItemData* AddItemByReference(MobileActor* pMobile, Reference* pReference, int* piCount);   // 0x00497bc0
+    // Lights the best carried light, if the actor has no light effect. Working name.
+    void UpdateInternalLight(MobileActor* pMobile);  // 0x0049b670
     ItemStack* FindBestAmmo(Weapon* pWeapon);        // 0x0049b570
     void UpdateContentFlags();                       // 0x0049b600
     Apparatus* FindBestApparatus(int iType);         // 0x0049b770
@@ -138,11 +158,13 @@ public:
     // Replaces every leveled item stack with items picked from the list.
     void ResolveLeveledLists(MobileActor* pMobile);   // 0x0049a190
     // Adds without item data. Working name.
-    void AddItemCount(MobileActor* pMobile, BaseObject* pObject, int iCount, int iUnknown);   // 0x00497cd0
+    int AddItemCount(MobileActor* pMobile, BaseObject* pObject, int iCount, int iUnknown);   // 0x00497cd0
     // Deletes one instance's data from its stack.
     void DeleteItemData(BaseObject* pObject, ItemData* pItemData);   // 0x004997f0
     void FUN_0049a2b0();                             // 0x0049a2b0: working name
     void FUN_0049a4c0(Reference* pReference);        // 0x0049a4c0
+
+    bool GetFlagBit(int iBit) { return ((unsigned int)(signed char)m_ucFlags >> iBit) & 1; }
 
     // Bit 0: the stacks point at their objects; while it is clear (just
     // loaded) m_pObject holds the object's id instead.
@@ -171,6 +193,10 @@ public:
     virtual void InitializeReference(Reference* pReference);             // 0x15C: working name
     // Without a mobile the stacks are simply dropped.
     void UnequipAllItems(MobileActor* pMobile);                          // 0x00496680
+    // Gives a placed base actor its own instance; null if it shares the base.
+    Actor* CreateInstance(Reference* pReference);                        // 0x00496ff0: working name
+    // Adds to the inventory, with the actor's mobile if it has one; returns the count.
+    int AddToInventory(BaseObject* pObject, int iCount, int iUnknown);   // 0x004957f0: working name
     EquipmentStack* UnequipItem(BaseObject* pObject, bool bDeleteStack, MobileActor* pMobile,
                                 bool bUpdateGUI, ItemData* pItemData);   // 0x00496710
     EquipmentStack* GetEquippedItemExact(BaseObject* pObject, ItemData* pItemData);   // 0x00496d90

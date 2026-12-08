@@ -34,6 +34,7 @@ public:
 MW_ASSERT_OFFSET(InventoryTile, m_uiFlags, 0x18);
 MW_ASSERT_OFFSET(InventoryTile, m_iTileType, 0x3C);
 
+class Actor;
 class Inventory;
 
 class InventoryData {
@@ -42,6 +43,13 @@ public:
     InventoryTile* FindTile(BaseObject* pItem);   // 0x00633e80: a type-2 tile with flag 8
     void DeleteAllTiles();                        // 0x006321d0
     void ClearIcons(int iTileType);               // 0x00632270 (MWSE ClearIcons)
+    // Working names.
+    void RemoveTile(InventoryTile* pTile, bool bUpdate);   // 0x00632330
+    // Sets the count of an item's type-2 tile, removing it if the count was
+    // already that.
+    void SetItemTileCount(BaseObject* pItem, int iCount);  // 0x00633ec0
+    // Drops the tiles of equipped items; a clothing stack just loses one.
+    int RemoveEquippedTiles(Actor* pActor, int iTileType);   // 0x00633d10
     void AddInventoryItems(Inventory* pInventory, int iTileType);   // 0x00633510
 
     std::vector<InventoryTile*> m_vecTiles;  // +0x00
@@ -50,5 +58,7 @@ public:
     int m_aiUnknown14[4];                    // +0x14
 };
 MW_ASSERT_SIZE(InventoryData, 0x24);
+
+void SetInventoryTileCount(InventoryTile* pTile, int iCount);   // 0x005d0fc0: working name
 
 #endif // GAME_INVENTORY_DATA_H

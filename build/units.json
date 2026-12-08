@@ -2011,6 +2011,10 @@
         {
           "address": "0x00633e80",
           "name": "?FindTile@InventoryData@@QAEPAVInventoryTile@@PAVBaseObject@@@Z"
+        },
+        {
+          "address": "0x00633ec0",
+          "name": "?SetItemTileCount@InventoryData@@QAEXPAVBaseObject@@H@Z"
         }
       ]
     },
@@ -3528,6 +3532,10 @@
           "name": "??0TravelDestinationAttachment@@QAE@PAX@Z"
         },
         {
+          "address": "0x004e52d0",
+          "name": "?RemoveTravelDestinationAttachment@Reference@@QAEXXZ"
+        },
+        {
           "address": "0x004e5340",
           "name": "?GetAttachedTravelDestination@Reference@@QAEPAXXZ"
         },
@@ -3620,8 +3628,20 @@
           "name": "?RunItemScript@Reference@@QAEXXZ"
         },
         {
+          "address": "0x004e7640",
+          "name": "?GetOrAddAttachedItemData@Reference@@QAEPAVItemData@@XZ"
+        },
+        {
+          "address": "0x004e7750",
+          "name": "?CreateItemData@@YAPAVItemData@@PAVBaseObject@@@Z"
+        },
+        {
           "address": "0x004e7870",
           "name": "?ClearAttachedItemData@Reference@@QAEXXZ"
+        },
+        {
+          "address": "0x004e7ab0",
+          "name": "?DeleteAttachedTravelDestination@Reference@@QAEXXZ"
         },
         {
           "address": "0x004e7df0",
@@ -115451,6 +115471,44 @@
         {
           "address": "0x00491aa0",
           "name": "?SaveAIPackage@@YAXPAUAIPackageConfig@@PAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/item_data_array.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004974a0",
+          "name": "??_GItemDataArray@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004975d0",
+          "name": "?SetAt@ItemDataArray@@QAEXIABQAVItemData@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/creature_flags.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049c3a0",
+          "name": "?CanSwim@Creature@@QAE_NXZ"
+        },
+        {
+          "address": "0x0049c3b0",
+          "name": "?CanWalk@Creature@@QAE_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/inventory_light.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049b670",
+          "name": "?UpdateInternalLight@Inventory@@QAEXPAVMobileActor@@@Z"
         }
       ]
     }

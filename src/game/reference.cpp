@@ -5,6 +5,9 @@
 #include <game/cell.h>
 #include <game/debug.h>
 #include <game/item_data.h>
+#include <game/misc_item.h>
+#include <game/magic.h>
+#include <game/light.h>
 #include <game/mobile.h>
 #include <game/reference.h>
 #include <game/ui.h>
@@ -90,12 +93,13 @@ void* Reference::GetAttachedTravelDestination() {
 }
 
 // NOT MATCHING YET (0x004e4c10): right shape; the original keeps the
-// attachment in edi and its type in esi (ours swaps them). A local for the
-// type does not change this.
+// attachment in edi and its type in esi (ours swaps them). The local for the
+// type does not change this here, but the inlined copies need it.
 void Reference::RemoveAttachment(Attachment* pAttachment) {
+    int iType = pAttachment->m_iType;
     Attachment* pPrev = 0;
     for (Attachment* p = m_pAttachments; p; p = p->m_pNext) {
-        if (p->m_iType == pAttachment->m_iType) {
+        if (p->m_iType == iType) {
             if (pPrev) {
                 pPrev->m_pNext = pAttachment->m_pNext;
                 delete pAttachment;
@@ -496,5 +500,106 @@ void Reference::RunItemScript() {
             ItemData* pData = (ItemData*)pItem->m_pData;
             if (pData && pData->m_pScript) ((Script*)pData->m_pScript)->Execute(this, pData->m_pVariables, 0, 0);
         }
+    }
+}
+
+ItemData* Reference::GetOrAddAttachedItemData() {
+    Attachment* p = GetAttachment(ATTACHMENT_VARIABLES);
+    if (!p) p = SetAttachedItemData(new ItemData);
+    return (ItemData*)p->m_pData;
+}
+
+// NOT MATCHING YET (0x004e7890): ours saves edi in the prologue; the original
+// only on the found path (2 bytes longer).
+void Reference::ReplaceAttachedItemData(ItemData* pItemData) {
+    if (GetAttachment(ATTACHMENT_VARIABLES)) {
+        Attachment* p = GetAttachment(ATTACHMENT_VARIABLES);
+        if (p) {
+            ItemData* pOld = (ItemData*)p->m_pData;
+            if (pOld) delete pOld;
+            RemoveAttachment(p);
+        }
+    }
+    SetAttachedItemData(pItemData);
+}
+
+void Reference::DeleteAttachedTravelDestination() {
+    Attachment* p = GetAttachment(ATTACHMENT_TRAVEL_DESTINATION);
+    if (p) {
+        TravelDestination* pDestination = (TravelDestination*)p->m_pData;
+        if (pDestination->m_pCell) pDestination->m_pCell->m_kPersistentRefs.Remove(pDestination->m_pMarker);
+        if (((TravelDestination*)p->m_pData)->m_pcCellName) free(((TravelDestination*)p->m_pData)->m_pcCellName);
+        delete ((TravelDestination*)p->m_pData)->m_pMarker;
+        Attachment* pAttachment = GetAttachment(ATTACHMENT_TRAVEL_DESTINATION);
+        if (pAttachment) {
+            delete (TravelDestination*)pAttachment->m_pData;
+            RemoveAttachment(pAttachment);
+        }
+    }
+}
+
+ItemData* CreateItemData(BaseObject* pObject) {
+    if (!pObject) return 0;
+    ItemData* pItemData = new ItemData;
+    int iKind = 1;
+    Enchantment* pEnchantment = pObject->GetEnchantment();
+    switch (pObject->m_kObjectType.Get()) {
+    case 'APER':
+    case 'BORP':
+    case 'KCOL':
+        iKind = 3;
+        break;
+    case 'HGIL':
+        iKind = 4;
+        break;
+    case 'OMRA':
+        iKind = 2;
+        break;
+    case 'PAEW':
+        iKind = ((Object*)pObject)->IsProjectile() ? 1 : 2;
+        break;
+    }
+    switch (iKind) {
+    case 1:
+        pItemData->m_iCount = Misc_GetGoldStackCount((Misc*)pObject);
+        break;
+    case 2:
+        pItemData->m_iCondition = pObject->GetDurability();
+        break;
+    case 3:
+        pItemData->m_iCondition = pObject->GetUses();
+        break;
+    case 4:
+        pItemData->m_fTimeLeft = (float)((Light*)pObject)->m_iTime;
+        break;
+    }
+    if (pEnchantment) pItemData->m_fCharge = pEnchantment->m_usMaxCharge;
+    return pItemData;
+}
+
+// NOT MATCHING YET (0x004e4c60): ours saves edi in the prologue; the original
+// only on the found path (1 byte longer).
+void Reference::RemoveAnimationDataAttachment() {
+    Attachment* p = GetAttachment(ATTACHMENT_ANIMATION);
+    if (p) {
+        delete (AnimationData*)p->m_pData;
+        RemoveAttachment(p);
+    }
+}
+
+// NOT MATCHING YET (0x004e5040): as 0x004e4c60.
+void Reference::RemoveBodyPartManagerAttachment() {
+    Attachment* p = GetAttachment(ATTACHMENT_BODY_PART_MANAGER);
+    if (p) {
+        delete (BodyPartManager*)p->m_pData;
+        RemoveAttachment(p);
+    }
+}
+
+void Reference::RemoveTravelDestinationAttachment() {
+    Attachment* p = GetAttachment(ATTACHMENT_TRAVEL_DESTINATION);
+    if (p) {
+        delete (TravelDestination*)p->m_pData;
+        RemoveAttachment(p);
     }
 }

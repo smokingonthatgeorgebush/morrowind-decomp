@@ -1,5 +1,8 @@
 // The inventory menus' tiles: finding an item's tile.
+#include <game/actor.h>
 #include <game/inventory_data.h>
+#include <game/object.h>
+#include <game/world_controller.h>
 
 InventoryTile* InventoryData::FindTileExact(BaseObject* pItem, ItemData* pItemData, int iTileType) {
     for (std::vector<InventoryTile*>::iterator it = m_vecTiles.begin(); it != m_vecTiles.end(); it++) {
@@ -36,4 +39,33 @@ void InventoryData::ClearIcons(int iTileType) {
             it++;
         }
     }
+}
+
+void InventoryData::SetItemTileCount(BaseObject* pItem, int iCount) {
+    bool bUnchanged = false;
+    InventoryTile* pTile = FindTile(pItem);
+    if (pTile) {
+        if (pTile->m_iCount == iCount) bUnchanged = true;
+        SetInventoryTileCount(pTile, iCount);
+        if (bUnchanged) g_pWorldController->m_pInventoryData->RemoveTile(pTile, true);
+    }
+}
+
+// NOT MATCHING YET (0x00633d10): ours keeps the tile type in ebp and reloads
+// the actor; the original does the reverse (2 bytes shorter).
+int InventoryData::RemoveEquippedTiles(Actor* pActor, int iTileType) {
+    int iRemoved = 0;
+    for (std::vector<InventoryTile*>::iterator it = m_vecTiles.begin(); it != m_vecTiles.end(); it++) {
+        InventoryTile* pTile = *it;
+        if (iTileType == pTile->m_iTileType && pActor->GetEquippedItemExact(pTile->m_pItem, pTile->m_pItemData)) {
+            if (pTile->m_iCount >= 2 && pTile->m_pItem->m_kObjectType.Get() == 'TOLC') {
+                pTile->m_iCount--;
+            } else {
+                RemoveTile(pTile, false);
+                it--;
+            }
+            iRemoved++;
+        }
+    }
+    return iRemoved;
 }

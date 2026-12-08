@@ -29,6 +29,10 @@ MW_ASSERT_SIZE(ItemData, 0x1C);
 
 class BaseObject;
 
+// Data for a fresh item: full durability, uses, time and charge. Null without
+// an object. Working name.
+ItemData* CreateItemData(BaseObject* pObject);   // 0x004e7750
+
 // Whether the data holds nothing that sets the item apart from a fresh one,
 // optionally ignoring the owner. MWSE's name.
 bool IsItemDataStackable(ItemData* pItemData, BaseObject* pObject, bool bIgnoreOwner);   // 0x004e7970
