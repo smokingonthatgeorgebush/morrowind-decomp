@@ -69,7 +69,6 @@
     "?RemoveChild@Element@@QAEFPAV1@@Z": "0x0057b4a0",
     "?GetProperty@Element@@QAE?ATPropertyValue@@UPropertyKey@@HHH@Z": "0x00581440",
     "?GetProperty@Element@@QAE?ATPropertyValue@@HHHH@Z": "0x00581440",
-    "?UI_UpdateDialogDisposition@@YAXXZ": "0x005c0780",
     "?SetProperty@Element@@QAEXFHH@Z": "0x00581f30",
     "?SetProperty@Element@@QAEXFTPropertyValue@@H@Z": "0x00581f30",
     "?PerformLayout@Element@@QAEXH@Z": "0x00583b70",
@@ -2292,9 +2291,23 @@
     "?AttachLightToNodes@@YAXPAVNiLight@@PAVNiNode@@HHHH@Z": "0x004d2f40",
     "?g_idMagicSelectedProperty@@3FA": "0x007d4448",
     "?UI_SetHudMagicText@@YAXPBD0H@Z": "0x005f4e70",
-    "?UI_UpdateCurrentMagicFillBar@@YAXHHMMM@Z": "0x005f5500",
     "?RemoveMob@MobManager@@QAEXPAVReference@@@Z": "0x005637f0",
     "?SetCurrentMagicFromSourceCombo@MobileActor@@QAEXPAXH@Z": "0x0052b220",
-    "?SetCurrentMagicFromEquipmentStack@MobileActor@@QAEXPAUEquipmentStack@@@Z": "0x0052b2a0"
+    "?SetCurrentMagicFromEquipmentStack@MobileActor@@QAEXPAUEquipmentStack@@@Z": "0x0052b2a0",
+    "?TestBinding@InputController@@QAEHUInputCode@@H@Z": "0x00406dc0",
+    "?TestKey@InputController@@QAEHHH@Z": "0x00406c30",
+    "?UI_GetColorRed@@YAMH@Z": "0x0057f4f0",
+    "?UI_GetColorGreen@@YAMH@Z": "0x0057f530",
+    "?UI_GetColorBlue@@YAMH@Z": "0x0057f570",
+    "?g_idMenuMulti_magic@@3FA": "0x007d4a9c",
+    "?UI_BuildAlchemyMenu@@YAXPAVElement@@@Z": "0x00599040",
+    "?UI_AlchemyMenuEvent@@YAXXZ": "0x00649bb0",
+    "?UI_ShowInventoryFor@@YAXHHHHH@Z": "0x005d1a80",
+    "?UI_ArrangeContentsMenu@@YAXPAVElement@@HHH0@Z": "0x005b7330",
+    "?UI_UpdateAlchemyMenu@@YAXXZ": "0x0059d730",
+    "?UpdateCloudLayer@WeatherController@@QAEXMPAX0M@Z": "0x0043ed00",
+    "?Assign@NiMatrix3@@QAEXABV1@@Z": "0x006e93d0",
+    "?GetAdjustedRotation@Reference@@QAE?AVNiMatrix3@@ABV2@H@Z": "0x004e86b0",
+    "?SetNodeAlpha@@YAXPAVNiNode@@M@Z": "0x00467790"
   }
 }

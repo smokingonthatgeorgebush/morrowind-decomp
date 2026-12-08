@@ -24,8 +24,18 @@ public:
     WeatherController* m_pController;      // +0x10
 };
 
+// The cloud fields of a Weather, further along than Weather declares.
+struct WeatherClouds {
+    char m_pad00[0xF0];
+    float m_fCloudsMaxPercent;             // +0xF0
+    char m_padF4[0xFC - 0xF4];
+    void* m_pCloudTexture;                 // +0xFC
+};
+
 class WeatherController {
 public:
+    void UpdateClouds(float fDeltaTime);   // 0x0043ec20
+    void UpdateCloudLayer(float fDeltaTime, void* pShape, void* pTexture, float fAlpha);   // 0x0043ed00: working name
     int GetCurrentWeatherIndex();          // 0x004424e0: -1 without a weather
     void SetBackgroundToFog(NiPointer<NiRenderer> spRenderer);   // 0x0043eb20
     void SetFogColour(NiPointer<NiFogProperty> spFog);           // 0x0043eb80

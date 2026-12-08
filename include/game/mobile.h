@@ -498,6 +498,8 @@ public:
 class MobileNPC : public MobileActor {
 public:
     virtual float CalculateWalkSpeed();                        // 0xB4 (override): 0x00526f70
+    virtual void VirtualSlot108();                             // 0x108: SetSkillValues
+    virtual int GetDisposition();                              // 0x10C: working name
     SkillStatistic m_akSkills[27];         // +0x3B0
     Actor* m_pNPCInstance;                 // +0x560: an NPC instance
     virtual void SetReference(BaseObject* pObject);            // 0x4C (override): 0x0054caf0

@@ -31,8 +31,22 @@ public:
     virtual HRESULT __stdcall GetDeviceData(DWORD cbObjectData, DirectInputObjectData8* rgdod, DWORD* pdwInOut, DWORD dwFlags);   // 0x28
 };
 
+// The two key or button bindings of one game action. Working names.
+struct InputCode {
+    int m_iCode;        // +0x00
+    int m_iDevice;      // +0x04
+};
+struct InputBinding {
+    InputCode m_kFirst;     // +0x00
+    InputCode m_kSecond;    // +0x08
+};
+
 class InputController {
 public:
+    // Working names.
+    int KeybindTest(int iAction, int iTransition);      // 0x00406f40
+    int TestBinding(InputCode kCode, int iTransition);   // 0x00406dc0
+    int TestKey(int iScanCode, int iTransition);        // 0x00406c30
     void FUN_00406920();                         // flushes buffered keyboard input
     int ReadButtonPressed(DWORD* pdwButton);     // 0x00406950: 1 pressed, 2 released, 0 nothing
 
@@ -41,6 +55,10 @@ public:
     DirectInputDevice8** m_appGamepads[8];       // +0x08
     DirectInputDevice8* m_pKeyboard;             // +0x28
     DirectInputDevice8* m_pMouse;                // +0x2C
+    char m_pad30[0x18F0 - 0x30];
+    int m_iUnknown18F0;                          // +0x18F0: set, both bindings count
+    char m_pad18F4[0x1B3C - 0x18F4];
+    InputBinding m_akBindings[34];               // +0x1B3C
 };
 MW_ASSERT_OFFSET(InputController, m_pKeyboard, 0x28);
 
