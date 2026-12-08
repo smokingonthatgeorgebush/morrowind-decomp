@@ -87,6 +87,8 @@ public:
     virtual bool OnActivatorCollision(int iCollision);         // 0x90
     virtual void CreateSceneLight();                           // 0x94
     void SetImpulseVelocity(const NiPoint3& kVelocity);        // 0x0055e960: working name
+    void SetInstantVelocity(const NiPoint3& kVelocity);        // 0x0055eba0
+    void EnterLeaveSimulationByDistance();                     // 0x0055ffc0
     NiPoint3* GetReferencePosition();                          // 0x0055fe60: folded getter
 
     void SetLightEffectDiffuseCol(float fRed, float fGreen, float fBlue);   // 0x00562350
@@ -393,6 +395,8 @@ public:
     float GetActionWeightFight(MobileActor* pTarget);          // 0x00530a20
     void RetireMagic();                                        // 0x0052c990
     void StopCombat(bool bUnknown);                            // 0x00558720
+    IteratedList* GetTargetActorList();                        // 0x00521b60: folded getter
+    void ProcessCommittedCrimes();                             // 0x00521eb0: working name
     void SetCorpseHourstamp(float fHour);                      // 0x0052d2f0: working name
     // Working names. The first three follow the base actor's movement flags.
     bool IsBipedCreature();                                    // 0x005217e0

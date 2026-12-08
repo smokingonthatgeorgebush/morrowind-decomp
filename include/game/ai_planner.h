@@ -17,6 +17,22 @@ public:
     // With no active package, done when no package config is set either.
     bool IsActivePackageDone();                     // 0x00564e10
     void AssignMobileActor(MobileActor* pMobile);   // 0x00564e40
+    // Working names for those below.
+    AIPlanner();                                    // 0x00564ab0
+    void Shutdown();                                // 0x00564af0
+    void RemovePackages(bool bAll);                 // 0x00564b30
+    void RemoveCurrentPackage();                    // 0x00564c50
+    void CompactPackages();                         // 0x00564cb0
+    void AddPackageAtEnd(AIPackage* pPackage);      // 0x00564d10
+    void RemoveMobileActor(MobileActor* pMobile);   // 0x00564e70
+    void ResetMovement();                           // 0x00564ef0
+    void ProcessMovement(float fTime);              // 0x00564f20
+    void ProcessCollisions(float fDeltaTime);       // 0x00564f40
+    void Simulate();                                // 0x00564f60
+    void StopMovement();                            // 0x00564f70
+    void StopImpulse();                             // 0x00565320
+    void ResetCollisionGroup();                     // 0x00565340
+    void ClearCollidingReference();                 // 0x00565380
     void FUN_00564f90();                // checks the distance to the player
     bool AllowRestingNear();                        // 0x00564fa0
     void EnterLeaveSimulation(bool bEnter);         // 0x00565350
