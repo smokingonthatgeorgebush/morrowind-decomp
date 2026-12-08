@@ -60,6 +60,8 @@ public:
     float GetFloatValue(unsigned int uiIndex, bool bUseLocalVars);   // 0x004ffc70
     void SetToCompiledResult(ScriptHeader* pHeader, void* pMachineCode, const char* pcVarNames, bool bUnknown);   // 0x004fda40
     void ResetEventsAndVars();                                       // 0x004ff450
+    // 's', 'l' or 'f' and the index of the local, or 0.
+    char GetLocalVarIndexAndType(const char* pcName, int* piIndex);  // 0x0050e7b0
     void FUN_004fdb00();
 
     ScriptHeader m_kHeader;            // +0x10

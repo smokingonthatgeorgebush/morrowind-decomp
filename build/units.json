@@ -3126,6 +3126,10 @@
         {
           "address": "0x004c2720",
           "name": "?GetBaseAnimationFile@NonDynamicData@@QAEPBDHH@Z"
+        },
+        {
+          "address": "0x004c8480",
+          "name": "?ShowLocationOnMap@NonDynamicData@@QAEXPBD@Z"
         }
       ]
     },
@@ -114985,6 +114989,26 @@
         {
           "address": "0x005f4db0",
           "name": "?UI_UpdateCurrentMagicFromEquipmentStack@@YAXPAX0PAUEquipmentStack@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/script_locals.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0050e7b0",
+          "name": "?GetLocalVarIndexAndType@Script@@QAEDPBDPAH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_stat_review.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0062ce60",
+          "name": "?UI_ShowStatReviewMenu@@YA_NXZ"
         }
       ]
     }

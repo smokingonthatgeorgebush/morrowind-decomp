@@ -2329,6 +2329,12 @@
     "?SetTip@LoadScreenManager@@QAEXPBD@Z": "0x00459420",
     "?UI_SetCurrentMagicIcon@@YAXPAUEquipmentStack@@@Z": "0x005f48a0",
     "?UI_CurrentMagicHelpEvent@@YA_NPAVElement@@HHH0@Z": "0x005f6ee0",
-    "?FUN_00589680@Element@@QAEXF@Z": "0x00589680"
+    "?FUN_00589680@Element@@QAEXF@Z": "0x00589680",
+    "?DrawCellMapMarker@NonDynamicData@@QAEXPAVCell@@H@Z": "0x004c8540",
+    "?UI_BuildStatReviewMenu@@YAXPAVElement@@@Z": "0x0062af20",
+    "?g_akQuickKeys@@3PAUQuickKeySlot@@A": "0x007d56a0",
+    "?UI_QuickMenuShowSpell@@YAXPAVElement@@PAX@Z": "0x00607a40",
+    "?UI_QuickMenuShowItem@@YAXPAVElement@@PAX1H@Z": "0x00607830",
+    "?GetNameOrEmpty@Cell@@QAEPBDXZ": "0x004b3120"
   }
 }
