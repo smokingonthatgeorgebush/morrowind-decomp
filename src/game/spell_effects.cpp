@@ -1,10 +1,13 @@
-// Magic effects that move one of the target's values, cure effects and bound
-// armour.
+// The magic effect handlers: effects that move one of the target's values, the
+// cures, bound armour and a few others.
+#include <game/actor.h>
+#include <game/creature.h>
 #include <game/magic.h>
 #include <game/magic_effect.h>
 #include <game/mobile.h>
 #include <game/spell_effects.h>
 #include <game/statistic.h>
+#include <game/ui.h>
 #include <game/world_controller.h>
 
 // The applied-once flag is tested in the argument itself: through a helper VC6
@@ -181,4 +184,223 @@ SPELL_EFFECT(SpellEffectRestoreHealth) {
                          pHealth, typeid(Statistic), NO_RESIST_ATTRIBUTE, 0)
         && pInstance->m_pTarget->GetAttachedMobileObject())
         ((MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject())->CalcDerivedStats(pHealth);
+}
+
+#define APPLIED_ONCE ((g_auiEffectFlags[pSource->m_kSourceCombo.GetSourceEffects()[iEffectIndex].m_sEffectID] >> 12) & 1)
+#define CHANGE_VALUE(bIncreases, pValue, kType, eResist) \
+    SpellEffectEvent(pSource, fDeltaTime, pInstance, iEffectIndex, bIncreases, APPLIED_ONCE, pValue, kType, eResist, 0)
+// Inline helpers keep the original's evaluation order: the player is asked for
+// first, and both values are read into temporaries.
+namespace {
+inline bool Same(MobileObject* pMobile, MobileObject* pOther) {
+    return pMobile == pOther;
+}
+
+inline void UpdateBar(const UI_ID& id, Statistic* const& pStat) {
+    float fBase = pStat->GetBase();
+    float fCurrent = pStat->GetCurrent();
+    UI_UpdateFillBar(id, fCurrent, fBase);
+}
+}
+#define IS_PLAYER(pReference) Same((pReference)->GetAttachedMobileObject(), g_pWorldController->GetMobilePlayer())
+#define UPDATE_BAR(id, pStat) UpdateBar(id, pStat)
+
+// Drain and Damage Magicka, and the same for fatigue.
+#define DAMAGE_BAR_EFFECT(name, bIncreases, kStat, id, eResist) \
+    SPELL_EFFECT(name) { \
+        Statistic* pStat = &Target(pInstance)->kStat; \
+        bool bChanged = CHANGE_VALUE(bIncreases, pStat, typeid(Statistic), eResist); \
+        if (IS_PLAYER(pInstance->m_pTarget) && bChanged) UPDATE_BAR(id, pStat); \
+    }
+
+DAMAGE_BAR_EFFECT(SpellEffectDamageMagicka, false, m_kMagicka, g_idMenuStat_magic_fillbar, EFFECT_ATTRIBUTE_RESIST_MAGICKA)
+DAMAGE_BAR_EFFECT(SpellEffectDamageFatigue, false, m_kFatigue, g_idMenuStat_fatigue_fillbar, EFFECT_ATTRIBUTE_RESIST_MAGICKA)
+DAMAGE_BAR_EFFECT(SpellEffectFortifyMagicka, true, m_kMagicka, g_idMenuStat_magic_fillbar, NO_RESIST_ATTRIBUTE)
+DAMAGE_BAR_EFFECT(SpellEffectFortifyFatigue, true, m_kFatigue, g_idMenuStat_fatigue_fillbar, NO_RESIST_ATTRIBUTE)
+
+#define RESTORE_BAR_EFFECT(name, kStat, id) \
+    SPELL_EFFECT(name) { \
+        Statistic* pStat = &Target(pInstance)->kStat; \
+        if (CHANGE_VALUE(true, pStat, typeid(Statistic), NO_RESIST_ATTRIBUTE)) { \
+            if (pInstance->m_pTarget->GetAttachedMobileObject()) \
+                ((MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject())->CalcDerivedStats(pStat); \
+            if (IS_PLAYER(pInstance->m_pTarget)) UPDATE_BAR(id, pStat); \
+        } \
+    }
+
+RESTORE_BAR_EFFECT(SpellEffectRestoreMagicka, m_kMagicka, g_idMenuStat_magic_fillbar)
+RESTORE_BAR_EFFECT(SpellEffectRestoreFatigue, m_kFatigue, g_idMenuStat_fatigue_fillbar)
+
+// The effects on an attribute or a skill end at once when none is chosen.
+#define CHOSEN_OR_RETIRE(iChosen, m_cID) \
+    int iChosen = pSource->m_kSourceCombo.GetSourceEffects()[iEffectIndex].m_cID; \
+    if (iChosen == -1) { \
+        pInstance->m_iState = MAGIC_EFFECT_STATE_RETIRED; \
+        return; \
+    }
+
+// NOT MATCHING YET (0x00460040): VC6 gives the statistic, the attribute and the
+// instance different registers from the original's, one byte shorter. Tried the
+// lookup through a pointer, a reference and a signed char, and the update
+// through a helper.
+// NOT MATCHING YET (0x00462330): the same, and the original also keeps the
+// player on the stack across the comparison.
+#define ATTRIBUTE_EFFECT(name, bIncreases, eResist) \
+    SPELL_EFFECT(name) { \
+        CHOSEN_OR_RETIRE(iAttribute, m_cAttributeID) \
+        Statistic* pStat = &Target(pInstance)->m_akAttributes[iAttribute]; \
+        bool bChanged = CHANGE_VALUE(bIncreases, pStat, typeid(Statistic), eResist); \
+        if (IS_PLAYER(pInstance->m_pTarget) && bChanged) UI_UpdatePlayerAttribute(pStat->GetCurrent(), iAttribute); \
+    }
+
+ATTRIBUTE_EFFECT(SpellEffectDamageAttribute, false, EFFECT_ATTRIBUTE_RESIST_MAGICKA)
+ATTRIBUTE_EFFECT(SpellEffectFortifyAttribute, true, NO_RESIST_ATTRIBUTE)
+
+// NOT MATCHING YET (0x00461f40): the same register choice, three bytes shorter.
+SPELL_EFFECT(SpellEffectRestoreAttribute) {
+    CHOSEN_OR_RETIRE(iAttribute, m_cAttributeID)
+    Statistic* pStat = &Target(pInstance)->m_akAttributes[iAttribute];
+    if (CHANGE_VALUE(true, pStat, typeid(Statistic), NO_RESIST_ATTRIBUTE)) {
+        if (pInstance->m_pTarget->GetAttachedMobileObject())
+            ((MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject())->CalcDerivedStats(pStat);
+        if (IS_PLAYER(pInstance->m_pTarget)) UI_UpdatePlayerAttribute(pStat->GetCurrent(), iAttribute);
+    }
+}
+
+#define SKILL_EFFECT(name, bIncreases, eResist) \
+    SPELL_EFFECT(name) { \
+        CHOSEN_OR_RETIRE(iSkill, m_cSkillID) \
+        SkillStatistic* pSkill = Target(pInstance)->GetSkillStatistic(iSkill); \
+        bool bChanged = CHANGE_VALUE(bIncreases, pSkill, typeid(Statistic), eResist); \
+        if (IS_PLAYER(pInstance->m_pTarget) && bChanged) UI_FlagSkillUpdated(1); \
+    }
+
+SKILL_EFFECT(SpellEffectDamageSkill, false, EFFECT_ATTRIBUTE_RESIST_MAGICKA)
+SKILL_EFFECT(SpellEffectFortifySkill, true, NO_RESIST_ATTRIBUTE)
+
+// The absorb effects hand SpellEffectEvent the target's value and the
+// caster's, when the caster is still an actor.
+#define ABSORB_PAIR(member) \
+    Statistic* apStats[2]; \
+    apStats[0] = &Target(pInstance)->member; \
+    if (pSource->m_pCaster && pSource->m_pCaster->GetAttachedMobileObject() \
+        && pSource->m_pCaster->GetAttachedMobileObject()->IsActor()) \
+        apStats[1] = &((MobileActor*)pSource->m_pCaster->GetAttachedMobileObject())->member; \
+    else \
+        apStats[1] = 0;
+
+SPELL_EFFECT(SpellEffectAbsorbHealth) {
+    ABSORB_PAIR(m_kHealth)
+    CHANGE_VALUE(false, apStats, typeid(Statistic*), EFFECT_ATTRIBUTE_RESIST_MAGICKA);
+}
+
+#define ABSORB_BAR_EFFECT(name, member, id) \
+    SPELL_EFFECT(name) { \
+        ABSORB_PAIR(member) \
+        bool bChanged = CHANGE_VALUE(false, apStats, typeid(Statistic*), EFFECT_ATTRIBUTE_RESIST_MAGICKA); \
+        if (IS_PLAYER(pInstance->m_pTarget) && bChanged) UPDATE_BAR(id, apStats[0]); \
+        if (IS_PLAYER(pSource->m_pCaster) && bChanged) UPDATE_BAR(id, apStats[1]); \
+    }
+
+ABSORB_BAR_EFFECT(SpellEffectAbsorbMagicka, m_kMagicka, g_idMenuStat_magic_fillbar)
+ABSORB_BAR_EFFECT(SpellEffectAbsorbFatigue, m_kFatigue, g_idMenuStat_fatigue_fillbar)
+
+#define DETECT_EFFECT(name, iObjectType) \
+    SPELL_EFFECT(name) { \
+        int iMagnitude = 0; \
+        GATHER_VALUE(iMagnitude); \
+        TriggerDetectEvent(pSource, pInstance, iMagnitude, iObjectType, iEffectIndex); \
+    }
+
+DETECT_EFFECT(SpellEffectDetectEnchantment, 'HCNE')
+DETECT_EFFECT(SpellEffectDetectKey, 'KCOL')
+
+// A werewolf detects people instead of animals.
+SPELL_EFFECT(SpellEffectDetectAnimal) {
+    int iMagnitude = 0;
+    GATHER_VALUE(iMagnitude);
+    if (g_pWorldController->GetMobilePlayer()->GetFlagWerewolf())
+        TriggerDetectEvent(pSource, pInstance, iMagnitude, '_CPN', iEffectIndex);
+    else
+        TriggerDetectEvent(pSource, pInstance, iMagnitude, 'AERC', iEffectIndex);
+}
+
+SPELL_EFFECT(SpellEffectCommandCreature) { TriggerCommandEvent(pSource, fDeltaTime, pInstance, iEffectIndex, false); }
+SPELL_EFFECT(SpellEffectCommandHumanoid) { TriggerCommandEvent(pSource, fDeltaTime, pInstance, iEffectIndex, true); }
+
+SPELL_EFFECT(SpellEffectTelekinesis) {
+    int iMagnitude = 0;
+    MobileActor* pMobile = Target(pInstance);
+    GATHER_VALUE(iMagnitude);
+    if (iMagnitude) {
+        // 22 units to the foot.
+        int iDistance = ((MobilePlayer*)pMobile)->GetTelekinesis() + 22 * iMagnitude;
+        if (pMobile == g_pWorldController->GetMobilePlayer())
+            ((MobilePlayer*)pInstance->m_pTarget->GetAttachedMobileObject())->SetTelekinesis(iDistance);
+    }
+}
+
+// Only creatures of the undead type can be turned.
+SPELL_EFFECT(SpellEffectTurnUndead) {
+    MobileCreature* pMobile = (MobileCreature*)Target(pInstance);
+    if (pMobile->m_cActorType != 0) {
+        pInstance->m_iState = MAGIC_EFFECT_STATE_RETIRED;
+        return;
+    }
+    if (pMobile->m_pCreatureInstance && pMobile->m_pCreatureInstance->GetBaseActor()
+        && ((Creature*)pMobile->m_pCreatureInstance->GetBaseActor())->m_kData.m_iType != 2) {
+        pInstance->m_iState = MAGIC_EFFECT_STATE_RETIRED;
+        return;
+    }
+    CHANGE_SETTING(true, m_iFlee);
+}
+
+SPELL_EFFECT(SpellEffectStuntedMagicka) {
+    int iMagnitude = 0;
+    GATHER_VALUE(iMagnitude);
+    MobileActor* pMobile = Target(pInstance);
+    if (pMobile && iMagnitude) {
+        if (iMagnitude > 0)
+            pMobile->m_uiActorFlags |= 0x40000;
+        else
+            pMobile->m_uiActorFlags &= ~0x40000;
+    }
+}
+
+#define SHOW_TELEPORT_DISABLED() \
+    UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sTeleportDisabled), 0, true)
+
+// Mark and Recall act once, when the magnitude comes through (negative, as the
+// effect "decreases").
+SPELL_EFFECT(SpellEffectMark) {
+    int iMagnitude = 0;
+    MobileActor* pMobile = Target(pInstance);
+    CHANGE_VALUE(false, &iMagnitude, typeid(int), NO_RESIST_ATTRIBUTE);
+    if (iMagnitude < 0) {
+        if (pMobile == g_pWorldController->GetMobilePlayer()) {
+            if (!g_pWorldController->m_bFlagTeleportingDisabled)
+                ((MobilePlayer*)pMobile)->SetMarkLocation();
+            else
+                SHOW_TELEPORT_DISABLED();
+        }
+        pInstance->m_iState = MAGIC_EFFECT_STATE_ENDING;
+    }
+}
+
+SPELL_EFFECT(SpellEffectRecall) {
+    if (g_bRecallRunning) return;
+    g_bRecallRunning = true;
+    int iMagnitude = 0;
+    MobileActor* pMobile = Target(pInstance);
+    CHANGE_VALUE(false, &iMagnitude, typeid(int), NO_RESIST_ATTRIBUTE);
+    if (iMagnitude < 0) {
+        if (pMobile == g_pWorldController->GetMobilePlayer()) {
+            if (!g_pWorldController->m_bFlagTeleportingDisabled)
+                ((MobilePlayer*)pMobile)->RecallToMarkLocation();
+            else
+                SHOW_TELEPORT_DISABLED();
+        }
+        pInstance->m_iState = MAGIC_EFFECT_STATE_ENDING;
+    }
+    g_bRecallRunning = false;
 }

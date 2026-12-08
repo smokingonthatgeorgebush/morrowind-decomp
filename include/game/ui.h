@@ -373,6 +373,8 @@ void UI_SaveMenuPosition(Element* pMenu, int iUnknown);   // 0x00596fa0
 void UI_UpdateInventoryTiles();                // 0x005cc910
 void UI_UpdateStatsPane();                     // 0x006266d0
 void UI_UpdateFillBar(UI_ID id, float fCurrent, float fMax);   // 0x006262d0
+void UI_UpdatePlayerAttribute(float fValue, int iAttribute);        // 0x00626410
+void UI_FlagSkillUpdated(int iUnknown);                              // 0x00627320
 void UI_UpdateEncumbrance();                    // 0x005cd1b0
 // Runs the inventory menu's update and titles it with the readied weapon
 // (or Hand-to-hand).
