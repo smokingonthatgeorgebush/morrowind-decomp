@@ -115,6 +115,7 @@ public:
     void AddGlobalScript(Script* pScript, Reference* pReference);   // 0x0040fa80
     void RemoveGlobalScript(Script* pScript);     // 0x0040fb00
     bool IsGlobalScriptRunning(Script* pScript);   // 0x0040fb90
+    int GetGlobalScriptTarget(Script* pScript);    // 0x0040fa30: working name
     void ProcessGlobalScripts();                   // 0x0040fbe0
     MobilePlayer* GetMobilePlayer();               // 0x0040ff20
     float FUN_0040ff30();                          // 0x0040ff30: working name

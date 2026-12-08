@@ -3800,6 +3800,10 @@
           "name": "?SetToCompiledResult@Script@@QAEXPAUScriptHeader@@PAXPBD_N@Z"
         },
         {
+          "address": "0x004ff600",
+          "name": "?FUN_004ff600@Script@@QAEPAVScriptVariables@@XZ"
+        },
+        {
           "address": "0x004ffb90",
           "name": "?GetShortValue@Script@@QAEFI_N@Z"
         },
@@ -115279,6 +115283,90 @@
         {
           "address": "0x004f1980",
           "name": "??0ReferenceList@@QAE@PAVCell@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/script_errors.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f72e0",
+          "name": "?ReportScriptError@@YAXPAVScriptCompiler@@PBDZZ"
+        },
+        {
+          "address": "0x004fd9c0",
+          "name": "?ReportScriptSyntaxError@@YAXPAVScriptCompiler@@PBDZZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/script_function_name.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004fcd10",
+          "name": "?ParseFunctionName@ScriptCompiler@@QAEHXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/script_reference.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004fcf90",
+          "name": "?ParseReference@ScriptCompiler@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/script_reset.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ff450",
+          "name": "?ResetEventsAndVars@Script@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/script_save.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ffb10",
+          "name": "?SaveRecordSpecific@Script@@UAE_NPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/script_variables.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004fd3f0",
+          "name": "?Save@ScriptVariables@@QAEXPAVTES3File@@PBUScriptHeader@@@Z"
+        },
+        {
+          "address": "0x004fd480",
+          "name": "?SetWeaponHit01@ScriptVariables@@QAEXPAVWeapon@@@Z"
+        },
+        {
+          "address": "0x004fd550",
+          "name": "?SetWeaponHit04@ScriptVariables@@QAEXPAVWeapon@@@Z"
+        },
+        {
+          "address": "0x004fd620",
+          "name": "?SetWeaponHit08@ScriptVariables@@QAEXPAVWeapon@@@Z"
+        },
+        {
+          "address": "0x004fd6f0",
+          "name": "?CopyHitFlags@ScriptVariables@@QAEXPBV1@@Z"
+        },
+        {
+          "address": "0x004fd7f0",
+          "name": "?FindHitFlags@ScriptVariables@@QAEPAUWeaponHitFlags@@PAVWeapon@@@Z"
         }
       ]
     }

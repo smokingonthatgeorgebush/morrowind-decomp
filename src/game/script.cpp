@@ -1040,3 +1040,28 @@ Script::~Script() {
     free(m_pucMachineCode);
     free(m_pUnknown54);
 }
+
+ScriptVariables* Script::FUN_004ff600() {
+    if (!m_kHeader.m_uiShortCount && !m_kHeader.m_uiLongCount && !m_kHeader.m_uiFloatCount
+        && (!m_kVarValues.m_pHitWeapons || !m_kVarValues.m_pHitWeapons->m_uiCount)) {
+        return 0;
+    }
+    ScriptVariables* pVariables = new ScriptVariables;
+    if (m_kHeader.m_uiShortCount) {
+        unsigned int uiSize = m_kHeader.m_uiShortCount * sizeof(short);
+        pVariables->m_psShortValues = (short*)malloc(uiSize);
+        memcpy(pVariables->m_psShortValues, m_kVarValues.m_psShortValues, uiSize);
+    }
+    if (m_kHeader.m_uiLongCount) {
+        unsigned int uiSize = m_kHeader.m_uiLongCount * sizeof(long);
+        pVariables->m_plLongValues = (long*)malloc(uiSize);
+        memcpy(pVariables->m_plLongValues, m_kVarValues.m_plLongValues, uiSize);
+    }
+    if (m_kHeader.m_uiFloatCount) {
+        unsigned int uiSize = m_kHeader.m_uiFloatCount * sizeof(float);
+        pVariables->m_pfFloatValues = (float*)malloc(uiSize);
+        memcpy(pVariables->m_pfFloatValues, m_kVarValues.m_pfFloatValues, uiSize);
+    }
+    if (m_kVarValues.m_pHitWeapons) pVariables->CopyHitFlags(&m_kVarValues);
+    return pVariables;
+}
