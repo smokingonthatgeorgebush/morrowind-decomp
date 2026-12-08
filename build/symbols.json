@@ -2347,7 +2347,7 @@
     "?ReportError@@YAXPBDZZ": "0x00476e20",
     "?UpdateCollisionBoxes@DataHandler@@QAEXPAVNiNode@@@Z": "0x0048dd10",
     "?GetCurrentCell@DataHandler@@QAEPAVCell@@XZ": "0x0048e350",
-    "?GetInventory@BaseObject@@QAEPAVInventory@@XZ": "0x004957e0",
+    "?GetItemStacks@BaseObject@@QAEPAVIteratedList@@XZ": "0x004957e0",
     "?DetachAffectedNodes@@YAXPAVNiLight@@@Z": "0x004d3360",
     "?MoveToCollision@MobileProjectile@@QAEXPAUCollision@@@Z": "0x00573670",
     "?AttachChild@Element@@QAEXPAV1@H@Z": "0x0057b740",
@@ -2418,6 +2418,9 @@
     "?erase@?$list@VNiPoint3@@V?$allocator@VNiPoint3@@@std@@@std@@QAE?AViterator@12@V312@@Z": "0x005365c0",
     "?Activate@Reference@@QAEXPAV1@H@Z": "0x004e9610",
     "?ChooseDestination@AIPackageWander@@QAEXXZ": "0x00533f10",
-    "?ChooseDestination@AIPackageEscort@@QAEXXZ": "0x00535250"
+    "?ChooseDestination@AIPackageEscort@@QAEXXZ": "0x00535250",
+    "?WeighSpellsWithEffect@CombatSession@@QAEMF@Z": "0x00537d40",
+    "?WeighSpellsCuring@CombatSession@@QAEMUActiveMagicEffect@@@Z": "0x00537e50",
+    "?WeighAlchemyCuring@CombatSession@@QAEMUActiveMagicEffect@@@Z": "0x00538400"
   }
 }

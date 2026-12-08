@@ -12,9 +12,9 @@
 #include <ni/NiPoint3.h>
 #include <ni/NiPointLight.h>
 
-Inventory* MobileObject::GetInventory() {
+IteratedList* MobileObject::GetItemStacks() {
     if (!m_pReference) return 0;
-    return m_pReference->m_pBaseObject->GetInventory();
+    return m_pReference->m_pBaseObject->GetItemStacks();
 }
 
 // The default collision responses stop the reference's scene node.

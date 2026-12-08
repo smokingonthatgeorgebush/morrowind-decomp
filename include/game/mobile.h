@@ -108,12 +108,14 @@ public:
     // Moves the reference to a point, refusing (with a warning) a NaN or
     // infinite x.
     void SetFootPoint(const NiPoint3& kPoint);                 // 0x00561960
-    Inventory* GetInventory();                                 // 0x00521620
+    IteratedList* GetItemStacks();                                 // 0x00521620
     bool GetFlagWerewolf() { return (m_uiActorFlags >> 10) & 1; }
     bool GetFlagInCombat() { return (m_uiActorFlags >> 16) & 1; }
     bool GetFlagBit4() { return (m_uiActorFlags >> 4) & 1; }
     bool GetFlagBit6() { return (m_uiActorFlags >> 6) & 1; }
     bool GetFlagUnderwater() { return (m_uiActorFlags >> 11) & 1; }
+    // A bit of m_uiActorFlags. Working name.
+    bool GetActorBit(int iBit) { return (m_uiActorFlags >> iBit) & 1; }
     // A bit of m_usMovementFlags.
     bool GetMovementBit(int iBit) { return (m_usMovementFlags >> iBit) & 1; }
     bool GetMovementSwimming() { return (m_usMovementFlags >> 11) & 1; }
@@ -251,6 +253,29 @@ MW_ASSERT_SIZE(ActionData, 0x70);
 
 // One magic effect on an actor (MWSE ActiveMagicEffect).
 struct ActiveMagicEffect {
+    void Reset() {
+        m_uiMagicInstanceSerial = 0;
+        m_ucMagicInstanceEffectIndex = 0;
+        m_sMagicEffectID = -1;
+        m_bIsHarmful = false;
+        m_bIsIllegalSummon = false;
+        m_usDuration = 0;
+        m_usUnresistedMagnitude = 0;
+        m_cSkillOrAttributeID = -1;
+    }
+
+    // Working name: member by member (out of line at 0x00539ce0).
+    void CopyFrom(const ActiveMagicEffect& kOther) {
+        m_uiMagicInstanceSerial = kOther.m_uiMagicInstanceSerial;
+        m_ucMagicInstanceEffectIndex = kOther.m_ucMagicInstanceEffectIndex;
+        m_sMagicEffectID = kOther.m_sMagicEffectID;
+        m_bIsHarmful = kOther.m_bIsHarmful;
+        m_bIsIllegalSummon = kOther.m_bIsIllegalSummon;
+        m_usDuration = kOther.m_usDuration;
+        m_usUnresistedMagnitude = kOther.m_usUnresistedMagnitude;
+        m_cSkillOrAttributeID = kOther.m_cSkillOrAttributeID;
+    }
+
     unsigned int m_uiMagicInstanceSerial;    // +0x00
     unsigned char m_ucMagicInstanceEffectIndex;   // +0x04
     char m_pad05;

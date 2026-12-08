@@ -2632,7 +2632,7 @@
       "functions": [
         {
           "address": "0x00521620",
-          "name": "?GetInventory@MobileObject@@QAEPAVInventory@@XZ"
+          "name": "?GetItemStacks@MobileObject@@QAEPAVIteratedList@@XZ"
         },
         {
           "address": "0x0055ecb0",
@@ -116089,6 +116089,84 @@
         {
           "address": "0x00536480",
           "name": "?Update@AIPackageActivate@@UAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/combat_session.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00537c50",
+          "name": "?FindDrainedStatistic@CombatSession@@QAEPAUActiveMagicEffect@@PAU2@@Z"
+        },
+        {
+          "address": "0x00537fc0",
+          "name": "?ConsiderSummonSpells@CombatSession@@QAEXXZ"
+        },
+        {
+          "address": "0x005380a0",
+          "name": "?ConsiderFatigueSpells@CombatSession@@QAEXXZ"
+        },
+        {
+          "address": "0x005380f0",
+          "name": "?ConsiderRestoreSpells@CombatSession@@QAEXXZ"
+        },
+        {
+          "address": "0x00538140",
+          "name": "?ConsiderCureSpells@CombatSession@@QAEXXZ"
+        },
+        {
+          "address": "0x00538240",
+          "name": "?ConsiderTargetSpells@CombatSession@@QAEXXZ"
+        },
+        {
+          "address": "0x00538540",
+          "name": "?ConsiderSummonPotions@CombatSession@@QAEXXZ"
+        },
+        {
+          "address": "0x00538620",
+          "name": "?ConsiderCombatPotions@CombatSession@@QAEXXZ"
+        },
+        {
+          "address": "0x005386b0",
+          "name": "?ConsiderFatiguePotions@CombatSession@@QAEXXZ"
+        },
+        {
+          "address": "0x00538700",
+          "name": "?ConsiderRestorePotions@CombatSession@@QAEXXZ"
+        },
+        {
+          "address": "0x00538750",
+          "name": "?ConsiderCurePotions@CombatSession@@QAEXXZ"
+        },
+        {
+          "address": "0x00538850",
+          "name": "?ConsiderTargetPotions@CombatSession@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/combat_session_items.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005374d0",
+          "name": "?FindAmmoFor@CombatSession@@QAE_NPBUWeaponStats@@@Z"
+        },
+        {
+          "address": "0x005379a0",
+          "name": "?CanUseLauncher@CombatSession@@QAE_NPBUEquipmentStack@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/combat_session_potions.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00538330",
+          "name": "?ChooseAlchemyWithEffect@CombatSession@@QAEMF@Z"
         }
       ]
     }
