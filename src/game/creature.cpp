@@ -120,7 +120,7 @@ bool Creature::SaveRecordSpecific(TES3File* pFile) {
             }
         }
     }
-    FUN_00491a60(m_pAIPackageList, pFile);
+    SaveAIPackages(m_pAIPackageList, pFile);
     pFile->EndRecord();
     return true;
 }
