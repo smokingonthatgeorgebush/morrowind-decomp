@@ -44,7 +44,7 @@ bool AIPlanner::AllowRestingNear() {
     if (!bActive) return true;
     unsigned char ucState = pMobile->m_kActionData.m_ucAnimStateAttack;
     if (ucState == 0x13 || ucState == 0x12) return true;
-    if (pMobile->FUN_005293b0(64.0f)) return true;
+    if (pMobile->IsInWaterDeeperThan(64.0f)) return true;
     if (m_pMobileActor->GetActionWeightFight((MobileActor*)g_pWorldController->GetMobilePlayer()) < 100.0f) return true;
     return false;
 }

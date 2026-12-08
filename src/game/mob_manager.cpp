@@ -22,7 +22,8 @@ void ProcessManager::Unlock() {
 }
 
 // NOT MATCHING YET (0x00563640): same code, different registers for the
-// player pointer chain.
+// player pointer chain. Tried locals for the process manager, the reference
+// (once and twice) and the scene node, GetMobilePlayer and inline accessors.
 void MobManager::AddPlayerAsCollider() {
     if (m_pProcessManager->m_pMobilePlayer) {
         m_kCriticalSectionMobs.Enter("MobManager::AddPlayerAsCollider");
@@ -33,14 +34,13 @@ void MobManager::AddPlayerAsCollider() {
     }
 }
 
-// NOT MATCHING YET (0x005637f0): the reference and the mobile object are in
-// swapped registers (edi/esi).
 void MobManager::RemoveMob(Reference* pReference) {
     if (pReference) {
         MobileObject* pMobile = pReference->GetAttachedMobileObject();
         if (pMobile) {
             pMobile->EnterLeaveSimulation(false);
-            switch (pReference->m_pBaseObject->m_kObjectType.Get()) {
+            PhysicalObject* pBase = pReference->m_pBaseObject;
+            switch (pBase->m_kObjectType.Get()) {
             case 0x41455243:   // CREA
             case 0x5F43504E:   // NPC_
                 m_pProcessManager->ForgetActor(pReference);

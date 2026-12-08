@@ -65,10 +65,10 @@ void ProcessManager::CreatePlayer() {
     Reference* pReference = pNonDynamicData->m_pPlayerSaveGame;
     if (pReference && pReference->GetAttachedMobileObject()) {
         m_pMobilePlayer = (MobilePlayer*)pReference->GetAttachedMobileObject();
-        m_pMobilePlayer->FUN_00565f70((int)pReference->m_pBaseObject);
+        m_pMobilePlayer->Initialize(pReference->m_pBaseObject);
     } else {
         m_pMobilePlayer = new MobilePlayer();
-        m_pMobilePlayer->FUN_00565f70(0);
+        m_pMobilePlayer->Initialize(0);
     }
     if (!m_pMobilePlayer->m_pAIPlanner) {
         m_pMobilePlayer->m_pAIPlanner = new AIPlanner();

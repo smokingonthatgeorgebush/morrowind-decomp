@@ -26,12 +26,12 @@ void MobilePlayer::UpdateHealthState() {
 void MobilePlayer::ServeJailTime(int iDays) {
     g_pDataHandler->FUN_0048f900();
     if (!iDays) iDays = 1;
-    FUN_0052d7a0();
+    UpdateCrimeGoldGlobals();
     m_bUnknown5C0 = true;
     m_pBounty->SetBountyValue(0);
     UI_UpdateStatsPane();
     m_iRestHoursRemaining = iDays * 24;
-    FUN_00531b60();
+    EndCombatWithPlayer();
 }
 
 bool MobilePlayer::RecallToMarkLocation() {

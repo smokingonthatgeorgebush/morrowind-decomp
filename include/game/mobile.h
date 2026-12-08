@@ -401,7 +401,7 @@ public:
     // A melee or projectile hit of pAttacker (may be 0) on pDefender. A
     // member that ignores this.
     void ApplyPhysicalHit(MobileActor* pAttacker, MobileActor* pDefender, float fDamage, float fSwing, MobileProjectile* pProjectile, bool bAlwaysPlayHitVoice);   // 0x005568f0
-    bool FUN_005293b0(float fDepth);                           // in its cell's water, deeper than fDepth
+    bool IsInWaterDeeperThan(float fDepth);                           // in its cell's water, deeper than fDepth
     float GetActionWeightFight(MobileActor* pTarget);          // 0x00530a20
     void RetireMagic();                                        // 0x0052c990
     void StopCombat(bool bUnknown);                            // 0x00558720
@@ -420,8 +420,8 @@ public:
     void ModFlee(int iDelta);                                  // 0x0054dce0
     void FUN_00521ce0();                                       // 0x00521ce0
     void FUN_0052e9c0();                                       // 0x0052e9c0
-    void FUN_0052d7a0();                                       // 0x0052d7a0
-    void FUN_00531b60();                                       // 0x00531b60
+    void UpdateCrimeGoldGlobals();                                       // 0x0052d7a0
+    void EndCombatWithPlayer();                                       // 0x00531b60
     void ProcessCommittedCrimes();                             // 0x00521eb0: working name
     void SetCorpseHourstamp(float fHour);                      // 0x0052d2f0: working name
     // Working names. The first three follow the base actor's movement flags.
@@ -600,7 +600,7 @@ public:
     void ReleaseThrownWeapon();                                // 0x0056a320
     void SpendLevelUpProgress();                               // 0x0056bdd0
     MobilePlayer();                                            // 0x00565b80
-    void FUN_00565f70(int iUnknown);                           // 0x00565f70
+    void Initialize(class Object* pBase);                      // 0x00565f70
     bool IsKnownWerewolf();                                    // 0x0056dd20
     void SetKnownWerewolf(unsigned char ucValue);              // 0x0056dd40
     virtual bool Is3rdPerson();                                // 0xAC (override): 0x00567940
