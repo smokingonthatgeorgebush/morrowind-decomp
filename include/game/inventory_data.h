@@ -9,9 +9,13 @@
 class BaseObject;
 class Element;
 class ItemData;
+struct ItemStack;
 
 class InventoryTile {
 public:
+    InventoryTile();   // 0x00631350
+    // Clears everything but the list. Working name.
+    void Reset();      // 0x006313c0
     ~InventoryTile() {
         for (IteratedList::Node* p = m_pUnknown08->GetFirst(); p; p = m_pUnknown08->GetNext()) delete p->m_pData;
         m_pUnknown08->RemoveAll();
@@ -35,7 +39,10 @@ MW_ASSERT_OFFSET(InventoryTile, m_uiFlags, 0x18);
 MW_ASSERT_OFFSET(InventoryTile, m_iTileType, 0x3C);
 
 class Actor;
+class MobileActor;
 class Inventory;
+
+bool CompareInventoryTiles(InventoryTile* pLeft, InventoryTile* pRight);   // 0x006319f0: working name
 
 class InventoryData {
 public:
@@ -50,6 +57,16 @@ public:
     void SetItemTileCount(BaseObject* pItem, int iCount);  // 0x00633ec0
     // Drops the tiles of equipped items; a clothing stack just loses one.
     int RemoveEquippedTiles(Actor* pActor, int iTileType);   // 0x00633d10
+    // Whether a merchant buys this kind of item; true outside the barter
+    // tiles (type 8). Working name.
+    bool IsTradedKind(int iTileType, int iObjectType);   // 0x006331e0
+    // Working names. FindTileForItem also finds a shield by its body part.
+    InventoryTile* FindTileForItem(BaseObject* pItem, ItemData* pItemData, int iTileType);   // 0x00633d90
+    InventoryTile* AddTile(BaseObject* pItem, ItemData* pItemData, int iTileType, int iUnknown, int iCount,
+                           int iTraded, InventoryTile* pSource);   // 0x00632830
+    // One tile for each item with data and one for the rest; returns how many.
+    int AddStackTiles(ItemStack* pStack, int iTileType, int iUnknown, int iUnused, InventoryTile* pSource);   // 0x00633400
+    void SortTiles();   // 0x00631ea0: working name
     void AddInventoryItems(Inventory* pInventory, int iTileType);   // 0x00633510
 
     std::vector<InventoryTile*> m_vecTiles;  // +0x00
@@ -60,5 +77,7 @@ public:
 MW_ASSERT_SIZE(InventoryData, 0x24);
 
 void SetInventoryTileCount(InventoryTile* pTile, int iCount);   // 0x005d0fc0: working name
+
+MobileActor* GetBarterActor();   // 0x005bfea0: working name
 
 #endif // GAME_INVENTORY_DATA_H
