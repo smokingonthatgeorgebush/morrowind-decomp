@@ -7,6 +7,8 @@
 #include <game/animation_data.h>
 
 class MobileActor;
+class NiNode;
+class NiPoint3;
 class NiMaterialProperty;
 
 class ActorAnimationController {
@@ -16,6 +18,12 @@ public:
     void CastAnimationStateMachine();            // 0x00541c30
     float GetOpacity();                          // 0x00542130
     void FUN_0053f120();                         // called when its actor dies
+    // Working names.
+    bool TurnToward(NiPoint3* pFrom, NiPoint3* pTo, int iUnknown);   // 0x0053ed30
+    void StopTurning();                          // 0x0053e020
+    void ProcessActions(float fDeltaTime);       // 0x0053e070
+    void UpdateSounds();                         // 0x0053e160
+    void SetModelNode(NiNode* pNode);            // 0x00542150
 
     unsigned char m_ucUseAnimationDelta;         // +0x04
     char m_pad05[3];
@@ -46,6 +54,12 @@ MW_ASSERT_SIZE(ActorAnimationController, 0xD4);
 class PlayerAnimationController : public ActorAnimationController {
 public:
     void FUN_00542530(int iState);               // sets the vanity camera state
+    // Overrides of the controller's virtuals. Working names.
+    void ProcessPlayerActions(float fDeltaTime); // 0x005439c0
+    void UpdatePlayerSounds();                   // 0x00542e20
+    void SetPlayerModelNode(NiNode* pNode);      // 0x00543b30
+    void ResetCamera();                          // 0x005424c0
+    void UpdateCameraMode();                     // 0x00542570
 
     void* m_pFirstPersonHeadCameraNode;          // +0xD4
     float m_afCameraOffset[3];                   // +0xD8
@@ -55,6 +69,11 @@ public:
     bool m_bAllowVerticalAirControl;             // +0xEA
     char m_padEB;
     int m_iVanityCameraEnabled;                  // +0xEC
+    bool m_bUnknownF0;                           // +0xF0
+    char m_padF1[3];
+    int m_iUnknownF4;                            // +0xF4
+    int m_iUnknownF8;                            // +0xF8
+    int m_iUnknownFC;                            // +0xFC
 };
 MW_ASSERT_OFFSET(PlayerAnimationController, m_iVanityCameraEnabled, 0xEC);
 

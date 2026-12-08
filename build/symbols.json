@@ -2233,6 +2233,17 @@
     "?GetWeaponAttackMin@MobileActor@@UAEHXZ": "0x005565a0",
     "?GetWeaponAttackMax@MobileActor@@UAEHXZ": "0x00556600",
     "?CalculateWeaponDamage@MobileActor@@UAEXXZ": "0x00556660",
-    "?ReleaseNockedProjectile@MobileActor@@QAEXXZ": "0x00528200"
+    "?ReleaseNockedProjectile@MobileActor@@QAEXXZ": "0x00528200",
+    "?TurnToward@ActorAnimationController@@QAE_NPAVNiPoint3@@0H@Z": "0x0053ed30",
+    "?StopTurning@ActorAnimationController@@QAEXXZ": "0x0053e020",
+    "?ProcessActions@ActorAnimationController@@QAEXM@Z": "0x0053e070",
+    "?UpdateSounds@ActorAnimationController@@QAEXXZ": "0x0053e160",
+    "?SetModelNode@ActorAnimationController@@QAEXPAVNiNode@@@Z": "0x00542150",
+    "?UpdateCameraMode@PlayerAnimationController@@QAEXXZ": "0x00542570",
+    "??1AIPath@@QAE@XZ": "0x005449f0",
+    "?GetAnimationController@MobileActor@@QAEPAVActorAnimationController@@XZ": "0x005264b0",
+    "?StopMoving@MobileActor@@QAEXXZ": "0x00561a20",
+    "?UpdateCrosshairTarget@MobilePlayer@@QAEXXZ": "0x00568910",
+    "?UpdateTextKeys@AnimationData@@QAEXH@Z": "0x0046e970"
   }
 }
