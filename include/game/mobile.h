@@ -393,7 +393,24 @@ public:
     float GetActionWeightFight(MobileActor* pTarget);          // 0x00530a20
     void RetireMagic();                                        // 0x0052c990
     void StopCombat(bool bUnknown);                            // 0x00558720
-    void FUN_0052d2f0(int iUnknown);                           // AIPlanner::AssignMobileActor calls it with 0
+    void SetCorpseHourstamp(float fHour);                      // 0x0052d2f0: working name
+    // Working names. The first three follow the base actor's movement flags.
+    bool IsBipedCreature();                                    // 0x005217e0
+    bool IsPureSwimmer();                                      // 0x00521800
+    bool IsPureFlyer();                                        // 0x00521850
+    bool IsPureWalker();                                       // 0x005218a0
+    void ResetBarterGold();                                    // 0x00521af0
+    void ModEffectAttribute(int iAttribute, int iAmount, bool bClampToZero);   // 0x00521b20
+    void SetTorchSlot(EquipmentStack* pStack);                 // 0x00528f60: also forgets the last light position
+    bool TestFlag374(int iBit);                                // 0x00529220
+    void ClearFlag374(int iBit);                               // 0x00529240
+    void RemoveInvisibility();                                 // 0x0052d200
+    void RemoveWaterWalking();                                 // 0x0052d230
+    void SetActorFlags(unsigned int uiFlags, bool bSet);       // 0x0052e140
+    void ResetScanTimer();                                     // 0x0052ea80
+    void ApplyRunFatigueCost();                                // 0x00527800
+    void ApplyAttackFatigueCost();                             // 0x00527960
+    void ApplyBlockFatigueCost(float fWeaponWeight);           // 0x005279e0
     void RemoveEquippedConstantEffectEnchs();                  // 0x0052d010
     bool IsAffectedBySpell(Spell* pSpell);                     // 0x0052d0e0
     bool IsAffectedByEnchantment(Enchantment* pEnchantment);   // 0x0052d140
@@ -457,7 +474,7 @@ public:
     signed char m_cFriendlyFireHitCount;   // +0x36E
     char m_pad36F;
     float m_fHoldBreathTime;               // +0x370
-    char m_pad374[4];
+    unsigned int m_uiFlags374;             // +0x374: bits tested by number; working name
     MagicSourceCombo m_kCurrentSpell;      // +0x378
     EquipmentStack m_kCurrentEnchantedItem;   // +0x380
     EquipmentStack* m_pReadiedWeapon;      // +0x388

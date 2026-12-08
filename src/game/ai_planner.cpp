@@ -23,7 +23,7 @@ void AIPlanner::AssignMobileActor(MobileActor* pMobile) {
         m_pMobileActor = pMobile;
         m_iRefCount++;
         pMobile->SetupCollision();
-        m_pMobileActor->FUN_0052d2f0(0);
+        m_pMobileActor->SetCorpseHourstamp(0);
     }
 }
 

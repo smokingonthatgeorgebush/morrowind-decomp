@@ -115494,11 +115494,11 @@
       "functions": [
         {
           "address": "0x0049c3a0",
-          "name": "?CanSwim@Creature@@QAE_NXZ"
+          "name": "?CanSwim@Creature@@UAE_NXZ"
         },
         {
           "address": "0x0049c3b0",
-          "name": "?CanWalk@Creature@@QAE_NXZ"
+          "name": "?CanWalk@Creature@@UAE_NXZ"
         }
       ]
     },
@@ -115579,6 +115579,80 @@
         {
           "address": "0x00495630",
           "name": "?RemoveEquipmentIndex@Actor@@QAEXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_traits.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005217e0",
+          "name": "?IsBipedCreature@MobileActor@@QAE_NXZ"
+        },
+        {
+          "address": "0x00521800",
+          "name": "?IsPureSwimmer@MobileActor@@QAE_NXZ"
+        },
+        {
+          "address": "0x00521850",
+          "name": "?IsPureFlyer@MobileActor@@QAE_NXZ"
+        },
+        {
+          "address": "0x005218a0",
+          "name": "?IsPureWalker@MobileActor@@QAE_NXZ"
+        },
+        {
+          "address": "0x00521af0",
+          "name": "?ResetBarterGold@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x00521b20",
+          "name": "?ModEffectAttribute@MobileActor@@QAEXHH_N@Z"
+        },
+        {
+          "address": "0x00527800",
+          "name": "?ApplyRunFatigueCost@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x00527960",
+          "name": "?ApplyAttackFatigueCost@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x005279e0",
+          "name": "?ApplyBlockFatigueCost@MobileActor@@QAEXM@Z"
+        },
+        {
+          "address": "0x00528f60",
+          "name": "?SetTorchSlot@MobileActor@@QAEXPAUEquipmentStack@@@Z"
+        },
+        {
+          "address": "0x00529220",
+          "name": "?TestFlag374@MobileActor@@QAE_NH@Z"
+        },
+        {
+          "address": "0x00529240",
+          "name": "?ClearFlag374@MobileActor@@QAEXH@Z"
+        },
+        {
+          "address": "0x0052d200",
+          "name": "?RemoveInvisibility@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x0052d230",
+          "name": "?RemoveWaterWalking@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x0052d2f0",
+          "name": "?SetCorpseHourstamp@MobileActor@@QAEXM@Z"
+        },
+        {
+          "address": "0x0052e140",
+          "name": "?SetActorFlags@MobileActor@@QAEXI_N@Z"
+        },
+        {
+          "address": "0x0052ea80",
+          "name": "?ResetScanTimer@MobileActor@@QAEXXZ"
         }
       ]
     }
