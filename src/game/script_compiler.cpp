@@ -36,7 +36,7 @@ ScriptCompiler::ScriptCompiler() {
     m_pShortVarList = 0;
     m_pLongVarList = 0;
     m_pFloatVarList = 0;
-    if (g_iScriptFunctionNameCount != 0x11BD) FUN_00476e20("The script function list doesn't have all the names filled in.\r\n");
+    if (g_iScriptFunctionNameCount != 0x11BD) ReportError("The script function list doesn't have all the names filled in.\r\n");
 }
 
 ScriptCompiler::~ScriptCompiler() {
@@ -51,8 +51,8 @@ bool ScriptCompiler::compileFunction(int function) {
     InfixToPostfix kParser;
     char* pcStringBuffer = g_kThreadSafeStringBuffer.Get();
     char* pcSecondBuffer = g_kThreadSafeStringBuffer.GetSecondary();
-    m_iUnknown470 = 0;
-    m_iUnknown474 = 0;
+    m_pTargetReference = 0;
+    m_pTargetObject = 0;
     if (m_pReference) {
         EmitWord(0x10c);
         BaseObject* pObject;
@@ -125,15 +125,15 @@ bool ScriptCompiler::compileFunction(int function) {
                     int iType = GetVariableType(pcResult);
                     if (iType == 0) return false;
                     EmitWord(function);
-                    if (m_iUnknown470 == 0) {
-                        if (m_iUnknown474 != 0) {
+                    if (m_pTargetReference == 0) {
+                        if (m_pTargetObject != 0) {
                             EmitByte('M');
-                            EmitString(((BaseObject*)m_iUnknown474)->GetObjectID());
+                            EmitString(m_pTargetObject->GetObjectID());
                         }
                     }
                     else {
                         EmitByte('R');
-                        EmitString((*(BaseObject**)((char*)m_iUnknown470 + 0x28))->GetObjectID());
+                        EmitString(m_pTargetReference->m_pBaseObject->GetObjectID());
                     }
                     EmitByte(cType);
                     if (cType == 'G') {
@@ -241,13 +241,13 @@ bool ScriptCompiler::compileFunction(int function) {
         char cType = ParseVariableReference(&iIndex, 1);
         if (cType == 0) return false;
         EmitWord(function);
-        if (m_iUnknown470 != 0) {
+        if (m_pTargetReference != 0) {
             EmitByte('R');
-            EmitInt(m_iUnknown470);
+            EmitInt((int)m_pTargetReference);
         }
-        else if (m_iUnknown474 != 0) {
+        else if (m_pTargetObject != 0) {
             EmitByte('M');
-            EmitInt(m_iUnknown474);
+            EmitInt((int)m_pTargetObject);
         }
         if (cType == 'G') {
             EmitByte((unsigned char)toupper(((GlobalVariable*)iIndex)->m_cValueType));
@@ -276,8 +276,8 @@ bool ScriptCompiler::compileFunction(int function) {
         PropertyKey kKey;
         kKey.m_id = *(UI_ID*)&DAT_007d2f7c;
         PropertyValue kValue = pMenu->GetProperty(kKey, 8, 0, 0);
-        m_iUnknown470 = (int)kValue.m_pPointer;
-        if (m_iUnknown470 == 0 || *(void**)((char*)m_iUnknown470 + 0x28) == 0) {
+        m_pTargetReference = (Reference*)kValue.m_pPointer;
+        if (m_pTargetReference == 0 || m_pTargetReference->m_pBaseObject == 0) {
             ReportScriptError(this, "No object found on the console menu.");
             return false;
         }
@@ -291,7 +291,7 @@ bool ScriptCompiler::compileFunction(int function) {
             return false;
         }
         EmitWord(function);
-        EmitInt(m_iUnknown470);
+        EmitInt((int)m_pTargetReference);
         EmitShort((short)nLen);
         memcpy(m_iCompiledScriptLength + m_pucScriptBuffer, m_acTokenBuffer, nLen);
         m_iCompiledScriptLength += nLen;
@@ -1420,14 +1420,14 @@ bool ScriptCompiler::compileFunction(int function) {
         int i = 0;
         if (iPercent > 0) {
             do {
-                m_iUnknown470 = 0;
+                m_pTargetReference = 0;
                 ParseArgument();
                 int iIndex;
                 char cType = ParseVariableReference(&iIndex, 1);
                 if (cType == 0) return false;
-                if (m_iUnknown470 != 0) {
+                if (m_pTargetReference != 0) {
                     EmitByte('r');
-                    EmitString((*(BaseObject**)((char*)m_iUnknown470 + 0x28))->GetObjectID());
+                    EmitString(m_pTargetReference->m_pBaseObject->GetObjectID());
                 }
                 EmitByte(cType);
                 if (cType == 'G') {

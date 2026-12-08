@@ -23,7 +23,7 @@ static inline bool IsPlainData(ItemData* pItemData, BaseObject* pObject, bool bI
         if (((Light*)pObject)->m_iTime != pItemData->m_fTimeLeft) bStackable = false;
         break;
     case 'PAEW':
-        if (((Object*)pObject)->FUN_004f2480()) break;
+        if (((Object*)pObject)->IsProjectile()) break;
     case 'OMRA':
         if (pObject->GetDurability() != pItemData->m_iCondition) bStackable = false;
         break;

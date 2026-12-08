@@ -132,14 +132,14 @@ public:
     void SetFlag01(bool bSet);                             // 0x004eec00: working name
     void SetDeleted(bool bDeleted);                        // 0x004eec70
     void SetFlag100(bool bSet);                            // 0x004eed60
-    void FUN_004eecc0(bool bSet);
+    void SetEmptyInventory(bool bSet);
     void SetFlag200(bool bSet);                            // 0x004eed90
     void SetFlag400(bool bSet);                            // 0x004eed10: working name
     void SetFlag40(bool bSet);                             // 0x004eedc0
     void SetFlag80(bool bSet);                             // 0x004eede0
     void SetDisabled(bool bDisabled);                      // 0x004eee10: flag 0x800
 
-    Inventory* FUN_004957e0();                      // the inventory (actors and containers)
+    Inventory* GetInventory();                      // the inventory (actors and containers)
     TES3File* GetSourceMod();                       // 0x004eee40
     bool WriteFileHeader(TES3File* pFile);          // 0x004eee60
 
@@ -156,7 +156,7 @@ public:
     Object();                                       // 0x004f0be0
     virtual ~Object();                              // 0x004f0ca0
     ReferenceList* GetOwningCollection();           // 0x004f0fb0
-    bool FUN_004f2480();                            // weapons only
+    bool IsProjectile();                            // weapons only
     bool IsMagicBoltObject();                       // 0x004f2840: working name
     virtual bool LoadMesh();                        // 0x004f1380 (slot 0x134)
     void SetOwningCollection(ReferenceList* pList); // 0x004f0fc0
@@ -203,7 +203,7 @@ MW_ASSERT_SIZE(PhysicalObject, 0x30);
 class SceneObject : public PhysicalObject {
 public:
     SceneObject();                                  // 0x004f0070
-    void FUN_004f02c0();                            // drops the loaded model's animation
+    void ReleaseModelAnimation();                            // drops the loaded model's animation
     virtual ~SceneObject();                         // 0x004f0140
 
     ActorAnimationController* m_pAnimationController;   // +0x30

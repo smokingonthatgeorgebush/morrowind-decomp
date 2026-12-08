@@ -8,7 +8,7 @@ void UI_ShowMagicSelectMenu() {
     if (!pMenu) {
         pMenu = UI_CreateMenu(g_idMenuMagicSelect);
         FUN_005e6db0(pMenu);
-        pMenu->FUN_0057f270(1);
+        pMenu->SetVisibleUnlessTrue(1);
     }
     pMenu->TimingUpdate();
     pMenu->PerformLayout(1);

@@ -87,7 +87,7 @@ bool Enchantment::CanEnchant(Object* pObject) {
         return false;
     case 'OMMA':
     case 'PAEW':
-        if (m_ucCastType && (!pObject->FUN_004f2480() || m_ucCastType == 1)) return true;
+        if (m_ucCastType && (!pObject->IsProjectile() || m_ucCastType == 1)) return true;
         return false;
     }
     return false;

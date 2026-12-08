@@ -16,21 +16,21 @@ AudioController::AudioController(HWND hWnd) {
     }
     m_ucUnknown018 = 2;
     if (FAILED(m_pDirectSound->SetCooperativeLevel(hWnd, DSSCL_PRIORITY))) {
-        FUN_00476e20("DirectSound SetCooperativeLevel failed.\r\n");
+        ReportError("DirectSound SetCooperativeLevel failed.\r\n");
     }
     m_kCaps.dwSize = sizeof(DSCAPS);
     if (FAILED(m_pDirectSound->GetCaps(&m_kCaps))) {
-        FUN_00476e20("DirectSound GetCaps failed.\r\n");
+        ReportError("DirectSound GetCaps failed.\r\n");
     }
     DSBUFFERDESC7 kDesc;
     memset(&kDesc, 0, sizeof(kDesc));
     kDesc.dwSize = sizeof(DSBUFFERDESC7);
     kDesc.dwFlags = DSBCAPS_PRIMARYBUFFER | DSBCAPS_CTRL3D | DSBCAPS_CTRLVOLUME;
     if (FAILED(m_pDirectSound->CreateSoundBuffer((LPCDSBUFFERDESC)&kDesc, &m_pPrimaryBuffer, NULL))) {
-        FUN_00476e20("DirectSound CreateSoundBuffer (Primary) failed.\r\n");
+        ReportError("DirectSound CreateSoundBuffer (Primary) failed.\r\n");
     }
     if (FAILED(m_pPrimaryBuffer->QueryInterface(IID_IDirectSound3DListener, (void**)&m_pListener))) {
-        FUN_00476e20("DirectSound QueryInterface (DirectSound3D) failed.\r\n");
+        ReportError("DirectSound QueryInterface (DirectSound3D) failed.\r\n");
     }
     m_pListener->SetDistanceFactor(0.05f, DS3D_IMMEDIATE);
     if (m_kCaps.dwFreeHw3DStaticBuffers && m_kCaps.dwFreeHwMemBytes) {

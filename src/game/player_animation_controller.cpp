@@ -38,8 +38,8 @@ void PlayerAnimationController::ProcessPlayerActions(float fDeltaTime) {
         && m_pMobileActor->m_kActionData.m_ucAnimStateAttack != 18
         && m_pMobileActor->IsNotKnockedDownOrOut()
         && m_pMobileActor->m_kActionData.m_ucAnimStateAttack != 14) {
-        *(int*)((char*)m_pAnimationData + 0x4D8) = 0;
-        *(int*)((char*)m_pAnimationData + 0x4DC) = 0;
+        m_pAnimationData->m_fMovementSpeed = 0.0f;
+        m_pAnimationData->m_fWeaponSpeed = 0.0f;
         return;
     }
     UpdateCameraMode();

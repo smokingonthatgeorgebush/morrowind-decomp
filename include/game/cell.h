@@ -179,7 +179,6 @@ public:
     CellMovedReference* FindMovedReference(Reference* pReference);   // 0x004dc440
     void RemoveMovedReference(CellMovedReference* pMoved);    // 0x004dc550: does not delete it
     void DeleteMovedReferences();                             // 0x004dc590
-    void FUN_004dc030(Reference* pReference);   // 0x004dc030
     Landscape* GetOrCreateLandscape();                        // 0x004e2790: 0 for interiors
     void ProcessMovedReferenceFor(Reference* pReference);     // 0x004dc200
     void ClearFogOfWar();                                     // 0x004e2d90

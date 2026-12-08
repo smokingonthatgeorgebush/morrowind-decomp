@@ -189,8 +189,9 @@ public:
     char m_acCommandBuffer[0x200];     // +0x06C: the command line being compiled
     char m_acTokenBuffer[0x200];       // +0x26C: the last argument read
     Reference* m_pReference;           // +0x46C
-    int m_iUnknown470;                 // +0x470
-    int m_iUnknown474;                 // +0x474
+    // The object a command argument names: a placed reference, or else a record.
+    Reference* m_pTargetReference;     // +0x470
+    BaseObject* m_pTargetObject;       // +0x474
     int m_iUnknown478;                 // +0x478
 };
 MW_ASSERT_OFFSET(ScriptCompiler, m_pcScriptLineBuffer, 0x4C);

@@ -6,7 +6,7 @@
 
 void DebugTrace(...);   // 0x006e9a00
 
-void FUN_00476e20(const char* pcFormat, ...);   // reports an error
+void ReportError(const char* pcFormat, ...);   // reports an error
 
 // Appends the message to Warnings.txt and, unless Morrowind.ini's
 // AllowYesToAll says otherwise, shows it in a Yes / Yes to All box.

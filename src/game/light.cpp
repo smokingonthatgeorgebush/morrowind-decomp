@@ -149,7 +149,7 @@ void Light::Copy(BaseObject* pFrom, int iUnused) {
         Light* p = (Light*)pFrom;
         PhysicalObject::SetID(pFrom->GetObjectID());
         SetName(pFrom->GetName());
-        FUN_004f02c0();
+        ReleaseModelAnimation();
         SetModelPath(pFrom->GetModelPath());
         TES3_SetStringSlot(&m_pcIcon, pFrom->GetIconPath());
         *(LightBlock*)&m_fWeight = *(LightBlock*)&p->m_fWeight;

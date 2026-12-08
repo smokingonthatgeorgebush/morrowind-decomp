@@ -30,6 +30,7 @@ static inline EquipmentStack* FindEquipped(IteratedList& kEquipment, BaseObject*
 // found-item path after the inventory removal and jumps back into the call.
 // Tried: a ternary, nested and inverted ifs, one call or two, and the search as
 // an inline helper or as GetEquippedItem.
+// Also tried a goto into the found test and the two calls the other way round.
 void Actor::RemoveOneItem(BaseObject* pObject) {
     if (IsActorInstance()) {
         EquipmentStack* pStack = 0;

@@ -32,7 +32,7 @@ Cell* MobileActor::GetCell() {
     ReferenceList* pList = m_pReference->GetOwningCollection();
     Cell* pCell = 0;
     if (pList) pCell = pList->m_pCell;
-    if (!pCell && this == g_pWorldController->GetMobilePlayer()) return g_pDataHandler->FUN_0048e350();
+    if (!pCell && this == g_pWorldController->GetMobilePlayer()) return g_pDataHandler->GetCurrentCell();
     return pCell;
 }
 

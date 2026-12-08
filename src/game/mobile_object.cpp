@@ -14,7 +14,7 @@
 
 Inventory* MobileObject::GetInventory() {
     if (!m_pReference) return 0;
-    return m_pReference->m_pBaseObject->FUN_004957e0();
+    return m_pReference->m_pBaseObject->GetInventory();
 }
 
 // The default collision responses stop the reference's scene node.
@@ -56,7 +56,7 @@ void MobileObject::SetFootPoint(const NiPoint3& kPoint) {
 // Takes the magic light out of the scene and deletes it.
 void MobileObject::RemoveLight() {
     if (m_pLightMagicEffectData) {
-        FUN_004d3360(m_pLightMagicEffectData->m_spLight);
+        DetachAffectedNodes(m_pLightMagicEffectData->m_spLight);
         if (m_pReference) {
             NiNode* pNode = m_pReference->m_spSceneNode;
             if (pNode) pNode->DetachChild(m_pLightMagicEffectData->m_spLight);

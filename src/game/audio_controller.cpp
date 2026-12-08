@@ -15,7 +15,7 @@ __forceinline void AudioController::StopMusicGraph() {
             pControl->Release();
             m_uiMusicFlags &= ~2;
         } else {
-            FUN_00476e20("Music Error: MediaStop died.");
+            ReportError("Music Error: MediaStop died.");
         }
     }
 }
@@ -61,7 +61,7 @@ SoundBuffer* AudioController::DuplicateSoundBuffer(SoundBuffer* pSource) {
     }
     if (pCopy->m_dwFlags & DSBCAPS_CTRL3D) {
         if (FAILED(pCopy->m_pBuffer->QueryInterface(IID_IDirectSound3DBuffer, (void**)&pCopy->m_p3DBuffer))) {
-            FUN_00476e20("DirectSound QueryInterface (DirectSound3DBuffer) failed.\r\n");
+            ReportError("DirectSound QueryInterface (DirectSound3DBuffer) failed.\r\n");
         }
     }
     return pCopy;
@@ -361,12 +361,12 @@ void AudioController::LoadMusic(const char* pcPath) {
     }
     if (FAILED(CoCreateInstance(CLSID_FilterGraph, NULL, CLSCTX_INPROC_SERVER, IID_IGraphBuilder,
                                 (void**)&m_pMusicGraph))) {
-        FUN_00476e20("Music Error: Can not create filter graph.");
+        ReportError("Music Error: Can not create filter graph.");
     }
     WCHAR wszPath[MAX_PATH];
     MultiByteToWideChar(CP_ACP, 0, pcPath, -1, wszPath, MAX_PATH);
     if (FAILED(m_pMusicGraph->RenderFile(wszPath, NULL))) {
-        FUN_00476e20("Music Error: Can not play file. %s", pcPath);
+        ReportError("Music Error: Can not play file. %s", pcPath);
     }
     m_pMusicGraph->QueryInterface(IID_IBasicAudio, (void**)&m_pMusicAudio);
     m_pMusicAudio->get_Volume(&m_lMusicVolumeBefore);
@@ -393,7 +393,7 @@ void AudioController::PlayMusic() {
             DebugTrace("MediaPlay Succeeded");
             return;
         }
-        FUN_00476e20("Music Error: MediaPlay died.");
+        ReportError("Music Error: MediaPlay died.");
     }
 }
 
@@ -408,7 +408,7 @@ void AudioController::PauseMusic() {
             m_uiMusicFlags |= 4;
             return;
         }
-        FUN_00476e20("Music Error: MediaPause died.");
+        ReportError("Music Error: MediaPause died.");
     }
 }
 
@@ -423,7 +423,7 @@ void AudioController::UnpauseMusic() {
             m_uiMusicFlags &= ~4;
             return;
         }
-        FUN_00476e20("Music Error: MediaUnPause died.");
+        ReportError("Music Error: MediaUnPause died.");
     }
 }
 
