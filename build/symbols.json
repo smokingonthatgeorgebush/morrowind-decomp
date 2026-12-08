@@ -2414,6 +2414,7 @@
     "?EndCombatWithPlayer@MobileActor@@QAEXXZ": "0x00531b60",
     "?IsInWaterDeeperThan@MobileActor@@QAE_NM@Z": "0x005293b0",
     "?SetOwningActor@AIPackage@@QAEXPAVMobileActor@@@Z": "0x004f5380",
-    "?SpawnBloodSplash@SplashController@@QAEXPAVMobileActor@@0@Z": "0x0054b8b0"
+    "?SpawnBloodSplash@SplashController@@QAEXPAVMobileActor@@0@Z": "0x0054b8b0",
+    "?erase@?$list@PAXV?$allocator@PAX@std@@@std@@QAE?AViterator@12@V312@@Z": "0x005365c0"
   }
 }

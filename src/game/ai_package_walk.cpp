@@ -36,7 +36,7 @@ bool AIPackage::WalkToTarget() {
     return true;
 }
 
-void AIPathPackage::Finalize() {
+void AIPackageWander::Finalize() {
     if (m_bFinalized) return;
     m_bFinalized = true;
     m_bMoving = false;
