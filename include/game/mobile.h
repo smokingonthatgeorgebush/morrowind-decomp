@@ -390,6 +390,10 @@ public:
     void ResolveSwing();                                       // 0x00556810: working name
     void DamageReadiedWeapon();                                // 0x005583d0: working name
     void FUN_005616a0();                                       // 0x005616a0
+    // False where the water is deeper than the actor can stand in.
+    bool CanStandAt(const NiPoint3* pPoint);                   // 0x005287d0: working name
+    const char* GetBaseObjectName();                           // 0x00554700: working name
+    void UpdateConstantVelocity(const NiPoint3& kVelocity);    // 0x0055e7a0 (MWSE)
     void ResumeCombat();                                       // 0x0052fbb0
     void SetReadiedWeapon(EquipmentStack* pStack);             // 0x0052cb70 (MWSE)
     void UseItem(BaseObject* pObject, ItemData* pItemData);    // 0x0052ccb0: working name
@@ -482,7 +486,15 @@ public:
     // Puts up the shield or light that goes with what is readied.
     void UpdateOffhand();                                      // 0x0052d5b0
     void ModGoldHeld(int iAmount);                             // 0x0052b480
-    void AddFriendlyActor(MobileActor* pFriend);                   // adds a friendly actor
+    // Joins a side: the new friend and this actor's friends take each other
+    // as friends and stop targeting one another.
+    void AddFriendlyActor(MobileActor* pFriend);               // 0x00521b70
+    // Drops out of combat. Working name.
+    void ResetCombatState();                                   // 0x00531c30
+    // Around casting a spell: saves what the actor was doing, and picks it
+    // up again. Neither uses its argument. Working names.
+    void SaveStateToCast(int iUnused);                         // 0x0052f930
+    void ResumeAfterCast(int iType);                           // 0x00530390
     void PlayVoiceover(int iVoiceover);                        // 0x00528f80
     void FUN_0052d360(int iUnknown);                           // ApplyHealthDamage calls it with 0 on death
     // Takes the damage (scaled by the difficulty for the player and for the
@@ -519,7 +531,9 @@ public:
     void ModFight(int iDelta);                                 // 0x0054dcb0
     void ModFlee(int iDelta);                                  // 0x0054dce0
     void FUN_00521ce0();                                       // 0x00521ce0
-    void FUN_0052e9c0();                                       // 0x0052e9c0
+    // A dead or paralysed actor sinks; a dead one is then dropped from the
+    // simulation. Working name.
+    void UpdateHelplessSinking();                              // 0x0052e9c0
     void UpdateCrimeGoldGlobals();                                       // 0x0052d7a0
     void EndCombatWithPlayer();                                       // 0x00531b60
     void ProcessCommittedCrimes();                             // 0x00521eb0: working name

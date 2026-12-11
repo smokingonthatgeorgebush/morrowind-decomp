@@ -600,3 +600,10 @@ If the original instead ends with `mov eax,esi` after the call, the function
 returns its own pointer: `Call(pResult); return pResult;`. For an operator,
 declare a second method at the operator's address that takes the result
 pointer (`NiMatrix3::Multiply`).
+
+## A pointer loaded before a call in a comparison
+
+When the original loads a pointer into a saved register, then calls, then
+compares the result against memory through it, the memory operand was written
+first: `p->m_pRef->z > pCell->GetWaterLevel()`. Written the other way round the
+pointer is loaded after the call.

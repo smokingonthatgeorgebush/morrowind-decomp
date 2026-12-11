@@ -2335,7 +2335,6 @@
     "?g_akScriptFunctions@@3PAUScriptCommandName@@A": "0x007a9540",
     "?g_pcScriptReferenceOperator@@3PBDB": "0x007a92b8",
     "?ReadLine@ScriptCompiler@@QAE_NXZ": "0x004fce50",
-    "?AddFriendlyActor@MobileActor@@QAEXPAV1@@Z": "0x00521b70",
     "?ReportError@@YAXPBDZZ": "0x00476e20",
     "?UpdateCollisionBoxes@DataHandler@@QAEXPAVNiNode@@@Z": "0x0048dd10",
     "?GetCurrentCell@DataHandler@@QAEPAVCell@@XZ": "0x0048e350",
@@ -2387,7 +2386,6 @@
     "??0PointArgument@@QAE@ABVNiPoint3@@@Z": "0x0040a7e0",
     "?CellChange@@YAXVPointArgument@@0PAVCell@@H@Z": "0x0045cef0",
     "?FUN_00521ce0@MobileActor@@QAEXXZ": "0x00521ce0",
-    "?FUN_0052e9c0@MobileActor@@QAEXXZ": "0x0052e9c0",
     "?FUN_0048f900@DataHandler@@QAEXXZ": "0x0048f900",
     "?UpdateInteriorLighting@DataHandler@@QAEXPAVCell@@@Z": "0x0048a2d0",
     "??1CriticalSection@@QAE@XZ": "0x00693ef0",
@@ -2402,7 +2400,6 @@
     "?ShouldBodyFloat@@YA_NPAVMobileActor@@@Z": "0x0053b4c0",
     "?Initialize@MobilePlayer@@QAEXPAVObject@@@Z": "0x00565f70",
     "?UpdateCrimeGoldGlobals@MobileActor@@QAEXXZ": "0x0052d7a0",
-    "?EndCombatWithPlayer@MobileActor@@QAEXXZ": "0x00531b60",
     "?IsInWaterDeeperThan@MobileActor@@QAE_NM@Z": "0x005293b0",
     "?SetOwningActor@AIPackage@@QAEXPAVMobileActor@@@Z": "0x004f5380",
     "?SpawnBloodSplash@SplashController@@QAEXPAVMobileActor@@0@Z": "0x0054b8b0",
@@ -2470,6 +2467,11 @@
     "?FUN_005616a0@MobileActor@@QAEXXZ": "0x005616a0",
     "?SetFacing@MobileActor@@UAEXM@Z": "0x00524c50",
     "?FUN_00470400@AnimationData@@QAEPAVNiPoint3@@PAV2@HH@Z": "0x00470400",
-    "?Multiply@NiMatrix3@@QBEPAV1@PAV1@ABV1@@Z": "0x006e80a0"
+    "?Multiply@NiMatrix3@@QBEPAV1@PAV1@ABV1@@Z": "0x006e80a0",
+    "?GetCurrentWaterLevel@@YAMXZ": "0x0051d760",
+    "?GetLandHeightAtPosition@DataHandler@@QAE_NPBVNiPoint3@@PAM@Z": "0x0048e410",
+    "?GetExteriorCellByGrid@DataHandler@@QAEPAVCell@@HH@Z": "0x00485820",
+    "?ResetCombatState@MobileActor@@QAEXXZ": "0x00531c30",
+    "?UpdateConstantVelocity@MobileActor@@QAEXABVNiPoint3@@@Z": "0x0055e7a0"
   }
 }

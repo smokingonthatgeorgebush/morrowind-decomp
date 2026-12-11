@@ -116601,6 +116601,88 @@
           "name": "?GetPlayerRotation@PlayerAnimationController@@QAEPAVNiMatrix3@@PAV2@@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/ai_water_queries.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053b4a0",
+          "name": "?IsUnderWaterLevel@@YA_NPBVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x0053b4c0",
+          "name": "?IsAboveWaterSurface@@YA_NPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x0053b500",
+          "name": "?GetWaterDepthAt@@YAMPBVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ai_position_queries.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053b440",
+          "name": "?GetModelDepth@@YAMPAVMobileObject@@@Z"
+        },
+        {
+          "address": "0x0053c2a0",
+          "name": "?GetExteriorCellAt@@YAPAVCell@@PBVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_standing.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00554700",
+          "name": "?GetBaseObjectName@MobileActor@@QAEPBDXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_allies.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00521b70",
+          "name": "?AddFriendlyActor@MobileActor@@QAEXPAV1@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_peace.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00531b60",
+          "name": "?EndCombatWithPlayer@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_casting_state.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052f930",
+          "name": "?SaveStateToCast@MobileActor@@QAEXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_sinking.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052e9c0",
+          "name": "?UpdateHelplessSinking@MobileActor@@QAEXXZ"
+        }
+      ]
     }
   ]
 }
