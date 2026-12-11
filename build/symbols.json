@@ -2378,11 +2378,9 @@
     "?SetRipplesShown@WaterController@@QAEXH@Z": "0x0051dab0",
     "?ResetActor@ProcessManager@@QAEXPAVMobileActor@@@Z": "0x00570f40",
     "?RemoveCollider@NiCollisionGroup@@QAEXPAVNiAVObject@@@Z": "0x006fd5a0",
-    "?ClearPlanners@ProcessManager@@QAEXXZ": "0x0056f0d0",
     "??0CriticalSection@@QAE@XZ": "0x00693ed0",
     "??0MobilePlayer@@QAE@XZ": "0x00565b80",
     "??0CrimeEvent@@QAE@ABV0@@Z": "0x0051f3a0",
-    "?WitnessCrime@AIPlanner@@QAEXVCrimeEvent@@@Z": "0x00565020",
     "??0PointArgument@@QAE@ABVNiPoint3@@@Z": "0x0040a7e0",
     "?CellChange@@YAXVPointArgument@@0PAVCell@@H@Z": "0x0045cef0",
     "?FUN_00521ce0@MobileActor@@QAEXXZ": "0x00521ce0",
@@ -2468,10 +2466,10 @@
     "?SetFacing@MobileActor@@UAEXM@Z": "0x00524c50",
     "?FUN_00470400@AnimationData@@QAEPAVNiPoint3@@PAV2@HH@Z": "0x00470400",
     "?Multiply@NiMatrix3@@QBEPAV1@PAV1@ABV1@@Z": "0x006e80a0",
-    "?GetCurrentWaterLevel@@YAMXZ": "0x0051d760",
     "?GetLandHeightAtPosition@DataHandler@@QAE_NPBVNiPoint3@@PAM@Z": "0x0048e410",
     "?GetExteriorCellByGrid@DataHandler@@QAEPAVCell@@HH@Z": "0x00485820",
     "?ResetCombatState@MobileActor@@QAEXXZ": "0x00531c30",
-    "?UpdateConstantVelocity@MobileActor@@QAEXABVNiPoint3@@@Z": "0x0055e7a0"
+    "?UpdateConstantVelocity@MobileActor@@QAEXABVNiPoint3@@@Z": "0x0055e7a0",
+    "?WitnessCrime@MobileActor@@QAEXVCrimeEvent@@@Z": "0x00521dc0"
   }
 }

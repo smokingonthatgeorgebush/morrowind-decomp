@@ -116683,6 +116683,100 @@
           "name": "?UpdateHelplessSinking@MobileActor@@QAEXXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/pooled_list.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005717f0",
+          "name": "?FreeBlocks@PooledList@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/pooled_list_remove.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00571830",
+          "name": "?Remove@PooledList@@QAEPAXAAPAUNode@1@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/pooled_list_find.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00571910",
+          "name": "?Find@PooledList@@QAEPAUNode@1@PAXPAU21@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/pooled_list_ends.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00571b70",
+          "name": "?RemoveHead@PooledList@@QAEPAXXZ"
+        },
+        {
+          "address": "0x00571bb0",
+          "name": "?RemoveTail@PooledList@@QAEPAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/pooled_list_new_node.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00571bf0",
+          "name": "?NewNode@PooledList@@QAEXAAPAUNode@1@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/process_manager_clear.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0056f0d0",
+          "name": "?RemoveAllPlanners@ProcessManager@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/current_water_level.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0051d760",
+          "name": "?GetCurrentWaterLevel@@YAMXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ai_planner_witness.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00565020",
+          "name": "?WitnessCrime@AIPlanner@@QAEXVCrimeEvent@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mob_manager_create.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005634b0",
+          "name": "?CreateMobile@MobManager@@QAEPAVMobileObject@@PAVReference@@_N@Z"
+        }
+      ]
     }
   ]
 }

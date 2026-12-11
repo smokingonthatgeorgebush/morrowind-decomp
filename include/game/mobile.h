@@ -394,6 +394,7 @@ public:
     bool CanStandAt(const NiPoint3* pPoint);                   // 0x005287d0: working name
     const char* GetBaseObjectName();                           // 0x00554700: working name
     void UpdateConstantVelocity(const NiPoint3& kVelocity);    // 0x0055e7a0 (MWSE)
+    void WitnessCrime(class CrimeEvent kEvent);              // 0x00521dc0: working name
     void ResumeCombat();                                       // 0x0052fbb0
     void SetReadiedWeapon(EquipmentStack* pStack);             // 0x0052cb70 (MWSE)
     void UseItem(BaseObject* pObject, ItemData* pItemData);    // 0x0052ccb0: working name
