@@ -27,7 +27,7 @@ int CombatSession::Approach(MobileActor* pActor) {
 }
 
 int CombatSession::Dodge(MobileActor* pActor) {
-    if (pActor->m_cActorType == 0 && !pActor->FUN_005217e0()) return 1;
+    if (pActor->m_cActorType == 0 && !pActor->IsBipedCreature()) return 1;
     MobileActor* pTarget = pActor->m_kActionData.m_pTarget;
     float fRange = 0.0f;
     if (IsInStrikingRange(pTarget, pActor, &fRange, 0)) {

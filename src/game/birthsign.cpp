@@ -67,7 +67,9 @@ bool Birthsign::SaveRecordSpecific(TES3File* pFile) {
 // NOT MATCHING YET (0x00474840): `this` and pFile swap esi and edi. Tried:
 // declaration order and split initialisation of the tag and buffer, an
 // unsigned tag, testing the call directly, a local tag for the switch, and
-// inline helpers for the description and spell id.
+// inline helpers for the description and spell id; and (maintenance round)
+// declaring the buffer after the first-subrecord check, which gives 331 bytes
+// against 336.
 bool Birthsign::LoadObjectSpecific(TES3File* pFile) {
     char* pcBuffer = g_kThreadSafeStringBuffer.Get();
     if (pFile->GetFirstSubrecord() != 'NGSB') return false;

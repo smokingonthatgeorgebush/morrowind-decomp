@@ -403,7 +403,6 @@ public:
     void SetReadiedWeapon(EquipmentStack* pStack);             // 0x0052cb70 (MWSE)
     void UseItem(BaseObject* pObject, ItemData* pItemData);    // 0x0052ccb0: working name
     bool FUN_00526ac0(MobileActor* pOther);                    // 0x00526ac0
-    bool FUN_005217e0();                                       // 0x005217e0
     void SetList3A0(void* pList);                              // 0x0052d3a0: working name
     void SaveStateBeforeCombat(int iUnused);                   // 0x00531e70: working name
     void FUN_00531f20();                                       // 0x00531f20

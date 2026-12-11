@@ -37,7 +37,9 @@ void AIPlanner::RemovePackages(bool bAll) {
 }
 
 // NOT MATCHING YET (0x00564bd0): same code with esi and edi swapped. Tried a
-// goto out of the search loop, an early return and indexing by iIndex.
+// goto out of the search loop, an early return and indexing by iIndex; and
+// (maintenance round) the loop counter declared outside the loop and a while
+// loop, both 22 bytes off in the same way.
 void AIPlanner::RemovePackage(int iIndex) {
     if (m_iNextOpenPackageIndex && m_iCurrentPackageIndex != -1) {
         AIPackage* pPackage = m_apPackages[m_iCurrentPackageIndex];
