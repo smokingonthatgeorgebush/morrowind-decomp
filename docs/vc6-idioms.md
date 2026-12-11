@@ -650,3 +650,11 @@ which the game has once and shares between every vector of four-byte
 elements. They can be registered like the members. `#pragma auto_inline(off)`
 did not make `list::erase` stay out of line (PathSearch::EraseLists, still
 not matching).
+
+## Probing instantiations finds shared container bodies
+
+Compile `template class std::deque<int>;` (or any container and element type)
+alone, run every function in the object against the unmatched originals with
+relocations masked, and register what hits. The game's bodies are shared
+between element types of the same size, so one instantiation is enough.
+`deque<int>` and `map<string,int>` gave fourteen this way.
