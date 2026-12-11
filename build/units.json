@@ -116335,6 +116335,76 @@
           "name": "?Teleport@MobileActor@@QAEXVNiPoint3@@MPAVCell@@_N@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/mobile_actor_weapon_damage.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005565a0",
+          "name": "?GetWeaponAttackMin@MobileActor@@UAEHXZ"
+        },
+        {
+          "address": "0x00556600",
+          "name": "?GetWeaponAttackMax@MobileActor@@UAEHXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_hostility.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00556ed0",
+          "name": "?CountsHitAsHostile@MobileActor@@QAE_NPAV1@@Z"
+        },
+        {
+          "address": "0x005577f0",
+          "name": "?TakeDamage@MobileActor@@QAEXM_N@Z"
+        },
+        {
+          "address": "0x00558b40",
+          "name": "?PickNewTarget@MobileActor@@QAE_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_object_cell.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00561660",
+          "name": "?GetCellCoordinates@MobileObject@@QAEXPAH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_creature_record.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0055a2e0",
+          "name": "??0MobileCreature@@QAE@PAVReference@@@Z"
+        },
+        {
+          "address": "0x0055a390",
+          "name": "??1MobileCreature@@UAE@XZ"
+        },
+        {
+          "address": "0x0055a3f0",
+          "name": "?Save@MobileCreature@@UAEXPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_npc_disposition.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0054dc20",
+          "name": "?SetInstanceDisposition@MobileNPC@@QAEXH@Z"
+        }
+      ]
     }
   ]
 }
