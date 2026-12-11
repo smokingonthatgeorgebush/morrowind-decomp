@@ -3,6 +3,7 @@
 #include <game/actor_animation_controller.h>
 #include <game/ai_package.h>
 #include <game/mobile.h>
+#include <game/util.h>
 
 bool AIPackage::IsRunning() {
     if (!m_bStarted && !m_bDone) {
@@ -53,4 +54,40 @@ void AIPackageWander::Finalize() {
     }
     m_bDone = true;
     m_fStartGameHour = 0.0f;
+}
+
+// NOT MATCHING YET (0x005330a0): 261 bytes against 259. The original keeps the
+// range ((distance - 0x80), tested for zero) and both offsets in registers
+// (ebp, edi, ebx) and reads 0x80 for the first add from a register copy, so
+// it saves four registers where ours saves three. Tried the range first or
+// last, a shared base variable, a goto, an array and a struct for the offsets.
+void AIPackage::ChooseRandomTarget() {
+    int iRange = m_iDistance - 0x80;
+    int iOffsetX = 0x80;
+    int iOffsetY = 0x80;
+    if (iRange != 0) {
+        iOffsetX = TES3_Rand(0) % iRange + 0x80;
+        iOffsetY = TES3_Rand(0) % iRange + 0x80;
+        int iRoll = TES3_Rand(0) % 100;
+        if (iRoll < 25) {
+            iOffsetX = -iOffsetX;
+        } else if (iRoll < 50) {
+            iOffsetY = -iOffsetY;
+        } else if (iRoll < 75) {
+            iOffsetX = -iOffsetX;
+            iOffsetY = -iOffsetY;
+        }
+    }
+    m_pOwningActor->DriftWhileSwimming();
+    m_pOwningActor->DriftWhileFlying();
+    if (!m_pStartPosition) {
+        m_kTargetPosition = *m_pOwningActor->GetReferencePosition();
+    } else {
+        m_kTargetPosition.x = m_pStartPosition->x;
+        m_kTargetPosition.y = m_pStartPosition->y;
+    }
+    m_kTargetPosition.x += (float)iOffsetX;
+    m_kTargetPosition.y += (float)iOffsetY;
+    m_kTargetPosition.z = m_pOwningActor->m_kActionData.m_kWalkDestination.z;
+    m_pOwningActor->m_kActionData.m_kWalkDestination = m_kTargetPosition;
 }

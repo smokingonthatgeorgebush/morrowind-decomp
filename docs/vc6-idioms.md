@@ -641,3 +641,12 @@ inline on the element (here on the key at +0x1C) and the comparison is a single
 `cmp`. A `_Xran` body that references its message string will pass the masked
 byte compare but fail the full build's relocation check, so leave it out until
 the string is modelled.
+
+## One explicit instantiation brings its helpers along
+
+`template class std::vector<unsigned int>;` also emits `_Ucopy`, `_Destroy`,
+`size` and the free function `_Construct(unsigned*, const unsigned&)`, each of
+which the game has once and shares between every vector of four-byte
+elements. They can be registered like the members. `#pragma auto_inline(off)`
+did not make `list::erase` stay out of line (PathSearch::EraseLists, still
+not matching).

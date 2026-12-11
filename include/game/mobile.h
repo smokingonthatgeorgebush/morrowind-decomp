@@ -392,6 +392,10 @@ public:
     void FUN_005616a0();                                       // 0x005616a0
     // False where the water is deeper than the actor can stand in.
     bool CanStandAt(const NiPoint3* pPoint);                   // 0x005287d0: working name
+    void DriftWhileSwimming();                                 // 0x00528870: working name
+    void DriftWhileFlying();                                   // 0x00528c10: working name
+    bool CanFlyAt(const NiPoint3* pPoint);                     // 0x005289d0: working name
+    bool CanWalkAt(const NiPoint3* pPoint);                    // 0x00528630: working name
     const char* GetBaseObjectName();                           // 0x00554700: working name
     void UpdateConstantVelocity(const NiPoint3& kVelocity);    // 0x0055e7a0 (MWSE)
     void WitnessCrime(class CrimeEvent kEvent);              // 0x00521dc0: working name
