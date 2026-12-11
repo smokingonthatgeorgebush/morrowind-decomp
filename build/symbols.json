@@ -2497,6 +2497,8 @@
     "?_Ufill@?$vector@UWords12@@V?$allocator@UWords12@@@std@@@std@@IAEXPAUWords12@@IABU3@@Z": "0x0058c080",
     "?_Nil@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@1PAU_Node@12@A": "0x007c7c8c",
     "?_Nil@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@1PAU_Node@12@A": "0x007c7c84",
-    "?_Nil@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$map@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@1PAU_Node@12@A": "0x007c7c7c"
+    "?_Nil@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$map@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@1PAU_Node@12@A": "0x007c7c7c",
+    "?_Nil@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@1PAU_Node@12@A": "0x007c7398",
+    "?_Nil@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@1PAU_Node@12@A": "0x007d1cec"
   }
 }

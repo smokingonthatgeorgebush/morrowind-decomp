@@ -117267,6 +117267,52 @@
           "name": "?_Dec@const_iterator@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$map@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@QAEXXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/ui_property_map.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0042b4c0",
+          "name": "?_Lrotate@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@IAEXPAU_Node@12@@Z"
+        },
+        {
+          "address": "0x0042b520",
+          "name": "?_Min@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@KAPAU_Node@12@PAU312@@Z"
+        },
+        {
+          "address": "0x0042b540",
+          "name": "?_Rrotate@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@IAEXPAU_Node@12@@Z"
+        },
+        {
+          "address": "0x0042b600",
+          "name": "?_Inc@const_iterator@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@QAEXXZ"
+        },
+        {
+          "address": "0x0058b440",
+          "name": "?_Lrotate@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@IAEXPAU_Node@12@@Z"
+        },
+        {
+          "address": "0x0058b4a0",
+          "name": "?_Min@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@KAPAU_Node@12@PAU312@@Z"
+        },
+        {
+          "address": "0x0058b4c0",
+          "name": "?_Rrotate@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@IAEXPAU_Node@12@@Z"
+        },
+        {
+          "address": "0x0058bf60",
+          "name": "?_Lbound@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@IBEPAU_Node@12@ABF@Z"
+        },
+        {
+          "address": "0x0058bf90",
+          "name": "?_Dec@const_iterator@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@QAEXXZ"
+        },
+        {
+          "address": "0x0058c2f0",
+          "name": "?_Inc@const_iterator@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@QAEXXZ"
+        }
+      ]
     }
   ]
 }
