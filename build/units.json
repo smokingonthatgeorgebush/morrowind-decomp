@@ -117109,6 +117109,68 @@
           "name": "?_Construct@std@@YAXPAIABI@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/std_vector_instances.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0051a6a0",
+          "name": "?_Construct@std@@YAXPAUWords16@@ABU2@@Z"
+        },
+        {
+          "address": "0x0058a8f0",
+          "name": "?insert@?$vector@UWords8@@V?$allocator@UWords8@@@std@@@std@@QAEPAUWords8@@PAU3@ABU3@@Z"
+        },
+        {
+          "address": "0x0058aaa0",
+          "name": "?erase@?$vector@UWords8@@V?$allocator@UWords8@@@std@@@std@@QAEPAUWords8@@PAU3@0@Z"
+        },
+        {
+          "address": "0x0058c080",
+          "name": "?_Ufill@?$vector@UPathGridPoint@@V?$allocator@UPathGridPoint@@@std@@@std@@IAEXPAUPathGridPoint@@IABU3@@Z"
+        },
+        {
+          "address": "0x0058c0c0",
+          "name": "?size@?$vector@UWords8@@V?$allocator@UWords8@@@std@@@std@@QBEIXZ"
+        },
+        {
+          "address": "0x0058c120",
+          "name": "?_Ufill@?$vector@UWords8@@V?$allocator@UWords8@@@std@@@std@@IAEXPAUWords8@@IABU3@@Z"
+        },
+        {
+          "address": "0x00653d70",
+          "name": "?size@?$vector@UPathGridPoint@@V?$allocator@UPathGridPoint@@@std@@@std@@QBEIXZ"
+        },
+        {
+          "address": "0x0065a120",
+          "name": "?at@?$vector@UPathGridPoint@@V?$allocator@UPathGridPoint@@@std@@@std@@QBEABUPathGridPoint@@I@Z"
+        },
+        {
+          "address": "0x0065a160",
+          "name": "?size@?$vector@UWords16@@V?$allocator@UWords16@@@std@@@std@@QBEIXZ"
+        },
+        {
+          "address": "0x0065a4e0",
+          "name": "?insert@?$vector@UWords16@@V?$allocator@UWords16@@@std@@@std@@QAEPAUWords16@@PAU3@ABU3@@Z"
+        },
+        {
+          "address": "0x0065a6d0",
+          "name": "?erase@?$vector@UWords16@@V?$allocator@UWords16@@@std@@@std@@QAEPAUWords16@@PAU3@0@Z"
+        },
+        {
+          "address": "0x0065aa50",
+          "name": "?insert@?$vector@UWords16@@V?$allocator@UWords16@@@std@@@std@@QAEXPAUWords16@@IABU3@@Z"
+        },
+        {
+          "address": "0x0065ad60",
+          "name": "?insert@?$vector@UWords8@@V?$allocator@UWords8@@@std@@@std@@QAEXPAUWords8@@IABU3@@Z"
+        },
+        {
+          "address": "0x0065aff0",
+          "name": "?_Ufill@?$vector@UWords16@@V?$allocator@UWords16@@@std@@@std@@IAEXPAUWords16@@IABU3@@Z"
+        }
+      ]
     }
   ]
 }

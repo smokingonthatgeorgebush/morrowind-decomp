@@ -2484,6 +2484,12 @@
     "?DriftWhileFlying@MobileActor@@QAEXXZ": "0x00528c10",
     "?_Ucopy@?$vector@IV?$allocator@I@std@@@std@@IAEPAIPBI0PAI@Z": "0x00421ed0",
     "?_Destroy@?$vector@IV?$allocator@I@std@@@std@@IAEXPAI0@Z": "0x0058d230",
-    "?size@?$vector@IV?$allocator@I@std@@@std@@QBEIXZ": "0x00661120"
+    "?size@?$vector@IV?$allocator@I@std@@@std@@QBEIXZ": "0x00661120",
+    "?_Construct@std@@YAXPAUWords8@@ABU2@@Z": "0x00458370",
+    "?_Ucopy@?$vector@UWords8@@V?$allocator@UWords8@@@std@@@std@@IAEPAUWords8@@PBU3@0PAU3@@Z": "0x0058c0e0",
+    "?_Destroy@?$vector@UWords8@@V?$allocator@UWords8@@@std@@@std@@IAEXPAUWords8@@0@Z": "0x0058d230",
+    "?_Ucopy@?$vector@UWords16@@V?$allocator@UWords16@@@std@@@std@@IAEPAUWords16@@PBU3@0PAU3@@Z": "0x0065afa0",
+    "?_Destroy@?$vector@UWords16@@V?$allocator@UWords16@@@std@@@std@@IAEXPAUWords16@@0@Z": "0x0058d230",
+    "?_Xran@?$vector@UPathGridPoint@@V?$allocator@UPathGridPoint@@@std@@@std@@IBEXXZ": "0x0065a3f0"
   }
 }
