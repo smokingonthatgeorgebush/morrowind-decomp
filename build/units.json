@@ -116529,6 +116529,70 @@
           "name": "?ActorHitObject2000@MobileCollisionHandler@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/animation_controller_state.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053ddc0",
+          "name": "?Reset@ActorAnimationController@@QAEXXZ"
+        },
+        {
+          "address": "0x0053deb0",
+          "name": "?RefreshAnimationData@ActorAnimationController@@QAEXXZ"
+        },
+        {
+          "address": "0x0053e020",
+          "name": "?StopTurning@ActorAnimationController@@QAEXXZ"
+        },
+        {
+          "address": "0x0053ec70",
+          "name": "?SetApproachSpeed@ActorAnimationController@@QAEXM@Z"
+        },
+        {
+          "address": "0x0053eed0",
+          "name": "?GetMovementDelta@ActorAnimationController@@QAEPAVNiPoint3@@PAV2@@Z"
+        },
+        {
+          "address": "0x0053ef10",
+          "name": "?FaceActor@ActorAnimationController@@QAEXPAVMobileActor@@_N@Z"
+        },
+        {
+          "address": "0x0053ef60",
+          "name": "?FacePoint@ActorAnimationController@@QAEXPAVNiPoint3@@_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/animation_controller_actions.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053e070",
+          "name": "?ProcessActions@ActorAnimationController@@QAEXM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/animation_attack_release.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00541530",
+          "name": "?ReleaseAttackSwing@ActorAnimationController@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/player_animation_view.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00542530",
+          "name": "?SetVanityCameraState@PlayerAnimationController@@QAEXH@Z"
+        }
+      ]
     }
   ]
 }

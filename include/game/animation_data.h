@@ -18,6 +18,8 @@ public:
     // -1 stops lip movement.
     void SetLipsyncLevel(float fLevel);      // 0x004706a0
 
+    NiPoint3* FUN_00470400(NiPoint3* pResult, int i1, int i2);   // 0x00470400
+
     NiNode* m_pActorNode;                    // +0x000
     NiPointer<NiNode> m_spMovementRootNode;  // +0x004
     NiPoint3 m_kPositionDeltaMovementRoot;   // +0x008

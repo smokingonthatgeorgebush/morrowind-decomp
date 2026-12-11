@@ -2216,8 +2216,6 @@
     "?CalculateWeaponDamage@MobileActor@@UAEXXZ": "0x00556660",
     "?ReleaseNockedProjectile@MobileActor@@QAEXXZ": "0x00528200",
     "?TurnToward@ActorAnimationController@@QAE_NPAVNiPoint3@@0H@Z": "0x0053ed30",
-    "?StopTurning@ActorAnimationController@@QAEXXZ": "0x0053e020",
-    "?ProcessActions@ActorAnimationController@@QAEXM@Z": "0x0053e070",
     "?UpdateSounds@ActorAnimationController@@QAEXXZ": "0x0053e160",
     "?SetModelNode@ActorAnimationController@@QAEXPAVNiNode@@@Z": "0x00542150",
     "?UpdateCameraMode@PlayerAnimationController@@QAEXXZ": "0x00542570",
@@ -2374,7 +2372,6 @@
     "?FlushKeyboardInput@InputController@@QAEXXZ": "0x00406920",
     "?LeaveLoadingMenuMode@MenuController@@QAEXXZ": "0x00596790",
     "?ModFatigue@MobileActor@@QAEXMH@Z": "0x00527680",
-    "?SetVanityCameraState@PlayerAnimationController@@QAEXH@Z": "0x00542530",
     "?GetValueByName@PlayerBounty@@QAEHPBD@Z": "0x00532df0",
     "?SetBountyValue@PlayerBounty@@QAEXH@Z": "0x0055bd90",
     "?ModBountyValue@PlayerBounty@@QAEXH@Z": "0x0055bbd0",
@@ -2456,8 +2453,6 @@
     "?SetReadiedWeapon@MobileActor@@QAEXPAUEquipmentStack@@@Z": "0x0052cb70",
     "?FUN_00554e50@@YA_NPAVMobileActor@@0PAMH@Z": "0x00554e50",
     "?FUN_0053add0@@YAMPAVMobileActor@@0H@Z": "0x0053add0",
-    "?FUN_0053ec70@ActorAnimationController@@QAEXM@Z": "0x0053ec70",
-    "?FUN_0053ef10@ActorAnimationController@@QAEXPAVMobileActor@@H@Z": "0x0053ef10",
     "?FUN_00526ac0@MobileActor@@QAE_NPAV1@@Z": "0x00526ac0",
     "?FUN_005217e0@MobileActor@@QAE_NXZ": "0x005217e0",
     "??1SkillStatistic@@QAE@XZ": "0x00439850",
@@ -2466,6 +2461,15 @@
     "?FUN_00555290@@YA_NPAVMobileActor@@HH@Z": "0x00555290",
     "?FUN_005557f0@@YA_NPAVMobileActor@@@Z": "0x005557f0",
     "?FUN_005f5410@@YAXHHMMM@Z": "0x005f5410",
-    "?FUN_00551af0@MobileCollisionHandler@@QAEXPAVMobileObject@@PAUCollision@@@Z": "0x00551af0"
+    "?FUN_00551af0@MobileCollisionHandler@@QAEXPAVMobileObject@@PAUCollision@@@Z": "0x00551af0",
+    "?FUN_005415f0@ActorAnimationController@@QAEXXZ": "0x005415f0",
+    "?FUN_0053e270@ActorAnimationController@@QAEXXZ": "0x0053e270",
+    "?FUN_0053f2d0@ActorAnimationController@@QAEXXZ": "0x0053f2d0",
+    "?FUN_0053fba0@ActorAnimationController@@QAEXXZ": "0x0053fba0",
+    "?FUN_00540a90@ActorAnimationController@@QAEXMH@Z": "0x00540a90",
+    "?FUN_005616a0@MobileActor@@QAEXXZ": "0x005616a0",
+    "?CastAnimationStateMachine@ActorAnimationController@@QAEXXZ": "0x00541c30",
+    "?SetFacing@MobileActor@@UAEXM@Z": "0x00524c50",
+    "?FUN_00470400@AnimationData@@QAEPAVNiPoint3@@PAV2@HH@Z": "0x00470400"
   }
 }
