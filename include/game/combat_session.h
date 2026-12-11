@@ -34,6 +34,11 @@ extern int g_aiCounterEffects[][5];   // 0x00787950: working name
 // Straight-line and height distances between two points. Working names.
 float GetPointDistance(const NiPoint3* pFirst, const NiPoint3* pSecond);   // 0x0053ad70
 float GetHeightDifference(const NiPoint3* pFirst, const NiPoint3* pSecond);   // 0x0053adb0
+float FUN_0053add0(MobileActor* pActor, MobileActor* pTarget, int iUnknown);   // 0x0053add0
+// Whether the first actor can strike the second, and from how far.
+bool FUN_00554e50(MobileActor* pActor, MobileActor* pTarget, float* pfRange, int iUnknown);   // 0x00554e50
+// Whichever of the actor's speeds applies to how it is moving. Working name.
+float GetCurrentMoveSpeed(MobileActor* pActor);                  // 0x00548d20
 
 class CombatSession {
 public:
@@ -68,7 +73,23 @@ public:
     void ConsiderCurePotions();                                      // 0x00538750
     void ConsiderTargetPotions();                                    // 0x00538850
 
-    float m_fUnknown00;              // +0x00
+    // One step of the chosen action (working names). Each returns nonzero
+    // when the actor can carry on, zero while it is still getting ready.
+    int Approach(MobileActor* pActor);                               // 0x00549940
+    int Dodge(MobileActor* pActor);                                  // 0x00549b80
+    int Aim(MobileActor* pActor);                                    // 0x00549c70
+    int CheckVerticalReach(MobileActor* pActor);                     // 0x00549ce0
+    // Targets the closest actor, the player counting as closer than it is.
+    int PickNearestTarget(MobileActor* pActor);                      // 0x00549fb0
+    int ReadyWeapon(MobileActor* pActor);                            // 0x0054a0b0
+    int DrinkPotion(MobileActor* pActor);                            // 0x0054a120
+    int ReadyMagic(MobileActor* pActor);                             // 0x0054a180
+    int PutAwayWeaponAndShield(MobileActor* pActor);                 // 0x0054a1e0
+    int ReadyFists(MobileActor* pActor);                             // 0x0054a240
+    // A fighting player who is after the actor becomes its target.
+    int RetargetPlayer(MobileActor* pActor);                         // 0x0054a7a0
+
+    float m_fUnknown00;              // +0x00: the distance to fight from
     bool m_bUnknown04;               // +0x04
     char m_pad05[3];
     int m_iAmmoDamage;               // +0x08

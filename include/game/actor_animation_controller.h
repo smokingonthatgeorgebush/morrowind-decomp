@@ -26,6 +26,8 @@ public:
 
     void CastAnimationStateMachine();            // 0x00541c30
     float GetOpacity();                          // 0x00542130
+    void FUN_0053ef10(MobileActor* pTarget, int iUnknown);   // 0x0053ef10
+    void FUN_0053ec70(float fDistance);                      // 0x0053ec70
     float CalculateMovementSpeed();              // 0x0053e1a0
     void SetOpacity(float fOpacity);             // 0x00542030
     float GetFacingTo(NiPoint3* pPoint);         // 0x0053efa0: working name, radians

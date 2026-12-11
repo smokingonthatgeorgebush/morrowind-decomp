@@ -134,6 +134,7 @@ public:
     bool GetActorBit(int iBit) { return (m_uiActorFlags >> iBit) & 1; }
     // A bit of m_usMovementFlags.
     bool GetMovementBit(int iBit) { return (m_usMovementFlags >> iBit) & 1; }
+    bool GetPrevMovementBit(int iBit) { return (m_usPrevMovementFlags >> iBit) & 1; }
     bool GetMovementSwimming() { return (m_usMovementFlags >> 11) & 1; }
     // MWSE IsCrittable (0x8000000).
     bool GetFlagCrittable() { return (m_uiActorFlags >> 27) & 1; }
@@ -379,6 +380,10 @@ public:
     // Adds to the inventory and equips; the player's menu is told.
     EquipmentStack* AddAndEquipItem(BaseObject* pObject, ItemData* pItemData, int iCount);   // 0x0052d070
     void ResumeCombat();                                       // 0x0052fbb0
+    void SetReadiedWeapon(EquipmentStack* pStack);             // 0x0052cb70 (MWSE)
+    void UseItem(BaseObject* pObject, ItemData* pItemData);    // 0x0052ccb0: working name
+    bool FUN_00526ac0(MobileActor* pOther);                    // 0x00526ac0
+    bool FUN_005217e0();                                       // 0x005217e0
     void SetList3A0(void* pList);                              // 0x0052d3a0: working name
     void SaveStateBeforeCombat(int iUnused);                   // 0x00531e70: working name
     void FUN_00531f20();                                       // 0x00531f20
@@ -540,7 +545,8 @@ public:
     float m_fGreetTimer;                   // +0xB0
     char m_padB4[0xC0 - 0xB4];
     char m_cUnknownC0;                     // +0xC0: set, forced casting doesn't save the combat state
-    char m_padC1[0xC8 - 0xC1];
+    char m_padC1[0xC4 - 0xC1];
+    float m_fUnknownC4;                    // +0xC4: nothing is attacked while above zero
     AIPlanner* m_pAIPlanner;               // +0xC8
     ActionData m_kActionData;              // +0xCC
     ActionData m_kActionBeforeCombat;      // +0x13C

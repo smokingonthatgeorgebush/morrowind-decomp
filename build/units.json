@@ -116405,6 +116405,62 @@
           "name": "?SetInstanceDisposition@MobileNPC@@QAEXH@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/combat_session_stances.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0054a0b0",
+          "name": "?ReadyWeapon@CombatSession@@QAEHPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x0054a120",
+          "name": "?DrinkPotion@CombatSession@@QAEHPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x0054a180",
+          "name": "?ReadyMagic@CombatSession@@QAEHPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x0054a1e0",
+          "name": "?PutAwayWeaponAndShield@CombatSession@@QAEHPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x0054a240",
+          "name": "?ReadyFists@CombatSession@@QAEHPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x0054a7a0",
+          "name": "?RetargetPlayer@CombatSession@@QAEHPAVMobileActor@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/combat_session_movement.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00549940",
+          "name": "?Approach@CombatSession@@QAEHPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x00549b80",
+          "name": "?Dodge@CombatSession@@QAEHPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x00549c70",
+          "name": "?Aim@CombatSession@@QAEHPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x00549ce0",
+          "name": "?CheckVerticalReach@CombatSession@@QAEHPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x00549fb0",
+          "name": "?PickNearestTarget@CombatSession@@QAEHPAVMobileActor@@@Z"
+        }
+      ]
     }
   ]
 }
