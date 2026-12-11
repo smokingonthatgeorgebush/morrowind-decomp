@@ -116989,8 +116989,20 @@
           "name": "?insert@?$vector@IV?$allocator@I@std@@@std@@QAEXPAIIABI@Z"
         },
         {
+          "address": "0x00425500",
+          "name": "?_Buyback@?$deque@HV?$allocator@H@std@@@std@@IAEXXZ"
+        },
+        {
+          "address": "0x00425680",
+          "name": "??0const_iterator@?$deque@HV?$allocator@H@std@@@std@@QAE@XZ"
+        },
+        {
           "address": "0x0042a4b0",
           "name": "??1?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ"
+        },
+        {
+          "address": "0x0042a550",
+          "name": "??1?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@std@@QAE@XZ"
         },
         {
           "address": "0x0042a850",
@@ -117003,6 +117015,10 @@
         {
           "address": "0x0042b6a0",
           "name": "?copy@std@@YAPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@PBV21@0PAV21@@Z"
+        },
+        {
+          "address": "0x0042b800",
+          "name": "?_Construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@1@ABU21@@Z"
         },
         {
           "address": "0x0042b960",
@@ -117021,8 +117037,48 @@
           "name": "?insert@?$list@HV?$allocator@H@std@@@std@@QAE?AViterator@12@V312@ABH@Z"
         },
         {
+          "address": "0x00519b10",
+          "name": "?pop_front@?$deque@HV?$allocator@H@std@@@std@@QAEXXZ"
+        },
+        {
+          "address": "0x00519bc0",
+          "name": "?_Buyfront@?$deque@HV?$allocator@H@std@@@std@@IAEXXZ"
+        },
+        {
           "address": "0x00519de0",
           "name": "?_Buynode@?$list@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEPAU_Node@12@PAU312@0@Z"
+        },
+        {
+          "address": "0x00519e70",
+          "name": "?pop_back@?$deque@HV?$allocator@H@std@@@std@@QAEXXZ"
+        },
+        {
+          "address": "0x00519fa0",
+          "name": "??Hiterator@?$deque@HV?$allocator@H@std@@@std@@QBE?AV012@H@Z"
+        },
+        {
+          "address": "0x0051a000",
+          "name": "??Giterator@?$deque@HV?$allocator@H@std@@@std@@QBEHABV012@@Z"
+        },
+        {
+          "address": "0x0051a110",
+          "name": "??0const_iterator@?$deque@HV?$allocator@H@std@@@std@@QAE@PAHPAPAH@Z"
+        },
+        {
+          "address": "0x0051a160",
+          "name": "?_Add@const_iterator@?$deque@HV?$allocator@H@std@@@std@@IAEXH@Z"
+        },
+        {
+          "address": "0x0051a4f0",
+          "name": "?copy_backward@std@@YA?AViterator@?$deque@HV?$allocator@H@std@@@1@V231@00@Z"
+        },
+        {
+          "address": "0x0051a5a0",
+          "name": "?copy@std@@YA?AViterator@?$deque@HV?$allocator@H@std@@@1@Vconst_iterator@31@0V231@@Z"
+        },
+        {
+          "address": "0x0051a7b0",
+          "name": "??Fiterator@?$deque@HV?$allocator@H@std@@@std@@QAEAAV012@XZ"
         },
         {
           "address": "0x00589030",
