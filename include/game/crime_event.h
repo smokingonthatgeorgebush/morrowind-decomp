@@ -2,6 +2,7 @@
 #ifndef GAME_CRIME_EVENT_H
 #define GAME_CRIME_EVENT_H
 
+#include <list>
 #include <string>
 #include <game/iterated_list.h>
 
@@ -14,6 +15,10 @@ public:
     CrimeEvent();                      // 0x0051f250
     CrimeEvent(const CrimeEvent& kOther);   // 0x0051f3a0
     ~CrimeEvent();                     // 0x0051f580
+    bool operator==(const CrimeEvent& kOther) const;
+    bool operator!=(const CrimeEvent& kOther) const;
+    bool operator<(const CrimeEvent& kOther) const;
+    bool operator>(const CrimeEvent& kOther) const;
 
     int m_iType;                       // +0x00: MWSE CrimeType
     float m_fTimestamp;                // +0x04
