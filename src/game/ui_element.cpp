@@ -1,3 +1,4 @@
+#undef _MT   // the game's std::map code takes no lock (docs/vc6-idioms.md)
 // UI elements (0x00578820-0x00587050): children (a std::vector), properties
 // (a std::map keyed by property id), reattaching, automatic sizing, lookup and
 // scene-graph updates.
@@ -44,18 +45,19 @@ void Element::SetAutoHeight(bool bAuto) {
 }
 
 // NOT MATCHING YET (0x00582a70): identical apart from this/esi and the
-// map/edi being swapped.
+// map/edi being swapped. With the lock gone (#undef _MT) this is the only
+// difference left. Tried: early return, late declaration of the iterator,
+// the end iterator first, a map pointer and reference (81 bytes), a copy of
+// the key (94) and a two-iterator erase (87).
 void Element::RemoveProperty(Property eProperty) {
     std::map<Property, PropertyEntry>::iterator it = m_mapProperties.find(eProperty);
     if (it != m_mapProperties.end()) m_mapProperties.erase(it);
 }
 
-// NOT MATCHING YET (0x00582ad0): checked after RemoveProperty's register swap
-// is understood.
 short Element::GetPropertyType(Property eProperty) {
     char cType = 0;
     std::map<Property, PropertyEntry>::iterator it = m_mapProperties.find(eProperty);
-    if (it != m_mapProperties.end()) return (char)(it->second.m_ucType & 0x7F);
+    if (it != m_mapProperties.end()) cType = it->second.m_ucType & 0x7F;
     return cType;
 }
 
