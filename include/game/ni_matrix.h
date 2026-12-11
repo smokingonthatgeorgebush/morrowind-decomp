@@ -11,6 +11,9 @@ public:
     void MakeXRotation(float fAngle);
     void Assign(const NiMatrix3& kMat);         // 0x006e93d0: working name
     NiMatrix3 operator*(const NiMatrix3& kMat) const;
+    // operator* with the result passed explicitly, for callers that hand it
+    // straight back.
+    NiMatrix3* Multiply(NiMatrix3* pResult, const NiMatrix3& kMat) const;   // 0x006e80a0
     float GetEntry(unsigned int uiRow, unsigned int uiCol) const { return m_pEntry[uiRow][uiCol]; }
     float m_pEntry[3][3];
 };

@@ -10,11 +10,12 @@ void PlayerAnimationController::SetVanityCameraState(int iState) {
     m_iVanityCameraEnabled = iState;
 }
 
-// NOT MATCHING YET (0x00543a40): the original builds the product straight into
-// the result; ours goes through a temporary (117 bytes against 96).
-NiMatrix3 PlayerAnimationController::GetPlayerRotation() {
+NiMatrix3* PlayerAnimationController::GetPlayerRotation(NiMatrix3* pResult) {
     if (!m_bAllowVerticalAirControl && g_pWorldController->m_bCollisionEnabled
-        && !m_pMobileActor->GetMovementSwimming() && !m_pMobileActor->GetMovementBit(13))
-        return m_kRotation;
-    return m_kRotation * m_kUnknown70;
+        && !m_pMobileActor->GetMovementSwimming() && !m_pMobileActor->GetMovementBit(13)) {
+        *pResult = m_kRotation;
+        return pResult;
+    }
+    m_kRotation.Multiply(pResult, m_kUnknown70);
+    return pResult;
 }

@@ -135,6 +135,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00541c30",
+          "name": "?CastAnimationStateMachine@ActorAnimationController@@QAEXXZ"
+        },
+        {
           "address": "0x00542130",
           "name": "?GetOpacity@ActorAnimationController@@QAEMXZ"
         }
@@ -116591,6 +116595,10 @@
         {
           "address": "0x00542530",
           "name": "?SetVanityCameraState@PlayerAnimationController@@QAEXH@Z"
+        },
+        {
+          "address": "0x00543a40",
+          "name": "?GetPlayerRotation@PlayerAnimationController@@QAEPAVNiMatrix3@@PAV2@@Z"
         }
       ]
     }

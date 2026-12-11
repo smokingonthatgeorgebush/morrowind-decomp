@@ -34,9 +34,9 @@ extern int g_aiCounterEffects[][5];   // 0x00787950: working name
 // Straight-line and height distances between two points. Working names.
 float GetPointDistance(const NiPoint3* pFirst, const NiPoint3* pSecond);   // 0x0053ad70
 float GetHeightDifference(const NiPoint3* pFirst, const NiPoint3* pSecond);   // 0x0053adb0
-float FUN_0053add0(MobileActor* pActor, MobileActor* pTarget, int iUnknown);   // 0x0053add0
+float GetDistanceToActorBounds(MobileActor* pActor, MobileActor* pTarget, int iUnknown);   // 0x0053add0
 // Whether the first actor can strike the second, and from how far.
-bool FUN_00554e50(MobileActor* pActor, MobileActor* pTarget, float* pfRange, int iUnknown);   // 0x00554e50
+bool IsInStrikingRange(MobileActor* pActor, MobileActor* pTarget, float* pfRange, int iUnknown);   // 0x00554e50
 // Whichever of the actor's speeds applies to how it is moving. Working name.
 float GetCurrentMoveSpeed(MobileActor* pActor);                  // 0x00548d20
 
