@@ -679,3 +679,10 @@ per-type static, so it must be named in symbols.json at the address the
 original uses; one name can only point at one address, so a body whose
 original copy refers to a different `_Nil` of the same type cannot be
 registered.
+
+Finding which original copy belongs to which map type: the matcher gives several
+candidate addresses per function with the same masked bytes; read the `_Nil`
+dword out of each original copy. Copies sharing a value belong to one type, and
+the order the statics were laid out (descending addresses for declaration order)
+says which member of the class it is. Types whose maps sit next to each other
+in a class have adjacent `_Nil` globals (0x7c7c7c, 0x7c7c84, 0x7c7c8c here).
