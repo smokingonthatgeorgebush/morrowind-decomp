@@ -116235,6 +116235,106 @@
           "name": "?_Construct@std@@YAXPAUPeriodicTimer@@ABU2@@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/mobile_actor_weapon_groups.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00527ac0",
+          "name": "?GetWeaponTypeOffset@MobileActor@@QAEHXZ"
+        },
+        {
+          "address": "0x00527b40",
+          "name": "?GetWeaponTypeGroup@MobileActor@@QAEHXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_actions.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00521670",
+          "name": "?SetAnimationController@MobileActor@@QAEXPAVActorAnimationController@@@Z"
+        },
+        {
+          "address": "0x0052d070",
+          "name": "?AddAndEquipItem@MobileActor@@QAEPAUEquipmentStack@@PAVBaseObject@@PAVItemData@@H@Z"
+        },
+        {
+          "address": "0x0052d360",
+          "name": "?FUN_0052d360@MobileActor@@QAEXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/action_data.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052e870",
+          "name": "?SetTarget@ActionData@@QAEXPAVMobileActor@@H@Z"
+        },
+        {
+          "address": "0x0052e890",
+          "name": "?SetHitTarget@ActionData@@QAEXPAVMobileActor@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_resume.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052fbb0",
+          "name": "?ResumeCombat@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x00531e70",
+          "name": "?SaveStateBeforeCombat@MobileActor@@QAEXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_list.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052d3a0",
+          "name": "?SetList3A0@MobileActor@@QAEXPAX@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_base.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00521610",
+          "name": "?GetActorBase@MobileActor@@QAEPAVActor@@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_crime.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00531980",
+          "name": "?RespondToCrime@MobileActor@@QAEXPAV1@H_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_teleport.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052bfc0",
+          "name": "?Teleport@MobileActor@@QAEXVNiPoint3@@MPAVCell@@_N@Z"
+        }
+      ]
     }
   ]
 }

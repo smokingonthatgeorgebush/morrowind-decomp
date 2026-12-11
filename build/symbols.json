@@ -2262,8 +2262,6 @@
     "?Actor2000@MobileCollisionHandler@@QAEXPAVMobileObject@@PAUCollision@@@Z": "0x005516f0",
     "?ActorFalling@MobileCollisionHandler@@QAEXPAVMobileObject@@PAUCollision@@@Z": "0x00551710",
     "?CalculateSwimRunSpeed@MobileActor@@QAEMXZ": "0x00527130",
-    "?SetTarget@ActionData@@QAEXPAVMobileActor@@H@Z": "0x0052e870",
-    "?SetHitTarget@ActionData@@QAEXPAVMobileActor@@H@Z": "0x0052e890",
     "?ClearUnknown1B8@MobileActor@@QAEXXZ": "0x0052fbb0",
     "?ClearUnknown1BC@MobileActor@@QAEXH@Z": "0x00530390",
     "?RemovePackage@AIPlanner@@QAEXH@Z": "0x00564bd0",
@@ -2330,7 +2328,6 @@
     "?GetUnderwaterFogDensity@WeatherController@@QAEMM@Z": "0x00444250",
     "?ResolveCell004dc610@Cell@@QAEXXZ": "0x004dc610",
     "?GetCell@Reference@@QAEPAVCell@@XZ": "0x004eb670",
-    "?GetActorBase@MobileActor@@QAEPAVActor@@XZ": "0x00521610",
     "?Resurrect@MobileActor@@QAEX_N@Z": "0x00529af0",
     "?SetLeveledBaseReference@Reference@@QAEXPAV1@_N@Z": "0x004e7f30",
     "??_7Cell@@6B@": "0x0074a0f8",
@@ -2434,6 +2431,17 @@
     "?MoveToParent@Element@@QAEXPAV1@H@Z": "0x00583300",
     "?UpdateMenuFocus@@YAXXZ": "0x005958e0",
     "?ConsolePrintf@@YAXPAXPBDZZ": "0x0040f970",
-    "?CalculateCastChance@Spell@@QAEMPAVMobileActor@@_NPAH@Z": "0x004aa950"
+    "?CalculateCastChance@Spell@@QAEMPAVMobileActor@@_NPAH@Z": "0x004aa950",
+    "?SetFacing@MobileObject@@UAEXM@Z": "0x0055fe70",
+    "?EquipItem@Actor@@QAEXPAVBaseObject@@PAVItemData@@PAPAUEquipmentStack@@PAVMobileActor@@@Z": "0x004958b0",
+    "?UI_AddInventoryTile@@YAXPAVBaseObject@@PAVItemData@@H@Z": "0x005d1f00",
+    "?g_kDefaultOrientation@@3VNiMatrix3@@A": "0x007de63c",
+    "??1PursuitData@@QAE@XZ": "0x00576910",
+    "?FUN_00530470@MobileActor@@QAEXPAV1@@Z": "0x00530470",
+    "?FUN_00531f20@MobileActor@@QAEXXZ": "0x00531f20",
+    "?g_asZeroDirection@@3PAFA": "0x007de70c",
+    "?SetPosition@MobileObject@@UAEXPAM@Z": "0x0055fd20",
+    "?SetCell@MobileObject@@QAEXPAVCell@@@Z": "0x0055ff20",
+    "?FUN_00556320@MobileActor@@QAEXPAV1@0@Z": "0x00556320"
   }
 }

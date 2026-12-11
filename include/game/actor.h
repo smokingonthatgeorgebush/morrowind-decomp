@@ -199,6 +199,9 @@ public:
     virtual bool CanFly();                                               // 0x170: working name
     virtual void VirtualSlot174();
     virtual void* GetAIPackageConfig();                                  // 0x178: working name
+    virtual void VirtualSlot17C(int iUnknown, Reference* pReference);
+    // Working name.
+    void EquipItem(BaseObject* pObject, ItemData* pItemData, EquipmentStack** ppStack, MobileActor* pMobile);   // 0x004958b0
     // Without a mobile the stacks are simply dropped.
     void UnequipAllItems(MobileActor* pMobile);                          // 0x00496680
     // Gives a placed base actor its own instance; null if it shares the base.
