@@ -628,3 +628,8 @@ copy an element is `std::list<T>`. The node size is `sizeof(T) + 8`. Model `T`
 (its copy constructor and destructor decide most of the bodies), then
 `template class std::list<T>;` in its own file emits every method to compare.
 Declare `operator==`, `!=`, `<` and `>` on `T` so the whole class instantiates.
+
+VC6 emits nothing for an explicit instantiation of a single member
+(`template void std::list<T>::clear();`), and the whole-class form needs every
+comparison operator on `T`. For an element type you cannot add them to, the
+members only appear once real code calls them.

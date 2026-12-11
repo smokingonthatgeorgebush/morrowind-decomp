@@ -19,6 +19,9 @@ struct PathGridPoint {
     int operator==(const PathGridPoint& kOther) const {       // 0x00546d80
         return x == kOther.x && y == kOther.y && z == kOther.z;
     }
+    // The same two as out-of-line functions. Working names.
+    void Set(const PathGridPoint& kOther);                    // 0x00546d60
+    int IsSame(const PathGridPoint& kOther) const;            // 0x00546d80
     bool operator<(const PathGridPoint& kOther) const;
     bool operator!=(const PathGridPoint& kOther) const;
     bool operator>(const PathGridPoint& kOther) const;
@@ -46,5 +49,8 @@ public:
     int m_iUnknown24;                            // +0x24
     int m_iUnknown28;                            // +0x28
 };
+
+// Whether pPoint is in the list. Working name.
+bool __stdcall ListContainsPoint(std::list<PathGridPoint>* pList, const PathGridPoint* pPoint);   // 0x00544fd0
 
 #endif // GAME_PATH_SEARCH_H

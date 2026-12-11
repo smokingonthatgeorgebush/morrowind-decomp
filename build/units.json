@@ -116879,6 +116879,64 @@
           "name": "?clear@?$list@UPathGridPoint@@V?$allocator@UPathGridPoint@@@std@@@std@@QAEXXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/crime_event_list.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ec3e0",
+          "name": "?_Buynode@?$list@VCrimeEvent@@V?$allocator@VCrimeEvent@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z"
+        },
+        {
+          "address": "0x004ec740",
+          "name": "?_Construct@std@@YAXPAVCrimeEvent@@ABV2@@Z"
+        },
+        {
+          "address": "0x0050f4b0",
+          "name": "?push_back@?$list@VCrimeEvent@@V?$allocator@VCrimeEvent@@@std@@@std@@QAEXABVCrimeEvent@@@Z"
+        },
+        {
+          "address": "0x0052dc50",
+          "name": "??1?$list@VCrimeEvent@@V?$allocator@VCrimeEvent@@@std@@@std@@QAE@XZ"
+        },
+        {
+          "address": "0x0052def0",
+          "name": "?insert@?$list@VCrimeEvent@@V?$allocator@VCrimeEvent@@@std@@@std@@QAE?AViterator@12@V312@ABVCrimeEvent@@@Z"
+        },
+        {
+          "address": "0x0052df70",
+          "name": "?erase@?$list@VCrimeEvent@@V?$allocator@VCrimeEvent@@@std@@@std@@QAE?AViterator@12@V312@@Z"
+        },
+        {
+          "address": "0x0052dfd0",
+          "name": "?erase@?$list@VCrimeEvent@@V?$allocator@VCrimeEvent@@@std@@@std@@QAE?AViterator@12@V312@0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/path_grid_point.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00546d60",
+          "name": "?Set@PathGridPoint@@QAEXABU1@@Z"
+        },
+        {
+          "address": "0x00546d80",
+          "name": "?IsSame@PathGridPoint@@QBEHABU1@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/path_grid_point_search.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00544fd0",
+          "name": "?ListContainsPoint@@YG_NPAV?$list@UPathGridPoint@@V?$allocator@UPathGridPoint@@@std@@@std@@PBUPathGridPoint@@@Z"
+        }
+      ]
     }
   ]
 }
