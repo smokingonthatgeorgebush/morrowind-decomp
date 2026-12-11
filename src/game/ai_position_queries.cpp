@@ -18,7 +18,10 @@ float GetModelDepth(MobileObject* pMobile) {
 
 // NOT MATCHING YET (0x0053ba20): the original spills the z difference to the
 // stack before squaring; ours keeps all three on the x87 stack (120 bytes
-// against 126). Tried one expression, a NiPoint3, and an inline helper.
+// against 126). Tried one expression, a NiPoint3, and an inline helper; and
+// (maintenance round) the single-expression sum in the original order, z
+// assigned after its declaration, the square in its own float, and a double sum.
+// The original keeps x and y on the x87 stack and reads z from memory twice.
 // Not a number, infinite, or absurdly far from the first point.
 bool IsBadPosition(const NiPoint3* pFrom, const NiPoint3* pPoint) {
     if (_isnan(pPoint->x)) return true;
