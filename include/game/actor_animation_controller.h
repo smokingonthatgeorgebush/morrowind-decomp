@@ -26,8 +26,22 @@ public:
 
     void CastAnimationStateMachine();            // 0x00541c30
     float GetOpacity();                          // 0x00542130
-    void FUN_0053ef10(MobileActor* pTarget, int iUnknown);   // 0x0053ef10
-    void FUN_0053ec70(float fDistance);                      // 0x0053ec70
+    // Turns the actor to face another, or away from it. Working names.
+    void FaceActor(MobileActor* pTarget, bool bAway);        // 0x0053ef10
+    void FacePoint(NiPoint3* pPoint, bool bAway);            // 0x0053ef60
+    // Slows the playback when close to where the actor is going.
+    void SetApproachSpeed(float fDistance);                  // 0x0053ec70
+    void Reset();                                            // 0x0053ddc0
+    void RefreshAnimationData();                             // 0x0053deb0
+    NiPoint3* GetMovementDelta(NiPoint3* pResult);           // 0x0053eed0
+    // Holds the attack, striking when the swing is let go or is long enough.
+    void UpdateAttackSwing(bool bReleased);                  // 0x00541460
+    void ReleaseAttackSwing();                               // 0x00541530
+    void FUN_005415f0();                                     // 0x005415f0
+    void FUN_0053e270();                                     // 0x0053e270
+    void FUN_0053f2d0();                                     // 0x0053f2d0
+    void FUN_0053fba0();                                     // 0x0053fba0
+    void FUN_00540a90(float fDeltaTime, int iUnknown);       // 0x00540a90
     float CalculateMovementSpeed();              // 0x0053e1a0
     void SetOpacity(float fOpacity);             // 0x00542030
     float GetFacingTo(NiPoint3* pPoint);         // 0x0053efa0: working name, radians
@@ -64,7 +78,14 @@ public:
     void* m_pVertexColorProperty;                // +0x48 (an NiPointer)
     NiMatrix3 m_kRotation;                       // +0x4C
     NiMatrix3 m_kUnknown70;                      // +0x70
-    char m_pad94[0xD4 - 0x94];
+    char m_pad94[0x98 - 0x94];
+    unsigned char m_ucUnknown98;                 // +0x98: 0xFF when reset
+    unsigned char m_ucUnknown99;                 // +0x99
+    bool m_bTurning;                             // +0x9A: working name
+    char m_pad9B;
+    int m_iUnknown9C;                            // +0x9C
+    int m_iUnknownA0;                            // +0xA0
+    char m_padA4[0xD4 - 0xA4];
 };
 MW_ASSERT_OFFSET(ActorAnimationController, m_pMobileActor, 0x38);
 MW_ASSERT_OFFSET(ActorAnimationController, m_pMaterialProperty, 0x44);
@@ -72,7 +93,10 @@ MW_ASSERT_SIZE(ActorAnimationController, 0xD4);
 
 class PlayerAnimationController : public ActorAnimationController {
 public:
-    void SetVanityCameraState(int iState);               // sets the vanity camera state
+    void SetVanityCameraState(int iState);               // 0x00542530
+    // The body's rotation, with the look pitch unless swimming, flying or
+    // without collision. Working name.
+    NiMatrix3 GetPlayerRotation();               // 0x00543a40
     // Overrides of the controller's virtuals. Working names.
     void ProcessPlayerActions(float fDeltaTime); // 0x005439c0
     void UpdatePlayerSounds();                   // 0x00542e20

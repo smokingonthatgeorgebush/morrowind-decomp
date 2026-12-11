@@ -13,7 +13,7 @@ int CombatSession::Approach(MobileActor* pActor) {
             pActor->m_usMovementFlags &= ~2;
             if (fRange <= m_fUnknown00
                 && (!pActor->GetPrevMovementBit(9) || !(fRange < m_fUnknown00))) {
-                pActor->GetAnimationController()->FUN_0053ec70(fRange - m_fUnknown00);
+                pActor->GetAnimationController()->SetApproachSpeed(fRange - m_fUnknown00);
                 pActor->m_usMovementFlags = (pActor->m_usMovementFlags & ~0x200) | 0x101;
                 return 1;
             }
@@ -61,7 +61,7 @@ int CombatSession::Aim(MobileActor* pActor) {
     float fRange = 0.0f;
     if (FUN_00554e50(pActor, pTarget, &fRange, 0)) pActor->m_fUnknownC4 = 0.0f;
     if (pActor->m_fUnknownC4 <= 0.0f) {
-        pActor->GetAnimationController()->FUN_0053ef10(pTarget, 0);
+        pActor->GetAnimationController()->FaceActor(pTarget, false);
     }
     return 1;
 }

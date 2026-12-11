@@ -577,3 +577,21 @@ static inline Actor* ActorOf(MobileActor* pMobile) {
     return (Actor*)pMobile->m_pReference->m_pBaseObject;
 }
 ```
+
+## Adding a global float to a member
+
+When the original loads the global pointer and its float before the `this`
+member it is added to, read the float into a local first. Writing
+`p->m_fTimer += g_pWorld->m_fDelta;` loads the member's pointer first.
+
+```cpp
+float fDeltaTime = g_pWorldController->m_fDeltaTime;
+m_pMobileActor->m_kActionData.m_fSwingTimer += fDeltaTime;
+```
+
+## A struct result that is not copied
+
+When a function hands its callee's struct result straight back (one `call`, no
+temporary, `eax` left as the callee set it), declare both with an explicit
+result pointer: `NiPoint3* Get(NiPoint3* pResult)`. Returning the struct by
+value builds a temporary and copies it.
