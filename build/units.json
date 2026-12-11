@@ -117097,6 +117097,10 @@
           "name": "?clear@?$vector@IV?$allocator@I@std@@@std@@QAEXXZ"
         },
         {
+          "address": "0x00638600",
+          "name": "?_Ucopy@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@PBV32@0PAV32@@Z"
+        },
+        {
           "address": "0x00660f80",
           "name": "?insert@?$vector@IV?$allocator@I@std@@@std@@QAEPAIPAIABI@Z"
         },
@@ -117139,6 +117143,10 @@
           "name": "?_Ufill@?$vector@UWords8@@V?$allocator@UWords8@@@std@@@std@@IAEXPAUWords8@@IABU3@@Z"
         },
         {
+          "address": "0x00593000",
+          "name": "?erase@?$vector@UWords12@@V?$allocator@UWords12@@@std@@@std@@QAEPAUWords12@@PAU3@@Z"
+        },
+        {
           "address": "0x00653d70",
           "name": "?size@?$vector@UPathGridPoint@@V?$allocator@UPathGridPoint@@@std@@@std@@QBEIXZ"
         },
@@ -117151,12 +117159,24 @@
           "name": "?size@?$vector@UWords16@@V?$allocator@UWords16@@@std@@@std@@QBEIXZ"
         },
         {
+          "address": "0x0065a180",
+          "name": "?insert@?$vector@UWords12@@V?$allocator@UWords12@@@std@@@std@@QAEPAUWords12@@PAU3@ABU3@@Z"
+        },
+        {
+          "address": "0x0065a3a0",
+          "name": "?erase@?$vector@UWords12@@V?$allocator@UWords12@@@std@@@std@@QAEPAUWords12@@PAU3@0@Z"
+        },
+        {
           "address": "0x0065a4e0",
           "name": "?insert@?$vector@UWords16@@V?$allocator@UWords16@@@std@@@std@@QAEPAUWords16@@PAU3@ABU3@@Z"
         },
         {
           "address": "0x0065a6d0",
           "name": "?erase@?$vector@UWords16@@V?$allocator@UWords16@@@std@@@std@@QAEPAUWords16@@PAU3@0@Z"
+        },
+        {
+          "address": "0x0065a720",
+          "name": "?insert@?$vector@UWords12@@V?$allocator@UWords12@@@std@@@std@@QAEXPAUWords12@@IABU3@@Z"
         },
         {
           "address": "0x0065aa50",
