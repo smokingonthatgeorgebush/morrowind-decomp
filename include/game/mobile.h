@@ -350,6 +350,11 @@ public:
     void Actor1000(MobileObject* pMobile, Collision* pCollision);   // 0x005516f0
     void Actor2000(MobileObject* pMobile, Collision* pCollision);   // 0x005516f0
     void ActorFalling(MobileObject* pMobile, Collision* pCollision);   // 0x00551710
+    // An actor against an object: the object's response, then the actor's
+    // own. Working names.
+    bool ActorHitObjectFalling(MobileObject* pMobile, Collision* pCollision);   // 0x00551150
+    bool ActorHitObject2000(MobileObject* pMobile, Collision* pCollision);   // 0x00551180
+    void FUN_00551af0(MobileObject* pMobile, Collision* pCollision);   // 0x00551af0
 };
 extern MobileCollisionHandler g_kMobileCollisionHandler;   // 0x007cf5b8: working name
 
@@ -379,6 +384,11 @@ public:
     int GetWeaponTypeGroup();                                  // 0x00527b40
     // Adds to the inventory and equips; the player's menu is told.
     EquipmentStack* AddAndEquipItem(BaseObject* pObject, ItemData* pItemData, int iCount);   // 0x0052d070
+    // Ends the fights among this actor's friends, and its target's.
+    void StopAlliesFighting();                                 // 0x005564f0: working name
+    // The moment a swing lands: rolls the hit and the damage.
+    void ResolveSwing();                                       // 0x00556810: working name
+    void DamageReadiedWeapon();                                // 0x005583d0: working name
     void ResumeCombat();                                       // 0x0052fbb0
     void SetReadiedWeapon(EquipmentStack* pStack);             // 0x0052cb70 (MWSE)
     void UseItem(BaseObject* pObject, ItemData* pItemData);    // 0x0052ccb0: working name
@@ -645,6 +655,13 @@ public:
 
 class MobileNPC : public MobileActor {
 public:
+    MobileNPC(Reference* pReference);                          // 0x0054c930
+    virtual ~MobileNPC();                                      // 0x0054ca50
+    virtual void Save(TES3File* pFile);                        // 0x04 (override): 0x0054cb40
+    // The weapon's range, or the fists' from the hand-to-hand skill.
+    virtual int GetWeaponAttackMin();                          // 0xBC (override): 0x0054d160
+    virtual int GetWeaponAttackMax();                          // 0xC0 (override): 0x0054d250
+    int ModInstanceDisposition(int iDelta);                    // 0x0054dc90: working name
     int GetInstanceReputation();                               // 0x0054dc50: working name
     void SetInstanceDisposition(int iDisposition);             // 0x0054dc20: working name
     virtual float CalculateWalkSpeed();                        // 0xB4 (override): 0x00526f70

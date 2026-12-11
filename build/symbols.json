@@ -2459,6 +2459,13 @@
     "?FUN_0053ec70@ActorAnimationController@@QAEXM@Z": "0x0053ec70",
     "?FUN_0053ef10@ActorAnimationController@@QAEXPAVMobileActor@@H@Z": "0x0053ef10",
     "?FUN_00526ac0@MobileActor@@QAE_NPAV1@@Z": "0x00526ac0",
-    "?FUN_005217e0@MobileActor@@QAE_NXZ": "0x005217e0"
+    "?FUN_005217e0@MobileActor@@QAE_NXZ": "0x005217e0",
+    "??1SkillStatistic@@QAE@XZ": "0x00439850",
+    "??0SkillStatistic@@QAE@XZ": "0x0054ca40",
+    "?FUN_00554960@@YAXPAVMobileActor@@@Z": "0x00554960",
+    "?FUN_00555290@@YA_NPAVMobileActor@@HH@Z": "0x00555290",
+    "?FUN_005557f0@@YA_NPAVMobileActor@@@Z": "0x005557f0",
+    "?FUN_005f5410@@YAXHHMMM@Z": "0x005f5410",
+    "?FUN_00551af0@MobileCollisionHandler@@QAEXPAVMobileObject@@PAUCollision@@@Z": "0x00551af0"
   }
 }

@@ -116461,6 +116461,74 @@
           "name": "?PickNearestTarget@CombatSession@@QAEHPAVMobileActor@@@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/mobile_npc_record.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0054c930",
+          "name": "??0MobileNPC@@QAE@PAVReference@@@Z"
+        },
+        {
+          "address": "0x0054ca50",
+          "name": "??1MobileNPC@@UAE@XZ"
+        },
+        {
+          "address": "0x0054cb40",
+          "name": "?Save@MobileNPC@@UAEXPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_npc_attack.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0054d160",
+          "name": "?GetWeaponAttackMin@MobileNPC@@UAEHXZ"
+        },
+        {
+          "address": "0x0054d250",
+          "name": "?GetWeaponAttackMax@MobileNPC@@UAEHXZ"
+        },
+        {
+          "address": "0x0054dc90",
+          "name": "?ModInstanceDisposition@MobileNPC@@QAEHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_swing.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005564f0",
+          "name": "?StopAlliesFighting@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x00556810",
+          "name": "?ResolveSwing@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x005583d0",
+          "name": "?DamageReadiedWeapon@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_collision_actor_object.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00551150",
+          "name": "?ActorHitObjectFalling@MobileCollisionHandler@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
+        },
+        {
+          "address": "0x00551180",
+          "name": "?ActorHitObject2000@MobileCollisionHandler@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
+        }
+      ]
     }
   ]
 }
