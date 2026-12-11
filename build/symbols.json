@@ -2499,6 +2499,8 @@
     "?_Nil@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@1PAU_Node@12@A": "0x007c7c84",
     "?_Nil@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$map@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@1PAU_Node@12@A": "0x007c7c7c",
     "?_Nil@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@1PAU_Node@12@A": "0x007c7398",
-    "?_Nil@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@1PAU_Node@12@A": "0x007d1cec"
+    "?_Nil@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@1PAU_Node@12@A": "0x007d1cec",
+    "?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@F@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@FU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@F@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@F@2@@std@@1PAU_Node@12@A": "0x007d1cdc",
+    "?_Nil@?$_Tree@FU?$pair@$$CBFH@std@@U_Kfn@?$map@FHU?$less@F@std@@V?$allocator@H@2@@2@U?$less@F@2@V?$allocator@H@2@@std@@1PAU_Node@12@A": "0x007d1ce4"
   }
 }
