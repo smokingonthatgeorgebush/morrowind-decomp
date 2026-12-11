@@ -4,7 +4,8 @@
 #include <float.h>
 
 // NOT MATCHING YET (0x0052e7a0): 6 bytes, the order of the first two
-// instructions.
+// instructions. Tried: other positions for the state assignment, a member
+// initialiser and an inline setter.
 ActionData::ActionData() {
     m_cAIBehaviorState = -1;
     m_ucAnimStateAttack = 0;
@@ -49,8 +50,9 @@ void ActionData::SetHitTarget(MobileActor* pActor, int iUnused) {
     else m_pHitTarget = 0;
 }
 
-// NOT MATCHING YET (0x00532170): the float stores come out in a different
-// order.
+// NOT MATCHING YET (0x00532170): the original keeps x and y on the FPU stack
+// while it stores z (86 bytes, ours 102). Tried: float locals, the NiPoint3
+// constructor, inline helpers, division, a double scale and z first.
 NiPoint3 UnpackDirection(QuantizedDirection kPacked) {
     NiPoint3 kResult;
     kResult.x = kPacked.x * (1.0f / 16384.0f);

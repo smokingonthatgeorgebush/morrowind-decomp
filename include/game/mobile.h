@@ -58,6 +58,13 @@ struct PursuitData {
     MobileActor* m_pQuarry;          // +0x10
 };
 
+// What +0x1BC of an actor refers to; only the actor it names is used. Working
+// name.
+struct UnknownActorRecord {
+    char m_pad00[0xB8];
+    MobileActor* m_pActor;           // +0xB8
+};
+
 class MobileObject {
 public:
     MobileObject(Reference* pReference);                       // 0x0055e3e0
@@ -375,13 +382,13 @@ public:
     void SetList3A0(void* pList);                              // 0x0052d3a0: working name
     void SaveStateBeforeCombat(int iUnused);                   // 0x00531e70: working name
     void FUN_00531f20();                                       // 0x00531f20
-    void FUN_00530470(MobileActor* pTarget);                   // 0x00530470
+    void StartCombat(MobileActor* pTarget);                   // 0x00530470 (MWSE: startCombat)
     // Working names. Moves to a point in a cell, facing the given degrees.
     void Teleport(NiPoint3 kPosition, float fDegrees, Cell* pCell, bool bUnknown);   // 0x0052bfc0
     // Only the player's crimes are answered; a small enough bounty just gets
     // the actor's attention.
     void RespondToCrime(MobileActor* pCriminal, int iBountyLimit, bool bAttack);     // 0x00531980
-    void FUN_00556320(MobileActor* pActor, MobileActor* pTarget);   // 0x00556320
+    void AlertAlliesAgainst(MobileActor* pActor, MobileActor* pTarget);   // 0x00556320: working name
     void ReleaseNockedProjectile();                            // 0x00528200: working name
     ActorAnimationController* GetAnimationController();        // 0x005264b0: working name
     void StopMoving();                                         // 0x00561a20: working name
@@ -446,7 +453,7 @@ public:
     void ApplyJumpFatigueCost();                               // 0x00527a60
     void UnreadyWeapon();                                      // 0x00528000
     bool IsWeaponAnimNotCreatureAttack();                      // 0x00528050
-    float FUN_00528f40(float fValue);                          // 0x00528f40: working name
+    float GetFacingOffsetByDegrees(float fValue);                          // 0x00528f40: working name
     bool GetBasePositionIsUnderwater();                        // 0x00529540
     void SetCurrentMagicFromSourceCombo(MagicSourceCombo kSource);   // 0x0052b220
     // The same function, for callers that push the pair as two constants.
@@ -472,7 +479,7 @@ public:
     void ApplyPhysicalHit(MobileActor* pAttacker, MobileActor* pDefender, float fDamage, float fSwing, MobileProjectile* pProjectile, bool bAlwaysPlayHitVoice);   // 0x005568f0
     bool IsInWaterDeeperThan(float fDepth);                           // in its cell's water, deeper than fDepth
     float GetActionWeightFight(MobileActor* pTarget);          // 0x00530a20
-    bool FUN_005588f0(MobileActor* pTarget, int iUnknown);     // 0x005588f0
+    bool IsValidCombatTarget(MobileActor* pTarget, int iUnknown);     // 0x005588f0: working name
     void RetireMagic();                                        // 0x0052c990
     void StopCombat(bool bUnknown);                            // 0x00558720
     IteratedList* GetTargetActorList();                        // 0x00521b60: folded getter
@@ -539,7 +546,7 @@ public:
     ActionData m_kActionBeforeCombat;      // +0x13C
     char m_aCommittedCrimes[0xC];          // +0x1AC: a list of CrimeEvent, laid out like ActiveMagicEffectList
     PursuitData* m_pPursuit;               // +0x1B8
-    int m_iUnknown1BC;                     // +0x1BC
+    UnknownActorRecord* m_pUnknown1BC;     // +0x1BC
     void* m_pCombatSession;                // +0x1C0
     ActiveMagicEffectList m_kActiveMagicEffects;   // +0x1C4
     int m_iUnknown1D0;                     // +0x1D0

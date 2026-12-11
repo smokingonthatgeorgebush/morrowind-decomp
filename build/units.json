@@ -2546,7 +2546,7 @@
         },
         {
           "address": "0x00528f40",
-          "name": "?FUN_00528f40@MobileActor@@QAEMM@Z"
+          "name": "?GetFacingOffsetByDegrees@MobileActor@@QAEMM@Z"
         },
         {
           "address": "0x0052b220",

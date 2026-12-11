@@ -145,7 +145,7 @@ void MobileActor::UnreadyWeapon() {
     if (m_pReference && !g_pDataHandler->m_pNonDynamicData->m_bIsSavingOrLoading) m_pReference->FUN_004e9080(1);
 }
 
-float MobileActor::FUN_00528f40(float fValue) {
+float MobileActor::GetFacingOffsetByDegrees(float fValue) {
     return GetFacing() + fValue * 0.017453292f;
 }
 

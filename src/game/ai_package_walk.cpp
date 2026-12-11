@@ -14,11 +14,11 @@ bool AIPackage::IsRunning() {
 
 // FLT_MAX in x means there is nowhere to go. Returns true once there.
 bool AIPackage::WalkToTarget() {
-    if (*(int*)m_afTargetPosition == 0x7F7FFFFF) {
+    if (*(int*)&m_kTargetPosition.x == 0x7F7FFFFF) {
         m_pOwningActor->m_kActionData.m_cAIBehaviorState = -1;
         m_bMoving = false;
     } else {
-        NiPoint3& kTarget = *(NiPoint3*)m_afTargetPosition;
+        NiPoint3& kTarget = m_kTargetPosition;
         if (m_pOwningActor->m_kActionData.m_kWalkDestination.x != kTarget.x
             || m_pOwningActor->m_kActionData.m_kWalkDestination.y != kTarget.y
             || m_pOwningActor->m_kActionData.m_kWalkDestination.z != kTarget.z) {

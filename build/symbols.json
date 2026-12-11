@@ -2435,12 +2435,12 @@
     "?UI_AddInventoryTile@@YAXPAVBaseObject@@PAVItemData@@H@Z": "0x005d1f00",
     "?g_kDefaultOrientation@@3VNiMatrix3@@A": "0x007de63c",
     "??1PursuitData@@QAE@XZ": "0x00576910",
-    "?FUN_00530470@MobileActor@@QAEXPAV1@@Z": "0x00530470",
+    "?StartCombat@MobileActor@@QAEXPAV1@@Z": "0x00530470",
     "?FUN_00531f20@MobileActor@@QAEXXZ": "0x00531f20",
     "?g_asZeroDirection@@3PAFA": "0x007de70c",
     "?SetPosition@MobileObject@@UAEXPAM@Z": "0x0055fd20",
     "?SetCell@MobileObject@@QAEXPAVCell@@@Z": "0x0055ff20",
-    "?FUN_00556320@MobileActor@@QAEXPAV1@0@Z": "0x00556320",
+    "?AlertAlliesAgainst@MobileActor@@QAEXPAV1@0@Z": "0x00556320",
     "?GetFriendlyActorList@MobileActor@@QAEPAVIteratedList@@XZ": "0x00521b50",
     "?HitStunTestAndReportCrime@MobileActor@@QAEXM_N@Z": "0x00557840",
     "??0MobileActor@@QAE@PAVReference@@@Z": "0x0051f600",
@@ -2449,6 +2449,8 @@
     "??0Statistic@@QAE@XZ": "0x0051f960",
     "??_L@YGXPAXIHP6EX0@Z1@Z": "0x007276b0",
     "??_M@YGXPAXIHP6EX0@Z@Z": "0x0072759e",
-    "?SetReference@MobileCreature@@UAEXPAVBaseObject@@@Z": "0x0055a510"
+    "?SetReference@MobileCreature@@UAEXPAVBaseObject@@@Z": "0x0055a510",
+    "?UI_FillMagicSelectMenu@@YAXPAVElement@@@Z": "0x005e6db0",
+    "?IsValidCombatTarget@MobileActor@@QAE_NPAV1@H@Z": "0x005588f0"
   }
 }

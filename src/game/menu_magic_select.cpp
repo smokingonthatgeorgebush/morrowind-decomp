@@ -1,13 +1,13 @@
 // The magic selection menu (MenuMagicSelect).
 #include <game/ui.h>
 
-void FUN_005e6db0(Element* pMenu);   // fills the menu
+void UI_FillMagicSelectMenu(Element* pMenu);   // fills the menu
 
 void UI_ShowMagicSelectMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuMagicSelect);
     if (!pMenu) {
         pMenu = UI_CreateMenu(g_idMenuMagicSelect);
-        FUN_005e6db0(pMenu);
+        UI_FillMagicSelectMenu(pMenu);
         pMenu->SetVisibleUnlessTrue(1);
     }
     pMenu->TimingUpdate();
