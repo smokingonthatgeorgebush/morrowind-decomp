@@ -7,8 +7,8 @@
 int CombatSession::Approach(MobileActor* pActor) {
     float fRange = 0.0f;
     MobileActor* pTarget = pActor->m_kActionData.m_pTarget;
-    if (!FUN_00554e50(pActor, pTarget, &fRange, 0)) {
-        fRange = FUN_0053add0(pActor, pTarget, 0);
+    if (!IsInStrikingRange(pActor, pTarget, &fRange, 0)) {
+        fRange = GetDistanceToActorBounds(pActor, pTarget, 0);
         if (fRange > 0.0f) {
             pActor->m_usMovementFlags &= ~2;
             if (fRange <= m_fUnknown00
@@ -30,7 +30,7 @@ int CombatSession::Dodge(MobileActor* pActor) {
     if (pActor->m_cActorType == 0 && !pActor->FUN_005217e0()) return 1;
     MobileActor* pTarget = pActor->m_kActionData.m_pTarget;
     float fRange = 0.0f;
-    if (FUN_00554e50(pTarget, pActor, &fRange, 0)) {
+    if (IsInStrikingRange(pTarget, pActor, &fRange, 0)) {
         if (pActor->m_cUnknown226) {
             if (pActor->GetPrevMovementBit(2) || pActor->GetPrevMovementBit(3))
                 pActor->ClearMovementFlags();
@@ -59,7 +59,7 @@ int CombatSession::Dodge(MobileActor* pActor) {
 int CombatSession::Aim(MobileActor* pActor) {
     MobileActor* pTarget = pActor->m_kActionData.m_pTarget;
     float fRange = 0.0f;
-    if (FUN_00554e50(pActor, pTarget, &fRange, 0)) pActor->m_fUnknownC4 = 0.0f;
+    if (IsInStrikingRange(pActor, pTarget, &fRange, 0)) pActor->m_fUnknownC4 = 0.0f;
     if (pActor->m_fUnknownC4 <= 0.0f) {
         pActor->GetAnimationController()->FaceActor(pTarget, false);
     }
@@ -70,7 +70,7 @@ int CombatSession::CheckVerticalReach(MobileActor* pActor) {
     MobileActor* pTarget = pActor->m_kActionData.m_pTarget;
     if ((pActor->GetMovementSwimming() && pTarget->GetMovementSwimming()) || pActor->GetMovementBit(13)) {
         float fRange = 0.0f;
-        if (!FUN_00554e50(pActor, pTarget, &fRange, 0) && !pActor->m_cUnknown226) {
+        if (!IsInStrikingRange(pActor, pTarget, &fRange, 0) && !pActor->m_cUnknown226) {
             if (pActor->m_fUnknownC4 <= 0.0f) {
                 float fHeight = GetHeightDifference(pActor->GetReferencePosition(), pTarget->GetReferencePosition());
                 if (pActor->FUN_00526ac0(pTarget) || !(fRange - fHeight < fHeight)) return 1;

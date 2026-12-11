@@ -595,3 +595,8 @@ When a function hands its callee's struct result straight back (one `call`, no
 temporary, `eax` left as the callee set it), declare both with an explicit
 result pointer: `NiPoint3* Get(NiPoint3* pResult)`. Returning the struct by
 value builds a temporary and copies it.
+
+If the original instead ends with `mov eax,esi` after the call, the function
+returns its own pointer: `Call(pResult); return pResult;`. For an operator,
+declare a second method at the operator's address that takes the result
+pointer (`NiMatrix3::Multiply`).

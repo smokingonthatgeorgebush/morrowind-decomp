@@ -37,11 +37,11 @@ public:
     // Holds the attack, striking when the swing is let go or is long enough.
     void UpdateAttackSwing(bool bReleased);                  // 0x00541460
     void ReleaseAttackSwing();                               // 0x00541530
-    void FUN_005415f0();                                     // 0x005415f0
-    void FUN_0053e270();                                     // 0x0053e270
-    void FUN_0053f2d0();                                     // 0x0053f2d0
-    void FUN_0053fba0();                                     // 0x0053fba0
-    void FUN_00540a90(float fDeltaTime, int iUnknown);       // 0x00540a90
+    void SwingAnimationStateMachine();                                     // 0x005415f0
+    void MovementPhysics();                                     // 0x0053e270
+    void SelectActorAnimation();                                     // 0x0053f2d0
+    void ActionDataStateMachine();                                     // 0x0053fba0
+    void SelectMovementAnimationAndUpdate(float fDeltaTime, int iUnknown);       // 0x00540a90
     float CalculateMovementSpeed();              // 0x0053e1a0
     void SetOpacity(float fOpacity);             // 0x00542030
     float GetFacingTo(NiPoint3* pPoint);         // 0x0053efa0: working name, radians
@@ -96,7 +96,7 @@ public:
     void SetVanityCameraState(int iState);               // 0x00542530
     // The body's rotation, with the look pitch unless swimming, flying or
     // without collision. Working name.
-    NiMatrix3 GetPlayerRotation();               // 0x00543a40
+    NiMatrix3* GetPlayerRotation(NiMatrix3* pResult);   // 0x00543a40
     // Overrides of the controller's virtuals. Working names.
     void ProcessPlayerActions(float fDeltaTime); // 0x005439c0
     void UpdatePlayerSounds();                   // 0x00542e20

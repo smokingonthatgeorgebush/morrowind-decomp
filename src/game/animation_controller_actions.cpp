@@ -19,7 +19,7 @@ void ActorAnimationController::ProcessActions(float fDeltaTime) {
             case 5:
             case 6:
             case 7:
-                FUN_005415f0();
+                SwingAnimationStateMachine();
                 break;
             case 10:
             case 11:
@@ -27,9 +27,9 @@ void ActorAnimationController::ProcessActions(float fDeltaTime) {
                 break;
             }
         }
-        FUN_0053f2d0();
-        FUN_0053fba0();
-        FUN_00540a90(fDeltaTime, 0);
-        FUN_0053e270();
+        SelectActorAnimation();
+        ActionDataStateMachine();
+        SelectMovementAnimationAndUpdate(fDeltaTime, 0);
+        MovementPhysics();
     }
 }

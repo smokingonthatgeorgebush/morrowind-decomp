@@ -4,8 +4,6 @@
 #include <game/world_controller.h>
 #include <ni/NiMaterialProperty.h>
 
-// NOT MATCHING YET (0x00541c30): in case 10 the original keeps the timing on
-// the x87 stack and adds the frame time to it (fadd st,st(1)).
 void ActorAnimationController::CastAnimationStateMachine() {
     MobileActor* pActor = m_pMobileActor;
     AnimationData* pData = m_pAnimationData;
@@ -13,7 +11,10 @@ void ActorAnimationController::CastAnimationStateMachine() {
     m_fAttackFollowTiming = -1.0f;
     switch (pActor->m_kActionData.m_ucAnimStateAttack) {
     case 10:
-        if (g_pWorldController->m_fDeltaTime + fTiming >= m_fHitTiming) pActor->m_kActionData.m_ucAnimStateAttack = 11;
+        {
+            float fDeltaTime = g_pWorldController->m_fDeltaTime;
+            if (fDeltaTime + fTiming >= m_fHitTiming) pActor->m_kActionData.m_ucAnimStateAttack = 11;
+        }
         break;
     case 11:
         if (pData->m_acCurrentAnimGroup[1] != m_cAnimGroupUnknown) {

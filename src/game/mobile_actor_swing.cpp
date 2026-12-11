@@ -9,9 +9,9 @@
 #include <game/weapon.h>
 #include <game/world_controller.h>
 
-void FUN_00554960(MobileActor* pActor);                          // 0x00554960
-bool FUN_00555290(MobileActor* pActor, int i1, int i2);          // 0x00555290
-bool FUN_005557f0(MobileActor* pActor);                          // 0x005557f0
+void CombatPhysicalHitDetection(MobileActor* pActor);                          // 0x00554960
+bool CombatHitRoll(MobileActor* pActor, int i1, int i2);          // 0x00555290
+bool CombatBlockRoll(MobileActor* pActor);                          // 0x005557f0
 void FUN_005f5410(int i1, int i2, float f1, float f2, float f3);   // 0x005f5410
 
 void MobileActor::StopAlliesFighting() {
@@ -37,14 +37,14 @@ void MobileActor::StopAlliesFighting() {
 
 void MobileActor::ResolveSwing() {
     if (m_kActionData.m_ucAnimStateAttack != 0x13 && m_kActionData.m_ucAnimStateAttack != 0x12) {
-        FUN_00554960(this);
+        CombatPhysicalHitDetection(this);
         MobileActor* pHit = m_kActionData.m_pHitTarget;
         if (pHit) {
             m_kActionData.SetTarget(pHit, 0);
             if (!m_pReadiedWeapon || ((Weapon*)m_pReadiedWeapon->m_pObject)->m_cWeaponType < 9) {
-                if (FUN_00555290(this, 0, 0)) {
+                if (CombatHitRoll(this, 0, 0)) {
                     CalculateWeaponDamage();
-                    if (FUN_005557f0(this)) {
+                    if (CombatBlockRoll(this)) {
                         if (pHit == (MobileActor*)g_pWorldController->GetMobilePlayer()) {
                             float fProgress = g_pDataHandler->m_pNonDynamicData->GetSkill(0)->m_afProgressActions[0];
                             g_pWorldController->GetMobilePlayer()->ExerciseSkill(0, fProgress);
