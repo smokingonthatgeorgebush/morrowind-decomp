@@ -666,3 +666,16 @@ compile for a struct unless it defines `==`, `!=`, `<` and `>` (the container
 comparison templates are instantiated with it). Stub them returning false;
 the bodies are never compared. One stand-in per element size is enough for
 the sizes 8, 12 and 16; the game's vector bodies are shared between types.
+
+## std::map and std::set code in the game takes no lock
+
+The game's `_Tree` functions (rotate, `_Min`, `_Lbound`, iterator `_Inc`/`_Dec`)
+contain no `_Lockit` calls, while our `/MD` build emits them. Put `#undef _MT`
+as the first line of the source, before any include, and the bodies match.
+Instantiate the tree base explicitly as well as the map:
+`template class std::_Tree<K, std::pair<const K, V>, std::map<K, V>::_Kfn,
+std::less<K>, std::allocator<V> >;`. The `_Nil` global in each body is a
+per-type static, so it must be named in symbols.json at the address the
+original uses; one name can only point at one address, so a body whose
+original copy refers to a different `_Nil` of the same type cannot be
+registered.

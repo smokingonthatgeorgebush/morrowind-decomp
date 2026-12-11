@@ -6,7 +6,6 @@
     "?GetGameSettingValue@WorldController@@QAEJH@Z": "0x0040f930",
     "?GetFloatGameSetting@WorldController@@QAEMH@Z": "0x0040f950",
     "?RenderNextFrame@Game@@QAEXH@Z": "0x0041be90",
-    "?_Lbound@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@IBEPAU_Node@12@ABI@Z": "0x00457f80",
     "?RemoveActiveBodyPart@BodyPartManager@@QAEXHH_NH@Z": "0x00472ea0",
     "?SetBodyPartForItem@BodyPartManager@@QAEXPAVBaseObject@@HPAVBodyPart@@_N@Z": "0x00473cb0",
     "?GetPosition@FileStream@@QAEIXZ": "0x00475850",
@@ -2495,6 +2494,7 @@
     "?_Ucopy@?$vector@UWords12@@V?$allocator@UWords12@@@std@@@std@@IAEPAUWords12@@PBU3@0PAU3@@Z": "0x00653d90",
     "?_Destroy@?$vector@UWords12@@V?$allocator@UWords12@@@std@@@std@@IAEXPAUWords12@@0@Z": "0x0058d230",
     "?size@?$vector@UWords12@@V?$allocator@UWords12@@@std@@@std@@QBEIXZ": "0x00653d70",
-    "?_Ufill@?$vector@UWords12@@V?$allocator@UWords12@@@std@@@std@@IAEXPAUWords12@@IABU3@@Z": "0x0058c080"
+    "?_Ufill@?$vector@UWords12@@V?$allocator@UWords12@@@std@@@std@@IAEXPAUWords12@@IABU3@@Z": "0x0058c080",
+    "?_Nil@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@1PAU_Node@12@A": "0x007c7c8c"
   }
 }
