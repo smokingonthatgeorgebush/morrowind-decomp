@@ -633,3 +633,11 @@ VC6 emits nothing for an explicit instantiation of a single member
 (`template void std::list<T>::clear();`), and the whole-class form needs every
 comparison operator on `T`. For an element type you cannot add them to, the
 members only appear once real code calls them.
+
+## Comparison operators decide whether list::merge and sort inline their test
+
+An undefined `operator<` leaves `merge`/`sort` calling it. Define the operators
+inline on the element (here on the key at +0x1C) and the comparison is a single
+`cmp`. A `_Xran` body that references its message string will pass the masked
+byte compare but fail the full build's relocation check, so leave it out until
+the string is modelled.
