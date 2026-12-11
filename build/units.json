@@ -4486,6 +4486,10 @@
           "name": "?SetAutoHeight@Element@@QAEX_N@Z"
         },
         {
+          "address": "0x00582ad0",
+          "name": "?GetPropertyType@Element@@QAEFF@Z"
+        },
+        {
           "address": "0x00582b50",
           "name": "?CreateChild@Element@@QAEPAV1@XZ"
         },
