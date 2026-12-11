@@ -23,7 +23,8 @@ void ProcessManager::Unlock() {
 
 // NOT MATCHING YET (0x00563640): same code, different registers for the
 // player pointer chain. Tried locals for the process manager, the reference
-// (once and twice) and the scene node, GetMobilePlayer and inline accessors.
+// (once and twice) and the scene node, GetMobilePlayer and inline accessors,
+// a local pointer to the critical section, and a pointer to the manager field.
 void MobManager::AddPlayerAsCollider() {
     if (m_pProcessManager->m_pMobilePlayer) {
         m_kCriticalSectionMobs.Enter("MobManager::AddPlayerAsCollider");

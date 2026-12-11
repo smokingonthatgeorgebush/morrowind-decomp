@@ -3088,6 +3088,10 @@
           "name": "?ResolveObject@NonDynamicData@@QAEPAVBaseObject@@PBD@Z"
         },
         {
+          "address": "0x004b9180",
+          "name": "?ResolveReferenceBySourceID@NonDynamicData@@QAEPAVReference@@I@Z"
+        },
+        {
           "address": "0x004ba570",
           "name": "?GetSkill@NonDynamicData@@QAEPAVSkill@@H@Z"
         },
