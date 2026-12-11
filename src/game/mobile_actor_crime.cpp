@@ -1,0 +1,19 @@
+// MobileActor: answering the player's crimes.
+#include <game/mobile.h>
+#include <game/world_controller.h>
+#include <game/iterated_list.h>
+
+void MobileActor::RespondToCrime(MobileActor* pCriminal, int iBountyLimit, bool bAttack) {
+    if (pCriminal && pCriminal == g_pWorldController->GetMobilePlayer()) {
+        m_cUnknownC0 = 0;
+        int iBounty = ((MobilePlayer*)pCriminal)->m_pBounty->GetValueByName("bounty");
+        if (!bAttack && (!iBounty || iBounty >= iBountyLimit)) {
+            FUN_00556320(this, pCriminal);
+        } else {
+            pCriminal->GetTargetActorList()->AddUnique(this);
+            m_kActionData.m_cAIBehaviorState = 9;
+        }
+    } else {
+        m_cUnknownC0 = 1;
+    }
+}

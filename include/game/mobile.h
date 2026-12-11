@@ -51,6 +51,13 @@ struct Collision {
 };
 MW_ASSERT_SIZE(Collision, 0x40);
 
+// What an actor holds while pursuing another. Working name and members.
+struct PursuitData {
+    ~PursuitData();                  // 0x00576910
+    char m_pad00[0x10];
+    MobileActor* m_pQuarry;          // +0x10
+};
+
 class MobileObject {
 public:
     MobileObject(Reference* pReference);                       // 0x0055e3e0
@@ -72,7 +79,7 @@ public:
     virtual void SetupCollision();                             // 0x3C
     virtual void SetPosition(float* pPosition);                // 0x40
     virtual void SetFacing(float fFacing);                     // 0x44
-    virtual void* GetOrientation(void* pMatrix);               // 0x48
+    virtual NiMatrix3 GetOrientation();                        // 0x48
     virtual void SetReference(BaseObject* pObject);            // 0x4C
     virtual void JumpingFalling(bool b);                       // 0x50
     virtual void SetSlopeSliding(bool b);                      // 0x54
@@ -95,6 +102,7 @@ public:
     // Working names. Of several movement flags the one that counts.
     unsigned int GetPrimaryMovementFlag(unsigned int uiFlags);   // 0x00561e80
     void ClearMovementFlags();                                 // 0x00561a20: actors keep the top five
+    void SetCell(Cell* pCell);                                 // 0x0055ff20: working name
     void SetImpulseVelocity(const NiPoint3& kVelocity);        // 0x0055e960: working name
     void SetInstantVelocity(const NiPoint3& kVelocity);        // 0x0055eba0
     void EnterLeaveSimulationByDistance();                     // 0x0055ffc0
@@ -208,8 +216,16 @@ enum EffectAttribute {
     EFFECT_ATTRIBUTE_INVISIBILITY = 23
 };
 
+// A unit vector packed as shorts scaled by 16384. Working names.
+struct QuantizedDirection {
+    short x, y, z;
+};
+NiPoint3 UnpackDirection(QuantizedDirection kPacked);   // 0x00532170
+extern short g_asZeroDirection[3];   // 0x007de70c: working name
+
 // What an actor is doing (MWSE ActionData), kept twice: now and before combat.
 struct ActionData {
+    ActionData();                                          // 0x0052e7a0
     ActionData& operator=(const ActionData& kOther);   // 0x0052f690 (memberwise)
     short m_sFightAttrCombatChange;          // +0x00
     short m_sDispositionCombatChange;        // +0x02
@@ -338,6 +354,30 @@ public:
     virtual void SetReference(BaseObject* pObject);            // 0x4C (override): 0x005218f0
     virtual void WaterImpact(bool bEntering);                  // 0x6C (override): 0x00529880
     virtual void SetActorFlag40(bool bSet);                    // 0x78 (override): 0x00525200
+    virtual void SetFacing(float fFacing);                     // 0x44 (override): 0x00524c50
+    virtual NiMatrix3 GetOrientation();                        // 0x48 (override): 0x00524ca0
+    bool IsActiveInline();   // IsActive as inlined by some callers: game/mobile_active.h
+    // Working name: playing, or past, the death animation.
+    bool IsDyingOrDeadAnim() {
+        return m_kActionData.m_ucAnimStateAttack == 0x13 || m_kActionData.m_ucAnimStateAttack == 0x12;
+    }
+    // Working names for the next five.
+    void SetAnimationController(ActorAnimationController* pController);   // 0x00521670
+    int GetWeaponTypeOffset();                                 // 0x00527ac0
+    int GetWeaponTypeGroup();                                  // 0x00527b40
+    // Adds to the inventory and equips; the player's menu is told.
+    EquipmentStack* AddAndEquipItem(BaseObject* pObject, ItemData* pItemData, int iCount);   // 0x0052d070
+    void ResumeCombat();                                       // 0x0052fbb0
+    void SetList3A0(void* pList);                              // 0x0052d3a0: working name
+    void SaveStateBeforeCombat(int iUnused);                   // 0x00531e70: working name
+    void FUN_00531f20();                                       // 0x00531f20
+    void FUN_00530470(MobileActor* pTarget);                   // 0x00530470
+    // Working names. Moves to a point in a cell, facing the given degrees.
+    void Teleport(NiPoint3 kPosition, float fDegrees, Cell* pCell, bool bUnknown);   // 0x0052bfc0
+    // Only the player's crimes are answered; a small enough bounty just gets
+    // the actor's attention.
+    void RespondToCrime(MobileActor* pCriminal, int iBountyLimit, bool bAttack);     // 0x00531980
+    void FUN_00556320(MobileActor* pActor, MobileActor* pTarget);   // 0x00556320
     void ReleaseNockedProjectile();                            // 0x00528200: working name
     ActorAnimationController* GetAnimationController();        // 0x005264b0: working name
     void StopMoving();                                         // 0x00561a20: working name
@@ -487,7 +527,7 @@ public:
     ActionData m_kActionData;              // +0xCC
     ActionData m_kActionBeforeCombat;      // +0x13C
     char m_aCommittedCrimes[0xC];          // +0x1AC: a list of CrimeEvent, laid out like ActiveMagicEffectList
-    int m_iUnknown1B8;                     // +0x1B8
+    PursuitData* m_pPursuit;               // +0x1B8
     int m_iUnknown1BC;                     // +0x1BC
     void* m_pCombatSession;                // +0x1C0
     ActiveMagicEffectList m_kActiveMagicEffects;   // +0x1C4
@@ -537,7 +577,9 @@ public:
     EquipmentStack* m_pReadiedAmmo;        // +0x38C
     EquipmentStack* m_pReadiedShield;      // +0x390
     EquipmentStack* m_pTorchSlot;          // +0x394
-    char m_pad398[0x3B0 - 0x398];          // not declared by MWSE either
+    char m_pad398[0x3A0 - 0x398];          // not declared by MWSE either
+    void* m_pList3A0;                      // +0x3A0: an owned std::list
+    char m_pad3A4[0x3B0 - 0x3A4];
 };
 MW_ASSERT_OFFSET(MobileActor, m_kListTargetActors, 0x80);
 MW_ASSERT_OFFSET(MobileActor, m_pAIPlanner, 0xC8);

@@ -16,5 +16,6 @@ public:
 };
 
 extern const NiMatrix3 g_kIdentityMatrix;   // 0x007de664: working name
+extern NiMatrix3 g_kDefaultOrientation;     // 0x007de63c: working name
 
 #endif // GAME_NI_MATRIX_H

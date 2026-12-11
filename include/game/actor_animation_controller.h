@@ -19,6 +19,10 @@ void SetNodeAlpha(NiNode* pNode, float fAlpha);      // 0x00467790
 class ActorAnimationController {
 public:
     virtual ~ActorAnimationController();
+    // Working names.
+    virtual void VirtualSlot04();
+    virtual void VirtualSlot08();
+    virtual void VirtualSlot0C();
 
     void CastAnimationStateMachine();            // 0x00541c30
     float GetOpacity();                          // 0x00542130

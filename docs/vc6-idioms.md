@@ -564,3 +564,16 @@ fSum += fX * fX;
 fSum += fY * fY;
 return (float)sqrt(fSum);
 ```
+
+## Two reads through a pointer that may be null
+
+When the original tests `m_pReference` and reads the base object twice, once per
+use, call an inline accessor written with an early return each time. A
+conditional expression (`p ? p->base : 0`) gives different code.
+
+```cpp
+static inline Actor* ActorOf(MobileActor* pMobile) {
+    if (!pMobile->m_pReference) return 0;
+    return (Actor*)pMobile->m_pReference->m_pBaseObject;
+}
+```
