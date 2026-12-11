@@ -28,6 +28,8 @@ MW_ASSERT_SIZE(Statistic, 0xC);
 
 class SkillStatistic : public Statistic {
 public:
+    SkillStatistic();                                   // 0x0054ca40
+    ~SkillStatistic();                                  // 0x00439850
     void ModSkillCapped(float delta, bool capLow, bool capHigh);
     // 0 major, 1 minor, 2 misc. Out of line (0x004eee40, shared by identical
     // getters elsewhere).
