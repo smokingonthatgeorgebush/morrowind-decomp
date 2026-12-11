@@ -2213,8 +2213,6 @@
     "?SetActorFlag40@MobileObject@@UAEX_N@Z": "0x00561680",
     "?g_aucWeaponTypeAnimationGroups@@3PAEA": "0x007a8c44",
     "?g_aiWeaponTypeSkills@@3PAHA": "0x007a8c0c",
-    "?GetWeaponAttackMin@MobileActor@@UAEHXZ": "0x005565a0",
-    "?GetWeaponAttackMax@MobileActor@@UAEHXZ": "0x00556600",
     "?CalculateWeaponDamage@MobileActor@@UAEXXZ": "0x00556660",
     "?ReleaseNockedProjectile@MobileActor@@QAEXXZ": "0x00528200",
     "?TurnToward@ActorAnimationController@@QAE_NPAVNiPoint3@@0H@Z": "0x0053ed30",
@@ -2442,6 +2440,15 @@
     "?g_asZeroDirection@@3PAFA": "0x007de70c",
     "?SetPosition@MobileObject@@UAEXPAM@Z": "0x0055fd20",
     "?SetCell@MobileObject@@QAEXPAVCell@@@Z": "0x0055ff20",
-    "?FUN_00556320@MobileActor@@QAEXPAV1@0@Z": "0x00556320"
+    "?FUN_00556320@MobileActor@@QAEXPAV1@0@Z": "0x00556320",
+    "?GetFriendlyActorList@MobileActor@@QAEPAVIteratedList@@XZ": "0x00521b50",
+    "?HitStunTestAndReportCrime@MobileActor@@QAEXM_N@Z": "0x00557840",
+    "??0MobileActor@@QAE@PAVReference@@@Z": "0x0051f600",
+    "??1MobileActor@@UAE@XZ": "0x0051f970",
+    "?Save@MobileActor@@UAEXPAVTES3File@@@Z": "0x0051ffc0",
+    "??0Statistic@@QAE@XZ": "0x0051f960",
+    "??_L@YGXPAXIHP6EX0@Z1@Z": "0x007276b0",
+    "??_M@YGXPAXIHP6EX0@Z@Z": "0x0072759e",
+    "?SetReference@MobileCreature@@UAEXPAVBaseObject@@@Z": "0x0055a510"
   }
 }

@@ -103,6 +103,7 @@ public:
     unsigned int GetPrimaryMovementFlag(unsigned int uiFlags);   // 0x00561e80
     void ClearMovementFlags();                                 // 0x00561a20: actors keep the top five
     void SetCell(Cell* pCell);                                 // 0x0055ff20: working name
+    void GetCellCoordinates(int* piX, int* piY);               // 0x00561660: working name
     void SetImpulseVelocity(const NiPoint3& kVelocity);        // 0x0055e960: working name
     void SetInstantVelocity(const NiPoint3& kVelocity);        // 0x0055eba0
     void EnterLeaveSimulationByDistance();                     // 0x0055ffc0
@@ -346,6 +347,9 @@ extern MobileCollisionHandler g_kMobileCollisionHandler;   // 0x007cf5b8: workin
 
 class MobileActor : public MobileObject {
 public:
+    MobileActor(Reference* pReference);                        // 0x0051f600
+    virtual ~MobileActor();                                    // 0x0051f970
+    virtual void Save(TES3File* pFile);                        // 0x04 (override): 0x0051ffc0
     Actor* GetActorBase();                                     // 0x00521610: working name
     void Resurrect(bool bResetState);                          // 0x00529af0: working name
     virtual bool OnObjectCollision(int iCollision, bool b);    // 0x84 (override): 0x005233b0
@@ -472,6 +476,13 @@ public:
     void RetireMagic();                                        // 0x0052c990
     void StopCombat(bool bUnknown);                            // 0x00558720
     IteratedList* GetTargetActorList();                        // 0x00521b60: folded getter
+    IteratedList* GetFriendlyActorList();                      // 0x00521b50: folded getter
+    // Working names. A friendly actor puts up with the player's first few hits.
+    bool CountsHitAsHostile(MobileActor* pAttacker);           // 0x00556ed0
+    // Nothing happens to the dying, or to the player in god mode.
+    void TakeDamage(float fDamage, bool bIsPlayerAttack);      // 0x005577f0
+    // Targets the first listed actor that will do. True if there is one.
+    bool PickNewTarget();                                      // 0x00558b40
     // Working names. True with a thrown weapon, or ammunition that fits.
     bool HasUsableAmmo();                                      // 0x00528070
     void ResetFriendlyActors();                                // 0x00521c80: leaves only itself
@@ -596,6 +607,10 @@ MW_ASSERT_SIZE(MobileActor, 0x3B0);
 
 class MobileCreature : public MobileActor {
 public:
+    MobileCreature(Reference* pReference);                     // 0x0055a2e0
+    virtual ~MobileCreature();                                 // 0x0055a390
+    virtual void Save(TES3File* pFile);                        // 0x04 (override): 0x0055a3f0
+    virtual void SetReference(BaseObject* pObject);            // 0x4C (override): 0x0055a510
     // Between fMin- and fMaxWalkSpeedCreature by Speed; 0 when overburdened.
     virtual float CalculateWalkSpeed();                        // 0x0055aaf0
 
@@ -618,6 +633,7 @@ public:
 class MobileNPC : public MobileActor {
 public:
     int GetInstanceReputation();                               // 0x0054dc50: working name
+    void SetInstanceDisposition(int iDisposition);             // 0x0054dc20: working name
     virtual float CalculateWalkSpeed();                        // 0xB4 (override): 0x00526f70
     virtual void VirtualSlot108();                             // 0x108: SetSkillValues
     virtual int GetDisposition();                              // 0x10C: working name

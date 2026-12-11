@@ -7,9 +7,11 @@
 
 class Statistic {
 public:
+    Statistic();                        // 0x0051f960
     Statistic(float value);
     ~Statistic();
     float GetBase() const;
+    float GetCurrentDirect() const { return m_current; }   // without the virtual call
     virtual float GetCurrent() const;   // vtable 0x00746464, slot 0
     void ModBaseWithCaps(float delta, bool capLow, bool capHigh);
     void ModCurrentWithCaps(float delta, bool capLow, bool capAtBase, bool capHigh);
