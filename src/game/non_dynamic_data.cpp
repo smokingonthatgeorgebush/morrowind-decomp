@@ -40,17 +40,17 @@ MagicEffect* NonDynamicData::GetMagicEffect(int iEffectID) {
     return &m_akMagicEffects[iEffectID];
 }
 
-// NOT MATCHING YET (0x004b9180): this and the id are in swapped registers
-// (ebx/edi).
 // Looks through every cell twice: first passing over deleted references.
 Reference* NonDynamicData::ResolveReferenceBySourceID(unsigned int uiSourceID) {
     StlList::Node* p;
     for (p = m_pCells->GetHead(); p; p = m_pCells->GetNextNode(p)) {
-        Reference* pReference = ((Cell*)p->m_pData)->GetReferenceBySourceID(uiSourceID, true);
+        Cell* pCell = (Cell*)p->m_pData;
+        Reference* pReference = pCell->GetReferenceBySourceID(uiSourceID, true);
         if (pReference) return pReference;
     }
     for (p = m_pCells->GetHead(); p; p = m_pCells->GetNextNode(p)) {
-        Reference* pReference = ((Cell*)p->m_pData)->GetReferenceBySourceID(uiSourceID, false);
+        Cell* pCell = (Cell*)p->m_pData;
+        Reference* pReference = pCell->GetReferenceBySourceID(uiSourceID, false);
         if (pReference) return pReference;
     }
     return 0;
