@@ -117221,6 +117221,52 @@
           "name": "?_Lbound@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@IBEPAU_Node@12@ABI@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/magic_item_maps.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00456a80",
+          "name": "?_Inc@const_iterator@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@QAEXXZ"
+        },
+        {
+          "address": "0x00457250",
+          "name": "?_Inc@const_iterator@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$map@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@QAEXXZ"
+        },
+        {
+          "address": "0x00457ab0",
+          "name": "?_Lrotate@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@IAEXPAU_Node@12@@Z"
+        },
+        {
+          "address": "0x00457b10",
+          "name": "?_Min@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@KAPAU_Node@12@PAU312@@Z"
+        },
+        {
+          "address": "0x00457b30",
+          "name": "?_Rrotate@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@IAEXPAU_Node@12@@Z"
+        },
+        {
+          "address": "0x00457e80",
+          "name": "?_Lrotate@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$map@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@IAEXPAU_Node@12@@Z"
+        },
+        {
+          "address": "0x00457f00",
+          "name": "?_Min@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$map@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@KAPAU_Node@12@PAU312@@Z"
+        },
+        {
+          "address": "0x00457f20",
+          "name": "?_Rrotate@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$map@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@IAEXPAU_Node@12@@Z"
+        },
+        {
+          "address": "0x00457fb0",
+          "name": "?_Dec@const_iterator@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@QAEXXZ"
+        },
+        {
+          "address": "0x00458050",
+          "name": "?_Dec@const_iterator@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$map@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@QAEXXZ"
+        }
+      ]
     }
   ]
 }
