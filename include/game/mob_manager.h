@@ -5,6 +5,7 @@
 #include <mw/common.h>
 #include <game/critical_section.h>
 #include <game/iterated_list.h>
+#include <game/pooled_list.h>
 
 class MobilePlayer;
 class NiCollisionGroup;
@@ -12,6 +13,7 @@ class ProjectileManager;
 class Reference;
 
 class MobileActor;
+class MobileObject;
 class AIPlanner;
 class NiAVObject;
 class CrimeEvent;
@@ -40,7 +42,8 @@ public:
     void CreatePlayer();                             // 0x0056eae0
     void AddPlanner(MobileActor* pActor);            // 0x0056ef60
     bool IsWithinRange(MobileActor* pActor, MobileActor* pTarget, float fRange);   // 0x00570440
-    void ClearPlanners();                            // 0x0056f0d0: working name
+    void RemovePlanner(AIPlanner* pPlanner);         // inline
+    void RemoveAllPlanners();                        // 0x0056f0d0
     void ForgetActor(Reference* pReference);   // forgets an actor's AI
     void CheckPlayerDist();               // 0x0056f730
     // False when an active actor nearby forbids resting.
@@ -59,8 +62,7 @@ public:
     bool m_bUnknown19;                    // +0x19
     char m_pad1A[2];
     CriticalSection m_kCriticalSection;   // +0x1C
-    int m_aiUnknown40[5];                 // +0x40
-    int m_iUnknown54;                     // +0x54
+    PooledList m_kPlannerQueue;           // +0x40: working name
     int m_iActivePlannerCount;            // +0x58: working name
     AIPlanner* m_apActivePlanners[500];   // +0x5C: working name
     float m_fAIDistance;                  // +0x82C: working name
@@ -76,6 +78,9 @@ public:
     bool ContainsCollider(NiAVObject* pCollider);   // 0x00563d00
     void RemoveAllMobs();                 // 0x00563c10
     void AddPlayerToSimulation();         // 0x005635d0: working name
+    // The reference's mobile, made if it has none. With bUseReference false
+    // the new one is built blank. Working names.
+    MobileObject* CreateMobile(Reference* pReference, bool bUseReference);   // 0x005634b0
 
     NiCollisionGroup* m_pMobCollisionGroup;   // +0x00
     float m_afGravity[3];                 // +0x04

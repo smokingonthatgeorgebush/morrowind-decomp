@@ -607,3 +607,16 @@ When the original loads a pointer into a saved register, then calls, then
 compares the result against memory through it, the memory operand was written
 first: `p->m_pRef->z > pCell->GetWaterLevel()`. Written the other way round the
 pointer is loaded after the call.
+
+## A local pointer to an embedded member
+
+Two inline methods called on `m_kMember` can reload its fields where the
+original keeps them in registers. `T* p = &m_kMember;` and calling through `p`
+makes VC6 compute the address once and carry a field from the first inlined
+body into the second.
+
+## Swapped saved registers after early returns
+
+If two saved registers are exchanged (say a parameter and a result that starts
+at zero), move the result's declaration down past the early returns, to just
+before the code that first needs it.

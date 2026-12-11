@@ -220,7 +220,7 @@ void MobManager::RemoveAllMobs() {
     if (m_pMobCollisionGroup) m_pMobCollisionGroup->RemoveAll();
     m_kCriticalSectionMobs.Leave();
     RemoveProps();
-    m_pProcessManager->ClearPlanners();
+    m_pProcessManager->RemoveAllPlanners();
     if (m_pProcessManager->m_pMobilePlayer) m_pProcessManager->m_pMobilePlayer->ResetCollisionGroup();
 }
 

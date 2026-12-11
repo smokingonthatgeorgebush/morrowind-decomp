@@ -16,12 +16,12 @@ void ProcessManager::SetAIDistanceScale(float fScale) {
 }
 
 ProcessManager::ProcessManager() {
-    m_aiUnknown40[0] = 0;
-    m_aiUnknown40[1] = 0;
-    m_aiUnknown40[2] = 0;
-    m_aiUnknown40[3] = 0;
-    m_aiUnknown40[4] = 0;
-    m_iUnknown54 = 2;
+    m_kPlannerQueue.m_iCount = 0;
+    m_kPlannerQueue.m_pHead = 0;
+    m_kPlannerQueue.m_pTail = 0;
+    m_kPlannerQueue.m_pFree = 0;
+    m_kPlannerQueue.m_pBlocks = 0;
+    m_kPlannerQueue.m_uiBlockSize = 2;
     m_pMobilePlayer = 0;
     m_fAIDistance = 2000.0f;
     if (g_pWorldController) SetAIDistanceScale(g_pWorldController->m_fAIDistanceScale);
