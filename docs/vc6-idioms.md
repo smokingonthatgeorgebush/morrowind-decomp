@@ -658,3 +658,11 @@ alone, run every function in the object against the unmatched originals with
 relocations masked, and register what hits. The game's bodies are shared
 between element types of the same size, so one instantiation is enough.
 `deque<int>` and `map<string,int>` gave fourteen this way.
+
+## Containers of plain structs need all four comparison operators
+
+`template class std::vector<T>;` and `std::list<T>`/`std::deque<T>` fail to
+compile for a struct unless it defines `==`, `!=`, `<` and `>` (the container
+comparison templates are instantiated with it). Stub them returning false;
+the bodies are never compared. One stand-in per element size is enough for
+the sizes 8, 12 and 16; the game's vector bodies are shared between types.
