@@ -19,7 +19,7 @@ void MobilePlayer::UpdateHealthState() {
     if (bDead) {
         FUN_00521ce0();
     } else if (m_kActionData.m_cAIBehaviorState == 15) {
-        FUN_0052e9c0();
+        UpdateHelplessSinking();
     }
 }
 

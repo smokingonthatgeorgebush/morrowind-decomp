@@ -211,6 +211,9 @@ public:
     void UpdateAllLights();                  // 0x00485c50
     // Lights pCell's references with the lights of pFrom. Working name.
     static void __stdcall UpdateCellLighting(Cell* pCell, Cell* pFrom);   // 0x00485a70
+    // The land's height at a point; false outside the loaded land.
+    bool GetLandHeightAtPosition(const NiPoint3* pPoint, float* pfHeight);   // 0x0048e410
+    Cell* GetExteriorCellByGrid(int iGridX, int iGridY);     // 0x00485820: working name
     Cell* GetCurrentCell();                    // the cell the player is in
     // Loaded, or (unless bCurrentOnly) still held in a cell buffer.
     bool IsCellInMemory(Cell* pCell, bool bCurrentOnly);     // 0x00484af0
