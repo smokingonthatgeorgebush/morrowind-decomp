@@ -13,7 +13,7 @@ AIPackage::~AIPackage() {
 AIPackageWander::AIPackageWander() {
     m_iPackageType = 0;
     m_bReset = true;
-    *(NiPoint3*)m_afTargetPosition = NiPoint3::ZERO;
+    m_kTargetPosition = NiPoint3::ZERO;
     m_bMoving = false;
     m_cUnknown4E = 0;
     m_bStarted = false;
@@ -22,7 +22,7 @@ AIPackageWander::AIPackageWander() {
     m_pDestinationCell = 0;
     m_iUnknown54 = 0;
     m_pPath = 0;
-    m_afTargetPosition[0] = FLT_MAX;
+    m_kTargetPosition.x = FLT_MAX;
     m_kStayPoint = NiPoint3::ZERO;
     m_kStayPoint.x = FLT_MAX;
     m_sUnknown4C = 0;
@@ -37,8 +37,8 @@ AIPackageWander::AIPackageWander() {
 AIPackageTravel::AIPackageTravel(float x, float y, float z) {
     m_bReset = true;
     m_iPackageType = 1;
-    *(NiPoint3*)m_afTargetPosition = NiPoint3::ZERO;
-    m_afTargetPosition[0] = FLT_MAX;
+    m_kTargetPosition = NiPoint3::ZERO;
+    m_kTargetPosition.x = FLT_MAX;
     m_kUnknown4C = NiPoint3::ZERO;
     m_kUnknown4C.x = FLT_MAX;
     m_bReset = true;
@@ -66,8 +66,8 @@ AIPackageTravel::~AIPackageTravel() {
 AIPackageEscort::AIPackageEscort() {
     m_iPackageType = 2;
     m_bReset = true;
-    *(NiPoint3*)m_afTargetPosition = NiPoint3::ZERO;
-    m_afTargetPosition[0] = FLT_MAX;
+    m_kTargetPosition = NiPoint3::ZERO;
+    m_kTargetPosition.x = FLT_MAX;
     m_bMoving = false;
     m_bStarted = false;
     m_bReset = true;
@@ -84,8 +84,8 @@ AIPackageEscort::~AIPackageEscort() {
 
 AIPackageFollow::AIPackageFollow() {
     m_iPackageType = 3;
-    *(NiPoint3*)m_afTargetPosition = NiPoint3::ZERO;
-    m_afTargetPosition[0] = FLT_MAX;
+    m_kTargetPosition = NiPoint3::ZERO;
+    m_kTargetPosition.x = FLT_MAX;
     m_bStarted = false;
     m_bReset = true;
     m_fStartGameHour = 0.0f;

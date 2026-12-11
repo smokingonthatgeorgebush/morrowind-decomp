@@ -9,7 +9,7 @@
 // NOT MATCHING YET (0x00496ff0): in the creature branch ours materialises a
 // null result in eax before storing esi (1 byte longer); the NPC branch of the
 // same shape matches. Casts, locals (including a base object local) and an
-// else-if did not change it.
+// else-if did not change it, nor did inline helpers around either `new`.
 Actor* Actor::CreateInstance(Reference* pReference) {
     Actor* pInstance = 0;
     if (GetCloneShared() && pReference) {

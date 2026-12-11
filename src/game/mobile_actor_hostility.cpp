@@ -24,7 +24,7 @@ bool MobileActor::PickNewTarget() {
     IteratedList::Node* pCursor = GetTargetActorList()->m_pCursor;
     for (IteratedList::Node* p = GetTargetActorList()->GetFirst(); p; p = GetTargetActorList()->GetNext()) {
         MobileActor* pActor = (MobileActor*)p->m_pData;
-        if (FUN_005588f0(pActor, 1)) {
+        if (IsValidCombatTarget(pActor, 1)) {
             m_kActionData.SetTarget(pActor, 0);
             break;
         }

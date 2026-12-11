@@ -54,9 +54,9 @@ void AIPackageEscort::Update() {
 void AIPackageTravel::Update() {
     if (IsRunning() && !m_bDone) {
         if (!m_bMoving && m_pPath->m_kPoints.size()) {
-            *(NiPoint3*)m_afTargetPosition = m_pPath->m_kPoints.front();
+            m_kTargetPosition = m_pPath->m_kPoints.front();
             m_pPath->m_kPoints.pop_front();
-            m_pOwningActor->m_kActionData.m_kWalkDestination = *(NiPoint3*)m_afTargetPosition;
+            m_pOwningActor->m_kActionData.m_kWalkDestination = m_kTargetPosition;
             m_bMoving = true;
         }
         if (!m_bDone && m_bMoving) WalkToTarget();
@@ -65,7 +65,7 @@ void AIPackageTravel::Update() {
 
 void AIPackageActivate::Update() {
     if (IsRunning() && !m_bDone) {
-        if (GetDistance(m_pOwningActor->GetReferencePosition(), (NiPoint3*)m_afTargetPosition) > 128.0f) {
+        if (GetDistance(m_pOwningActor->GetReferencePosition(), &m_kTargetPosition) > 128.0f) {
             m_pOwningActor->m_kActionData.m_cAIBehaviorState = 8;
         } else {
             m_pTargetReference->Activate(m_pOwningActor->m_pReference, 1);
@@ -83,8 +83,8 @@ bool AIPackageActivate::IsRunning() {
         if (m_pTargetReference) {
             Cell* pCell = m_pTargetReference->GetCell();
             if (!pCell || m_pOwningActor->GetCell() == pCell) {
-                *(NiPoint3*)m_afTargetPosition = m_pTargetReference->m_kPosition;
-                m_pOwningActor->m_kActionData.m_kWalkDestination = *(NiPoint3*)m_afTargetPosition;
+                m_kTargetPosition = m_pTargetReference->m_kPosition;
+                m_pOwningActor->m_kActionData.m_kWalkDestination = m_kTargetPosition;
                 m_bStarted = true;
                 return true;
             }

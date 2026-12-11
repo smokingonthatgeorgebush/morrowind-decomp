@@ -8,7 +8,7 @@ void MobileActor::RespondToCrime(MobileActor* pCriminal, int iBountyLimit, bool 
         m_cUnknownC0 = 0;
         int iBounty = ((MobilePlayer*)pCriminal)->m_pBounty->GetValueByName("bounty");
         if (!bAttack && (!iBounty || iBounty >= iBountyLimit)) {
-            FUN_00556320(this, pCriminal);
+            AlertAlliesAgainst(this, pCriminal);
         } else {
             pCriminal->GetTargetActorList()->AddUnique(this);
             m_kActionData.m_cAIBehaviorState = 9;

@@ -71,7 +71,7 @@ public:
     char m_pad1A[2];
     int m_iDistance;                    // +0x1C
     unsigned int m_iHourOfDay;          // +0x20
-    float m_afTargetPosition[3];        // +0x24
+    NiPoint3 m_kTargetPosition;         // +0x24: FLT_MAX x for none
     bool m_bDone;                       // +0x30
     bool m_bStarted;                    // +0x31
     bool m_bReset;                      // +0x32

@@ -11,11 +11,11 @@ void MobileActor::ResumeCombat() {
     }
     MobileActor* pTarget = m_kActionData.m_pTarget;
     if (pTarget) {
-        if (FUN_005588f0(pTarget, 1)) {
+        if (IsValidCombatTarget(pTarget, 1)) {
             if (GetFlagInCombat()) SetState(m_kActionData, 3);
             if (GetActorBit(20) && GetBaseSlot164()) m_kActionData.m_cAIBehaviorState = 9;
         } else if (!GetFlagInCombat()) {
-            FUN_00530470(pTarget);
+            StartCombat(pTarget);
         } else {
             m_kActionData.m_cAIBehaviorState = 3;
         }
