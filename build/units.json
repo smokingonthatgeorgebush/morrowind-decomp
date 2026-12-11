@@ -117191,6 +117191,36 @@
           "name": "?_Ufill@?$vector@UWords16@@V?$allocator@UWords16@@@std@@@std@@IAEXPAUWords16@@IABU3@@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/magic_serial_map.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00457610",
+          "name": "?_Lrotate@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@IAEXPAU_Node@12@@Z"
+        },
+        {
+          "address": "0x00457670",
+          "name": "?_Min@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@KAPAU_Node@12@PAU312@@Z"
+        },
+        {
+          "address": "0x00457690",
+          "name": "?_Rrotate@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@IAEXPAU_Node@12@@Z"
+        },
+        {
+          "address": "0x004576f0",
+          "name": "?_Dec@const_iterator@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@QAEXXZ"
+        },
+        {
+          "address": "0x00457750",
+          "name": "?_Inc@const_iterator@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@QAEXXZ"
+        },
+        {
+          "address": "0x00457f80",
+          "name": "?_Lbound@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@IBEPAU_Node@12@ABI@Z"
+        }
+      ]
     }
   ]
 }
