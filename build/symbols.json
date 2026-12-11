@@ -2470,6 +2470,12 @@
     "?GetExteriorCellByGrid@DataHandler@@QAEPAVCell@@HH@Z": "0x00485820",
     "?ResetCombatState@MobileActor@@QAEXXZ": "0x00531c30",
     "?UpdateConstantVelocity@MobileActor@@QAEXABVNiPoint3@@@Z": "0x0055e7a0",
-    "?WitnessCrime@MobileActor@@QAEXVCrimeEvent@@@Z": "0x00521dc0"
+    "?WitnessCrime@MobileActor@@QAEXVCrimeEvent@@@Z": "0x00521dc0",
+    "?end@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAE?AViterator@12@XZ": "0x0050f430",
+    "?begin@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAE?AViterator@12@XZ": "0x0058d240",
+    "??0const_iterator@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAE@ABViterator@12@@Z": "0x00411b00",
+    "?erase@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAE?AViterator@12@V312@@Z": "0x00546eb0",
+    "?erase@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAE?AViterator@12@V312@0@Z": "0x00546f90",
+    "?_Freenode@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@IAEXPAU_Node@12@@Z": "0x00547190"
   }
 }
