@@ -620,3 +620,11 @@ body into the second.
 If two saved registers are exchanged (say a parameter and a result that starts
 at zero), move the result's declaration down past the early returns, to just
 before the code that first needs it.
+
+## std::list methods come out whole from an explicit instantiation
+
+A run of small functions that unlink nodes, `operator new` a fixed node size and
+copy an element is `std::list<T>`. The node size is `sizeof(T) + 8`. Model `T`
+(its copy constructor and destructor decide most of the bodies), then
+`template class std::list<T>;` in its own file emits every method to compare.
+Declare `operator==`, `!=`, `<` and `>` on `T` so the whole class instantiates.

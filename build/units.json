@@ -116777,6 +116777,104 @@
           "name": "?CreateMobile@MobManager@@QAEPAVMobileObject@@PAVReference@@_N@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/path_search_node.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00544780",
+          "name": "??0PathSearchNode@@QAE@ABV0@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/path_search_node_list.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005321f0",
+          "name": "??0?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAE@ABV?$allocator@VPathSearchNode@@@1@@Z"
+        },
+        {
+          "address": "0x00532220",
+          "name": "??1?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAE@XZ"
+        },
+        {
+          "address": "0x00536520",
+          "name": "?_Buynode@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z"
+        },
+        {
+          "address": "0x00544870",
+          "name": "??1PathSearchNode@@QAE@XZ"
+        },
+        {
+          "address": "0x00544c00",
+          "name": "??_G?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAEPAXI@Z"
+        },
+        {
+          "address": "0x00546870",
+          "name": "?push_back@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAEXABVPathSearchNode@@@Z"
+        },
+        {
+          "address": "0x005468c0",
+          "name": "?assign@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAEXVconst_iterator@12@0@Z"
+        },
+        {
+          "address": "0x00546970",
+          "name": "?clear@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAEXXZ"
+        },
+        {
+          "address": "0x00546d30",
+          "name": "??_F?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAEXXZ"
+        },
+        {
+          "address": "0x00546e50",
+          "name": "?insert@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAE?AViterator@12@V312@ABVPathSearchNode@@@Z"
+        },
+        {
+          "address": "0x00547090",
+          "name": "?swap@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAEXAAV12@@Z"
+        },
+        {
+          "address": "0x005471a0",
+          "name": "??8iterator@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QBE_NABV012@@Z"
+        },
+        {
+          "address": "0x005471b0",
+          "name": "?_Splice@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@IAEXViterator@12@AAV12@00@Z"
+        },
+        {
+          "address": "0x00547410",
+          "name": "?_Construct@std@@YAXPAVPathSearchNode@@ABV2@@Z"
+        },
+        {
+          "address": "0x00547480",
+          "name": "??_GPathSearchNode@@QAEPAXI@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/path_grid_point_list.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0046a0f0",
+          "name": "??1?$list@UPathGridPoint@@V?$allocator@UPathGridPoint@@@std@@@std@@QAE@XZ"
+        },
+        {
+          "address": "0x00539610",
+          "name": "?erase@?$list@UPathGridPoint@@V?$allocator@UPathGridPoint@@@std@@@std@@QAE?AViterator@12@V312@0@Z"
+        },
+        {
+          "address": "0x0053a580",
+          "name": "?insert@?$list@UPathGridPoint@@V?$allocator@UPathGridPoint@@@std@@@std@@QAE?AViterator@12@V312@ABUPathGridPoint@@@Z"
+        },
+        {
+          "address": "0x00546cf0",
+          "name": "?clear@?$list@UPathGridPoint@@V?$allocator@UPathGridPoint@@@std@@@std@@QAEXXZ"
+        }
+      ]
     }
   ]
 }
