@@ -52,6 +52,8 @@ public:
     }
     bool IsDurationOver();                                      // 0x00532ff0: working name
     void SetStartPosition(NiPoint3* pPosition);                 // 0x00532f70: working name
+    // A random point a little way from the start (or the actor), in a random direction.
+    void ChooseRandomTarget();                                  // 0x005330a0: working name
     void SetTargetActor(MobileActor* pActor) {
         if (!pActor) m_bDone = true;
         m_pTargetActor = pActor;

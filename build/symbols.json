@@ -2476,6 +2476,14 @@
     "??0const_iterator@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAE@ABViterator@12@@Z": "0x00411b00",
     "?erase@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAE?AViterator@12@V312@@Z": "0x00546eb0",
     "?erase@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAE?AViterator@12@V312@0@Z": "0x00546f90",
-    "?_Freenode@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@IAEXPAU_Node@12@@Z": "0x00547190"
+    "?_Freenode@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@IAEXPAU_Node@12@@Z": "0x00547190",
+    "?CanStandAt@MobileActor@@QAE_NPBVNiPoint3@@@Z": "0x005287d0",
+    "?CanFlyAt@MobileActor@@QAE_NPBVNiPoint3@@@Z": "0x005289d0",
+    "?CanWalkAt@MobileActor@@QAE_NPBVNiPoint3@@@Z": "0x00528630",
+    "?DriftWhileSwimming@MobileActor@@QAEXXZ": "0x00528870",
+    "?DriftWhileFlying@MobileActor@@QAEXXZ": "0x00528c10",
+    "?_Ucopy@?$vector@IV?$allocator@I@std@@@std@@IAEPAIPBI0PAI@Z": "0x00421ed0",
+    "?_Destroy@?$vector@IV?$allocator@I@std@@@std@@IAEXPAI0@Z": "0x0058d230",
+    "?size@?$vector@IV?$allocator@I@std@@@std@@QBEIXZ": "0x00661120"
   }
 }
