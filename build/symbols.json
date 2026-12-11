@@ -2451,6 +2451,14 @@
     "??_M@YGXPAXIHP6EX0@Z@Z": "0x0072759e",
     "?SetReference@MobileCreature@@UAEXPAVBaseObject@@@Z": "0x0055a510",
     "?UI_FillMagicSelectMenu@@YAXPAVElement@@@Z": "0x005e6db0",
-    "?IsValidCombatTarget@MobileActor@@QAE_NPAV1@H@Z": "0x005588f0"
+    "?IsValidCombatTarget@MobileActor@@QAE_NPAV1@H@Z": "0x005588f0",
+    "?UseItem@MobileActor@@QAEXPAVBaseObject@@PAVItemData@@@Z": "0x0052ccb0",
+    "?SetReadiedWeapon@MobileActor@@QAEXPAUEquipmentStack@@@Z": "0x0052cb70",
+    "?FUN_00554e50@@YA_NPAVMobileActor@@0PAMH@Z": "0x00554e50",
+    "?FUN_0053add0@@YAMPAVMobileActor@@0H@Z": "0x0053add0",
+    "?FUN_0053ec70@ActorAnimationController@@QAEXM@Z": "0x0053ec70",
+    "?FUN_0053ef10@ActorAnimationController@@QAEXPAVMobileActor@@H@Z": "0x0053ef10",
+    "?FUN_00526ac0@MobileActor@@QAE_NPAV1@@Z": "0x00526ac0",
+    "?FUN_005217e0@MobileActor@@QAE_NXZ": "0x005217e0"
   }
 }
