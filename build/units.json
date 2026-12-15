@@ -4764,6 +4764,40 @@
       ]
     },
     {
+      "source": "src/game/menu_options_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005fcaf0",
+          "name": "?UI_CloseOptionsMenu@@YAXXZ"
+        },
+        {
+          "address": "0x005fd2d0",
+          "name": "?UI_OptionsReturn@@YA_NXZ"
+        },
+        {
+          "address": "0x005fd4f0",
+          "name": "?UI_OptionsToLastPage@@YA_NXZ"
+        },
+        {
+          "address": "0x005fda70",
+          "name": "?UI_OptionsAskQuit@@YA_NXZ"
+        },
+        {
+          "address": "0x005feb10",
+          "name": "?UI_HideOptionsMenu@@YAXXZ"
+        },
+        {
+          "address": "0x00600180",
+          "name": "?UI_ClosePersuasionMenu@@YAXXZ"
+        },
+        {
+          "address": "0x006001d0",
+          "name": "?UI_ClosePersuasionMenuEvent@@YA_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_manager.cpp",
       "module": "game",
       "functions": [

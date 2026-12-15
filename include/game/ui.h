@@ -362,6 +362,7 @@ NiPoint3& UI_GetPaletteColour(NiPoint3& kOut, UI_ID idProperty);   // 0x0057f610
 
 class MenuController {
 public:
+    void FUN_005984c0();                            // 0x005984c0
     void LeaveLoadingMenuMode();                    // closes the loading screen's menu mode
     void SetInventoryMenuEnabled(bool bEnabled);   // 0x005968d0
     // Whether the HUD is to be shown. Working name.
@@ -406,6 +407,14 @@ Element* UI_CreateMenu(UI_ID id);
 void UI_OpenVideoMenu();                       // 0x00637f60
 // The video menu's other handlers (working names, in address order).
 void UI_CloseVideoMenu();                      // 0x00637ff0
+// The options menu and the persuasion menu's close handlers (working names).
+void UI_CloseOptionsMenu();                    // 0x005fcaf0
+void UI_HideOptionsMenu();                     // 0x005feb10
+bool UI_OptionsReturn();                       // 0x005fd2d0
+bool UI_OptionsToLastPage();                   // 0x005fd4f0
+bool UI_OptionsAskQuit();                      // 0x005fda70
+void UI_ClosePersuasionMenu();                 // 0x00600180
+bool UI_ClosePersuasionMenuEvent();            // 0x006001d0
 bool UI_VideoToAudio();                        // 0x00638030
 bool UI_VideoToControls();                     // 0x00638070
 bool UI_VideoToPrefs();                        // 0x006380b0
