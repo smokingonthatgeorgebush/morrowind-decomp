@@ -2545,6 +2545,8 @@
     "?FUN_0047a960@@YAHPBDPAD@Z": "0x0047a960",
     "?FUN_00590d90@MenuInputController@@QAEXPAX0H@Z": "0x00590d90",
     "?FUN_005c0960@@YAXPAX0@Z": "0x005c0960",
-    "?FUN_00642820@@YAXPAVElement@@HHHH@Z": "0x00642820"
+    "?FUN_00642820@@YAXPAVElement@@HHHH@Z": "0x00642820",
+    "?g_idMenuMagicSelect_spell@@3FA": "0x007d44f8",
+    "?FUN_005f9390@@YAXHH@Z": "0x005f9390"
   }
 }

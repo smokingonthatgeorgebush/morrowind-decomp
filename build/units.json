@@ -5382,6 +5382,66 @@
       ]
     },
     {
+      "source": "src/game/menu_save_file_free.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005dd170",
+          "name": "?UI_FreeLoadMenuFiles@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x006116f0",
+          "name": "?UI_FreeSaveMenuFiles@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_select_pick.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e7620",
+          "name": "?UI_MagicSelectPick@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_notify_timer.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f9750",
+          "name": "?UI_NotifyCountdown@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_number_picks.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0059faa0",
+          "name": "?UI_AttributesPick@@YA_NHHHHPAVElement@@@Z"
+        },
+        {
+          "address": "0x00618100",
+          "name": "?UI_ServiceTrainingPick@@YA_NHHHHPAVElement@@@Z"
+        },
+        {
+          "address": "0x0061dfd0",
+          "name": "?UI_SkillsMenuPick@@YA_NHHHHPAVElement@@@Z"
+        },
+        {
+          "address": "0x0061fdd0",
+          "name": "?UI_SpecializationPick@@YA_NHHHHPAVElement@@@Z"
+        },
+        {
+          "address": "0x0062eb00",
+          "name": "?UI_StatReviewMessagePick@@YA_NHHHHPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_quick_slot.cpp",
       "module": "game",
       "functions": [
