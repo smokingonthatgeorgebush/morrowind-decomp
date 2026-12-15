@@ -2,8 +2,14 @@
 #include <windows.h>
 #include <game/cell.h>
 #include <game/data_handler.h>
+#include <game/critical_section.h>
 #include <game/debug.h>
 #include <game/util.h>
+#include <game/water_controller.h>
+#include <game/mobile.h>
+#include <game/static.h>
+#include <game/world_controller.h>
+#include <ni/NiPoint3.h>
 
 Cell* DataHandler::GetExteriorCell(int iX, int iY) {
     int iColumn = iX - m_iCentralGridX + 1;
@@ -189,5 +195,93 @@ void DataHandler::UnloadLoadedExteriorCells() {
                 if (pData->m_iLoadingState == 1) pData->Unload();
             }
         }
+    }
+}
+
+void DataHandler::UnloadExteriorEdge(int iDirection) {
+    int iRow = 0;
+    int iColumn = 0;
+    int iRowStep = 0;
+    int iColumnStep = 0;
+    switch (iDirection) {
+    case 1:
+        iRowStep = 1;
+        break;
+    case 2:
+        iColumn = 2;
+        iRowStep = 1;
+        break;
+    case 4:
+        iColumnStep = 1;
+        break;
+    case 8:
+        iRow = 2;
+        iColumnStep = 1;
+        break;
+    }
+    int iRowStart = iRow * 3;
+    int iRowIncrement = iRowStep * 3;
+    for (int i = 3; i != 0; i--) {
+        ExteriorCellData* pData = m_apExteriorCellData[iRowStart + iColumn];
+        if (pData->m_iLoadingState) pData->Unload();
+        iRowStart += iRowIncrement;
+        iColumn += iColumnStep;
+    }
+}
+
+void DataHandler::UpdateCurrentCell() {
+    if (m_pCurrentInteriorCell) {
+        m_pCurrentCell = m_pCurrentInteriorCell;
+        return;
+    }
+    if (!g_pWorldController->GetMobilePlayer()) {
+        m_pCurrentCell = 0;
+        return;
+    }
+    NiPoint3 kPosition = *g_pWorldController->GetMobilePlayer()->GetReferencePosition();
+    int iY = FloatToInt(kPosition.y);
+    int iX = FloatToInt(kPosition.x);
+    m_pCurrentCell = m_pNonDynamicData->GetCellByGrid(iX >> 13, iY >> 13);
+    if (!m_pNonDynamicData->m_bIsSavingOrLoading) m_pLastExteriorCell = m_pCurrentCell;
+}
+
+// NOT MATCHING YET (0x0048ef40): the original runs `xor eax,eax` between the
+// load of the first marker global and its compare (171 bytes against our 168),
+// as if a zero local were live across the test. Tried: a cached first global,
+// an unused zero int, an unused Reference* local, a bool set in an if/else.
+void DataHandler::FindMarkerNearPlayer(Static* pMarker) {
+    bool bMarker = false;
+    if (pMarker == g_pTempleMarker) bMarker = true;
+    else if (pMarker == g_pDivineMarker) bMarker = true;
+    if (bMarker) {
+        NiPoint3 kPosition = *g_pWorldController->GetMobilePlayer()->GetReferencePosition();
+        if (m_pCurrentInteriorCell && m_iLastExteriorCellPositionX != 0x7FFFFFFF && m_iLastExteriorCellPositionY != 0x7FFFFFFF) {
+            kPosition.x = (float)(m_iLastExteriorCellPositionX << 13);
+            kPosition.y = (float)(m_iLastExteriorCellPositionY << 13);
+        }
+        g_pDataHandler->m_pNonDynamicData->FindNearestMarker(pMarker, &kPosition.x, 0, -1);
+    }
+}
+
+void DataHandler::SetCentralPosition(const float* pfPosition, bool bFlag) {
+    if (m_pNonDynamicData && !m_pCurrentInteriorCell) {
+        m_iCentralGridX = FloatToInt(pfPosition[0]) >> 13;
+        m_iCentralGridY = FloatToInt(pfPosition[1]) >> 13;
+        m_pWaterController->SetCentralGrid(m_iCentralGridX, m_iCentralGridY);
+        LoadExteriorCells(bFlag);
+    }
+}
+
+void DataHandler::ResumeBackgroundThread() {
+    m_pCriticalSection->Enter("TES::Resume_Thread");
+    if (!m_bBackgroundThreadRunning) {
+        SetThreadPriority((HANDLE)m_hBackgroundThread, g_iBackgroundThreadPriority);
+        DebugTrace("Resuming Background Thread %d\n", m_hBackgroundThread);
+        m_bUnknownB518 = false;
+        m_bBackgroundThreadRunning = true;
+        m_pCriticalSection->Leave();
+        ResumeThread((HANDLE)m_hBackgroundThread);
+    } else {
+        m_pCriticalSection->Leave();
     }
 }

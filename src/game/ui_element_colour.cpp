@@ -73,3 +73,21 @@ void Element::UpdateAbsolutePosition() {
         for (Element** pp = m_vChildren.begin(); pp != m_vChildren.end(); ) (*pp++)->UpdateAbsolutePosition();
     }
 }
+
+// NOT MATCHING YET (0x00586c00): recomputes the clip rectangle down the tree for
+// visible elements whose position, size or visibility changed (or whose
+// parent's did). The original loads each flag with `mov al,[..]; test al,al`
+// and keeps the parent test in an int (116 bytes against our 114). Tried: byte
+// and int locals, if/else sets, a parent local.
+void Element::UpdateClipRectTree() {
+    if (m_bVisible) {
+        char cChanged = 0;
+        if (m_bFlagSizeChanged || m_bFlagVisibilityChanged || m_bFlagPosChanged) cChanged = 1;
+        int iParent = 0;
+        if (m_pParent && (m_pParent->m_bFlagVisibilityChanged || m_pParent->m_bFlagSizeChanged || m_pParent->m_bFlagPosChanged)) iParent = 1;
+        if (cChanged | iParent) UpdateClipRect();
+        for (Element** ppChild = m_vChildren.begin(); ppChild != m_vChildren.end(); ppChild++) {
+            (*ppChild)->UpdateClipRectTree();
+        }
+    }
+}
