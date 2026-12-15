@@ -5012,6 +5012,32 @@
       ]
     },
     {
+      "source": "src/game/menu_barter_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a7680",
+          "name": "?UI_GetBarterStolenObject@@YAPAXXZ"
+        },
+        {
+          "address": "0x005a76d0",
+          "name": "?UI_GetBarterNpcStolenFrom@@YAPAXXZ"
+        },
+        {
+          "address": "0x005a7720",
+          "name": "?UI_ClearBarterStolenObject@@YAXXZ"
+        },
+        {
+          "address": "0x005a7750",
+          "name": "?UI_ClearBarterNpcStolenFrom@@YAXXZ"
+        },
+        {
+          "address": "0x005ba5b0",
+          "name": "?UI_ClickForwardEvent@@YA_NPAVElement@@HHHH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_manager.cpp",
       "module": "game",
       "functions": [

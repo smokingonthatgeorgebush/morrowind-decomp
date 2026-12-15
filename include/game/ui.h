@@ -449,6 +449,12 @@ int UI_CountNotifyMenus();                     // 0x005f9660
 void UI_SetMultiSneakIcon(const char* pcText); // 0x005f53b0
 void UI_SetMultiMenuIconFlag(UI_ID idIcon, int iFlag);   // 0x005f67d0
 bool UI_AskConfirm5F0C00();                    // 0x005f0c00
+// The barter menu's stolen-goods properties (working names).
+void* UI_GetBarterStolenObject();              // 0x005a7680
+void* UI_GetBarterNpcStolenFrom();             // 0x005a76d0
+void UI_ClearBarterStolenObject();             // 0x005a7720
+void UI_ClearBarterNpcStolenFrom();            // 0x005a7750
+bool UI_ClickForwardEvent(Element* pElement, int iB, int iC, int iD, int iE);   // 0x005ba5b0
 void UI_OpenVideoMenu();                       // 0x00637f60
 // The video menu's other handlers (working names, in address order).
 void UI_CloseVideoMenu();                      // 0x00637ff0
