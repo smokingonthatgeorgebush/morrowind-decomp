@@ -27,13 +27,13 @@ void UI_OpenPrefsMenu() {
 
 void UI_ClosePrefsMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuPrefs);
-    if (g_pGame) g_pGame->FUN_004293a0();
+    if (g_pGame) g_pGame->SaveOptions();
     if (pMenu) delete pMenu;
 }
 
 bool UI_PrefsToVideo() {
     Element* pMenu = UI_FindMenu(g_idMenuPrefs);
-    if (g_pGame) g_pGame->FUN_004293a0();
+    if (g_pGame) g_pGame->SaveOptions();
     if (pMenu) delete pMenu;
     UI_OpenVideoMenu();
     return true;
@@ -41,7 +41,7 @@ bool UI_PrefsToVideo() {
 
 bool UI_PrefsToAudio() {
     Element* pMenu = UI_FindMenu(g_idMenuPrefs);
-    if (g_pGame) g_pGame->FUN_004293a0();
+    if (g_pGame) g_pGame->SaveOptions();
     if (pMenu) delete pMenu;
     UI_OpenAudioMenu();
     return true;
@@ -49,7 +49,7 @@ bool UI_PrefsToAudio() {
 
 bool UI_PrefsToControls() {
     Element* pMenu = UI_FindMenu(g_idMenuPrefs);
-    if (g_pGame) g_pGame->FUN_004293a0();
+    if (g_pGame) g_pGame->SaveOptions();
     if (pMenu) delete pMenu;
     UI_OpenControlsMenu();
     return true;
@@ -57,7 +57,7 @@ bool UI_PrefsToControls() {
 
 bool UI_PrefsToGame() {
     Element* pMenu = UI_FindMenu(g_idMenuPrefs);
-    if (g_pGame) g_pGame->FUN_004293a0();
+    if (g_pGame) g_pGame->SaveOptions();
     if (pMenu) delete pMenu;
     UI_OpenGameMenu(0);
     return true;
