@@ -76,6 +76,10 @@ public:
     unsigned char GetUnknown018();               // 0x00403c70
     void ReleaseSoundBuffer(SoundBuffer* pBuffer);
     float GetMusicVolume();
+    // The raw setting, or the setting scaled by the master volume. Working names.
+    int GetEffectsVolume(unsigned char ucRaw);             // 0x0050e410
+    int GetVoiceVolume(unsigned char ucRaw);               // 0x0050e450
+    int GetFootstepsVolume(unsigned char ucRaw);           // 0x0050e490
     SoundBuffer* DuplicateSoundBuffer(SoundBuffer* pSource);
     float GetSoundBufferAmplitude(SoundBuffer* pBuffer);
     void PlaySoundBuffer(SoundBuffer* pBuffer, DWORD dwFlags);

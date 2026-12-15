@@ -5208,6 +5208,46 @@
       ]
     },
     {
+      "source": "src/game/audio_volume_getters.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0050e410",
+          "name": "?GetEffectsVolume@AudioController@@QAEHE@Z"
+        },
+        {
+          "address": "0x0050e450",
+          "name": "?GetVoiceVolume@AudioController@@QAEHE@Z"
+        },
+        {
+          "address": "0x0050e490",
+          "name": "?GetFootstepsVolume@AudioController@@QAEHE@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_usable_checks.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00596810",
+          "name": "?IsInventoryMenuUsable@MenuController@@QAEHXZ"
+        },
+        {
+          "address": "0x00596840",
+          "name": "?IsStatsMenuUsable@MenuController@@QAEHXZ"
+        },
+        {
+          "address": "0x00596870",
+          "name": "?IsMagicMenuUsable@MenuController@@QAEHXZ"
+        },
+        {
+          "address": "0x005968a0",
+          "name": "?IsMapMenuUsable@MenuController@@QAEHXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_manager.cpp",
       "module": "game",
       "functions": [
