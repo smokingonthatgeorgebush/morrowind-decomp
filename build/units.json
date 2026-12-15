@@ -5132,6 +5132,32 @@
       ]
     },
     {
+      "source": "src/game/menu_misc_handlers2.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a9300",
+          "name": "?UI_WrappedPickerEvent@@YA_NHHHHH@Z"
+        },
+        {
+          "address": "0x005aedb0",
+          "name": "?UI_CloseChooseClassMenu@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x005b9ef0",
+          "name": "?UI_CloseCreateClassMenu@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x005ba660",
+          "name": "?UI_ClassPickerEvent@@YA_NPAVElement@@HHHH@Z"
+        },
+        {
+          "address": "0x005be610",
+          "name": "?UI_TraceDialogMenuClose@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_manager.cpp",
       "module": "game",
       "functions": [

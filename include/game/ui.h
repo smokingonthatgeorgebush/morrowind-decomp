@@ -483,6 +483,12 @@ bool UI_CloseClassMessageMenu();               // 0x005b15c0
 bool UI_RefreshConsoleMenu();                  // 0x005b2390
 void UI_RefreshConsoleForReference(void* pReference);   // 0x005b2eb0
 bool UI_ArrangeOnClickEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // 0x005b7b30
+// Class menus' close and picker handlers (working names).
+bool UI_WrappedPickerEvent(int iA, int iB, int iC, int iD, int iE);   // 0x005a9300
+bool UI_CloseChooseClassMenu(Element* pSource);   // 0x005aedb0
+bool UI_CloseCreateClassMenu(Element* pSource);   // 0x005b9ef0
+bool UI_ClassPickerEvent(Element* pSource, int iB, int iC, int iD, int iE);   // 0x005ba660
+void UI_TraceDialogMenuClose(Element* pMenu);     // 0x005be610
 void UI_OpenVideoMenu();                       // 0x00637f60
 // The video menu's other handlers (working names, in address order).
 void UI_CloseVideoMenu();                      // 0x00637ff0
