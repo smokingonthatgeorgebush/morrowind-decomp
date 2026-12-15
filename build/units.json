@@ -5382,6 +5382,32 @@
       ]
     },
     {
+      "source": "src/game/menu_trace_closers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e13a0",
+          "name": "?UI_CloseMagicMenu@@YAXXZ"
+        },
+        {
+          "address": "0x006074f0",
+          "name": "?UI_CloseQuickMenu@@YAXXZ"
+        },
+        {
+          "address": "0x00626280",
+          "name": "?UI_CloseStatMenu@@YAXXZ"
+        },
+        {
+          "address": "0x0062cda0",
+          "name": "?UI_CloseStatReview@@YAXXZ"
+        },
+        {
+          "address": "0x0062ebf0",
+          "name": "?UI_CloseStatReviewThenNext@@YA_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_close_variants.cpp",
       "module": "game",
       "functions": [
