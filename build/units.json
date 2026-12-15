@@ -5336,6 +5336,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0059e0c0",
+          "name": "?UI_AlchemyObjectEvent@@YA_NHHHHPAVElement@@@Z"
+        },
+        {
           "address": "0x005c65e0",
           "name": "?UI_EnchantmentItemEvent@@YA_NHHHHPAVElement@@@Z"
         },
@@ -5344,8 +5348,36 @@
           "name": "?UI_InventorySelectEvent@@YA_NHHHHPAVElement@@@Z"
         },
         {
+          "address": "0x0060ee00",
+          "name": "?UI_RepairObjectEvent@@YA_NHHHHPAVElement@@@Z"
+        },
+        {
           "address": "0x006361b0",
           "name": "?UI_HyperTextActorEvent@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_skills_setup.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0061dc00",
+          "name": "?UI_SetSkillsMenuContents@@YAXHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_options_focus.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c7f20",
+          "name": "?UI_TextInputFocusClick@@YA_NPAVElement@@HHHH@Z"
+        },
+        {
+          "address": "0x005fd120",
+          "name": "?UI_OptionsSaveNameFocus@@YA_NHHHHPAVElement@@@Z"
         }
       ]
     },
