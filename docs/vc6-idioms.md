@@ -745,3 +745,44 @@ wrong cleanup (`add esp,4` instead of `pop ecx`).
 `edi = 0; if (a) edi = 1; if (b) edi++; if (c) edi++` is three independent
 tests, not a nest: the original's `je` targets jump to the next test, not to
 the end.
+
+## Three stores of one value go through an inline `Set(x, y, z)`
+
+A function that writes `-x, -y, -z` (or `x*k, y*k, z*k`) to an out pointer
+and returns it loads z, y, x onto the FPU stack and stores x, y, z. Direct
+member stores load in store order, and returning a struct builds a temporary.
+Give the vector an inline `void Set(float fX, float fY, float fZ)` and call
+`pResult->Set(-x, -y, -z)`: the arguments are evaluated last to first.
+
+## A branch between two values can be one ternary
+
+`if (ucRaw == 1) return a; return a * m / 250;` and the same through locals
+all compile with the master volume loaded before the setting. The single
+expression `return ucRaw == 1 ? a : a * m / 250;` loads the setting first and
+matches. When only the register order of two loads differs, try the ternary.
+
+## A byte test read from a dword
+
+`return ((~flags) >> 3) & 1;` is done on eax, and `unsigned char` locals load
+the byte (`mov al,[ecx+0x34]`). The original loads the dword and then does
+not/shift/and on `al`: read the dword into an `unsigned int` local, then
+`bool b = (unsigned char)(~uiFlags) >> 3 & 1; return b;`.
+
+## A division by a constant that is not 1000
+
+`imul` by a magic number followed by `sar edx,N` is `/ (2^(32+N) / magic)`;
+the value is not always 1000. `0x10624dd3` with `sar edx,4` is `/ 250`, with
+`sar edx,6` it is `/ 1000`. Divide by the number you compute, not the one you
+expect.
+
+## A `je` to the end of the function is not always a return
+
+If a function's last `jne`/`je` target lies past its own final `ret` (a shared
+`xor eax,eax; ret` that belongs to the next function), no compiled
+`switch`/`if` reproduces it: the compiler gives each function its own tail.
+Mark it `// NOT MATCHING YET` instead of trying more forms.
+
+## A function that returns a full int
+
+`mov eax,1` / `xor eax,eax` before the `ret` (not `mov al,1`) means the return
+type is `int`, not `bool`, even when the function only returns 0 or 1.
