@@ -7,7 +7,6 @@
 extern UI_ID g_idMenuCtrls;                 // 0x007d33e8
 
 void FUN_005bb9f0(Element* pMenu);
-void FUN_005ff260(int iUnknown);
 
 void UI_OpenControlsMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuCtrls);
@@ -20,7 +19,7 @@ void UI_OpenControlsMenu() {
     }
     pMenu->TimingUpdate();
     pMenu->PerformLayout(1);
-    FUN_005ff260(2);
+    UI_SetOptionsPage(2);
     pMenu->TimingUpdate();
     pMenu->PerformLayout(1);
 }
@@ -89,12 +88,11 @@ bool UI_CtrlsHorzSensitivitySlider(Element* pOwner, int iEvent, int iData0, int 
 extern UI_ID g_idMenuMessage;               // 0x007d492c
 extern UI_ID g_idMenuMessage_on_result;     // 0x007d4964
 
-void FUN_005f1aa0(const char* pcText, const char* pcYes, const char* pcNo, int iUnknown);
 bool UI_CtrlsConfirmEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // 0x005bc620
 
 // Opens a yes/no message box; the answer goes to UI_CtrlsConfirmEvent.
 bool UI_CtrlsAskConfirm() {
-    FUN_005f1aa0((const char*)g_pWorldController->GetGameSettingValue(0x23F),
+    UI_ShowQuestionBox((const char*)g_pWorldController->GetGameSettingValue(0x23F),
                  (const char*)g_pWorldController->GetGameSettingValue(0x44),
                  (const char*)g_pWorldController->GetGameSettingValue(0x45), 0);
     Element* pMessage = UI_FindMenu(g_idMenuMessage);

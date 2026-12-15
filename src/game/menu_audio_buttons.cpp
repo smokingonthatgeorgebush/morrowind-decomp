@@ -16,7 +16,6 @@ extern UI_ID g_idPartScrollBar_current;     // 0x007d8078
 
 void FUN_005a1e10();
 void FUN_005a10d0(Element* pMenu);
-void FUN_005ff260(int iUnknown);
 
 void UI_CloseAudioMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuAudio);
@@ -140,7 +139,7 @@ void UI_OpenAudioMenu() {
         pMenu = UI_CreateMenu(g_idMenuAudio);
         FUN_005a10d0(pMenu);
     }
-    FUN_005ff260(3);
+    UI_SetOptionsPage(3);
     pMenu->TimingUpdate();
     pMenu->PerformLayout(1);
     pMenu->SetProperty((Property)0xFFFF80AE, (int)&FUN_00727b50, 0x20);

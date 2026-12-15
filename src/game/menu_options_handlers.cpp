@@ -13,7 +13,6 @@ extern int g_i7D5000;                       // 0x007d5000: the options page last
 
 void FUN_005fcb30(Element* pMenu);
 void FUN_005dcfe0();
-void FUN_005f1aa0(const char* pcText, const char* pcYes, const char* pcNo, int iUnknown);
 bool UI_OptionsQuitConfirmEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // 0x005fdfa0
 
 void UI_CloseOptionsMenu() {
@@ -61,7 +60,7 @@ bool UI_OptionsToLastPage() {
 
 bool UI_OptionsAskQuit() {
     g_pWorldController->m_pMenuController->FUN_005984c0();
-    FUN_005f1aa0((const char*)g_pWorldController->GetGameSettingValue(0x264),
+    UI_ShowQuestionBox((const char*)g_pWorldController->GetGameSettingValue(0x264),
                  (const char*)g_pWorldController->GetGameSettingValue(0x44),
                  (const char*)g_pWorldController->GetGameSettingValue(0x45), 0);
     Element* pMessage = UI_FindMenu(g_idMenuMessage);

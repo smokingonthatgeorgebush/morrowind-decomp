@@ -7,7 +7,6 @@
 extern UI_ID g_idMenuVideo;                 // 0x007d7718
 
 void FUN_006372a0(Element* pMenu);
-void FUN_005ff260(int iUnknown);
 
 void UI_OpenVideoMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuVideo);
@@ -19,7 +18,7 @@ void UI_OpenVideoMenu() {
         pMenu->SetProperty((Property)0xFFFF80AE, (int)&FUN_00727b50, 0x20);
     }
     pMenu->TimingUpdate();
-    FUN_005ff260(1);
+    UI_SetOptionsPage(1);
     UI_ScrollPane_UpdateScrollBars(pMenu);
     pMenu->PerformLayout(1);
 }
@@ -79,13 +78,12 @@ extern UI_ID g_idMenuMessage;                   // 0x007d492c
 extern UI_ID g_idMenuMessage_on_result;         // 0x007d4964
 extern UI_ID g_idMenuVideo_savelistselection;   // 0x007d76b6
 
-void FUN_005f1aa0(const char* pcText, const char* pcYes, const char* pcNo, int iUnknown);
 bool UI_VideoConfirmEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // 0x006383e0
 
 // Asks whether to change the video mode; the answer goes to UI_VideoConfirmEvent.
 bool UI_VideoAskConfirm(Element* pOwner, int iEvent, int iData0, int iData1, int iSelection) {
     Element* pMenu = UI_FindMenu(g_idMenuVideo);
-    FUN_005f1aa0((const char*)g_pWorldController->GetGameSettingValue(0x240),
+    UI_ShowQuestionBox((const char*)g_pWorldController->GetGameSettingValue(0x240),
                  (const char*)g_pWorldController->GetGameSettingValue(0x44),
                  (const char*)g_pWorldController->GetGameSettingValue(0x45), 0);
     Element* pMessage = UI_FindMenu(g_idMenuMessage);
