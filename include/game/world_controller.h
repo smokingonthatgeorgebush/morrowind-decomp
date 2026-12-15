@@ -143,6 +143,7 @@ public:
     void PlayEventMusic(const char* pcPath, bool bCrossfade);   // 0x00410fa0
     float GetSimulationTimestamp();                // 0x00411000: hours since the start of year 0
     void UpdateTiming();                           // 0x00453610
+    WorldController* InitTiming();                 // 0x004535d0: working name; clears and sets the frame timing fields
     void UpdateDeltaTime();                        // 0x00453630 (MWSE: updateDeltaTime)
 
     int m_iFramesSinceLastFPSMeasure;        // +0x000

@@ -17,6 +17,7 @@ class WeatherController;
 
 // What the controller keeps per moon (working name; only the phase is known).
 struct Moon {
+    void FUN_00444e20(int iArg);           // 0x00444e20
     char m_pad00[0x4C];
     int m_iPhase;                          // +0x4C: 0-7
 };
@@ -41,6 +42,15 @@ public:
     bool m_bSoundPlaying;                  // +0x20C
     char m_pad20D[0x314 - 0x20D];
     Sound* m_pSound;                       // +0x314
+};
+
+// The weathers that also play thunder. Working name.
+class WeatherWithThunder : public WeatherWithSound {
+public:
+    void StopAmbientSound();               // 0x0044a7f0
+    char m_pad318[0x434 - 0x318];
+    Sound* m_pThunderSound;                // +0x434
+    bool m_bThunderPlaying;                // +0x438
 };
 
 // A colour passed by value: the original copies it a member at a time.
@@ -74,6 +84,8 @@ public:
     float GetPrecipitationAmount();        // 0x00442460
     // 0 to 4 for the phase step of a moon (0 and 1 both read Secunda's), -1 otherwise. Working name.
     int GetMoonPhaseStep(int iMoon);       // 0x00442500
+    int GetNextWeatherIndex();             // 0x004424f0: -1 without a next weather
+    void UpdateMoons(int iArg);            // 0x00440920: working name
     // Working names.
     float GetUnderwaterFogDensity(float fGameHour);        // 0x00444250
     NiColor ApplyUnderwaterColor(WeatherColor kColor);     // 0x004532a0
