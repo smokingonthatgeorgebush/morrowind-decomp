@@ -22,6 +22,8 @@ public:
     void RenderNextFrame(int iRenderType);   // 0x0041be90
     void ClearTarget();                      // 0x0041cd00
     // Writes the options (volumes, difficulty, sensitivity, screen size...) to the registry. Working name.
+    // Copies the audio options to the controller (null: nothing). Working name.
+    void ApplyAudioOptions(class AudioController* pAudio);   // 0x0042a220
     void SaveOptions();                      // 0x004293a0
 
     Game();                                  // 0x004f51e0
@@ -74,7 +76,14 @@ public:
     unsigned int m_uiMipmapSkipLevel;        // +0x34
     unsigned int m_uiPresentationInterval;   // +0x38
     float m_fGamma;                          // +0x3C
-    char m_pad040[0xE4 - 0x40];              // MWSE Game; not declared yet
+    char m_pad040[0x50 - 0x40];
+    unsigned char m_ucVolumeMaster;          // +0x50: the audio options, copied to the AudioController
+    unsigned char m_ucVolumeVoice;           // +0x51
+    unsigned char m_ucVolumeEffects;         // +0x52
+    unsigned char m_ucVolumeFootsteps;       // +0x53
+    float m_fMusicVolume;                    // +0x54
+    unsigned char m_ucUnknown58;             // +0x58: passed to AudioController::SetUnknown18
+    char m_pad059[0xE4 - 0x59];              // MWSE Game; not declared yet
     void* m_pPlayerTargetPick;               // +0xE4: NiPick
     Reference* m_pPlayerTarget;              // +0xE8
     Reference* m_pTooltipTarget;             // +0xEC

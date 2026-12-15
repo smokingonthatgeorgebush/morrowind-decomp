@@ -23,3 +23,12 @@ void InputController::SetBinding(int iAction, int iDevice, int iCode) {
         m_akBindings[iAction].m_kSecond.m_iCode = iCode;
     }
 }
+
+int InputController::GetUnknown1AF4(int iIndex) {
+    switch (iIndex) {
+    case 1: return m_aiUnknown1AF4[0];
+    case 2: return m_aiUnknown1AF4[1];
+    case 3: return m_aiUnknown1AF4[2];
+    }
+    return 0;
+}
