@@ -115215,6 +115215,38 @@
       ]
     },
     {
+      "source": "src/game/map_members.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0042b650",
+          "name": "?GetAt@?$NiTMapBase@PBDPAVBaseObject@@@@QAE_NPBDAAPAVBaseObject@@@Z"
+        },
+        {
+          "address": "0x004f1bb0",
+          "name": "?RemoveAt@?$NiTMapBase@PBDPAVBaseObject@@@@QAE_NPBD@Z"
+        },
+        {
+          "address": "0x0052e200",
+          "name": "?RemoveAt@?$NiTMapBase@PAXN@@QAE_NPAX@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/object_id_map_dtor.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0047c420",
+          "name": "??1?$NiTMapBase@PBDPAVBaseObject@@@@UAE@XZ"
+        },
+        {
+          "address": "0x004f1d00",
+          "name": "??1ObjectIdMap@@UAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/map_set_value.cpp",
       "module": "game",
       "functions": [
