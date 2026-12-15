@@ -71,7 +71,8 @@ void DataHandler::SetTotalRecords(unsigned int uiTotal, bool bFlag) {
 // exterior cell buffer (shifting the later ones down). The original walks the
 // second loop with a separate pointer induction variable (`lea edi,[i*4+4]`,
 // `add edi,4`) and keeps the cell in ebp; ours indexes [edx+eax*4+4] and is 12
-// bytes shorter. Tried: while/for/do forms, a separate j index, a walking
+// bytes shorter. Tried: while/for/do forms, a goto-to-found structure (the
+// idiom that fixed AddInteriorCellToBuffer), a separate j index, a walking
 // Cell** pointer in the first loop.
 void DataHandler::MoveExteriorCellToBufferEnd(Cell* pCell) {
     if (pCell) {
