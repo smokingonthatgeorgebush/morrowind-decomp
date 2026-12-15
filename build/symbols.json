@@ -2524,6 +2524,10 @@
     "?SetCentralGrid@WaterController@@QAEXHH@Z": "0x0051ba20",
     "?LoadExteriorCells@DataHandler@@QAEX_N@Z": "0x00484f60",
     "?g_iBackgroundThreadPriority@@3HA": "0x007c9b30",
-    "?SaveOptions@Game@@QAEXXZ": "0x004293a0"
+    "?SaveOptions@Game@@QAEXXZ": "0x004293a0",
+    "?g_bUnknown7D3E14@@3_NA": "0x007d3e14",
+    "?g_bUnknown7D3E15@@3_NA": "0x007d3e15",
+    "?g_iUnknown7D3E18@@3HA": "0x007d3e18",
+    "?FUN_005d7cd0@@YAXHHHHH@Z": "0x005d7cd0"
   }
 }
