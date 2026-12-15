@@ -122,6 +122,8 @@ public:
     Element* AllocateChild();                      // 0x0057b390: working name; allocates a child
     void AttachChild(Element* pChild, int iUnknown);   // adds a child
     short RemoveChild(Element* pChild);             // 0x0057b4a0 (working name): 0x8002/0x8003 on failure
+    void MoveTowardsFront(int iUnused);             // 0x00583420: working name; swaps with the previous sibling
+    void CallHandler5D(UI_ID idEvent, int iA, int iB);   // 0x00582980: working name; calls the pointer in property 0xFFFF805D
     void ReaddToParent();                          // 0x00583400: working name; takes itself out of its parent and adds itself back
     void MoveToParent(Element* pParent, int iUnknown);   // 0x00583300: working name; moves to the top of the parent
 
