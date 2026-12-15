@@ -27,13 +27,11 @@ bool UI_CancelQuantityMenu() {
     return true;
 }
 
-// NOT MATCHING YET (0x00603ac0): only the register of the result-slot pointer
-// differs (`lea edx,[esp+0x10]` where the original has `lea ecx`). Tried the
-// PropertyKey and int overloads, a value local and a single-return shape.
 int UI_GetQuantityAmount() {
     Element* pMenu = UI_FindMenu(g_idMenuQuantity);
     if (!pMenu) return 0;
-    return pMenu->GetProperty(*(int*)&g_idMenuQuantity_iamount, 1, 0, 0).m_iInteger;
+    PropertyKey kKey = *(PropertyKey*)&g_idMenuQuantity_iamount;
+    return pMenu->GetProperty(kKey, 1, 0, 0).m_iInteger;
 }
 
 void UI_CloseQuestionAnswerMenu() {

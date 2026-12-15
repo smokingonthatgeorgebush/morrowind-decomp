@@ -714,3 +714,13 @@ The prompt is `UI_ShowQuestionBox(GetGameSettingValue(text), ...(0x44 yes),
 to first, so the 4th argument is pushed first), followed by a separate
 `Element* pMessage = UI_FindMenu(g_idMenuMessage); pMessage->SetProperty(
 g_idMenuMessage_on_result, (int)&Handler, 0x20);` statement.
+
+## A dword key and a result in the wrong register
+
+When the original loads a property id as a whole dword (`mov ecx,[g_id]`
+pushed straight) and the matcher differs only in which register holds the
+result pointer (`lea ecx` vs `lea edx`, or `mov eax,[eax]` vs `mov ecx,[eax]`),
+copy the key to a local first: `PropertyKey kKey = *(PropertyKey*)&g_id;`
+and, for a value that is passed on, read it into an `int` local. Whether the
+null check is `if (!p) return 0;` first or `if (p) { return ...; } return 0;`
+decides the branch polarity; read the original's `je`/`jne` to pick.
