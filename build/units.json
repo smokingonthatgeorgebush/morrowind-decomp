@@ -5212,6 +5212,32 @@
         {
           "address": "0x00659e10",
           "name": "?FlipWinding@TriangleList@@QAEXXZ"
+        },
+        {
+          "address": "0x004ce680",
+          "name": "?UnpackByteVector@@YAXPAUVector3@@USignedByte3@@@Z"
+        },
+        {
+          "address": "0x0047b2d0",
+          "name": "?IsIntegerString@@YAHPBD@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_schedule.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00441990",
+          "name": "?UpdateWeatherSchedule@WeatherController@@QAE_NM@Z"
+        },
+        {
+          "address": "0x00442460",
+          "name": "?GetPrecipitationAmount@WeatherController@@QAEMXZ"
+        },
+        {
+          "address": "0x00442500",
+          "name": "?GetMoonPhaseStep@WeatherController@@QAEHH@Z"
         }
       ]
     },

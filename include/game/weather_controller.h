@@ -15,6 +15,12 @@ class Region;
 class Sound;
 class WeatherController;
 
+// What the controller keeps per moon (working name; only the phase is known).
+struct Moon {
+    char m_pad00[0x4C];
+    int m_iPhase;                          // +0x4C: 0-7
+};
+
 class Weather {
 public:
     void* m_pVTable;                       // +0x00
@@ -22,6 +28,8 @@ public:
     float m_fTransitionDelta;              // +0x08
     float m_fGlareView;                    // +0x0C
     WeatherController* m_pController;      // +0x10
+    char m_pad14[0xE0 - 0x14];
+    float m_fPrecipitationAmount;          // +0xE0: working name; used for rain, thunder and snow
 };
 
 // A weather with a looping sound. Working names.
@@ -29,7 +37,7 @@ class WeatherWithSound : public Weather {
 public:
     void StopAmbientSound();               // 0x00451350
 
-    char m_pad14[0x20C - 0x14];
+    char m_pad0E4[0x20C - 0xE4];
     bool m_bSoundPlaying;                  // +0x20C
     char m_pad20D[0x314 - 0x20D];
     Sound* m_pSound;                       // +0x314
@@ -60,6 +68,12 @@ public:
     void SetFogColour(NiPointer<NiFogProperty> spFog);           // 0x0043eb80
     void EnableSky();                      // 0x00440820
     void DisableSky();                     // 0x00440870
+    // Starts the next scheduled change once the hour has passed; false while it is not due. Working name.
+    bool UpdateWeatherSchedule(float fHour);   // 0x00441990
+    // The precipitation amount, blended between the current and next weather. Working name.
+    float GetPrecipitationAmount();        // 0x00442460
+    // 0 to 4 for the phase step of a moon (0 and 1 both read Secunda's), -1 otherwise. Working name.
+    int GetMoonPhaseStep(int iMoon);       // 0x00442500
     // Working names.
     float GetUnderwaterFogDensity(float fGameHour);        // 0x00444250
     NiColor ApplyUnderwaterColor(WeatherColor kColor);     // 0x004532a0
@@ -73,8 +87,8 @@ public:
     Weather* m_apWeathers[10];             // +0x014
     Weather* m_pCurrentWeather;            // +0x03C
     Weather* m_pNextWeather;               // +0x040
-    void* m_pMoonSecunda;                  // +0x044
-    void* m_pMoonMasser;                   // +0x048
+    Moon* m_pMoonSecunda;                  // +0x044
+    Moon* m_pMoonMasser;                   // +0x048
     NiPointer<NiNode> m_spSkyRoot;         // +0x04C
     NiPointer<NiNode> m_spSkyNight;        // +0x050
     NiPointer<NiNode> m_spSkyAtmosphere;   // +0x054

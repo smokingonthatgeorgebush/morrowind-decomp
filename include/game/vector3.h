@@ -34,4 +34,19 @@ struct TriangleList {
     void FlipWinding();             // 0x00659e10: swaps the first two indices of each triangle
 };
 
+// Packed vectors (working names).
+struct SignedByte3 {
+    signed char x;
+    signed char y;
+    signed char z;
+};
+struct Short3 {
+    short x;
+    short y;
+    short z;
+};
+
+// Unpacks components scaled by 1/127 (working name).
+void UnpackByteVector(Vector3* pResult, SignedByte3 kPacked);    // 0x004ce680
+
 #endif // GAME_VECTOR3_H

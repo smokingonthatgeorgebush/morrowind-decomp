@@ -1,4 +1,5 @@
 #include <game/vector3.h>
+#include <string.h>
 #include <math.h>
 
 Vector3* Vector3::Negate(Vector3* pResult) const {
@@ -54,3 +55,40 @@ void TriangleList::FlipWinding() {
         m_pusIndices[i] = iSecond;
     }
 }
+
+void UnpackByteVector(Vector3* pResult, SignedByte3 kPacked) {
+    pResult->x = kPacked.x * 0.007874016f;
+    pResult->y = kPacked.y * 0.007874016f;
+    pResult->z = kPacked.z * 0.007874016f;
+}
+
+// NOT MATCHING YET (0x00532170): unpacks three shorts scaled by 1/16384. The
+// original sends z through a stack temporary (a 4-byte spill that is moved
+// into the result with an integer mov) while x and y are stored straight from
+// the FPU stack. Copying through a Vector3 local gets within 5 bytes (the
+// order of the last two fstp); locals per component, Set() and a returned
+// struct are further off.
+
+// True for an optional minus sign followed by digits only.
+int IsIntegerString(const char* pcString) {
+    int iLength = strlen(pcString);
+    if (iLength != 0) {
+        char cFirst = pcString[0];
+        if ((cFirst >= '0' && cFirst <= '9') || cFirst == '-') {
+            if (iLength != 1 || cFirst != '-') {
+                for (int i = 1; i < iLength; i++) {
+                    char c = pcString[i];
+                    if (c < '0' || c > '9') return 0;
+                }
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+// NOT MATCHING YET (0x005547e0): true when two floats differ by less than
+// 0.001. The original keeps the two orderings (a > b, else) as separate
+// blocks, each with its own fld/fsub/fcomp and `mov eax,1; ret`; VC6 shares
+// the fcomp and the return when it compiles an if/else, a pair of ifs, locals
+// or an epsilon variable (all 55 bytes against 72).
