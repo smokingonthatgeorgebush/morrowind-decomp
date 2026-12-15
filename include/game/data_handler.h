@@ -103,6 +103,7 @@ public:
     void DrawCellMapMarker(Cell* pCell, int iUnknown);         // 0x004c8540
     void DeleteAllCellMapImages();                                       // calls Cell::DeleteMapImage(0) on every cell
     Cell* GetCellByGrid(int iX, int iY);                       // 0x004baa10
+    void FUN_004baaf0(Cell* pCell);                            // 0x004baaf0
     TES3File* GetGameFile(const char* pcName);                 // 0x004baf80
     const char* GetBaseAnimationFile(int iSex, int iFirstPerson);   // 0x004c2720
 
@@ -221,6 +222,16 @@ public:
     void SetDynamicLightingForReference(Reference* pReference);   // 0x00485b00
     void IncrementLoadedRecords(int iCount); // 0x0048ed70
     float GetTotalLoadedRecordsFraction();   // 0x0048ed90: -1 when not loading
+    // Sets how many records are to be loaded (0 ends the loading) and restarts the progress. Working name.
+    void SetTotalRecords(unsigned int uiTotal, bool bFlag);   // 0x0048ed20
+    // The exterior cell at a grid position: from the loaded 3x3 around the player when it is there, else looked up. Working name.
+    Cell* GetExteriorCell(int iX, int iY);   // 0x00485820
+    // True when the exterior cell buffer holds a cell at the grid position. Working name.
+    bool IsExteriorCellBuffered(int iX, int iY);   // 0x00489e40
+    // Drops the interior cells from the buffer, keeping the current one when asked. Working name.
+    void ClearInteriorCellBuffer(bool bKeepCurrent);   // 0x00489de0
+    // Asks the background thread to stop and sleeps until it has. Working name.
+    void WaitForBackgroundThread();        // 0x0048eb10
 
     NonDynamicData* m_pNonDynamicData;                     // +0x0000
     ExteriorCellData* m_apExteriorCellData[9];             // +0x0004
@@ -258,8 +269,11 @@ public:
     int m_iMainThreadID;                                   // +0xB500
     void* m_hBackgroundThread;                             // +0xB504
     void* m_hMainThread;                                   // +0xB508
-    char m_acUnknownB50C[5];                               // +0xB50C
-    bool m_bBackgroundThreadRunning;                       // +0xB511
+    char m_acUnknownB50C[2];                               // +0xB50C
+    bool m_bStopBackgroundThread;                          // +0xB50E: working name
+    bool m_bBackgroundThreadAbort;                         // +0xB50F: working name
+    char m_acUnknownB510;                                  // +0xB510
+    volatile bool m_bBackgroundThreadRunning;                       // +0xB511
     char m_acUnknownB512[2];                               // +0xB512
     int m_iUnknownB514;                                    // +0xB514
     char m_acUnknownB518[4];                               // +0xB518

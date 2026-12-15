@@ -115783,6 +115783,32 @@
       ]
     },
     {
+      "source": "src/game/data_handler_exterior.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00485820",
+          "name": "?GetExteriorCell@DataHandler@@QAEPAVCell@@HH@Z"
+        },
+        {
+          "address": "0x00489de0",
+          "name": "?ClearInteriorCellBuffer@DataHandler@@QAEX_N@Z"
+        },
+        {
+          "address": "0x00489e40",
+          "name": "?IsExteriorCellBuffered@DataHandler@@QAE_NHH@Z"
+        },
+        {
+          "address": "0x0048eb10",
+          "name": "?WaitForBackgroundThread@DataHandler@@QAEXXZ"
+        },
+        {
+          "address": "0x0048ed20",
+          "name": "?SetTotalRecords@DataHandler@@QAEXI_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_magic_deselect.cpp",
       "module": "game",
       "functions": [
