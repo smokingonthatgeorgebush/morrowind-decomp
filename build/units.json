@@ -5382,6 +5382,16 @@
       ]
     },
     {
+      "source": "src/game/menu_console_scroll.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005b2560",
+          "name": "?UI_ConsoleFlagRows@@YA_NPAVElement@@HHHH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_sound_misc.cpp",
       "module": "game",
       "functions": [
@@ -5658,6 +5668,22 @@
         {
           "address": "0x0059a390",
           "name": "?UI_AlchemyAlembicSlot@@YA_NXZ"
+        },
+        {
+          "address": "0x0059a400",
+          "name": "?UI_AlchemyIngredientOneSlot@@YA_NXZ"
+        },
+        {
+          "address": "0x0059a480",
+          "name": "?UI_AlchemyIngredientTwoSlot@@YA_NXZ"
+        },
+        {
+          "address": "0x0059a500",
+          "name": "?UI_AlchemyIngredientThreeSlot@@YA_NXZ"
+        },
+        {
+          "address": "0x0059a580",
+          "name": "?UI_AlchemyIngredientFourSlot@@YA_NXZ"
         }
       ]
     },
