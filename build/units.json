@@ -4684,6 +4684,48 @@
       ]
     },
     {
+      "source": "src/game/menu_ctrls_buttons.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005bc3d0",
+          "name": "?UI_OpenControlsMenu@@YAXXZ"
+        },
+        {
+          "address": "0x005bc470",
+          "name": "?UI_CloseControlsMenu@@YAXXZ"
+        },
+        {
+          "address": "0x005bc4b0",
+          "name": "?UI_CtrlsToVideo@@YA_NXZ"
+        },
+        {
+          "address": "0x005bc4f0",
+          "name": "?UI_CtrlsToAudio@@YA_NXZ"
+        },
+        {
+          "address": "0x005bc530",
+          "name": "?UI_CtrlsToPrefs@@YA_NXZ"
+        },
+        {
+          "address": "0x005bc570",
+          "name": "?UI_CtrlsToGame@@YA_NXZ"
+        },
+        {
+          "address": "0x005bc5c0",
+          "name": "?UI_CtrlsAskConfirm@@YA_NXZ"
+        },
+        {
+          "address": "0x005bc720",
+          "name": "?UI_CtrlsMouseSensitivitySlider@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x005bc790",
+          "name": "?UI_CtrlsHorzSensitivitySlider@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_manager.cpp",
       "module": "game",
       "functions": [

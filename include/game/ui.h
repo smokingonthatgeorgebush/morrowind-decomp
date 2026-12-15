@@ -425,6 +425,16 @@ bool UI_PrefsToggleQuickSaveWhenResting(Element* pButton);   // 0x00601ea0
 bool UI_PrefsToggleUseBestAttack(Element* pButton);          // 0x00601f30
 bool UI_PrefsToggleSubtitles(Element* pButton);              // 0x00601fc0
 bool UI_PrefsToggleCursorOff(Element* pButton);              // 0x00602270
+// The controls menu and its handlers (working names, in address order).
+void UI_OpenControlsMenu();                    // 0x005bc3d0
+void UI_CloseControlsMenu();                   // 0x005bc470
+bool UI_CtrlsToVideo();                        // 0x005bc4b0
+bool UI_CtrlsToAudio();                        // 0x005bc4f0
+bool UI_CtrlsToPrefs();                        // 0x005bc530
+bool UI_CtrlsToGame();                         // 0x005bc570
+bool UI_CtrlsAskConfirm();                     // 0x005bc5c0
+bool UI_CtrlsMouseSensitivitySlider(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSlider);   // 0x005bc720
+bool UI_CtrlsHorzSensitivitySlider(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSlider);    // 0x005bc790
 Element* UI_FindHelpLayerMenu(UI_ID id);
 extern UI_ID g_idPartHelpMenu_lifespan;        // 0x007d7b8c
 // A property set on a menu to remember which menu id hid or showed it (an
