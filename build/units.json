@@ -5178,6 +5178,24 @@
       ]
     },
     {
+      "source": "src/game/menu_part_select_state.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0064caa0",
+          "name": "?UI_SetPartSelectState1@@YAXPAVElement@@_N@Z"
+        },
+        {
+          "address": "0x0064cae0",
+          "name": "?UI_SetPartSelectState2@@YAXPAVElement@@_N@Z"
+        },
+        {
+          "address": "0x0064cb20",
+          "name": "?UI_SetPartSelectState4@@YAXPAVElement@@_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_misc_handlers2.cpp",
       "module": "game",
       "functions": [
@@ -5322,6 +5340,10 @@
         {
           "address": "0x00407610",
           "name": "?PromoteSecondBinding@InputController@@QAEXHH@Z"
+        },
+        {
+          "address": "0x00407720",
+          "name": "?SetBinding@InputController@@QAEXHHH@Z"
         }
       ]
     },
@@ -115803,6 +115825,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00484af0",
+          "name": "?IsCellInMemory@DataHandler@@QAE_NPAVCell@@_N@Z"
+        },
+        {
           "address": "0x00484d80",
           "name": "?RemoveMobilesFromCell@DataHandler@@QAEXPAVCell@@@Z"
         },
@@ -115816,6 +115842,10 @@
       "source": "src/game/data_handler_exterior.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00484a30",
+          "name": "?IsExteriorGridInMemory@DataHandler@@QAE_NHH_N@Z"
+        },
         {
           "address": "0x00485610",
           "name": "?SetCentralPosition@DataHandler@@QAEXPBM_N@Z"

@@ -246,6 +246,8 @@ public:
     void UnloadLoadedExteriorCells();     // 0x00487040
     // Sets the current cell: the interior one, else the exterior cell under the player. Working name.
     void UpdateCurrentCell();             // 0x0048e360
+    // True when the exterior cell at the grid position is in the buffer or inside the 3x3 around the player. Working name.
+    bool IsExteriorGridInMemory(int iX, int iY, bool bCurrentOnly);   // 0x00484a30
     // Starts the background loading thread (or just releases its lock when it already runs). Working name.
     void ResumeBackgroundThread();        // 0x0048f940
     // Loads the exterior cells around the central grid cell. Working name.

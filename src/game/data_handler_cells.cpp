@@ -6,28 +6,29 @@
 #include <game/reference.h>
 #include <game/world_controller.h>
 
-// NOT MATCHING YET (0x00484af0): the original keeps a separate epilogue for
-// each return of the grid test and saves ebx and ebp only in the exterior
-// branch; VC6 merges ours.
+// The body of IsExteriorGridInMemory, which the original inlines here.
+static inline bool GridInMemory(DataHandler* pHandler, int iX, int iY, bool bCurrentOnly) {
+    if (bCurrentOnly) {
+        if (pHandler->m_pCurrentInteriorCell) return false;
+    } else {
+        for (unsigned int i = 0; i < g_uiExteriorCellBufferSize; i++) {
+            if (pHandler->m_ppExteriorCellBuffer[i] && pHandler->m_ppExteriorCellBuffer[i]->GetExteriorGridX() == iX
+                && pHandler->m_ppExteriorCellBuffer[i]->GetExteriorGridY() == iY) return true;
+        }
+    }
+    int iFirstX = pHandler->m_iCentralGridX - 1;
+    int iFirstY = pHandler->m_iCentralGridY - 1;
+    if (iX < iFirstX) return false;
+    if (iX >= iFirstX + 3) return false;
+    if (iY < iFirstY) return false;
+    bool bIn = iY < iFirstY + 3;
+    return bIn;
+}
+
 bool DataHandler::IsCellInMemory(Cell* pCell, bool bCurrentOnly) {
     if (pCell) {
         if (!pCell->IsInterior()) {
-            int iY = pCell->GetExteriorGridY();
-            int iX = pCell->GetExteriorGridX();
-            if (bCurrentOnly) {
-                if (m_pCurrentInteriorCell) return false;
-            } else {
-                for (unsigned int i = 0; i < g_uiExteriorCellBufferSize; i++) {
-                    if (m_ppExteriorCellBuffer[i] && m_ppExteriorCellBuffer[i]->GetExteriorGridX() == iX
-                        && m_ppExteriorCellBuffer[i]->GetExteriorGridY() == iY) return true;
-                }
-            }
-            int iFirstX = m_iCentralGridX - 1;
-            int iFirstY = m_iCentralGridY - 1;
-            if (iX < iFirstX) return false;
-            if (iX >= iFirstX + 3) return false;
-            if (iY < iFirstY) return false;
-            return iY < iFirstY + 3;
+            return GridInMemory(this, pCell->GetExteriorGridX(), pCell->GetExteriorGridY(), bCurrentOnly);
         }
         if (m_pCurrentInteriorCell == pCell) return true;
         if (!bCurrentOnly) {

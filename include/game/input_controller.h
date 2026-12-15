@@ -47,6 +47,8 @@ public:
     int KeybindTest(int iAction, int iTransition);      // 0x00406f40
     // Where an action has the given key or button as its first binding, moves the second into its place. Working name.
     void PromoteSecondBinding(int iDevice, int iCode);   // 0x00407610
+    // Binds a key or button to an action: a keyboard or mouse code becomes the first binding, a gamepad one the second. Working name.
+    void SetBinding(int iAction, int iDevice, int iCode);   // 0x00407720
     int TestBinding(InputCode kCode, int iTransition);   // 0x00406dc0
     int TestKey(int iScanCode, int iTransition);        // 0x00406c30
     void FlushKeyboardInput();                         // flushes buffered keyboard input
