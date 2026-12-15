@@ -5382,6 +5382,44 @@
       ]
     },
     {
+      "source": "src/game/menu_close_variants.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0060b700",
+          "name": "?UI_CloseRaceSexMenu@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x0060efa0",
+          "name": "?UI_RepairClearEvent@@YA_NXZ"
+        },
+        {
+          "address": "0x0061dc50",
+          "name": "?UI_CloseSkillsMenuHandler@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x0061f820",
+          "name": "?UI_SetSpecializationSpecial@@YAXPAX@Z"
+        },
+        {
+          "address": "0x0061f850",
+          "name": "?UI_CloseSpecializationMenuHandler@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x00636160",
+          "name": "?UI_CloseTopicMenuReset@@YA_NXZ"
+        },
+        {
+          "address": "0x00639e20",
+          "name": "?UI_SetButtonState2@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x00639e40",
+          "name": "?UI_SetButtonState4@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_service_closers.cpp",
       "module": "game",
       "functions": [
