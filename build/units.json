@@ -3722,6 +3722,26 @@
         {
           "address": "0x004eba00",
           "name": "?DetachDynamicLightFromAffectedNodes@Reference@@QAEXXZ"
+        },
+        {
+          "address": "0x004e75b0",
+          "name": "?SetPlacement@Reference@@QAEXPAUReferencePlacement@@@Z"
+        },
+        {
+          "address": "0x004e95a0",
+          "name": "?Delete@Reference@@QAEXXZ"
+        },
+        {
+          "address": "0x004eb620",
+          "name": "?IsKeyReference@Reference@@QAE_NXZ"
+        },
+        {
+          "address": "0x004eb670",
+          "name": "?GetCell@Reference@@QAEPAVCell@@XZ"
+        },
+        {
+          "address": "0x004efd50",
+          "name": "?ReloadModelFromBase@Reference@@QAE_NXZ"
         }
       ]
     },

@@ -185,6 +185,10 @@ public:
     void UpdateShield();                            // 0x004e9390: working name
     void Activate(Reference* pActivator, int iDefault);   // 0x004e9610: working name
     Cell* GetCell();                                // 0x004eb670: working name
+    bool ReloadModelFromBase();                     // 0x004efd50: working name
+    void SetPlacement(ReferencePlacement* pPlacement);   // 0x004e75b0: working name
+    void Delete();                                  // 0x004e95a0: working name
+    bool IsKeyReference();                          // 0x004eb620: working name; a MISC base object that is a key
     void SetLeveledBaseReference(Reference* pReference, bool bUnknown);   // 0x004e7f30: working name
     // Rebuilds the equipped item's scene graph. Working name.
     void UpdateEquippedModel();                     // 0x004e9170
