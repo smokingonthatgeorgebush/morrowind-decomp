@@ -4896,6 +4896,32 @@
       ]
     },
     {
+      "source": "src/game/menu_enchantment_input.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c6b00",
+          "name": "?UI_InventorySelectFilterHasCharge@@YA_NXZ"
+        },
+        {
+          "address": "0x005c72a0",
+          "name": "?UI_EnchantmentFocusSpellName@@YA_NXZ"
+        },
+        {
+          "address": "0x005c7f80",
+          "name": "?UI_InputMenuTextEvent@@YA_NPAVElement@@HHH@Z"
+        },
+        {
+          "address": "0x005da820",
+          "name": "?UI_RefreshLevelUpMenu@@YAXXZ"
+        },
+        {
+          "address": "0x005eca80",
+          "name": "?UI_UpdateMapAndMultiMenus@@YAXH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_manager.cpp",
       "module": "game",
       "functions": [
