@@ -192,6 +192,7 @@ class MenuController;
 class MenuInputController {
 public:
     void FUN_0058e9c0();                    // 0x0058e9c0
+    void FUN_0058e9e0(int iArg);            // 0x0058e9e0
     void FlushBufferedTextEvents();
     void SetPendingEvent(int iA, int iB, int iC, int iD);   // 0x0058ee60: working name
     Element* CheckMouseEventInChildren(Element* pParent, int iX, int iY);

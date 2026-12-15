@@ -4600,6 +4600,10 @@
         {
           "address": "0x00595dc0",
           "name": "?UI_ExpireHelpMenu@@YAXXZ"
+        },
+        {
+          "address": "0x00595fb0",
+          "name": "?UI_HideHelpMenu@@YAXXZ"
         }
       ]
     },
@@ -5218,6 +5222,28 @@
         {
           "address": "0x0062eac0",
           "name": "?UI_StatReviewAttributeClick@@YA_NHHHHPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_focus_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00623310",
+          "name": "?UI_FocusSpellmakingName@@YA_NXZ"
+        },
+        {
+          "address": "0x0063eca0",
+          "name": "?UI_FillbarScreenEvent@@YA_NPAVElement@@FHE@Z"
+        },
+        {
+          "address": "0x00647590",
+          "name": "?UI_ResetInputControllerEvents@@YA_NXZ"
+        },
+        {
+          "address": "0x006475d0",
+          "name": "?UI_PlayMenuClickAndForward@@YA_NHHHHH@Z"
         }
       ]
     },
