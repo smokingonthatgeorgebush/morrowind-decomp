@@ -4798,6 +4798,44 @@
       ]
     },
     {
+      "source": "src/game/menu_quantity_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f57b0",
+          "name": "?UI_StatMenuPaneEvent@@YAXHHHH@Z"
+        },
+        {
+          "address": "0x005f57f0",
+          "name": "?UI_InventoryMenuPaneEvent@@YAXHHHH@Z"
+        },
+        {
+          "address": "0x005f5830",
+          "name": "?UI_MagicMenuPaneEvent@@YAXHHHH@Z"
+        },
+        {
+          "address": "0x005f5870",
+          "name": "?UI_MapMenuPaneEvent@@YAXHHHH@Z"
+        },
+        {
+          "address": "0x00603790",
+          "name": "?UI_CloseQuantityMenu@@YA_NXZ"
+        },
+        {
+          "address": "0x00603910",
+          "name": "?UI_QuantityEvent@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x00603950",
+          "name": "?UI_CancelQuantityMenu@@YA_NXZ"
+        },
+        {
+          "address": "0x00605220",
+          "name": "?UI_CloseQuestionAnswerMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_manager.cpp",
       "module": "game",
       "functions": [

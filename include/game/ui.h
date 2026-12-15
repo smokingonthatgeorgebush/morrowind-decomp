@@ -183,6 +183,7 @@ class MenuController;
 
 class MenuInputController {
 public:
+    void FUN_0058e9c0();                    // 0x0058e9c0
     void FlushBufferedTextEvents();
     Element* CheckMouseEventInChildren(Element* pParent, int iX, int iY);
 
@@ -407,6 +408,15 @@ Element* UI_CreateMenu(UI_ID id);
 void UI_OpenVideoMenu();                       // 0x00637f60
 // The video menu's other handlers (working names, in address order).
 void UI_CloseVideoMenu();                      // 0x00637ff0
+// The quantity menu and main-menu pane wrappers (working names).
+bool UI_CloseQuantityMenu();                   // 0x00603790
+bool UI_QuantityEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // 0x00603910
+bool UI_CancelQuantityMenu();                  // 0x00603950
+void UI_CloseQuestionAnswerMenu();             // 0x00605220
+void UI_StatMenuPaneEvent(int iA, int iB, int iC, int iD);        // 0x005f57b0
+void UI_InventoryMenuPaneEvent(int iA, int iB, int iC, int iD);   // 0x005f57f0
+void UI_MagicMenuPaneEvent(int iA, int iB, int iC, int iD);       // 0x005f5830
+void UI_MapMenuPaneEvent(int iA, int iB, int iC, int iD);         // 0x005f5870
 // The options menu and the persuasion menu's close handlers (working names).
 void UI_CloseOptionsMenu();                    // 0x005fcaf0
 void UI_HideOptionsMenu();                     // 0x005feb10
