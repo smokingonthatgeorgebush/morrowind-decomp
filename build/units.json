@@ -4870,6 +4870,32 @@
       ]
     },
     {
+      "source": "src/game/menu_inventory_select.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d3d90",
+          "name": "?UI_GetInventorySelectObject@@YAPAXXZ"
+        },
+        {
+          "address": "0x005d3de0",
+          "name": "?UI_GetInventorySelectExtra@@YAPAXXZ"
+        },
+        {
+          "address": "0x005d3e20",
+          "name": "?UI_GetInventorySelectCount@@YAHXZ"
+        },
+        {
+          "address": "0x005d4390",
+          "name": "?UI_GetInventorySelectFilterObject@@YAPAXXZ"
+        },
+        {
+          "address": "0x005d43d0",
+          "name": "?UI_GetInventorySelectFilterExtra@@YAPAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_manager.cpp",
       "module": "game",
       "functions": [

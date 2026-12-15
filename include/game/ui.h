@@ -416,6 +416,12 @@ bool UI_ClassChoiceCloseD(Element* pSource);   // 0x005b0830
 bool UI_ChooseClassSpecialA(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);    // 0x005afba0
 bool UI_ChooseClassFavorite(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);    // 0x005afbd0
 bool UI_ChooseClassSpecialB(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);    // 0x005afc00
+// The inventory select menu's property getters (working names).
+void* UI_GetInventorySelectObject();           // 0x005d3d90
+void* UI_GetInventorySelectExtra();            // 0x005d3de0
+int UI_GetInventorySelectCount();              // 0x005d3e20
+void* UI_GetInventorySelectFilterObject();     // 0x005d4390
+void* UI_GetInventorySelectFilterExtra();      // 0x005d43d0
 void UI_OpenVideoMenu();                       // 0x00637f60
 // The video menu's other handlers (working names, in address order).
 void UI_CloseVideoMenu();                      // 0x00637ff0
