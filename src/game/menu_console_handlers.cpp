@@ -5,11 +5,10 @@
 extern UI_ID g_idMenuClassMessage;          // 0x007d2dcc
 extern UI_ID g_idMenuConsole;               // 0x007d2ecc
 
-void FUN_005b0870();
 
 bool UI_CloseClassMessageMenu() {
     UI_RequestMenuModeOff(g_idMenuClassMessage);
-    FUN_005b0870();
+    UI_ShowClassChoiceMenu();
     Element* pMenu = UI_FindMenu(g_idMenuClassMessage);
     if (pMenu) delete pMenu;
     return true;

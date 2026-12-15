@@ -5,12 +5,11 @@
 
 extern UI_ID g_idMenuChooseClass;           // 0x007d2b58
 
-void FUN_005b0870();
 extern UI_ID g_idMenuDialog;                // 0x007d3442
 
 bool UI_CloseChooseClassMenu(Element* pSource) {
     if (pSource) {
-        FUN_005b0870();
+        UI_ShowClassChoiceMenu();
         Element* pMenu = UI_FindMenu(g_idMenuChooseClass);
         if (pMenu) delete pMenu;
     }
@@ -32,7 +31,7 @@ void FUN_0061dc00(int iArg, int iUnknown);
 
 bool UI_CloseCreateClassMenu(Element* pSource) {
     if (pSource) {
-        FUN_005b0870();
+        UI_ShowClassChoiceMenu();
         Element* pMenu = UI_FindMenu(g_idMenuCreateClass);
         g_pWorldController->m_pMenuController->m_pMenuInputController->m_pTextInputFocus = 0;
         if (pMenu) delete pMenu;

@@ -489,6 +489,8 @@ bool UI_CloseChooseClassMenu(Element* pSource);   // 0x005aedb0
 bool UI_CloseCreateClassMenu(Element* pSource);   // 0x005b9ef0
 bool UI_ClassPickerEvent(Element* pSource, int iB, int iC, int iD, int iE);   // 0x005ba660
 void UI_TraceDialogMenuClose(Element* pMenu);     // 0x005be610
+// Creates the class choice menu if needed, builds it and shows it again (working name).
+void UI_ShowClassChoiceMenu();                 // 0x005b0870
 void UI_OpenVideoMenu();                       // 0x00637f60
 // The video menu's other handlers (working names, in address order).
 void UI_CloseVideoMenu();                      // 0x00637ff0
