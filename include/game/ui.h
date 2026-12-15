@@ -455,6 +455,13 @@ void* UI_GetBarterNpcStolenFrom();             // 0x005a76d0
 void UI_ClearBarterStolenObject();             // 0x005a7720
 void UI_ClearBarterNpcStolenFrom();            // 0x005a7750
 bool UI_ClickForwardEvent(Element* pElement, int iB, int iC, int iD, int iE);   // 0x005ba5b0
+// Attributes, alchemy, barter and birth sign small handlers (working names).
+void UI_OpenAttributesMenu();                  // 0x0059f640
+void UI_SetAttributesMenuValues(int iAttributes, int iType);   // 0x0059f6a0
+bool UI_CloseAttributesMenu(Element* pSource); // 0x0059f6f0
+bool UI_FocusAlchemyPotionName();              // 0x0059eb90
+void UI_SetBarterObjectRefr(int iObjectRefr);  // 0x005a42e0
+bool UI_CloseBirthSignMenu(Element* pSource);  // 0x005a9110
 void UI_OpenVideoMenu();                       // 0x00637f60
 // The video menu's other handlers (working names, in address order).
 void UI_CloseVideoMenu();                      // 0x00637ff0
