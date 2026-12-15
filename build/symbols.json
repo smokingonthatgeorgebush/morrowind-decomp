@@ -2511,6 +2511,7 @@
     "?RemoveProperty@Element@@QAEXF@Z": "0x00582a70",
     "?UI_SetOptionsPage@@YAXH@Z": "0x005ff260",
     "?UI_ShowQuestionBox@@YAXPBD00H@Z": "0x005f1aa0",
-    "?g_bMessageKeepMenuMode@@3_NA": "0x007d49e8"
+    "?g_bMessageKeepMenuMode@@3_NA": "0x007d49e8",
+    "?UI_ConfirmEvent5F0C60@@YA_NPAVElement@@HHH0@Z": "0x005f0c60"
   }
 }
