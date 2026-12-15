@@ -14,6 +14,7 @@ class BaseObject;
 class MobileActor;
 class Reference;
 class Statistic;
+class NiAVObject;
 
 typedef short Property;
 
@@ -72,6 +73,21 @@ public:
     void SetVisibleUnlessTrue(bool bVisible);       // 0x0057f270
     void RestoreVisibility();                       // 0x0057f290: back to the last update's
     void SetVisible(bool bVisible);                 // 0x0057f2a0
+    // Sets m_bFlagContentChanged on every element in the tree whose content
+    // type is idProperty (and every element for the property 0x80B4). Working name.
+    void SetContentChangedForType(bool bChanged, Property idProperty);   // 0x0057f3f0
+    // Colour from 0-255 components, and an alpha kept unless negative. Working name.
+    // Culls the scene node of every element that is not stuck at its limits
+    // (not for one whose parent is below both maximums), going down the tree.
+    // Working name.
+    void SetSceneNodeCulled(bool bShown);                               // 0x0057f380
+    // Updates the scene node when the element is shown and the node is not
+    // culled; always when its parent is a root, otherwise only if bUpdate.
+    // Working name.
+    void UpdateSceneNodeIfShown(bool bUpdate);                          // 0x00587160
+    void SetColour(int iRed, int iGreen, int iBlue, float fAlpha);       // 0x0057f490
+    // The colour of a palette property. Working name.
+    void SetPaletteColour(UI_ID idProperty);                             // 0x0057f5b0
     // Show or hide the element, with bFireEvent first sending it the show or
     // hide event; its menu is laid out unless already waiting for an update.
     void ShowWithEvent(bool bFireEvent);            // 0x00582f20 (MWSE setMenuVisibleWithEvent)
@@ -116,7 +132,7 @@ public:
     char m_pad07D[2];
     bool m_bFlagConsumeMouseEvents;                 // +0x07F
     char m_pad080[0x88 - 0x80];
-    void* m_pSceneNode;                             // +0x088 (an NiPointer)
+    NiAVObject* m_pSceneNode;                       // +0x088 (an NiPointer)
     void* m_pExtraData;                             // +0x08C
     char m_pad090[0xEC - 0x90];
     int m_iWidth;                                   // +0x0EC
@@ -129,7 +145,15 @@ public:
     char m_pad116[0x120 - 0x116];
     float m_fAbsolutePositionAlignX;                // +0x120
     float m_fAbsolutePositionAlignY;                // +0x124
-    char m_pad128[0x15C - 0x128];
+    int m_iMinWidth;                                // +0x128: working names for these four
+    int m_iMaxWidth;                                // +0x12C
+    int m_iMinHeight;                               // +0x130
+    int m_iMaxHeight;                               // +0x134
+    char m_pad138[0x14C - 0x138];
+    float m_fRed;                                   // +0x14C: colour, 0-1
+    float m_fGreen;                                 // +0x150
+    float m_fBlue;                                  // +0x154
+    float m_fAlpha;                                 // +0x158
     void* m_pUnknown15C;                            // +0x15C
     int m_iContentType;                             // +0x160 (a Property)
     std::string m_strRawText;                       // +0x164 (MWSE rawText)

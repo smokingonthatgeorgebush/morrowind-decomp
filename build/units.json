@@ -4528,6 +4528,32 @@
       ]
     },
     {
+      "source": "src/game/ui_element_colour.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0057f380",
+          "name": "?SetSceneNodeCulled@Element@@QAEX_N@Z"
+        },
+        {
+          "address": "0x0057f3f0",
+          "name": "?SetContentChangedForType@Element@@QAEX_NF@Z"
+        },
+        {
+          "address": "0x0057f490",
+          "name": "?SetColour@Element@@QAEXHHHM@Z"
+        },
+        {
+          "address": "0x0057f5b0",
+          "name": "?SetPaletteColour@Element@@QAEXF@Z"
+        },
+        {
+          "address": "0x00587160",
+          "name": "?UpdateSceneNodeIfShown@Element@@QAEX_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_manager.cpp",
       "module": "game",
       "functions": [
