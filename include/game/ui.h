@@ -408,6 +408,14 @@ Element* UI_CreateMenu(UI_ID id);
 void UI_SetOptionsPage(int iPage);             // 0x005ff260: 0 prefs, 1 video, 2 controls, 3 audio
 // Opens the yes/no message box; the answer goes to the handler set on MenuMessage.
 void UI_ShowQuestionBox(const char* pcText, const char* pcYes, const char* pcNo, int iUnknown);   // 0x005f1aa0
+// Character generation: class choice (working names).
+bool UI_ClassChoiceCloseA(Element* pSource);   // 0x005b0770
+bool UI_ClassChoiceCloseB(Element* pSource);   // 0x005b07b0
+bool UI_ClassChoiceCloseC(Element* pSource);   // 0x005b07f0
+bool UI_ClassChoiceCloseD(Element* pSource);   // 0x005b0830
+bool UI_ChooseClassSpecialA(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);    // 0x005afba0
+bool UI_ChooseClassFavorite(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);    // 0x005afbd0
+bool UI_ChooseClassSpecialB(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);    // 0x005afc00
 void UI_OpenVideoMenu();                       // 0x00637f60
 // The video menu's other handlers (working names, in address order).
 void UI_CloseVideoMenu();                      // 0x00637ff0
