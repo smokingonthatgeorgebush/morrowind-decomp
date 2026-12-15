@@ -69,3 +69,33 @@ bool UI_ChooseClassSpecialB(Element* pOwner, int iEvent, int iData0, int iData1,
     FUN_0061f9c0(iValue);
     return true;
 }
+
+extern UI_ID g_idMenuCreateClass_skill;         // 0x007d31a6
+extern UI_ID g_idMenuCreateClass_Special;       // 0x007d31a8
+extern UI_ID g_idMenuCreateClass_attriubte;     // 0x007d323c
+
+// The class creation menu's pickers: pass on the clicked icon's value and
+// retire the help menu.
+bool UI_CreateClassSkillEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource) {
+    PropertyKey kKey;
+    kKey.m_id = g_idMenuCreateClass_skill;
+    int iValue = pSource->GetProperty(kKey, 1, 0, 0).m_iInteger;
+    FUN_006297f0(iValue);
+    UI_ExpireHelpMenu();
+    return true;
+}
+
+bool UI_CreateClassAttributeEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource) {
+    PropertyKey kKey = *(PropertyKey*)&g_idMenuCreateClass_attriubte;
+    int iValue = pSource->GetProperty(kKey, 1, 0, 0).m_iInteger;
+    FUN_00629cc0(iValue);
+    UI_ExpireHelpMenu();
+    return true;
+}
+
+bool UI_CreateClassSpecialEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource) {
+    PropertyKey kKey = *(PropertyKey*)&g_idMenuCreateClass_Special;
+    int iValue = pSource->GetProperty(kKey, 1, 0, 0).m_iInteger;
+    FUN_0061f9c0(iValue);
+    return true;
+}

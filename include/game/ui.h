@@ -462,6 +462,15 @@ bool UI_CloseAttributesMenu(Element* pSource); // 0x0059f6f0
 bool UI_FocusAlchemyPotionName();              // 0x0059eb90
 void UI_SetBarterObjectRefr(int iObjectRefr);  // 0x005a42e0
 bool UI_CloseBirthSignMenu(Element* pSource);  // 0x005a9110
+// Checks on the inventory select filter for the alchemy menu, and the class creation pickers (working names).
+bool UI_IsFilterApparatusType2();              // 0x0059a160
+bool UI_IsFilterApparatusType0();              // 0x0059a190
+bool UI_IsFilterApparatusType3();              // 0x0059a1c0
+bool UI_IsFilterApparatusType1();              // 0x0059a1f0
+bool UI_IsFilterIngredient();                  // 0x0059a220
+bool UI_CreateClassSkillEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);       // 0x005baed0
+bool UI_CreateClassAttributeEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // 0x005baf10
+bool UI_CreateClassSpecialEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);     // 0x005baf40
 void UI_OpenVideoMenu();                       // 0x00637f60
 // The video menu's other handlers (working names, in address order).
 void UI_CloseVideoMenu();                      // 0x00637ff0

@@ -4870,6 +4870,18 @@
         {
           "address": "0x005b0830",
           "name": "?UI_ClassChoiceCloseD@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x005baed0",
+          "name": "?UI_CreateClassSkillEvent@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x005baf10",
+          "name": "?UI_CreateClassAttributeEvent@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x005baf40",
+          "name": "?UI_CreateClassSpecialEvent@@YA_NPAVElement@@HHH0@Z"
         }
       ]
     },
@@ -5064,6 +5076,32 @@
         {
           "address": "0x005a9110",
           "name": "?UI_CloseBirthSignMenu@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/alchemy_filter_checks.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0059a160",
+          "name": "?UI_IsFilterApparatusType2@@YA_NXZ"
+        },
+        {
+          "address": "0x0059a190",
+          "name": "?UI_IsFilterApparatusType0@@YA_NXZ"
+        },
+        {
+          "address": "0x0059a1c0",
+          "name": "?UI_IsFilterApparatusType3@@YA_NXZ"
+        },
+        {
+          "address": "0x0059a1f0",
+          "name": "?UI_IsFilterApparatusType1@@YA_NXZ"
+        },
+        {
+          "address": "0x0059a220",
+          "name": "?UI_IsFilterIngredient@@YA_NXZ"
         }
       ]
     },
