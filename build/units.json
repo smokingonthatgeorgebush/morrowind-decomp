@@ -4592,6 +4592,52 @@
       ]
     },
     {
+      "source": "src/game/menu_audio_buttons.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a1a70",
+          "name": "?UI_OpenAudioMenu@@YAXXZ"
+        },
+        {
+          "address": "0x005a1ae0",
+          "name": "?UI_CloseAudioMenu@@YAXXZ"
+        },
+        {
+          "address": "0x005a1b20",
+          "name": "?UI_AudioToGame@@YA_NXZ"
+        },
+        {
+          "address": "0x005a1b60",
+          "name": "?UI_AudioToVideo@@YA_NXZ"
+        },
+        {
+          "address": "0x005a1ba0",
+          "name": "?UI_AudioToPrefs@@YA_NXZ"
+        },
+        {
+          "address": "0x005a1be0",
+          "name": "?UI_AudioToControls@@YA_NXZ"
+        },
+        {
+          "address": "0x005a1c30",
+          "name": "?UI_AudioMasterSlider@@YA_NXZ"
+        },
+        {
+          "address": "0x005a1cb0",
+          "name": "?UI_AudioVoiceSlider@@YA_NXZ"
+        },
+        {
+          "address": "0x005a2050",
+          "name": "?UI_AudioDetailSlider@@YA_NXZ"
+        },
+        {
+          "address": "0x005a2170",
+          "name": "?UI_Audio3DButton@@YA_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_manager.cpp",
       "module": "game",
       "functions": [

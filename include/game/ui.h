@@ -402,6 +402,18 @@ extern Element* g_pUIHelpRoot;   // 0x007d1c74
 
 Element* UI_FindMenu(UI_ID id);                // 0x00595370
 Element* UI_CreateMenu(UI_ID id);
+// The audio menu and its handlers (working names, in address order).
+void UI_OpenAudioMenu();                       // 0x005a1a70
+void UI_CloseAudioMenu();                      // 0x005a1ae0
+bool UI_AudioToGame();                         // 0x005a1b20: closes it and opens the game menu
+bool UI_AudioToVideo();                        // 0x005a1b60
+bool UI_AudioToPrefs();                        // 0x005a1ba0
+bool UI_AudioToControls();                     // 0x005a1be0
+bool UI_AudioMasterSlider();                   // 0x005a1c30
+bool UI_AudioVoiceSlider();                    // 0x005a1cb0
+bool UI_AudioDetailSlider();                   // 0x005a2050 (the footstep volume)
+bool UI_AudioMusicSlider();                    // 0x005a20e0
+bool UI_Audio3DButton();                       // 0x005a2170
 Element* UI_FindHelpLayerMenu(UI_ID id);
 extern UI_ID g_idPartHelpMenu_lifespan;        // 0x007d7b8c
 // A property set on a menu to remember which menu id hid or showed it (an
