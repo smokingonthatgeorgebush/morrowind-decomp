@@ -4956,6 +4956,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x005c6240",
+          "name": "?UI_IsNotEnchantmentOrIsInventory@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
           "address": "0x005c6b00",
           "name": "?UI_InventorySelectFilterHasCharge@@YA_NXZ"
         },
@@ -5342,6 +5346,16 @@
         {
           "address": "0x006361b0",
           "name": "?UI_HyperTextActorEvent@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_quick_slot.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006084e0",
+          "name": "?UI_QuickMenuSetSlot@@YA_NHPAX00@Z"
         }
       ]
     },

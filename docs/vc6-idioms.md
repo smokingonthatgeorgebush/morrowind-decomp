@@ -831,3 +831,12 @@ inline inside a sibling (`IsCellInMemory`), write the body twice: the method,
 and a `static inline` helper used by the sibling. A tail `return a < b;` that
 adds an unwanted `xor eax,eax` before the compare is fixed by
 `bool bIn = a < b; return bIn;`.
+
+## Read a second property key into a local, and look for the fifth parameter
+
+When the original loads a second `GetProperty` key with a plain `mov eax,[g]`
+and your inline `*(PropertyKey*)&g_id` argument comes out through `ecx`, copy it
+into its own `PropertyKey` local first (`PropertyKey kKey = *(PropertyKey*)&g_id;`).
+For a UI handler whose argument reload comes "from the stack after the lookup"
+(`mov ecx,[esp+0x18]` after a call), the compared value is the fifth parameter,
+not the first.
