@@ -8,8 +8,6 @@ extern UI_ID g_idMenuCtrls;                 // 0x007d33e8
 
 void FUN_005bb9f0(Element* pMenu);
 void FUN_005ff260(int iUnknown);
-void FUN_00637f60();
-void FUN_005fc540(int iUnknown);
 
 void UI_OpenControlsMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuCtrls);
@@ -37,7 +35,7 @@ bool UI_CtrlsToVideo() {
     if (g_pGame) g_pGame->FUN_004293a0();
     Element* pMenu = UI_FindMenu(g_idMenuCtrls);
     if (pMenu) delete pMenu;
-    FUN_00637f60();
+    UI_OpenVideoMenu();
     return true;
 }
 
@@ -61,7 +59,7 @@ bool UI_CtrlsToGame() {
     if (g_pGame) g_pGame->FUN_004293a0();
     Element* pMenu = UI_FindMenu(g_idMenuCtrls);
     if (pMenu) delete pMenu;
-    FUN_005fc540(0);
+    UI_OpenGameMenu(0);
     return true;
 }
 

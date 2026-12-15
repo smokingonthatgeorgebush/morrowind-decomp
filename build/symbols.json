@@ -2503,6 +2503,8 @@
     "?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@F@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@FU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@F@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@F@2@@std@@1PAU_Node@12@A": "0x007d1cdc",
     "?_Nil@?$_Tree@FU?$pair@$$CBFH@std@@U_Kfn@?$map@FHU?$less@F@std@@V?$allocator@H@2@@2@U?$less@F@2@V?$allocator@H@2@@std@@1PAU_Node@12@A": "0x007d1ce4",
     "?SetShowSubtitles@WorldController@@QAEX_N@Z": "0x00411970",
-    "?UI_CtrlsConfirmEvent@@YA_NPAVElement@@HHH0@Z": "0x005bc620"
+    "?UI_CtrlsConfirmEvent@@YA_NPAVElement@@HHH0@Z": "0x005bc620",
+    "?UI_OpenVideoMenu@@YAXXZ": "0x00637f60",
+    "?UI_OpenGameMenu@@YAXH@Z": "0x005fc540"
   }
 }

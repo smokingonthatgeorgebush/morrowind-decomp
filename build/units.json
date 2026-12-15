@@ -4605,11 +4605,11 @@
         },
         {
           "address": "0x005a1b20",
-          "name": "?UI_AudioToGame@@YA_NXZ"
+          "name": "?UI_AudioToVideo@@YA_NXZ"
         },
         {
           "address": "0x005a1b60",
-          "name": "?UI_AudioToVideo@@YA_NXZ"
+          "name": "?UI_AudioToControls@@YA_NXZ"
         },
         {
           "address": "0x005a1ba0",
@@ -4617,7 +4617,7 @@
         },
         {
           "address": "0x005a1be0",
-          "name": "?UI_AudioToControls@@YA_NXZ"
+          "name": "?UI_AudioToGame@@YA_NXZ"
         },
         {
           "address": "0x005a1c30",
@@ -4651,7 +4651,7 @@
         },
         {
           "address": "0x00601d90",
-          "name": "?UI_PrefsToGame@@YA_NXZ"
+          "name": "?UI_PrefsToVideo@@YA_NXZ"
         },
         {
           "address": "0x00601dd0",
@@ -4659,11 +4659,11 @@
         },
         {
           "address": "0x00601e10",
-          "name": "?UI_PrefsToVideo@@YA_NXZ"
+          "name": "?UI_PrefsToControls@@YA_NXZ"
         },
         {
           "address": "0x00601e50",
-          "name": "?UI_PrefsToControls@@YA_NXZ"
+          "name": "?UI_PrefsToGame@@YA_NXZ"
         },
         {
           "address": "0x00601ea0",
