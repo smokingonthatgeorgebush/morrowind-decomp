@@ -5038,6 +5038,36 @@
       ]
     },
     {
+      "source": "src/game/menu_attributes_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0059eb90",
+          "name": "?UI_FocusAlchemyPotionName@@YA_NXZ"
+        },
+        {
+          "address": "0x0059f640",
+          "name": "?UI_OpenAttributesMenu@@YAXXZ"
+        },
+        {
+          "address": "0x0059f6a0",
+          "name": "?UI_SetAttributesMenuValues@@YAXHH@Z"
+        },
+        {
+          "address": "0x0059f6f0",
+          "name": "?UI_CloseAttributesMenu@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x005a42e0",
+          "name": "?UI_SetBarterObjectRefr@@YAXH@Z"
+        },
+        {
+          "address": "0x005a9110",
+          "name": "?UI_CloseBirthSignMenu@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_manager.cpp",
       "module": "game",
       "functions": [
