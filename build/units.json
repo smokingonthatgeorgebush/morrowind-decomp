@@ -4574,6 +4574,10 @@
         {
           "address": "0x00587160",
           "name": "?UpdateSceneNodeIfShown@Element@@QAEX_N@Z"
+        },
+        {
+          "address": "0x0057f440",
+          "name": "?SetColourFloat@Element@@QAEXMMMM@Z"
         }
       ]
     },
@@ -5204,6 +5208,40 @@
         {
           "address": "0x00659de0",
           "name": "?Divide@Vector3@@QBEPAU1@PAU1@M@Z"
+        },
+        {
+          "address": "0x00659e10",
+          "name": "?FlipWinding@TriangleList@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_pending_event.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0058ee60",
+          "name": "?SetPendingEvent@MenuInputController@@QAEXHHHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/input_bindings_edit.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00407610",
+          "name": "?PromoteSecondBinding@InputController@@QAEXHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/object_type_checks.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f0ff0",
+          "name": "?IsActorInstance@BaseObject@@QAE_NXZ"
         }
       ]
     },
