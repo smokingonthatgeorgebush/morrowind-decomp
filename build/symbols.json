@@ -2549,6 +2549,8 @@
     "?g_idMenuMagicSelect_spell@@3FA": "0x007d44f8",
     "?FUN_005f9390@@YAXHH@Z": "0x005f9390",
     "?FUN_005cbae0@@YAXPAVInventoryTile@@HPAVElement@@@Z": "0x005cbae0",
-    "?FUN_0059ac20@@YAXHHHPAVElement@@@Z": "0x0059ac20"
+    "?FUN_0059ac20@@YAXHHHPAVElement@@@Z": "0x0059ac20",
+    "?FUN_0060bcb0@@YAXXZ": "0x0060bcb0",
+    "?FUN_005aaa20@@YAXXZ": "0x005aaa20"
   }
 }

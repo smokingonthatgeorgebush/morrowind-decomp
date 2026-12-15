@@ -5382,6 +5382,50 @@
       ]
     },
     {
+      "source": "src/game/menu_service_closers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00616630",
+          "name": "?UI_CloseSpellsServiceMenu@@YA_NXZ"
+        },
+        {
+          "address": "0x00618130",
+          "name": "?UI_CloseTrainingServiceMenu@@YA_NXZ"
+        },
+        {
+          "address": "0x00619590",
+          "name": "?UI_CloseTravelServiceMenu@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_statreview_back.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0062f4e0",
+          "name": "?UI_StatReviewBackA@@YA_NXZ"
+        },
+        {
+          "address": "0x0062f520",
+          "name": "?UI_StatReviewBackB@@YA_NXZ"
+        },
+        {
+          "address": "0x0062f560",
+          "name": "?UI_StatReviewBackC@@YA_NXZ"
+        },
+        {
+          "address": "0x00614640",
+          "name": "?UI_CloseServiceMenu@@YAXXZ"
+        },
+        {
+          "address": "0x00636120",
+          "name": "?UI_CloseTopicMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_stat_skills_flag.cpp",
       "module": "game",
       "functions": [
