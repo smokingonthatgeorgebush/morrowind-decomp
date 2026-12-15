@@ -5382,6 +5382,38 @@
       ]
     },
     {
+      "source": "src/game/menu_stat_skills_flag.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00627350",
+          "name": "?UI_GetStatSkillsFlag@@YAHXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_alchemy_slots.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0059a240",
+          "name": "?UI_AlchemyCalcinatorSlot@@YA_NXZ"
+        },
+        {
+          "address": "0x0059a2b0",
+          "name": "?UI_AlchemyMortarSlot@@YA_NXZ"
+        },
+        {
+          "address": "0x0059a320",
+          "name": "?UI_AlchemyRetortSlot@@YA_NXZ"
+        },
+        {
+          "address": "0x0059a390",
+          "name": "?UI_AlchemyAlembicSlot@@YA_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_save_file_free.cpp",
       "module": "game",
       "functions": [

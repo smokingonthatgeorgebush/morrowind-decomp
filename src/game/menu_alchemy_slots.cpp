@@ -1,0 +1,58 @@
+// Alchemy menu: putting the selected object into an apparatus slot.
+#include <game/ui.h>
+#include <game/world_controller.h>
+#include <game/inventory_data.h>
+
+void FUN_005cbae0(InventoryTile* pTile, int iA, Element* pElement);   // 0x005cbae0
+void FUN_0059ac20(int iA, int iB, int iC, Element* pSlot);            // 0x0059ac20
+
+extern UI_ID g_idMenuAlchemy;                   // 0x007d225c
+extern UI_ID g_idMenuAlchemy_calcinator_slot;   // 0x007d2298
+extern UI_ID g_idMenuAlchemy_mortar_slot;       // 0x007d221c
+extern UI_ID g_idMenuAlchemy_retort_slot;       // 0x007d2314
+extern UI_ID g_idMenuAlchemy_alembic_slot;      // 0x007d2270
+
+bool UI_AlchemyCalcinatorSlot() {
+    BaseObject* pObject = (BaseObject*)UI_GetInventorySelectObject();
+    Element* pSlot = UI_FindMenu(g_idMenuAlchemy)->FindChild(g_idMenuAlchemy_calcinator_slot);
+    InventoryTile* pTile = g_pWorldController->m_pInventoryData->FindTileForItem(pObject, 0, 2);
+    if (pTile) {
+        FUN_005cbae0(pTile, 1, pTile->m_pElement);
+        FUN_0059ac20(1, 0, 1, pSlot);
+    }
+    return true;
+}
+
+bool UI_AlchemyMortarSlot() {
+    BaseObject* pObject = (BaseObject*)UI_GetInventorySelectObject();
+    Element* pSlot = UI_FindMenu(g_idMenuAlchemy)->FindChild(g_idMenuAlchemy_mortar_slot);
+    InventoryTile* pTile = g_pWorldController->m_pInventoryData->FindTileForItem(pObject, 0, 2);
+    if (pTile) {
+        FUN_005cbae0(pTile, 1, pTile->m_pElement);
+        FUN_0059ac20(1, 0, 1, pSlot);
+    }
+    return true;
+}
+
+bool UI_AlchemyRetortSlot() {
+    BaseObject* pObject = (BaseObject*)UI_GetInventorySelectObject();
+    Element* pSlot = UI_FindMenu(g_idMenuAlchemy)->FindChild(g_idMenuAlchemy_retort_slot);
+    InventoryTile* pTile = g_pWorldController->m_pInventoryData->FindTileForItem(pObject, 0, 2);
+    if (pTile) {
+        FUN_005cbae0(pTile, 1, pTile->m_pElement);
+        FUN_0059ac20(1, 0, 1, pSlot);
+    }
+    return true;
+}
+
+bool UI_AlchemyAlembicSlot() {
+    BaseObject* pObject = (BaseObject*)UI_GetInventorySelectObject();
+    Element* pSlot = UI_FindMenu(g_idMenuAlchemy)->FindChild(g_idMenuAlchemy_alembic_slot);
+    InventoryTile* pTile = g_pWorldController->m_pInventoryData->FindTileForItem(pObject, 0, 2);
+    if (pTile) {
+        FUN_005cbae0(pTile, 1, pTile->m_pElement);
+        FUN_0059ac20(1, 0, 1, pSlot);
+    }
+    return true;
+}
+
