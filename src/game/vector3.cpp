@@ -87,6 +87,32 @@ int IsIntegerString(const char* pcString) {
     return 0;
 }
 
+// True for a number written with optional leading minus, digits and at most one point.
+int IsFloatString(const char* pcString) {
+    int iLength = strlen(pcString);
+    bool bPoint = false;
+    if (iLength != 0) {
+        char cFirst = pcString[0];
+        if ((cFirst >= '0' && cFirst <= '9') || cFirst == '-' || cFirst == '.') {
+            if (iLength == 1) {
+                if (cFirst == '-' || cFirst == '.') return 0;
+            } else if (cFirst == '.') {
+                bPoint = true;
+            }
+            for (int i = 1; i < iLength; i++) {
+                char c = pcString[i];
+                if ((c >= '0' && c <= '9') || (c == '.' && !bPoint)) {
+                    if (c == '.') bPoint = true;
+                } else {
+                    return 0;
+                }
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
+
 // NOT MATCHING YET (0x005547e0): true when two floats differ by less than
 // 0.001. The original keeps the two orderings (a > b, else) as separate
 // blocks, each with its own fld/fsub/fcomp and `mov eax,1; ret`; VC6 shares

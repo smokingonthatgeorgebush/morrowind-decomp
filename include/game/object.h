@@ -123,6 +123,7 @@ public:
     bool GetDeleted() { return (m_uiObjectFlags >> 5) & 1; }
     bool GetModified() { return (m_uiObjectFlags >> 1) & 1; }
     bool GetFromMaster() { return m_uiObjectFlags & 1; }
+    bool GetBlocked() { return (m_uiObjectFlags >> 4) & 1; }
     bool GetMovedReference() { return (m_uiObjectFlags >> 6) & 1; }
     bool GetPersistent() { return (m_uiObjectFlags >> 10) & 1; }
     // True for actor and container instances, and for base ones without actor

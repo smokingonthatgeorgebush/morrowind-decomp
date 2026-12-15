@@ -26,3 +26,8 @@ void AnimationData::SetLipsyncLevel(float fLevel) {
         else if (fLevel < 0.0f) m_fLipsyncLevel = 0.0f;
     }
 }
+
+bool AnimationData::HasAnimGroupLayer(unsigned char ucGroup) {
+    if (m_aucAnimGroupLayerIndices[ucGroup] == 0xFF) return false;
+    return true;
+}

@@ -1,6 +1,7 @@
 // BaseObject: checks that branch on the record type and the actor flags.
 #include <game/actor.h>
 #include <game/object.h>
+#include <game/reference.h>
 
 bool BaseObject::IsActorInstance() {
     switch (m_kObjectType.m_iType) {
@@ -23,3 +24,19 @@ bool BaseObject::IsActorInstance() {
 // every other type. The original's default case jumps to a `xor eax,eax; ret`
 // that lies past the end of the function (shared with the next one), which a
 // compiled switch never leaves out.
+
+// Working name: a reference that is not flagged and whose base is a door, a
+// container clone, an activator or a static.
+bool IsPlainWorldReference(Reference* pReference) {
+    if (pReference && !pReference->GetBlocked()) {
+        BaseObject* pBase = pReference->m_pBaseObject;
+        switch (pBase->m_kObjectType.Get()) {
+        case 0x524F4F44:   // 'DOOR'
+        case 0x43544E43:   // 'CNTC'
+        case 0x49544341:   // 'ACTI'
+        case 0x54415453:   // 'STAT'
+            return true;
+        }
+    }
+    return false;
+}

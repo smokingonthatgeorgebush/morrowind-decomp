@@ -229,6 +229,8 @@ public:
     Cell* GetExteriorCell(int iX, int iY);   // 0x00485820
     // True when the exterior cell buffer holds a cell at the grid position. Working name.
     bool IsExteriorCellBuffered(int iX, int iY);   // 0x00489e40
+    // Moves a cell to the end of the used part of the exterior cell buffer, shifting later ones down. Working name.
+    void MoveExteriorCellToBufferEnd(Cell* pCell);   // 0x0048a180
     // Drops the interior cells from the buffer, keeping the current one when asked. Working name.
     void ClearInteriorCellBuffer(bool bKeepCurrent);   // 0x00489de0
     // Asks the background thread to stop and sleeps until it has. Working name.
