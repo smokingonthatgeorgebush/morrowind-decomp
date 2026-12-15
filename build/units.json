@@ -205,6 +205,10 @@
         {
           "address": "0x004706a0",
           "name": "?SetLipsyncLevel@AnimationData@@QAEXM@Z"
+        },
+        {
+          "address": "0x00470a50",
+          "name": "?HasAnimGroupLayer@AnimationData@@QAE_NE@Z"
         }
       ]
     },
@@ -821,12 +825,20 @@
           "name": "?GetActiveBodyPartForItem@BodyPartManager@@QAEPAUActiveBodyPart@@PAVBaseObject@@@Z"
         },
         {
+          "address": "0x00472e40",
+          "name": "?GetItemForNode@BodyPartManager@@QAEPAVBaseObject@@PAVNiNode@@@Z"
+        },
+        {
           "address": "0x00473010",
           "name": "?GetAttachNode@BodyPartManager@@QAEPAVNiNode@@H@Z"
         },
         {
           "address": "0x00473030",
           "name": "?GetActiveBodyPartBaseNode@BodyPartManager@@QAEPAVNiNode@@HH@Z"
+        },
+        {
+          "address": "0x00473060",
+          "name": "?GetActiveBodyPartNode@BodyPartManager@@QAEPAVNiNode@@HH@Z"
         },
         {
           "address": "0x00473c80",
@@ -5190,6 +5202,18 @@
           "name": "??8Vector3@@QBEHABU0@@Z"
         },
         {
+          "address": "0x0047b2d0",
+          "name": "?IsIntegerString@@YAHPBD@Z"
+        },
+        {
+          "address": "0x0047b330",
+          "name": "?IsFloatString@@YAHPBD@Z"
+        },
+        {
+          "address": "0x004ce680",
+          "name": "?UnpackByteVector@@YAXPAUVector3@@USignedByte3@@@Z"
+        },
+        {
           "address": "0x00553b00",
           "name": "?Normalize@Vector3@@QAEMXZ"
         },
@@ -5212,14 +5236,6 @@
         {
           "address": "0x00659e10",
           "name": "?FlipWinding@TriangleList@@QAEXXZ"
-        },
-        {
-          "address": "0x004ce680",
-          "name": "?UnpackByteVector@@YAXPAUVector3@@USignedByte3@@@Z"
-        },
-        {
-          "address": "0x0047b2d0",
-          "name": "?IsIntegerString@@YAHPBD@Z"
         }
       ]
     },
@@ -5306,6 +5322,10 @@
         {
           "address": "0x004f0ff0",
           "name": "?IsActorInstance@BaseObject@@QAE_NXZ"
+        },
+        {
+          "address": "0x004f7210",
+          "name": "?IsPlainWorldReference@@YA_NPAVReference@@@Z"
         }
       ]
     },

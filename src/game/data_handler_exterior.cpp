@@ -58,3 +58,31 @@ void DataHandler::SetTotalRecords(unsigned int uiTotal, bool bFlag) {
         }
     }
 }
+
+// NOT MATCHING YET (0x0048a180): moves a cell to the end of the used part of the
+// exterior cell buffer (shifting the later ones down). The original walks the
+// second loop with a separate pointer induction variable (`lea edi,[i*4+4]`,
+// `add edi,4`) and keeps the cell in ebp; ours indexes [edx+eax*4+4] and is 12
+// bytes shorter. Tried: while/for/do forms, a separate j index, a walking
+// Cell** pointer in the first loop.
+void DataHandler::MoveExteriorCellToBufferEnd(Cell* pCell) {
+    if (pCell) {
+        int iLast = g_uiExteriorCellBufferSize - 1;
+        int i = 0;
+        for (; i < iLast; i++) {
+            Cell* pEntry = m_ppExteriorCellBuffer[i];
+            if (pEntry == pCell) break;
+            if (!pEntry) return;
+        }
+        if (i < iLast) {
+            int j = i;
+            while (j < iLast) {
+                Cell* pNext = m_ppExteriorCellBuffer[j + 1];
+                if (!pNext) break;
+                m_ppExteriorCellBuffer[j] = pNext;
+                j++;
+            }
+            m_ppExteriorCellBuffer[j] = pCell;
+        }
+    }
+}

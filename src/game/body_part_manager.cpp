@@ -24,8 +24,25 @@ ActiveBodyPart* BodyPartManager::GetActiveBodyPartForItem(BaseObject* pItem) {
     return 0;
 }
 
+BaseObject* BodyPartManager::GetItemForNode(NiNode* pNode) {
+    if (pNode) {
+        for (int iLayer = 1; iLayer < 3; iLayer++) {
+            for (int iIndex = 0; iIndex < 27; iIndex++) {
+                if (m_aakActiveBodyParts[iLayer][iIndex].m_spNode == pNode) {
+                    return m_aakActiveBodyParts[iLayer][iIndex].m_pItem;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
 NiNode* BodyPartManager::GetAttachNode(int iIndex) {
     return m_akAttachNodes[iIndex + 1].m_spNode;
+}
+
+NiNode* BodyPartManager::GetActiveBodyPartNode(int iLayer, int iIndex) {
+    return m_aakActiveBodyParts[iLayer][iIndex].m_spNode;
 }
 
 NiNode* BodyPartManager::GetActiveBodyPartBaseNode(int iLayer, int iIndex) {

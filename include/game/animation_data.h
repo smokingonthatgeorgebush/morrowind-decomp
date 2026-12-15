@@ -17,6 +17,8 @@ public:
     AnimationData();                         // 0x0046b7a0
     // -1 stops lip movement.
     void SetLipsyncLevel(float fLevel);      // 0x004706a0
+    // True when the animation group has a layer assigned. Working name.
+    bool HasAnimGroupLayer(unsigned char ucGroup);   // 0x00470a50
 
     NiPoint3* FUN_00470400(NiPoint3* pResult, int i1, int i2);   // 0x00470400
 
