@@ -11,7 +11,6 @@ extern UI_ID g_idMenuPrefs_Aislider;        // 0x007d512c
 extern UI_ID g_idPartScrollBar_current;     // 0x007d8078
 
 void FUN_00600fd0(Element* pMenu);
-void FUN_005ff260(int iUnknown);
 
 void UI_OpenPrefsMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuPrefs);
@@ -19,7 +18,7 @@ void UI_OpenPrefsMenu() {
         pMenu = UI_CreateMenu(g_idMenuPrefs);
         FUN_00600fd0(pMenu);
     }
-    FUN_005ff260(0);
+    UI_SetOptionsPage(0);
     pMenu->TimingUpdate();
     pMenu->SetProperty((Property)0xFFFF80AE, (int)&FUN_00727b50, 0x20);
     pMenu->PerformLayout(1);

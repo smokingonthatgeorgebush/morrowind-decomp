@@ -405,6 +405,9 @@ extern Element* g_pUIHelpRoot;   // 0x007d1c74
 Element* UI_FindMenu(UI_ID id);                // 0x00595370
 Element* UI_CreateMenu(UI_ID id);
 // The audio menu and its handlers (working names, in address order).
+void UI_SetOptionsPage(int iPage);             // 0x005ff260: 0 prefs, 1 video, 2 controls, 3 audio
+// Opens the yes/no message box; the answer goes to the handler set on MenuMessage.
+void UI_ShowQuestionBox(const char* pcText, const char* pcYes, const char* pcNo, int iUnknown);   // 0x005f1aa0
 void UI_OpenVideoMenu();                       // 0x00637f60
 // The video menu's other handlers (working names, in address order).
 void UI_CloseVideoMenu();                      // 0x00637ff0

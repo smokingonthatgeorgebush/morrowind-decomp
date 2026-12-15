@@ -686,3 +686,31 @@ dword out of each original copy. Copies sharing a value belong to one type, and
 the order the statics were laid out (descending addresses for declaration order)
 says which member of the class it is. Types whose maps sit next to each other
 in a class have adjacent `_Nil` globals (0x7c7c7c, 0x7c7c84, 0x7c7c8c here).
+
+## Event handlers: read the argument count off the stack offsets
+
+UI callbacks usually take `(Element* pOwner, int iEvent, int iData0, int
+iData1, Element* pSource)`, but a handler often reads only some of them, and
+the unused ones show up only as stack offsets. If the original reads
+`[esp+0x28]` where your one-argument version reads `[esp+0x18]`, the function
+has more parameters; count the offsets (`+4` first argument, `+8` second, ...)
+and declare all of them, even unused ones. A condition on `[esp+0xc]` is on the
+third argument, and a forwarded call pushes arguments last-to-first, so
+`push a5; push a4; push 0x20; push a2; push a1` is `f(a1, a2, 0x20, a4, a5)`.
+
+## A key built after the menu lookup
+
+`FindMenu(id)` followed by a call that also takes the id as a `PropertyKey`
+argument compiles in the original's order only when the lookup is its own
+statement first: `Element* pMenu = UI_FindMenu(id); PropertyKey kKey;
+kKey.m_id = id; f(a, kKey, c, d, pMenu);`. Written as one expression the key is
+built first and every register after it shifts. A key loaded as a whole dword
+from the global (`mov ecx,[id]`) is `*(PropertyKey*)&g_id`.
+
+## Yes/no message boxes
+
+The prompt is `UI_ShowQuestionBox(GetGameSettingValue(text), ...(0x44 yes),
+...(0x45 no), 0)` with the settings nested in the call (they are evaluated last
+to first, so the 4th argument is pushed first), followed by a separate
+`Element* pMessage = UI_FindMenu(g_idMenuMessage); pMessage->SetProperty(
+g_idMenuMessage_on_result, (int)&Handler, 0x20);` statement.
