@@ -17,23 +17,6 @@ float BaseObject::GetScale() {
     return 1.0f;
 }
 
-// NOT MATCHING YET (0x004f0ff0): 65 bytes against 64. The original inverts and
-// shifts only `al` (`not al; shr al, 3; and al, 1`); masks, casts and
-// bit-fields all compile to the 32-bit forms.
-bool BaseObject::IsActorInstance() {
-    switch (m_kObjectType.m_iType) {
-    case 'CTNC':
-    case 'CCPN':
-    case 'CERC':
-        return true;
-    case 'AERC':
-    case 'TNOC':
-    case '_CPN':
-        return !((((Actor*)this)->m_uiActorFlags >> 3) & 1);
-    }
-    return false;
-}
-
 // NOT MATCHING YET (0x004f10d0): the original shares one `return 0` between
 // the instance tags and the flag test, ahead of the second comparison branch;
 // a switch duplicates it and calling IsActorInstance() compiles longer.
