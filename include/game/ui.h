@@ -95,6 +95,7 @@ public:
     // hide event; its menu is laid out unless already waiting for an update.
     void ShowWithEvent(bool bFireEvent);            // 0x00582f20 (MWSE setMenuVisibleWithEvent)
     void HideWithEvent(bool bFireEvent);            // 0x00582fb0
+    void SetFlag57F2(int iFlag);                    // 0x0057f2a0: placeholder name
     bool CheckMouseEventInElement(int iX, int iY);  // 0x00587730
     void UpdateScreenPosition();                   // 0x00587050: working name; updates the position
     void UpdateElementSceneNode();                 // 0x005871b0: working name; updates the scene node
@@ -428,6 +429,13 @@ bool UI_InventorySelectFilterHasCharge();      // 0x005c6b00
 bool UI_InputMenuTextEvent(Element* pOwner, int iB, int iC, int iD);   // 0x005c7f80
 void UI_RefreshLevelUpMenu();                  // 0x005da820
 void UI_UpdateMapAndMultiMenus(int iArg);      // 0x005eca80
+// Refresh handlers of the dialog, inventory and map menus (working names).
+int UI_GetDialogAnswer();                      // 0x005c0740: -1 when none
+void UI_RefreshDialogMenu();                   // 0x005c0b10
+void UI_ShowInventoryMenuQuietly();           // 0x005d1a80
+bool UI_MapMenuToggleEvent(Element* pMenu);    // 0x005eb710
+bool UI_MapMenuUpdateEvent(Element* pMenu);    // 0x005ebc50
+void UI_RefreshMapMenuIfOpen();                // 0x005ec9d0
 void UI_OpenVideoMenu();                       // 0x00637f60
 // The video menu's other handlers (working names, in address order).
 void UI_CloseVideoMenu();                      // 0x00637ff0

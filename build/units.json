@@ -4926,6 +4926,36 @@
       ]
     },
     {
+      "source": "src/game/menu_refresh_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c0740",
+          "name": "?UI_GetDialogAnswer@@YAHXZ"
+        },
+        {
+          "address": "0x005c0b10",
+          "name": "?UI_RefreshDialogMenu@@YAXXZ"
+        },
+        {
+          "address": "0x005d1a80",
+          "name": "?UI_ShowInventoryMenuQuietly@@YAXXZ"
+        },
+        {
+          "address": "0x005eb710",
+          "name": "?UI_MapMenuToggleEvent@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x005ebc50",
+          "name": "?UI_MapMenuUpdateEvent@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x005ec9d0",
+          "name": "?UI_RefreshMapMenuIfOpen@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_manager.cpp",
       "module": "game",
       "functions": [
