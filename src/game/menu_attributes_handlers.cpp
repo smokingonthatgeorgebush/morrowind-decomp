@@ -12,7 +12,6 @@ extern UI_ID g_idMenuBarter;                    // 0x007d2704
 extern UI_ID g_idMenuBarter_ObjectRefr;         // 0x007d284e
 extern UI_ID g_idMenuBirthSign;                 // 0x007d2908
 
-void FUN_005b0870();
 
 void UI_OpenAttributesMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuAttributes);
@@ -56,7 +55,7 @@ void UI_SetBarterObjectRefr(int iObjectRefr) {
 
 bool UI_CloseBirthSignMenu(Element* pSource) {
     if (pSource) {
-        FUN_005b0870();
+        UI_ShowClassChoiceMenu();
         Element* pMenu = UI_FindMenu(g_idMenuBirthSign);
         if (pMenu) delete pMenu;
     }
