@@ -368,6 +368,11 @@ class MenuController {
 public:
     void FUN_005984c0();                            // 0x005984c0
     void LeaveLoadingMenuMode();                    // closes the loading screen's menu mode
+    // 1 when the menu is enabled, or the character generation state is below 0. Working names.
+    int IsInventoryMenuUsable();                  // 0x00596810
+    int IsStatsMenuUsable();                      // 0x00596840
+    int IsMagicMenuUsable();                      // 0x00596870
+    int IsMapMenuUsable();                        // 0x005968a0
     void SetInventoryMenuEnabled(bool bEnabled);   // 0x005968d0
     // Whether the HUD is to be shown. Working name.
     bool IsHudVisible();                    // 0x00596840
