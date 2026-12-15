@@ -36,7 +36,9 @@ float GetWaterDepthAt(const NiPoint3* pPoint) {
 
 // NOT MATCHING YET (0x0053b580): the inlined GetWaterDepthAt keeps the default
 // depth on the x87 stack; ours stores it with an integer move (149 bytes against
-// 153). Tried a local, reversing the comparison and an if.
+// 153). Tried a local, reversing the comparison and an if, and (retry) the
+// body inlined into a fDepth local with a shared fZero, in both comparison
+// orders (157 bytes).
 bool IsSwimmingDepthAt(MobileActor* pActor, const NiPoint3* pPoint) {
     return GetWaterDepthAt(pPoint) > pActor->m_fHeight * 0.75f ? true : false;
 }

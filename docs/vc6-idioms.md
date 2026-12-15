@@ -812,3 +812,22 @@ it. A `break` plus an `i < N` test costs an extra compare and jump each. Declare
 the loop variables above the first `goto`, since a jump may not skip an
 initialisation. An unsigned countdown wants `i != 0` (a `test`/`je`), not
 `i > 0` (which gives `jbe`).
+
+## UI event handlers: the element is often the fifth parameter
+
+A `bool` handler that reads a property of "the clicked element" and ignores its
+other arguments takes `(int, int, int, int, Element*)`. If the stack offsets
+read `[esp+0x28]` where yours read `[esp+0x18]`, the element is further along
+than you think. A property setter whose value arrives in a register
+(`mov eax,2; push eax; ... call SetProperty`) is the `PropertyValue` overload
+with a local `PropertyValue` holding the integer, not the plain `int` overload.
+When a `FindChild` result feeds a later call whose arguments are pushed first,
+put the `FindChild` in its own local so it is evaluated before them.
+
+## A body inlined into one caller is an out-of-line method plus a static inline copy
+
+When a function (`IsExteriorGridInMemory`) is called elsewhere and also appears
+inline inside a sibling (`IsCellInMemory`), write the body twice: the method,
+and a `static inline` helper used by the sibling. A tail `return a < b;` that
+adds an unwanted `xor eax,eax` before the compare is fixed by
+`bool bIn = a < b; return bIn;`.
