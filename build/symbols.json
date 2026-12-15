@@ -2512,6 +2512,11 @@
     "?UI_SetOptionsPage@@YAXH@Z": "0x005ff260",
     "?UI_ShowQuestionBox@@YAXPBD00H@Z": "0x005f1aa0",
     "?g_bMessageKeepMenuMode@@3_NA": "0x007d49e8",
-    "?UI_ConfirmEvent5F0C60@@YA_NPAVElement@@HHH0@Z": "0x005f0c60"
+    "?UI_ConfirmEvent5F0C60@@YA_NPAVElement@@HHH0@Z": "0x005f0c60",
+    "?UI_BuildAudioMenu@@YAXPAVElement@@@Z": "0x005a10d0",
+    "?UI_BuildPrefsMenu@@YAXPAVElement@@@Z": "0x00600fd0",
+    "?UI_BuildControlsMenu@@YAXPAVElement@@@Z": "0x005bb9f0",
+    "?UI_BuildVideoMenu@@YAXPAVElement@@@Z": "0x006372a0",
+    "?UI_BuildAttributesMenu@@YAXPAVElement@@@Z": "0x0059f3d0"
   }
 }
