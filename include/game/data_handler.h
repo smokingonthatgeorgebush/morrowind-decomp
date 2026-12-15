@@ -103,7 +103,8 @@ public:
     void DrawCellMapMarker(Cell* pCell, int iUnknown);         // 0x004c8540
     void DeleteAllCellMapImages();                                       // calls Cell::DeleteMapImage(0) on every cell
     Cell* GetCellByGrid(int iX, int iY);                       // 0x004baa10
-    void FUN_004baaf0(Cell* pCell);                            // 0x004baaf0
+    // Resets the visuals of the cell's references and fades it out; skips deleted cells. Working name.
+    void ReleaseCell(Cell* pCell);                             // 0x004baaf0 (wraps 0x004bab00)
     TES3File* GetGameFile(const char* pcName);                 // 0x004baf80
     const char* GetBaseAnimationFile(int iSex, int iFirstPerson);   // 0x004c2720
 
