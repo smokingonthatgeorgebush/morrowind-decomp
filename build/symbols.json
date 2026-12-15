@@ -2517,6 +2517,7 @@
     "?UI_BuildVideoMenu@@YAXPAVElement@@@Z": "0x006372a0",
     "?UI_BuildAttributesMenu@@YAXPAVElement@@@Z": "0x0059f3d0",
     "?UI_ShowClassChoiceMenu@@YAXXZ": "0x005b0870",
-    "?ReleaseCell@NonDynamicData@@QAEXPAVCell@@@Z": "0x004baaf0"
+    "?ReleaseCell@NonDynamicData@@QAEXPAVCell@@@Z": "0x004baaf0",
+    "?Unload@ExteriorCellData@@QAEXXZ": "0x00483410"
   }
 }
