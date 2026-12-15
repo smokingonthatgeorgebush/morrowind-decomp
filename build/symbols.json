@@ -2544,6 +2544,7 @@
     "?g_acLevelUpClassIconPath@@3PADA": "0x007d53f8",
     "?FUN_0047a960@@YAHPBDPAD@Z": "0x0047a960",
     "?FUN_00590d90@MenuInputController@@QAEXPAX0H@Z": "0x00590d90",
-    "?FUN_005c0960@@YAXPAX0@Z": "0x005c0960"
+    "?FUN_005c0960@@YAXPAX0@Z": "0x005c0960",
+    "?FUN_00642820@@YAXPAVElement@@HHHH@Z": "0x00642820"
   }
 }
