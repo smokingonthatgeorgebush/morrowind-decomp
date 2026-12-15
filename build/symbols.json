@@ -2505,6 +2505,9 @@
     "?SetShowSubtitles@WorldController@@QAEX_N@Z": "0x00411970",
     "?UI_CtrlsConfirmEvent@@YA_NPAVElement@@HHH0@Z": "0x005bc620",
     "?UI_OpenGameMenu@@YAXH@Z": "0x005fc540",
-    "?UI_VideoConfirmEvent@@YA_NPAVElement@@HHH0@Z": "0x006383e0"
+    "?UI_VideoConfirmEvent@@YA_NPAVElement@@HHH0@Z": "0x006383e0",
+    "?FUN_005fcb30@@YAXPAVElement@@@Z": "0x005fcb30",
+    "?UI_OptionsQuitConfirmEvent@@YA_NPAVElement@@HHH0@Z": "0x005fdfa0",
+    "?RemoveProperty@Element@@QAEXF@Z": "0x00582a70"
   }
 }
