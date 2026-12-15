@@ -131,6 +131,8 @@ public:
     void ForgetItemData(ItemData* pItemData);      // 0x00410740: working name; forgets references to an item data
     // The setting's raw value: a long, or a string setting's char*.
     long GetGameSettingValue(int iGameSetting);    // 0x0040f930
+    // Sets m_bShowSubtitles and writes it to the settings file. Working name.
+    void SetShowSubtitles(bool bShow);             // 0x00411970
     void FlashHitFader(float fUnused);             // 0x004117d0: working name; flashes the hit fader (the player was hurt)
     // The cursor stays hidden while m_bCursorOff is set.
     void SetCursorHidden(bool bHidden);            // 0x004106c0

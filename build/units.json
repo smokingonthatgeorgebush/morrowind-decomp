@@ -4638,6 +4638,52 @@
       ]
     },
     {
+      "source": "src/game/menu_prefs_buttons.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00601cd0",
+          "name": "?UI_OpenPrefsMenu@@YAXXZ"
+        },
+        {
+          "address": "0x00601d50",
+          "name": "?UI_ClosePrefsMenu@@YAXXZ"
+        },
+        {
+          "address": "0x00601d90",
+          "name": "?UI_PrefsToGame@@YA_NXZ"
+        },
+        {
+          "address": "0x00601dd0",
+          "name": "?UI_PrefsToAudio@@YA_NXZ"
+        },
+        {
+          "address": "0x00601e10",
+          "name": "?UI_PrefsToVideo@@YA_NXZ"
+        },
+        {
+          "address": "0x00601e50",
+          "name": "?UI_PrefsToControls@@YA_NXZ"
+        },
+        {
+          "address": "0x00601ea0",
+          "name": "?UI_PrefsToggleQuickSaveWhenResting@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x00601f30",
+          "name": "?UI_PrefsToggleUseBestAttack@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x00601fc0",
+          "name": "?UI_PrefsToggleSubtitles@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x00602270",
+          "name": "?UI_PrefsToggleCursorOff@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_manager.cpp",
       "module": "game",
       "functions": [
