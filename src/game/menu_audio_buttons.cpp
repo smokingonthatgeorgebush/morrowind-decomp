@@ -14,10 +14,6 @@ extern UI_ID g_idMenuAudio_DetailSlider;    // 0x007d2674
 extern UI_ID g_idMenuAudio_3DButton;        // 0x007d2572
 extern UI_ID g_idPartScrollBar_current;     // 0x007d8078
 
-void FUN_00637f60();
-void FUN_005bc3d0();
-void FUN_00601cd0();
-void FUN_005fc540(int iUnknown);
 void FUN_005a1e10();
 void FUN_005a10d0(Element* pMenu);
 void FUN_005ff260(int iUnknown);
@@ -28,27 +24,11 @@ void UI_CloseAudioMenu() {
     if (pMenu) delete pMenu;
 }
 
-bool UI_AudioToGame() {
-    Element* pMenu = UI_FindMenu(g_idMenuAudio);
-    if (g_pGame) g_pGame->FUN_004293a0();
-    if (pMenu) delete pMenu;
-    FUN_00637f60();
-    return true;
-}
-
 bool UI_AudioToVideo() {
     Element* pMenu = UI_FindMenu(g_idMenuAudio);
     if (g_pGame) g_pGame->FUN_004293a0();
     if (pMenu) delete pMenu;
-    FUN_005bc3d0();
-    return true;
-}
-
-bool UI_AudioToPrefs() {
-    Element* pMenu = UI_FindMenu(g_idMenuAudio);
-    if (g_pGame) g_pGame->FUN_004293a0();
-    if (pMenu) delete pMenu;
-    FUN_00601cd0();
+    UI_OpenVideoMenu();
     return true;
 }
 
@@ -56,7 +36,23 @@ bool UI_AudioToControls() {
     Element* pMenu = UI_FindMenu(g_idMenuAudio);
     if (g_pGame) g_pGame->FUN_004293a0();
     if (pMenu) delete pMenu;
-    FUN_005fc540(0);
+    UI_OpenControlsMenu();
+    return true;
+}
+
+bool UI_AudioToPrefs() {
+    Element* pMenu = UI_FindMenu(g_idMenuAudio);
+    if (g_pGame) g_pGame->FUN_004293a0();
+    if (pMenu) delete pMenu;
+    UI_OpenPrefsMenu();
+    return true;
+}
+
+bool UI_AudioToGame() {
+    Element* pMenu = UI_FindMenu(g_idMenuAudio);
+    if (g_pGame) g_pGame->FUN_004293a0();
+    if (pMenu) delete pMenu;
+    UI_OpenGameMenu(0);
     return true;
 }
 

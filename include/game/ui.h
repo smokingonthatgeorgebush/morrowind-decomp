@@ -403,12 +403,14 @@ extern Element* g_pUIHelpRoot;   // 0x007d1c74
 Element* UI_FindMenu(UI_ID id);                // 0x00595370
 Element* UI_CreateMenu(UI_ID id);
 // The audio menu and its handlers (working names, in address order).
+void UI_OpenVideoMenu();                       // 0x00637f60
+void UI_OpenGameMenu(int iUnknown);            // 0x005fc540: the options menu
 void UI_OpenAudioMenu();                       // 0x005a1a70
 void UI_CloseAudioMenu();                      // 0x005a1ae0
-bool UI_AudioToGame();                         // 0x005a1b20: closes it and opens the game menu
-bool UI_AudioToVideo();                        // 0x005a1b60
+bool UI_AudioToVideo();                         // 0x005a1b20: closes it and opens the video menu
+bool UI_AudioToControls();                        // 0x005a1b60
 bool UI_AudioToPrefs();                        // 0x005a1ba0
-bool UI_AudioToControls();                     // 0x005a1be0
+bool UI_AudioToGame();                     // 0x005a1be0
 bool UI_AudioMasterSlider();                   // 0x005a1c30
 bool UI_AudioVoiceSlider();                    // 0x005a1cb0
 bool UI_AudioDetailSlider();                   // 0x005a2050 (the footstep volume)
@@ -417,10 +419,10 @@ bool UI_Audio3DButton();                       // 0x005a2170
 // The preferences menu and its handlers (working names, in address order).
 void UI_OpenPrefsMenu();                       // 0x00601cd0
 void UI_ClosePrefsMenu();                      // 0x00601d50
-bool UI_PrefsToGame();                         // 0x00601d90
+bool UI_PrefsToVideo();                         // 0x00601d90
 bool UI_PrefsToAudio();                        // 0x00601dd0
-bool UI_PrefsToVideo();                        // 0x00601e10
-bool UI_PrefsToControls();                     // 0x00601e50
+bool UI_PrefsToControls();                        // 0x00601e10
+bool UI_PrefsToGame();                     // 0x00601e50
 bool UI_PrefsToggleQuickSaveWhenResting(Element* pButton);   // 0x00601ea0
 bool UI_PrefsToggleUseBestAttack(Element* pButton);          // 0x00601f30
 bool UI_PrefsToggleSubtitles(Element* pButton);              // 0x00601fc0
