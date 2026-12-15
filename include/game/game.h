@@ -21,6 +21,7 @@ class Game {
 public:
     void RenderNextFrame(int iRenderType);   // 0x0041be90
     void ClearTarget();                      // 0x0041cd00
+    void FUN_004293a0();                     // 0x004293a0
 
     Game();                                  // 0x004f51e0
     // Slots in vtable order; field names are the registry values'.
