@@ -4726,6 +4726,44 @@
       ]
     },
     {
+      "source": "src/game/menu_video_buttons.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00637f60",
+          "name": "?UI_OpenVideoMenu@@YAXXZ"
+        },
+        {
+          "address": "0x00637ff0",
+          "name": "?UI_CloseVideoMenu@@YAXXZ"
+        },
+        {
+          "address": "0x00638030",
+          "name": "?UI_VideoToAudio@@YA_NXZ"
+        },
+        {
+          "address": "0x00638070",
+          "name": "?UI_VideoToControls@@YA_NXZ"
+        },
+        {
+          "address": "0x006380b0",
+          "name": "?UI_VideoToPrefs@@YA_NXZ"
+        },
+        {
+          "address": "0x006380f0",
+          "name": "?UI_VideoToGame@@YA_NXZ"
+        },
+        {
+          "address": "0x00638240",
+          "name": "?UI_VideoGammaSlider@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x00638350",
+          "name": "?UI_VideoAskConfirm@@YA_NPAVElement@@HHHH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_manager.cpp",
       "module": "game",
       "functions": [

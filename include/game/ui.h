@@ -404,6 +404,14 @@ Element* UI_FindMenu(UI_ID id);                // 0x00595370
 Element* UI_CreateMenu(UI_ID id);
 // The audio menu and its handlers (working names, in address order).
 void UI_OpenVideoMenu();                       // 0x00637f60
+// The video menu's other handlers (working names, in address order).
+void UI_CloseVideoMenu();                      // 0x00637ff0
+bool UI_VideoToAudio();                        // 0x00638030
+bool UI_VideoToControls();                     // 0x00638070
+bool UI_VideoToPrefs();                        // 0x006380b0
+bool UI_VideoToGame();                         // 0x006380f0
+bool UI_VideoGammaSlider(Element* pSlider);    // 0x00638240: gamma is (value + 50) / 100
+bool UI_VideoAskConfirm(Element* pOwner, int iEvent, int iData0, int iData1, int iSelection);   // 0x00638350
 void UI_OpenGameMenu(int iUnknown);            // 0x005fc540: the options menu
 void UI_OpenAudioMenu();                       // 0x005a1a70
 void UI_CloseAudioMenu();                      // 0x005a1ae0
