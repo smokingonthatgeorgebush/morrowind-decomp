@@ -11,6 +11,7 @@
 
 class Birthsign;
 class Cell;
+class Static;
 class Class;
 class Dialogue;
 class Faction;
@@ -103,6 +104,8 @@ public:
     void DrawCellMapMarker(Cell* pCell, int iUnknown);         // 0x004c8540
     void DeleteAllCellMapImages();                                       // calls Cell::DeleteMapImage(0) on every cell
     Cell* GetCellByGrid(int iX, int iY);                       // 0x004baa10
+    // Working name; the result is unused by its caller.
+    void* FindNearestMarker(Static* pMarker, const float* pfPosition, int iFlag, int iIndex);   // 0x004b96f0
     // Resets the visuals of the cell's references and fades it out; skips deleted cells. Working name.
     void ReleaseCell(Cell* pCell);                             // 0x004baaf0 (wraps 0x004bab00)
     TES3File* GetGameFile(const char* pcName);                 // 0x004baf80
@@ -179,6 +182,7 @@ struct SoundBuffer;
 // How many cells the two buffers hold. Working names.
 extern unsigned int g_uiExteriorCellBufferSize;   // 0x007c9b48
 extern unsigned int g_uiInteriorCellBufferSize;   // 0x007c9b10
+extern int g_iBackgroundThreadPriority;           // 0x007c9b30: working name
 
 extern bool g_bSoundsUnderwater;   // 0x007c9c9c: SetSoundsUnderwater's state
 
@@ -240,6 +244,18 @@ public:
     void ClearCollisionReferenceGrid();   // 0x00488920
     // Unloads the fully loaded cells of the 3x3 around the player. Working name.
     void UnloadLoadedExteriorCells();     // 0x00487040
+    // Sets the current cell: the interior one, else the exterior cell under the player. Working name.
+    void UpdateCurrentCell();             // 0x0048e360
+    // Starts the background loading thread (or just releases its lock when it already runs). Working name.
+    void ResumeBackgroundThread();        // 0x0048f940
+    // Loads the exterior cells around the central grid cell. Working name.
+    void LoadExteriorCells(bool bFlag);   // 0x00484f60
+    // Recentres the grid on a position (when no interior cell is current) and loads the cells around it. Working name.
+    void SetCentralPosition(const float* pfPosition, bool bFlag);   // 0x00485610
+    // For the temple and divine markers: finds the nearest marker to the player (or to the last exterior cell when inside). Working name.
+    void FindMarkerNearPlayer(Static* pMarker);   // 0x0048ef40
+    // Unloads the three cells of one edge of the 3x3 (the direction bit 1, 2, 4 or 8). Working name.
+    void UnloadExteriorEdge(int iDirection);   // 0x00487210
     // Releases the cells of the exterior buffer, or with bKeepNeeded only those that are not the current interior cell nor within the 3x3 around the player. Working name.
     void ReleaseBufferedExteriorCells(bool bKeepNeeded);   // 0x0048a1f0
     // The land render data (in the background 5x5 or the 3x3 grid) whose first field is the given pointer. Working name.
@@ -296,7 +312,8 @@ public:
     volatile bool m_bBackgroundThreadRunning;                       // +0xB511
     char m_acUnknownB512[2];                               // +0xB512
     int m_iUnknownB514;                                    // +0xB514
-    char m_acUnknownB518[4];                               // +0xB518
+    bool m_bUnknownB518;                                   // +0xB518: cleared when the thread resumes
+    char m_acUnknownB519[3];                               // +0xB519
     int m_iThreadSleepTime;                                // +0xB51C
     int m_iUnknownB520;                                    // +0xB520
     char m_acUnknownB524[4];                               // +0xB524

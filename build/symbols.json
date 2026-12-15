@@ -2518,6 +2518,11 @@
     "?UI_BuildAttributesMenu@@YAXPAVElement@@@Z": "0x0059f3d0",
     "?UI_ShowClassChoiceMenu@@YAXXZ": "0x005b0870",
     "?ReleaseCell@NonDynamicData@@QAEXPAVCell@@@Z": "0x004baaf0",
-    "?Unload@ExteriorCellData@@QAEXXZ": "0x00483410"
+    "?Unload@ExteriorCellData@@QAEXXZ": "0x00483410",
+    "?FindNearestMarker@NonDynamicData@@QAEPAXPAVStatic@@PBMHH@Z": "0x004b96f0",
+    "?UpdateClipRect@Element@@QAEXXZ": "0x00586c80",
+    "?SetCentralGrid@WaterController@@QAEXHH@Z": "0x0051ba20",
+    "?LoadExteriorCells@DataHandler@@QAEX_N@Z": "0x00484f60",
+    "?g_iBackgroundThreadPriority@@3HA": "0x007c9b30"
   }
 }

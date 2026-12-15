@@ -5168,6 +5168,16 @@
       ]
     },
     {
+      "source": "src/game/menu_event_checks.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005b2370",
+          "name": "?UI_SaveMenuPositionIfAny@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_misc_handlers2.cpp",
       "module": "game",
       "functions": [
@@ -115807,12 +115817,20 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00485610",
+          "name": "?SetCentralPosition@DataHandler@@QAEXPBM_N@Z"
+        },
+        {
           "address": "0x00485820",
           "name": "?GetExteriorCell@DataHandler@@QAEPAVCell@@HH@Z"
         },
         {
           "address": "0x00487040",
           "name": "?UnloadLoadedExteriorCells@DataHandler@@QAEXXZ"
+        },
+        {
+          "address": "0x00487210",
+          "name": "?UnloadExteriorEdge@DataHandler@@QAEXH@Z"
         },
         {
           "address": "0x00488830",
@@ -115835,12 +115853,20 @@
           "name": "?IsExteriorCellBuffered@DataHandler@@QAE_NHH@Z"
         },
         {
+          "address": "0x0048e360",
+          "name": "?UpdateCurrentCell@DataHandler@@QAEXXZ"
+        },
+        {
           "address": "0x0048eb10",
           "name": "?WaitForBackgroundThread@DataHandler@@QAEXXZ"
         },
         {
           "address": "0x0048ed20",
           "name": "?SetTotalRecords@DataHandler@@QAEXI_N@Z"
+        },
+        {
+          "address": "0x0048f940",
+          "name": "?ResumeBackgroundThread@DataHandler@@QAEXXZ"
         },
         {
           "address": "0x004902d0",

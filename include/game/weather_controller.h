@@ -29,7 +29,8 @@ public:
     float m_fTransitionDelta;              // +0x08
     float m_fGlareView;                    // +0x0C
     WeatherController* m_pController;      // +0x10
-    char m_pad14[0xE0 - 0x14];
+    char m_pad14[0xD4 - 0x14];
+    float m_afColourD4[3];                 // +0xD4: a colour the controller blends (working name)
     float m_fPrecipitationAmount;          // +0xE0: working name; used for rain, thunder and snow
 };
 
@@ -72,6 +73,8 @@ struct WeatherClouds {
 class WeatherController {
 public:
     void UpdateClouds(float fDeltaTime);   // 0x0043ec20
+    // The current weather's colour at +0xD4, or the blend with the next weather's. Working name.
+    void GetBlendedColour(struct Vector3* pkOut);   // 0x00443290
     void UpdateCloudLayer(float fDeltaTime, void* pShape, void* pTexture, float fAlpha);   // 0x0043ed00: working name
     int GetCurrentWeatherIndex();          // 0x004424e0: -1 without a weather
     void SetBackgroundToFog(NiPointer<NiRenderer> spRenderer);   // 0x0043eb20

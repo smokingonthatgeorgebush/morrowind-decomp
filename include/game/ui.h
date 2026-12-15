@@ -88,6 +88,10 @@ public:
     // Recomputes the absolute position from the parent's, flagging a change,
     // then does the same for the children. Working name.
     void UpdateAbsolutePosition();                                      // 0x00586b00
+    // Working names: recomputes the clip rectangle from the parent's limits, and does so down the tree
+    // for visible elements whose position, size or visibility changed (or whose parent's did).
+    void UpdateClipRect();                                              // 0x00586c80
+    void UpdateClipRectTree();                                          // 0x00586c00
     void SetColour(int iRed, int iGreen, int iBlue, float fAlpha);       // 0x0057f490
     void SetColourFloat(float fRed, float fGreen, float fBlue, float fAlpha);   // 0x0057f440: working name; 0-1 components
     // The colour of a palette property. Working name.
@@ -584,6 +588,8 @@ bool UI_RequestMenuModeOff(UI_ID idMenu);      // 0x00595270: the id is unused
 const char* UI_GetIDName(UI_ID id);            // 0x0057b220
 void UpdateMenuFocus();                            // 0x005958e0: working name; updates the menu focus
 void UI_SaveMenuPosition(Element* pMenu, int iUnknown);   // 0x00596fa0
+// Saves the position of the menu when there is one (the property id 0xFFFF80B4). Working names.
+void UI_SaveMenuPositionIfAny(Element* pMenu);   // 0x005b2370
 void UI_UpdateInventoryTiles();                // 0x005cc910
 // The message for gold gained or lost. Working name.
 void UI_ShowItemRemovedMessage(BaseObject* pItem, int iUnknown, int iCount);   // 0x005d2150
