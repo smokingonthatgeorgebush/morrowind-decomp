@@ -11,3 +11,15 @@ void InputController::PromoteSecondBinding(int iDevice, int iCode) {
         }
     }
 }
+
+void InputController::SetBinding(int iAction, int iDevice, int iCode) {
+    if (iDevice == 0 && (iCode == 0xB7 || iCode == 1 || iCode == 0x29)) return;
+    PromoteSecondBinding(iDevice, iCode);
+    if (iDevice <= 1) {
+        m_akBindings[iAction].m_kFirst.m_iDevice = iDevice;
+        m_akBindings[iAction].m_kFirst.m_iCode = iCode;
+    } else {
+        m_akBindings[iAction].m_kSecond.m_iDevice = iDevice;
+        m_akBindings[iAction].m_kSecond.m_iCode = iCode;
+    }
+}

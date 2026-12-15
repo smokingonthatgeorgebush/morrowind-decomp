@@ -286,3 +286,21 @@ void DataHandler::ResumeBackgroundThread() {
         m_pCriticalSection->Leave();
     }
 }
+
+bool DataHandler::IsExteriorGridInMemory(int iX, int iY, bool bCurrentOnly) {
+    if (bCurrentOnly) {
+        if (m_pCurrentInteriorCell) return false;
+    } else {
+        for (unsigned int i = 0; i < g_uiExteriorCellBufferSize; i++) {
+            if (m_ppExteriorCellBuffer[i] && m_ppExteriorCellBuffer[i]->GetExteriorGridX() == iX
+                && m_ppExteriorCellBuffer[i]->GetExteriorGridY() == iY) return true;
+        }
+    }
+    int iFirstX = m_iCentralGridX - 1;
+    int iFirstY = m_iCentralGridY - 1;
+    if (iX < iFirstX) return false;
+    if (iX >= iFirstX + 3) return false;
+    if (iY < iFirstY) return false;
+    bool bIn = iY < iFirstY + 3;
+    return bIn;
+}
