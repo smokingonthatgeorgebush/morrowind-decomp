@@ -2556,6 +2556,9 @@
     "?g_bUnknown7B62C8@@3_NA": "0x007b62c8",
     "?g_bUnknown7D3E16@@3_NA": "0x007d3e16",
     "?FUN_005e1400@@YAXPAVElement@@@Z": "0x005e1400",
-    "?FUN_00595270@@YAXH@Z": "0x00595270"
+    "?FUN_00595270@@YAXH@Z": "0x00595270",
+    "?FUN_0061db40@@YAXXZ": "0x0061db40",
+    "?FUN_005c7fc0@@YAXHHHHH@Z": "0x005c7fc0",
+    "?FUN_005c5bc0@@YAXHHHHH@Z": "0x005c5bc0"
   }
 }

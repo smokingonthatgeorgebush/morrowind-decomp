@@ -5382,6 +5382,32 @@
       ]
     },
     {
+      "source": "src/game/menu_misc_forwards.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005ba680",
+          "name": "?UI_ShowSkillsFromEvent@@YA_NHHHHH@Z"
+        },
+        {
+          "address": "0x005c6c40",
+          "name": "?UI_InventorySelectToTile@@YA_NHHHHH@Z"
+        },
+        {
+          "address": "0x005c8130",
+          "name": "?UI_ForwardToFUN005c7fc0@@YA_NHHHHH@Z"
+        },
+        {
+          "address": "0x00608af0",
+          "name": "?UI_QuickMenuAssignSelected@@YA_NXZ"
+        },
+        {
+          "address": "0x006300b0",
+          "name": "?UI_CloseSwimFillBar@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_element_property_wrappers.cpp",
       "module": "game",
       "functions": [
