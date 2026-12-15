@@ -4548,8 +4548,46 @@
           "name": "?SetPaletteColour@Element@@QAEXF@Z"
         },
         {
+          "address": "0x00586b00",
+          "name": "?UpdateAbsolutePosition@Element@@QAEXXZ"
+        },
+        {
           "address": "0x00587160",
           "name": "?UpdateSceneNodeIfShown@Element@@QAEX_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_help_menu.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00595dc0",
+          "name": "?UI_ExpireHelpMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_menu_hiding.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00596610",
+          "name": "?UI_HideMenusExcept@@YGXF@Z"
+        },
+        {
+          "address": "0x00596680",
+          "name": "?UI_ShowMenusHiddenBy@@YGXF@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_menu_restore.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00596790",
+          "name": "?UI_ShowCursorAndRestoreMenus@@YAXXZ"
         }
       ]
     },

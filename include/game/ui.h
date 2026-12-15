@@ -85,6 +85,9 @@ public:
     // culled; always when its parent is a root, otherwise only if bUpdate.
     // Working name.
     void UpdateSceneNodeIfShown(bool bUpdate);                          // 0x00587160
+    // Recomputes the absolute position from the parent's, flagging a change,
+    // then does the same for the children. Working name.
+    void UpdateAbsolutePosition();                                      // 0x00586b00
     void SetColour(int iRed, int iGreen, int iBlue, float fAlpha);       // 0x0057f490
     // The colour of a palette property. Working name.
     void SetPaletteColour(UI_ID idProperty);                             // 0x0057f5b0
@@ -134,7 +137,11 @@ public:
     char m_pad080[0x88 - 0x80];
     NiAVObject* m_pSceneNode;                       // +0x088 (an NiPointer)
     void* m_pExtraData;                             // +0x08C
-    char m_pad090[0xEC - 0x90];
+    char m_pad090[0xDC - 0x90];
+    int m_iPositionX;                               // +0x0DC: relative to the parent (working name)
+    int m_iPositionY;                               // +0x0E0
+    int m_iAbsoluteX;                               // +0x0E4: parent's plus this (working name)
+    int m_iAbsoluteY;                               // +0x0E8
     int m_iWidth;                                   // +0x0EC
     int m_iHeight;                                  // +0x0F0
     int m_iChildOffsetX;                            // +0x0F4
@@ -396,6 +403,21 @@ extern Element* g_pUIHelpRoot;   // 0x007d1c74
 Element* UI_FindMenu(UI_ID id);                // 0x00595370
 Element* UI_CreateMenu(UI_ID id);
 Element* UI_FindHelpLayerMenu(UI_ID id);
+extern UI_ID g_idPartHelpMenu_lifespan;        // 0x007d7b8c
+// A property set on a menu to remember which menu id hid or showed it (an
+// unnamed property in the original). Working name.
+const Property UI_PROPERTY_MENU_OWNER_ID = -0x7FA9;
+// Hides every shown menu except the multi menu and idKeep, remembering idKeep
+// in each; and the reverse (shows the menus that remember idKeep). Working names.
+void __stdcall UI_HideMenusExcept(UI_ID idKeep);          // 0x00596610
+void __stdcall UI_ShowMenusHiddenBy(UI_ID idKeep);       // 0x00596680
+// Sets the lifespan of the help menu to 0 unless it is shown or was at the last
+// update. Working name.
+void UI_ExpireHelpMenu();                      // 0x00595dc0
+// Shows the cursor again if it was hidden, and restores every menu's
+// visibility unless the character generation state is set (as in the
+// original, a missing state counts as unset). Working name.
+void UI_ShowCursorAndRestoreMenus();           // 0x00596790
 Element* UI_GetMenuOnTop();
 bool UI_IsMenuOnTop(UI_ID id);                  // 0x005952c0
 bool UI_IsElementOnTop(Element* pMenu);         // 0x00595310
