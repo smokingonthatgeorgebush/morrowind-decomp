@@ -50,3 +50,15 @@ void Element::UpdateSceneNodeIfShown(bool bUpdate) {
         if (pNode && m_bVisible && !pNode->GetAppCulled()) pNode->Update(0.0f, false, true);
     }
 }
+
+void Element::UpdateAbsolutePosition() {
+    if (m_bVisible && m_pParent) {
+        Element* pParent = m_pParent;
+        int iOldX = m_iAbsoluteX;
+        int iOldY = m_iAbsoluteY;
+        m_iAbsoluteX = pParent->m_iAbsoluteX + m_iPositionX;
+        m_iAbsoluteY = pParent->m_iAbsoluteY + m_iPositionY;
+        if (iOldX != m_iAbsoluteX || iOldY != m_iAbsoluteY || pParent->m_bFlagPosChanged) m_bFlagPosChanged = true;
+        for (Element** pp = m_vChildren.begin(); pp != m_vChildren.end(); ) (*pp++)->UpdateAbsolutePosition();
+    }
+}
