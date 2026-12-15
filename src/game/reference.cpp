@@ -114,7 +114,9 @@ void Reference::RemoveAttachment(Attachment* pAttachment) {
 }
 
 // NOT MATCHING YET (0x004e50f0): inlines RemoveAttachment; the original saves
-// edi only on the found path and loads the type before the loop.
+// edi only on the found path and loads the type before the loop. Also tried
+// `#include <new>` (the exception-state idiom): 121 bytes against 120, no
+// closer.
 void Reference::DeleteDynamicLightAttachment() {
     Attachment* p = GetAttachment(ATTACHMENT_LIGHT);
     if (p) {

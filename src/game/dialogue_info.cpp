@@ -28,8 +28,9 @@ DialogueCondition* DialogueInfo::FindCondition(int iType) {
 
 // The one before it is found by type.
 // NOT MATCHING YET (0x004aeb60): the original reloads the type (a dead
-// `mov eax,[esi]`) before each delete (78 bytes vs 74). Tried: a destructor and
-// an inline helper with an empty switch or if on the type.
+// `mov eax,[esi]`) before each delete (78 bytes vs 74). Tried: a destructor,
+// an inline helper with an empty switch or if on the type, and `#include <new>`
+// (the exception-state idiom; no change).
 void DialogueInfo::RemoveCondition(DialogueCondition* pCondition) {
     int iType = pCondition->m_iType;
     DialogueCondition* pPrevious = 0;
