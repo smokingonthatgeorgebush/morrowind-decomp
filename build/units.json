@@ -5242,6 +5242,44 @@
       ]
     },
     {
+      "source": "src/game/weather_small.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00440920",
+          "name": "?UpdateMoons@WeatherController@@QAEXH@Z"
+        },
+        {
+          "address": "0x004424f0",
+          "name": "?GetNextWeatherIndex@WeatherController@@QAEHXZ"
+        },
+        {
+          "address": "0x0044a7f0",
+          "name": "?StopAmbientSound@WeatherWithThunder@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/player_distance.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0045c8f0",
+          "name": "?GetDistanceToPlayer@@YAMMMM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/world_timing_init.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004535d0",
+          "name": "?InitTiming@WorldController@@QAEPAV1@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_pending_event.cpp",
       "module": "game",
       "functions": [
