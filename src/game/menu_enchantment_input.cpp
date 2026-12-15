@@ -62,9 +62,12 @@ void UI_RefreshLevelUpMenu() {
     FUN_00595230(g_idMenuLevelUp);
 }
 
-// NOT MATCHING YET (0x005c6240): a check that an element is not the enchantment
-// menu, or is the inventory menu (id compared against g_idMenuEnchantment, then
-// the element against UI_FindMenu(g_idMenuInventory)). The original reloads its
-// argument from the stack after the lookup (56 bytes, no saved register); the
-// shapes tried compile to 52 bytes (`pElement &&` with `||`, nested ifs) or 59
-// bytes (`?:` with early return), all keeping the argument in esi.
+extern UI_ID g_idMenuInventory;                 // 0x007d3988
+
+bool UI_IsNotEnchantmentOrIsInventory(Element* pSource, int iB, int iC, int iD, Element* pTarget) {
+    if (pSource) {
+        if (pSource->m_id != g_idMenuEnchantment) return true;
+        if (pTarget == UI_FindMenu(g_idMenuInventory)) return true;
+    }
+    return false;
+}
