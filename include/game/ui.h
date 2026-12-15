@@ -96,6 +96,7 @@ public:
     void ShowWithEvent(bool bFireEvent);            // 0x00582f20 (MWSE setMenuVisibleWithEvent)
     void HideWithEvent(bool bFireEvent);            // 0x00582fb0
     int GetIntegerProperty(int iProperty, int iUnknown1);   // 0x005f2880: working name
+    void* GetPointerProperty(int iProperty, int iUnknown1); // 0x005d5450: working name
     void SetFlag57F2(int iFlag);                    // 0x0057f2a0: placeholder name
     bool CheckMouseEventInElement(int iX, int iY);  // 0x00587730
     void UpdateScreenPosition();                   // 0x00587050: working name; updates the position
@@ -477,6 +478,11 @@ void UI_BuildPrefsMenu(Element* pMenu);   // 0x00600fd0
 void UI_BuildControlsMenu(Element* pMenu);   // 0x005bb9f0
 void UI_BuildVideoMenu(Element* pMenu);   // 0x006372a0
 void UI_BuildAttributesMenu(Element* pMenu);   // 0x0059f3d0
+// Class message and console menu handlers (working names).
+bool UI_CloseClassMessageMenu();               // 0x005b15c0
+bool UI_RefreshConsoleMenu();                  // 0x005b2390
+void UI_RefreshConsoleForReference(void* pReference);   // 0x005b2eb0
+bool UI_ArrangeOnClickEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // 0x005b7b30
 void UI_OpenVideoMenu();                       // 0x00637f60
 // The video menu's other handlers (working names, in address order).
 void UI_CloseVideoMenu();                      // 0x00637ff0

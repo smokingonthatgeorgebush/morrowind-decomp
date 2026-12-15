@@ -5106,6 +5106,32 @@
       ]
     },
     {
+      "source": "src/game/menu_console_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005b15c0",
+          "name": "?UI_CloseClassMessageMenu@@YA_NXZ"
+        },
+        {
+          "address": "0x005b2390",
+          "name": "?UI_RefreshConsoleMenu@@YA_NXZ"
+        },
+        {
+          "address": "0x005b2eb0",
+          "name": "?UI_RefreshConsoleForReference@@YAXPAX@Z"
+        },
+        {
+          "address": "0x005b7b30",
+          "name": "?UI_ArrangeOnClickEvent@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x005d5450",
+          "name": "?GetPointerProperty@Element@@QAEPAXHH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_manager.cpp",
       "module": "game",
       "functions": [
