@@ -5382,6 +5382,48 @@
       ]
     },
     {
+      "source": "src/game/menu_sound_misc.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005984c0",
+          "name": "?UI_PlayMenuClick@@YAXXZ"
+        },
+        {
+          "address": "0x0059c010",
+          "name": "?UI_EndInvisibilityFromMenu@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_player_forward.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0045d460",
+          "name": "?ForwardWithMobilePlayer@@YAPAXPAXHHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_dialog_event_checks.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a7640",
+          "name": "?UI_BarterEventFilter@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x005be660",
+          "name": "?UI_DialogEventFilter@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x006116b0",
+          "name": "?UI_SaveEventFilter@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_open_variants.cpp",
       "module": "game",
       "functions": [
