@@ -95,6 +95,7 @@ public:
     // hide event; its menu is laid out unless already waiting for an update.
     void ShowWithEvent(bool bFireEvent);            // 0x00582f20 (MWSE setMenuVisibleWithEvent)
     void HideWithEvent(bool bFireEvent);            // 0x00582fb0
+    int GetIntegerProperty(int iProperty, int iUnknown1);   // 0x005f2880: working name
     void SetFlag57F2(int iFlag);                    // 0x0057f2a0: placeholder name
     bool CheckMouseEventInElement(int iX, int iY);  // 0x00587730
     void UpdateScreenPosition();                   // 0x00587050: working name; updates the position
@@ -443,6 +444,11 @@ void UI_CloseMessageMenu();                    // 0x005f1f90
 bool UI_CloseMapNoteEditMenu();                // 0x005f0d40
 int UI_GetMainMenuIndex(UI_ID idMenu);         // 0x005f65a0: stats 0, inventory 1, magic 2, map 3, else -1
 bool UI_MultiMagicIconEvent(Element* pOwner, int iEvent, int iData0, int iData1);   // 0x005f70c0
+// Small helpers of the notification, multi and confirmation menus (working names).
+int UI_CountNotifyMenus();                     // 0x005f9660
+void UI_SetMultiSneakIcon(const char* pcText); // 0x005f53b0
+void UI_SetMultiMenuIconFlag(UI_ID idIcon, int iFlag);   // 0x005f67d0
+bool UI_AskConfirm5F0C00();                    // 0x005f0c00
 void UI_OpenVideoMenu();                       // 0x00637f60
 // The video menu's other handlers (working names, in address order).
 void UI_CloseVideoMenu();                      // 0x00637ff0

@@ -4986,6 +4986,32 @@
       ]
     },
     {
+      "source": "src/game/menu_misc_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f0c00",
+          "name": "?UI_AskConfirm5F0C00@@YA_NXZ"
+        },
+        {
+          "address": "0x005f2880",
+          "name": "?GetIntegerProperty@Element@@QAEHHH@Z"
+        },
+        {
+          "address": "0x005f53b0",
+          "name": "?UI_SetMultiSneakIcon@@YAXPBD@Z"
+        },
+        {
+          "address": "0x005f67d0",
+          "name": "?UI_SetMultiMenuIconFlag@@YAXFH@Z"
+        },
+        {
+          "address": "0x005f9660",
+          "name": "?UI_CountNotifyMenus@@YAHXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_manager.cpp",
       "module": "game",
       "functions": [
