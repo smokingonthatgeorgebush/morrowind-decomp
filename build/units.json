@@ -5196,6 +5196,32 @@
       ]
     },
     {
+      "source": "src/game/menu_stat_events.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d7c90",
+          "name": "?UI_ToggleUnknown7D3E15@@YA_NHHHHPAVElement@@@Z"
+        },
+        {
+          "address": "0x0060c9c0",
+          "name": "?UI_RaceSexSkillsClick@@YA_NHHHHPAVElement@@@Z"
+        },
+        {
+          "address": "0x00627390",
+          "name": "?UI_StatMessageClick@@YA_NHHHHPAVElement@@@Z"
+        },
+        {
+          "address": "0x0062e260",
+          "name": "?UI_StatReviewMessageClick@@YA_NHHHHPAVElement@@@Z"
+        },
+        {
+          "address": "0x0062eac0",
+          "name": "?UI_StatReviewAttributeClick@@YA_NHHHHPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_misc_handlers2.cpp",
       "module": "game",
       "functions": [
