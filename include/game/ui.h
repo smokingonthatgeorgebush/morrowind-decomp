@@ -203,6 +203,7 @@ class MenuInputController {
 public:
     void FUN_0058e9c0();                    // 0x0058e9c0
     void FUN_0058e9e0(int iArg);            // 0x0058e9e0
+    void FUN_00590d90(void* pFirst, void* pSecond, int iThird);   // 0x00590d90
     void Reset();                           // 0x0058e0f0: working name
     void FlushBufferedTextEvents();
     void SetPendingEvent(int iA, int iB, int iC, int iD);   // 0x0058ee60: working name

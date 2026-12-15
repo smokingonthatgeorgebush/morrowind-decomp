@@ -5314,6 +5314,38 @@
       ]
     },
     {
+      "source": "src/game/menu_levelup_icons.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d9030",
+          "name": "?UI_GetLevelUpSkillIcon@@YAPADH@Z"
+        },
+        {
+          "address": "0x00604500",
+          "name": "?UI_GetLevelUpClassIcon@@YAPADH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_object_pair_events.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c65e0",
+          "name": "?UI_EnchantmentItemEvent@@YA_NHHHHPAVElement@@@Z"
+        },
+        {
+          "address": "0x005d4b00",
+          "name": "?UI_InventorySelectEvent@@YA_NHHHHPAVElement@@@Z"
+        },
+        {
+          "address": "0x006361b0",
+          "name": "?UI_HyperTextActorEvent@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_misc_handlers2.cpp",
       "module": "game",
       "functions": [
