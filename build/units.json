@@ -5382,6 +5382,46 @@
       ]
     },
     {
+      "source": "src/game/menu_open_variants.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005cab10",
+          "name": "?UI_TraceInventoryMenu@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x005e1330",
+          "name": "?UI_OpenMagicMenu@@YAXXZ"
+        },
+        {
+          "address": "0x0061f7c0",
+          "name": "?UI_OpenSpecializationMenu@@YAXXZ"
+        },
+        {
+          "address": "0x00626220",
+          "name": "?UI_OpenStatMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_quick_slots_misc.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00606420",
+          "name": "?UI_ClearQuickSlotsA@@YAXXZ"
+        },
+        {
+          "address": "0x00608a70",
+          "name": "?UI_QuickSlotSetItemData@@YA_NPAX@Z"
+        },
+        {
+          "address": "0x00608b10",
+          "name": "?UI_ClearQuickSlotsB@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_misc_forwards.cpp",
       "module": "game",
       "functions": [
