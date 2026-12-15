@@ -422,6 +422,12 @@ void* UI_GetInventorySelectExtra();            // 0x005d3de0
 int UI_GetInventorySelectCount();              // 0x005d3e20
 void* UI_GetInventorySelectFilterObject();     // 0x005d4390
 void* UI_GetInventorySelectFilterExtra();      // 0x005d43d0
+// Small handlers of the enchantment, text input, map, multiplayer and level-up menus (working names).
+bool UI_EnchantmentFocusSpellName();           // 0x005c72a0
+bool UI_InventorySelectFilterHasCharge();      // 0x005c6b00
+bool UI_InputMenuTextEvent(Element* pOwner, int iB, int iC, int iD);   // 0x005c7f80
+void UI_RefreshLevelUpMenu();                  // 0x005da820
+void UI_UpdateMapAndMultiMenus(int iArg);      // 0x005eca80
 void UI_OpenVideoMenu();                       // 0x00637f60
 // The video menu's other handlers (working names, in address order).
 void UI_CloseVideoMenu();                      // 0x00637ff0
