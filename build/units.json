@@ -4956,6 +4956,36 @@
       ]
     },
     {
+      "source": "src/game/menu_message_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f0d40",
+          "name": "?UI_CloseMapNoteEditMenu@@YA_NXZ"
+        },
+        {
+          "address": "0x005f1f10",
+          "name": "?UI_GetMessageBrickFrame@@YAPAVElement@@XZ"
+        },
+        {
+          "address": "0x005f1f50",
+          "name": "?UI_RelayoutMessageMenu@@YAXXZ"
+        },
+        {
+          "address": "0x005f1f90",
+          "name": "?UI_CloseMessageMenu@@YAXXZ"
+        },
+        {
+          "address": "0x005f65a0",
+          "name": "?UI_GetMainMenuIndex@@YAHF@Z"
+        },
+        {
+          "address": "0x005f70c0",
+          "name": "?UI_MultiMagicIconEvent@@YA_NPAVElement@@HHH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_manager.cpp",
       "module": "game",
       "functions": [

@@ -436,6 +436,13 @@ void UI_ShowInventoryMenuQuietly();           // 0x005d1a80
 bool UI_MapMenuToggleEvent(Element* pMenu);    // 0x005eb710
 bool UI_MapMenuUpdateEvent(Element* pMenu);    // 0x005ebc50
 void UI_RefreshMapMenuIfOpen();                // 0x005ec9d0
+// The message menu helpers and other small handlers (working names).
+Element* UI_GetMessageBrickFrame();            // 0x005f1f10
+void UI_RelayoutMessageMenu();                 // 0x005f1f50
+void UI_CloseMessageMenu();                    // 0x005f1f90
+bool UI_CloseMapNoteEditMenu();                // 0x005f0d40
+int UI_GetMainMenuIndex(UI_ID idMenu);         // 0x005f65a0: stats 0, inventory 1, magic 2, map 3, else -1
+bool UI_MultiMagicIconEvent(Element* pOwner, int iEvent, int iData0, int iData1);   // 0x005f70c0
 void UI_OpenVideoMenu();                       // 0x00637f60
 // The video menu's other handlers (working names, in address order).
 void UI_CloseVideoMenu();                      // 0x00637ff0
