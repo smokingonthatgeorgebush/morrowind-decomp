@@ -5178,6 +5178,36 @@
       ]
     },
     {
+      "source": "src/game/vector3.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00442270",
+          "name": "??8Vector3@@QBEHABU0@@Z"
+        },
+        {
+          "address": "0x00553b00",
+          "name": "?Normalize@Vector3@@QAEMXZ"
+        },
+        {
+          "address": "0x00553ba0",
+          "name": "?ClassifyPoint@Plane@@QBEHPBUVector3@@@Z"
+        },
+        {
+          "address": "0x005625c0",
+          "name": "?Negate@Vector3@@QBEPAU1@PAU1@@Z"
+        },
+        {
+          "address": "0x005625e0",
+          "name": "??YVector3@@QAEAAU0@ABU0@@Z"
+        },
+        {
+          "address": "0x00659de0",
+          "name": "?Divide@Vector3@@QBEPAU1@PAU1@M@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_manager.cpp",
       "module": "game",
       "functions": [
