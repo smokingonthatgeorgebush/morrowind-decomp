@@ -603,3 +603,63 @@ void Reference::RemoveTravelDestinationAttachment() {
         RemoveAttachment(p);
     }
 }
+
+// The cell whose reference list holds this reference, or 0.
+Cell* Reference::GetCell() {
+    if (m_pOwningCollection) {
+        Cell* pCell = m_pOwningCollection->m_pCell;
+        if (pCell) return pCell;
+    }
+    return 0;
+}
+
+bool Reference::IsKeyReference() {
+    if (m_pBaseObject && m_pBaseObject->m_kObjectType.Get() == 0x4353494D) {   // 'MISC'
+        return ((Misc*)m_pBaseObject)->IsKey();
+    }
+    return false;
+}
+
+// Asks the base object for its model path and reloads the model from it.
+bool Reference::ReloadModelFromBase() {
+    return ReloadBaseModel(GetModelPath());
+}
+
+// Marks the reference modified and deleted, drops its visual node and clears
+// its item data (working name).
+void Reference::Delete() {
+    SetObjectModified(true);
+    SetDeleted(true);
+    ResetVisualNode(false);
+    ClearAttachedItemData();
+}
+
+// NOT MATCHING YET (0x004e5410): the scalar deleting destructor of ItemData
+// (frees the script variables, forgets the item data, deletes this when bit 0
+// of the flags is set). Everything matches except that ours keeps `this` in
+// esi and the variables pointer in edi, the original the other way round.
+// Tried: calling ~ItemData(), spelling its body out, and copying `this` into a
+// local first.
+
+// Sets the record, orientation and position from a placement (or clears the
+// record when none is given), telling the old and new record about it.
+void Reference::SetPlacement(ReferencePlacement* pPlacement) {
+    ReferencePlacement* pOwn = GetPlacement();
+    if (pOwn != pPlacement) {
+        if (m_pBaseObject) {
+            m_pBaseObject->VirtualSlot12C();
+            if (m_spSceneNode) ResetVisualNode(false);
+        }
+        if (pPlacement) {
+            m_pBaseObject = pPlacement->m_pBaseObject;
+            m_kOrientation = pPlacement->m_kOrientation;
+            m_kPosition = pPlacement->m_kPosition;
+        } else {
+            m_pBaseObject = 0;
+        }
+    }
+    if (m_pBaseObject) {
+        bool bDeleted = (m_uiObjectFlags >> 5) & 1;
+        if (!bDeleted) m_pBaseObject->VirtualSlot128();
+    }
+}

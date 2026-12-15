@@ -2322,7 +2322,6 @@
     "?ApplyUnderwaterColor@WeatherController@@QAE?AVNiColor@@UWeatherColor@@@Z": "0x004532a0",
     "?GetUnderwaterFogDensity@WeatherController@@QAEMM@Z": "0x00444250",
     "?ResolveCell004dc610@Cell@@QAEXXZ": "0x004dc610",
-    "?GetCell@Reference@@QAEPAVCell@@XZ": "0x004eb670",
     "?Resurrect@MobileActor@@QAEX_N@Z": "0x00529af0",
     "?SetLeveledBaseReference@Reference@@QAEXPAV1@_N@Z": "0x004e7f30",
     "??_7Cell@@6B@": "0x0074a0f8",
