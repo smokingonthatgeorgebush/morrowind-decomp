@@ -4832,6 +4832,10 @@
         {
           "address": "0x00605220",
           "name": "?UI_CloseQuestionAnswerMenu@@YAXXZ"
+        },
+        {
+          "address": "0x00603ac0",
+          "name": "?UI_GetQuantityAmount@@YAHXZ"
         }
       ]
     },

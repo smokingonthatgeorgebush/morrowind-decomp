@@ -435,6 +435,7 @@ void UI_CloseVideoMenu();                      // 0x00637ff0
 bool UI_CloseQuantityMenu();                   // 0x00603790
 bool UI_QuantityEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // 0x00603910
 bool UI_CancelQuantityMenu();                  // 0x00603950
+int UI_GetQuantityAmount();                    // 0x00603ac0
 void UI_CloseQuestionAnswerMenu();             // 0x00605220
 void UI_StatMenuPaneEvent(int iA, int iB, int iC, int iD);        // 0x005f57b0
 void UI_InventoryMenuPaneEvent(int iA, int iB, int iC, int iD);   // 0x005f57f0

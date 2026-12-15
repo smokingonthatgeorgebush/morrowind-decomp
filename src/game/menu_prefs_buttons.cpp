@@ -132,7 +132,8 @@ bool UI_PrefsToggleSubtitles(Element* pButton) {
 
 // NOT MATCHING YET (0x00602170): 125 bytes against 129; the original has one
 // more stack slot (the frame is `sub esp,8`, ours `push ecx`). Tried: the menu
-// lookup as its own statement, a local for the scale, reloading the controller.
+// lookup as its own statement, a local for the scale, reloading the controller,
+// a separate PropertyValue local for the result (still `push ecx`, 125 bytes).
 bool UI_PrefsAISlider() {
     Element* pMenu = UI_FindMenu(g_idMenuPrefs);
     Element* pSlider = pMenu->FindChild(g_idMenuPrefs_Aislider);
