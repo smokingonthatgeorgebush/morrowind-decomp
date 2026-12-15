@@ -15,7 +15,6 @@ extern UI_ID g_idMenuAudio_3DButton;        // 0x007d2572
 extern UI_ID g_idPartScrollBar_current;     // 0x007d8078
 
 void FUN_005a1e10();
-void FUN_005a10d0(Element* pMenu);
 
 void UI_CloseAudioMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuAudio);
@@ -137,7 +136,7 @@ void UI_OpenAudioMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuAudio);
     if (!pMenu) {
         pMenu = UI_CreateMenu(g_idMenuAudio);
-        FUN_005a10d0(pMenu);
+        UI_BuildAudioMenu(pMenu);
     }
     UI_SetOptionsPage(3);
     pMenu->TimingUpdate();

@@ -6,13 +6,12 @@
 
 extern UI_ID g_idMenuVideo;                 // 0x007d7718
 
-void FUN_006372a0(Element* pMenu);
 
 void UI_OpenVideoMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuVideo);
     if (!pMenu) {
         pMenu = UI_CreateMenu(g_idMenuVideo);
-        FUN_006372a0(pMenu);
+        UI_BuildVideoMenu(pMenu);
         pMenu->SetProperty((Property)0xFFFF8036, (int)&UI_AlchemyMenuEvent, 0x20);
         pMenu->SetProperty((Property)0xFFFF8037, (int)&UI_AlchemyMenuEvent, 0x20);
         pMenu->SetProperty((Property)0xFFFF80AE, (int)&FUN_00727b50, 0x20);

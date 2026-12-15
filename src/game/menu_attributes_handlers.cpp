@@ -12,14 +12,13 @@ extern UI_ID g_idMenuBarter;                    // 0x007d2704
 extern UI_ID g_idMenuBarter_ObjectRefr;         // 0x007d284e
 extern UI_ID g_idMenuBirthSign;                 // 0x007d2908
 
-void FUN_0059f3d0(Element* pMenu);
 void FUN_005b0870();
 
 void UI_OpenAttributesMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuAttributes);
     if (!pMenu) {
         pMenu = UI_CreateMenu(g_idMenuAttributes);
-        FUN_0059f3d0(pMenu);
+        UI_BuildAttributesMenu(pMenu);
     }
     pMenu->TimingUpdate();
     pMenu->SetProperty((Property)0xFFFF80AE, (int)&FUN_00727b50, 0x20);

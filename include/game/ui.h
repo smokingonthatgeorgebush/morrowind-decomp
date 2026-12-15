@@ -471,6 +471,12 @@ bool UI_IsFilterIngredient();                  // 0x0059a220
 bool UI_CreateClassSkillEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);       // 0x005baed0
 bool UI_CreateClassAttributeEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // 0x005baf10
 bool UI_CreateClassSpecialEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);     // 0x005baf40
+// Fills a freshly created menu with its elements (working names; the callee of each open function).
+void UI_BuildAudioMenu(Element* pMenu);   // 0x005a10d0
+void UI_BuildPrefsMenu(Element* pMenu);   // 0x00600fd0
+void UI_BuildControlsMenu(Element* pMenu);   // 0x005bb9f0
+void UI_BuildVideoMenu(Element* pMenu);   // 0x006372a0
+void UI_BuildAttributesMenu(Element* pMenu);   // 0x0059f3d0
 void UI_OpenVideoMenu();                       // 0x00637f60
 // The video menu's other handlers (working names, in address order).
 void UI_CloseVideoMenu();                      // 0x00637ff0

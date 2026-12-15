@@ -6,13 +6,12 @@
 
 extern UI_ID g_idMenuCtrls;                 // 0x007d33e8
 
-void FUN_005bb9f0(Element* pMenu);
 
 void UI_OpenControlsMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuCtrls);
     if (!pMenu) {
         pMenu = UI_CreateMenu(g_idMenuCtrls);
-        FUN_005bb9f0(pMenu);
+        UI_BuildControlsMenu(pMenu);
         pMenu->SetProperty((Property)0xFFFF8036, (int)&UI_AlchemyMenuEvent, 0x20);
         pMenu->SetProperty((Property)0xFFFF8037, (int)&UI_AlchemyMenuEvent, 0x20);
         pMenu->SetProperty((Property)0xFFFF80AE, (int)&FUN_00727b50, 0x20);
