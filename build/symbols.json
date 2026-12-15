@@ -2551,6 +2551,9 @@
     "?FUN_005cbae0@@YAXPAVInventoryTile@@HPAVElement@@@Z": "0x005cbae0",
     "?FUN_0059ac20@@YAXHHHPAVElement@@@Z": "0x0059ac20",
     "?FUN_0060bcb0@@YAXXZ": "0x0060bcb0",
-    "?FUN_005aaa20@@YAXXZ": "0x005aaa20"
+    "?FUN_005aaa20@@YAXXZ": "0x005aaa20",
+    "?FUN_005f8490@@YAXXZ": "0x005f8490",
+    "?g_bUnknown7B62C8@@3_NA": "0x007b62c8",
+    "?g_bUnknown7D3E16@@3_NA": "0x007d3e16"
   }
 }
