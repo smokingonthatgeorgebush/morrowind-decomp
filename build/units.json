@@ -5248,6 +5248,40 @@
       ]
     },
     {
+      "source": "src/game/menu_input_reset.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0058e0f0",
+          "name": "?Reset@MenuInputController@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/game_audio_options.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0042a220",
+          "name": "?ApplyAudioOptions@Game@@QAEXPAVAudioController@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_element_limits.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005812f0",
+          "name": "?SetChildOffsetX@Element@@QAEXH@Z"
+        },
+        {
+          "address": "0x00581390",
+          "name": "?SetChildOffsetY@Element@@QAEXH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_misc_handlers2.cpp",
       "module": "game",
       "functions": [
@@ -5389,6 +5423,10 @@
       "source": "src/game/input_bindings_edit.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00406a50",
+          "name": "?GetUnknown1AF4@InputController@@QAEHH@Z"
+        },
         {
           "address": "0x00407610",
           "name": "?PromoteSecondBinding@InputController@@QAEXHH@Z"

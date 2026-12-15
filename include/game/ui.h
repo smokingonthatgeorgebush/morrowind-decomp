@@ -113,6 +113,10 @@ public:
     void FUN_005837e0(Element* pElement);
     void SetMenuID(UI_ID id);                      // 0x00589680: working name; makes this a menu with the given id
     void ReattachToParent(Element* pParent);
+    int GetUnknown104();                            // 0x0058a750: working name; follows the parent chain
+    int GetUnknown108();                            // 0x0058a780: working name
+    void SetChildOffsetX(int iValue);               // 0x005812f0: working name
+    void SetChildOffsetY(int iValue);               // 0x00581390: working name
     void SetAutoWidth(bool bAuto);
     void SetAutoHeight(bool bAuto);
     Element* AllocateChild();                      // 0x0057b390: working name; allocates a child
@@ -154,7 +158,10 @@ public:
     int m_iHeight;                                  // +0x0F0
     int m_iChildOffsetX;                            // +0x0F4
     int m_iChildOffsetY;                            // +0x0F8
-    char m_pad0FC[0x114 - 0xFC];
+    char m_pad0FC[0x104 - 0xFC];
+    int m_iUnknown104;                              // +0x104: 0xFFFF80CD means "ask the parent" (working name)
+    int m_iUnknown108;                              // +0x108: likewise
+    char m_pad10C[0x114 - 0x10C];
     bool m_bFlagAutoWidth;                          // +0x114
     bool m_bFlagAutoHeight;                         // +0x115
     char m_pad116[0x120 - 0x116];
@@ -176,6 +183,7 @@ public:
 MW_ASSERT_OFFSET(Element, m_id, 0x14);
 MW_ASSERT_OFFSET(Element, m_vChildren, 0x18);
 MW_ASSERT_OFFSET(Element, m_pParent, 0x28);
+MW_ASSERT_OFFSET(Element, m_iUnknown104, 0x104);
 MW_ASSERT_OFFSET(Element, m_mapProperties, 0x2C);
 MW_ASSERT_OFFSET(Element, m_iUpdateReqTimestamp, 0x70);
 MW_ASSERT_OFFSET(Element, m_bVisible, 0x75);
@@ -193,11 +201,22 @@ class MenuInputController {
 public:
     void FUN_0058e9c0();                    // 0x0058e9c0
     void FUN_0058e9e0(int iArg);            // 0x0058e9e0
+    void Reset();                           // 0x0058e0f0: working name
     void FlushBufferedTextEvents();
     void SetPendingEvent(int iA, int iB, int iC, int iD);   // 0x0058ee60: working name
     Element* CheckMouseEventInChildren(Element* pParent, int iX, int iY);
 
-    char m_aPick[0x38];                     // +0x00 (an NiPick)
+    int m_iUnknown00;                       // +0x00: set to 1 by the reset (working name)
+    int m_iUnknown04;                       // +0x04
+    int m_iUnknown08;                       // +0x08: set to 1 by the reset
+    char m_pad0C[4];
+    bool m_bUnknown10;                      // +0x10: set to 1 by the reset
+    bool m_bUnknown11;                      // +0x11: set to 1 by the reset
+    char m_pad12[0x22];
+    bool m_bUnknown34;                      // +0x34
+    bool m_bUnknown35;                      // +0x35
+    bool m_bUnknown36;                      // +0x36
+    bool m_bUnknown37;                      // +0x37
     MenuController* m_pMenuController;      // +0x38
     Element* m_pPointerMoveEventSource;     // +0x3C
     Element* m_pPointerMovePreviousEventSource;   // +0x40
@@ -216,9 +235,15 @@ public:
     bool m_bShiftKeyDown;                   // +0x84
     char m_pad85[3];
     Element* m_pTextInputFocus;             // +0x88
-    char m_pad8C[0x1C];
+    char m_pad8C[0x10];
+    int m_iUnknown9C;                       // +0x9C
+    bool m_abUnknownA0[5];                  // +0xA0
+    char m_padA5[3];
     int m_iUnknownA8;                       // +0xA8
 };
+MW_ASSERT_OFFSET(MenuInputController, m_bUnknown10, 0x10);
+MW_ASSERT_OFFSET(MenuInputController, m_bUnknown34, 0x34);
+MW_ASSERT_OFFSET(MenuInputController, m_iUnknown9C, 0x9C);
 MW_ASSERT_OFFSET(MenuInputController, m_pMenuController, 0x38);
 MW_ASSERT_OFFSET(MenuInputController, m_iRepeatKeyCode, 0x5C);
 MW_ASSERT_OFFSET(MenuInputController, m_pTextInputFocus, 0x88);

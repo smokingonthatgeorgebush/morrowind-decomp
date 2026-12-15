@@ -49,6 +49,7 @@ public:
     void PromoteSecondBinding(int iDevice, int iCode);   // 0x00407610
     // Binds a key or button to an action: a keyboard or mouse code becomes the first binding, a gamepad one the second. Working name.
     void SetBinding(int iAction, int iDevice, int iCode);   // 0x00407720
+    int GetUnknown1AF4(int iIndex);               // 0x00406a50: working name
     int TestBinding(InputCode kCode, int iTransition);   // 0x00406dc0
     int TestKey(int iScanCode, int iTransition);        // 0x00406c30
     void FlushKeyboardInput();                         // flushes buffered keyboard input
@@ -61,7 +62,9 @@ public:
     DirectInputDevice8* m_pMouse;                // +0x2C
     char m_pad30[0x18F0 - 0x30];
     int m_iUnknown18F0;                          // +0x18F0: set, both bindings count
-    char m_pad18F4[0x1B3C - 0x18F4];
+    char m_pad18F4[0x1AF4 - 0x18F4];
+    int m_aiUnknown1AF4[3];                      // +0x1AF4: indexed 1 to 3 by GetUnknown1AF4 (working name)
+    char m_pad1B00[0x1B3C - 0x1B00];
     InputBinding m_akBindings[34];               // +0x1B3C
 };
 MW_ASSERT_OFFSET(InputController, m_pKeyboard, 0x28);
