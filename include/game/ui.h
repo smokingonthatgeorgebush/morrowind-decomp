@@ -54,6 +54,11 @@ public:
     void DestroyChildren();
     void RemoveProperty(Property eProperty);
     short GetPropertyType(Property eProperty);
+    // Working names for small wrappers around GetProperty / SetProperty.
+    short GetPropertyShort(int iProperty, int iUnknown);          // 0x0058b0a0
+    float GetPropertyFloat(int iProperty, int iUnknown);          // 0x0063b0e0
+    void SetPropertyProperty(Property eProperty, Property eValue);     // 0x0063e3c0
+    void SetPropertyFloat(Property eProperty, float fValue);           // 0x005a83b0
     PropertyValue GetProperty(PropertyKey kProperty, int iType, int iUnknown1, int iUnknown2);   // 0x00581440
     // The same function, for a fixed property id (pushed sign-extended, as
     // MWSE's 4-byte Property enum).
