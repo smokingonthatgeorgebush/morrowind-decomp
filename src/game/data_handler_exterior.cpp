@@ -29,7 +29,7 @@ void DataHandler::ClearInteriorCellBuffer(bool bKeepCurrent) {
         Cell* pCell = m_ppInteriorCellBuffer[i];
         if (pCell) {
             if (bKeepCurrent && m_pCurrentInteriorCell && pCell == m_pCurrentInteriorCell) continue;
-            m_pNonDynamicData->FUN_004baaf0(pCell);
+            m_pNonDynamicData->ReleaseCell(pCell);
             m_ppInteriorCellBuffer[i] = 0;
         }
     }
@@ -45,7 +45,7 @@ void DataHandler::WaitForBackgroundThread() {
     }
 }
 
-void FUN_005deea0();
+void UI_DestroyLoadingMenu();
 
 void DataHandler::SetTotalRecords(unsigned int uiTotal, bool bFlag) {
     unsigned int uiOld = m_uiTotalRecords;
@@ -54,7 +54,7 @@ void DataHandler::SetTotalRecords(unsigned int uiTotal, bool bFlag) {
         m_uiTotalRecords = uiTotal;
         if (!m_hBackgroundThread || uiTotal == 0) {
             m_uiLoadedRecords = 0;
-            if (uiTotal == 0 && bFlag) FUN_005deea0();
+            if (uiTotal == 0 && bFlag) UI_DestroyLoadingMenu();
         }
     }
 }

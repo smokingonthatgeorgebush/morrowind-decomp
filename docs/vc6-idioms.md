@@ -786,3 +786,19 @@ Mark it `// NOT MATCHING YET` instead of trying more forms.
 
 `mov eax,1` / `xor eax,eax` before the `ret` (not `mov al,1`) means the return
 type is `int`, not `bool`, even when the function only returns 0 or 1.
+
+## A two-case switch with one body needs a `goto`
+
+`sub edx,0; je L; dec edx; jne Done; L: ...` is `switch (x) { case 0: ...; case 1: ... }`
+where both cases run the same code. `case 0: case 1:` instead gives a range
+check (`test; jl; cmp; jg`). Write `case 0: goto Body; case 1: Body: ...` to get
+the original's two compares.
+
+## A flag re-read after a store is `volatile`
+
+If the original reads a thread flag again straight after storing another
+byte of the same object (`mov [this+0xB50E],1; mov al,[this+0xB511]; test al,al`),
+VC6 drops the second read for a plain `bool`. Declare the flag `volatile bool`
+and the test, the loop's top test and the call-argument order then follow the
+original. A call with two argument forms (`push 4; jmp L; push eax; L: call`)
+is an `if`/`else` with one `Sleep` call in each branch, not a ternary.
