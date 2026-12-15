@@ -2534,6 +2534,16 @@
     "?g_szTwo@@3PADA": "0x007b6118",
     "?FUN_005a73d0@@YAXHHHHH@Z": "0x005a73d0",
     "?FUN_005a74c0@@YAXHHHHH@Z": "0x005a74c0",
-    "?g_dwUnknown7D2874@@3HA": "0x007d2874"
+    "?g_dwUnknown7D2874@@3HA": "0x007d2874",
+    "?g_szTextures@@3PADA": "0x00775a58",
+    "?g_szDefaultIconFormat@@3PADA": "0x00775a64",
+    "?g_szLevelUpPathFormat@@3PADA": "0x007b7d38",
+    "?g_apcLevelUpSkillIcons@@3PAPBDA": "0x007b7b34",
+    "?g_acLevelUpSkillIconPath@@3PADA": "0x007d3e6c",
+    "?g_apcLevelUpClassIcons@@3PAPBDA": "0x007b9ba8",
+    "?g_acLevelUpClassIconPath@@3PADA": "0x007d53f8",
+    "?FUN_0047a960@@YAHPBDPAD@Z": "0x0047a960",
+    "?FUN_00590d90@MenuInputController@@QAEXPAX0H@Z": "0x00590d90",
+    "?FUN_005c0960@@YAXPAX0@Z": "0x005c0960"
   }
 }
