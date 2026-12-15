@@ -414,6 +414,17 @@ bool UI_AudioVoiceSlider();                    // 0x005a1cb0
 bool UI_AudioDetailSlider();                   // 0x005a2050 (the footstep volume)
 bool UI_AudioMusicSlider();                    // 0x005a20e0
 bool UI_Audio3DButton();                       // 0x005a2170
+// The preferences menu and its handlers (working names, in address order).
+void UI_OpenPrefsMenu();                       // 0x00601cd0
+void UI_ClosePrefsMenu();                      // 0x00601d50
+bool UI_PrefsToGame();                         // 0x00601d90
+bool UI_PrefsToAudio();                        // 0x00601dd0
+bool UI_PrefsToVideo();                        // 0x00601e10
+bool UI_PrefsToControls();                     // 0x00601e50
+bool UI_PrefsToggleQuickSaveWhenResting(Element* pButton);   // 0x00601ea0
+bool UI_PrefsToggleUseBestAttack(Element* pButton);          // 0x00601f30
+bool UI_PrefsToggleSubtitles(Element* pButton);              // 0x00601fc0
+bool UI_PrefsToggleCursorOff(Element* pButton);              // 0x00602270
 Element* UI_FindHelpLayerMenu(UI_ID id);
 extern UI_ID g_idPartHelpMenu_lifespan;        // 0x007d7b8c
 // A property set on a menu to remember which menu id hid or showed it (an
