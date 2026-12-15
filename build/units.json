@@ -5282,6 +5282,38 @@
       ]
     },
     {
+      "source": "src/game/ui_element_siblings.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00582980",
+          "name": "?CallHandler5D@Element@@QAEXFHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_attribute_clicks.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a7ab0",
+          "name": "?UI_BarterPressedA@@YA_NHHHHH@Z"
+        },
+        {
+          "address": "0x005a7b10",
+          "name": "?UI_BarterPressedB@@YA_NHHHHH@Z"
+        },
+        {
+          "address": "0x005ba5e0",
+          "name": "?UI_AttributeOneClick@@YA_NPAVElement@@HHHH@Z"
+        },
+        {
+          "address": "0x005ba620",
+          "name": "?UI_AttributeTwoClick@@YA_NPAVElement@@HHHH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_misc_handlers2.cpp",
       "module": "game",
       "functions": [

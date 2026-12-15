@@ -2529,6 +2529,11 @@
     "?g_bUnknown7D3E15@@3_NA": "0x007d3e15",
     "?g_iUnknown7D3E18@@3HA": "0x007d3e18",
     "?FUN_005d7cd0@@YAXHHHHH@Z": "0x005d7cd0",
-    "?FUN_0058e9e0@MenuInputController@@QAEXH@Z": "0x0058e9e0"
+    "?FUN_0058e9e0@MenuInputController@@QAEXH@Z": "0x0058e9e0",
+    "?g_szOne@@3PADA": "0x007b6114",
+    "?g_szTwo@@3PADA": "0x007b6118",
+    "?FUN_005a73d0@@YAXHHHHH@Z": "0x005a73d0",
+    "?FUN_005a74c0@@YAXHHHHH@Z": "0x005a74c0",
+    "?g_dwUnknown7D2874@@3HA": "0x007d2874"
   }
 }
