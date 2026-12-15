@@ -89,6 +89,7 @@ public:
     // then does the same for the children. Working name.
     void UpdateAbsolutePosition();                                      // 0x00586b00
     void SetColour(int iRed, int iGreen, int iBlue, float fAlpha);       // 0x0057f490
+    void SetColourFloat(float fRed, float fGreen, float fBlue, float fAlpha);   // 0x0057f440: working name; 0-1 components
     // The colour of a palette property. Working name.
     void SetPaletteColour(UI_ID idProperty);                             // 0x0057f5b0
     // Show or hide the element, with bFireEvent first sending it the show or
@@ -188,6 +189,7 @@ class MenuInputController {
 public:
     void FUN_0058e9c0();                    // 0x0058e9c0
     void FlushBufferedTextEvents();
+    void SetPendingEvent(int iA, int iB, int iC, int iD);   // 0x0058ee60: working name
     Element* CheckMouseEventInChildren(Element* pParent, int iX, int iY);
 
     char m_aPick[0x38];                     // +0x00 (an NiPick)
@@ -205,7 +207,7 @@ public:
     char m_pad5B;
     int m_iRepeatKeyCode;                   // +0x5C
     float m_fRepeatKeyTimer;                // +0x60
-    char m_aEvents[0x20];                   // +0x64
+    int m_aiEvent[8];                       // +0x64: the pending event, four arguments and four zeroes (working name)
     bool m_bShiftKeyDown;                   // +0x84
     char m_pad85[3];
     Element* m_pTextInputFocus;             // +0x88

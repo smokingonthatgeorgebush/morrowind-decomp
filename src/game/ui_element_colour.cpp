@@ -21,6 +21,17 @@ void Element::SetContentChangedForType(bool bChanged, Property idProperty) {
     while (pp != ppEnd) (*pp++)->SetContentChangedForType(bChanged, idProperty);
 }
 
+void Element::SetColourFloat(float fRed, float fGreen, float fBlue, float fAlpha) {
+    m_fRed = fRed;
+    m_fGreen = fGreen;
+    m_fBlue = fBlue;
+    m_bFlagColourChanged = true;
+    if (fAlpha >= 0.0f) {
+        m_fAlpha = fAlpha;
+        m_bFlagColourChanged = true;
+    }
+}
+
 void Element::SetColour(int iRed, int iGreen, int iBlue, float fAlpha) {
     m_bFlagColourChanged = true;
     m_fRed = iRed * (1.0f / 255.0f);

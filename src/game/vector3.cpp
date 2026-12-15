@@ -45,3 +45,12 @@ int Plane::ClassifyPoint(const Vector3* pPoint) const {
     if (fSide > 0.0f) return 1;
     return 0;
 }
+
+void TriangleList::FlipWinding() {
+    for (int i = 0; i < m_usCount; i += 3) {
+        unsigned short usFirst = m_pusIndices[i];
+        int iSecond = m_pusIndices[i + 1];
+        m_pusIndices[i + 1] = usFirst;
+        m_pusIndices[i] = iSecond;
+    }
+}

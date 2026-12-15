@@ -25,4 +25,13 @@ struct Plane {
     int ClassifyPoint(const Vector3* pPoint) const;   // 0x00553ba0
 };
 
+// A triangle index list (working name and members).
+struct TriangleList {
+    char m_pad00[0x10];
+    unsigned short* m_pusIndices;   // +0x10
+    unsigned short m_usCount;       // +0x14: number of indices, three per triangle
+
+    void FlipWinding();             // 0x00659e10: swaps the first two indices of each triangle
+};
+
 #endif // GAME_VECTOR3_H
