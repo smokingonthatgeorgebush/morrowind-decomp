@@ -115811,6 +115811,22 @@
           "name": "?GetExteriorCell@DataHandler@@QAEPAVCell@@HH@Z"
         },
         {
+          "address": "0x00487040",
+          "name": "?UnloadLoadedExteriorCells@DataHandler@@QAEXXZ"
+        },
+        {
+          "address": "0x00488830",
+          "name": "?GetCollisionReferenceList@DataHandler@@QAEPAVIteratedList@@PBMPAH1@Z"
+        },
+        {
+          "address": "0x00488920",
+          "name": "?ClearCollisionReferenceGrid@DataHandler@@QAEXXZ"
+        },
+        {
+          "address": "0x00489d20",
+          "name": "?AddInteriorCellToBuffer@DataHandler@@QAEXPAVCell@@@Z"
+        },
+        {
           "address": "0x00489de0",
           "name": "?ClearInteriorCellBuffer@DataHandler@@QAEX_N@Z"
         },
@@ -115825,6 +115841,10 @@
         {
           "address": "0x0048ed20",
           "name": "?SetTotalRecords@DataHandler@@QAEXI_N@Z"
+        },
+        {
+          "address": "0x004902d0",
+          "name": "?FindLandRenderData@DataHandler@@QAEPAXPAX@Z"
         }
       ]
     },

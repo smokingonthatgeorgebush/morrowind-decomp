@@ -168,6 +168,7 @@ MW_ASSERT_SIZE(NonDynamicData, 0xB3AC);
 
 // One of the 3x3 exterior cells around the player.
 struct ExteriorCellData {
+    void Unload();                           // 0x00483410: working name
     int m_iLoadingState;                     // +0x00: 1 fully loaded
     Cell* m_pCell;                           // +0x04
     void* m_pLandRenderData;                 // +0x08
@@ -233,6 +234,19 @@ public:
     void MoveExteriorCellToBufferEnd(Cell* pCell);   // 0x0048a180
     // Drops the interior cells from the buffer, keeping the current one when asked. Working name.
     void ClearInteriorCellBuffer(bool bKeepCurrent);   // 0x00489de0
+    // Puts a cell at the front of the interior cell buffer, releasing the last one when it is new. Working name.
+    void AddInteriorCellToBuffer(Cell* pCell);   // 0x00489d20
+    // Empties every list of the 48x48 collision grid. Working name.
+    void ClearCollisionReferenceGrid();   // 0x00488920
+    // Unloads the fully loaded cells of the 3x3 around the player. Working name.
+    void UnloadLoadedExteriorCells();     // 0x00487040
+    // Releases the cells of the exterior buffer, or with bKeepNeeded only those that are not the current interior cell nor within the 3x3 around the player. Working name.
+    void ReleaseBufferedExteriorCells(bool bKeepNeeded);   // 0x0048a1f0
+    // The land render data (in the background 5x5 or the 3x3 grid) whose first field is the given pointer. Working name.
+    void* FindLandRenderData(void* pOwner);   // 0x004902d0
+    // The collision grid list holding the position (x and y are read as a float pair); reports and
+    // returns 0 when it is outside the grid. Working name.
+    IteratedList* GetCollisionReferenceList(const float* pfPosition, int* piCellX, int* piCellY);   // 0x00488830
     // Asks the background thread to stop and sleeps until it has. Working name.
     void WaitForBackgroundThread();        // 0x0048eb10
 
@@ -254,7 +268,10 @@ public:
     int m_iLastExteriorCellPositionX;                      // +0x00B8
     int m_iLastExteriorCellPositionY;                      // +0x00BC
     IteratedList m_aakCollisionReferenceGrid[48][48];      // +0x00C0: Reference*
-    int m_aiCollisionUnknownB4C0[4];                       // +0xB4C0
+    int m_iCollisionGridOriginX;                           // +0xB4C0: working name
+    int m_iCollisionGridOriginY;                           // +0xB4C4
+    int m_iCollisionCellX;                                 // +0xB4C8: result of the last lookup
+    int m_iCollisionCellY;                                 // +0xB4CC
     IteratedList* m_pSoundEvents;                          // +0xB4D0
     IteratedList* m_pTempSoundEvents;                      // +0xB4D4
     IteratedList* m_pLightSoundEvents;                     // +0xB4D8

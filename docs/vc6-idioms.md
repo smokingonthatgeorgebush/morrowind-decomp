@@ -802,3 +802,13 @@ VC6 drops the second read for a plain `bool`. Declare the flag `volatile bool`
 and the test, the loop's top test and the call-argument order then follow the
 original. A call with two argument forms (`push 4; jmp L; push eax; L: call`)
 is an `if`/`else` with one `Sleep` call in each branch, not a ternary.
+
+## A search that repeats itself is "found" and "not found" blocks joined by `goto`
+
+When the original scans a buffer, then scans it again from the start on a hit
+(`je Found` out of the first loop, a second identical loop at `Found`), write
+the first loop with `if (... == x) goto Found;` and the not-found work after
+it. A `break` plus an `i < N` test costs an extra compare and jump each. Declare
+the loop variables above the first `goto`, since a jump may not skip an
+initialisation. An unsigned countdown wants `i != 0` (a `test`/`je`), not
+`i > 0` (which gives `jbe`).
