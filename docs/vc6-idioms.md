@@ -724,3 +724,24 @@ copy the key to a local first: `PropertyKey kKey = *(PropertyKey*)&g_id;`
 and, for a value that is passed on, read it into an `int` local. Whether the
 null check is `if (!p) return 0;` first or `if (p) { return ...; } return 0;`
 decides the branch polarity; read the original's `je`/`jne` to pick.
+
+## Chained calls evaluate the last argument first
+
+`pMenu->FindChild(idIcon)->SetFlag57F2(iFlag)` loads `iFlag` before it calls
+`FindChild`; the original loaded the child id, called, then loaded the flag.
+Split the chain into `Element* pIcon = pMenu->FindChild(idIcon);
+pIcon->SetFlag57F2(iFlag);` to get the original's order. The same applies to
+any `f(a)->g(b)` where the original reads `b` after the first call.
+
+## A merged tail call
+
+When the original ends both branches of an `if`/`else` with the same call
+and its own `ret` each (`call f; pop ecx; ret` twice), write the call once
+after the `if`/`else`; an early `return` in the first branch produces the
+wrong cleanup (`add esp,4` instead of `pop ecx`).
+
+## Counting non-null results
+
+`edi = 0; if (a) edi = 1; if (b) edi++; if (c) edi++` is three independent
+tests, not a nest: the original's `je` targets jump to the next test, not to
+the end.
