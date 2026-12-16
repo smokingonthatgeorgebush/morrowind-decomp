@@ -79,6 +79,8 @@ void Element::UpdateAbsolutePosition() {
 // parent's did). The original loads each flag with `mov al,[..]; test al,al`
 // and keeps the parent test in an int (116 bytes against our 114). Tried: byte
 // and int locals, if/else sets, a parent local.
+// Also tried: two bool locals, a bool and an int local, the parent test folded into
+// one assignment (sizes 111, 130 and 119).
 void Element::UpdateClipRectTree() {
     if (m_bVisible) {
         char cChanged = 0;

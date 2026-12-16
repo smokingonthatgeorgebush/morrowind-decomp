@@ -849,3 +849,17 @@ local) keeps the parameter load after the call and comes out one byte longer
 builds with `jne; push 1; jmp; push 0` is an `int` parameter (`SetFlag57F2(cond ? 1 : 0)`,
 not `SetVisible`); a two-id handler `(int, short)` reads its short from `[esp+0x14]`
 after three pushes.
+
+More UI-handler shapes (this cycle): a handler that forwards all of its arguments
+unchanged to a callee takes the same five parameters (`(Element*, int, int, int, Element*)`);
+an id passed as a signed `short` is a `movsx` where an unsigned `UI_ID` is `xor`+`mov`, so
+cast `(short)g_id` to get it; a `PropertyValue` zero or constant kept in a register needs
+one local per call; to keep a call's argument loads after an earlier child lookup, split the
+chain into locals (`Element* pPlain = ...; int iX = x; ...`); a loop that reloads
+`begin()` each pass is `for (p = end(); p != x->m_vChildren.begin(); --p)`; x87 float copies
+between fields go through a `static inline void CopyFloat(float&, float)` helper; a delta
+that the original applies unconditionally but guards only the flag for is
+`if (a != b) flag = true; field += b - a;`. Two shapes that did not yield: an early
+`return` in the middle of a function that saves registers only after the return
+(shrink-wrap spill, 0x005fdfa0, 0x005b24d0) and a stack copy of a pointer before `delete`
+(0x0058e0b0).
