@@ -5394,6 +5394,50 @@
       ]
     },
     {
+      "source": "src/game/menu_open_input_quick.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c7ed0",
+          "name": "?UI_OpenInputMenu@@YAXXZ"
+        },
+        {
+          "address": "0x00607490",
+          "name": "?UI_OpenQuickMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_help_lifespan.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0063fc50",
+          "name": "?UI_ExtendHelpLifespan@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_open_statreview.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0062cd30",
+          "name": "?UI_OpenStatReviewMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_loading_text.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005deef0",
+          "name": "?UI_SetLoadingText@@YAXPBD@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_clamp_point.cpp",
       "module": "game",
       "functions": [
