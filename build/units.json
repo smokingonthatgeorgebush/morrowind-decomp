@@ -5470,6 +5470,48 @@
       ]
     },
     {
+      "source": "src/game/small_leaf_helpers2.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004088b0",
+          "name": "?GetIfSet@Optional44@@QAEPAHXZ"
+        },
+        {
+          "address": "0x00414890",
+          "name": "?Next@Counter30@@QAEXXZ"
+        },
+        {
+          "address": "0x0046c850",
+          "name": "?AddFlags@Flags54@@QAEXI@Z"
+        },
+        {
+          "address": "0x004812f0",
+          "name": "?SetLevel@Level74@@QAEXH@Z"
+        },
+        {
+          "address": "0x00493490",
+          "name": "??0ZeroPair@@QAE@XZ"
+        },
+        {
+          "address": "0x0050f490",
+          "name": "?NotEqual@IntHolder@@QAE_NPBU1@@Z"
+        },
+        {
+          "address": "0x0050f7c0",
+          "name": "?SetSlot@SlotArray2F0@@QAEXHH@Z"
+        },
+        {
+          "address": "0x0050fb70",
+          "name": "?Add@Accumulator298@@QAEXH@Z"
+        },
+        {
+          "address": "0x0051d2e0",
+          "name": "??0ZeroPairB@@QAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_icon_check.cpp",
       "module": "game",
       "functions": [
