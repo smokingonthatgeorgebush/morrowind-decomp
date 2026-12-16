@@ -1,0 +1,23 @@
+// Choose class menu: mark the class as used and close the menu.
+#include <game/ui.h>
+#include <game/world_controller.h>
+
+extern UI_ID g_idMenuChooseClass;               // 0x007d2b58
+extern UI_ID g_idMenuChooseClass_Used;          // 0x007d2bbc
+extern bool g_bUnknown7D32D4;                   // 0x007d32d4
+
+bool UI_ChooseClassUsed(Element* pElement) {
+    if (pElement) {
+        g_bUnknown7D32D4 = false;
+        Element* pFound = UI_FindMenu(g_idMenuChooseClass);
+        PropertyValue kUsed;
+        kUsed.m_iInteger = (short)0x80BD;
+        pFound->SetProperty(g_idMenuChooseClass_Used, kUsed, 0x10);
+        Element* pMenu = UI_FindMenu(g_idMenuChooseClass);
+        if (pMenu) delete pMenu;
+        MenuInputController* pInput = g_pWorldController->m_pMenuController->m_pMenuInputController;
+        if (!pInput->m_abUnknownA0[2]) pInput->m_abUnknownA0[2] = true;
+        UI_RequestMenuModeOff(0);
+    }
+    return true;
+}

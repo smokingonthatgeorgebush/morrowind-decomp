@@ -5382,6 +5382,56 @@
       ]
     },
     {
+      "source": "src/game/menu_pick_event.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e7690",
+          "name": "?UI_PickEventClose@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_service_repair_pick.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00615490",
+          "name": "?UI_ServiceRepairPickRow@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_choose_class_used.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005aedf0",
+          "name": "?UI_ChooseClassUsed@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_options_flags_set.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f96b0",
+          "name": "?UI_MarkThreeElements@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_barter_close.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a3de0",
+          "name": "?UI_CloseBarterMenuHandler@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_class_choice_open.cpp",
       "module": "game",
       "functions": [
