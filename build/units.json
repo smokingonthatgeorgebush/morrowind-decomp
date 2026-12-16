@@ -5382,6 +5382,50 @@
       ]
     },
     {
+      "source": "src/game/menu_scroll_timer.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006478e0",
+          "name": "?UI_ScrollBarTimerReset@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_hypertext_click.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00641620",
+          "name": "?UI_HyperTextClick@@YA_NPAVElement@@HHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_help_tooltip.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a75b0",
+          "name": "?UI_BarterItemHover@@YA_NHHHHPAVElement@@@Z"
+        },
+        {
+          "address": "0x005b6f70",
+          "name": "?UI_ContentsItemHover@@YA_NHHHHPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_alpha_apply.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00602200",
+          "name": "?UI_ApplyMenuAlpha@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_inventory_select_done.cpp",
       "module": "game",
       "functions": [

@@ -90,6 +90,7 @@ public:
     // culled; always when its parent is a root, otherwise only if bUpdate.
     // Working name.
     void UpdateSceneNodeIfShown(bool bUpdate);                          // 0x00587160
+    void FUN_00583950();                                                // 0x00583950
     // Recomputes the absolute position from the parent's, flagging a change,
     // then does the same for the children. Working name.
     void UpdateAbsolutePosition();                                      // 0x00586b00
