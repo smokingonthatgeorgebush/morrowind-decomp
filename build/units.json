@@ -5520,6 +5520,52 @@
       ]
     },
     {
+      "source": "src/game/small_leaf_helpers3.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00408740",
+          "name": "?SetFromInts@RectFloats@@QAEXHHHH@Z"
+        },
+        {
+          "address": "0x0042b230",
+          "name": "??0CopyPair42@@QAE@PBHPBE@Z"
+        },
+        {
+          "address": "0x00492b00",
+          "name": "?SetEntryInt@Entry20Array3@@QAEXIH@Z"
+        },
+        {
+          "address": "0x00492b50",
+          "name": "?SetEntryFloat@Entry20Array3@@QAEXIM@Z"
+        },
+        {
+          "address": "0x004c2760",
+          "name": "?Lookup@IndexedLookupA@@QAEHHH@Z"
+        },
+        {
+          "address": "0x004c2790",
+          "name": "?Lookup@IndexedLookupB@@QAEHHH@Z"
+        },
+        {
+          "address": "0x0051db50",
+          "name": "?SetField104@OwnerHandle2@@QAEXH@Z"
+        },
+        {
+          "address": "0x0051db70",
+          "name": "?SetField8C@OwnerHandle2@@QAEXH@Z"
+        },
+        {
+          "address": "0x00553b60",
+          "name": "??0ThreeShorts@@QAE@ABU0@@Z"
+        },
+        {
+          "address": "0x00611200",
+          "name": "?Set@TripleStore5D8@@QAEXHHH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_icon_check.cpp",
       "module": "game",
       "functions": [
