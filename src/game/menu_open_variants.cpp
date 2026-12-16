@@ -19,7 +19,6 @@ void FUN_0061f490(Element* pMenu);              // 0x0061f490
 void FUN_005dfea0(Element* pMenu);              // 0x005dfea0
 void FUN_005e2480();                            // 0x005e2480
 void FUN_00606600(Element* pMenu);              // 0x00606600
-void FUN_00595230(UI_ID id);                    // 0x00595230
 
 void UI_OpenStatMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuStat);

@@ -7,7 +7,6 @@ extern UI_ID g_idMenuBarter;                    // 0x007d2704
 extern UI_ID g_idMenuBarter_Actor;              // 0x007d27ec
 extern void* g_pUnknown7D2894;                  // 0x007d2894
 
-void FUN_005c0b60();   // 0x005c0b60
 
 void UI_CloseBarterMenuHandler() {
     Element* pMenu = UI_FindMenu(g_idMenuBarter);
@@ -22,5 +21,5 @@ void UI_CloseBarterMenuHandler() {
     UI_UpdateEncumbrance();
     g_pWorldController->m_pInventoryData->ClearIcons(8);
     UI_ShowInventoryFor(0, 0xFFFF80C5, 0, 0, 0);
-    FUN_005c0b60();
+    UI_ReenableMenuDialog();
 }

@@ -57,11 +57,10 @@ bool UI_ClassPickerEvent(Element* pSource, int iB, int iC, int iD, int iE) {
 
 void FUN_0062cda0();
 void FUN_005a9150(int iA, int iB, int iC, int iD, int iE);
-void FUN_0062ce60();
 
 bool UI_WrappedPickerEvent(int iA, int iB, int iC, int iD, int iE) {
     FUN_0062cda0();
     FUN_005a9150(iA, iB, iC, iD, iE);
-    FUN_0062ce60();
+    UI_ShowStatReviewMenu();
     return true;
 }
