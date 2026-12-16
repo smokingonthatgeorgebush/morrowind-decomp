@@ -5394,6 +5394,50 @@
       ]
     },
     {
+      "source": "src/game/ui_element_tag58.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00582c10",
+          "name": "?FindChildByTag58@Element@@QAEPAV1@F@Z"
+        },
+        {
+          "address": "0x00582cd0",
+          "name": "?FindChildAfterTag58@Element@@QAEPAV1@FPAPAV1@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_element_after.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00582e60",
+          "name": "?FindChildAfter@Element@@QAEPAV1@FPAPAV1@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_options_new_ask.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005fcc40",
+          "name": "?UI_OptionsNewButton@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_inventory_filter_type.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c6b40",
+          "name": "?UI_InventoryFilterTypeOk@@YA_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_hit_first.cpp",
       "module": "game",
       "functions": [

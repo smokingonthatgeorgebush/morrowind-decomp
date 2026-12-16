@@ -115,6 +115,9 @@ public:
     void UpdateElementSceneNode();                 // 0x005871b0: working name; updates the scene node
     Element* FUN_00587e20(int iUnknown1, int iUnknown2);   // 0x00587e20
     Element* FUN_00582b80(UI_ID id);                // 0x00582b80
+    Element* FindChildByTag58(UI_ID id);           // 0x00582c10: working name
+    Element* FindChildAfter(UI_ID id, Element** ppSkipUntil);   // 0x00582e60: working name
+    Element* FindChildAfterTag58(UI_ID id, Element** ppSkipUntil);   // 0x00582cd0: working name
     Element* FUN_00588140(UI_ID id, int iHandler, int iUnknown);   // 0x00588140
     void FUN_0057b880();
     void FUN_0057c3e0(int iUnknown);
