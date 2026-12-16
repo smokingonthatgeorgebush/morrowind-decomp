@@ -5424,6 +5424,52 @@
       ]
     },
     {
+      "source": "src/game/small_leaf_helpers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0041ca30",
+          "name": "?GetItem@PtrTable94@@QAEPAXI@Z"
+        },
+        {
+          "address": "0x0042e260",
+          "name": "??0TripleInit@@QAE@XZ"
+        },
+        {
+          "address": "0x00492ae0",
+          "name": "?SetEntryFirst@Entry20Array@@QAEXIH@Z"
+        },
+        {
+          "address": "0x004d3760",
+          "name": "?SetMode@FlagWord14@@QAEXH@Z"
+        },
+        {
+          "address": "0x004f3120",
+          "name": "?ToFloats@TripleInit@@QAEXPAM@Z"
+        },
+        {
+          "address": "0x0050e000",
+          "name": "?SetValue@Vec3Holder@@QAEXPBM@Z"
+        },
+        {
+          "address": "0x0050f6e0",
+          "name": "?IsType12Or13@TypedByte@@QAE_NXZ"
+        },
+        {
+          "address": "0x0051db10",
+          "name": "?SetFieldFC@OwnerHandle@@QAEXH@Z"
+        },
+        {
+          "address": "0x0051db30",
+          "name": "?SetField100@OwnerHandle@@QAEXH@Z"
+        },
+        {
+          "address": "0x00652160",
+          "name": "?SetPair@PairField@@QAEXHH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_icon_check.cpp",
       "module": "game",
       "functions": [
