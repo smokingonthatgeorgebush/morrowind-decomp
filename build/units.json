@@ -5650,6 +5650,36 @@
       ]
     },
     {
+      "source": "src/game/small_leaf_helpers6.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00419650",
+          "name": "?ClearMovie@LoadScreenOwner@@QAEXXZ"
+        },
+        {
+          "address": "0x00438ed0",
+          "name": "?SetFlag24ForAll@ListOwner38@@QAEX_N@Z"
+        },
+        {
+          "address": "0x00438f00",
+          "name": "?FindData@ListFlagSetter@@QAEPAXPAX@Z"
+        },
+        {
+          "address": "0x00458d70",
+          "name": "?Lock@MovieLock@@QAEXXZ"
+        },
+        {
+          "address": "0x00458da0",
+          "name": "?Unlock@MovieLock@@QAEXXZ"
+        },
+        {
+          "address": "0x0050e020",
+          "name": "?SetMatrix@MatrixHolder2C@@QAEXABVNiMatrix3@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_icon_check.cpp",
       "module": "game",
       "functions": [
