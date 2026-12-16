@@ -5382,6 +5382,60 @@
       ]
     },
     {
+      "source": "src/game/menu_scroll_set_current.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00649da0",
+          "name": "?UI_ScrollSetCurrent@@YAXPAVElement@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_enchantment_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c2990",
+          "name": "?UI_OpenEnchantmentMenu@@YAXPAVInventoryTile@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_repair_enchant_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d07d0",
+          "name": "?UI_OpenRepairOrEnchant@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_stat_toggle.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00626630",
+          "name": "?UI_ToggleStatMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_journal_tabs.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d79c0",
+          "name": "?UI_JournalTopicsBookmarkState@@YA_NHF@Z"
+        },
+        {
+          "address": "0x005d7a80",
+          "name": "?UI_JournalQuestsBookmarkState@@YA_NHF@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_pick_event.cpp",
       "module": "game",
       "functions": [

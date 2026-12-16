@@ -199,7 +199,7 @@ public:
     bool m_bFlagEventMenuModeOn;             // +0x0D4
     bool m_bFlagEventMenuModeOff;            // +0x0D5
     bool m_bFlagMenuMode;                    // +0x0D6
-    char m_pad0D7;
+    bool m_bFlagUnknownD7;                   // +0x0D7
     bool m_bCollisionEnabled;                // +0x0D8
     bool m_bShowActorCollisionBoxes;         // +0x0D9
     char m_cDisableAI;                       // +0x0DA

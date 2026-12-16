@@ -2559,7 +2559,6 @@
     "?FUN_00595270@@YAXH@Z": "0x00595270",
     "?FUN_0061db40@@YAXXZ": "0x0061db40",
     "?FUN_005c7fc0@@YAXHHHHH@Z": "0x005c7fc0",
-    "?FUN_005c5bc0@@YAXHHHHH@Z": "0x005c5bc0",
     "?FUN_006241c0@@YAXPAVElement@@@Z": "0x006241c0",
     "?FUN_00628de0@@YAXXZ": "0x00628de0",
     "?FUN_005972c0@@YAXPAVElement@@H@Z": "0x005972c0",
@@ -2612,6 +2611,20 @@
     "?g_idUnknown7D4CA4@@3FA": "0x007d4ca4",
     "?FUN_00633c50@InventoryData@@QAEXPAX@Z": "0x00633c50",
     "?FUN_005c0b60@@YAXXZ": "0x005c0b60",
-    "?g_pUnknown7D2894@@3PAXA": "0x007d2894"
+    "?g_pUnknown7D2894@@3PAXA": "0x007d2894",
+    "?FUN_00582b80@Element@@QAEPAV1@F@Z": "0x00582b80",
+    "?g_idUnknown7D8134@@3FA": "0x007d8134",
+    "?g_idUnknown7D8214@@3FA": "0x007d8214",
+    "?g_idUnknown7D8228@@3FA": "0x007d8228",
+    "?g_idUnknown7D81CC@@3FA": "0x007d81cc",
+    "?FUN_00649870@@YAXPAVElement@@HHH0@Z": "0x00649870",
+    "?UI_BuildEnchantmentMenu@@YAXPAVElement@@@Z": "0x005c18d0",
+    "?FUN_005c5bc0@@YAXHHHHH@Z": "0x005c5bc0",
+    "?FUN_005f2160@@YAHXZ": "0x005f2160",
+    "?FUN_0060d580@@YAXPAVInventoryTile@@@Z": "0x0060d580",
+    "?g_pEnchantTile@@3PAVInventoryTile@@A": "0x007d3b68",
+    "?g_bUnknown7D36F0@@3_NA": "0x007d36f0",
+    "?FUN_00594d80@@YAXXZ": "0x00594d80",
+    "?FUN_004c4800@@YG_NPBD@Z": "0x004c4800"
   }
 }

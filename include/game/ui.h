@@ -112,6 +112,7 @@ public:
     void UpdateScreenPosition();                   // 0x00587050: working name; updates the position
     void UpdateElementSceneNode();                 // 0x005871b0: working name; updates the scene node
     Element* FUN_00587e20(int iUnknown1, int iUnknown2);   // 0x00587e20
+    Element* FUN_00582b80(UI_ID id);                // 0x00582b80
     void FUN_0057b880();
     void FUN_0057c3e0(int iUnknown);
     void FUN_0057d170();
@@ -438,7 +439,9 @@ public:
     bool m_bStatsMenuEnabled;               // +0x35
     bool m_bMagicMenuEnabled;               // +0x36
     bool m_bMapMenuEnabled;                 // +0x37
-    char m_pad38[4];
+    char m_pad38[2];
+    bool m_bUnknown3A;                      // +0x3A
+    char m_pad3B;
     UI_ID m_idMenuModeRequest;              // +0x3C: the menu that asked for menu mode
     char m_pad3E[2];
     FontColor m_akFontColors[FONT_COLOR_NUM];   // +0x40
