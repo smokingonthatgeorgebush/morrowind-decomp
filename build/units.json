@@ -5394,6 +5394,56 @@
       ]
     },
     {
+      "source": "src/game/menu_hit_first.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005ee720",
+          "name": "?UI_FindFirstElementAt@@YAPAVElement@@PAV1@HH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_tree_rehandle.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d7350",
+          "name": "?UI_ReplaceTreeHandlers@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_event_dispatch.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0060b940",
+          "name": "?UI_StatReviewEvent@@YA_NPAVElement@@HHHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_inventory_refresh.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d1ad0",
+          "name": "?UI_UpdateInventoryMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_inventory_pick_apply.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c6bd0",
+          "name": "?UI_InventoryPickApply@@YA_NHHHHH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_stat_bounty.cpp",
       "module": "game",
       "functions": [
