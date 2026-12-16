@@ -5382,6 +5382,20 @@
       ]
     },
     {
+      "source": "src/game/menu_racesex_cycle.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0060ba40",
+          "name": "?UI_RaceSexChangeFace@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x0060bad0",
+          "name": "?UI_RaceSexChangeHair@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_scroll_set_current.cpp",
       "module": "game",
       "functions": [

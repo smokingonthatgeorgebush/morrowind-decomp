@@ -840,3 +840,12 @@ into its own `PropertyKey` local first (`PropertyKey kKey = *(PropertyKey*)&g_id
 For a UI handler whose argument reload comes "from the stack after the lookup"
 (`mov ecx,[esp+0x18]` after a call), the compared value is the fifth parameter,
 not the first.
+
+A property's pointer value compared with a parameter: take it into an `Element*`
+local first (`Element* pBound = (Element*)pMenu->GetProperty(kKey, 8, 0, 0).m_pPointer;
+if (pTarget == pBound)`). Comparing against `kValue.m_pPointer` (or a `PropertyValue`
+local) keeps the parameter load after the call and comes out one byte longer
+(0x0060ba40, 0x0060bad0). Other recurring shapes: a `bool` argument that the original
+builds with `jne; push 1; jmp; push 0` is an `int` parameter (`SetFlag57F2(cond ? 1 : 0)`,
+not `SetVisible`); a two-id handler `(int, short)` reads its short from `[esp+0x14]`
+after three pushes.
