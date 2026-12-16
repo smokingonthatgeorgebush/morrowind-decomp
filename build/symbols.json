@@ -2597,6 +2597,21 @@
     "?g_idUnknown7D36BA@@3FA": "0x007d36ba",
     "?g_idUnknown7D3602@@3FA": "0x007d3602",
     "?g_idUnknown7D36B8@@3FA": "0x007d36b8",
-    "?FUN_0061a9c0@@YAXPAXPAVElement@@HHH@Z": "0x0061a9c0"
+    "?FUN_0061a9c0@@YAXPAXPAVElement@@HHH@Z": "0x0061a9c0",
+    "?g_idUnknown7D4524@@3FA": "0x007d4524",
+    "?g_idUnknown7D4518@@3FA": "0x007d4518",
+    "?g_idUnknown7D4570@@3FA": "0x007d4570",
+    "?FUN_006084e0@@YAXHPAX0H@Z": "0x006084e0",
+    "?FUN_00596000@@YAXXZ": "0x00596000",
+    "?g_bUnknown7D32D4@@3_NA": "0x007d32d4",
+    "?FUN_00595a10@@YAPAVElement@@F@Z": "0x00595a10",
+    "?FUN_005f97d0@@YAXXZ": "0x005f97d0",
+    "?g_idUnknown7D4D2C@@3FA": "0x007d4d2c",
+    "?g_idUnknown7D4CC8@@3FA": "0x007d4cc8",
+    "?g_idUnknown7D4D10@@3FA": "0x007d4d10",
+    "?g_idUnknown7D4CA4@@3FA": "0x007d4ca4",
+    "?FUN_00633c50@InventoryData@@QAEXPAX@Z": "0x00633c50",
+    "?FUN_005c0b60@@YAXXZ": "0x005c0b60",
+    "?g_pUnknown7D2894@@3PAXA": "0x007d2894"
   }
 }

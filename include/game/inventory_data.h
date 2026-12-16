@@ -77,6 +77,7 @@ public:
     InventoryTile* FindTile(BaseObject* pItem);   // 0x00633e80: a type-2 tile with flag 8
     void DeleteAllTiles();                        // 0x006321d0
     void ClearIcons(int iTileType);               // 0x00632270 (MWSE ClearIcons)
+    void FUN_00633c50(void* pUnknown);            // 0x00633c50
     // Working names.
     void RemoveTile(InventoryTile* pTile, bool bUpdate);   // 0x00632330
     // Sets the count of an item's type-2 tile, removing it if the count was
