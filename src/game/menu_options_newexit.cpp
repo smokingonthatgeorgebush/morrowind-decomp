@@ -10,7 +10,6 @@ extern UI_ID g_idMenuOptions_Newpressedbutton;  // 0x007d4f5c
 
 int FUN_005f2160();                             // 0x005f2160
 void FUN_005faea0();                            // 0x005faea0
-void FUN_00595270(int iID);                     // 0x00595270
 
 bool UI_OptionsNewButtonReset() {
     if (!FUN_005f2160()) {
@@ -33,4 +32,4 @@ bool UI_OptionsNewButtonReset() {
 // NOT MATCHING YET (0x005fdfa0): the Exit button twin of the function above. The
 // original saves esi at the very top (before the 0x005f2160 call) and ebx later; ours
 // pushes ebx and esi after the early return (the early-return spill family). Tried:
-// Element* declared first, the id cast to unsigned short for FUN_00595270.
+// Element* declared first, the id cast to unsigned short for UI_RequestMenuModeOff.

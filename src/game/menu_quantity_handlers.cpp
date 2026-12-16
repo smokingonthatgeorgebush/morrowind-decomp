@@ -8,7 +8,6 @@ extern UI_ID g_idMenuQuantity_iamount;      // 0x007d52ec
 extern UI_ID g_idMenuQuestionAnswer;        // 0x007d5570
 
 void FUN_006049c0(int iUnknown);
-void FUN_00595230(UI_ID id);
 
 bool UI_CloseQuantityMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuQuantity);
@@ -36,7 +35,7 @@ int UI_GetQuantityAmount() {
 
 void UI_CloseQuestionAnswerMenu() {
     FUN_006049c0(1);
-    FUN_00595230(g_idMenuQuestionAnswer);
+    UI_RequestMenuModeOn(g_idMenuQuestionAnswer);
 }
 
 void FUN_006037c0(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);

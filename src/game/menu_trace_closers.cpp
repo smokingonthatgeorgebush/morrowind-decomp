@@ -9,7 +9,6 @@ extern UI_ID g_idMenuStatReview;                // 0x007d6f1e
 
 void FUN_005aaa20();                            // 0x005aaa20
 void FUN_005e1400(Element* pMenu);              // 0x005e1400
-void FUN_00595270(int iArg);                    // 0x00595270
 
 bool UI_CloseStatReviewThenNext() {
     Element* pMenu = UI_FindMenu(g_idMenuStatReview);
@@ -58,5 +57,5 @@ void UI_CloseQuickMenu() {
         UI_SaveMenuPosition(pSame, 0);
         delete pMenu;
     }
-    FUN_00595270(0);
+    UI_RequestMenuModeOff(0);
 }

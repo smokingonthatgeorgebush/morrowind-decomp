@@ -48,7 +48,6 @@ bool UI_InventorySelectFilterHasCharge() {
 extern UI_ID g_idMenuLevelUp;                    // 0x007d4010
 
 void FUN_005da050();
-void FUN_00595230(UI_ID id);
 
 void UI_RefreshLevelUpMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuLevelUp);
@@ -59,7 +58,7 @@ void UI_RefreshLevelUpMenu() {
     } else {
         FUN_005da050();
     }
-    FUN_00595230(g_idMenuLevelUp);
+    UI_RequestMenuModeOn(g_idMenuLevelUp);
 }
 
 extern UI_ID g_idMenuInventory;                 // 0x007d3988
