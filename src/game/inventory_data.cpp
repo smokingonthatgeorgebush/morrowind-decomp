@@ -73,7 +73,9 @@ int InventoryData::RemoveEquippedTiles(Actor* pActor, int iTileType) {
 }
 
 // NOT MATCHING YET (0x00633d90): ours loads the NPC instance into eax and
-// moves it to ecx; the original loads ecx directly (2 bytes longer).
+// moves it to ecx; the original loads ecx directly (ours is 2 bytes longer).
+// Tried: the NPC instance in an Actor* local before the IsFemale call (same
+// code: the load still goes through eax).
 InventoryTile* InventoryData::FindTileForItem(BaseObject* pItem, ItemData* pItemData, int iTileType) {
     for (std::vector<InventoryTile*>::iterator it = m_vecTiles.begin(); it != m_vecTiles.end(); it++) {
         BaseObject* pObject = (*it)->m_pItem;
