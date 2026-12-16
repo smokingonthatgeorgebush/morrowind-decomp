@@ -5382,6 +5382,46 @@
       ]
     },
     {
+      "source": "src/game/menu_class_choice_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005b0870",
+          "name": "?UI_OpenClassChoiceMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_hypertext_pick.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006416a0",
+          "name": "?UI_HyperTextPick@@YA_NPAVElement@@HHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_enchant_event.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c3250",
+          "name": "?UI_EnchantmentForward@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_shadow_slider.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00638290",
+          "name": "?UI_ShadowSlider@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_drag_resize.cpp",
       "module": "game",
       "functions": [
@@ -5392,6 +5432,10 @@
         {
           "address": "0x0063cd00",
           "name": "?UI_DragMenuEndResize@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x0063d180",
+          "name": "?UI_DragMenuStartDrag@@YA_NPAVElement@@HHHH@Z"
         }
       ]
     },

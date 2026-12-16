@@ -2588,6 +2588,15 @@
     "?FUN_005d8130@@YAXXZ": "0x005d8130",
     "?FUN_005d76e0@@YAXXZ": "0x005d76e0",
     "?UI_BuildClassMessageMenu@@YAXPAVElement@@@Z": "0x005b1190",
-    "?g_pClassMessageArg@@3PAXA": "0x007d2e80"
+    "?g_pClassMessageArg@@3PAXA": "0x007d2e80",
+    "?UI_BuildClassChoiceMenu@@YAXPAVElement@@@Z": "0x005b04c0",
+    "?g_idUnknown7D7CF4@@3FA": "0x007d7cf4",
+    "?g_idUnknown7D7C78@@3FA": "0x007d7c78",
+    "?g_idUnknown7D7C80@@3FA": "0x007d7c80",
+    "?FUN_00587e20@Element@@QAEPAV1@HH@Z": "0x00587e20",
+    "?g_idUnknown7D36BA@@3FA": "0x007d36ba",
+    "?g_idUnknown7D3602@@3FA": "0x007d3602",
+    "?g_idUnknown7D36B8@@3FA": "0x007d36b8",
+    "?FUN_0061a9c0@@YAXPAXPAVElement@@HHH@Z": "0x0061a9c0"
   }
 }
