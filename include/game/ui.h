@@ -47,6 +47,7 @@ public:
     ~Element();                                     // 0x00577fb0
     Element* CreateChild();
     Element* GetTopLevelParent();
+    Element* Get58(UI_ID iId);                      // 0x00582de0: working name
     Element* FindChild(UI_ID id);
     void TimingUpdate();                            // 0x00583b60
     void UpdateSceneGraph();
