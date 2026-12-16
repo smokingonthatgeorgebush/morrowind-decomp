@@ -16,8 +16,8 @@ void UI_OpenSaveMenu() {
         UI_BuildSaveMenu(pMenu);
         g_bUnknown7D5DD4 = false;
         g_pWorldController->m_pMenuController->m_pMenuInputController->FUN_0058e9c0();
-        pMenu->SetProperty((Property)0xFFFF8036, (int)&UI_AlchemyMenuEvent, 0x20);
-        pMenu->SetProperty((Property)0xFFFF8037, (int)&UI_AlchemyMenuEvent, 0x20);
+        pMenu->SetProperty((Property)0xFFFF8036, (int)&UI_ScrollStepEvent, 0x20);
+        pMenu->SetProperty((Property)0xFFFF8037, (int)&UI_ScrollStepEvent, 0x20);
         PropertyValue kOne;
         kOne.m_fFloat = 1.0f;
         pMenu->SetProperty((Property)0xFFFF8050, kOne, 2);

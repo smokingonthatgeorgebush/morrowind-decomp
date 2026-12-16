@@ -5382,6 +5382,46 @@
       ]
     },
     {
+      "source": "src/game/menu_scroll_wheel.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00649bb0",
+          "name": "?UI_ScrollStepEvent@@YA_NPAVElement@@HHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_inventory_pick.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005cdf90",
+          "name": "?UI_InventoryItemHover@@YA_NHHHHPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_multi_fillbar.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f5410",
+          "name": "?UI_SetMultiFillBar@@YAXHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_console_input.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005b23e0",
+          "name": "?UI_ConsoleTextInputEvent@@YA_NPAVElement@@HHHH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_console_open.cpp",
       "module": "game",
       "functions": [
@@ -5526,6 +5566,10 @@
         {
           "address": "0x005aedf0",
           "name": "?UI_ChooseClassUsed@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x005aee90",
+          "name": "?UI_ChooseClassUsedAndForward@@YA_NPAVElement@@HHHH@Z"
         }
       ]
     },

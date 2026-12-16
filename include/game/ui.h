@@ -113,6 +113,7 @@ public:
     void UpdateElementSceneNode();                 // 0x005871b0: working name; updates the scene node
     Element* FUN_00587e20(int iUnknown1, int iUnknown2);   // 0x00587e20
     Element* FUN_00582b80(UI_ID id);                // 0x00582b80
+    Element* FUN_00588140(UI_ID id, int iHandler, int iUnknown);   // 0x00588140
     void FUN_0057b880();
     void FUN_0057c3e0(int iUnknown);
     void FUN_0057d170();
@@ -669,7 +670,7 @@ extern UI_ID g_idPartFillbar_blue;   // 0x007d7a6c
 void UI_UpdateDialogDisposition();              // 0x005c0780
 void UI_ShowAlchemyMenu();                      // 0x00599a30
 void UI_BuildAlchemyMenu(Element* pMenu);       // 0x00599040: working name
-void UI_AlchemyMenuEvent();                     // 0x00649bb0: working name
+bool UI_ScrollStepEvent(Element* pElement, int iEvent, int iA, int iB);   // 0x00649bb0
 void UI_ShowInventoryFor(int i1, int i2, int i3, int i4, int i5);   // 0x005d1a80: working name
 void UI_ArrangeContentsMenu(Element* pMenu, int i1, int i2, int i3, Element* pOther);   // 0x005b7330: working name
 extern UI_ID g_idMenuLoading;         // 0x007d4238
