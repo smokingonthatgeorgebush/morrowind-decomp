@@ -2657,6 +2657,8 @@
     "?g_fUnknown7D3184@@3MA": "0x007d3184",
     "?FUN_005ba7b0@@YAHH@Z": "0x005ba7b0",
     "?g_pUnknown7D32D0@@3PAUChargenPicks@@A": "0x007d32d0",
-    "?Get58@Element@@QAEPAV1@F@Z": "0x00582de0"
+    "?Get58@Element@@QAEPAV1@F@Z": "0x00582de0",
+    "?g_szFormatInt775D8C@@3PADA": "0x00775d8c",
+    "?g_szFormatFloat775D84@@3PADA": "0x00775d84"
   }
 }
