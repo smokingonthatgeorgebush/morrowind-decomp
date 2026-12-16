@@ -5690,6 +5690,32 @@
       ]
     },
     {
+      "source": "src/game/small_leaf_helpers8.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004927d0",
+          "name": "?RemapIndex@@YAEE@Z"
+        },
+        {
+          "address": "0x004c26d0",
+          "name": "?LookupValue@IndexedLookupB2@@QAEHHH@Z"
+        },
+        {
+          "address": "0x0051e150",
+          "name": "?MarkDirty@FlagHandle@@QAEXXZ"
+        },
+        {
+          "address": "0x006534a0",
+          "name": "?GetCurrent@SelectedTable@@QAEHXZ"
+        },
+        {
+          "address": "0x0065eeb0",
+          "name": "?Set@HistoryValue@@QAEXH_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_icon_check.cpp",
       "module": "game",
       "functions": [
