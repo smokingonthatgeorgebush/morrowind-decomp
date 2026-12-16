@@ -2664,6 +2664,8 @@
     "?g_pfnUnknown006361B0@@3PAXA": "0x006361b0",
     "?FUN_0060b750@@YAXPAVElement@@HHHH@Z": "0x0060b750",
     "?FUN_005cd2a0@@YAXH@Z": "0x005cd2a0",
-    "?g_bUnknown7D3B6C@@3_NA": "0x007d3b6c"
+    "?g_bUnknown7D3B6C@@3_NA": "0x007d3b6c",
+    "?g_szIconPathFormat@@3PADA": "0x00775a78",
+    "?g_szIconsDir@@3PADA": "0x00775a80"
   }
 }
