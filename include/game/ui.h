@@ -111,6 +111,7 @@ public:
     bool CheckMouseEventInElement(int iX, int iY);  // 0x00587730
     void UpdateScreenPosition();                   // 0x00587050: working name; updates the position
     void UpdateElementSceneNode();                 // 0x005871b0: working name; updates the scene node
+    Element* FUN_00587e20(int iUnknown1, int iUnknown2);   // 0x00587e20
     void FUN_0057b880();
     void FUN_0057c3e0(int iUnknown);
     void FUN_0057d170();

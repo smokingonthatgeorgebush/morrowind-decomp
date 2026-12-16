@@ -19,6 +19,8 @@ public:
     IteratedList* m_pShadows;          // +0x04: ShadowEntry*
     int m_iUnknown08;                  // +0x08
     bool m_bUseRealtimeShadows;        // +0x0C
+    char m_pad0D[0x14 - 0x0D];
+    short m_sUnknown14;                // +0x14: set from the shadows slider
 };
 MW_ASSERT_OFFSET(ShadowManager, m_bUseRealtimeShadows, 0x0C);
 
