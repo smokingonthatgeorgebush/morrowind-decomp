@@ -5394,6 +5394,44 @@
       ]
     },
     {
+      "source": "src/game/menu_icon_check.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005cb4b0",
+          "name": "?UI_SetObjectIconOrDefault@@YAXPAVBaseObject@@@Z"
+        },
+        {
+          "address": "0x005e2e00",
+          "name": "?UI_IconExistsForName@@YA_NPAD@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_loading_fill.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005def50",
+          "name": "?UI_SetLoadingFill@@YA_NM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/stl_unguarded_partition.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d4fc0",
+          "name": "?UnguardedLinearInsert@@YAXPAHHP6A_NHH@Z@Z"
+        },
+        {
+          "address": "0x005d5020",
+          "name": "?UnguardedPartition@@YAPAHPAH0HP6A_NHH@Z@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_element_tag58.cpp",
       "module": "game",
       "functions": [
