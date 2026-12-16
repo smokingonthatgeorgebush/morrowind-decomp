@@ -124,6 +124,9 @@ public:
     void ReattachToParent(Element* pParent);
     int GetUnknown104();                            // 0x0058a750: working name; follows the parent chain
     int GetUnknown108();                            // 0x0058a780: working name
+    void SetPositionX(int iValue);                  // 0x0058a010: working name
+    void FUN_00583420(int iUnused);                 // 0x00583420: swaps this with the previous sibling
+    void SetPositionY(int iValue);                  // 0x0058a040: working name
     void SetChildOffsetX(int iValue);               // 0x005812f0: working name
     void SetChildOffsetY(int iValue);               // 0x00581390: working name
     void SetAutoWidth(bool bAuto);
@@ -160,7 +163,10 @@ public:
     char m_pad080[0x88 - 0x80];
     NiAVObject* m_pSceneNode;                       // +0x088 (an NiPointer)
     void* m_pExtraData;                             // +0x08C
-    char m_pad090[0xDC - 0x90];
+    char m_pad090[4];
+    int m_iUnknown094;                              // +0x094: moves with m_iPositionX (working name)
+    int m_iUnknown098;                              // +0x098: moves with m_iPositionY
+    char m_pad09C[0xDC - 0x9C];
     int m_iPositionX;                               // +0x0DC: relative to the parent (working name)
     int m_iPositionY;                               // +0x0E0
     int m_iAbsoluteX;                               // +0x0E4: parent's plus this (working name)

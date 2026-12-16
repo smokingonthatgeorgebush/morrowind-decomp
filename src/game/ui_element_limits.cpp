@@ -36,3 +36,28 @@ void Element::SetChildOffsetY(int iValue) {
     m_iChildOffsetY = iValue;
     if (iValue) m_bFlagAutoHeight = false;
 }
+
+void Element::SetPositionX(int iValue) {
+    if (m_iPositionX != iValue) m_bFlagPosChanged = true;
+    m_iUnknown094 += iValue - m_iPositionX;
+    m_iPositionX = iValue;
+}
+
+void Element::SetPositionY(int iValue) {
+    if (m_iPositionY != iValue) m_bFlagPosChanged = true;
+    m_iUnknown098 += iValue - m_iPositionY;
+    m_iPositionY = iValue;
+}
+
+void Element::FUN_00583420(int iUnused) {
+    Element* pParent = m_pParent;
+    if (pParent) {
+        for (unsigned int i = 1; i < pParent->m_vChildren.size(); ++i) {
+            if (pParent->m_vChildren[i] == this) {
+                Element* pPrevious = pParent->m_vChildren[i - 1];
+                pParent->m_vChildren[i - 1] = this;
+                pParent->m_vChildren[i] = pPrevious;
+            }
+        }
+    }
+}
