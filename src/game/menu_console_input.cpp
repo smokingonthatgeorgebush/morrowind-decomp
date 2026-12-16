@@ -26,7 +26,7 @@ bool UI_ConsoleTextInputEvent(Element* pMenu, int iA, int iB, int iC, int iD) {
         UI_ScrollSetCurrent(pScroll, 0x3FFFFFFF);
         pMenu->PerformLayout(1);
     }
-    g_pWorldController->m_pMenuController->m_pMenuInputController->FUN_0058e9c0();
+    g_pWorldController->m_pMenuController->m_pMenuInputController->FlushBufferedTextEvents();
     g_pWorldController->m_pMenuController->m_pMenuInputController->m_pTextInputFocus = pMenu;
     FUN_00642820(pMenu, iA, iB, iC, iD);
     return true;

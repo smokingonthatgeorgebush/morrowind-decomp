@@ -29,7 +29,7 @@ void UI_OpenConsoleMenu() {
     }
     FUN_005972c0(pMenu, 0);
     pMenu->SetVisible(true);
-    g_pWorldController->m_pMenuController->m_pMenuInputController->FUN_0058e9c0();
+    g_pWorldController->m_pMenuController->m_pMenuInputController->FlushBufferedTextEvents();
     pMenu->TimingUpdate();
     Element* pPane = pMenu->FindChild(g_idMenuConsole_scroll_pane);
     UI_ScrollSetCurrent(pPane, 0x3FFFFFFF);

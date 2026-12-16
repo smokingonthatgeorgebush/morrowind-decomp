@@ -22,7 +22,7 @@ void UI_OpenSpellmakingMenu() {
         pMenu->SetProperty((Property)0xFFFF80AE, (int)&FUN_00623310, 0x20);
     }
     FUN_005972c0(pMenu, 0);
-    g_pWorldController->m_pMenuController->m_pMenuInputController->FUN_0058e9c0();
+    g_pWorldController->m_pMenuController->m_pMenuInputController->FlushBufferedTextEvents();
     pMenu->TimingUpdate();
     pMenu->PerformLayout(1);
 }

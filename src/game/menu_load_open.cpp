@@ -15,7 +15,7 @@ void UI_OpenLoadMenu() {
     if (!pMenu) {
         pMenu = UI_CreateMenu(g_idMenuLoad);
         UI_BuildLoadMenu(pMenu);
-        g_pWorldController->m_pMenuController->m_pMenuInputController->FUN_0058e9c0();
+        g_pWorldController->m_pMenuController->m_pMenuInputController->FlushBufferedTextEvents();
         pMenu->SetProperty((Property)0xFFFF80AE, (int)&FUN_00727b50, 0x20);
         pMenu->SetProperty((Property)0xFFFF8036, (int)&UI_ScrollStepEvent, 0x20);
         pMenu->SetProperty((Property)0xFFFF8037, (int)&UI_ScrollStepEvent, 0x20);
