@@ -2644,6 +2644,18 @@
     "?FUN_00640eb0@@YAXPAVElement@@HHH0@Z": "0x00640eb0",
     "?FUN_005cdd70@@YAPAXXZ": "0x005cdd70",
     "?FUN_00583950@Element@@QAEXXZ": "0x00583950",
-    "?FUN_005faea0@@YAXXZ": "0x005faea0"
+    "?FUN_005faea0@@YAXXZ": "0x005faea0",
+    "?FUN_005e8de0@@YAXPAVElement@@@Z": "0x005e8de0",
+    "?FUN_005e9830@@YAXXZ": "0x005e9830",
+    "?FUN_005eb710@@YAXXZ": "0x005eb710",
+    "?FUN_005eb650@@YAXXZ": "0x005eb650",
+    "?FUN_005f5c90@@YAXXZ": "0x005f5c90",
+    "?FUN_005eddb0@@YAXXZ": "0x005eddb0",
+    "?FUN_005ebc50@@YAXXZ": "0x005ebc50",
+    "?FUN_00587970@@YA_NPAVElement@@FFHH@Z": "0x00587970",
+    "?CheckMouseEventInElement@Element@@QAE_NHH@Z": "0x00587730",
+    "?g_fUnknown7D3184@@3MA": "0x007d3184",
+    "?FUN_005ba7b0@@YAHH@Z": "0x005ba7b0",
+    "?g_pUnknown7D32D0@@3PAUChargenPicks@@A": "0x007d32d0"
   }
 }
