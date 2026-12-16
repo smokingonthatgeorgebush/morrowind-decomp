@@ -217,6 +217,7 @@ class MenuController;
 class MenuInputController {
 public:
     void FUN_0058e9c0();                    // 0x0058e9c0
+    Element* FindTopElementAt(Element* pParent, int iX, int iY);   // 0x0058ede0: working name
     void FUN_0058e9e0(int iArg);            // 0x0058e9e0
     void FUN_00590d90(void* pFirst, void* pSecond, int iThird);   // 0x00590d90
     void Reset();                           // 0x0058e0f0: working name

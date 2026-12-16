@@ -5394,6 +5394,56 @@
       ]
     },
     {
+      "source": "src/game/ui_clamp_point.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00586ba0",
+          "name": "?UI_ClampPoint@@YG_NPAH0HHHH_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_map_setup.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e8d10",
+          "name": "?UI_SetupMapMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_input_hit.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0058ede0",
+          "name": "?FindTopElementAt@MenuInputController@@QAEPAVElement@@PAV2@HH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_contents_filter.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005b6fe0",
+          "name": "?UI_ContentsEventFilter@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_picks_check.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005baf70",
+          "name": "?UI_CheckChargenPicks@@YA_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_load_close.cpp",
       "module": "game",
       "functions": [
