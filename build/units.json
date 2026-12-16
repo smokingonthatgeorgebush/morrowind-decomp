@@ -5616,6 +5616,36 @@
       ]
     },
     {
+      "source": "src/game/small_leaf_helpers5.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0040a840",
+          "name": "??0PointerBoxA@@QAE@PAVNiRefObject@@@Z"
+        },
+        {
+          "address": "0x00471b00",
+          "name": "?Set@PointerBoxC@@QAEAAV?$NiPointer@VNiRefObject@@@@PAVNiRefObject@@@Z"
+        },
+        {
+          "address": "0x0049bc80",
+          "name": "??0PointerBoxB@@QAE@ABU0@@Z"
+        },
+        {
+          "address": "0x004f7200",
+          "name": "?ResetUnknown7CEAB0@@YAXXZ"
+        },
+        {
+          "address": "0x005f2170",
+          "name": "?ResetUnknown7B88C0@@YAXXZ"
+        },
+        {
+          "address": "0x00660c20",
+          "name": "?SetUnknown7D8D98@@YGXHH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_icon_check.cpp",
       "module": "game",
       "functions": [

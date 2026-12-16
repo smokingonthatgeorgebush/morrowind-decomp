@@ -2666,6 +2666,10 @@
     "?FUN_005cd2a0@@YAXH@Z": "0x005cd2a0",
     "?g_bUnknown7D3B6C@@3_NA": "0x007d3b6c",
     "?g_szIconPathFormat@@3PADA": "0x00775a78",
-    "?g_szIconsDir@@3PADA": "0x00775a80"
+    "?g_szIconsDir@@3PADA": "0x00775a80",
+    "?g_iUnknown7CEAB0@@3HA": "0x007ceab0",
+    "?g_iUnknown7B88C0@@3HA": "0x007b88c0",
+    "?g_iUnknown7D8D98@@3HA": "0x007d8d98",
+    "?g_iUnknown7D8D9C@@3HA": "0x007d8d9c"
   }
 }
