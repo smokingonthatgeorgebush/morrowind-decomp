@@ -873,3 +873,20 @@ inner `if`, not a statement after it; a string formatted with `sprintf` and then
 `Get58(id)->SetText(buf)` chain needs the lookup in its own local. Not matched: passing a
 12-byte struct by value (the original keeps an unused 12-byte local, 0x005d2560/0x005d25b0),
 and a call with one more argument than its header declares (0x005fe070).
+
+## Counted references (`NiPointer`) in small helpers
+
+- A getter that returns a `NiPointer<T>` by value (hidden result pointer, `ret 4`, `inc [obj+4]`) matches as
+  `return NiPointer<T>(m_sp.m_pObject);`. `return m_sp;` copies bitwise, because `NiPointer` has no copy
+  constructor, and the increment is lost.
+- A copy-constructor-shaped function (`mov eax,ecx; ... inc [edx+4]; ret 4`) is `m_sp(rOther.m_sp.m_pObject)`.
+- `NiPointer::operator=(T*)` matches as `return m_sp = p;` (the original returns `this`, which is the member).
+- `operator=(const NiPointer&)` re-reads the source pointer after releasing the old one; write the compare,
+  release, copy and acquire out by hand instead of using the header's `operator=`.
+- Return the `const` char/short compare forms the way the original encodes them: `cmp cx,0xffff` is
+  `(unsigned short)v == 0xFFFF` (a `-1` compare would use the shorter sign-extended encoding).
+- `ret N` on a free function that is not a member means `__stdcall`.
+- A vector-by-scalar helper that loads the source in reverse order is a call through a three-argument
+  helper (`SetXYZ(out, s*in[0], s*in[1], s*in[2])`); the arguments are evaluated right to left.
+- `return a_in_range ? ptr : 0` and `if (!in_range) return 0; ...` compile differently; the original's
+  `jae` to a shared `xor eax,eax` needs the in-range case written first.

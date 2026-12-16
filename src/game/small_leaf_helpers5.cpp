@@ -43,3 +43,17 @@ void __stdcall SetUnknown7D8D98(int iFirst, int iSecond) {   // 0x00660c20
     g_iUnknown7D8D98 = iFirst;
     g_iUnknown7D8D9C = iSecond;
 }
+
+struct PointerBoxD {
+    NiPointer<NiRefObject> m_spObject;          // +0x00
+    NiPointer<NiRefObject>& Assign(const PointerBoxD& rOther);   // 0x00490bf0
+};
+
+NiPointer<NiRefObject>& PointerBoxD::Assign(const PointerBoxD& rOther) {
+    if (m_spObject.m_pObject != rOther.m_spObject.m_pObject) {
+        if (m_spObject.m_pObject) m_spObject.m_pObject->DecRefCount();
+        m_spObject.m_pObject = rOther.m_spObject.m_pObject;
+        if (m_spObject.m_pObject) m_spObject.m_pObject->IncRefCount();
+    }
+    return m_spObject;
+}
