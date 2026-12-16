@@ -5716,6 +5716,36 @@
       ]
     },
     {
+      "source": "src/game/small_leaf_helpers9.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004068e0",
+          "name": "?GetEntry@IntTable88@@QAEHH@Z"
+        },
+        {
+          "address": "0x0040fa30",
+          "name": "?FindValue@KeyedListOwnerA@@QAEHH@Z"
+        },
+        {
+          "address": "0x00410740",
+          "name": "?RemoveByTarget@KeyedListOwnerB@@QAEXH@Z"
+        },
+        {
+          "address": "0x004928c0",
+          "name": "?Append@ChainNode@@QAEXPAU1@@Z"
+        },
+        {
+          "address": "0x004f3140",
+          "name": "?Link@LinkOwner@@QAEXPAU1@_N@Z"
+        },
+        {
+          "address": "0x00660c40",
+          "name": "?Get@TripleOut@@QAEXPAH00@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_icon_check.cpp",
       "module": "game",
       "functions": [
