@@ -37,3 +37,13 @@ bool UI_SaveEventFilter(Element* pSource, int iB, int iC, int iD, Element* pTarg
     }
     return false;
 }
+
+// NOT MATCHING YET (0x00636210): a topic-menu event filter, same shape as the filters
+// above but with two UI_FindMenu comparisons (journal, dialog) before "pTarget == pSource".
+// The original pushes esi only after the early returns and the id compare (93 bytes);
+// every form tried (nested ifs, early returns, one combined ||) saves esi in the prologue
+// (90-99 bytes).
+// NOT MATCHING YET (0x005e1910): void wrapper that calls 0x005e6020 with its five
+// arguments when MenuInputController::m_iUnknown9C & 4. The original builds an ebp
+// frame and reads the arguments through ebp; the plain C++ form uses esp-relative reads
+// and no frame (57 vs 56 bytes).
