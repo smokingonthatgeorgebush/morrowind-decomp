@@ -863,3 +863,13 @@ that the original applies unconditionally but guards only the flag for is
 `return` in the middle of a function that saves registers only after the return
 (shrink-wrap spill, 0x005fdfa0, 0x005b24d0) and a stack copy of a pointer before `delete`
 (0x0058e0b0).
+
+Tree walks and call shapes (UI): a forward walk over `m_vChildren` caches `end()` in a local
+before the loop (`pp = begin(); ppEnd = end(); for (; pp != ppEnd; ++pp)`), while the backward
+walk re-reads `begin()` in the condition; `GetProperty` called on a child as
+`(*pp)->GetProperty(k, 0x20, (int)*pp, 0)` loads `ecx` before the pushes; when the original
+jumps over a call that sits in the fall-through path, that call is the `else` branch of the
+inner `if`, not a statement after it; a string formatted with `sprintf` and then passed to a
+`Get58(id)->SetText(buf)` chain needs the lookup in its own local. Not matched: passing a
+12-byte struct by value (the original keeps an unused 12-byte local, 0x005d2560/0x005d25b0),
+and a call with one more argument than its header declares (0x005fe070).

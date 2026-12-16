@@ -45,7 +45,7 @@ void FUN_006037c0(Element* pOwner, int iEvent, int iData0, int iData1, Element* 
 bool UI_QuantityEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource) {
     if (iData0 == 0x20) {
         FUN_006037c0(pOwner, iEvent, 0x20, iData1, pSource);
-        g_pWorldController->m_pMenuController->m_pMenuInputController->FUN_0058e9c0();
+        g_pWorldController->m_pMenuController->m_pMenuInputController->FlushBufferedTextEvents();
     }
     return true;
 }

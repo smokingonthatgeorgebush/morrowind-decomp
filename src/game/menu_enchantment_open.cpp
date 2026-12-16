@@ -17,7 +17,7 @@ void UI_OpenEnchantmentMenu(InventoryTile* pTile) {
         UI_BuildEnchantmentMenu(pMenu);
     }
     FUN_005972c0(pMenu, 0);
-    g_pWorldController->m_pMenuController->m_pMenuInputController->FUN_0058e9c0();
+    g_pWorldController->m_pMenuController->m_pMenuInputController->FlushBufferedTextEvents();
     if (pTile) {
         FUN_005cbae0(pTile, 1, pTile->m_pElement);
         FUN_005c5bc0((int)pMenu, 0, 0, 0, (int)pMenu);
