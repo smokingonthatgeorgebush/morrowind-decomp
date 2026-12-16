@@ -5382,6 +5382,56 @@
       ]
     },
     {
+      "source": "src/game/menu_console_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005b2270",
+          "name": "?UI_OpenConsoleMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_toggle.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e14c0",
+          "name": "?UI_ToggleMagicMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_save_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00611540",
+          "name": "?UI_OpenSaveMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_load_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005dcfe0",
+          "name": "?UI_OpenLoadMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_spellmaking_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00621450",
+          "name": "?UI_OpenSpellmakingMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_racesex_cycle.cpp",
       "module": "game",
       "functions": [

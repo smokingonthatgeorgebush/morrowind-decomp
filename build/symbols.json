@@ -2625,6 +2625,17 @@
     "?g_pEnchantTile@@3PAVInventoryTile@@A": "0x007d3b68",
     "?g_bUnknown7D36F0@@3_NA": "0x007d36f0",
     "?FUN_00594d80@@YAXXZ": "0x00594d80",
-    "?FUN_004c4800@@YG_NPBD@Z": "0x004c4800"
+    "?FUN_004c4800@@YG_NPBD@Z": "0x004c4800",
+    "?UI_BuildConsoleMenu@@YAXPAVElement@@@Z": "0x005b1f60",
+    "?FUN_005b23e0@@YAXPAVElement@@HHH0@Z": "0x005b23e0",
+    "?UI_BuildSaveMenu@@YAXPAVElement@@@Z": "0x00611350",
+    "?FUN_00611d50@@YAXXZ": "0x00611d50",
+    "?FUN_00611950@@YAXHHHHH@Z": "0x00611950",
+    "?UI_BuildLoadMenu@@YAXPAVElement@@@Z": "0x005dce20",
+    "?FUN_005dd7a0@@YAXXZ": "0x005dd7a0",
+    "?FUN_0058f790@@YAXXZ": "0x0058f790",
+    "?FUN_00621520@@YAXXZ": "0x00621520",
+    "?FUN_00623310@@YAXXZ": "0x00623310",
+    "?UI_BuildSpellmakingMenu@@YAXPAVElement@@@Z": "0x00620b30"
   }
 }
