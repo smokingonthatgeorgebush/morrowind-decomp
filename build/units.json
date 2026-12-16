@@ -5680,6 +5680,16 @@
       ]
     },
     {
+      "source": "src/game/small_leaf_helpers7.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00476870",
+          "name": "??0TransformCopy@@QAE@ABU0@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_icon_check.cpp",
       "module": "game",
       "functions": [
