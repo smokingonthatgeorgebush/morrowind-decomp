@@ -93,3 +93,25 @@ int* Optional44::GetIfSet() {
     if (m_iValue) return &m_iValue;
     return 0;
 }
+
+struct PairStore {
+    int m_iFirst;                               // +0x00
+    int m_iSecond;                              // +0x04
+};
+
+void __stdcall SetPairStore(PairStore* pOut, int iFirst, int iSecond) {   // 0x00482140
+    pOut->m_iFirst = iFirst;
+    pOut->m_iSecond = iSecond;
+}
+
+struct Entry20Array2 {
+    char m_pad00[0x24];
+    unsigned int m_uiCount;                     // +0x24
+    int* m_piEntries;                           // +0x28
+    int* GetEntry(unsigned int uiIndex);        // 0x00492c50
+};
+
+int* Entry20Array2::GetEntry(unsigned int uiIndex) {
+    if (uiIndex < m_uiCount) return m_piEntries + uiIndex * 5;
+    return 0;
+}

@@ -5490,6 +5490,14 @@
           "name": "?SetLevel@Level74@@QAEXH@Z"
         },
         {
+          "address": "0x00482140",
+          "name": "?SetPairStore@@YGXPAUPairStore@@HH@Z"
+        },
+        {
+          "address": "0x00492c50",
+          "name": "?GetEntry@Entry20Array2@@QAEPAHI@Z"
+        },
+        {
           "address": "0x00493490",
           "name": "??0ZeroPair@@QAE@XZ"
         },
