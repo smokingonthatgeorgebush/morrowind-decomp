@@ -5394,6 +5394,36 @@
       ]
     },
     {
+      "source": "src/game/small_bitfield_tables.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004068a0",
+          "name": "?Lookup@GlyphTable@@QAEHHH@Z"
+        },
+        {
+          "address": "0x00408a10",
+          "name": "?SetField@SixteenBitFlags@@QAEXHHH@Z"
+        },
+        {
+          "address": "0x0046a160",
+          "name": "??0PointPair@@QAE@XZ"
+        },
+        {
+          "address": "0x00476820",
+          "name": "?ScaleVector3@@YAXPAMMPBM@Z"
+        },
+        {
+          "address": "0x00490dc0",
+          "name": "?FirstNonNull@PointerArray@@QAEPAXXZ"
+        },
+        {
+          "address": "0x0051d2b0",
+          "name": "?SetBit@BitSet16@@QAEX_NE@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_icon_check.cpp",
       "module": "game",
       "functions": [
