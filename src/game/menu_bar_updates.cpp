@@ -51,8 +51,8 @@ void UI_ShowAlchemyMenu() {
     if (!pMenu) {
         pMenu = UI_CreateMenu(g_idMenuAlchemy);
         UI_BuildAlchemyMenu(pMenu);
-        pMenu->SetProperty((Property)0xFFFF8036, (int)&UI_AlchemyMenuEvent, 0x20);
-        pMenu->SetProperty((Property)0xFFFF8037, (int)&UI_AlchemyMenuEvent, 0x20);
+        pMenu->SetProperty((Property)0xFFFF8036, (int)&UI_ScrollStepEvent, 0x20);
+        pMenu->SetProperty((Property)0xFFFF8037, (int)&UI_ScrollStepEvent, 0x20);
     }
     g_pWorldController->m_pMenuController->m_pMenuInputController->FlushBufferedTextEvents();
     if (!g_pWorldController->m_bFlagMenuMode) UI_RequestMenuModeOn(0);

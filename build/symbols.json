@@ -2277,7 +2277,6 @@
     "?UI_GetColorBlue@@YAMH@Z": "0x0057f570",
     "?g_idMenuMulti_magic@@3FA": "0x007d4a9c",
     "?UI_BuildAlchemyMenu@@YAXPAVElement@@@Z": "0x00599040",
-    "?UI_AlchemyMenuEvent@@YAXXZ": "0x00649bb0",
     "?UI_ShowInventoryFor@@YAXHHHHH@Z": "0x005d1a80",
     "?UI_ArrangeContentsMenu@@YAXPAVElement@@HHH0@Z": "0x005b7330",
     "?UI_UpdateAlchemyMenu@@YAXXZ": "0x0059d730",
@@ -2636,6 +2635,11 @@
     "?FUN_0058f790@@YAXXZ": "0x0058f790",
     "?FUN_00621520@@YAXXZ": "0x00621520",
     "?FUN_00623310@@YAXXZ": "0x00623310",
-    "?UI_BuildSpellmakingMenu@@YAXPAVElement@@@Z": "0x00620b30"
+    "?UI_BuildSpellmakingMenu@@YAXPAVElement@@@Z": "0x00620b30",
+    "?FUN_0062cda0@@YAXXZ": "0x0062cda0",
+    "?FUN_005a9300@@YAXPAVElement@@HHHH@Z": "0x005a9300",
+    "?FUN_00647a60@@YAXPAVElement@@HHH0@Z": "0x00647a60",
+    "?FUN_00595a40@@YAPAVElement@@F@Z": "0x00595a40",
+    "?FUN_00588140@Element@@QAEPAV1@FHH@Z": "0x00588140"
   }
 }
