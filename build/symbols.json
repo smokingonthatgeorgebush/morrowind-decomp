@@ -2573,6 +2573,21 @@
     "?FUN_0059e120@@YAXXZ": "0x0059e120",
     "?FUN_0045d490@@YAXPAXPAVMobilePlayer@@HHH@Z": "0x0045d490",
     "?g_bUnknown7D3568@@3_NA": "0x007d3568",
-    "?FUN_0063d760@@YAXPAVElement@@HHHH@Z": "0x0063d760"
+    "?FUN_0063d760@@YAXPAVElement@@HHHH@Z": "0x0063d760",
+    "?FUN_0060b170@@YAXXZ": "0x0060b170",
+    "?FUN_0060b480@@YAXXZ": "0x0060b480",
+    "?g_pRaceSexHairList@@3PAUCycleList@@A": "0x007d57b4",
+    "?g_iRaceSexHairIndex@@3IA": "0x007d5908",
+    "?g_pRaceSexFaceList@@3PAUCycleList@@A": "0x007d57e0",
+    "?g_iRaceSexFaceIndex@@3IA": "0x007d58d4",
+    "?FUN_0063d460@@YAXPAVElement@@@Z": "0x0063d460",
+    "?FUN_00649e40@@YAXPAVElement@@@Z": "0x00649e40",
+    "?g_bUnknown7D5DD4@@3_NA": "0x007d5dd4",
+    "?FUN_00611600@@YAXXZ": "0x00611600",
+    "?FUN_005feb30@@YAXXZ": "0x005feb30",
+    "?FUN_005d8130@@YAXXZ": "0x005d8130",
+    "?FUN_005d76e0@@YAXXZ": "0x005d76e0",
+    "?UI_BuildClassMessageMenu@@YAXPAVElement@@@Z": "0x005b1190",
+    "?g_pClassMessageArg@@3PAXA": "0x007d2e80"
   }
 }

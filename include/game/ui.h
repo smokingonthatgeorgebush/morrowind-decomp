@@ -429,7 +429,7 @@ public:
     char m_pad14[0x20 - 0x14];
     void* m_pScriptCompiler;                // +0x20
     unsigned int m_uiGameplayFlags;         // +0x24
-    int m_iHelpDelay;                       // +0x28
+    float m_fHelpDelay;                     // +0x28
     bool m_bFlagClearHelpMenu;              // +0x2C
     char m_pad2D[3];
     Element* m_pMenuAtFront;                // +0x30

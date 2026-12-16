@@ -5382,6 +5382,44 @@
       ]
     },
     {
+      "source": "src/game/menu_drag_resize.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0063cc70",
+          "name": "?UI_DragMenuStartResize@@YA_NPAVElement@@HHHH@Z"
+        },
+        {
+          "address": "0x0063cd00",
+          "name": "?UI_DragMenuEndResize@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_close_misc.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c9070",
+          "name": "?UI_CloseInputSaveMenu@@YA_NXZ"
+        },
+        {
+          "address": "0x005d7c40",
+          "name": "?UI_CloseJournalMenu@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_class_message_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005b1530",
+          "name": "?UI_OpenClassMessageMenu@@YAXPAX@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_console_scroll.cpp",
       "module": "game",
       "functions": [
