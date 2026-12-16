@@ -5566,6 +5566,56 @@
       ]
     },
     {
+      "source": "src/game/small_leaf_helpers4.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004090e0",
+          "name": "?GetObject@HolderA@@QAE?AV?$NiPointer@VNiRefObject@@@@XZ"
+        },
+        {
+          "address": "0x00412820",
+          "name": "?GetObject@HolderB@@QAE?AV?$NiPointer@VNiRefObject@@@@XZ"
+        },
+        {
+          "address": "0x0042eb10",
+          "name": "?GetObject@HolderC@@QAE?AV?$NiPointer@VNiRefObject@@@@XZ"
+        },
+        {
+          "address": "0x00430f70",
+          "name": "?GetObject@HolderH@@QAE?AV?$NiPointer@VNiRefObject@@@@XZ"
+        },
+        {
+          "address": "0x00439760",
+          "name": "?GetObject@HolderI@@QAE?AV?$NiPointer@VNiRefObject@@@@H@Z"
+        },
+        {
+          "address": "0x00439790",
+          "name": "?GetObject@HolderD@@QAE?AV?$NiPointer@VNiRefObject@@@@XZ"
+        },
+        {
+          "address": "0x00473910",
+          "name": "?GetObject@HolderE@@QAE?AV?$NiPointer@VNiRefObject@@@@XZ"
+        },
+        {
+          "address": "0x00473c60",
+          "name": "?GetObject@HolderF@@QAE?AV?$NiPointer@VNiRefObject@@@@XZ"
+        },
+        {
+          "address": "0x004773d0",
+          "name": "?GetObject@HolderJ@@QAE?AV?$NiPointer@VNiRefObject@@@@H@Z"
+        },
+        {
+          "address": "0x004c97a0",
+          "name": "?GetObject@HolderG@@QAE?AV?$NiPointer@VNiRefObject@@@@XZ"
+        },
+        {
+          "address": "0x00593640",
+          "name": "?GetCurrent@HolderK@@QAE?AV?$NiPointer@VNiRefObject@@@@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_icon_check.cpp",
       "module": "game",
       "functions": [
