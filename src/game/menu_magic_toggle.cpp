@@ -1,0 +1,31 @@
+// Toggles the magic menu: an open one is shown again at its saved position; a closed
+// one is built (UI_OpenMagicMenu, inlined here by the original).
+#include <game/ui.h>
+
+extern UI_ID g_idMenuMagic;                     // 0x007d431e
+
+void FUN_005dfea0(Element* pMenu);              // 0x005dfea0
+void FUN_005e2480();                            // 0x005e2480
+void FUN_005972c0(Element* pMenu, int iArg);    // 0x005972c0
+
+void UI_ToggleMagicMenu() {
+    Element* pMenu = UI_FindMenu(g_idMenuMagic);
+    if (!pMenu) {
+        pMenu = UI_FindMenu(g_idMenuMagic);
+        if (!pMenu) {
+            pMenu = UI_CreateMenu(g_idMenuMagic);
+            FUN_005dfea0(pMenu);
+            FUN_005e2480();
+        }
+        pMenu->TimingUpdate();
+        pMenu->PerformLayout(1);
+        pMenu->TimingUpdate();
+        FUN_005972c0(pMenu, 0);
+        pMenu->PerformLayout(1);
+    } else {
+        pMenu->TimingUpdate();
+        pMenu->SetVisible(true);
+        pMenu->PerformLayout(1);
+        UI_SaveMenuPosition(pMenu, 0);
+    }
+}
