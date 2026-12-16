@@ -5628,6 +5628,10 @@
           "name": "?Set@PointerBoxC@@QAEAAV?$NiPointer@VNiRefObject@@@@PAVNiRefObject@@@Z"
         },
         {
+          "address": "0x00490bf0",
+          "name": "?Assign@PointerBoxD@@QAEAAV?$NiPointer@VNiRefObject@@@@ABU1@@Z"
+        },
+        {
           "address": "0x0049bc80",
           "name": "??0PointerBoxB@@QAE@ABU0@@Z"
         },
