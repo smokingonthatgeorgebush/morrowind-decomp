@@ -101,6 +101,9 @@ bool UI_AudioDetailSlider() {
 // multiply is emitted after the audio controller is loaded and the call
 // pushes through `push ecx` after `sub esp,8`); ours is 132 bytes against 136.
 // Tried: a float local, a cast of the product to float, the plain expression.
+// Also tried: a PropertyValue local for the GetProperty result (with and without
+// the int copy), a float volume local, an AudioController* local. The original
+// has one more 4-byte stack slot than any of these produce.
 bool UI_AudioMusicSlider() {
     Element* pMenu = UI_FindMenu(g_idMenuAudio);
     if (pMenu) {
