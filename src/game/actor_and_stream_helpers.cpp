@@ -10,6 +10,8 @@ public:
     virtual void Seek(int iPosition, int iOrigin);   // 0x10
     virtual void Flush();                       // 0x14
     int GetPosition();                          // 0x00475850
+    char m_pad04[0x1D];
+    char m_szName[1];                           // +0x21: passed as the lock's owner name
 };
 
 class LockedStream {
@@ -26,7 +28,7 @@ public:
 extern const char g_acStreamLockName[];         // 0x00791bac
 
 int LockedStream::Read(void* pData, int iSize) {
-    m_pLock->Enter((const char*)m_pTarget + 0x21);
+    m_pLock->Enter(m_pTarget->m_szName);
     if (m_pTarget->GetPosition() != m_iStart + m_iPosition) m_pTarget->Seek(m_iStart + m_iPosition, 0);
     int iRead = m_pTarget->Read(pData, iSize);
     m_iPosition += iRead;
