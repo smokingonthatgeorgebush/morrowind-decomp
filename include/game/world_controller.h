@@ -109,6 +109,7 @@ struct WorldControllerRenderCamera {
         unsigned int m_uiViewportHeight;     // +0x18
 
         NiPointer<NiCamera> GetCamera();     // 0x00430f70 (folded)
+        void UpdateFrustum();                // 0x00404960
     };
     void* m_pVTable;                         // +0x00
     NiPointer<NiRenderer> m_spRenderer;      // +0x04

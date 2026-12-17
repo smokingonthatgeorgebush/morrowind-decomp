@@ -120833,6 +120833,66 @@
       ]
     },
     {
+      "source": "src/game/menu_system_and_rest_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00611c70",
+          "name": "?UI_CancelSaveMenu@@YA_NXZ"
+        },
+        {
+          "address": "0x005fcf90",
+          "name": "?UI_OptionsLoadButton@@YA_NXZ"
+        },
+        {
+          "address": "0x005fdcd0",
+          "name": "?UI_OptionsNewButton@@YA_NXZ"
+        },
+        {
+          "address": "0x005f73d0",
+          "name": "?UI_ShowNPCHealth@@YAXPAUHealthStatistic@@@Z"
+        },
+        {
+          "address": "0x00640eb0",
+          "name": "?UI_ApplyElementColour@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x006300e0",
+          "name": "?UI_UpdateSwimFill@@YAXM@Z"
+        },
+        {
+          "address": "0x006076c0",
+          "name": "?UI_AskAssignQuickKey@@YA_NHHHHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_map_race_and_video_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f0c60",
+          "name": "?UI_DeleteMapNote@@YA_NXZ"
+        },
+        {
+          "address": "0x0060bcb0",
+          "name": "?UI_RefreshRaceSexMenu@@YAXXZ"
+        },
+        {
+          "address": "0x0060c900",
+          "name": "?UI_RotateRaceSexHead@@YA_NXZ"
+        },
+        {
+          "address": "0x0063d220",
+          "name": "?UI_DragMenuClick@@YA_NPAVElement@@HHHH@Z"
+        },
+        {
+          "address": "0x00638140",
+          "name": "?UI_UpdateRenderDistance@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_spinner_and_selector_handlers.cpp",
       "module": "game",
       "functions": [
