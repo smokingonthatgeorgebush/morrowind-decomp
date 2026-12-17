@@ -121053,6 +121053,58 @@
       ]
     },
     {
+      "source": "src/game/menu_magic_time_pass_and_map_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00634fa0",
+          "name": "?UI_EndTimePass@@YAXXZ"
+        },
+        {
+          "address": "0x005ef550",
+          "name": "?UI_ClearMapDoor@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x005c6510",
+          "name": "?UI_UpdateEnchantmentCost@@YAXH@Z"
+        },
+        {
+          "address": "0x005bc800",
+          "name": "?UI_BeginRebind@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x005e1c70",
+          "name": "?UI_UpdateMagicChances@@YAXXZ"
+        },
+        {
+          "address": "0x005e1f40",
+          "name": "?UI_UpdateMagicItemCosts@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_enchant_map_door_and_options_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c18d0",
+          "name": "?UI_InitEnchantmentMenu@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x005eddd0",
+          "name": "?UI_UncoverMapDoor@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x005fe6a0",
+          "name": "?UI_DispatchOptionsKey@@YA_NHHHHH@Z"
+        },
+        {
+          "address": "0x006265c0",
+          "name": "?UI_CollectMiscSkills@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_spinner_and_selector_handlers.cpp",
       "module": "game",
       "functions": [
