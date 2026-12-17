@@ -2721,6 +2721,14 @@
     "?ReleaseDetached@@YAXPAX@Z": "0x0048e960",
     "?Receive@SharedReceiver@@QAEXV?$NiPointer@VNiRefObject@@@@@Z": "0x00413910",
     "?Init@LoadedFile@@QAEXPBD@Z": "0x00427800",
-    "?Load@LoadedFile@@QAE_NXZ": "0x004278c0"
+    "?Load@LoadedFile@@QAE_NXZ": "0x004278c0",
+    "?g_ppSettings@@3PAPAUSettings@@A": "0x007c67e0",
+    "?Update@CachedValue@@QAEXXZ": "0x004a97a0",
+    "?DestroyRest@BufferSet@@QAEXXZ": "0x0042d410",
+    "?Get@ObjectTag@@QAEHXZ": "0x004ee8b0",
+    "?FindActor@ContainerObject@@QAEPAXXZ": "0x004e50c0",
+    "?AttachReference@ReferenceHolder@@QAEXPAUContainerObject@@@Z": "0x004d9e10",
+    "?Find@TargetFinder@@QAEPAVFoundTarget@@H@Z": "0x00496ff0",
+    "??0SharedValue@@QAE@ABU0@@Z": "0x00405450"
   }
 }
