@@ -5880,6 +5880,48 @@
       ]
     },
     {
+      "source": "src/game/small_ctors_derived.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00424c00",
+          "name": "??0ScaledDerived@@QAE@XZ"
+        },
+        {
+          "address": "0x00439830",
+          "name": "??0ForwardedKind2@@QAE@H@Z"
+        },
+        {
+          "address": "0x004768e0",
+          "name": "??0SettingsObject@@QAE@XZ"
+        },
+        {
+          "address": "0x004f1b10",
+          "name": "??0StreamedInt@@QAE@H@Z"
+        },
+        {
+          "address": "0x004f1b60",
+          "name": "??1StreamedInt@@UAE@XZ"
+        },
+        {
+          "address": "0x0051f100",
+          "name": "??0RefHolder@@QAE@PAVNiRefObject@@@Z"
+        },
+        {
+          "address": "0x00589660",
+          "name": "??1StreamedOther@@UAE@XZ"
+        },
+        {
+          "address": "0x0065f7a0",
+          "name": "??0WaterCoupler@@QAE@XZ"
+        },
+        {
+          "address": "0x0065f7e0",
+          "name": "??_GWaterCoupler@@UAEPAXI@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_icon_check.cpp",
       "module": "game",
       "functions": [
