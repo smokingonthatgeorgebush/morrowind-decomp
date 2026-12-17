@@ -5294,6 +5294,44 @@
         {
           "address": "0x0058a040",
           "name": "?SetPositionY@Element@@QAEXH@Z"
+        },
+        {
+          "address": "0x0058a750",
+          "name": "?GetUnknown104@Element@@QAEHXZ"
+        },
+        {
+          "address": "0x0058a780",
+          "name": "?GetUnknown108@Element@@QAEHXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_element_inherited.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0041d1b0",
+          "name": "?GetInheritedWidth@Element@@QAEHXZ"
+        },
+        {
+          "address": "0x0041d1e0",
+          "name": "?GetInheritedHeight@Element@@QAEHXZ"
+        },
+        {
+          "address": "0x0058a2c0",
+          "name": "?GetUnknown0FC@Element@@QAEHXZ"
+        },
+        {
+          "address": "0x0058a2f0",
+          "name": "?GetUnknown100@Element@@QAEHXZ"
+        },
+        {
+          "address": "0x0058a7b0",
+          "name": "?GetUnknown10C@Element@@QAEHXZ"
+        },
+        {
+          "address": "0x0058a7e0",
+          "name": "?GetUnknown110@Element@@QAEHXZ"
         }
       ]
     },
