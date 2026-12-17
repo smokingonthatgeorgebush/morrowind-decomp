@@ -2790,6 +2790,24 @@
     "?FindReference@CellInterior@@QAEPAXPAX@Z": "0x004dc440",
     "?GetNext@CellMapOwner@@QAEPAUCellEntry@@PAU2@@Z": "0x004d4270",
     "?AttachLightToNode@@YAXPAVNiAVObject@@PAX1HH@Z": "0x004d2c20",
-    "?Detach@DetachTarget@@QAEXPAX@Z": "0x004f1670"
+    "?Detach@DetachTarget@@QAEXPAX@Z": "0x004f1670",
+    "?GetPosition@StreamTarget@@QAEHXZ": "0x00475850",
+    "?g_acStreamLockName@@3QBDB": "0x00791bac",
+    "?Halt@SlotHost@@QAEXXZ": "0x00562510",
+    "?IsBusy@AnimatedSlot@@QAE_NXZ": "0x00510b80",
+    "?Stop@AnimatedSlot@@QAEXXZ": "0x00510bc0",
+    "?g_pSlotRegistry@@3PAUSlotRegistry@@A": "0x007c67e0",
+    "?Return@SlotRegistry@@QAEXPAUAnimatedSlot@@PAX@Z": "0x0048c0d0",
+    "?Overlaps@SearchNode@@QAE_NHHH@Z": "0x006eb930",
+    "?VisitChild@@YA_NPAVSceneModel@@HHH@Z": "0x0053af90",
+    "?g_pLinkGame@@3PAULinkGame@@A": "0x007c67dc",
+    "?Get@WalkKind@@QAEHXZ": "0x004ee8b0",
+    "?LinkNodes@@YAXPAX0HEHH@Z": "0x004d2f40",
+    "?Reset@ActorAnimator@@QAEXH@Z": "0x00524c40",
+    "?Refresh@CameraControl@@QAEXXZ": "0x00542e60",
+    "?g_pActorGame@@3PAUActorGame@@A": "0x007c67dc",
+    "?Simulate@ActorWorld@@QAEXXZ": "0x00563ce0",
+    "?Write@SavedRecordFile@@QAEXIPBXH@Z": "0x004b6ba0",
+    "?SaveRest@@YAXPAUSavedRecordFile@@PAVSavedObject@@@Z": "0x00576aa0"
   }
 }
