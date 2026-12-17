@@ -132,6 +132,8 @@ public:
     // The type of a property (2 is float). Working name.
     short GetPropertyType(int iProperty);           // 0x00582ad0
     Element* CreateBlock(UI_ID id, int iUnknown);   // 0x00588980: working name
+    Element* CreateNif(UI_ID id, const char* pcPath, int iUnknown);   // 0x00588830
+    Element* CreateLabel(UI_ID id, const char* pcText, int iUnknown1, int iUnknown2);   // 0x00588be0: working name
     int GetUnknown104();                            // 0x0058a750: working name; follows the parent chain
     int GetUnknown108();                            // 0x0058a780: working name
     int GetInheritedWidth();                        // 0x0041d1b0: working name; absolute value
@@ -145,6 +147,10 @@ public:
     void SetPositionY(int iValue);                  // 0x0058a040: working name
     void SetChildOffsetX(int iValue);               // 0x005812f0: working name
     void SetChildOffsetY(int iValue);               // 0x00581390: working name
+    void SetMenuAlpha(float fAlpha) {              // working name; inline
+        m_fAlpha = fAlpha;
+        m_bFlagColourChanged = true;
+    }
     void SetAutoWidth(bool bAuto);                        // 0x005813c0
     void SetAutoHeight(bool bAuto);                       // 0x00581400
     void SetWidth(int iWidth);                      // 0x00581130: working name
@@ -183,7 +189,17 @@ public:
     char m_pad090[4];
     int m_iUnknown094;                              // +0x094: moves with m_iPositionX (working name)
     int m_iUnknown098;                              // +0x098: moves with m_iPositionY
-    char m_pad09C[0xDC - 0x9C];
+    char m_pad09C[0xB4 - 0x9C];
+    int m_iBorderAllSides;                          // +0x0B4: MWSE's names for these ten
+    int m_iBorderLeft;                              // +0x0B8
+    int m_iBorderRight;                             // +0x0BC
+    int m_iBorderBottom;                            // +0x0C0
+    int m_iBorderTop;                               // +0x0C4
+    int m_iPaddingAllSides;                         // +0x0C8
+    int m_iPaddingLeft;                             // +0x0CC
+    int m_iPaddingRight;                            // +0x0D0
+    int m_iPaddingBottom;                           // +0x0D4
+    int m_iPaddingTop;                              // +0x0D8
     int m_iPositionX;                               // +0x0DC: relative to the parent (working name)
     int m_iPositionY;                               // +0x0E0
     int m_iAbsoluteX;                               // +0x0E4: parent's plus this (working name)

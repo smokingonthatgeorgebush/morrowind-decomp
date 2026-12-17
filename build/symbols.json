@@ -2583,7 +2583,6 @@
     "?FUN_005d76e0@@YAXXZ": "0x005d76e0",
     "?UI_BuildClassMessageMenu@@YAXPAVElement@@@Z": "0x005b1190",
     "?g_pClassMessageArg@@3PAXA": "0x007d2e80",
-    "?UI_BuildClassChoiceMenu@@YAXPAVElement@@@Z": "0x005b04c0",
     "?g_idUnknown7D7CF4@@3FA": "0x007d7cf4",
     "?g_idUnknown7D7C78@@3FA": "0x007d7c78",
     "?g_idUnknown7D7C80@@3FA": "0x007d7c80",
@@ -2623,10 +2622,8 @@
     "?LoadGameInGame@@YG_NPBD@Z": "0x004c4800",
     "?UI_BuildConsoleMenu@@YAXPAVElement@@@Z": "0x005b1f60",
     "?OnConsoleMenuFocus@@YAXPAVElement@@HHH0@Z": "0x005b23e0",
-    "?UI_BuildSaveMenu@@YAXPAVElement@@@Z": "0x00611350",
     "?FUN_00611d50@@YAXXZ": "0x00611d50",
     "?FUN_00611950@@YAXHHHHH@Z": "0x00611950",
-    "?UI_BuildLoadMenu@@YAXPAVElement@@@Z": "0x005dce20",
     "?FUN_005dd7a0@@YAXXZ": "0x005dd7a0",
     "?UI_IsConsoleEvent@@YAXXZ": "0x0058f790",
     "?FUN_00621520@@YAXXZ": "0x00621520",
@@ -2947,6 +2944,10 @@
     "?UI_ShowSkillHelp@@YAXH@Z": "0x00629cc0",
     "?UI_ShowSpecializationHelp@@YAXH@Z": "0x0061f9c0",
     "_UI_GetMessageBoxButton": "0x005f2160",
-    "?UI_WidgetButton_UpdateStateColor@@YAXPAVElement@@HHH0@Z": "0x00639e60"
+    "?UI_WidgetButton_UpdateStateColor@@YAXPAVElement@@HHH0@Z": "0x00639e60",
+    "?CreateLabel@Element@@QAEPAV1@FPBDHH@Z": "0x00588be0",
+    "?g_acUnknown7D5C44@@3PADA": "0x007d5c44",
+    "?CreateNif@Element@@QAEPAV1@FPBDH@Z": "0x00588830",
+    "?g_iUnknown7D752C@@3HA": "0x007d752c"
   }
 }
