@@ -6,16 +6,16 @@ extern UI_ID g_idMenuClassChoice;           // 0x007d2ce0
 extern UI_ID g_idMenuChooseClass_Special;   // 0x007d2bd0
 extern UI_ID g_idMenuChooseClass_Favorite;  // 0x007d2b48
 
-void FUN_0060bcb0();
+void UI_RefreshRaceSexMenu();
 void FUN_005afa00();
-void FUN_005ba6a0();
+void UI_OpenCreateClassMenu();
 void BuildSkillTooltip(int iValue);
 void FUN_00629cc0(int iValue);
 void FUN_0061f9c0(int iValue);
 
 bool UI_ClassChoiceCloseA(Element* pSource) {
     if (pSource) {
-        FUN_0060bcb0();
+        UI_RefreshRaceSexMenu();
         Element* pMenu = UI_FindMenu(g_idMenuClassChoice);
         if (pMenu) delete pMenu;
     }
@@ -42,7 +42,7 @@ bool UI_ClassChoiceCloseC(Element* pSource) {
 
 bool UI_ClassChoiceCloseD(Element* pSource) {
     if (pSource) {
-        FUN_005ba6a0();
+        UI_OpenCreateClassMenu();
         Element* pMenu = UI_FindMenu(g_idMenuClassChoice);
         if (pMenu) delete pMenu;
     }

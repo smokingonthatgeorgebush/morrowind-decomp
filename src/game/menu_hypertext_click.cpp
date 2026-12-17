@@ -5,7 +5,7 @@
 extern UI_ID g_idPartHyperText_plain_text;            // 0x007d7ce0
 extern UI_ID g_idPartHyperText_disabled;      // 0x007d7cf4
 
-void FUN_00640eb0(Element* pText, int iEvent, int iX, int iY, Element* pLink);   // 0x00640eb0
+bool UI_ApplyElementColour(Element* pText, int iEvent, int iX, int iY, Element* pLink);   // 0x00640eb0
 
 bool UI_HyperTextClick(Element* pElement, int iEvent, int iX, int iY) {
     Element* pText = pElement->FindPartRootOrComponent(0xFFFF80B4);
@@ -16,7 +16,7 @@ bool UI_HyperTextClick(Element* pElement, int iEvent, int iX, int iY) {
     if (pLink) {
         PropertyKey kKey = *(PropertyKey*)&g_idPartHyperText_disabled;
         if ((unsigned short)pLink->GetProperty(kKey, 0x10, 0, 0).m_iInteger != 0x80BD) {
-            FUN_00640eb0(pText, iEvent, iX, iY, pLink);
+            UI_ApplyElementColour(pText, iEvent, iX, iY, pLink);
         }
     }
     return true;

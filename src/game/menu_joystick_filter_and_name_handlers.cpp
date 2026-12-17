@@ -42,20 +42,20 @@ extern UI_ID g_idMenuBarter_Filter4;            // 0x007d26ac
 extern UI_ID g_idMenuBarter_Filter5;            // 0x007d2850
 void __cdecl FUN_005a2f00(Element* pMenu);      // 0x005a2f00
 void __cdecl FUN_005a7780();                    // 0x005a7780
-void __cdecl FUN_00649bb0();                    // 0x00649bb0
-void __cdecl FUN_00639e40(Element* pElement);   // 0x00639e40
+bool UI_ScrollStepEvent(Element* pSource, int iA, int iB, int iC);   // 0x00649bb0
+void __cdecl UI_SetButtonState4(Element* pElement);   // 0x00639e40
 void __cdecl FUN_00639e60(Element* pElement, int iProperty, int iA, int iB, Element* pSource);   // 0x00639e60
 
 void UI_SetupBarterMenu(Element* pMenu) {       // 0x005a2de0
     FUN_005a2f00(pMenu);
-    pMenu->SetProperty((Property)0xFFFF8036, (int)FUN_00649bb0, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8037, (int)FUN_00649bb0, 0x20);
+    pMenu->SetProperty((Property)0xFFFF8036, (int)UI_ScrollStepEvent, 0x20);
+    pMenu->SetProperty((Property)0xFFFF8037, (int)UI_ScrollStepEvent, 0x20);
     pMenu->SetProperty((Property)0xFFFF8076, (int)FUN_005a7780, 0x20);
     Element* pFilter = pMenu->Get58(g_idMenuBarter_Wornfilter);
     PropertyValue kOn;
     kOn.m_iInteger = 1;
     pFilter->SetProperty((Property)(unsigned short)g_idMenuBarter_FilterOnOff, kOn, 1);
-    FUN_00639e40(pFilter);
+    UI_SetButtonState4(pFilter);
     FUN_00639e60(pFilter, 0xFFFF8032, 0, 0, pFilter);
     Element* pOther = pMenu->Get58(g_idMenuBarter_Filter2);
     FUN_00639e60(pOther, 0xFFFF8032, 0, 0, pOther);

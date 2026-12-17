@@ -69,3 +69,6 @@ void UI_TraceInventoryMenu(Element* pMenu) {
 // store (`mov edx,[eax+4]; dec edx; mov [eax+4],edx`) and re-tests the pointer
 // before the virtual delete (35 bytes against 26 with DecRefCount, a local
 // pointer, an address-of-count local or `NiPointer`).
+// Retried: a free inline taking the count by reference or pointer emits
+// `dec [ecx+4]`; a member doing the decrement through a reference, a pointer
+// or a separate value is 26 to 30 bytes.

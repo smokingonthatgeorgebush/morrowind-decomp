@@ -119,7 +119,7 @@ extern UI_ID g_idMenuServiceWindow;             // 0x007d6f1e
 extern UI_ID g_idMenuClassMessage;                  // 0x007d2dcc
 void __cdecl LeaveServiceMode(int id);            // 0x00595270
 void __cdecl FUN_005a9150(int iA, int iB, int iC, int iD, int iE);   // 0x005a9150
-void __cdecl FUN_005aaa20();                    // 0x005aaa20
+void __cdecl UI_OpenBirthSignMenu();                    // 0x005aaa20
 void __cdecl UI_CloseStatReview();                    // 0x0062cda0
 void __cdecl UI_OpenStatReviewMenu();                    // 0x0062cd30
 struct ServiceState {
@@ -149,7 +149,7 @@ bool UI_CloseClassMessage(int iA, int iB, int iC, int iD, int iE) {   // 0x005b1
             UI_CloseStatReview();
             UI_OpenStatReviewMenu();
         } else {
-            FUN_005aaa20();
+            UI_OpenBirthSignMenu();
         }
     } else {
         LeaveServiceMode((unsigned short)g_idMenuClassMessage);

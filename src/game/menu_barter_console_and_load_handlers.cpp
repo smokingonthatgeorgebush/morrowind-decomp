@@ -99,13 +99,13 @@ bool UI_CancelLoadMenu() {                      // 0x005dd6b0
 extern UI_ID g_idMenuBarter;                    // 0x007d2704
 extern UI_ID g_idMenuBarter_Actor;              // 0x007d27ec
 extern void* g_pUnknown7D2894;                  // 0x007d2894
-Element* __cdecl FUN_00595a10(UI_ID id);        // 0x00595a10
+Element* __cdecl UI_FindHelpLayerMenu(UI_ID id);        // 0x00595a10
 void UI_ReenableMenuDialog();                   // 0x005c0b60
 void UI_UpdateWeightBar();                      // 0x005cd1b0
 void UI_UpdateInventoryTiles();                 // 0x005cc910
 
 bool UI_AcceptBarter() {                        // 0x005a6e80
-    if (FUN_00595a10((UI_ID)0xFFFF8106)) {
+    if (UI_FindHelpLayerMenu((UI_ID)0xFFFF8106)) {
         UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x270), 0, true);
         return true;
     }

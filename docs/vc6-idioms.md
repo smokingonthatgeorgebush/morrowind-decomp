@@ -939,3 +939,11 @@ read as its argument. Written in place, VC6 loads it with `fild [eax]`
 A branch that lands a few bytes early or late after an `if (!pMenu)` block can
 mean a following call belongs inside the block (UI_ShowLoadingMenu, whose float
 argument is also copied as a dword).
+
+## A constant property value: `mov eax,n; push eax`
+
+`SetProperty(id, n, type)` pushes a constant directly. `mov eax,n; push eax`
+(or `mov ecx`) before the id means the value went through a `PropertyValue`,
+usually inside an inline setter:
+`PropertyValue kValue; kValue.m_iInteger = n; e->SetProperty(id, kValue, type);`
+The same setter taking a float explains `mov [esp+n],imm; mov edx,[esp+n]`.

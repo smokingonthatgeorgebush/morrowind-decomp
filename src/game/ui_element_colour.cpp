@@ -81,6 +81,7 @@ void Element::UpdateAbsolutePosition() {
 // and int locals, if/else sets, a parent local.
 // Also tried: two bool locals, a bool and an int local, the parent test folded into
 // one assignment (sizes 111, 130 and 119).
+// Retried with the two tests as inline helpers (111 and 130 bytes).
 void Element::UpdateClipRectTree() {
     if (m_bVisible) {
         char cChanged = 0;

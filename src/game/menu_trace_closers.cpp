@@ -7,7 +7,7 @@ extern UI_ID g_idMenuMagic;                     // 0x007d431e
 extern UI_ID g_idMenuQuick;                     // 0x007d55cc
 extern UI_ID g_idMenuStatReview;                // 0x007d6f1e
 
-void FUN_005aaa20();                            // 0x005aaa20
+void UI_OpenBirthSignMenu();                            // 0x005aaa20
 void UI_ClearBirthSignLists(Element* pMenu);              // 0x005e1400
 
 bool UI_CloseStatReviewThenNext() {
@@ -17,7 +17,7 @@ bool UI_CloseStatReviewThenNext() {
         UI_SaveMenuPosition(pMenu, 0);
         delete pMenu;
     }
-    FUN_005aaa20();
+    UI_OpenBirthSignMenu();
     return true;
 }
 
