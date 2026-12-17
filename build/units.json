@@ -3548,6 +3548,14 @@
           "name": "?AppendAttachment@Reference@@QAEXPAUAttachment@@@Z"
         },
         {
+          "address": "0x004e4c10",
+          "name": "?RemoveAttachment@Reference@@QAEXPAUAttachment@@@Z"
+        },
+        {
+          "address": "0x004e4c60",
+          "name": "?RemoveAnimationDataAttachment@Reference@@QAEXXZ"
+        },
+        {
           "address": "0x004e4ce0",
           "name": "?GetAttachedAnimationData@Reference@@QAEPAVAnimationData@@XZ"
         },
@@ -3568,8 +3576,16 @@
           "name": "?SetAttachedBodyPartManager@Reference@@QAEPAUAttachment@@PAVBodyPartManager@@@Z"
         },
         {
+          "address": "0x004e5040",
+          "name": "?RemoveBodyPartManagerAttachment@Reference@@QAEXXZ"
+        },
+        {
           "address": "0x004e50c0",
           "name": "?GetAttachedBodyPartManager@Reference@@QAEPAXXZ"
+        },
+        {
+          "address": "0x004e50f0",
+          "name": "?DeleteDynamicLightAttachment@Reference@@QAEXXZ"
         },
         {
           "address": "0x004e5170",
@@ -3696,6 +3712,10 @@
           "name": "?RunItemScript@Reference@@QAEXXZ"
         },
         {
+          "address": "0x004e75b0",
+          "name": "?SetPlacement@Reference@@QAEXPAUReferencePlacement@@@Z"
+        },
+        {
           "address": "0x004e7640",
           "name": "?GetOrAddAttachedItemData@Reference@@QAEPAVItemData@@XZ"
         },
@@ -3706,6 +3726,10 @@
         {
           "address": "0x004e7870",
           "name": "?ClearAttachedItemData@Reference@@QAEXXZ"
+        },
+        {
+          "address": "0x004e7890",
+          "name": "?ReplaceAttachedItemData@Reference@@QAEXPAVItemData@@@Z"
         },
         {
           "address": "0x004e7ab0",
@@ -3732,14 +3756,6 @@
           "name": "?GetBoundingBoxMax@Reference@@QAEPAVNiPoint3@@PAV2@@Z"
         },
         {
-          "address": "0x004eba00",
-          "name": "?DetachDynamicLightFromAffectedNodes@Reference@@QAEXXZ"
-        },
-        {
-          "address": "0x004e75b0",
-          "name": "?SetPlacement@Reference@@QAEXPAUReferencePlacement@@@Z"
-        },
-        {
           "address": "0x004e95a0",
           "name": "?Delete@Reference@@QAEXXZ"
         },
@@ -3750,6 +3766,10 @@
         {
           "address": "0x004eb670",
           "name": "?GetCell@Reference@@QAEPAVCell@@XZ"
+        },
+        {
+          "address": "0x004eba00",
+          "name": "?DetachDynamicLightFromAffectedNodes@Reference@@QAEXXZ"
         },
         {
           "address": "0x004efd50",

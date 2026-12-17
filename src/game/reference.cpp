@@ -92,31 +92,29 @@ void* Reference::GetAttachedTravelDestination() {
     return 0;
 }
 
-// NOT MATCHING YET (0x004e4c10): right shape; the original keeps the
-// attachment in edi and its type in esi (ours swaps them). The local for the
-// type does not change this here, but the inlined copies need it.
-void Reference::RemoveAttachment(Attachment* pAttachment) {
+// Takes the first attachment of pAttachment's type out of the list (the one
+// before it, or the head, takes over its link).
+static inline void UnlinkAttachment(Attachment*& pHead, Attachment* pAttachment) {
     int iType = pAttachment->m_iType;
     Attachment* pPrev = 0;
-    for (Attachment* p = m_pAttachments; p; p = p->m_pNext) {
+    for (Attachment* p = pHead; p; p = p->m_pNext) {
         if (p->m_iType == iType) {
             if (pPrev) {
                 pPrev->m_pNext = pAttachment->m_pNext;
-                delete pAttachment;
                 return;
             }
             break;
         }
         pPrev = p;
     }
-    m_pAttachments = pAttachment->m_pNext;
+    pHead = pAttachment->m_pNext;
+}
+
+void Reference::RemoveAttachment(Attachment* pAttachment) {
+    UnlinkAttachment(m_pAttachments, pAttachment);
     delete pAttachment;
 }
 
-// NOT MATCHING YET (0x004e50f0): inlines RemoveAttachment; the original saves
-// edi only on the found path and loads the type before the loop. Also tried
-// `#include <new>` (the exception-state idiom): 121 bytes against 120, no
-// closer.
 void Reference::DeleteDynamicLightAttachment() {
     Attachment* p = GetAttachment(ATTACHMENT_LIGHT);
     if (p) {
@@ -387,9 +385,9 @@ AnimationStateAttachment::AnimationStateAttachment(AnimationData* pData) {
     }
 }
 
-// NOT MATCHING YET (0x004e4f50): inlines RemoveAttachment; the original
-// pushes edi only once the attachment is found (ours on entry), like
-// DeleteDynamicLightAttachment.
+// NOT MATCHING YET (0x004e4f50): inlines RemoveAttachment; the original keeps
+// the list head in eax from the search to the unlink, ours reloads it. Tried
+// GetAttachment, open search loops and calling UnlinkAttachment directly.
 void Reference::RemoveAnimationStateAttachment() {
     Attachment* p = GetAttachment(ATTACHMENT_ANIMATION_STATE);
     if (p) RemoveAttachment(p);
@@ -509,8 +507,6 @@ ItemData* Reference::GetOrAddAttachedItemData() {
     return (ItemData*)p->m_pData;
 }
 
-// NOT MATCHING YET (0x004e7890): ours saves edi in the prologue; the original
-// only on the found path (2 bytes longer).
 void Reference::ReplaceAttachedItemData(ItemData* pItemData) {
     if (GetAttachment(ATTACHMENT_VARIABLES)) {
         Attachment* p = GetAttachment(ATTACHMENT_VARIABLES);
@@ -577,8 +573,6 @@ ItemData* CreateItemData(BaseObject* pObject) {
     return pItemData;
 }
 
-// NOT MATCHING YET (0x004e4c60): ours saves edi in the prologue; the original
-// only on the found path (1 byte longer).
 void Reference::RemoveAnimationDataAttachment() {
     Attachment* p = GetAttachment(ATTACHMENT_ANIMATION);
     if (p) {
@@ -587,7 +581,6 @@ void Reference::RemoveAnimationDataAttachment() {
     }
 }
 
-// NOT MATCHING YET (0x004e5040): as 0x004e4c60.
 void Reference::RemoveBodyPartManagerAttachment() {
     Attachment* p = GetAttachment(ATTACHMENT_BODY_PART_MANAGER);
     if (p) {
