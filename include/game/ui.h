@@ -145,8 +145,10 @@ public:
     void SetPositionY(int iValue);                  // 0x0058a040: working name
     void SetChildOffsetX(int iValue);               // 0x005812f0: working name
     void SetChildOffsetY(int iValue);               // 0x00581390: working name
-    void SetAutoWidth(bool bAuto);
-    void SetAutoHeight(bool bAuto);
+    void SetAutoWidth(bool bAuto);                        // 0x005813c0
+    void SetAutoHeight(bool bAuto);                       // 0x00581400
+    void SetWidth(int iWidth);                      // 0x00581130: working name
+    void SetHeight(int iHeight);                    // 0x00581210: working name
     Element* AllocateChild();                      // 0x0057b390: working name; allocates a child
     void AttachChild(Element* pChild, int iUnknown);   // adds a child
     short RemoveChild(Element* pChild);             // 0x0057b4a0 (working name): 0x8002/0x8003 on failure

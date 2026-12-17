@@ -2938,6 +2938,11 @@
     "?g_iUnknown7D3664@@3HA": "0x007d3664",
     "?g_iUnknown7D35F4@@3HA": "0x007d35f4",
     "?g_pUnknown7D363C@@3PAVEnchantment@@A": "0x007d363c",
-    "?g_aiMiscSkills@@3PAHA": "0x007d6a08"
+    "?g_aiMiscSkills@@3PAHA": "0x007d6a08",
+    "?SelectDevice@JoystickInput@@QAEXH@Z": "0x004073b0",
+    "?Open@ReferenceOpener@@QAE_N_N00@Z": "0x004ebcf0",
+    "?SetWidth@Element@@QAEXH@Z": "0x00581130",
+    "?SetHeight@Element@@QAEXH@Z": "0x00581210",
+    "?SetOwner@OwnedElement@@QAEXPAVElement@@@Z": "0x0057b850"
   }
 }

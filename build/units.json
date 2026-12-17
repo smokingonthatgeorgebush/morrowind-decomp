@@ -121105,6 +121105,76 @@
       ]
     },
     {
+      "source": "src/game/menu_controls_and_hud_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f74c0",
+          "name": "?UI_FadeHealthBar@@YAXXZ"
+        },
+        {
+          "address": "0x005bc620",
+          "name": "?UI_ShowControlsMenu@@YA_NXZ"
+        },
+        {
+          "address": "0x005b7b60",
+          "name": "?UI_OpenContentsReference@@YA_NHHHHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_tooltip_resize_and_lockpick_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c72e0",
+          "name": "?UI_ShowEnchantCastTypeHelp@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x00623350",
+          "name": "?UI_ShowSpellmakingHelp@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x0063f8b0",
+          "name": "?UI_SizeHelpToCorner@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x0060ee80",
+          "name": "?UI_RollLockpick@@YAMXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_skill_service_list.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0061e890",
+          "name": "?UI_BuildSkillServiceList@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_spell_collect.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005dfd00",
+          "name": "?UI_CollectSpells@@YAXPAVIteratedList@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_book_zoom.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005ac520",
+          "name": "?UI_ScaleBookMenu@@YAXH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_spinner_and_selector_handlers.cpp",
       "module": "game",
       "functions": [
