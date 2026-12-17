@@ -12,7 +12,7 @@ extern UI_ID g_idMenuDialog;                // 0x007d3442
 extern int g_i7D5000;                       // 0x007d5000: the options page last shown
 
 void FUN_005fcb30(Element* pMenu);
-void FUN_005dcfe0();
+void UI_OpenLoadMenu();   // 0x005dcfe0
 bool UI_OptionsQuitConfirmEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // 0x005fdfa0
 
 void UI_CloseOptionsMenu() {
@@ -33,7 +33,7 @@ bool UI_OptionsReturn() {
     g_pWorldController->m_pMenuController->FUN_005984c0();
     Element* pMenu = UI_FindMenu(g_idMenuOptions);
     if (pMenu) pMenu->HideWithEvent(true);
-    FUN_005dcfe0();
+    UI_OpenLoadMenu();
     return true;
 }
 

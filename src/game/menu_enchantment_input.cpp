@@ -33,14 +33,14 @@ void UI_UpdateMapAndMultiMenus(int iArg) {
     FUN_005ecac0(iArg, UI_FindMenu(g_idMenuMulti));
 }
 
-bool FUN_0049abe0(void* pObject);
+bool IsSoulGem(BaseObject* pObject);   // 0x0049abe0
 
 // Whether the object the inventory select menu filters on is one that holds a
 // charge and the filter data carries one that is neither empty nor unset (-1).
 bool UI_InventorySelectFilterHasCharge() {
     void* pObject = UI_GetInventorySelectFilterObject();
     ItemData* pItemData = (ItemData*)UI_GetInventorySelectFilterExtra();
-    if (FUN_0049abe0(pObject) && pItemData && pItemData->m_iSoul && pItemData->m_iSoul != (int)0xBF800000)
+    if (IsSoulGem((BaseObject*)pObject) && pItemData && pItemData->m_iSoul && pItemData->m_iSoul != (int)0xBF800000)
         return true;
     return false;
 }

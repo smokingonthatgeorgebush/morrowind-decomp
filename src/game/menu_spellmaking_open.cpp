@@ -8,7 +8,7 @@ void UI_BuildSpellmakingMenu(Element* pMenu);      // 0x00620b30
 void LoadMenuPosition(Element* pMenu, int iArg);    // 0x005972c0
 void FUN_0058f790();                            // 0x0058f790: event handler
 void FUN_00621520();                            // 0x00621520: event handler
-void FUN_00623310();                            // 0x00623310: event handler
+bool UI_FocusSpellmakingName();   // 0x00623310
 
 void UI_OpenSpellmakingMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuSpellmaking);
@@ -19,7 +19,7 @@ void UI_OpenSpellmakingMenu() {
         pMenu->SetProperty((Property)0xFFFF8036, (int)&UI_ScrollStepEvent, 0x20);
         pMenu->SetProperty((Property)0xFFFF8037, (int)&UI_ScrollStepEvent, 0x20);
         pMenu->SetProperty((Property)0xFFFF8044, (int)&FUN_00621520, 0x20);
-        pMenu->SetProperty((Property)0xFFFF80AE, (int)&FUN_00623310, 0x20);
+        pMenu->SetProperty((Property)0xFFFF80AE, (int)&UI_FocusSpellmakingName, 0x20);
     }
     LoadMenuPosition(pMenu, 0);
     g_pWorldController->m_pMenuController->m_pMenuInputController->FlushBufferedTextEvents();

@@ -23,8 +23,8 @@ bool UI_ChooseClassUsed(Element* pElement) {
 }
 
 extern UI_ID g_idMenuStatReview;             // 0x007d6f1e
-void FUN_0062cda0();                            // 0x0062cda0
-void FUN_005a9300(Element* pElement, int iB, int iC, int iD, int iE);   // 0x005a9300
+void UI_CloseStatReview();   // 0x0062cda0
+bool UI_WrappedPickerEvent(int iA, int iB, int iC, int iD, int iE);   // 0x005a9300
 void FUN_005aaa20();                            // 0x005aaa20
 
 bool UI_ChooseClassUsedAndForward(Element* pElement, int iB, int iC, int iD, int iE) {
@@ -37,8 +37,8 @@ bool UI_ChooseClassUsedAndForward(Element* pElement, int iB, int iC, int iD, int
         Element* pMenu = UI_FindMenu(g_idMenuChooseClass);
         if (pMenu) delete pMenu;
         if (UI_FindMenu(g_idMenuStatReview)) {
-            FUN_0062cda0();
-            FUN_005a9300(pElement, iB, iC, iD, iE);
+            UI_CloseStatReview();
+            UI_WrappedPickerEvent((int)pElement, iB, iC, iD, iE);
             return true;
         }
         FUN_005aaa20();
