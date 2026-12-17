@@ -18,10 +18,10 @@ extern UI_ID g_idPartTextInput_length_limit;        // 0x007d82dc
 extern UI_ID g_idPartTextInput_on_enter;            // 0x007d82cc
 extern UI_ID g_idPartTextInput_erase_on_first_key;  // 0x007d8258
 
-void __cdecl FUN_00642550();                        // 0x00642550
-extern "C" void FUN_00639420();                     // 0x00639420
-extern "C" void FUN_0064a8e0(void* pValue);         // 0x0064a8e0
-extern "C" void FUN_0064c180();                     // 0x0064c180
+void __cdecl UI_CreatePartNonDragMenu();                        // 0x00642550
+extern "C" void UI_CreatePartButton();                     // 0x00639420
+extern "C" void UI_CreatePartTextInput(void* pValue);         // 0x0064a8e0
+extern "C" void UI_CreatePartTextSelect();                     // 0x0064c180
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
 void __cdecl FUN_005f8090();                        // 0x005f8090
 void __cdecl FUN_005c8d70();                        // 0x005c8d70
@@ -32,7 +32,7 @@ void __cdecl FUN_0059f6f0();                        // 0x0059f6f0
 
 void UI_BuildNameMenu(Element* pMenu) {   // 0x005f7e00
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuName, (int)FUN_00642550, 1);
+    pMenu->CreateWidget(g_idMenuName, (int)UI_CreatePartNonDragMenu, 1);
     pMenu->SetProperty((Property)0xFFFF803F, (int)FUN_005f8090, 0x20);
     pMenu->SetProperty((Property)0xFFFF8043, (int)UI_IsConsoleEvent, 0x20);
     PropertyValue kAlpha;
@@ -63,7 +63,7 @@ void UI_BuildNameMenu(Element* pMenu) {   // 0x005f7e00
     PropertyValue kMiddle;
     kMiddle.m_fFloat = 0.5f;
     pBorder->SetProperty((Property)0xFFFF8055, kMiddle, 2);
-    Element* pInput = pBorder->CreateWidget(g_idMenuName_NameSpace, (int)FUN_0064a8e0, 0);
+    Element* pInput = pBorder->CreateWidget(g_idMenuName_NameSpace, (int)UI_CreatePartTextInput, 0);
     pInput->SetText("|");
     PropertyValue kPadLeft;
     kPadLeft.m_iInteger = 5;
@@ -85,14 +85,14 @@ void UI_BuildNameMenu(Element* pMenu) {   // 0x005f7e00
     PropertyValue kRight;
     kRight.m_fFloat = 1.0f;
     pFooter->SetProperty((Property)0xFFFF8054, kRight, 2);
-    Element* pOk = pFooter->CreateWidget(g_idMenuName_OkNextbutton, (int)FUN_00639420, 0);
+    Element* pOk = pFooter->CreateWidget(g_idMenuName_OkNextbutton, (int)UI_CreatePartButton, 0);
     pOk->SetProperty((Property)0xFFFF8035, (int)FUN_005f8090, 0x20);
     pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1A));
 }
 
 void UI_BuildSaveNameMenu(Element* pMenu) {   // 0x005c89b0
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuInputSave, (int)FUN_00642550, 1);
+    pMenu->CreateWidget(g_idMenuInputSave, (int)UI_CreatePartNonDragMenu, 1);
     pMenu->SetProperty((Property)0xFFFF803F, (int)FUN_005c8d70, 0x20);
     pMenu->SetProperty((Property)0xFFFF8043, (int)UI_IsConsoleEvent, 0x20);
     PropertyValue kAlpha;
@@ -122,7 +122,7 @@ void UI_BuildSaveNameMenu(Element* pMenu) {   // 0x005c89b0
     PropertyValue kMiddle;
     kMiddle.m_fFloat = 0.5f;
     pBorder->SetProperty((Property)0xFFFF8055, kMiddle, 2);
-    Element* pInput = pBorder->CreateWidget(g_idMenuInputSave_NameSpace, (int)FUN_0064a8e0, 0);
+    Element* pInput = pBorder->CreateWidget(g_idMenuInputSave_NameSpace, (int)UI_CreatePartTextInput, 0);
     PropertyValue kErase;
     kErase.m_iInteger = 0xFFFF80BD;
     pInput->SetProperty((Property)(unsigned short)g_idPartTextInput_erase_on_first_key, kErase, 0x10);
@@ -144,10 +144,10 @@ void UI_BuildSaveNameMenu(Element* pMenu) {   // 0x005c89b0
     PropertyValue kRight;
     kRight.m_fFloat = 1.0f;
     pFooter->SetProperty((Property)0xFFFF8054, kRight, 2);
-    Element* pOk = pFooter->CreateWidget(g_idMenuInputSave_OkNextbutton, (int)FUN_00639420, 0);
+    Element* pOk = pFooter->CreateWidget(g_idMenuInputSave_OkNextbutton, (int)UI_CreatePartButton, 0);
     pOk->SetProperty((Property)0xFFFF8035, (int)FUN_005c8d70, 0x20);
     pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1A));
-    Element* pCancel = pFooter->CreateWidget(g_idMenuInputSave_Cancelbutton, (int)FUN_00639420, 0);
+    Element* pCancel = pFooter->CreateWidget(g_idMenuInputSave_Cancelbutton, (int)UI_CreatePartButton, 0);
     pCancel->SetProperty((Property)0xFFFF8035, (int)FUN_005c9070, 0x20);
     pCancel->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34));
     pMenu->PerformLayout(1);
@@ -155,7 +155,7 @@ void UI_BuildSaveNameMenu(Element* pMenu) {   // 0x005c89b0
 
 void UI_BuildAttributesMenu(Element* pMenu) {   // 0x0059f3d0
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuAttributes, (int)FUN_00642550, 1);
+    pMenu->CreateWidget(g_idMenuAttributes, (int)UI_CreatePartNonDragMenu, 1);
     pMenu->SetProperty((Property)0xFFFF8043, (int)UI_IsConsoleEvent, 0x20);
     pMenu->SetMenuAlpha(1.0f);
     Element* pHeader = pMenu->CreateBlock((UI_ID)0xFFFF80B4, 0);
@@ -184,7 +184,7 @@ void UI_BuildAttributesMenu(Element* pMenu) {   // 0x0059f3d0
     kListJustify.m_iInteger = 4;
     pList->SetProperty((Property)0xFFFF800B, kListJustify, 1);
     for (int i = 0; i < 8; i++) {
-        Element* pChoice = pList->CreateWidget((UI_ID)0xFFFF80B4, (int)FUN_0064c180, 0);
+        Element* pChoice = pList->CreateWidget((UI_ID)0xFFFF80B4, (int)UI_CreatePartTextSelect, 0);
         pChoice->SetProperty((Property)(unsigned short)g_idMenuAttributes_Attributes, i, 1);
         pChoice->SetText((const char*)g_pWorldController->GetGameSettingValue(0x378 + i));
         pChoice->SetProperty((Property)0xFFFF8063, (int)FUN_0059faa0, 0x20);
@@ -199,7 +199,7 @@ void UI_BuildAttributesMenu(Element* pMenu) {   // 0x0059f3d0
     PropertyValue kFooterJustify;
     kFooterJustify.m_iInteger = 4;
     pFooter->SetProperty((Property)0xFFFF800B, kFooterJustify, 1);
-    Element* pCancel = pFooter->CreateWidget(g_idMenuAttributes_Cancelbutton, (int)FUN_00639420, 0);
+    Element* pCancel = pFooter->CreateWidget(g_idMenuAttributes_Cancelbutton, (int)UI_CreatePartButton, 0);
     pCancel->SetAutoWidth(true);
     pCancel->SetAutoHeight(true);
     pCancel->SetProperty((Property)0xFFFF800A, (int)"MenuAttributes_Cancelbutton", 8);

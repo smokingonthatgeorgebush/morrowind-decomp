@@ -28,7 +28,7 @@ extern "C" float g_g007d2ee0;                   // 0x007d2ee0
 
 extern "C" void __cdecl FUN_0063b5e0(Element* pElement);   // 0x0063b5e0
 Element* FUN_0063cc30(Element* pElement);       // 0x0063cc30
-extern "C" void FUN_00648fd0();                 // 0x00648fd0
+extern "C" void UI_CreatePartHorizontalScrollPane();                 // 0x00648fd0
 bool FUN_00587970(Element* pElement, UI_ID idMenu, UI_ID idPane, int iC);   // 0x00587970
 void UI_SaveMenuPositionIfAny(Element* pMenu);  // 0x005b2370
 void __cdecl FUN_005b29b0();                    // 0x005b29b0
@@ -68,7 +68,7 @@ void UI_SetupConsoleLayout(Element* pMenu) {    // 0x005b20e0
     SetIntProperty(pMenu, 0xFFFF8072, 0xFFFF80BD, 0x10);
     Element* pMain = FUN_0063cc30(pMenu);
     SetIntProperty(pMain, 0xFFFF8059, 0xFFFF80CC, 0x10);
-    Element* pPane = pMenu->CreateWidget(g_idMenuConsole_scroll_pane, (int)FUN_00648fd0, 0);
+    Element* pPane = pMenu->CreateWidget(g_idMenuConsole_scroll_pane, (int)UI_CreatePartHorizontalScrollPane, 0);
     pPane->m_fUnknown118 = 1.0f;
     pPane->m_fUnknown11C = 1.0f;
     PropertyValue kNo;

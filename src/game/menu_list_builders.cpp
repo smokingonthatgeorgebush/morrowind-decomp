@@ -19,7 +19,7 @@ void UI_BuildSkillServiceList(Element* pMenu);      // 0x0061e890
 Element* __cdecl WidgetScrollPane_GetContentPane(Element* pScrollPane);   // 0x00649ca0
 bool UI_ScrollStepEvent(Element* pSource, int iA, int iB, int iC);   // 0x00649bb0
 bool __cdecl ReturnTrueHandler(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00727b50
-extern "C" void FUN_0064c180();                     // 0x0064c180
+extern "C" void UI_CreatePartTextSelect();                     // 0x0064c180
 void __cdecl FUN_0061eb20();                        // 0x0061eb20
 void __cdecl FUN_005bc800();                        // 0x005bc800
 
@@ -46,7 +46,7 @@ void UI_ShowSkillServiceList(Element* pActorElement) {
         Element* pRow = pContent->CreateBlock((UI_ID)0xFFFF80B4, 0);
         pRow->SetAutoWidth(true);
         pRow->SetAutoHeight(true);
-        pRow = pRow->CreateWidget((UI_ID)0xFFFF80B4, (int)FUN_0064c180, 0);
+        pRow = pRow->CreateWidget((UI_ID)0xFFFF80B4, (int)UI_CreatePartTextSelect, 0);
         pRow->SetText((const char*)g_pWorldController->GetGameSettingValue(0x380 + i));
         pRow->SetProperty((Property)(unsigned short)g_idMenuSkillsList_ListNumber, i, 1);
         pRow->SetProperty((Property)0xFFFF8035, (int)FUN_0061eb20, 0x20);

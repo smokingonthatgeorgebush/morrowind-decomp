@@ -39,9 +39,9 @@ extern UI_ID g_idMenuAttributesList;            // 0x007d2478
 extern UI_ID g_idMenuAttributesList_Brick;      // 0x007d2510
 extern UI_ID g_idMenuAttributesList_ServiceList;   // 0x007d2544
 extern UI_ID g_idMenuAttributesList_ListNumber;    // 0x007d2504
-extern "C" void FUN_00642550();                 // 0x00642550
-extern "C" void FUN_006486a0();                 // 0x006486a0
-extern "C" void FUN_0064c180();                 // 0x0064c180
+extern "C" void UI_CreatePartNonDragMenu();                 // 0x00642550
+extern "C" void UI_CreatePartVerticalScrollPane();                 // 0x006486a0
+extern "C" void UI_CreatePartTextSelect();                 // 0x0064c180
 bool ReturnTrueHandler(Element* pSource, int iA, int iB, int iC, Element* pLast);   // 0x00727b50
 void __cdecl UI_IsConsoleEvent();                    // 0x0058f790
 Element* WidgetScrollPane_GetContentPane(Element* pScrollPane);   // 0x00649ca0
@@ -67,11 +67,11 @@ static inline void SetFloatProperty(Element* pElement, int iProperty, float fVal
 
 void UI_SetupAttributesList(Element* pMenu) {   // 0x005a0350
     Element* pParent = pMenu->m_pParent;
-    pMenu->FUN_005784d0(1);
-    pMenu->FUN_005780f0();
+    pMenu->ReleaseContents(1);
+    pMenu->Reinitialize();
     pMenu->ReattachToParent(pParent);
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuAttributesList, (int)FUN_00642550, 1);
+    pMenu->CreateWidget(g_idMenuAttributesList, (int)UI_CreatePartNonDragMenu, 1);
     pMenu->SetAutoWidth(false);
     pMenu->SetAutoHeight(false);
     SetIntProperty(pMenu, 0xFFFF802B, 200, 1);
@@ -81,7 +81,7 @@ void UI_SetupAttributesList(Element* pMenu) {   // 0x005a0350
     Element* pTitle = ((TooltipElement*)pMenu)->SetText((short)0xFFFF80B4,
         (const char*)g_pWorldController->GetGameSettingValue(0x27F), 0, 0);
     SetFloatProperty(pTitle, 0xFFFF8054, 0.5f);
-    Element* pList = pMenu->CreateWidget(g_idMenuAttributesList_ServiceList, (int)FUN_006486a0, 0);
+    Element* pList = pMenu->CreateWidget(g_idMenuAttributesList_ServiceList, (int)UI_CreatePartVerticalScrollPane, 0);
     SetIntProperty(pList, 0xFFFF802B, 200, 1);
     SetIntProperty(pList, 0xFFFF802C, 100, 1);
     Element* pContent = WidgetScrollPane_GetContentPane(pList);
@@ -108,7 +108,7 @@ void UI_OpenAttributesList(Element* pBrick) {   // 0x005a04d0
         Element* pRow = pContent->CreateBlock((UI_ID)0xFFFF80B4, 0);
         pRow->SetAutoWidth(true);
         pRow->SetAutoHeight(true);
-        Element* pText = pRow->CreateWidget((UI_ID)0xFFFF80B4, (int)FUN_0064c180, 0);
+        Element* pText = pRow->CreateWidget((UI_ID)0xFFFF80B4, (int)UI_CreatePartTextSelect, 0);
         pText->SetText((const char*)g_pWorldController->GetGameSettingValue(0x378 + i));
         pText->SetProperty((Property)(unsigned short)g_idMenuAttributesList_ListNumber, i, 1);
         pText->SetProperty((Property)0xFFFF8035, (int)UI_PickListedAttribute, 0x20);

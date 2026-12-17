@@ -46,9 +46,9 @@ extern UI_ID g_idPartFillbar_blue;                  // 0x007d7a6c
 extern UI_ID g_idPartFillbar_alpha;                 // 0x007d7b30
 extern UI_ID g_idPartFillbar_show_text;             // 0x007d7af4
 
-void __cdecl FUN_00642550();                        // 0x00642550
-extern "C" void FUN_00639420();                     // 0x00639420
-extern "C" void FUN_0063e640(void* pValue);         // 0x0063e640
+void __cdecl UI_CreatePartNonDragMenu();                        // 0x00642550
+extern "C" void UI_CreatePartButton();                     // 0x00639420
+extern "C" void UI_CreatePartFillbar(void* pValue);         // 0x0063e640
 void __cdecl FUN_00634d40();                        // 0x00634d40
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
 Element* __cdecl FUN_00642850(Element* pMenu);      // 0x00642850
@@ -62,7 +62,7 @@ bool UI_ClassChoiceCloseD(Element* pSource);        // 0x005b0830
 bool UI_ClosePersuasionMenuEvent();                 // 0x006001d0
 
 #define CHOICE_BUTTON(button, id, path, handler, iName) \
-    Element* button = pMenu->CreateWidget(id, (int)FUN_00639420, 0); \
+    Element* button = pMenu->CreateWidget(id, (int)UI_CreatePartButton, 0); \
     button->SetAutoHeight(true); \
     button->SetProperty((Property)0xFFFF800A, (int)path, 8); \
     button->SetProperty((Property)0xFFFF8035, (int)handler, 0x20); \
@@ -73,7 +73,7 @@ bool UI_ClosePersuasionMenuEvent();                 // 0x006001d0
 
 void UI_BuildClassChoiceMenu(Element* pMenu) {   // 0x005b04c0
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuClassChoice, (int)FUN_00642550, 1);
+    pMenu->CreateWidget(g_idMenuClassChoice, (int)UI_CreatePartNonDragMenu, 1);
     PropertyValue kHide;
     kHide.m_iInteger = 0xFFFF80BD;
     pMenu->SetProperty((Property)(unsigned short)g_idMenuMulti_hide_all_multimenu, kHide, 0x10);
@@ -89,7 +89,7 @@ void UI_BuildClassChoiceMenu(Element* pMenu) {   // 0x005b04c0
     CHOICE_BUTTON(pQuestions, g_idMenuClassChoice_Questionbutton, "MenuClassChoice_Questionbutton", UI_ClassChoiceCloseB, 0x1F8)
     CHOICE_BUTTON(pPick, g_idMenuClassChoice_PickClassbutton, "MenuClassChoice_PickClassbutton", UI_ClassChoiceCloseC, 0x1F9)
     CHOICE_BUTTON(pCreate, g_idMenuClassChoice_CreateClassbutton, "MenuClassChoice_PickClassbutton", UI_ClassChoiceCloseD, 0x1FA)
-    Element* pBack = pMenu->CreateWidget(g_idMenuClassChoice_Backbutton, (int)FUN_00639420, 0);
+    Element* pBack = pMenu->CreateWidget(g_idMenuClassChoice_Backbutton, (int)UI_CreatePartButton, 0);
     PropertyValue kRight;
     kRight.m_fFloat = 1.0f;
     pBack->SetProperty((Property)0xFFFF8054, kRight, 2);
@@ -103,11 +103,11 @@ void UI_BuildClassChoiceMenu(Element* pMenu) {   // 0x005b04c0
 
 void UI_BuildPersuasionMenu(Element* pMenu) {   // 0x005ffaa0
     Element* pParent = pMenu->m_pParent;
-    pMenu->FUN_005784d0(1);
-    pMenu->FUN_005780f0();
+    pMenu->ReleaseContents(1);
+    pMenu->Reinitialize();
     ((OwnedElement*)pMenu)->SetOwner(pParent);
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuPersuasion, (int)FUN_00642550, 1);
+    pMenu->CreateWidget(g_idMenuPersuasion, (int)UI_CreatePartNonDragMenu, 1);
     pMenu->SetAutoWidth(false);
     pMenu->SetAutoHeight(true);
     pMenu->SetWidth(0xDC);
@@ -147,7 +147,7 @@ void UI_BuildPersuasionMenu(Element* pMenu) {   // 0x005ffaa0
         g_pWorldController->GetMobilePlayer()->GetGoldHeld());
     Element* pGold = pFooter->CreateLabel((UI_ID)0xFFFF80B4, pcBuffer, 0, 0);
     pGold->m_iBorderAllSides = 4;
-    Element* pOk = pFooter->CreateWidget(g_idMenuPersuasion_Okbutton, (int)FUN_00639420, 0);
+    Element* pOk = pFooter->CreateWidget(g_idMenuPersuasion_Okbutton, (int)UI_CreatePartButton, 0);
     pOk->SetProperty((Property)0xFFFF8035, (int)UI_ClosePersuasionMenuEvent, 0x20);
     pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34));
     pOk->m_iBorderAllSides = 4;
@@ -155,11 +155,11 @@ void UI_BuildPersuasionMenu(Element* pMenu) {   // 0x005ffaa0
 
 void UI_BuildTimePassMenu(Element* pMenu) {   // 0x00634980
     Element* pParent = pMenu->m_pParent;
-    pMenu->FUN_005784d0(1);
-    pMenu->FUN_005780f0();
+    pMenu->ReleaseContents(1);
+    pMenu->Reinitialize();
     ((OwnedElement*)pMenu)->SetOwner(pParent);
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuTimePass, (int)FUN_00642550, 1);
+    pMenu->CreateWidget(g_idMenuTimePass, (int)UI_CreatePartNonDragMenu, 1);
     PropertyValue kFlow;
     kFlow.m_iInteger = 0xFFFF80CC;
     pMenu->SetProperty((Property)0xFFFF8059, kFlow, 0x10);
@@ -178,7 +178,7 @@ void UI_BuildTimePassMenu(Element* pMenu) {   // 0x00634980
     PropertyValue kAlign;
     kAlign.m_fFloat = 0.5f;
     pBlock->SetProperty((Property)0xFFFF8054, kAlign, 2);
-    Element* pBar = pBlock->CreateWidget(g_idMenuTimePass_scrollbar, (int)FUN_0063e640, 0);
+    Element* pBar = pBlock->CreateWidget(g_idMenuTimePass_scrollbar, (int)UI_CreatePartFillbar, 0);
     PropertyValue kMax;
     kMax.m_fFloat = (float)g_iUnknown7D752C;
     pBar->SetProperty((Property)(unsigned short)g_idPartFillbar_max, kMax, 2);
@@ -204,11 +204,11 @@ void UI_BuildTimePassMenu(Element* pMenu) {   // 0x00634980
 
 void UI_BuildSwimFillBarMenu(Element* pMenu) {   // 0x0062fdb0
     Element* pParent = pMenu->m_pParent;
-    pMenu->FUN_005784d0(1);
-    pMenu->FUN_005780f0();
+    pMenu->ReleaseContents(1);
+    pMenu->Reinitialize();
     ((OwnedElement*)pMenu)->SetOwner(pParent);
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuSwimFillBar, (int)FUN_00642550, 1);
+    pMenu->CreateWidget(g_idMenuSwimFillBar, (int)UI_CreatePartNonDragMenu, 1);
     pMenu->m_fAbsolutePositionAlignX = 0.5f;
     pMenu->m_fAbsolutePositionAlignY = 0.05f;
     PropertyValue kPulse;
@@ -219,7 +219,7 @@ void UI_BuildSwimFillBarMenu(Element* pMenu) {   // 0x0062fdb0
     kCentre.m_fFloat = 0.5f;
     pFrame->SetProperty((Property)0xFFFF8054, kCentre, 2);
     pMenu->CreateLabel((UI_ID)0xFFFF80B4, (const char*)g_pWorldController->GetGameSettingValue(0x36F), 0, 0);
-    Element* pBar = pMenu->CreateWidget(g_idMenuSwimFillBar_fillbar, (int)FUN_0063e640, 0);
+    Element* pBar = pMenu->CreateWidget(g_idMenuSwimFillBar_fillbar, (int)UI_CreatePartFillbar, 0);
     PropertyValue kWidth;
     kWidth.m_iInteger = 0xC8;
     pBar->SetProperty((Property)0xFFFF802B, kWidth, 1);
