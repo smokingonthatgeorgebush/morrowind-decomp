@@ -63,14 +63,6 @@ void UI_TraceInventoryMenu(Element* pMenu) {
     DAT_007d3b30.RemoveAll();
 }
 
-// NOT MATCHING YET (0x005c7ed0, 0x00607490): the input and quick menu openers
-// are the same find-or-create shape as the ones above, but the original pops
-// the create call's argument and the builder's separately (`add esp,4` after
-// the create, `add esp,8` after the builder) where VC6 merges them into one
-// `add esp,8`/`0xc` (68 vs 71 and 92 vs 95 bytes). Tried the builder and the
-// create as separate statements and a local for the id; not tried: other
-// declarations of the builder.
-//
 // NOT MATCHING YET (0x005fa950, 0x006095f0, 0x00609640, 0x00609690, 0x006096e0,
 // 0x00609730, 0x00609780, 0x006097d0, 0x00609820): each drops a reference on a
 // global NiRefObject, but the original decrements through a separate load and
