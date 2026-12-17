@@ -2898,6 +2898,14 @@
     "?MakeZRotation@NiMatrix3@@QAEXM@Z": "0x006e7da0",
     "__imp__GetTickCount@0": "0x007462e4",
     "?g_bUnknown7D207D@@3_NA": "0x007d207d",
-    "?UpdateFrustum@CameraData@WorldControllerRenderCamera@@QAEXXZ": "0x00404960"
+    "?UpdateFrustum@CameraData@WorldControllerRenderCamera@@QAEXXZ": "0x00404960",
+    "?g_bUnknown7D16DD@@3_NA": "0x007d16dd",
+    "?SetUseJoystick@InputController@@QAEXH@Z": "0x004078b0",
+    "?UI_ShowRestartNotice@@YAXXZ": "0x005bcc00",
+    "?g_idMenuBarter_Filter2@@3FA": "0x007d26c0",
+    "?g_idMenuBarter_Filter3@@3FA": "0x007d2852",
+    "?g_idMenuBarter_Filter4@@3FA": "0x007d26ac",
+    "?g_idMenuBarter_Filter5@@3FA": "0x007d2850",
+    "?DebugTrace@@YAXPBDZZ": "0x006e9a00"
   }
 }

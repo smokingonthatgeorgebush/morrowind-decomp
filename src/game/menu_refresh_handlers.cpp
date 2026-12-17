@@ -31,7 +31,7 @@ void UI_RefreshDialogMenu() {
     }
 }
 
-void UI_ShowInventoryMenuQuietly() {
+void UI_ShowInventoryMenuQuietly(int iA, int iB, int iC, int iD, int iE) {
     Element* pMenu = UI_FindMenu(g_idMenuInventory);
     if (pMenu) {
         bool bUpdatePending = pMenu->m_iUpdateReqTimestamp != 0;
