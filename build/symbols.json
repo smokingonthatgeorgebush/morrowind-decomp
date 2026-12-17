@@ -2687,6 +2687,7 @@
     "?LogMessage@@YAXPBDZZ": "0x00657d80",
     "?ReleaseParts@WaterCoupler@@QAEXXZ": "0x0065f820",
     "?FreeCoupler@@YAXPAX@Z": "0x006945f0",
-    "?ReturnTrueHandler@@YA_NPAVElement@@HHH0@Z": "0x00727b50"
+    "?ReturnTrueHandler@@YA_NPAVElement@@HHH0@Z": "0x00727b50",
+    "?_Nil@?$_Tree@JU?$pair@$$CBJH@std@@U_Kfn@?$map@JHU?$less@J@std@@V?$allocator@H@2@@2@U?$less@J@2@V?$allocator@H@2@@std@@1PAU_Node@12@A": "0x007d1dd8"
   }
 }
