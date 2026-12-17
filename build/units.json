@@ -120473,6 +120473,44 @@
       ]
     },
     {
+      "source": "src/game/lookup_and_node_helpers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004cd000",
+          "name": "?GetItem@RecordTable@@QAEPAXPBD@Z"
+        },
+        {
+          "address": "0x004cd060",
+          "name": "?ApplyByName@RecordTable@@QAE_NPBDH@Z"
+        },
+        {
+          "address": "0x004cd420",
+          "name": "?RevertByName@RecordTable@@QAEXPBDH@Z"
+        },
+        {
+          "address": "0x0050fc90",
+          "name": "?IsTypeTwoOrThree@TypedOwner@@QAEHXZ"
+        },
+        {
+          "address": "0x004f7070",
+          "name": "?AppendWideString@@YAXPAPAGPBD@Z"
+        },
+        {
+          "address": "0x004f1850",
+          "name": "?Rebuild@NodeOwner@@QAE_NPAX@Z"
+        },
+        {
+          "address": "0x004f3240",
+          "name": "?SetNumber@NumberedNodes@@QAEXH@Z"
+        },
+        {
+          "address": "0x0053de70",
+          "name": "?SetShape@ShapeHolder@@QAEXPAUShapeNode@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_lookup_maps.cpp",
       "module": "game",
       "functions": [
