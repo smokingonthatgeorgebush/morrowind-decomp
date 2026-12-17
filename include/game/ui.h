@@ -156,6 +156,7 @@ public:
         m_fAlpha = fAlpha;
         m_bFlagColourChanged = true;
     }
+    bool DispatchInputEvent(UI_ID id, int iData0, int iData1, Element* pSource);   // 0x00583460: MWSE ui_dispatchInputEvent
     void SetMenuAlpha(float fAlpha) {              // working name; inline
         m_fAlpha = fAlpha;
         m_bFlagColourChanged = true;

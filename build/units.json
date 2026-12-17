@@ -121405,6 +121405,64 @@
       ]
     },
     {
+      "source": "src/game/menu_click_actions.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0061eb20",
+          "name": "?UI_SpellmakingPickSkill@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x005e6020",
+          "name": "?UI_DeleteSpellClick@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_event_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005bef00",
+          "name": "?UI_DialogueCloseClick@@YA_NXZ"
+        },
+        {
+          "address": "0x005f2090",
+          "name": "?UI_MessageButtonClick@@YA_NPAVElement@@HHHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_input_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a1d40",
+          "name": "?UI_AudioEffectsSlider@@YA_NXZ"
+        },
+        {
+          "address": "0x005eef60",
+          "name": "?UI_MapStartDrag@@YA_NHHHHPAVElement@@@Z"
+        },
+        {
+          "address": "0x005e97a0",
+          "name": "?UI_DestroyMapMenu@@YAXXZ"
+        },
+        {
+          "address": "0x005e9830",
+          "name": "?UI_OnMapDestroy@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x00602300",
+          "name": "?UI_DifficultySlider@@YA_NXZ"
+        },
+        {
+          "address": "0x005eb650",
+          "name": "?UI_MapMouseOver@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_stat_and_inventory_setup.cpp",
       "module": "game",
       "functions": [
