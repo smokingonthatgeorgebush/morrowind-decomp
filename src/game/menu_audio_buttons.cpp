@@ -144,5 +144,5 @@ void UI_OpenAudioMenu() {
     UI_SetOptionsPage(3);
     pMenu->TimingUpdate();
     pMenu->PerformLayout(1);
-    pMenu->SetProperty((Property)0xFFFF80AE, (int)&FUN_00727b50, 0x20);
+    pMenu->SetProperty((Property)0xFFFF80AE, (int)&ReturnTrueHandler, 0x20);
 }

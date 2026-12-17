@@ -2686,6 +2686,7 @@
     "??0RefBase@@QAE@XZ": "0x006fc540",
     "?LogMessage@@YAXPBDZZ": "0x00657d80",
     "?ReleaseParts@WaterCoupler@@QAEXXZ": "0x0065f820",
-    "?FreeCoupler@@YAXPAX@Z": "0x006945f0"
+    "?FreeCoupler@@YAXPAX@Z": "0x006945f0",
+    "?ReturnTrueHandler@@YA_NPAVElement@@HHH0@Z": "0x00727b50"
   }
 }

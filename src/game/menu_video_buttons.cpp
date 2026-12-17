@@ -14,7 +14,7 @@ void UI_OpenVideoMenu() {
         UI_BuildVideoMenu(pMenu);
         pMenu->SetProperty((Property)0xFFFF8036, (int)&UI_ScrollStepEvent, 0x20);
         pMenu->SetProperty((Property)0xFFFF8037, (int)&UI_ScrollStepEvent, 0x20);
-        pMenu->SetProperty((Property)0xFFFF80AE, (int)&FUN_00727b50, 0x20);
+        pMenu->SetProperty((Property)0xFFFF80AE, (int)&ReturnTrueHandler, 0x20);
     }
     pMenu->TimingUpdate();
     UI_SetOptionsPage(1);

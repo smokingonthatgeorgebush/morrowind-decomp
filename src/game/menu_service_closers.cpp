@@ -10,7 +10,7 @@ bool UI_CloseSpellsServiceMenu() {
     if (pMenu) delete pMenu;
     Element* pDialog = UI_FindMenu(g_idMenuDialog);
     UI_ReenableMenuDialog();
-    if (pDialog) FUN_00727b50(pDialog, 0, 0, 0, pDialog);
+    if (pDialog) ReturnTrueHandler(pDialog, 0, 0, 0, pDialog);
     return true;
 }
 
@@ -19,7 +19,7 @@ bool UI_CloseTrainingServiceMenu() {
     if (pMenu) delete pMenu;
     Element* pDialog = UI_FindMenu(g_idMenuDialog);
     UI_ReenableMenuDialog();
-    if (pDialog) FUN_00727b50(pDialog, 0, 0, 0, pDialog);
+    if (pDialog) ReturnTrueHandler(pDialog, 0, 0, 0, pDialog);
     return true;
 }
 
@@ -28,7 +28,7 @@ bool UI_CloseTravelServiceMenu() {
     if (pMenu) delete pMenu;
     Element* pDialog = UI_FindMenu(g_idMenuDialog);
     UI_ReenableMenuDialog();
-    if (pDialog) FUN_00727b50(pDialog, 0, 0, 0, pDialog);
+    if (pDialog) ReturnTrueHandler(pDialog, 0, 0, 0, pDialog);
     return true;
 }
 

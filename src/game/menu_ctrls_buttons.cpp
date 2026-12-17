@@ -14,7 +14,7 @@ void UI_OpenControlsMenu() {
         UI_BuildControlsMenu(pMenu);
         pMenu->SetProperty((Property)0xFFFF8036, (int)&UI_ScrollStepEvent, 0x20);
         pMenu->SetProperty((Property)0xFFFF8037, (int)&UI_ScrollStepEvent, 0x20);
-        pMenu->SetProperty((Property)0xFFFF80AE, (int)&FUN_00727b50, 0x20);
+        pMenu->SetProperty((Property)0xFFFF80AE, (int)&ReturnTrueHandler, 0x20);
     }
     pMenu->TimingUpdate();
     pMenu->PerformLayout(1);
