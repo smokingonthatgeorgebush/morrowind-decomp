@@ -12,7 +12,7 @@ bool UI_OptionsNewButtonReset();                // 0x005fcda0
 void NewGame();                            // 0x005faea0
 
 bool UI_OptionsNewButton() {
-    g_pWorldController->m_pMenuController->FUN_005984c0();
+    g_pWorldController->m_pMenuController->PlayMenuClick();
     if (!g_pWorldController->GetMobilePlayer()) g_pGame->InitPlayerAndStartScripts();
     if (g_pWorldController->m_pGvarCharGenState->m_fValue != 0.0f &&
         g_pWorldController->GetMobilePlayer()->m_kActionData.m_ucAnimStateAttack != 0x13) {

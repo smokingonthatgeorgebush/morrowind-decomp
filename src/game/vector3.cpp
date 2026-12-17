@@ -113,8 +113,16 @@ int IsFloatString(const char* pcString) {
     return 0;
 }
 
-// NOT MATCHING YET (0x005547e0): true when two floats differ by less than
-// 0.001. The original keeps the two orderings (a > b, else) as separate
-// blocks, each with its own fld/fsub/fcomp and `mov eax,1; ret`; VC6 shares
-// the fcomp and the return when it compiles an if/else, a pair of ifs, locals
-// or an epsilon variable (all 55 bytes against 72).
+// True when two floats differ by less than 0.001.
+static inline int IsWithinTolerance(float a, float b) {
+    if (a > b) {
+        if (a - b < 0.001f) return 1;
+        return 0;
+    }
+    if (b - a < 0.001f) return 1;
+    return 0;
+}
+
+int NearlyEqual(float a, float b) {             // 0x005547e0
+    return IsWithinTolerance(a, b);
+}

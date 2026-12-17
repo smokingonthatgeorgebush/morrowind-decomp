@@ -7064,6 +7064,10 @@
         {
           "address": "0x00659e10",
           "name": "?FlipWinding@TriangleList@@QAEXXZ"
+        },
+        {
+          "address": "0x005547e0",
+          "name": "?NearlyEqual@@YAHMM@Z"
         }
       ]
     },

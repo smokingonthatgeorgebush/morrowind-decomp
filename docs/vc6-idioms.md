@@ -915,3 +915,11 @@ register on entry instead of only on the found path), put the unlink in a
 `static inline` function taking the head by reference, and keep the `delete`
 in the method. `Reference::RemoveAttachment` and the functions that inline it
 needed this.
+
+## Two branches that each keep their own return
+
+When both arms of an if/else do the same compare and `return 1`, VC6 shares the
+`fcomp` and the return. If the original keeps two full copies, put the logic in
+an inline helper that returns early from the first arm (`if (a > b) { if (...)
+return 1; return 0; }`), and return the helper's result (`NearlyEqual`,
+0x005547e0).
