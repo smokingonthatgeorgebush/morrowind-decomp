@@ -128,6 +128,12 @@ public:
     void ReattachToParent(Element* pParent);
     int GetUnknown104();                            // 0x0058a750: working name; follows the parent chain
     int GetUnknown108();                            // 0x0058a780: working name
+    int GetInheritedWidth();                        // 0x0041d1b0: working name; absolute value
+    int GetInheritedHeight();                       // 0x0041d1e0: working name; absolute value
+    int GetUnknown0FC();                            // 0x0058a2c0: working name
+    int GetUnknown100();                            // 0x0058a2f0: working name
+    int GetUnknown10C();                            // 0x0058a7b0: working name
+    int GetUnknown110();                            // 0x0058a7e0: working name
     void SetPositionX(int iValue);                  // 0x0058a010: working name
     void FUN_00583420(int iUnused);                 // 0x00583420: swaps this with the previous sibling
     void SetPositionY(int iValue);                  // 0x0058a040: working name
@@ -179,10 +185,12 @@ public:
     int m_iHeight;                                  // +0x0F0
     int m_iChildOffsetX;                            // +0x0F4
     int m_iChildOffsetY;                            // +0x0F8
-    char m_pad0FC[0x104 - 0xFC];
+    int m_iUnknown0FC;                              // +0x0FC: inherited like +0x104 (working name)
+    int m_iUnknown100;                              // +0x100: likewise
     int m_iUnknown104;                              // +0x104: 0xFFFF80CD means "ask the parent" (working name)
     int m_iUnknown108;                              // +0x108: likewise
-    char m_pad10C[0x114 - 0x10C];
+    int m_iUnknown10C;                              // +0x10C: inherited like +0x104 (working name)
+    int m_iUnknown110;                              // +0x110: likewise
     bool m_bFlagAutoWidth;                          // +0x114
     bool m_bFlagAutoHeight;                         // +0x115
     char m_pad116[0x120 - 0x116];

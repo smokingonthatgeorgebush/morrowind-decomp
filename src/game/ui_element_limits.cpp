@@ -1,22 +1,14 @@
 // Small Element accessors for the child offsets and the inherited limits.
 #include <game/ui.h>
 
-// NOT MATCHING YET (0x0058a750): the original tail-jumps to itself with the
-// parent as `this` and reads the parent first; ours becomes a loop (45 bytes
-// against 42). Tried a parent local, nested ifs and a ternary return.
 int Element::GetUnknown104() {
-    if (m_pParent && m_iUnknown104 == (int)0xFFFF80CD) return m_pParent->GetUnknown104();
-    int iValue = m_iUnknown104;
-    if (iValue < 0) iValue = 0x3FFFFFFF;
-    return iValue;
+    return (m_pParent && m_iUnknown104 == (int)0xFFFF80CD) ? m_pParent->GetUnknown104()
+        : (m_iUnknown104 < 0 ? 0x3FFFFFFF : m_iUnknown104);
 }
 
-// NOT MATCHING YET (0x0058a780): as GetUnknown104.
 int Element::GetUnknown108() {
-    if (m_pParent && m_iUnknown108 == (int)0xFFFF80CD) return m_pParent->GetUnknown108();
-    int iValue = m_iUnknown108;
-    if (iValue < 0) iValue = 0x3FFFFFFF;
-    return iValue;
+    return (m_pParent && m_iUnknown108 == (int)0xFFFF80CD) ? m_pParent->GetUnknown108()
+        : (m_iUnknown108 < 0 ? 0x3FFFFFFF : m_iUnknown108);
 }
 
 void Element::SetChildOffsetX(int iValue) {

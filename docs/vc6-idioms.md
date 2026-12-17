@@ -890,3 +890,12 @@ and a call with one more argument than its header declares (0x005fe070).
   helper (`SetXYZ(out, s*in[0], s*in[1], s*in[2])`); the arguments are evaluated right to left.
 - `return a_in_range ? ptr : 0` and `if (!in_range) return 0; ...` compile differently; the original's
   `jae` to a shared `xor eax,eax` needs the in-range case written first.
+
+## Self tail call kept as a jump
+
+A method that recurses on another object (`m_pParent->Get()`) and ends in
+`jmp` to its own first instruction, reloading `this` from the parent, needs the
+recursion as one arm of a ternary:
+`return (m_pParent && m_iValue == INHERIT) ? m_pParent->Get() : m_iValue;`.
+Written with `if (...) return m_pParent->Get();` VC6 turns it into a loop that
+differs by a few bytes.
