@@ -43,11 +43,11 @@ extern int g_iUnknown7B88C0;                        // 0x007b88c0
 extern bool g_bUnknown7B2CB4;                       // 0x007b2cb4
 extern bool g_bUnknown7B2CB5;                       // 0x007b2cb5
 
-void __cdecl FUN_00642550();                        // 0x00642550
-extern "C" void FUN_00648fd0();                     // 0x00648fd0
-extern "C" void FUN_00639420();                     // 0x00639420
-extern "C" void FUN_0063e640(void* pValue);         // 0x0063e640
-extern "C" void FUN_00643130(void* pValue);         // 0x00643130
+void __cdecl UI_CreatePartNonDragMenu();                        // 0x00642550
+extern "C" void UI_CreatePartHorizontalScrollPane();                     // 0x00648fd0
+extern "C" void UI_CreatePartButton();                     // 0x00639420
+extern "C" void UI_CreatePartFillbar(void* pValue);         // 0x0063e640
+extern "C" void UI_CreatePartParagraphInput(void* pValue);         // 0x00643130
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
 Element* __cdecl FUN_00642850(Element* pMenu);      // 0x00642850
 Element* __cdecl WidgetScrollPane_GetContentPane(Element* pScrollPane);   // 0x00649ca0
@@ -65,11 +65,11 @@ void UI_BuildMessageMenu(Element* pMenu) {   // 0x005f18c0
     g_bUnknown7B2CB4 = true;
     g_bUnknown7B2CB5 = true;
     Element* pParent = pMenu->m_pParent;
-    pMenu->FUN_005784d0(1);
-    pMenu->FUN_005780f0();
+    pMenu->ReleaseContents(1);
+    pMenu->Reinitialize();
     ((OwnedElement*)pMenu)->SetOwner(pParent);
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuMessage, (int)FUN_00642550, 1);
+    pMenu->CreateWidget(g_idMenuMessage, (int)UI_CreatePartNonDragMenu, 1);
     pMenu->SetProperty((Property)0xFFFF8043, (int)UI_IsConsoleEvent, 0x20);
     Element* pFrame = FUN_00642850(pMenu);
     PropertyValue kCentre;
@@ -111,11 +111,11 @@ void UI_BuildMessageMenu(Element* pMenu) {   // 0x005f18c0
 
 void UI_BuildLoadingMenu(Element* pMenu) {   // 0x005deb50
     Element* pParent = pMenu->m_pParent;
-    pMenu->FUN_005784d0(1);
-    pMenu->FUN_005780f0();
+    pMenu->ReleaseContents(1);
+    pMenu->Reinitialize();
     ((OwnedElement*)pMenu)->SetOwner(pParent);
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuLoading, (int)FUN_00642550, 1);
+    pMenu->CreateWidget(g_idMenuLoading, (int)UI_CreatePartNonDragMenu, 1);
     pMenu->m_fAbsolutePositionAlignX = 0.5f;
     pMenu->m_fAbsolutePositionAlignY = 0.99f;
     Element* pFrame = FUN_00642850(pMenu);
@@ -129,7 +129,7 @@ void UI_BuildLoadingMenu(Element* pMenu) {   // 0x005deb50
     PropertyValue kOn;
     kOn.m_iInteger = 0xFFFF80BD;
     pText->SetProperty((Property)0xFFFF8068, kOn, 0x10);
-    Element* pBar = pMenu->CreateWidget(g_idMenuLoading_fill, (int)FUN_0063e640, 0);
+    Element* pBar = pMenu->CreateWidget(g_idMenuLoading_fill, (int)UI_CreatePartFillbar, 0);
     pBar->SetAutoWidth(false);
     pBar->SetAutoHeight(false);
     PropertyValue kWidth;
@@ -160,11 +160,11 @@ void UI_BuildLoadingMenu(Element* pMenu) {   // 0x005deb50
 
 void UI_BuildRepairMenu(Element* pMenu) {   // 0x0060d330
     Element* pParent = pMenu->m_pParent;
-    pMenu->FUN_005784d0(1);
-    pMenu->FUN_005780f0();
+    pMenu->ReleaseContents(1);
+    pMenu->Reinitialize();
     ((OwnedElement*)pMenu)->SetOwner(pParent);
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuRepair, (int)FUN_00642550, 1);
+    pMenu->CreateWidget(g_idMenuRepair, (int)UI_CreatePartNonDragMenu, 1);
     pMenu->SetAutoWidth(false);
     pMenu->SetAutoHeight(false);
     PropertyValue kWidth;
@@ -188,7 +188,7 @@ void UI_BuildRepairMenu(Element* pMenu) {   // 0x0060d330
     Element* pTitle = pHeader->CreateBlock(g_idMenuRepair_title, 0);
     pTitle->m_fUnknown118 = 1.0f;
     pTitle->SetAutoHeight(true);
-    Element* pList = pMenu->CreateWidget(g_idMenuRepair_ServiceList, (int)FUN_00648fd0, 0);
+    Element* pList = pMenu->CreateWidget(g_idMenuRepair_ServiceList, (int)UI_CreatePartHorizontalScrollPane, 0);
     PropertyValue kMinWidth;
     kMinWidth.m_iInteger = 0xC8;
     pList->SetProperty((Property)0xFFFF802D, kMinWidth, 1);
@@ -207,7 +207,7 @@ void UI_BuildRepairMenu(Element* pMenu) {   // 0x0060d330
     PropertyValue kBottom;
     kBottom.m_fFloat = -1.0f;
     pFooter->SetProperty((Property)0xFFFF8055, kBottom, 2);
-    Element* pOk = pFooter->CreateWidget(g_idMenuRepair_Okbutton, (int)FUN_00639420, 0);
+    Element* pOk = pFooter->CreateWidget(g_idMenuRepair_Okbutton, (int)UI_CreatePartButton, 0);
     pOk->SetAutoHeight(true);
     pOk->SetAutoHeight(true);   // original bug: the width is never set
     pOk->SetProperty((Property)0xFFFF800A, (int)"MenuRepair_Cancelbutton", 8);
@@ -217,7 +217,7 @@ void UI_BuildRepairMenu(Element* pMenu) {   // 0x0060d330
 
 void UI_BuildMapNoteEditMenu(Element* pMenu) {   // 0x005f06d0
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuMapNoteEdit, (int)FUN_00642550, 1);
+    pMenu->CreateWidget(g_idMenuMapNoteEdit, (int)UI_CreatePartNonDragMenu, 1);
     pMenu->SetProperty((Property)0xFFFF8043, (int)UI_IsConsoleEvent, 0x20);
     pMenu->SetProperty((Property)0xFFFF8036, (int)UI_ScrollStepEvent, 0x20);
     pMenu->SetProperty((Property)0xFFFF8037, (int)UI_ScrollStepEvent, 0x20);
@@ -233,7 +233,7 @@ void UI_BuildMapNoteEditMenu(Element* pMenu) {   // 0x005f06d0
     pBox->SetAutoWidth(true);
     pBox->SetAutoHeight(true);
     pBox->m_iBorderAllSides = 4;
-    Element* pInput = pBox->CreateWidget(g_idMenuMapNoteEdit_text_input, (int)FUN_00643130, 0);
+    Element* pInput = pBox->CreateWidget(g_idMenuMapNoteEdit_text_input, (int)UI_CreatePartParagraphInput, 0);
     pInput->SetWidth(0x12C);
     pInput->SetHeight(0x96);
     pInput->m_fUnknown118 = -1.0f;
@@ -251,13 +251,13 @@ void UI_BuildMapNoteEditMenu(Element* pMenu) {   // 0x005f06d0
     kRight.m_fFloat = 1.0f;
     pFooter->SetProperty((Property)0xFFFF8054, kRight, 2);
     pFooter->m_iBorderAllSides = 4;
-    Element* pDelete = pFooter->CreateWidget(g_idMenuMapNoteEdit_button_delete, (int)FUN_00639420, 0);
+    Element* pDelete = pFooter->CreateWidget(g_idMenuMapNoteEdit_button_delete, (int)UI_CreatePartButton, 0);
     pDelete->SetProperty((Property)0xFFFF8035, (int)FUN_005f0c00, 0x20);
     pDelete->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34B));
-    Element* pCancel = pFooter->CreateWidget(g_idMenuMapNoteEdit_button_cancel, (int)FUN_00639420, 0);
+    Element* pCancel = pFooter->CreateWidget(g_idMenuMapNoteEdit_button_cancel, (int)UI_CreatePartButton, 0);
     pCancel->SetProperty((Property)0xFFFF8035, (int)FUN_005f0d40, 0x20);
     pCancel->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34));
-    Element* pOk = pFooter->CreateWidget(g_idMenuMapNoteEdit_button_ok, (int)FUN_00639420, 0);
+    Element* pOk = pFooter->CreateWidget(g_idMenuMapNoteEdit_button_ok, (int)UI_CreatePartButton, 0);
     pOk->SetProperty((Property)0xFFFF8035, (int)FUN_005f0ab0, 0x20);
     pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1A));
 }
@@ -269,8 +269,8 @@ void UI_BuildTopicMenu(Element* pMenu) {
     g_bUnknown7B2CB4 = true;
     g_bUnknown7B2CB5 = true;
     Element* pParent = pMenu->m_pParent;
-    pMenu->FUN_005784d0(1);
-    pMenu->FUN_005780f0();
+    pMenu->ReleaseContents(1);
+    pMenu->Reinitialize();
     ((OwnedElement*)pMenu)->SetOwner(pParent);
     pMenu->TimingUpdate();
     pMenu->CreateWidget(g_idMenuTopic, (int)FUN_0063b5e0, 1);
@@ -303,7 +303,7 @@ void UI_BuildTopicMenu(Element* pMenu) {
     PropertyValue kOn;
     kOn.m_iInteger = 0xFFFF80BD;
     pMenu->SetProperty((Property)0xFFFF8072, kOn, 0x10);
-    Element* pPane = pMenu->CreateWidget(g_idMenuTopic_scroll_pane, (int)FUN_00648fd0, 0);
+    Element* pPane = pMenu->CreateWidget(g_idMenuTopic_scroll_pane, (int)UI_CreatePartHorizontalScrollPane, 0);
     pPane->SetIcon("");
     PropertyValue kBorder;
     kBorder.m_iInteger = 4;
@@ -323,7 +323,7 @@ void UI_BuildTopicMenu(Element* pMenu) {
     PropertyValue kRight;
     kRight.m_fFloat = 1.0f;
     pFooter->SetProperty((Property)0xFFFF8054, kRight, 2);
-    Element* pClose = pFooter->CreateWidget(g_idMenuTopic_button_close, (int)FUN_00639420, 0);
+    Element* pClose = pFooter->CreateWidget(g_idMenuTopic_button_close, (int)UI_CreatePartButton, 0);
     PropertyValue kClosePadding;
     kClosePadding.m_iInteger = 4;
     pClose->SetProperty((Property)0xFFFF800B, kClosePadding, 1);

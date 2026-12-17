@@ -17,9 +17,9 @@ extern UI_ID g_idMenuSpecialization;                // 0x007d6878
 extern UI_ID g_idMenuSpecialization_Number;         // 0x007d67f0
 extern UI_ID g_idMenuSpecialization_Cancelbutton;   // 0x007d6880
 
-void __cdecl FUN_00642550();                        // 0x00642550
-extern "C" void FUN_00639420();                     // 0x00639420
-extern "C" void FUN_0064c180();                     // 0x0064c180
+void __cdecl UI_CreatePartNonDragMenu();                        // 0x00642550
+extern "C" void UI_CreatePartButton();                     // 0x00639420
+extern "C" void UI_CreatePartTextSelect();                     // 0x0064c180
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
 bool __cdecl ReturnTrueHandler(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00727b50
 void __cdecl FUN_0061c0d0();                        // 0x0061c0d0
@@ -30,7 +30,7 @@ void __cdecl FUN_0061f890();                        // 0x0061f890
 void __cdecl FUN_0061f850();                        // 0x0061f850
 
 void UI_BuildSetValuesMenu(Element* pMenu) {   // 0x0061a690
-    pMenu->CreateWidget(g_idMenuSetValues, (int)FUN_00642550, 1);
+    pMenu->CreateWidget(g_idMenuSetValues, (int)UI_CreatePartNonDragMenu, 1);
     pMenu->SetAutoWidth(false);
     pMenu->SetAutoHeight(false);
     PropertyValue kMaxHeight;
@@ -91,24 +91,24 @@ void UI_BuildSetValuesMenu(Element* pMenu) {   // 0x0061a690
     pFooter->SetProperty((Property)0xFFFF8055, kBottom, 2);
     pFooter->m_iBorderAllSides = 2;
     pFooter->m_iBorderBottom = 0;
-    Element* pOk = pFooter->CreateWidget(g_idMenuSetValues_OkButton, (int)FUN_00639420, 0);
+    Element* pOk = pFooter->CreateWidget(g_idMenuSetValues_OkButton, (int)UI_CreatePartButton, 0);
     pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1A));
     pOk->SetProperty((Property)0xFFFF8035, (int)FUN_0061c0d0, 0x20);
     pOk->m_iBorderAllSides = 0;
     pOk->m_iBorderRight = 2;
-    Element* pDelete = pFooter->CreateWidget(g_idMenuSetValues_Deletebutton, (int)FUN_00639420, 0);
+    Element* pDelete = pFooter->CreateWidget(g_idMenuSetValues_Deletebutton, (int)UI_CreatePartButton, 0);
     pDelete->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34B));
     pDelete->SetProperty((Property)0xFFFF8035, (int)FUN_0061c830, 0x20);
     pDelete->m_iBorderAllSides = 0;
     pDelete->m_iBorderRight = 2;
-    Element* pCancel = pFooter->CreateWidget(g_idMenuSetValues_Cancelbutton, (int)FUN_00639420, 0);
+    Element* pCancel = pFooter->CreateWidget(g_idMenuSetValues_Cancelbutton, (int)UI_CreatePartButton, 0);
     pCancel->SetProperty((Property)0xFFFF8035, (int)FUN_0061b870, 0x20);
     pCancel->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34));
     pCancel->m_iBorderAllSides = 0;
 }
 
 #define SPECIALIZATION_CHOICE(button, iName, iNumber) \
-    Element* button = pList->CreateWidget((UI_ID)0xFFFF80B4, (int)FUN_0064c180, 0); \
+    Element* button = pList->CreateWidget((UI_ID)0xFFFF80B4, (int)UI_CreatePartTextSelect, 0); \
     button->SetText((const char*)g_pWorldController->GetGameSettingValue(iName)); \
     button->SetProperty((Property)0xFFFF8063, (int)FUN_0061fdd0, 0x20); \
     button->SetProperty((Property)0xFFFF8035, (int)FUN_0061f890, 0x20); \
@@ -118,7 +118,7 @@ void UI_BuildSetValuesMenu(Element* pMenu) {   // 0x0061a690
 
 void UI_BuildSpecializationMenu(Element* pMenu) {   // 0x0061f490
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuSpecialization, (int)FUN_00642550, 1);
+    pMenu->CreateWidget(g_idMenuSpecialization, (int)UI_CreatePartNonDragMenu, 1);
     pMenu->SetProperty((Property)0xFFFF8043, (int)UI_IsConsoleEvent, 0x20);
     PropertyValue kAlpha;
     kAlpha.m_fFloat = 1.0f;
@@ -156,7 +156,7 @@ void UI_BuildSpecializationMenu(Element* pMenu) {   // 0x0061f490
     kRight.m_fFloat = -1.0f;
     pFooter->SetProperty((Property)0xFFFF8054, kRight, 2);
     pFooter->m_iBorderAllSides = 4;
-    Element* pCancel = pFooter->CreateWidget(g_idMenuSpecialization_Cancelbutton, (int)FUN_00639420, 0);
+    Element* pCancel = pFooter->CreateWidget(g_idMenuSpecialization_Cancelbutton, (int)UI_CreatePartButton, 0);
     pCancel->SetAutoWidth(true);
     pCancel->SetAutoHeight(true);
     pCancel->SetProperty((Property)0xFFFF800A, (int)"MenuSpecialization_Cancelbutton", 8);

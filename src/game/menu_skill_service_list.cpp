@@ -5,8 +5,8 @@
 
 extern UI_ID g_idMenuSkillsList;                // 0x007d6688
 extern UI_ID g_idMenuSkillsList_ServiceList;    // 0x007d6704
-void __cdecl FUN_00642550();                    // 0x00642550
-extern "C" void FUN_006486a0();                 // 0x006486a0
+void __cdecl UI_CreatePartNonDragMenu();                    // 0x00642550
+extern "C" void UI_CreatePartVerticalScrollPane();                 // 0x006486a0
 void __cdecl UI_IsConsoleEvent();                    // 0x0058f790
 Element* __cdecl WidgetScrollPane_GetContentPane(Element* pScrollPane);   // 0x00649ca0
 Element* __cdecl FUN_00649d40(Element* pScrollPane);   // 0x00649d40
@@ -17,11 +17,11 @@ struct OwnedElement {
 
 void UI_BuildSkillServiceList(Element* pMenu) {   // 0x0061e890
     Element* pParent = pMenu->m_pParent;
-    pMenu->FUN_005784d0(1);
-    pMenu->FUN_005780f0();
+    pMenu->ReleaseContents(1);
+    pMenu->Reinitialize();
     ((OwnedElement*)pMenu)->SetOwner(pParent);
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuSkillsList, (int)FUN_00642550, 1);
+    pMenu->CreateWidget(g_idMenuSkillsList, (int)UI_CreatePartNonDragMenu, 1);
     pMenu->SetAutoWidth(false);
     pMenu->SetAutoHeight(false);
     PropertyValue kWidth;
@@ -33,7 +33,7 @@ void UI_BuildSkillServiceList(Element* pMenu) {   // 0x0061e890
     pMenu->SetProperty((Property)0xFFFF8043, (int)UI_IsConsoleEvent, 0x20);
     pMenu->m_fAlpha = 1.0f;
     pMenu->m_bFlagColourChanged = true;
-    Element* pList = pMenu->CreateWidget(g_idMenuSkillsList_ServiceList, (int)FUN_006486a0, 0);
+    Element* pList = pMenu->CreateWidget(g_idMenuSkillsList_ServiceList, (int)UI_CreatePartVerticalScrollPane, 0);
     PropertyValue kListWidth;
     kListWidth.m_iInteger = 0xC8;
     pList->SetProperty((Property)0xFFFF802B, kListWidth, 1);

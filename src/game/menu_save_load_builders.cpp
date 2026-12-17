@@ -15,9 +15,9 @@ extern UI_ID g_idMenuSave_Cancelbutton;             // 0x007d5da8
 extern UI_ID g_idMenuMulti_uses_small_help;         // 0x007d4ae8
 extern char g_acUnknown7D5C44[];                    // 0x007d5c44: the save menu's title text
 
-void __cdecl FUN_00642550();                        // 0x00642550
-extern "C" void FUN_00648fd0();                     // 0x00648fd0
-extern "C" void FUN_00639420();                     // 0x00639420
+void __cdecl UI_CreatePartNonDragMenu();                        // 0x00642550
+extern "C" void UI_CreatePartHorizontalScrollPane();                     // 0x00648fd0
+extern "C" void UI_CreatePartButton();                     // 0x00639420
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
 void __cdecl FUN_005dd170();                        // 0x005dd170
 void __cdecl FUN_005dd6b0();                        // 0x005dd6b0
@@ -28,7 +28,7 @@ void __cdecl FUN_00611c70();                        // 0x00611c70
 
 void UI_BuildLoadMenu(Element* pMenu) {   // 0x005dce20
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuLoad, (int)FUN_00642550, 1);
+    pMenu->CreateWidget(g_idMenuLoad, (int)UI_CreatePartNonDragMenu, 1);
     pMenu->SetAutoWidth(false);
     pMenu->SetAutoHeight(false);
     PropertyValue kHeight;
@@ -49,7 +49,7 @@ void UI_BuildLoadMenu(Element* pMenu) {   // 0x005dce20
     kFlow.m_iInteger = 0xFFFF80CC;
     pList->SetProperty((Property)0xFFFF8059, kFlow, 0x10);
     pList->CreateLabel(g_idMenuLoad_savelabel, (const char*)g_pWorldController->GetGameSettingValue(0x57), 0, 0);
-    pList->CreateWidget(g_idMenuLoad_SaveScroll, (int)FUN_00648fd0, 0);
+    pList->CreateWidget(g_idMenuLoad_SaveScroll, (int)UI_CreatePartHorizontalScrollPane, 0);
     Element* pFooter = pMenu->CreateBlock((UI_ID)0xFFFF80B4, 0);
     pFooter->m_fUnknown118 = 1.0f;
     pFooter->SetAutoHeight(true);
@@ -59,7 +59,7 @@ void UI_BuildLoadMenu(Element* pMenu) {   // 0x005dce20
     PropertyValue kAlign;
     kAlign.m_fFloat = 1.0f;
     pFooter->SetProperty((Property)0xFFFF8054, kAlign, 2);
-    Element* pOk = pFooter->CreateWidget(g_idMenuLoad_Okbutton, (int)FUN_00639420, 0);
+    Element* pOk = pFooter->CreateWidget(g_idMenuLoad_Okbutton, (int)UI_CreatePartButton, 0);
     pOk->SetProperty((Property)0xFFFF8035, (int)FUN_005dd6b0, 0x20);
     PropertyValue kBorder;
     kBorder.m_iInteger = 5;
@@ -70,7 +70,7 @@ void UI_BuildLoadMenu(Element* pMenu) {   // 0x005dce20
 void UI_BuildSaveMenu(Element* pMenu) {   // 0x00611350
     sprintf(g_acUnknown7D5C44, (const char*)g_pWorldController->GetGameSettingValue(0x5A));
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuSave, (int)FUN_00642550, 1);
+    pMenu->CreateWidget(g_idMenuSave, (int)UI_CreatePartNonDragMenu, 1);
     pMenu->SetAutoWidth(false);
     pMenu->SetAutoHeight(false);
     PropertyValue kHeight;
@@ -92,7 +92,7 @@ void UI_BuildSaveMenu(Element* pMenu) {   // 0x00611350
     kFlow.m_iInteger = 0xFFFF80CC;
     pList->SetProperty((Property)0xFFFF8059, kFlow, 0x10);
     pList->CreateLabel(g_idMenuSave_savelabel, (const char*)g_pWorldController->GetGameSettingValue(0x56), 0, 0);
-    pList->CreateWidget(g_idMenuSave_SaveScroll, (int)FUN_00648fd0, 0);
+    pList->CreateWidget(g_idMenuSave_SaveScroll, (int)UI_CreatePartHorizontalScrollPane, 0);
     Element* pFooter = pMenu->CreateBlock((UI_ID)0xFFFF80B4, 0);
     pFooter->m_fUnknown118 = 1.0f;
     pFooter->SetAutoHeight(true);
@@ -102,7 +102,7 @@ void UI_BuildSaveMenu(Element* pMenu) {   // 0x00611350
     PropertyValue kAlign;
     kAlign.m_fFloat = 1.0f;
     pFooter->SetProperty((Property)0xFFFF8054, kAlign, 2);
-    Element* pCancel = pFooter->CreateWidget(g_idMenuSave_Cancelbutton, (int)FUN_00639420, 0);
+    Element* pCancel = pFooter->CreateWidget(g_idMenuSave_Cancelbutton, (int)UI_CreatePartButton, 0);
     pCancel->SetProperty((Property)0xFFFF8035, (int)FUN_00611c70, 0x20);
     PropertyValue kBorder;
     kBorder.m_iInteger = 5;

@@ -10,6 +10,7 @@
 #include <game/string_buffer.h>
 #include <game/record_script.h>
 #include <game/record_links.h>
+#include <game/data_handler.h>
 
 Book::Book() {
     m_pcModel = 0;
@@ -145,4 +146,46 @@ void Book::Copy(BaseObject* pFrom, int iUnused) {
         CopyEnchantmentSlot(m_pEnchantment, this, pFrom);
         SetSharedStrings(pFrom->GetSharedStrings());
     }
+}
+
+static inline void CollectMods(TES3File& kFile, StlList* pFiles) {
+    kFile.CollectActiveMods2(pFiles, false);
+}
+
+static inline bool Seek(TES3File& kFile, unsigned int uiOffset) {
+    return kFile.SetFilePointer(uiOffset);
+}
+
+// NOT MATCHING YET (0x004a2a90): 2 bytes differ: the original loads the text
+// offset into eax before SetFilePointer, ours into edx. Defining it after the
+// other Book functions, ending both success paths in one return and the two
+// inline helpers brought it from 408 bytes to the right 472. Tried other helper
+// shapes and locals for the offset.
+char* Book::LoadBookText() {
+    delete g_pcBookTextCache;
+    g_pcBookTextCache = 0;
+    if (m_uiTextFileOffset && GetSourceMod()) {
+        TES3File* pSource = GetSourceMod();
+        TES3File kFile(pSource->m_szPath, pSource->m_szFileName, 0);
+        CollectMods(kFile, g_pDataHandler->m_pNonDynamicData->m_pGameFiles);
+        if (!kFile.Reopen(0, false)) return 0;
+        if (!Seek(kFile, m_uiTextFileOffset)) {
+            kFile.Close();
+            return 0;
+        }
+        if (kFile.GetFirstSubrecord() != 'KOOB') {
+            kFile.Close();
+            return 0;
+        }
+        do {
+            if (kFile.GetNextSubrecord() == 'TXET') {
+                unsigned int uiSize = kFile.m_kCurrentChunkHeader.m_uiSize;
+                g_pcBookTextCache = new char[uiSize + 1];
+                g_pcBookTextCache[uiSize] = 0;
+                kFile.ReadChunkData(g_pcBookTextCache, 0);
+            }
+        } while (kFile.HasNextSubrecord());
+        kFile.Close();
+    }
+    return g_pcBookTextCache;
 }
