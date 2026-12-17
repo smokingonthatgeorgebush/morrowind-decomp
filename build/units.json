@@ -120595,6 +120595,52 @@
       ]
     },
     {
+      "source": "src/game/scene_attachments.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049edd0",
+          "name": "?DetachSoundNode@ActorEffects@@QAEXH@Z"
+        },
+        {
+          "address": "0x0049ee50",
+          "name": "?DetachEffectNode@ActorEffects@@QAEXH@Z"
+        },
+        {
+          "address": "0x0054bc10",
+          "name": "?Remove@NodeEntryList@@QAEXPAUNodeEntry@@@Z"
+        },
+        {
+          "address": "0x004a1e10",
+          "name": "?SetMarker@MarkerHolder@@QAEXPAX@Z"
+        },
+        {
+          "address": "0x0051bb10",
+          "name": "?AttachTo@NodeOwner@@QAEXPAVNiNode@@@Z"
+        },
+        {
+          "address": "0x0055ba30",
+          "name": "?Destroy@PayloadPointer@@QAEXXZ"
+        },
+        {
+          "address": "0x004f17f0",
+          "name": "?MarkStatic@WorldModel@@QAEXPAVVisualRoot@@HH@Z"
+        },
+        {
+          "address": "0x004c8af0",
+          "name": "?FindCellOf@CellSearch@@QAEPAUCellInterior@@PAUReferenceView@@@Z"
+        },
+        {
+          "address": "0x00485bc0",
+          "name": "?Refresh@LightGrid@@QAEXPAUReferenceLight@@@Z"
+        },
+        {
+          "address": "0x0055ed70",
+          "name": "?DetachAll@DetachQueue@@QAEXPAVIteratedList@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_lookup_maps.cpp",
       "module": "game",
       "functions": [
