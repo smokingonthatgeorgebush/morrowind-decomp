@@ -120737,6 +120737,52 @@
       ]
     },
     {
+      "source": "src/game/menu_sort_and_cleanup.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a8a60",
+          "name": "?SortRecordsByName@@YAXPAVIteratedList@@@Z"
+        },
+        {
+          "address": "0x005ae690",
+          "name": "?SortObjectsByName@@YAXPAVIteratedList@@@Z"
+        },
+        {
+          "address": "0x00594b60",
+          "name": "?ReleaseParts@MenuOwner@@QAEXXZ"
+        },
+        {
+          "address": "0x0060b9b0",
+          "name": "?UI_UpdateSwitches@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x00621bb0",
+          "name": "?UI_PickSpellEffect@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x005bae40",
+          "name": "?UI_ToggleYesNo@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x005e1400",
+          "name": "?UI_ClearBirthSignLists@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x005ad630",
+          "name": "?UI_ClearMagicLists@@YAXXZ"
+        },
+        {
+          "address": "0x005dfbd0",
+          "name": "?SortColumnByName@@YAXPAVIteratedList@@@Z"
+        },
+        {
+          "address": "0x00611890",
+          "name": "?UI_PickSaveGame@@YA_NHHHHPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_lookup_maps.cpp",
       "module": "game",
       "functions": [
