@@ -2705,6 +2705,12 @@
     "?g_pfnOwnedObjectHandler@@3P6AXXZA": "0x007c29e4",
     "?DefaultOwnedObjectHandler@@YAXXZ": "0x00693f80",
     "?Attach@Target@@QAEXPAUAttachable@@@Z": "0x006c9220",
-    "?FinishAttach@@YAXPAUTarget@@@Z": "0x0047c180"
+    "?FinishAttach@@YAXPAUTarget@@@Z": "0x0047c180",
+    "?g_pFirstWindow@@3PAUDeletableObject@@A": "0x007d57b4",
+    "?g_pSecondWindow@@3PAUDeletableObject@@A": "0x007d57e0",
+    "?ShutdownWindowsFirst@@YAXXZ": "0x0060b5a0",
+    "?ShutdownWindowsSecond@@YAXXZ": "0x0060b670",
+    "?AfterClear@DataListOwner@@QAEXXZ": "0x004f31a0",
+    "??1OwnedRecord@@QAE@XZ": "0x0051b880"
   }
 }
