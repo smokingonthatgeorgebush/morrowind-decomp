@@ -2887,6 +2887,17 @@
     "?EnchantItemPicked@@YAXXZ": "0x005c6bd0",
     "?g_pGaugeGame@@3PAUGaugeGame@@A": "0x007c67dc",
     "?GetPlayer@GaugeGame@@QAEPAUGaugePlayer@@XZ": "0x0040ff20",
-    "?GetRatio@FatigueStatistic@@QAEMXZ": "0x00401030"
+    "?GetRatio@FatigueStatistic@@QAEMXZ": "0x00401030",
+    "?g_bUnknown7D4194@@3_NA": "0x007d4194",
+    "?UI_ShowLoadGameMenu@@YAXXZ": "0x00611540",
+    "?LeaveMenuMode@MenuModes@@QAEXF@Z": "0x00596680",
+    "?GetRatio@HealthStatistic@@QAEMXZ": "0x00401030",
+    "?g_fFillShowSeconds@@3MA": "0x007b8a34",
+    "?QuickKeyQuestionAnswered@@YAXXZ": "0x00607540",
+    "?g_fRaceSexRotation@@3MA": "0x007d57f4",
+    "?MakeZRotation@NiMatrix3@@QAEXM@Z": "0x006e7da0",
+    "__imp__GetTickCount@0": "0x007462e4",
+    "?g_bUnknown7D207D@@3_NA": "0x007d207d",
+    "?UpdateFrustum@CameraData@WorldControllerRenderCamera@@QAEXXZ": "0x00404960"
   }
 }

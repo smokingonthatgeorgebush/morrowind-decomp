@@ -9,6 +9,7 @@ public:
     // The linker folded it with the copy constructor.
     NiMatrix3& operator=(const NiMatrix3& kMat);
     void MakeXRotation(float fAngle);
+    void MakeZRotation(float fAngle);           // 0x006e7da0: working name
     void Assign(const NiMatrix3& kMat);         // 0x006e93d0: working name
     NiMatrix3 operator*(const NiMatrix3& kMat) const;
     // operator* with the result passed explicitly, for callers that hand it
