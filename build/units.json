@@ -121403,6 +121403,48 @@
           "name": "?UI_ShowLoadingMenu@@YAXPBDM@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_stat_and_inventory_setup.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c9ca0",
+          "name": "?UI_SetUpInventoryMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_rest_start.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00610490",
+          "name": "?UI_StartSleeping@@YA_NXZ"
+        },
+        {
+          "address": "0x006107d0",
+          "name": "?UI_StartWaiting@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_click_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00602030",
+          "name": "?UI_OnTransparencySlider@@YA_NXZ"
+        },
+        {
+          "address": "0x005ef600",
+          "name": "?UI_ShowMapObjectHelp@@YA_NHHHHPAVElement@@@Z"
+        },
+        {
+          "address": "0x005ef720",
+          "name": "?UI_ShowMapNoteHelp@@YA_NHHHHPAVElement@@@Z"
+        }
+      ]
     }
   ]
 }

@@ -2948,6 +2948,14 @@
     "?g_acUnknown7D5C44@@3PADA": "0x007d5c44",
     "?CreateNif@Element@@QAEPAV1@FPBDH@Z": "0x00588830",
     "?g_iUnknown7D752C@@3HA": "0x007d752c",
-    "?CreateImage@Element@@QAEPAV1@FPBDH@Z": "0x00588630"
+    "?CreateImage@Element@@QAEPAV1@FPBDH@Z": "0x00588630",
+    "?g_iUnknown7D3B74@@3HA": "0x007d3b74",
+    "?g_bAutoSaveNameRead@@3_NA": "0x007d5bbc",
+    "?g_acAutoSaveName@@3PADA": "0x007d5aa4",
+    "?SaveGame@SaveGameData@@QAE_NPBD0@Z": "0x004c4250",
+    "?FadeOut@Fader@@QAEXM@Z": "0x004092f0",
+    "?SetRestPosition@RestingPlayer@@QAEXURestPosition@@@Z": "0x00611200",
+    "?UI_ApplyTransparency@@YAXPAVElement@@@Z": "0x00602200",
+    "?UI_AddTravelMarkerHelp@@YAXPAVCell@@PAVElement@@@Z": "0x005f0da0"
   }
 }

@@ -134,6 +134,7 @@ public:
     Element* CreateBlock(UI_ID id, int iUnknown);   // 0x00588980: working name
     Element* CreateNif(UI_ID id, const char* pcPath, int iUnknown);   // 0x00588830
     Element* CreateImage(UI_ID id, const char* pcPath, int iUnknown);   // 0x00588630: working name
+    Element* CreateRect(UI_ID id, int iUnknown1, int iUnknown2);   // 0x00588340: working name
     Element* CreateLabel(UI_ID id, const char* pcText, int iUnknown1, int iUnknown2);   // 0x00588be0: working name
     int GetUnknown104();                            // 0x0058a750: working name; follows the parent chain
     int GetUnknown108();                            // 0x0058a780: working name
@@ -148,6 +149,13 @@ public:
     void SetPositionY(int iValue);                  // 0x0058a040: working name
     void SetChildOffsetX(int iValue);               // 0x005812f0: working name
     void SetChildOffsetY(int iValue);               // 0x00581390: working name
+    void SetColourFields(float fRed, float fGreen, float fBlue, float fAlpha) {   // working name; inline
+        m_fRed = fRed;
+        m_fGreen = fGreen;
+        m_fBlue = fBlue;
+        m_fAlpha = fAlpha;
+        m_bFlagColourChanged = true;
+    }
     void SetMenuAlpha(float fAlpha) {              // working name; inline
         m_fAlpha = fAlpha;
         m_bFlagColourChanged = true;
