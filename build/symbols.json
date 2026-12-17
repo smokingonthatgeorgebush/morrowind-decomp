@@ -2782,6 +2782,14 @@
     "?GetSettingText@RestSettings@@QAEPBDH@Z": "0x0040f930",
     "?ShowMessage@@YAPAXPBD0_N@Z": "0x005f90c0",
     "?PlayMenuClick@MenuController@@QAEXXZ": "0x005984c0",
-    "?UI_UpdateMapMarkers@@YA_NPAVElement@@H@Z": "0x005ebca0"
+    "?UI_UpdateMapMarkers@@YA_NPAVElement@@H@Z": "0x005ebca0",
+    "?Release@AttachmentSource@@QAEXHHH@Z": "0x004a1d80",
+    "?Notify@MarkerHolder@@QAEXPAX@Z": "0x004f1230",
+    "??1OwnedPayload@@QAE@XZ": "0x0055c0e0",
+    "?GetFirst@CellMap@@QAEPAUCellEntry@@XZ": "0x004f1ab0",
+    "?FindReference@CellInterior@@QAEPAXPAX@Z": "0x004dc440",
+    "?GetNext@CellMapOwner@@QAEPAUCellEntry@@PAU2@@Z": "0x004d4270",
+    "?AttachLightToNode@@YAXPAVNiAVObject@@PAX1HH@Z": "0x004d2c20",
+    "?Detach@DetachTarget@@QAEXPAX@Z": "0x004f1670"
   }
 }
