@@ -117827,12 +117827,58 @@
           "name": "??_G?$NiTMapBase@PBDPAVBaseObject@@@@UAEPAXI@Z"
         },
         {
+          "address": "0x0051a3b0",
+          "name": "??1?$NiTMapBase@IUMagicEffectInstance@@@@UAE@XZ"
+        },
+        {
           "address": "0x0051a730",
           "name": "??_G?$NiTMapBase@IUMagicEffectInstance@@@@UAEPAXI@Z"
         },
         {
+          "address": "0x0052e190",
+          "name": "??1?$NiTMapBase@PAXN@@UAE@XZ"
+        },
+        {
           "address": "0x0052e340",
           "name": "??_G?$NiTMapBase@PAXN@@UAEPAXI@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/map_destructors_strings.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00476930",
+          "name": "??_G?$NiTMapBase@IPAX@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x0047c4d0",
+          "name": "??_G?$NiTMapBase@PAXPAX@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x00482330",
+          "name": "??_G?$NiTStringMap@PAVBaseObject@@@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x00482350",
+          "name": "??1?$NiTStringMap@PAVBaseObject@@@@UAE@XZ"
+        },
+        {
+          "address": "0x004f1c60",
+          "name": "??_G?$NiTMapBase@II@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004f1da0",
+          "name": "??_G?$NiTMapBase@PBDPAX@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004f1e20",
+          "name": "??_G?$NiTStringMap@PAX@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004f1e40",
+          "name": "??1?$NiTStringMap@PAX@@UAE@XZ"
         }
       ]
     },
