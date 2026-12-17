@@ -47,14 +47,6 @@ bool UI_ClassPickerEvent(Element* pSource, int iB, int iC, int iD, int iE) {
     return true;
 }
 
-// NOT MATCHING YET (0x005b1530): opens the class message menu (stores its
-// argument in a global, creates and builds the menu if needed, then lays it out
-// twice). Everything matches except the stack cleanup: the original pops the
-// builder's two arguments right after the call (`add esp,8`) and its next
-// call's one (`add esp,4`) separately, while VC6 merges them into one
-// `add esp,0xc`. Tried the builder and the next call as separate statements,
-// and a bool return; not tried: other declarations for the second call.
-
 void FUN_0062cda0();
 void FUN_005a9150(int iA, int iB, int iC, int iD, int iE);
 
