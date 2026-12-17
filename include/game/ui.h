@@ -233,7 +233,6 @@ public:
     void Reset();                           // 0x0058e0f0: working name
     void FlushBufferedTextEvents();
     void SetPendingEvent(int iA, int iB, int iC, int iD);   // 0x0058ee60: working name
-    Element* CheckMouseEventInChildren(Element* pParent, int iX, int iY);
 
     int m_iUnknown00;                       // +0x00: set to 1 by the reset (working name)
     int m_iUnknown04;                       // +0x04

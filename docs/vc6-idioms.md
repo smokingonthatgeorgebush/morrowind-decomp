@@ -906,3 +906,12 @@ With `_MT` undefined, `std::_Tree::_Erase` still gets an exception frame under
 `/GX`: `_Lockit`'s empty destructor is live across the recursive call. The
 game's copies have none, so their file is built without `/GX`
 (`flags` in its `build/units.json` entry).
+
+## A list unlink as its own inline function
+
+When a method unlinks a node and then deletes it, and the registers of the
+node and its key come out swapped (or the callers that inline it save a
+register on entry instead of only on the found path), put the unlink in a
+`static inline` function taking the head by reference, and keep the `delete`
+in the method. `Reference::RemoveAttachment` and the functions that inline it
+needed this.
