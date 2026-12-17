@@ -133,6 +133,7 @@ public:
     short GetPropertyType(int iProperty);           // 0x00582ad0
     Element* CreateBlock(UI_ID id, int iUnknown);   // 0x00588980: working name
     Element* CreateNif(UI_ID id, const char* pcPath, int iUnknown);   // 0x00588830
+    Element* CreateImage(UI_ID id, const char* pcPath, int iUnknown);   // 0x00588630: working name
     Element* CreateLabel(UI_ID id, const char* pcText, int iUnknown1, int iUnknown2);   // 0x00588be0: working name
     int GetUnknown104();                            // 0x0058a750: working name; follows the parent chain
     int GetUnknown108();                            // 0x0058a780: working name
