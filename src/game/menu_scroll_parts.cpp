@@ -9,15 +9,15 @@ extern UI_ID g_idUnknown7D81CC;                 // 0x007d81cc
 extern UI_ID g_idPartScrollPane_hor_layout;                 // 0x007d8208
 
 Element* UI_ScrollGetVertScrollbar(Element* pElement) {
-    Element* pPart = pElement->FUN_00582b80(g_idUnknown7D8134);
-    if (!pPart) pPart = pElement->FUN_00582b80(g_idUnknown7D8214);
-    if (!pPart) pPart = pElement->FUN_00582b80(g_idUnknown7D8228);
+    Element* pPart = pElement->FindPartRootOrComponent(g_idUnknown7D8134);
+    if (!pPart) pPart = pElement->FindPartRootOrComponent(g_idUnknown7D8214);
+    if (!pPart) pPart = pElement->FindPartRootOrComponent(g_idUnknown7D8228);
     return pPart->FindChild(g_idUnknown7D81CC);
 }
 
 Element* UI_ScrollGetHorLayout(Element* pElement) {
-    Element* pPart = pElement->FUN_00582b80(g_idUnknown7D8134);
-    if (!pPart) pPart = pElement->FUN_00582b80(g_idUnknown7D8214);
-    if (!pPart) pPart = pElement->FUN_00582b80(g_idUnknown7D8228);
+    Element* pPart = pElement->FindPartRootOrComponent(g_idUnknown7D8134);
+    if (!pPart) pPart = pElement->FindPartRootOrComponent(g_idUnknown7D8214);
+    if (!pPart) pPart = pElement->FindPartRootOrComponent(g_idUnknown7D8228);
     return pPart->FindChild(g_idPartScrollPane_hor_layout);
 }

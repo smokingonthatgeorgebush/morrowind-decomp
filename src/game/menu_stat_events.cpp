@@ -9,7 +9,7 @@ extern UI_ID g_idMenuStatReview_attribute_strength; // 0x007d7082
 
 void FUN_00629190(int iValue);
 void FUN_00629cc0(int iValue);
-void FUN_006297f0(int iValue);
+void BuildSkillTooltip(int iValue);
 
 bool UI_StatMessageClick(int iA, int iB, int iC, int iD, Element* pElement) {
     PropertyKey kKey;
@@ -36,7 +36,7 @@ bool UI_RaceSexSkillsClick(int iA, int iB, int iC, int iD, Element* pElement) {
     if (iA) {
         PropertyKey kKey;
         kKey.m_id = g_idMenuRaceSex_Skills;
-        FUN_006297f0(pElement->GetProperty(kKey, 1, 0, 0).m_iInteger);
+        BuildSkillTooltip(pElement->GetProperty(kKey, 1, 0, 0).m_iInteger);
     }
     return true;
 }

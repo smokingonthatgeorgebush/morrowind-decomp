@@ -14,7 +14,7 @@ extern UI_ID g_idMenuAudio_DetailSlider;    // 0x007d2674
 extern UI_ID g_idMenuAudio_3DButton;        // 0x007d2572
 extern UI_ID g_idPartScrollBar_current;     // 0x007d8078
 
-void FUN_005a1e10();
+void AdjustLoopingSoundsVolume();
 
 void UI_CloseAudioMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuAudio);
@@ -64,7 +64,7 @@ bool UI_AudioMasterSlider() {
         int iValue = pSlider->GetProperty(kKey, 1, 0, 0).m_iInteger;
         g_pWorldController->m_pAudioController->m_ucVolumeMaster = iValue;
         pMenu->PerformLayout(1);
-        FUN_005a1e10();
+        AdjustLoopingSoundsVolume();
     }
     return true;
 }

@@ -14,9 +14,9 @@ void FUN_00647a60(Element* pBar, int iEvent, int iA, int iB, Element* pArrow);  
 
 bool UI_ScrollStepEvent(Element* pElement, int iEvent, int iA, int iB) {
     Element* pRoot = pElement->GetTopLevelParent();
-    Element* pPart = pElement->FUN_00582b80(g_idUnknown7D8134);
-    if (!pPart || pPart == pRoot) pPart = pElement->FUN_00582b80(g_idUnknown7D8228);
-    if (!pPart || pPart == pRoot) pPart = pElement->FUN_00582b80(g_idUnknown7D8214);
+    Element* pPart = pElement->FindPartRootOrComponent(g_idUnknown7D8134);
+    if (!pPart || pPart == pRoot) pPart = pElement->FindPartRootOrComponent(g_idUnknown7D8228);
+    if (!pPart || pPart == pRoot) pPart = pElement->FindPartRootOrComponent(g_idUnknown7D8214);
     Element* pBar = pPart->FindChild(g_idUnknown7D81CC);
     if (!pBar) {
         pBar = pPart->FindChild(g_idPartScrollPane_hor_scrollbar);

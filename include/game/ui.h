@@ -114,11 +114,11 @@ public:
     void UpdateScreenPosition();                   // 0x00587050: working name; updates the position
     void UpdateElementSceneNode();                 // 0x005871b0: working name; updates the scene node
     Element* FUN_00587e20(int iUnknown1, int iUnknown2);   // 0x00587e20
-    Element* FUN_00582b80(UI_ID id);                // 0x00582b80
+    Element* FindPartRootOrComponent(UI_ID id);                // 0x00582b80
     Element* FindChildByTag58(UI_ID id);           // 0x00582c10: working name
     Element* FindChildAfter(UI_ID id, Element** ppSkipUntil);   // 0x00582e60: working name
     Element* FindChildAfterTag58(UI_ID id, Element** ppSkipUntil);   // 0x00582cd0: working name
-    Element* FUN_00588140(UI_ID id, int iHandler, int iUnknown);   // 0x00588140
+    Element* CreateWidget(UI_ID id, int iHandler, int iUnknown);   // 0x00588140
     void FUN_0057b880();
     void FUN_0057c3e0(int iUnknown);
     void FUN_0057d170();
@@ -135,7 +135,7 @@ public:
     int GetUnknown10C();                            // 0x0058a7b0: working name
     int GetUnknown110();                            // 0x0058a7e0: working name
     void SetPositionX(int iValue);                  // 0x0058a010: working name
-    void FUN_00583420(int iUnused);                 // 0x00583420: swaps this with the previous sibling
+    void MoveTowardsFront(int iUnused);             // 0x00583420: working name; swaps with the previous sibling
     void SetPositionY(int iValue);                  // 0x0058a040: working name
     void SetChildOffsetX(int iValue);               // 0x005812f0: working name
     void SetChildOffsetY(int iValue);               // 0x00581390: working name
@@ -144,7 +144,6 @@ public:
     Element* AllocateChild();                      // 0x0057b390: working name; allocates a child
     void AttachChild(Element* pChild, int iUnknown);   // adds a child
     short RemoveChild(Element* pChild);             // 0x0057b4a0 (working name): 0x8002/0x8003 on failure
-    void MoveTowardsFront(int iUnused);             // 0x00583420: working name; swaps with the previous sibling
     void CallHandler5D(UI_ID idEvent, int iA, int iB);   // 0x00582980: working name; calls the pointer in property 0xFFFF805D
     void ReaddToParent();                          // 0x00583400: working name; takes itself out of its parent and adds itself back
     void MoveToParent(Element* pParent, int iUnknown);   // 0x00583300: working name; moves to the top of the parent
@@ -230,7 +229,7 @@ class MenuInputController {
 public:
     Element* FindTopElementAt(Element* pParent, int iX, int iY);   // 0x0058ede0: working name
     void FUN_0058e9e0(int iArg);            // 0x0058e9e0
-    void FUN_00590d90(void* pFirst, void* pSecond, int iThird);   // 0x00590d90
+    void DisplayObjectTooltip(void* pFirst, void* pSecond, int iThird);   // 0x00590d90
     void Reset();                           // 0x0058e0f0: working name
     void FlushBufferedTextEvents();
     void SetPendingEvent(int iA, int iB, int iC, int iD);   // 0x0058ee60: working name

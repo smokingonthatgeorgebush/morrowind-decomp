@@ -9,7 +9,7 @@ extern UI_ID g_idMenuChooseClass_Favorite;  // 0x007d2b48
 void FUN_0060bcb0();
 void FUN_005afa00();
 void FUN_005ba6a0();
-void FUN_006297f0(int iValue);
+void BuildSkillTooltip(int iValue);
 void FUN_00629cc0(int iValue);
 void FUN_0061f9c0(int iValue);
 
@@ -52,7 +52,7 @@ bool UI_ClassChoiceCloseD(Element* pSource) {
 bool UI_ChooseClassSpecialA(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource) {
     PropertyKey kKey = *(PropertyKey*)&g_idMenuChooseClass_Special;
     int iValue = pSource->GetProperty(kKey, 1, 0, 0).m_iInteger;
-    FUN_006297f0(iValue);
+    BuildSkillTooltip(iValue);
     return true;
 }
 
@@ -80,7 +80,7 @@ bool UI_CreateClassSkillEvent(Element* pOwner, int iEvent, int iData0, int iData
     PropertyKey kKey;
     kKey.m_id = g_idMenuCreateClass_skill;
     int iValue = pSource->GetProperty(kKey, 1, 0, 0).m_iInteger;
-    FUN_006297f0(iValue);
+    BuildSkillTooltip(iValue);
     UI_ExpireHelpMenu();
     return true;
 }

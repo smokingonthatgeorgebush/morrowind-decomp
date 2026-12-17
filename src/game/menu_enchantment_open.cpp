@@ -6,7 +6,7 @@
 extern UI_ID g_idMenuEnchantment;               // 0x007d36bc
 
 void UI_BuildEnchantmentMenu(Element* pMenu);   // 0x005c18d0
-void FUN_005972c0(Element* pMenu, int iUnknown);
+void LoadMenuPosition(Element* pMenu, int iUnknown);
 void FUN_005cbae0(InventoryTile* pTile, int iA, Element* pElement);   // 0x005cbae0
 void FUN_005c5bc0(int iA, int iB, int iC, int iD, int iE);            // 0x005c5bc0
 
@@ -16,7 +16,7 @@ void UI_OpenEnchantmentMenu(InventoryTile* pTile) {
         pMenu = UI_CreateMenu(g_idMenuEnchantment);
         UI_BuildEnchantmentMenu(pMenu);
     }
-    FUN_005972c0(pMenu, 0);
+    LoadMenuPosition(pMenu, 0);
     g_pWorldController->m_pMenuController->m_pMenuInputController->FlushBufferedTextEvents();
     if (pTile) {
         FUN_005cbae0(pTile, 1, pTile->m_pElement);

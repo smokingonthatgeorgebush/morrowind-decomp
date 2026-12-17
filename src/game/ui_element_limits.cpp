@@ -41,7 +41,7 @@ void Element::SetPositionY(int iValue) {
     m_iPositionY = iValue;
 }
 
-void Element::FUN_00583420(int iUnused) {
+void Element::MoveTowardsFront(int iUnused) {
     Element* pParent = m_pParent;
     if (pParent) {
         for (unsigned int i = 1; i < pParent->m_vChildren.size(); ++i) {
