@@ -44,7 +44,7 @@ static inline void PlayPageSound(const char* pcName) {
         g_pMenuGame->m_pAudio->m_ucVolumeEffects * g_pMenuGame->m_pAudio->m_ucVolumeMaster / 250, 1.0f, 0);
 }
 
-bool UI_RaiseAndSelect(Element* pSource) {      // 0x00642820
+bool UI_RaiseAndSelect(Element* pSource, int iA, int iB, int iC, int iD) {      // 0x00642820
     MenuElement* pMenu = (MenuElement*)pSource->GetTopLevelParent();
     pMenu->BringToFront();
     PropertyValue kValue;

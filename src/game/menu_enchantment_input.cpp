@@ -10,7 +10,7 @@ extern UI_ID g_idMenuInput_text_input;          // 0x007d3724
 extern UI_ID g_idMenuMap;                       // 0x007d45f2
 extern UI_ID g_idMenuMulti;                     // 0x007d4ab0
 
-void FUN_00645090(Element* pInput, int iB, int iC, int iD, Element* pSource);
+bool UI_ActivateOption(Element* pInput, int iB, int iC, int iD, Element* pSource);
 void FUN_005ecac0(int iArg, Element* pMenu);
 
 // Gives the spell name field the text input focus.
@@ -24,7 +24,7 @@ bool UI_EnchantmentFocusSpellName() {
 bool UI_InputMenuTextEvent(Element* pOwner, int iB, int iC, int iD) {
     Element* pTop = pOwner->GetTopLevelParent();
     Element* pInput = pTop->FindChild(g_idMenuInput_text_input);
-    FUN_00645090(pInput, iB, iC, iD, pInput);
+    UI_ActivateOption(pInput, iB, iC, iD, pInput);
     return false;
 }
 

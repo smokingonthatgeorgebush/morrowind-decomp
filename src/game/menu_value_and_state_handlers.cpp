@@ -80,7 +80,6 @@ extern UI_ID g_idMenuMulti;                     // 0x007d4ab0
 extern UI_ID g_idPartParagraphInput_scroll_pane;               // 0x007d7f98
 extern UI_ID g_idPartParagraphInput_text_input;            // 0x007d7f60
 bool __cdecl FUN_00649360(Element* pElement, int iProperty, int iFirst, int iSecond, Element* pSource);   // 0x00649360
-bool __cdecl FUN_00595310(Element* pMenu);      // 0x00595310
 struct FocusMenu {
     char m_pad00[0x88];
     Element* m_pFocus;                          // +0x88
@@ -95,7 +94,7 @@ struct FocusGame {
 };
 extern FocusGame* g_pFocusGame;                 // 0x007c67dc
 
-bool UI_ActivateOption(Element* pSource, int iKey, int iFirst, int iSecond) {   // 0x00645090
+bool UI_ActivateOption(Element* pSource, int iKey, int iFirst, int iSecond, Element* pLast) {   // 0x00645090
     Element* pMenu = pSource->GetTopLevelParent();
     Element* pTarget = pSource->Get58(g_idPartParagraphInput_scroll_pane);
     bool bHandled = FUN_00649360(pTarget, 0xFFFF80B4, iFirst, iSecond, pTarget);
@@ -110,7 +109,7 @@ bool UI_ActivateOption(Element* pSource, int iKey, int iFirst, int iSecond) {   
         PropertyValue kDone;
         kDone.m_iInteger = (short)0x80BE;
         pMenu->SetProperty((Property)0xFFFF8046, kDone, 0x10);
-        if (FUN_00595310(pMenu)) g_pFocusGame->m_pOwner->m_pMenu->m_pFocus = pButton;
+        if (UI_IsElementOnTop(pMenu)) g_pFocusGame->m_pOwner->m_pMenu->m_pFocus = pButton;
     }
     return bHandled;
 }
@@ -121,8 +120,8 @@ extern UI_ID g_idMenuClassMessage;                  // 0x007d2dcc
 void __cdecl LeaveServiceMode(int id);            // 0x00595270
 void __cdecl FUN_005a9150(int iA, int iB, int iC, int iD, int iE);   // 0x005a9150
 void __cdecl FUN_005aaa20();                    // 0x005aaa20
-void __cdecl FUN_0062cda0();                    // 0x0062cda0
-void __cdecl FUN_0062cd30();                    // 0x0062cd30
+void __cdecl UI_CloseStatReview();                    // 0x0062cda0
+void __cdecl UI_OpenStatReviewMenu();                    // 0x0062cd30
 struct ServiceState {
     char m_pad00[0xA2];
     bool m_bUnknownA2;                          // +0xA2
@@ -147,8 +146,8 @@ bool UI_CloseClassMessage(int iA, int iB, int iC, int iD, int iE) {   // 0x005b1
     if (g_pServiceGame->m_pOwner->m_pState->m_bUnknownA2) {
         if (UI_FindMenu(g_idMenuServiceWindow)) {
             FUN_005a9150(iA, iB, iC, iD, iE);
-            FUN_0062cda0();
-            FUN_0062cd30();
+            UI_CloseStatReview();
+            UI_OpenStatReviewMenu();
         } else {
             FUN_005aaa20();
         }
@@ -220,12 +219,12 @@ extern UI_ID g_idMenuInventory;          // 0x007d3988
 extern UI_ID g_idMenuScroll;                // 0x007d5e38
 extern int g_iUnknown7D5EF4;                       // 0x007d5ef4
 extern bool g_bUnknown7D5EF0;                    // 0x007d5ef0
-void __cdecl FUN_005d25b0(int iA, int iB, int iC, int iD, int iE);   // 0x005d25b0
+bool __cdecl CancelDeferredCall(int iA, int iB, int iC, int iD, int iE);   // 0x005d25b0
 void UI_ClearMagicLists();                      // 0x005ad630
 
 bool UI_CloseScroll() {                     // 0x00613a60
     UI_FindMenu(g_idMenuInventory);
-    FUN_005d25b0(0, 0, 0, 0, 0);
+    CancelDeferredCall(0, 0, 0, 0, 0);
     if (g_iUnknown7D5EF4 || g_bUnknown7D5EF0) {
         LeaveServiceMode((unsigned short)g_idMenuScroll);
     }

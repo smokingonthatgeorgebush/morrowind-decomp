@@ -7,7 +7,7 @@ extern UI_ID g_idMenuJournal;                   // 0x007d3dc0
 extern bool g_bUnknown7D5DD4;                   // 0x007d5dd4
 extern bool g_bUnknown7D3E14;                   // 0x007d3e14
 
-void FUN_00611600();   // 0x00611600
+void UI_CloseSaveMenu();   // 0x00611600
 void FUN_005feb30();   // 0x005feb30
 void FUN_005d8130();   // 0x005d8130
 void FUN_005d76e0();   // 0x005d76e0
@@ -19,7 +19,7 @@ bool UI_CloseInputSaveMenu() {
         delete pMenu;
     }
     g_bUnknown7D5DD4 = false;
-    FUN_00611600();
+    UI_CloseSaveMenu();
     FUN_005feb30();
     return true;
 }

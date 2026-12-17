@@ -129,17 +129,17 @@ bool UI_PrefsToggleSubtitles(Element* pButton) {
     return true;
 }
 
-// NOT MATCHING YET (0x00602170): 125 bytes against 129; the original has one
-// more stack slot (the frame is `sub esp,8`, ours `push ecx`). Tried: the menu
-// lookup as its own statement, a local for the scale, reloading the controller,
-// a separate PropertyValue local for the result (still `push ecx`, 125 bytes).
+// An inline conversion keeps the integer in a stack slot before fild.
+static inline float PercentToFraction(int iPercent) {
+    return iPercent * 0.01f;
+}
+
 bool UI_PrefsAISlider() {
     Element* pMenu = UI_FindMenu(g_idMenuPrefs);
     Element* pSlider = pMenu->FindChild(g_idMenuPrefs_Aislider);
     PropertyKey kKey;
     kKey.m_id = g_idPartScrollBar_current;
-    int iValue = pSlider->GetProperty(kKey, 1, 0, 0).m_iInteger;
-    g_pWorldController->m_fAIDistanceScale = iValue * 0.01f;
+    g_pWorldController->m_fAIDistanceScale = PercentToFraction(pSlider->GetProperty(kKey, 1, 0, 0).m_iInteger);
     g_pWorldController->m_pMobManager->m_pProcessManager->SetAIDistanceScale(g_pWorldController->m_fAIDistanceScale);
     return true;
 }

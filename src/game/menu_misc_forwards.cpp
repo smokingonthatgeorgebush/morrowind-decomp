@@ -5,7 +5,7 @@
 
 extern UI_ID g_idMenuSwimFillBar;               // 0x007d71d0
 
-void FUN_0061db40();                            // 0x0061db40
+void UI_RefreshSkillsMenu();                            // 0x0061db40
 void FUN_005c7fc0(int iA, int iB, int iC, int iD, int iE);   // 0x005c7fc0
 void FUN_005c5bc0(int iA, int iB, int iC, int iD, int iE);   // 0x005c5bc0
 void FUN_005cbae0(InventoryTile* pTile, int iA, Element* pElement);   // 0x005cbae0
@@ -20,7 +20,7 @@ bool UI_QuickMenuAssignSelected() {
 
 bool UI_ShowSkillsFromEvent(int iA, int iB, int iC, int iD, int iE) {
     if (iA) {
-        FUN_0061db40();
+        UI_RefreshSkillsMenu();
         UI_SetSkillsMenuContents(iE, 1);
     }
     return true;

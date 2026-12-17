@@ -8,7 +8,7 @@ extern UI_ID g_idMenuQuick;                     // 0x007d55cc
 extern UI_ID g_idMenuStatReview;                // 0x007d6f1e
 
 void FUN_005aaa20();                            // 0x005aaa20
-void FUN_005e1400(Element* pMenu);              // 0x005e1400
+void UI_ClearBirthSignLists(Element* pMenu);              // 0x005e1400
 
 bool UI_CloseStatReviewThenNext() {
     Element* pMenu = UI_FindMenu(g_idMenuStatReview);
@@ -45,7 +45,7 @@ void UI_CloseMagicMenu() {
         PropertyValue kNone;
         kNone.m_iInteger = (short)0x80B4;
         pMenu->SetProperty((Property)0xFFFF8047, kNone, 0x10);
-        FUN_005e1400(pMenu);
+        UI_ClearBirthSignLists(pMenu);
         delete pMenu;
     }
 }

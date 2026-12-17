@@ -4,27 +4,22 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-// NOT MATCHING YET (0x005ded20): the original also stores the fill amount to a
-// stack slot before passing it (362 bytes against 369).
-// Retried with the inline-getter idiom: an inline setter helper, the int
-// overload through getters, a helper returning the PropertyValue and an extra
-// local all give the same 362 bytes.
-void UI_ShowLoadingMenu(const char* pcText, int iProgress) {
+void UI_ShowLoadingMenu(const char* pcText, float fProgress) {
     g_bLoadingMenuShown = true;
     if (g_pGame->m_pLoadScreenManager->IsBusy()) return;
     Element* pMenu = UI_FindMenu(g_idMenuLoading);
     if (!pMenu) {
         pMenu = UI_CreateMenu(g_idMenuLoading);
         g_pWorldController->m_pMenuController->HideAllMenus();
+        UI_SetupLoadingMenu(pMenu);
     }
-    UI_SetupLoadingMenu(pMenu);
     pMenu->TimingUpdate();
     Element* pLabel = pMenu->FindChild(g_idMenuLoading_label);
     if (pLabel) pLabel->SetText(pcText);
     Element* pFill = pMenu->FindChild(g_idMenuLoading_fill);
     if (pFill) {
         PropertyValue kValue;
-        kValue.m_iInteger = iProgress;
+        kValue.m_fFloat = fProgress;
         pFill->SetProperty((Property)g_idPartFillbar_current, kValue, 2);
     }
     pMenu->PerformLayout(1);

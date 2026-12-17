@@ -10,7 +10,7 @@ extern UI_ID g_idPartTextInput_no_limit;        // 0x007d8284
 
 extern "C" void FUN_0064a8e0(void* pValue);     // 0x0064a8e0: text input event handler
 void UI_ScrollSetCurrent(Element* pElement, int iValue);   // 0x00649da0
-void FUN_00642820(Element* pElement, int iA, int iB, int iC, int iD);   // 0x00642820
+bool UI_RaiseAndSelect(Element* pElement, int iA, int iB, int iC, int iD);   // 0x00642820
 
 bool UI_ConsoleTextInputEvent(Element* pMenu, int iA, int iB, int iC, int iD) {
     if (!pMenu->FindChild(g_idMenuConsole_text_input)) {
@@ -28,6 +28,6 @@ bool UI_ConsoleTextInputEvent(Element* pMenu, int iA, int iB, int iC, int iD) {
     }
     g_pWorldController->m_pMenuController->m_pMenuInputController->FlushBufferedTextEvents();
     g_pWorldController->m_pMenuController->m_pMenuInputController->m_pTextInputFocus = pMenu;
-    FUN_00642820(pMenu, iA, iB, iC, iD);
+    UI_RaiseAndSelect(pMenu, iA, iB, iC, iD);
     return true;
 }
