@@ -120117,6 +120117,46 @@
       ]
     },
     {
+      "source": "src/game/tree_erase.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00457320",
+          "name": "?_Erase@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@IAEXPAU_Node@12@@Z"
+        },
+        {
+          "address": "0x004577c0",
+          "name": "?_Erase@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@IAEXPAU_Node@12@@Z"
+        },
+        {
+          "address": "0x00457bb0",
+          "name": "?_Erase@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$map@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@IAEXPAU_Node@12@@Z"
+        },
+        {
+          "address": "0x0058b100",
+          "name": "?_Erase@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@IAEXPAU_Node@12@@Z"
+        },
+        {
+          "address": "0x0058bca0",
+          "name": "?_Erase@?$_Tree@FU?$pair@$$CBFH@std@@U_Kfn@?$map@FHU?$less@F@std@@V?$allocator@H@2@@2@U?$less@F@2@V?$allocator@H@2@@std@@IAEXPAU_Node@12@@Z"
+        },
+        {
+          "address": "0x0058d810",
+          "name": "?_Erase@?$_Tree@JU?$pair@$$CBJH@std@@U_Kfn@?$map@JHU?$less@J@std@@V?$allocator@H@2@@2@U?$less@J@2@V?$allocator@H@2@@std@@IAEXPAU_Node@12@@Z"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Ob2",
+        "/G6",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ]
+    },
+    {
       "source": "src/game/ui_lookup_maps.cpp",
       "module": "game",
       "functions": [

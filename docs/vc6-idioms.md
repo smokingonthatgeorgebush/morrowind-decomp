@@ -899,3 +899,10 @@ recursion as one arm of a ternary:
 `return (m_pParent && m_iValue == INHERIT) ? m_pParent->Get() : m_iValue;`.
 Written with `if (...) return m_pParent->Get();` VC6 turns it into a loop that
 differs by a few bytes.
+
+## Tree `_Erase` without an unwind frame
+
+With `_MT` undefined, `std::_Tree::_Erase` still gets an exception frame under
+`/GX`: `_Lockit`'s empty destructor is live across the recursive call. The
+game's copies have none, so their file is built without `/GX`
+(`flags` in its `build/units.json` entry).
