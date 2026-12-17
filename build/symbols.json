@@ -2920,6 +2920,24 @@
     "?g_bUnknown7BA3EC@@3_NA": "0x007ba3ec",
     "?GetFatigueTerm@FatigueHolder@@QAEMXZ": "0x00527610",
     "?g_apcSkillIconNames@@3PAPBDA": "0x007bb158",
-    "?g_cSkillIconPath@@3PADA": "0x007d6dbc"
+    "?g_cSkillIconPath@@3PADA": "0x007d6dbc",
+    "?g_iUnknown7D7534@@3HA": "0x007d7534",
+    "?Unmark@ShadowState@@QAEXXZ": "0x004350a0",
+    "?FadeIn@Fader@@QAEXMP6AXXZ@Z": "0x004092b0",
+    "?g_iUnknown7BC068@@3HA": "0x007bc068",
+    "?g_idMenuMagic_spell_names@@3FA": "0x007d43f4",
+    "?g_idMenuMagic_spell_costs@@3FA": "0x007d43d0",
+    "?g_idMenuMagic_spell_percents@@3FA": "0x007d4354",
+    "?g_idMenuMagic_Spell@@3FA": "0x007d431c",
+    "?g_idMenuMagic_item_names@@3FA": "0x007d43dc",
+    "?g_idMenuMagic_item_costs@@3FA": "0x007d4300",
+    "?g_idMenuMagic_item_percents@@3FA": "0x007d4394",
+    "?g_idMenuMagic_Item@@3FA": "0x007d4360",
+    "?g_iUnknown7D3620@@3HA": "0x007d3620",
+    "?g_iUnknown7D35CC@@3HA": "0x007d35cc",
+    "?g_iUnknown7D3664@@3HA": "0x007d3664",
+    "?g_iUnknown7D35F4@@3HA": "0x007d35f4",
+    "?g_pUnknown7D363C@@3PAVEnchantment@@A": "0x007d363c",
+    "?g_aiMiscSkills@@3PAHA": "0x007d6a08"
   }
 }
