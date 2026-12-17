@@ -27,7 +27,7 @@ void UI_TraceDialogMenuClose(Element* pMenu) {
 extern UI_ID g_idMenuCreateClass;           // 0x007d3288
 
 void FUN_0061db40();
-void FUN_0061dc00(int iArg, int iUnknown);
+void UI_SetSkillsMenuContents(int iSkills, int iType);   // 0x0061dc00
 
 bool UI_CloseCreateClassMenu(Element* pSource) {
     if (pSource) {
@@ -42,16 +42,16 @@ bool UI_CloseCreateClassMenu(Element* pSource) {
 bool UI_ClassPickerEvent(Element* pSource, int iB, int iC, int iD, int iE) {
     if (pSource) {
         FUN_0061db40();
-        FUN_0061dc00(iE, 0);
+        UI_SetSkillsMenuContents(iE, 0);
     }
     return true;
 }
 
-void FUN_0062cda0();
+void UI_CloseStatReview();   // 0x0062cda0
 void FUN_005a9150(int iA, int iB, int iC, int iD, int iE);
 
 bool UI_WrappedPickerEvent(int iA, int iB, int iC, int iD, int iE) {
-    FUN_0062cda0();
+    UI_CloseStatReview();
     FUN_005a9150(iA, iB, iC, iD, iE);
     UI_ShowStatReviewMenu();
     return true;

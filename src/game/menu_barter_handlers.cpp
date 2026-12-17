@@ -6,8 +6,8 @@ extern UI_ID g_idMenuBarter;                    // 0x007d2704
 extern UI_ID g_idMenuBarter_stolenobject;       // 0x007d274e
 extern UI_ID g_idMenuBarter_npcstolenfrom;      // 0x007d26ae
 
-void FUN_0061f7c0();
-void FUN_0061f820(int iArg);
+void UI_OpenSpecializationMenu();   // 0x0061f7c0
+void UI_SetSpecializationSpecial(void* pSpecial);   // 0x0061f820
 void UpdateTextSelectColorForState(Element* pElement, Property eProperty, int iA, int iB, Element* pSource);
 
 void* UI_GetBarterStolenObject() {
@@ -50,8 +50,8 @@ void UI_ClearBarterNpcStolenFrom() {
 
 bool UI_ClickForwardEvent(Element* pElement, int iB, int iC, int iD, int iE) {
     if (pElement) {
-        FUN_0061f7c0();
-        FUN_0061f820(iE);
+        UI_OpenSpecializationMenu();
+        UI_SetSpecializationSpecial((void*)iE);
         UpdateTextSelectColorForState(pElement, (Property)0xFFFF8032, 0, 0, pElement);
     }
     return true;
