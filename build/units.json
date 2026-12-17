@@ -120511,6 +120511,52 @@
       ]
     },
     {
+      "source": "src/game/startup_and_state_helpers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00476c70",
+          "name": "?InitialiseLogs@@YAXXZ"
+        },
+        {
+          "address": "0x00653ca0",
+          "name": "?SetFilters@FilterSetter@@QAEXXZ"
+        },
+        {
+          "address": "0x004063c0",
+          "name": "?ReleaseAll@InputDevices@@QAEXXZ"
+        },
+        {
+          "address": "0x00475830",
+          "name": "?Write@CountedWriter@@QAEHPBXH@Z"
+        },
+        {
+          "address": "0x004534a0",
+          "name": "?Count@CountedPair@@QAEHXZ"
+        },
+        {
+          "address": "0x0042dc80",
+          "name": "?Set@SampleSlots@@QAEXPAVSampleObject@@@Z"
+        },
+        {
+          "address": "0x00657d10",
+          "name": "?Resize@SampleBuffer@@QAEXG@Z"
+        },
+        {
+          "address": "0x00608b30",
+          "name": "?ClearPendingEffects@@YAXXZ"
+        },
+        {
+          "address": "0x0040e8a0",
+          "name": "?ResetValues@SliderBank@@QAEXXZ"
+        },
+        {
+          "address": "0x00472b40",
+          "name": "??1BodyPartManager@@QAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_lookup_maps.cpp",
       "module": "game",
       "functions": [

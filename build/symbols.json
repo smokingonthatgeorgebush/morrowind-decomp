@@ -2121,7 +2121,6 @@
     "?Filter@DialogueInfo@@QAE_NPAVObject@@PAVReference@@_NPAVDialogue@@@Z": "0x004b0190",
     "?g_pcHyperlinkText@@3PADA": "0x007ca5ac",
     "?LoadId@DialogueInfo@@QAE_NXZ": "0x004b1a10",
-    "??1BodyPartManager@@QAE@XZ": "0x00472b40",
     "?FUN_0049a4c0@Inventory@@QAEXPAVReference@@@Z": "0x0049a4c0",
     "?GetCount@ReferenceList@@QAEHXZ": "0x004ee8b0",
     "?ProcessMovedReference@Cell@@QAEXPAUCellMovedReference@@@Z": "0x004dc260",
@@ -2754,6 +2753,20 @@
     "?Get@NameBuffers@@QAEPADXZ": "0x004d51b0",
     "?g_acNumberedName@@3QBDB": "0x007a8e98",
     "?SetName@NamedNode@@QAEXPBD@Z": "0x006ea1a0",
-    "?Assign@NameString@@QAEXPBD@Z": "0x006e7cd0"
+    "?Assign@NameString@@QAEXPBD@Z": "0x006e7cd0",
+    "?SetWarningHandler@@YAXP6AXPBD0@Z@Z": "0x00694450",
+    "?g_bSkipProgramFlows@@3_NA": "0x007c8f73",
+    "?g_acProgramFlowText@@3PADA": "0x007c8b7c",
+    "?g_acProgrammerText@@3PADA": "0x007c8e58",
+    "?g_acWarningText@@3PADA": "0x007c8d14",
+    "?WriteRaw@CountedWriter@@QAEHPBXH@Z": "0x006942c0",
+    "?g_acSampleBufferName@@3QBDB": "0x007be798",
+    "?ReportAllocationFailure@@YAXPBD@Z": "0x00657d80",
+    "?g_pMain@@3PAUMainState@@A": "0x007c67dc",
+    "?GetPlayer@MainState@@QAEPAUPlayerState@@XZ": "0x0040ff20",
+    "?IsBusy@PlayerState@@QAE_NXZ": "0x005567d0",
+    "?IsResting@PlayerState@@QAE_NXZ": "0x00527580",
+    "?g_apPendingEffects@@3PAPAXA": "0x007d5598",
+    "?DeletePendingEffect@@YAXPAX@Z": "0x006085c0"
   }
 }
