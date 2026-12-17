@@ -2711,6 +2711,16 @@
     "?ShutdownWindowsFirst@@YAXXZ": "0x0060b5a0",
     "?ShutdownWindowsSecond@@YAXXZ": "0x0060b670",
     "?AfterClear@DataListOwner@@QAEXXZ": "0x004f31a0",
-    "??1OwnedRecord@@QAE@XZ": "0x0051b880"
+    "??1OwnedRecord@@QAE@XZ": "0x0051b880",
+    "?g_kScratchBuffers@@3UScratchBuffers@@A": "0x007cb478",
+    "?Get@ScratchBuffers@@QAEPADXZ": "0x004d51b0",
+    "?g_pGame@@3PAUGame@@A": "0x007c67dc",
+    "?Play@MusicPlayer@@QAEXPBDHM@Z": "0x00403ac0",
+    "?ForwardWithState@@YAXHHHHH@Z": "0x004d2c20",
+    "?Detach@NodeSource@@QAEPAXXZ": "0x006e9910",
+    "?ReleaseDetached@@YAXPAX@Z": "0x0048e960",
+    "?Receive@SharedReceiver@@QAEXV?$NiPointer@VNiRefObject@@@@@Z": "0x00413910",
+    "?Init@LoadedFile@@QAEXPBD@Z": "0x00427800",
+    "?Load@LoadedFile@@QAE_NXZ": "0x004278c0"
   }
 }
