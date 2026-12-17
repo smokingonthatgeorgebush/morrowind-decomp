@@ -10,7 +10,7 @@ bool UI_CloseRepairServiceMenu() {
     if (pMenu) delete pMenu;
     Element* pDialog = UI_FindMenu(g_idMenuDialog);
     UI_ReenableMenuDialog();
-    if (pDialog) FUN_00727b50(pDialog, 0, 0, 0, pDialog);
+    if (pDialog) ReturnTrueHandler(pDialog, 0, 0, 0, pDialog);
     g_pWorldController->m_pInventoryData->ClearIcons(2);
     MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer();
     g_pWorldController->m_pInventoryData->AddInventoryItems(&pPlayer->m_pNPCInstance->m_kInventory, 2);

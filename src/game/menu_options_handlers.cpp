@@ -72,13 +72,13 @@ void UI_ClosePersuasionMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuPersuasion);
     if (pMenu) delete pMenu;
     Element* pDialog = UI_FindMenu(g_idMenuDialog);
-    if (pDialog) FUN_00727b50(pDialog, 0, 0, 0, pDialog);
+    if (pDialog) ReturnTrueHandler(pDialog, 0, 0, 0, pDialog);
 }
 
 bool UI_ClosePersuasionMenuEvent() {
     Element* pMenu = UI_FindMenu(g_idMenuPersuasion);
     if (pMenu) delete pMenu;
     Element* pDialog = UI_FindMenu(g_idMenuDialog);
-    if (pDialog) FUN_00727b50(pDialog, 0, 0, 0, pDialog);
+    if (pDialog) ReturnTrueHandler(pDialog, 0, 0, 0, pDialog);
     return true;
 }

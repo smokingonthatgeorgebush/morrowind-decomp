@@ -12,7 +12,7 @@ void UI_OpenClassChoiceMenu() {
         UI_BuildClassChoiceMenu(pMenu);
     }
     pMenu->TimingUpdate();
-    pMenu->SetProperty((Property)0xFFFF80AE, (int)&FUN_00727b50, 0x20);
+    pMenu->SetProperty((Property)0xFFFF80AE, (int)&ReturnTrueHandler, 0x20);
     pMenu->PerformLayout(1);
     pMenu = UI_FindMenu(g_idMenuClassChoice);
     if (pMenu) {

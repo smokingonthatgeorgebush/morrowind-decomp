@@ -40,7 +40,7 @@ void UI_OpenSpecializationMenu() {
         FUN_0061f490(pMenu);
     }
     pMenu->TimingUpdate();
-    pMenu->SetProperty((Property)0xFFFF80AE, (int)&FUN_00727b50, 0x20);
+    pMenu->SetProperty((Property)0xFFFF80AE, (int)&ReturnTrueHandler, 0x20);
     pMenu->PerformLayout(1);
 }
 

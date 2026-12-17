@@ -174,7 +174,7 @@ void Element::HideWithEvent(bool bFireEvent) {
     if (!bWaiting) pMenu->PerformLayout(1);
 }
 
-void Element::FUN_00580b90(void* pUnknown) {
+void Element::SetUnknown15C(void* pUnknown) {
     m_pUnknown15C = pUnknown;
     m_bFlagContentChanged = true;
 }

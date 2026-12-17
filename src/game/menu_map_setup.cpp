@@ -23,7 +23,7 @@ void UI_SetupMapMenu(Element* pMenu) {
     pMenu->SetProperty((Property)0xFFFF8044, (int)&FUN_005eb710, 0x20);
     pMenu->SetProperty((Property)0xFFFF8045, (int)&FUN_005eb650, 0x20);
     pMenu->SetProperty((Property)0xFFFF8038, (int)&FUN_005f5c90, 0x20);
-    pMenu->SetProperty((Property)0xFFFF80AE, (int)&FUN_00727b50, 0x20);
+    pMenu->SetProperty((Property)0xFFFF80AE, (int)&ReturnTrueHandler, 0x20);
     pMenu->SetProperty((Property)0xFFFF8040, (int)&FUN_005eddb0, 0x20);
     pMenu->SetProperty(g_idPartDragMenu_on_resizing, (int)&FUN_005ebc50, 0x20);
 }

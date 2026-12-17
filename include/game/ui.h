@@ -74,7 +74,7 @@ public:
     // The element's text; with text_inherit set, the first text found going
     // up to its menu (or the main root's).
     const char* GetText();                          // 0x00580bb0
-    void FUN_00580b90(void* pUnknown);              // 0x00580B90: stores it at +0x15C
+    void SetUnknown15C(void* pUnknown);              // 0x00580B90: stores it at +0x15C
     void SetText(const char* pcText);               // 0x0058ad30
     void SetVisibleUnlessTrue(bool bVisible);       // 0x0057f270
     void RestoreVisibility();                       // 0x0057f290: back to the last update's
@@ -780,7 +780,7 @@ Element* UI_ShowMessageBox(const char* pcMessage, const char* pcImage, bool bSho
 void UpdateEnemyHealthBar(Statistic* pHealth);     // 0x005f73d0: working name; updates the HUD's enemy health bar
 void UI_ConsoleLogResult(const char* pcText, bool bUnknown);   // 0x005b2c20
 void UI_ScrollPane_UpdateScrollBars(Element* pScrollPane);   // 0x00649e40
-bool FUN_00727b50(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // a folded "return true" event handler
+bool ReturnTrueHandler(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // a folded "return true" event handler
 
 // The inventory menu's tiles take the new item. Working name.
 void UI_AddInventoryTile(class BaseObject* pObject, class ItemData* pItemData, int iCount);   // 0x005d1f00

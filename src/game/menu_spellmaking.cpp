@@ -12,7 +12,7 @@ bool UI_CloseSpellmakingMenu(int bClose) {
             UI_SaveMenuPosition(pMenu, 0);
             delete pMenu;
             Element* pDialog = UI_FindMenu(g_idMenuDialog);
-            if (pDialog) FUN_00727b50(pDialog, 0, 0, 0, pDialog);
+            if (pDialog) ReturnTrueHandler(pDialog, 0, 0, 0, pDialog);
         }
     }
     return true;
