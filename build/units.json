@@ -120437,6 +120437,42 @@
       ]
     },
     {
+      "source": "src/game/enchant_and_text.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0058ad30",
+          "name": "?SetText@Element@@QAEXPBD@Z"
+        },
+        {
+          "address": "0x0058ae20",
+          "name": "?SetIcon@Element@@QAEXPBD@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/owned_parts.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00654420",
+          "name": "??0OwnedWindow@@QAE@HPAX@Z"
+        },
+        {
+          "address": "0x00473100",
+          "name": "?RemoveHairAndNotify@BodyPartManager@@QAEXXZ"
+        },
+        {
+          "address": "0x005d2560",
+          "name": "?QueueDeferredCall@@YA_NXZ"
+        },
+        {
+          "address": "0x005d25b0",
+          "name": "?CancelDeferredCall@@YA_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_lookup_maps.cpp",
       "module": "game",
       "functions": [

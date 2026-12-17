@@ -76,6 +76,7 @@ public:
     const char* GetText();                          // 0x00580bb0
     void SetUnknown15C(void* pUnknown);              // 0x00580B90: stores it at +0x15C
     void SetText(const char* pcText);               // 0x0058ad30
+    void SetIcon(const char* pcPath);               // 0x0058ae20
     void SetVisibleUnlessTrue(bool bVisible);       // 0x0057f270
     void RestoreVisibility();                       // 0x0057f290: back to the last update's
     void SetVisible(bool bVisible);                 // 0x0057f2a0
