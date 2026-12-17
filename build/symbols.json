@@ -2675,6 +2675,8 @@
     "?BuildSkillTooltip@@YAXH@Z": "0x006297f0",
     "?UpdateTextSelectColorForState@@YAXPAVElement@@FHH0@Z": "0x0064cb60",
     "?SetConsoleReference@@YAXPAX@Z": "0x005b2f00",
-    "?InitPlayerAndStartScripts@Game@@QAEXXZ": "0x00419a90"
+    "?InitPlayerAndStartScripts@Game@@QAEXXZ": "0x00419a90",
+    "?g_iCountedA@@3HA": "0x007de46c",
+    "?g_iCountedB@@3HA": "0x007dece0"
   }
 }
