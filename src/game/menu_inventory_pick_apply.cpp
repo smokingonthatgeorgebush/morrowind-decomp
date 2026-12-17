@@ -4,7 +4,7 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-void FUN_005cbae0(InventoryTile* pTile, int iA, Element* pElement);   // 0x005cbae0
+void UI_SelectInventoryTile(InventoryTile* pTile, int iA, Element* pElement);   // 0x005cbae0
 void FUN_005c5490(int iA, int iB, int iC, int iD, int iE);            // 0x005c5490
 void FUN_005c6050(int iA, int iB, int iC, int iD, int iE);            // 0x005c6050
 
@@ -13,7 +13,7 @@ bool UI_InventoryPickApply(int iA, int iB, int iC, int iD, int iE) {
     ItemData* pExtra = (ItemData*)UI_GetInventorySelectExtra();
     InventoryTile* pTile = g_pWorldController->m_pInventoryData->FindTileForItem(pObject, pExtra, 2);
     if (pTile) {
-        FUN_005cbae0(pTile, 1, pTile->m_pElement);
+        UI_SelectInventoryTile(pTile, 1, pTile->m_pElement);
         FUN_005c5490(iA, iB, iC, iD, iE);
         FUN_005c6050(iA, iB, iC, iD, iE);
     }

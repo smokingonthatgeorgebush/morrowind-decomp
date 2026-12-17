@@ -10,7 +10,7 @@ extern UI_ID g_idPartScrollPane_hor_scrollbar;  // 0x007d815c
 extern UI_ID g_idPartScrollBar_left_arrow;      // 0x007d80a0
 extern UI_ID g_idPartScrollBar_right_arrow;     // 0x007d8066
 
-void FUN_00647a60(Element* pBar, int iEvent, int iA, int iB, Element* pArrow);   // 0x00647a60
+void UI_UpdateScrollBar(Element* pBar, int iEvent, int iA, int iB, Element* pArrow);   // 0x00647a60
 
 bool UI_ScrollStepEvent(Element* pElement, int iEvent, int iA, int iB) {
     Element* pRoot = pElement->GetTopLevelParent();
@@ -25,9 +25,9 @@ bool UI_ScrollStepEvent(Element* pElement, int iEvent, int iA, int iB) {
     Element* pLeft = pPart->FindChild(g_idPartScrollBar_left_arrow);
     Element* pRight = pPart->FindChild(g_idPartScrollBar_right_arrow);
     if (iA < 0) {
-        FUN_00647a60(pBar, 0xFFFF8037, iA, iB, pRight);
+        UI_UpdateScrollBar(pBar, 0xFFFF8037, iA, iB, pRight);
         return true;
     }
-    if (iA > 0) FUN_00647a60(pBar, 0xFFFF8036, iA, iB, pLeft);
+    if (iA > 0) UI_UpdateScrollBar(pBar, 0xFFFF8036, iA, iB, pLeft);
     return true;
 }

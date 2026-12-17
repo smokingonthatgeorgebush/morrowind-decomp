@@ -10,8 +10,8 @@ void UI_RefreshRaceSexMenu();
 void FUN_005afa00();
 void UI_OpenCreateClassMenu();
 void BuildSkillTooltip(int iValue);
-void FUN_00629cc0(int iValue);
-void FUN_0061f9c0(int iValue);
+void UI_ShowSkillHelp(int iValue);
+void UI_ShowSpecializationHelp(int iValue);
 
 bool UI_ClassChoiceCloseA(Element* pSource) {
     if (pSource) {
@@ -59,14 +59,14 @@ bool UI_ChooseClassSpecialA(Element* pOwner, int iEvent, int iData0, int iData1,
 bool UI_ChooseClassFavorite(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource) {
     PropertyKey kKey = *(PropertyKey*)&g_idMenuChooseClass_Favorite;
     int iValue = pSource->GetProperty(kKey, 1, 0, 0).m_iInteger;
-    FUN_00629cc0(iValue);
+    UI_ShowSkillHelp(iValue);
     return true;
 }
 
 bool UI_ChooseClassSpecialB(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource) {
     PropertyKey kKey = *(PropertyKey*)&g_idMenuChooseClass_Special;
     int iValue = pSource->GetProperty(kKey, 1, 0, 0).m_iInteger;
-    FUN_0061f9c0(iValue);
+    UI_ShowSpecializationHelp(iValue);
     return true;
 }
 
@@ -88,7 +88,7 @@ bool UI_CreateClassSkillEvent(Element* pOwner, int iEvent, int iData0, int iData
 bool UI_CreateClassAttributeEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource) {
     PropertyKey kKey = *(PropertyKey*)&g_idMenuCreateClass_attriubte;
     int iValue = pSource->GetProperty(kKey, 1, 0, 0).m_iInteger;
-    FUN_00629cc0(iValue);
+    UI_ShowSkillHelp(iValue);
     UI_ExpireHelpMenu();
     return true;
 }
@@ -96,6 +96,6 @@ bool UI_CreateClassAttributeEvent(Element* pOwner, int iEvent, int iData0, int i
 bool UI_CreateClassSpecialEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource) {
     PropertyKey kKey = *(PropertyKey*)&g_idMenuCreateClass_Special;
     int iValue = pSource->GetProperty(kKey, 1, 0, 0).m_iInteger;
-    FUN_0061f9c0(iValue);
+    UI_ShowSpecializationHelp(iValue);
     return true;
 }

@@ -70,15 +70,15 @@ void UI_UncoverMapDoor(Element* pElement) {     // 0x005eddd0
 }
 
 extern UI_ID g_idMenuOptions;                   // 0x007d4f10
-int __cdecl FUN_005f2160();                     // 0x005f2160
+int __cdecl UI_GetMessageBoxButton();                     // 0x005f2160
 void __cdecl FUN_005fe7b0(int iA, int iB, int iC, int iD, int iE);   // 0x005fe7b0
 void __cdecl FUN_005fe0d0(int iA, int iB, int iC, int iD, int iE);   // 0x005fe0d0
-void __cdecl FUN_005fcb30(Element* pMenu);      // 0x005fcb30
+void __cdecl UI_DetachOptionsBackground(Element* pMenu);      // 0x005fcb30
 void __cdecl FUN_005f8490();                    // 0x005f8490
 
 bool UI_DispatchOptionsKey(int iA, int iB, int iC, int iD, int iE) {   // 0x005fe6a0
     Element* pMenu;
-    int iState = FUN_005f2160();
+    int iState = UI_GetMessageBoxButton();
     if (iState == 0) {
         g_pWorldController->m_pMenuController->m_pMenuInputController->m_abUnknownA0[3] = true;
         g_pWorldController->m_pMenuController->m_pMenuInputController->m_abUnknownA0[4] = true;
@@ -89,7 +89,7 @@ bool UI_DispatchOptionsKey(int iA, int iB, int iC, int iD, int iE) {   // 0x005f
         pMenu = UI_FindMenu(g_idMenuOptions);
         if (pMenu) {
             pMenu->RemoveProperty((short)0xFFFF8047);
-            FUN_005fcb30(pMenu);
+            UI_DetachOptionsBackground(pMenu);
             delete pMenu;
         }
         FUN_005f8490();

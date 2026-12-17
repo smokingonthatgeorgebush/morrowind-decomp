@@ -50,7 +50,7 @@ void UI_FadeHealthBar() {                       // 0x005f74c0
 }
 
 extern UI_ID g_idMenuCtrls;                     // 0x007d33e8
-int __cdecl FUN_005f2160();                     // 0x005f2160
+int __cdecl UI_GetMessageBoxButton();                     // 0x005f2160
 Element* __cdecl CreateSkillsMenu(short sID);   // 0x00595400: creates a menu; working name
 void __cdecl UI_BuildControlsMenu(Element* pMenu);   // 0x005bb9f0
 void __cdecl UI_SetOptionsPage(int iPage);      // 0x005ff260
@@ -61,7 +61,7 @@ struct JoystickInput {
 };
 
 bool UI_ShowControlsMenu() {                    // 0x005bc620
-    if (FUN_005f2160() == 0) {
+    if (UI_GetMessageBoxButton() == 0) {
         InputController* pInput = g_pWorldController->m_pInputController;
         if (pInput->m_iUnknown18F0) {
             ((JoystickInput*)pInput)->SelectDevice(2);
