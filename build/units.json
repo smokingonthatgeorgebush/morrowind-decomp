@@ -120215,6 +120215,72 @@
       ]
     },
     {
+      "source": "src/game/small_members.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00421450",
+          "name": "?SaveAndEnableAll@ToggleGroup@@QAEXXZ"
+        },
+        {
+          "address": "0x004214b0",
+          "name": "?RestoreAll@ToggleGroup@@QAEXXZ"
+        },
+        {
+          "address": "0x00429830",
+          "name": "?Set@FourSetter@@QAEXHHHHHH@Z"
+        },
+        {
+          "address": "0x004408e0",
+          "name": "?ReleaseBoth@ReleasablePair@@QAEXXZ"
+        },
+        {
+          "address": "0x00425e60",
+          "name": "?DeleteAll@ThreeOwned@@QAEXXZ"
+        },
+        {
+          "address": "0x00411dd0",
+          "name": "?Pass@ReceiverOwner@@QAEXPAVNiRefObject@@@Z"
+        },
+        {
+          "address": "0x00434fe0",
+          "name": "?VisitAll@ListVisitor@@QAEXH@Z"
+        },
+        {
+          "address": "0x004113d0",
+          "name": "?Contains@ChainOwner@@QAE_NPAUChainNode@@@Z"
+        },
+        {
+          "address": "0x004244a0",
+          "name": "?RunThreadWorker@@YGKPAVThreadWorker@@@Z"
+        },
+        {
+          "address": "0x00475800",
+          "name": "?Write@CountingStream@@QAEHPBXH@Z"
+        },
+        {
+          "address": "0x00476c40",
+          "name": "?ShowTitledWarning@@YAXPBD0@Z"
+        },
+        {
+          "address": "0x00459e00",
+          "name": "?SetAtGrow@GrowingArray@@QAEHHH@Z"
+        },
+        {
+          "address": "0x0040f9f0",
+          "name": "?DeleteAll@OwningList@@QAEXXZ"
+        },
+        {
+          "address": "0x0047a7e0",
+          "name": "?DeleteOwnedObject@@YAXXZ"
+        },
+        {
+          "address": "0x00410c30",
+          "name": "?AttachTo@AttachSource@@QAEXPAUTarget@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_lookup_maps.cpp",
       "module": "game",
       "functions": [
