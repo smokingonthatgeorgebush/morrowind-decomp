@@ -2687,6 +2687,9 @@
     "?ReleaseParts@WaterCoupler@@QAEXXZ": "0x0065f820",
     "?FreeCoupler@@YAXPAX@Z": "0x006945f0",
     "?ReturnTrueHandler@@YA_NPAVElement@@HHH0@Z": "0x00727b50",
-    "?_Nil@?$_Tree@JU?$pair@$$CBJH@std@@U_Kfn@?$map@JHU?$less@J@std@@V?$allocator@H@2@@2@U?$less@J@2@V?$allocator@H@2@@std@@1PAU_Node@12@A": "0x007d1dd8"
+    "?_Nil@?$_Tree@JU?$pair@$$CBJH@std@@U_Kfn@?$map@JHU?$less@J@std@@V?$allocator@H@2@@2@U?$less@J@2@V?$allocator@H@2@@std@@1PAU_Node@12@A": "0x007d1dd8",
+    "??1Record36@@QAE@XZ": "0x0041f280",
+    "?_Construct@std@@YAXPAURecord16@@ABU2@@Z": "0x00423bb0",
+    "?_Construct@std@@YAXPAURecord36@@ABU2@@Z": "0x00423d20"
   }
 }

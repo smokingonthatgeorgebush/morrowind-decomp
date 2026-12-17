@@ -120177,6 +120177,44 @@
       ]
     },
     {
+      "source": "src/game/record_vectors.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00421df0",
+          "name": "??1?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@QAE@XZ"
+        },
+        {
+          "address": "0x004227d0",
+          "name": "?_Destroy@?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@IAEXPAURecord36@@0@Z"
+        },
+        {
+          "address": "0x00422ad0",
+          "name": "?_Ucopy@?$vector@URecord16@@V?$allocator@URecord16@@@std@@@std@@IAEPAURecord16@@PBU3@0PAU3@@Z"
+        },
+        {
+          "address": "0x00422b30",
+          "name": "?_Ufill@?$vector@URecord16@@V?$allocator@URecord16@@@std@@@std@@IAEXPAURecord16@@IABU3@@Z"
+        },
+        {
+          "address": "0x00422b80",
+          "name": "?size@?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@QBEIXZ"
+        },
+        {
+          "address": "0x00422bb0",
+          "name": "?_Ucopy@?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@IAEPAURecord36@@PBU3@0PAU3@@Z"
+        },
+        {
+          "address": "0x00422bf0",
+          "name": "?_Ufill@?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@IAEXPAURecord36@@IABU3@@Z"
+        },
+        {
+          "address": "0x00424080",
+          "name": "?capacity@?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@QBEIXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_lookup_maps.cpp",
       "module": "game",
       "functions": [
