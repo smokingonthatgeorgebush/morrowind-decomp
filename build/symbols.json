@@ -2677,6 +2677,15 @@
     "?SetConsoleReference@@YAXPAX@Z": "0x005b2f00",
     "?InitPlayerAndStartScripts@Game@@QAEXXZ": "0x00419a90",
     "?g_iCountedA@@3HA": "0x007de46c",
-    "?g_iCountedB@@3HA": "0x007dece0"
+    "?g_iCountedB@@3HA": "0x007dece0",
+    "??0ScaledBase@@QAE@XZ": "0x004242e0",
+    "??0ForwardedBase@@QAE@H@Z": "0x00401000",
+    "??0SettingsBase@@QAE@XZ": "0x006e9ed0",
+    "??0StreamedBase@@QAE@XZ": "0x006c5790",
+    "??1StreamedBase@@UAE@XZ": "0x006c5820",
+    "??0RefBase@@QAE@XZ": "0x006fc540",
+    "?LogMessage@@YAXPBDZZ": "0x00657d80",
+    "?ReleaseParts@WaterCoupler@@QAEXXZ": "0x0065f820",
+    "?FreeCoupler@@YAXPAX@Z": "0x006945f0"
   }
 }
