@@ -427,7 +427,7 @@ NiPoint3& UI_GetPaletteColour(NiPoint3& kOut, UI_ID idProperty);   // 0x0057f610
 
 class MenuController {
 public:
-    void FUN_005984c0();                            // 0x005984c0
+    void PlayMenuClick();                           // 0x005984c0
     void LeaveLoadingMenuMode();                    // closes the loading screen's menu mode
     // 1 when the menu is enabled, or the character generation state is below 0. Working names.
     int IsInventoryMenuUsable();                  // 0x00596810
@@ -752,7 +752,7 @@ void UI_RefreshMagicMenu();                     // 0x005e1330
 void UI_CreateMapMenu();                        // 0x005e97a0
 void UI_RefreshMapMenu();                       // 0x005e95a0
 void UI_UpdateMapMenu();                        // 0x005e9890
-void UI_UpdateMapMarkers(int i1, int i2);       // 0x005ebca0
+bool UI_UpdateMapMarkers(Element* pMenu, int iUnknown);   // 0x005ebca0
 extern UI_ID g_idMenuDialog;                    // 0x007d3442
 // The dialogue menu.
 extern UI_ID g_idPartHyperText_actor;           // 0x007d7c78

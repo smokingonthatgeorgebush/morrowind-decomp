@@ -53,13 +53,12 @@ void UI_RefreshMapMenuIfOpen() {
     UI_SaveMenuPosition(pMenu, 0);
 }
 
-bool FUN_005ebca0(Element* pMenu, int iUnknown);
 
 bool UI_MapMenuToggleEvent(Element* pMenu) {
     PropertyValue kOff;
     kOff.m_iInteger = (short)0x80BD;
     pMenu->SetProperty((Property)0xFFFF8046, kOff, 0x10);
-    if (FUN_005ebca0(pMenu, 0)) pMenu->PerformLayout(1);
+    if (UI_UpdateMapMarkers(pMenu, 0)) pMenu->PerformLayout(1);
     PropertyValue kOn;
     kOn.m_iInteger = (short)0x80BE;
     pMenu->SetProperty((Property)0xFFFF8046, kOn, 0x10);
@@ -72,7 +71,7 @@ bool UI_MapMenuUpdateEvent(Element* pMenu) {
         pMenu->PerformLayout(1);
         pMenu->TimingUpdate();
     }
-    bool bChanged = FUN_005ebca0(pMenu, 1);
+    bool bChanged = UI_UpdateMapMarkers(pMenu, 1);
     if (!bUpdatePending && bChanged) pMenu->PerformLayout(1);
     return true;
 }

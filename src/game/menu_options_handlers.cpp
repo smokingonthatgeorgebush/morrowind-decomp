@@ -30,7 +30,7 @@ void UI_HideOptionsMenu() {
 }
 
 bool UI_OptionsReturn() {
-    g_pWorldController->m_pMenuController->FUN_005984c0();
+    g_pWorldController->m_pMenuController->PlayMenuClick();
     Element* pMenu = UI_FindMenu(g_idMenuOptions);
     if (pMenu) pMenu->HideWithEvent(true);
     UI_OpenLoadMenu();
@@ -39,7 +39,7 @@ bool UI_OptionsReturn() {
 
 // Hides the options menu and opens the page that was shown last.
 bool UI_OptionsToLastPage() {
-    g_pWorldController->m_pMenuController->FUN_005984c0();
+    g_pWorldController->m_pMenuController->PlayMenuClick();
     Element* pMenu = UI_FindMenu(g_idMenuOptions);
     if (pMenu) pMenu->HideWithEvent(true);
     if (g_i7D5000 == 0) {
@@ -59,7 +59,7 @@ bool UI_OptionsToLastPage() {
 }
 
 bool UI_OptionsAskQuit() {
-    g_pWorldController->m_pMenuController->FUN_005984c0();
+    g_pWorldController->m_pMenuController->PlayMenuClick();
     UI_ShowQuestionBox((const char*)g_pWorldController->GetGameSettingValue(0x264),
                  (const char*)g_pWorldController->GetGameSettingValue(0x44),
                  (const char*)g_pWorldController->GetGameSettingValue(0x45), 0);

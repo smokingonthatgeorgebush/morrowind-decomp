@@ -2234,7 +2234,6 @@
     "?UI_CreateMapMenu@@YAXXZ": "0x005e97a0",
     "?UI_RefreshMapMenu@@YAXXZ": "0x005e95a0",
     "?UI_UpdateMapMenu@@YAXXZ": "0x005e9890",
-    "?UI_UpdateMapMarkers@@YAXHH@Z": "0x005ebca0",
     "?g_idMenuMap@@3FA": "0x007d45f2",
     "?TerrainGround@MobileCollisionHandler@@QAE_NPAVMobileObject@@PAUCollision@@@Z": "0x0054ec30",
     "?TerrainSwimming@MobileCollisionHandler@@QAE_NPAVMobileObject@@PAUCollision@@@Z": "0x0054f560",
@@ -2781,6 +2780,8 @@
     "?GetPlayer@RestGame@@QAEPAXXZ": "0x0040ff20",
     "?g_pRestSettings@@3PAURestSettings@@A": "0x007c67dc",
     "?GetSettingText@RestSettings@@QAEPBDH@Z": "0x0040f930",
-    "?ShowMessage@@YAPAXPBD0_N@Z": "0x005f90c0"
+    "?ShowMessage@@YAPAXPBD0_N@Z": "0x005f90c0",
+    "?PlayMenuClick@MenuController@@QAEXXZ": "0x005984c0",
+    "?UI_UpdateMapMarkers@@YA_NPAVElement@@H@Z": "0x005ebca0"
   }
 }
