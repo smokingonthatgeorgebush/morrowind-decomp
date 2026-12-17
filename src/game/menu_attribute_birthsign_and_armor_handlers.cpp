@@ -42,7 +42,7 @@ extern UI_ID g_idMenuAttributesList_ListNumber;    // 0x007d2504
 extern "C" void FUN_00642550();                 // 0x00642550
 extern "C" void FUN_006486a0();                 // 0x006486a0
 extern "C" void FUN_0064c180();                 // 0x0064c180
-extern "C" void FUN_00727b50();                 // 0x00727b50
+bool ReturnTrueHandler(Element* pSource, int iA, int iB, int iC, Element* pLast);   // 0x00727b50
 void __cdecl FUN_0058f790();                    // 0x0058f790
 Element* WidgetScrollPane_GetContentPane(Element* pScrollPane);   // 0x00649ca0
 Element* UI_ScrollGetHorLayout(Element* pScroll);   // 0x00649d40
@@ -113,7 +113,7 @@ void UI_OpenAttributesList(Element* pBrick) {   // 0x005a04d0
         pText->SetProperty((Property)(unsigned short)g_idMenuAttributesList_ListNumber, i, 1);
         pText->SetProperty((Property)0xFFFF8035, (int)UI_PickListedAttribute, 0x20);
     }
-    pMenu->SetProperty((Property)0xFFFF80AE, (int)FUN_00727b50, 0x20);
+    pMenu->SetProperty((Property)0xFFFF80AE, (int)ReturnTrueHandler, 0x20);
     pMenu->PerformLayout(1);
 }
 
@@ -132,7 +132,7 @@ void UI_OpenBirthSignMenu() {                   // 0x005aaa20
     if (!pMenu) {
         pMenu = CreateSkillsMenu(g_idMenuBirthSign);
         FUN_005a8b10(pMenu);
-        pMenu->SetProperty((Property)0xFFFF80AE, (int)FUN_00727b50, 0x20);
+        pMenu->SetProperty((Property)0xFFFF80AE, (int)ReturnTrueHandler, 0x20);
     }
     pMenu->SetProperty((Property)0xFFFF8036, (int)UI_ScrollStepEvent, 0x20);
     pMenu->SetProperty((Property)0xFFFF8037, (int)UI_ScrollStepEvent, 0x20);

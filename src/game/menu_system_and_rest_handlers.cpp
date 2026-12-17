@@ -177,11 +177,11 @@ bool UI_ApplyElementColour(Element* pSource, int iA, int iB, int iC, Element* pT
 
 extern UI_ID g_idMenuSwimFillBar;              // 0x007d71d0
 extern UI_ID g_idMenuSwimFillBar_fillbar;             // 0x007d718c
-Element* __cdecl FUN_00595a10(UI_ID id);        // 0x00595a10
+Element* __cdecl UI_FindHelpLayerMenu(UI_ID id);        // 0x00595a10
 void __cdecl FUN_00630190();                    // 0x00630190
 
 void UI_UpdateSwimFill(float fCurrent) {                   // 0x006300e0
-    Element* pMenu = FUN_00595a10(g_idMenuSwimFillBar);
+    Element* pMenu = UI_FindHelpLayerMenu(g_idMenuSwimFillBar);
     if (pMenu) {
         PropertyKey kFill = *(PropertyKey*)&g_idMenuSwimFillBar_fillbar;
         Element* pBar = (Element*)pMenu->GetProperty(kFill, 8, 0, 0).m_pPointer;
