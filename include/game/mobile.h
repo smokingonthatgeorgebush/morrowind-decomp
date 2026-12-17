@@ -437,7 +437,7 @@ public:
     virtual void GetVampire();                                 // 0xD8
     virtual void SetVampire();                                 // 0xDC
     virtual float ApplyArmorRating(float fDamage, float fSwing, bool bDamageEquipment);   // 0xE0
-    virtual float CalculateArmorRating();                      // 0xE4
+    virtual float CalculateArmorRating(int iUnknown);          // 0xE4
     virtual float GetReadiedWeaponCurrentSkill();              // 0xE8
     virtual unsigned char GetReadiedWeaponAnimationGroup();    // 0xEC
     virtual void OnWeaponEquip();                              // 0xF0

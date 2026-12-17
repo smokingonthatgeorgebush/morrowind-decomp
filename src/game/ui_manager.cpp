@@ -117,8 +117,8 @@ extern UI_ID g_idPartDragMenu_main;         // 0x007D7908
 extern UI_ID g_idPartNonDragMenu_main;      // 0x007D7E50
 extern UI_ID g_idPartScrollPane_outer_frame;   // 0x007D81C0
 
-void FUN_0063cc30(Element* pElement) {
-    pElement->FindChild(g_idPartDragMenu_main);
+Element* FUN_0063cc30(Element* pElement) {
+    return pElement->FindChild(g_idPartDragMenu_main);
 }
 
 void FUN_00642850(Element* pElement) {
