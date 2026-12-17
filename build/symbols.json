@@ -2830,6 +2830,26 @@
     "?LeaveServiceMode@@YAXH@Z": "0x00595270",
     "?Get@SelectedType@@QAEHXZ": "0x004ee8b0",
     "?UI_GetScrollEntries@@YAPAUElementRange@@PAVElement@@@Z": "0x00649ca0",
-    "??1SaveFileEntry@@QAE@XZ": "0x004b4140"
+    "??1SaveFileEntry@@QAE@XZ": "0x004b4140",
+    "?GetName@NamedRecord@@QAEPBDXZ": "0x00474d00",
+    "??1VertexHolder@@QAE@XZ": "0x0058e0b0",
+    "??1ChildHolder@@QAE@XZ": "0x0058cff0",
+    "??1ScriptHolder@@QAE@XZ": "0x004f72c0",
+    "?DestroyMenuIds@@YAXXZ": "0x0057b060",
+    "?g_pSwitchGame@@3PAUSwitchGame@@A": "0x007c67dc",
+    "?GetPlayer@SwitchGame@@QAEPAUSwitchPlayer@@XZ": "0x0040ff20",
+    "?RefreshSwitches@@YAXXZ": "0x0060aeb0",
+    "?g_pModeGame@@3PAUModeGame@@A": "0x007c67dc",
+    "?GetSettingText@ModeGame@@QAEPBDH@Z": "0x0040f930",
+    "?GetText@TooltipElement@@QAEPBDXZ": "0x00580bb0",
+    "?SetText@TooltipElement@@QAEXFPBDHH@Z": "0x00588be0",
+    "?g_kBirthSignList@@3VIteratedList@@A": "0x007d4398",
+    "??1BirthSignGroup@@QAE@XZ": "0x005e14b0",
+    "?g_kBirthSignColumnA@@3VIteratedList@@A": "0x007d42a8",
+    "?g_kBirthSignColumnB@@3VIteratedList@@A": "0x007d4378",
+    "?g_kBirthSignColumnC@@3VIteratedList@@A": "0x007d4428",
+    "?g_kBirthSignColumnD@@3VIteratedList@@A": "0x007d4328",
+    "?g_pMagicEntries@@3PAVIteratedList@@A": "0x007d2b14",
+    "?g_pMagicIndex@@3PAVIteratedList@@A": "0x007d2b10"
   }
 }
