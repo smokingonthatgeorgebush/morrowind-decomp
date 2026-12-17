@@ -5746,6 +5746,32 @@
       ]
     },
     {
+      "source": "src/game/small_leaf_helpers10.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004277d0",
+          "name": "?FreeBuffers@TwoBuffers@@QAEXXZ"
+        },
+        {
+          "address": "0x004323f0",
+          "name": "?ResetAll@RecordList@@QAEXXZ"
+        },
+        {
+          "address": "0x00436500",
+          "name": "?Reset@ResettableBuffers@@QAEX_N@Z"
+        },
+        {
+          "address": "0x0045c8c0",
+          "name": "??0BigBuffer@@QAE@XZ"
+        },
+        {
+          "address": "0x004a9960",
+          "name": "?FreeStringIfOwned@StringOwner@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_icon_check.cpp",
       "module": "game",
       "functions": [
