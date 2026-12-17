@@ -2960,6 +2960,16 @@
     "?ReleaseContents@Element@@QAEXH@Z": "0x005784d0",
     "?Reinitialize@Element@@QAEXXZ": "0x005780f0",
     "?UI_CreatePartNonDragMenu@@YAXXZ": "0x00642550",
-    "_UI_CreatePartNonDragMenu": "0x00642550"
+    "_UI_CreatePartNonDragMenu": "0x00642550",
+    "?g_idMenuMagic_DeleteIndex@@3FA": "0x007d433e",
+    "?UI_OnDeleteSpellAnswer@@YAXXZ": "0x005e6170",
+    "?UI_SetDialogueActor@@YAXPAX@Z": "0x005ffcf0",
+    "?g_g007b88c0@@3HA": "0x007b88c0",
+    "?TES3_AdjustLoopingSoundsVolume@@YAXXZ": "0x005a1e10",
+    "?UI_MapDragStep@@YAXXZ": "0x005eefe0",
+    "?UI_MapDestroyed@@YAXXZ": "0x005eb760",
+    "?g_idMenuPrefs_DifficultyValue@@3FA": "0x007d51a0",
+    "?UI_MapHoverWorld@@YAXPAVElement@@HHH0@Z": "0x005ed310",
+    "?UI_MapHoverLocal@@YAXPAVElement@@HHH0@Z": "0x005ed850"
   }
 }
