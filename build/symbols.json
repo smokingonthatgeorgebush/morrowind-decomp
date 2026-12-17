@@ -2767,6 +2767,20 @@
     "?IsBusy@PlayerState@@QAE_NXZ": "0x005567d0",
     "?IsResting@PlayerState@@QAE_NXZ": "0x00527580",
     "?g_apPendingEffects@@3PAPAXA": "0x007d5598",
-    "?DeletePendingEffect@@YAXPAX@Z": "0x006085c0"
+    "?DeletePendingEffect@@YAXPAX@Z": "0x006085c0",
+    "?GetTarget@Tracker@@QAE?AV?$NiPointer@VNiRefObject@@@@XZ": "0x00439790",
+    "??1Tracker@@QAE@XZ": "0x00438370",
+    "?g_pTrackerGame@@3PAUTrackerGame@@A": "0x007c67dc",
+    "?Refresh@TrackerSet@@QAEXHHH@Z": "0x00435de0",
+    "?g_kNodeRTTI@@3UWalkRTTI@@B": "0x007ddeb8",
+    "?SetFlagRecursive@@YAXPAVWalkObject@@H@Z": "0x00405600",
+    "??1ChainData@@QAE@XZ": "0x0040a880",
+    "?GetMobile@RestReference@@QAEPAXXZ": "0x004e5750",
+    "?CanEndWaterWalking@@YA_NPAX@Z": "0x00466a60",
+    "?g_pRestGame@@3PAURestGame@@A": "0x007c67dc",
+    "?GetPlayer@RestGame@@QAEPAXXZ": "0x0040ff20",
+    "?g_pRestSettings@@3PAURestSettings@@A": "0x007c67dc",
+    "?GetSettingText@RestSettings@@QAEPBDH@Z": "0x0040f930",
+    "?ShowMessage@@YAPAXPBD0_N@Z": "0x005f90c0"
   }
 }

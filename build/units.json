@@ -120557,6 +120557,40 @@
       ]
     },
     {
+      "source": "src/game/target_list_helpers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00435020",
+          "name": "?Find@TrackerSet@@QAEPAVTracker@@PAVNiRefObject@@@Z"
+        },
+        {
+          "address": "0x00434f60",
+          "name": "?Remove@TrackerSet@@QAEXPAVNiRefObject@@@Z"
+        },
+        {
+          "address": "0x004350a0",
+          "name": "?Unmark@TrackerSet@@QAEXXZ"
+        },
+        {
+          "address": "0x00438f40",
+          "name": "?NextGroup@TrackerCursor@@QAEH_N@Z"
+        },
+        {
+          "address": "0x00405680",
+          "name": "?SetFlagOnAll@@YAXPAVWalkObject@@@Z"
+        },
+        {
+          "address": "0x004534c0",
+          "name": "?Clear@ChainHolder@@QAEXXZ"
+        },
+        {
+          "address": "0x00466a10",
+          "name": "?CheckWaterWalkingEnd@@YA_NHPAPAURestReference@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_lookup_maps.cpp",
       "module": "game",
       "functions": [
