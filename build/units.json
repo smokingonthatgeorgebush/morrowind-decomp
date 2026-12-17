@@ -120829,6 +120829,52 @@
       ]
     },
     {
+      "source": "src/game/menu_spinner_and_selector_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a73d0",
+          "name": "?UI_BarterPriceDown@@YA_NHHHHH@Z"
+        },
+        {
+          "address": "0x005a74c0",
+          "name": "?UI_BarterPriceUp@@YA_NHHHHH@Z"
+        },
+        {
+          "address": "0x005a7b70",
+          "name": "?UI_BarterPriceDownHeld@@YA_NHHHHH@Z"
+        },
+        {
+          "address": "0x005a7c40",
+          "name": "?UI_BarterPriceUpHeld@@YA_NHHHHH@Z"
+        },
+        {
+          "address": "0x005d7b40",
+          "name": "?UI_JournalBookmarkState@@YA_NHG@Z"
+        },
+        {
+          "address": "0x005adb30",
+          "name": "?UI_TakeBook@@YA_NXZ"
+        },
+        {
+          "address": "0x005a3b00",
+          "name": "?UI_ShowBarterGold@@YA_NXZ"
+        },
+        {
+          "address": "0x005a5e00",
+          "name": "?UI_ShowBarterOffer@@YAXXZ"
+        },
+        {
+          "address": "0x005c3080",
+          "name": "?UI_ClickEnchantItem@@YA_NHHHH@Z"
+        },
+        {
+          "address": "0x005cd1b0",
+          "name": "?UI_UpdateWeightBar@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_lookup_maps.cpp",
       "module": "game",
       "functions": [
