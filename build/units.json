@@ -120641,6 +120641,52 @@
       ]
     },
     {
+      "source": "src/game/actor_and_stream_helpers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00494250",
+          "name": "?Read@LockedStream@@QAEHPAXH@Z"
+        },
+        {
+          "address": "0x004942d0",
+          "name": "?SetPosition@LockedStream@@QAEXHH@Z"
+        },
+        {
+          "address": "0x00516d00",
+          "name": "?ReleaseSlots@SlotUser@@QAEXXZ"
+        },
+        {
+          "address": "0x0055ca30",
+          "name": "?Find@KeySource@@QAE?AUKeyCursor@@HE@Z"
+        },
+        {
+          "address": "0x0053b190",
+          "name": "?SearchTree@@YA_NPAVSearchNode@@HHH@Z"
+        },
+        {
+          "address": "0x004d32f0",
+          "name": "?LinkIfAllowed@@YAXPAXPAULinkReference@@HEH@Z"
+        },
+        {
+          "address": "0x00568700",
+          "name": "?MoveTo@PlayerMover@@QAEXH@Z"
+        },
+        {
+          "address": "0x00576a50",
+          "name": "?Save@SavedObject@@QAEXPAUSavedRecordFile@@@Z"
+        },
+        {
+          "address": "0x00473930",
+          "name": "?SetCarriedLight@BodyPartManager@@QAEXPAUEquippedItem@@@Z"
+        },
+        {
+          "address": "0x0047c5a0",
+          "name": "?SetSize@PointerArray@@QAEXI@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_lookup_maps.cpp",
       "module": "game",
       "functions": [
