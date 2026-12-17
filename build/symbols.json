@@ -2866,6 +2866,27 @@
     "?GetTag@RecordTag@@QAEHXZ": "0x004ee8b0",
     "?g_pContentsRoot@@3PAUContentsRoot@@A": "0x007c67dc",
     "?Play@ContentsSink@@QAEXH@Z": "0x00632270",
-    "?g_iTargetOwner@@3HA": "0x007d356c"
+    "?g_iTargetOwner@@3HA": "0x007d356c",
+    "?g_iBarterPrice@@3HA": "0x007d287c",
+    "?GetSecond@ScratchBuffers@@QAEPADXZ": "0x004d51e0",
+    "?g_pPriceGame@@3PAUPriceGame@@A": "0x007c67dc",
+    "?GetSettingText@PriceGame@@QAEPBDH@Z": "0x0040f930",
+    "?ClearText@PriceElement@@QAEXXZ": "0x00578820",
+    "?SetText@PriceElement@@QAEXFPBDHH@Z": "0x00588be0",
+    "?g_pBookReference@@3PAVReference@@A": "0x007d2b24",
+    "?g_pBookGame@@3PAUBookGame@@A": "0x007c67dc",
+    "?GetPlayer@BookGame@@QAEPAUBookPlayer@@XZ": "0x0040ff20",
+    "?g_bBookKeepMenuMode@@3_NA": "0x007d2b28",
+    "?GetBarterActor@@YAPAUMobileView@@XZ": "0x005bfea0",
+    "?g_iUnknown7D2878@@3HA": "0x007d2878",
+    "?g_pSelectGame@@3PAUSelectGame@@A": "0x007c67dc",
+    "?g_pfnSelectFilter@@3P6AXXZA": "0x007d3ca0",
+    "?EnchantItemFilter@@YAXXZ": "0x005c6b40",
+    "?GetPlayer@SelectGame@@QAEPAUSelectPlayer@@XZ": "0x0040ff20",
+    "?GetSettingText@SelectGame@@QAEPBDH@Z": "0x0040f930",
+    "?EnchantItemPicked@@YAXXZ": "0x005c6bd0",
+    "?g_pGaugeGame@@3PAUGaugeGame@@A": "0x007c67dc",
+    "?GetPlayer@GaugeGame@@QAEPAUGaugePlayer@@XZ": "0x0040ff20",
+    "?GetRatio@FatigueStatistic@@QAEMXZ": "0x00401030"
   }
 }
