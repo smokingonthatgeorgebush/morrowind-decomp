@@ -1,4 +1,4 @@
-// Building the repair, spell and training service menus. Function names are
+// Building the repair, spell, training and travel service menus. Function names are
 // working names.
 #include <stdio.h>
 #include <game/mobile.h>
@@ -16,6 +16,10 @@ extern UI_ID g_idMenuServiceSpells_Okbutton;        // 0x007d61b8
 extern UI_ID g_idMenuServiceTraining;               // 0x007d6300
 extern UI_ID g_idMenuServiceTraining_ServiceList;   // 0x007d6260
 extern UI_ID g_idMenuServiceTraining_Okbutton;      // 0x007d62c8
+extern UI_ID g_idMenuServiceTravel;                 // 0x007d6330
+extern UI_ID g_idMenuServiceTravel_ServiceList;     // 0x007d63b0
+extern UI_ID g_idMenuServiceTravel_Okbutton;        // 0x007d638e
+extern UI_ID g_idMenuMulti_uses_small_help;         // 0x007d4ae8
 
 void __cdecl FUN_00642550();                        // 0x00642550
 extern "C" void FUN_00648fd0();                     // 0x00648fd0
@@ -24,6 +28,7 @@ void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
 bool UI_CloseRepairServiceMenu();                   // 0x00615520
 void __cdecl FUN_00616630();                        // 0x00616630
 void __cdecl FUN_00618130();                        // 0x00618130
+void __cdecl FUN_00619590();                        // 0x00619590
 
 struct OwnedElement {
     void SetOwner(Element* pOwner);                 // 0x0057b850: working name
@@ -168,4 +173,58 @@ void UI_BuildTrainingServiceMenu(Element* pMenu) {   // 0x006178e0
     Element* pOk = pFooter->CreateWidget(g_idMenuServiceTraining_Okbutton, (int)FUN_00639420, 0);
     pOk->SetProperty((Property)0xFFFF8035, (int)FUN_00618130, 0x20);
     pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1A));
+}
+
+void UI_BuildTravelServiceMenu(Element* pMenu) {   // 0x00618f00
+    Element* pParent = pMenu->m_pParent;
+    pMenu->FUN_005784d0(1);
+    pMenu->FUN_005780f0();
+    ((OwnedElement*)pMenu)->SetOwner(pParent);
+    pMenu->TimingUpdate();
+    pMenu->CreateWidget(g_idMenuServiceTravel, (int)FUN_00642550, 1);
+    pMenu->SetAutoWidth(false);
+    pMenu->SetAutoHeight(false);
+    PropertyValue kWidth;
+    kWidth.m_iInteger = 0x1F4;
+    pMenu->SetProperty((Property)0xFFFF802B, kWidth, 1);
+    PropertyValue kHeight;
+    kHeight.m_iInteger = 0xFA;
+    pMenu->SetProperty((Property)0xFFFF802C, kHeight, 1);
+    PropertyValue kHelp;
+    kHelp.m_iInteger = 0xFFFF80BD;
+    pMenu->SetProperty((Property)(unsigned short)g_idMenuMulti_uses_small_help, kHelp, 0x10);
+    Element* pHeader = pMenu->CreateBlock((UI_ID)0xFFFF80B4, 0);
+    pHeader->m_fUnknown118 = 1.0f;
+    pHeader->SetAutoHeight(true);
+    PropertyValue kAlign;
+    kAlign.m_fFloat = 0.5f;
+    pHeader->SetProperty((Property)0xFFFF8054, kAlign, 2);
+    Element* pTitle = pHeader->CreateLabel((UI_ID)0xFFFF80B4, (const char*)g_pWorldController->GetGameSettingValue(0x2EE), 0, 0);
+    pTitle->SetPaletteColour((UI_ID)0xFFFF80E9);
+    pMenu->CreateLabel((UI_ID)0xFFFF80B4, (const char*)g_pWorldController->GetGameSettingValue(0x308), 0, 0);
+    PropertyValue kTitleAlign;
+    kTitleAlign.m_fFloat = 0.5f;
+    pTitle->SetProperty((Property)0xFFFF8054, kTitleAlign, 2);
+    Element* pList = pMenu->CreateWidget(g_idMenuServiceTravel_ServiceList, (int)FUN_00648fd0, 0);
+    pList->m_fUnknown118 = 1.0f;
+    pList->m_fUnknown11C = 1.0f;
+    Element* pFooter = pMenu->CreateBlock((UI_ID)0xFFFF80B4, 0);
+    pFooter->m_fUnknown118 = 1.0f;
+    pFooter->SetAutoHeight(true);
+    PropertyValue kRight;
+    kRight.m_fFloat = -1.0f;
+    pFooter->SetProperty((Property)0xFFFF8054, kRight, 2);
+    PropertyValue kFlow;
+    kFlow.m_iInteger = 0xFFFF80CB;
+    pFooter->SetProperty((Property)0xFFFF8059, kFlow, 0x10);
+    char* pcBuffer = g_kThreadSafeStringBuffer.Get();
+    sprintf(pcBuffer, "%s: %d", (const char*)g_pWorldController->GetGameSettingValue(0x3A),
+        g_pWorldController->GetMobilePlayer()->GetGoldHeld());
+    pFooter->CreateLabel((UI_ID)0xFFFF80B4, pcBuffer, 0, 0);
+    Element* pOk = pFooter->CreateWidget(g_idMenuServiceTravel_Okbutton, (int)FUN_00639420, 0);
+    pOk->SetAutoWidth(true);
+    pOk->SetAutoHeight(true);
+    pOk->SetProperty((Property)0xFFFF800A, (int)"MenuServiceTravel_Cancelbutton", 8);
+    pOk->SetProperty((Property)0xFFFF8035, (int)FUN_00619590, 0x20);
+    pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34));
 }

@@ -6280,6 +6280,70 @@
       ]
     },
     {
+      "source": "src/game/menu_popup_builders.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f18c0",
+          "name": "?UI_BuildMessageMenu@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x005deb50",
+          "name": "?UI_BuildLoadingMenu@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x0060d330",
+          "name": "?UI_BuildRepairMenu@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x005f06d0",
+          "name": "?UI_BuildMapNoteEditMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_entry_builders.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f7e00",
+          "name": "?UI_BuildNameMenu@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x005c89b0",
+          "name": "?UI_BuildSaveNameMenu@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x0059f3d0",
+          "name": "?UI_BuildAttributesMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_choice_builders.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0061a690",
+          "name": "?UI_BuildSetValuesMenu@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x0061f490",
+          "name": "?UI_BuildSpecializationMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_service_builders.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00618f00",
+          "name": "?UI_BuildTravelServiceMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_save_load_builders.cpp",
       "module": "game",
       "functions": [
