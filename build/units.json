@@ -5810,6 +5810,76 @@
       ]
     },
     {
+      "source": "src/game/small_ctors.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0040ada0",
+          "name": "??1CountedHolder@@UAE@XZ"
+        },
+        {
+          "address": "0x0042dc00",
+          "name": "??0CountedDerived@@QAE@XZ"
+        },
+        {
+          "address": "0x0042dc30",
+          "name": "??_GCountedBase@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x00475610",
+          "name": "??0StreamBase@@QAE@XZ"
+        },
+        {
+          "address": "0x0047c550",
+          "name": "??_GOwnedBufferA@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x0047dee0",
+          "name": "??1LightAttachmentArray@@UAE@XZ"
+        },
+        {
+          "address": "0x0047df30",
+          "name": "??_GLightAttachmentArray@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x0047dff0",
+          "name": "??_GOwnedBufferB@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x004805f0",
+          "name": "??_GOwnedBufferC@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x00654d20",
+          "name": "??0ComHolder16@@QAE@XZ"
+        },
+        {
+          "address": "0x00655670",
+          "name": "??0ComHolder20@@QAE@XZ"
+        },
+        {
+          "address": "0x00657c20",
+          "name": "??0TwoStringHolder@@QAE@XZ"
+        },
+        {
+          "address": "0x00657c60",
+          "name": "??_GTwoStringHolder@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x0065b0a0",
+          "name": "??0ComHolder@@QAE@XZ"
+        },
+        {
+          "address": "0x0065b0d0",
+          "name": "??_GComHolder@@UAEPAXI@Z"
+        },
+        {
+          "address": "0x0065b140",
+          "name": "??1ComHolder@@UAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_icon_check.cpp",
       "module": "game",
       "functions": [
