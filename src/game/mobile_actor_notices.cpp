@@ -52,13 +52,11 @@ void MobileActor::ApplyEquippedConstantEffectEnchantments() {
     }
 }
 
-// NOT MATCHING YET (0x00526f70): same instructions, but the stack slots of
-// fMin and fRange are the other way round (6 bytes).
-float MobileNPC::CalculateWalkSpeed() {
-    float fMin = g_pWorldController->GetFloatGameSetting(0x3B9);
+float MobileNPC::CalculateWalkSpeed() {             // 0x00526f70
+    float fSpeed = g_pWorldController->GetFloatGameSetting(0x3B9);
     Statistic* pSpeed = &m_akAttributes[4];
     float fRange = g_pWorldController->GetFloatGameSetting(0x3BA) - g_pWorldController->GetFloatGameSetting(0x3B9);
-    float fSpeed = fRange * (pSpeed->GetCurrent() * 0.01f) + fMin;
+    fSpeed += fRange * (pSpeed->GetCurrent() * 0.01f);
     float fEncumbrance = m_kEncumbrance.GetNormalized();
     fSpeed *= 1.0f - g_pWorldController->GetFloatGameSetting(0x3BD) * fEncumbrance;
     if (GetMovementBit(10)) fSpeed *= g_pWorldController->GetFloatGameSetting(0x4AF);

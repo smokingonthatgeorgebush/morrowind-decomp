@@ -117605,6 +117605,10 @@
         {
           "address": "0x0052cf40",
           "name": "?ApplyEquippedConstantEffectEnchantments@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x00526f70",
+          "name": "?CalculateWalkSpeed@MobileNPC@@UAEMXZ"
         }
       ]
     },

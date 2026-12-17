@@ -464,6 +464,10 @@ float fLoad = GetLoad();
 fCost += GetSetting(MULT) * fLoad;
 ```
 
+The same applies when two stack slots are swapped with the base read from a
+call: initialise the result with that call and add the product to it, with no
+separate variable for the base (`MobileNPC::CalculateWalkSpeed`, 0x00526f70).
+
 ## A search whose found path is out of line
 
 `goto found;` from the inner loop, with the not-found statements falling out
