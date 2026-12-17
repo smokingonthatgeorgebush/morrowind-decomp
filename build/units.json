@@ -120337,6 +120337,64 @@
       ]
     },
     {
+      "source": "src/game/win32_helpers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00414f60",
+          "name": "??0MessageLog@@QAE@XZ"
+        },
+        {
+          "address": "0x00476dd0",
+          "name": "?DeleteEmptyWarningsFile@@YAXXZ"
+        },
+        {
+          "address": "0x0047f830",
+          "name": "?Destroy@TreeWindow@@QAEXXZ"
+        },
+        {
+          "address": "0x00411970",
+          "name": "?SetSubtitles@GameOptions@@QAEXE@Z"
+        },
+        {
+          "address": "0x0045c930",
+          "name": "?PlayMusicFile@@YAXPBD@Z"
+        },
+        {
+          "address": "0x00651cf0",
+          "name": "?UseBackBuffer@TargetSwitcher@@QAEXXZ"
+        },
+        {
+          "address": "0x00651d10",
+          "name": "?UseSavedTarget@TargetSwitcher@@QAEXXZ"
+        },
+        {
+          "address": "0x00657cc0",
+          "name": "?Release@SampleBuffers@@QAEXXZ"
+        },
+        {
+          "address": "0x004d2bf0",
+          "name": "?Forward@StateForwarder@@QAEXHHH@Z"
+        },
+        {
+          "address": "0x00539ce0",
+          "name": "?Set@PackedSettings@@QAEXABU1@@Z"
+        },
+        {
+          "address": "0x0048e930",
+          "name": "?DetachAndRelease@DetachHelper@@QAEPAXPAUNodeSource@@@Z"
+        },
+        {
+          "address": "0x00430610",
+          "name": "?Pass@SharedReceiverOwner@@QAEXPAVNiRefObject@@@Z"
+        },
+        {
+          "address": "0x00427780",
+          "name": "??0LoadedFile@@QAE@PBD@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_lookup_maps.cpp",
       "module": "game",
       "functions": [
