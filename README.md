@@ -19,8 +19,8 @@ Early days, but moving fast. The compiler and flags are confirmed, the tooling i
 | Functions found | 31,118 (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE) |
 | Code in scope | 3,210,241 bytes |
 | Source files found | 1,173 original `src/tu/` blocks; 1,654 units in the recipe |
-| Game code hand-written | **1,992 functions, 227,321 bytes (7.08%)** — hand-decompiled game C++ in `src/game/` only, up to the 5,492-byte `UI_GetPaletteColour`; third-party libraries and NetImmerse are separate rows |
-| Generated C++ wrappers | **1,143 functions, 19,709 bytes (0.61%)** — template-generated getters/setters/constructors from the repository generators |
+| Game code hand-written | **1,990 functions, 227,261 bytes (7.08%)** — hand-decompiled game C++ in `src/game/` only, up to the 5,492-byte `UI_GetPaletteColour`; third-party libraries and NetImmerse are separate rows |
+| Generated C++ wrappers | **1,145 functions, 19,769 bytes (0.62%)** — template-generated getters/setters/constructors from the repository generators |
 | Asm-matched thunks/routines | **2,065 functions, 18,399 bytes (0.57%)** — exact naked-asm bodies for tiny wrappers and library/CRT thunks; byte-correct, but not high-level decompilation |
 | Vendor MMX routines | **3 functions, 3,158 bytes (0.10%)** — Intel MMX code (Microsoft D3DX build), sourced via nanoFramework (MIT); not hand-written and not counted in the library row below |
 | Third-party libraries (public source) | **248 functions, 54,260 bytes (1.69%)** — zlib 1.1.3, IJG libjpeg 6a and libpng 1.0.5 C, statically linked; detail rows below are included in this total |
