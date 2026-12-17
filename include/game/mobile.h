@@ -728,6 +728,7 @@ struct MarkLocation {
 
 class MobilePlayer : public MobileNPC {
 public:
+    float GetHoldBreathTime() const { return m_fHoldBreathTime; }   // inline
     // Working names for the next four.
     AnimationData* GetActiveAnimationData();                   // 0x00568740
     void ReleaseThrownWeapon();                                // 0x0056a320
