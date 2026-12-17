@@ -120783,6 +120783,52 @@
       ]
     },
     {
+      "source": "src/game/menu_value_and_state_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0063d760",
+          "name": "?UI_SaveMenuGeometry@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x0062cdf0",
+          "name": "?UI_ListUnusedSkills@@YAXXZ"
+        },
+        {
+          "address": "0x00645090",
+          "name": "?UI_ActivateOption@@YA_NPAVElement@@HHH@Z"
+        },
+        {
+          "address": "0x005b1600",
+          "name": "?UI_CloseClassMessage@@YA_NHHHHH@Z"
+        },
+        {
+          "address": "0x005ac970",
+          "name": "?UI_BookNextPage@@YA_NXZ"
+        },
+        {
+          "address": "0x005fe070",
+          "name": "?UI_AskBeforeLeaving@@YA_NXZ"
+        },
+        {
+          "address": "0x00613a60",
+          "name": "?UI_CloseScroll@@YA_NXZ"
+        },
+        {
+          "address": "0x0061c830",
+          "name": "?UI_CloseSetValues@@YA_NXZ"
+        },
+        {
+          "address": "0x005b46b0",
+          "name": "?UI_CloseContentsMenu@@YAXXZ"
+        },
+        {
+          "address": "0x005bfab0",
+          "name": "?UI_ClickDialogTopic@@YA_NPBDHHHPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_lookup_maps.cpp",
       "module": "game",
       "functions": [

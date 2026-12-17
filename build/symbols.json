@@ -2850,6 +2850,22 @@
     "?g_kBirthSignColumnC@@3VIteratedList@@A": "0x007d4428",
     "?g_kBirthSignColumnD@@3VIteratedList@@A": "0x007d4328",
     "?g_pMagicEntries@@3PAVIteratedList@@A": "0x007d2b14",
-    "?g_pMagicIndex@@3PAVIteratedList@@A": "0x007d2b10"
+    "?g_pMagicIndex@@3PAVIteratedList@@A": "0x007d2b10",
+    "?g_pSkillGame@@3PAUSkillGame@@A": "0x007c67dc",
+    "?GetPlayer@SkillGame@@QAEPAUSkillOwner@@XZ": "0x0040ff20",
+    "?g_aiUnusedSkills@@3PAHA": "0x007d7098",
+    "?g_pFocusGame@@3PAUFocusGame@@A": "0x007c67dc",
+    "?g_pServiceGame@@3PAUServiceGame@@A": "0x007c67dc",
+    "?g_pVolumeGame@@3PAUVolumeGame@@A": "0x007c67dc",
+    "?g_pAskingGame@@3PAUAskingGame@@A": "0x007c67dc",
+    "?UI_ShowQuestionBox@@YAXPBD0ZZ": "0x005f1aa0",
+    "?QuestionAnswered@@YAXXZ": "0x005fe6a0",
+    "?g_iUnknown7D5EF4@@3HA": "0x007d5ef4",
+    "?g_bUnknown7D5EF0@@3_NA": "0x007d5ef0",
+    "?g_pContentsUnknown@@3PAXA": "0x007d317c",
+    "?GetTag@RecordTag@@QAEHXZ": "0x004ee8b0",
+    "?g_pContentsRoot@@3PAUContentsRoot@@A": "0x007c67dc",
+    "?Play@ContentsSink@@QAEXH@Z": "0x00632270",
+    "?g_iTargetOwner@@3HA": "0x007d356c"
   }
 }
