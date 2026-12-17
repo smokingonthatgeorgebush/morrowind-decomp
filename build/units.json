@@ -5019,7 +5019,7 @@
         },
         {
           "address": "0x005d1a80",
-          "name": "?UI_ShowInventoryMenuQuietly@@YAXXZ"
+          "name": "?UI_ShowInventoryMenuQuietly@@YAXHHHHH@Z"
         },
         {
           "address": "0x005eb710",
@@ -120889,6 +120889,58 @@
         {
           "address": "0x00638140",
           "name": "?UI_UpdateRenderDistance@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_barter_console_and_load_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005ac7f0",
+          "name": "?UI_CloseBook@@YA_NXZ"
+        },
+        {
+          "address": "0x005d7260",
+          "name": "?UI_RefreshListPanes@@YA_NPAVElement@@HHH@Z"
+        },
+        {
+          "address": "0x005dd6b0",
+          "name": "?UI_CancelLoadMenu@@YA_NXZ"
+        },
+        {
+          "address": "0x005a6e80",
+          "name": "?UI_AcceptBarter@@YA_NXZ"
+        },
+        {
+          "address": "0x005b2d90",
+          "name": "?UI_ToggleConsole@@YA_NXZ"
+        },
+        {
+          "address": "0x005ba6a0",
+          "name": "?UI_OpenCreateClassMenu@@YAXXZ"
+        },
+        {
+          "address": "0x005bcdf0",
+          "name": "?UI_ToggleLockButton@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_joystick_filter_and_name_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005bce70",
+          "name": "?UI_ToggleJoystick@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x005a2de0",
+          "name": "?UI_SetupBarterMenu@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x005c8c60",
+          "name": "?UI_OpenInputSaveMenu@@YAXPAVElement@@@Z"
         }
       ]
     },

@@ -43,6 +43,7 @@ struct InputBinding {
 
 class InputController {
 public:
+    void SetUseJoystick(int iUse);               // 0x004078b0: working name
     // Working names.
     int KeybindTest(int iAction, int iTransition);      // 0x00406f40
     // Where an action has the given key or button as its first binding, moves the second into its place. Working name.

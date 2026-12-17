@@ -502,7 +502,7 @@ void UI_UpdateMapAndMultiMenus(int iArg);      // 0x005eca80
 // Refresh handlers of the dialog, inventory and map menus (working names).
 int UI_GetDialogAnswer();                      // 0x005c0740: -1 when none
 void UI_RefreshDialogMenu();                   // 0x005c0b10
-void UI_ShowInventoryMenuQuietly();           // 0x005d1a80
+void UI_ShowInventoryMenuQuietly(int iA, int iB, int iC, int iD, int iE);   // 0x005d1a80: the arguments are unused
 bool UI_MapMenuToggleEvent(Element* pMenu);    // 0x005eb710
 bool UI_MapMenuUpdateEvent(Element* pMenu);    // 0x005ebc50
 void UI_RefreshMapMenuIfOpen();                // 0x005ec9d0
