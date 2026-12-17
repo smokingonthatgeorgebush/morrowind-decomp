@@ -8,7 +8,7 @@ extern int g_dwUnknown7D2874;                   // 0x007d2874
 extern char g_szOne[];                          // 0x007b6114
 extern char g_szTwo[];                          // 0x007b6118
 
-void FUN_0064cb60(Element* pElement, Property eProperty, int iA, int iB, Element* pSource);
+void UpdateTextSelectColorForState(Element* pElement, Property eProperty, int iA, int iB, Element* pSource);
 void FUN_005a73d0(int iA, int iB, int iC, int iD, int iE);
 void FUN_005a74c0(int iA, int iB, int iC, int iD, int iE);
 
@@ -16,7 +16,7 @@ bool UI_AttributeOneClick(Element* pElement, int iB, int iC, int iD, int iE) {
     if (pElement) {
         UI_OpenAttributesMenu();
         UI_SetAttributesMenuValues(iE, (int)g_szOne);
-        FUN_0064cb60(pElement, (Property)0xFFFF8032, 0, 0, pElement);
+        UpdateTextSelectColorForState(pElement, (Property)0xFFFF8032, 0, 0, pElement);
     }
     return true;
 }
@@ -25,7 +25,7 @@ bool UI_AttributeTwoClick(Element* pElement, int iB, int iC, int iD, int iE) {
     if (pElement) {
         UI_OpenAttributesMenu();
         UI_SetAttributesMenuValues(iE, (int)g_szTwo);
-        FUN_0064cb60(pElement, (Property)0xFFFF8032, 0, 0, pElement);
+        UpdateTextSelectColorForState(pElement, (Property)0xFFFF8032, 0, 0, pElement);
     }
     return true;
 }

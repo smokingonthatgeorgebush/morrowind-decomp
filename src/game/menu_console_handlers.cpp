@@ -39,7 +39,7 @@ void* Element::GetPointerProperty(int iProperty, int iUnknown1) {
 
 extern UI_ID g_idMenuConsole_current_ref;   // 0x007d2f7c
 
-void FUN_005b2f00(void* pReference);
+void SetConsoleReference(void* pReference);
 
 // Refreshes the console when the reference it shows is the one passed.
 void UI_RefreshConsoleForReference(void* pReference) {
@@ -47,6 +47,6 @@ void UI_RefreshConsoleForReference(void* pReference) {
     if (pMenu) {
         PropertyKey kKey = *(PropertyKey*)&g_idMenuConsole_current_ref;
         void* pCurrent = pMenu->GetProperty(kKey, 8, 0, 0).m_pPointer;
-        if (pCurrent && pCurrent == pReference) FUN_005b2f00(pReference);
+        if (pCurrent && pCurrent == pReference) SetConsoleReference(pReference);
     }
 }

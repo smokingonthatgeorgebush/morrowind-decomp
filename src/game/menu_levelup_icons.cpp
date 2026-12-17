@@ -10,12 +10,12 @@ extern char g_acLevelUpSkillIconPath[];         // 0x007d3e6c
 extern const char* g_apcLevelUpClassIcons[];    // 0x007b9ba8
 extern char g_acLevelUpClassIconPath[];         // 0x007d53f8
 
-int FUN_0047a960(const char* pcPath, char* pcOut);
+int ResolveAssetPath(const char* pcPath, char* pcOut);
 
 char* UI_GetLevelUpSkillIcon(int iIndex) {
     char acPath[0x100];
     sprintf(acPath, g_szLevelUpPathFormat, g_szTextures, g_apcLevelUpSkillIcons[iIndex]);
-    if (!FUN_0047a960(acPath, g_acLevelUpSkillIconPath)) {
+    if (!ResolveAssetPath(acPath, g_acLevelUpSkillIconPath)) {
         sprintf(g_acLevelUpSkillIconPath, g_szDefaultIconFormat, g_szTextures);
     }
     return g_acLevelUpSkillIconPath;
@@ -24,7 +24,7 @@ char* UI_GetLevelUpSkillIcon(int iIndex) {
 char* UI_GetLevelUpClassIcon(int iIndex) {
     char acPath[0x100];
     sprintf(acPath, g_szLevelUpPathFormat, g_szTextures, g_apcLevelUpClassIcons[iIndex]);
-    if (!FUN_0047a960(acPath, g_acLevelUpClassIconPath)) {
+    if (!ResolveAssetPath(acPath, g_acLevelUpClassIconPath)) {
         sprintf(g_acLevelUpClassIconPath, g_szDefaultIconFormat, g_szTextures);
     }
     return g_acLevelUpClassIconPath;

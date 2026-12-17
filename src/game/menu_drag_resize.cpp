@@ -12,7 +12,7 @@ extern bool g_b7D207D;                          // 0x007d207d
 typedef bool (*UIEventFn)(Element*, UI_ID, int, int, Element*);
 
 void FUN_0063d460(Element* pElement);   // 0x0063d460
-void FUN_00649e40(Element* pElement);   // 0x00649e40
+void UpdateScrollPaneScrollBars(Element* pElement);   // 0x00649e40
 
 bool UI_DragMenuStartResize(Element* pElement, int iB, int iX, int iY, int iE) {
     Element* pMenu = pElement->GetTopLevelParent();
@@ -37,7 +37,7 @@ bool UI_DragMenuEndResize(Element* pElement) {
     g_b7D207D = false;
     UIEventFn pfn = (UIEventFn)pMenu->GetProperty((unsigned short)g_idPartDragMenu_on_end_resize, 0x20, 0, 0).m_pPointer;
     if (pfn) pfn(pMenu, g_idPartDragMenu_on_end_resize, 0, 0, pMenu);
-    FUN_00649e40(pMenu);
+    UpdateScrollPaneScrollBars(pMenu);
     return true;
 }
 

@@ -9,11 +9,11 @@ extern UI_ID g_idMenuOptions_Newoverbutton;     // 0x007d4f28
 extern UI_ID g_idMenuOptions_Newpressedbutton;  // 0x007d4f5c
 
 int FUN_005f2160();                             // 0x005f2160
-void FUN_005faea0();                            // 0x005faea0
+void NewGame();                            // 0x005faea0
 
 bool UI_OptionsNewButtonReset() {
     if (!FUN_005f2160()) {
-        FUN_005faea0();
+        NewGame();
         return true;
     }
     Element* pMenu = UI_FindMenu(g_idMenuOptions);

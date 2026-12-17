@@ -28,7 +28,7 @@ bool UI_ServiceRepairPickRow(Element* pElement, int iB, int iC, int iD, Element*
         ItemData* pItemData = ppData[iIndex];
         InventoryTile* pTile = g_pWorldController->m_pInventoryData->FindTileExact(pData->m_pItem, pItemData, 2);
         if (pTile) {
-            g_pWorldController->m_pMenuController->m_pMenuInputController->FUN_00590d90(pTile->m_pItem, pTile->m_pItemData, pTile->m_iCount);
+            g_pWorldController->m_pMenuController->m_pMenuInputController->DisplayObjectTooltip(pTile->m_pItem, pTile->m_pItemData, pTile->m_iCount);
         }
         FUN_00596000();
     }

@@ -29,7 +29,7 @@ bool UI_EnchantmentItemEvent(int iA, int iB, int iC, int iD, Element* pElement) 
     void* pItem = pElement->GetProperty(kSecond, 8, 0, 0).m_pPointer;
     if (pSoulGem) {
         MenuInputController* pInput = g_pWorldController->m_pMenuController->m_pMenuInputController;
-        pInput->FUN_00590d90(pSoulGem, pItem, 0);
+        pInput->DisplayObjectTooltip(pSoulGem, pItem, 0);
     }
     return true;
 }
@@ -42,7 +42,7 @@ bool UI_InventorySelectEvent(int iA, int iB, int iC, int iD, Element* pElement) 
     void* pExtra = pElement->GetProperty(kSecond, 8, 0, 0).m_pPointer;
     if (pObject) {
         MenuInputController* pInput = g_pWorldController->m_pMenuController->m_pMenuInputController;
-        pInput->FUN_00590d90(pObject, pExtra, 0);
+        pInput->DisplayObjectTooltip(pObject, pExtra, 0);
     }
     return true;
 }
@@ -64,7 +64,7 @@ bool UI_AlchemyObjectEvent(int iA, int iB, int iC, int iD, Element* pElement) {
     PropertyKey kSecond = *(PropertyKey*)&g_idMenuAlchemy_extra;
     void* pExtra = pElement->GetProperty(kSecond, 8, 0, 0).m_pPointer;
     MenuInputController* pInput = g_pWorldController->m_pMenuController->m_pMenuInputController;
-    pInput->FUN_00590d90(pObject, pExtra, 0);
+    pInput->DisplayObjectTooltip(pObject, pExtra, 0);
     return true;
 }
 
@@ -77,6 +77,6 @@ bool UI_RepairObjectEvent(int iA, int iB, int iC, int iD, Element* pElement) {
     void* pExtra = pElement->GetProperty(kSecond, 8, 0, 0).m_pPointer;
     if (!pObject) return false;
     MenuInputController* pInput = g_pWorldController->m_pMenuController->m_pMenuInputController;
-    pInput->FUN_00590d90(pEntry->m_pObject, pExtra, 0);
+    pInput->DisplayObjectTooltip(pEntry->m_pObject, pExtra, 0);
     return true;
 }

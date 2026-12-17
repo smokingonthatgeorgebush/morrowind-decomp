@@ -25,7 +25,7 @@ public:
     // Copies the audio options to the controller (null: nothing). Working name.
     void ApplyAudioOptions(class AudioController* pAudio);   // 0x0042a220
     void SaveOptions();                      // 0x004293a0
-    void FUN_00419a90();                     // 0x00419a90
+    void InitPlayerAndStartScripts();                     // 0x00419a90
 
     Game();                                  // 0x004f51e0
     // Slots in vtable order; field names are the registry values'.

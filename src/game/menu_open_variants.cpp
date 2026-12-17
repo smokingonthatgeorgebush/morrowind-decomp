@@ -13,11 +13,11 @@ extern UI_ID g_idMenuQuick;                     // 0x007d55cc
 
 void FUN_006241c0(Element* pMenu);              // 0x006241c0
 void FUN_00628de0();                            // 0x00628de0
-void FUN_005972c0(Element* pMenu, int iArg);    // 0x005972c0
+void LoadMenuPosition(Element* pMenu, int iArg);    // 0x005972c0
 void FUN_005c7bf0(Element* pMenu);              // 0x005c7bf0
 void FUN_0061f490(Element* pMenu);              // 0x0061f490
 void FUN_005dfea0(Element* pMenu);              // 0x005dfea0
-void FUN_005e2480();                            // 0x005e2480
+void UpdateActiveMagicEffectIcons();                            // 0x005e2480
 void FUN_00606600(Element* pMenu);              // 0x00606600
 
 void UI_OpenStatMenu() {
@@ -29,7 +29,7 @@ void UI_OpenStatMenu() {
     pMenu->TimingUpdate();
     pMenu->PerformLayout(1);
     FUN_00628de0();
-    FUN_005972c0(pMenu, 0);
+    LoadMenuPosition(pMenu, 0);
     UI_ScrollPane_UpdateScrollBars(pMenu);
 }
 
@@ -49,12 +49,12 @@ void UI_OpenMagicMenu() {
     if (!pMenu) {
         pMenu = UI_CreateMenu(g_idMenuMagic);
         FUN_005dfea0(pMenu);
-        FUN_005e2480();
+        UpdateActiveMagicEffectIcons();
     }
     pMenu->TimingUpdate();
     pMenu->PerformLayout(1);
     pMenu->TimingUpdate();
-    FUN_005972c0(pMenu, 0);
+    LoadMenuPosition(pMenu, 0);
     pMenu->PerformLayout(1);
 }
 

@@ -4,7 +4,7 @@
 extern UI_ID g_idMenuStatReview;                // 0x007d6f1e
 
 void UI_BuildStatReviewMenu(Element* pMenu);
-void FUN_00649e40(Element* pMenu);
+void UpdateScrollPaneScrollBars(Element* pMenu);
 
 void UI_OpenStatReviewMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuStatReview);
@@ -16,5 +16,5 @@ void UI_OpenStatReviewMenu() {
     pMenu->SetFlag57F2(1);
     pMenu->PerformLayout(1);
     UI_RequestMenuModeOn(g_idMenuStatReview);
-    FUN_00649e40(pMenu);
+    UpdateScrollPaneScrollBars(pMenu);
 }

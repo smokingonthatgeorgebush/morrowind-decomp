@@ -8,7 +8,7 @@ extern UI_ID g_idMenuBarter_npcstolenfrom;      // 0x007d26ae
 
 void FUN_0061f7c0();
 void FUN_0061f820(int iArg);
-void FUN_0064cb60(Element* pElement, Property eProperty, int iA, int iB, Element* pSource);
+void UpdateTextSelectColorForState(Element* pElement, Property eProperty, int iA, int iB, Element* pSource);
 
 void* UI_GetBarterStolenObject() {
     Element* pMenu = UI_FindMenu(g_idMenuBarter);
@@ -52,7 +52,7 @@ bool UI_ClickForwardEvent(Element* pElement, int iB, int iC, int iD, int iE) {
     if (pElement) {
         FUN_0061f7c0();
         FUN_0061f820(iE);
-        FUN_0064cb60(pElement, (Property)0xFFFF8032, 0, 0, pElement);
+        UpdateTextSelectColorForState(pElement, (Property)0xFFFF8032, 0, 0, pElement);
     }
     return true;
 }

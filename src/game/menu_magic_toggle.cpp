@@ -5,8 +5,8 @@
 extern UI_ID g_idMenuMagic;                     // 0x007d431e
 
 void FUN_005dfea0(Element* pMenu);              // 0x005dfea0
-void FUN_005e2480();                            // 0x005e2480
-void FUN_005972c0(Element* pMenu, int iArg);    // 0x005972c0
+void UpdateActiveMagicEffectIcons();                            // 0x005e2480
+void LoadMenuPosition(Element* pMenu, int iArg);    // 0x005972c0
 
 void UI_ToggleMagicMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuMagic);
@@ -15,12 +15,12 @@ void UI_ToggleMagicMenu() {
         if (!pMenu) {
             pMenu = UI_CreateMenu(g_idMenuMagic);
             FUN_005dfea0(pMenu);
-            FUN_005e2480();
+            UpdateActiveMagicEffectIcons();
         }
         pMenu->TimingUpdate();
         pMenu->PerformLayout(1);
         pMenu->TimingUpdate();
-        FUN_005972c0(pMenu, 0);
+        LoadMenuPosition(pMenu, 0);
         pMenu->PerformLayout(1);
     } else {
         pMenu->TimingUpdate();

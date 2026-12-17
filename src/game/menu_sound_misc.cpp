@@ -5,7 +5,7 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-void FUN_0059c030();   // 0x0059c030
+void AttemptPotionBrew();   // 0x0059c030
 void FUN_0059e120();   // 0x0059e120
 
 void UI_PlayMenuClick() {
@@ -13,7 +13,7 @@ void UI_PlayMenuClick() {
 }
 
 bool UI_EndInvisibilityFromMenu() {
-    FUN_0059c030();
+    AttemptPotionBrew();
     FUN_0059e120();
     ((MobileActor*)g_pWorldController->GetMobilePlayer())->RemoveInvisibility();
     return true;
