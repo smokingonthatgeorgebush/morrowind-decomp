@@ -129,6 +129,8 @@ public:
     void ReattachToParent(Element* pParent);
     void FUN_005784d0(int iUnknown);                // 0x005784d0
     void FUN_005780f0();                            // 0x005780f0
+    // The type of a property (2 is float). Working name.
+    short GetPropertyType(int iProperty);           // 0x00582ad0
     Element* CreateBlock(UI_ID id, int iUnknown);   // 0x00588980: working name
     int GetUnknown104();                            // 0x0058a750: working name; follows the parent chain
     int GetUnknown108();                            // 0x0058a780: working name

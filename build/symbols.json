@@ -2915,6 +2915,11 @@
     "?GetCount@RecordKind@@QAEHXZ": "0x004ee8b0",
     "?g_bCompanionShare@@3_NA": "0x007d318c",
     "?g_fCompanionValue@@3MA": "0x007d3188",
-    "?CreateBlock@Element@@QAEPAV1@FH@Z": "0x00588980"
+    "?CreateBlock@Element@@QAEPAV1@FH@Z": "0x00588980",
+    "?GetPropertyType@Element@@QAEFH@Z": "0x00582ad0",
+    "?g_bUnknown7BA3EC@@3_NA": "0x007ba3ec",
+    "?GetFatigueTerm@FatigueHolder@@QAEMXZ": "0x00527610",
+    "?g_apcSkillIconNames@@3PAPBDA": "0x007bb158",
+    "?g_cSkillIconPath@@3PADA": "0x007d6dbc"
   }
 }
