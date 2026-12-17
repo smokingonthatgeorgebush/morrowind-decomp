@@ -120997,6 +120997,62 @@
       ]
     },
     {
+      "source": "src/game/menu_scroll_quantity_and_notify_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00613c90",
+          "name": "?UI_TakeScroll@@YA_NXZ"
+        },
+        {
+          "address": "0x006039b0",
+          "name": "?UI_ConfirmQuantity@@YA_NXZ"
+        },
+        {
+          "address": "0x00611950",
+          "name": "?UI_AddNewSaveEntry@@YA_NXZ"
+        },
+        {
+          "address": "0x005f97d0",
+          "name": "?UI_StackNotifications@@YAXXZ"
+        },
+        {
+          "address": "0x0063d640",
+          "name": "?UI_DragMenuDoubleClick@@YA_NPAVElement@@HHHH@Z"
+        },
+        {
+          "address": "0x00626410",
+          "name": "?UI_UpdateStatAttribute@@YAXMH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_specialization_enchant_and_notify_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0061f890",
+          "name": "?UI_PickSpecialization@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x005c6280",
+          "name": "?UI_RollEnchantSuccess@@YA_NM@Z"
+        },
+        {
+          "address": "0x005f5280",
+          "name": "?UI_ShowMapName@@YAXPBD@Z"
+        },
+        {
+          "address": "0x00629fc0",
+          "name": "?UI_ShowSkillIncrease@@YAXHPAD@Z"
+        },
+        {
+          "address": "0x005e4200",
+          "name": "?UI_SelectMagicSpell@@YA_NPAVSpell@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_spinner_and_selector_handlers.cpp",
       "module": "game",
       "functions": [

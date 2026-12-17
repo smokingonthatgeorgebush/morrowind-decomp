@@ -98,7 +98,7 @@ bool UI_RotateRaceSexHead() {                   // 0x0060c900
 extern UI_ID g_idPartDragMenu_last_click;       // 0x007d7a1c
 extern UI_ID g_idPartDragMenu_has_changed;      // 0x007d78fa
 extern UI_ID g_idPartDragMenu_on_end_drag;      // 0x007d7946
-void __cdecl FUN_0063d640(Element* pElement, int iProperty, int iB, int iC, int iD);   // 0x0063d640
+bool __cdecl UI_DragMenuDoubleClick(Element* pElement, int iProperty, int iA, int iB, int iC);   // 0x0063d640
 extern bool g_bUnknown7D207D;                   // 0x007d207d
 typedef void (__cdecl* DragCallback)(Element* pSource, int iProperty, int iA, int iB, Element* pElement);
 
@@ -108,7 +108,7 @@ bool UI_DragMenuClick(Element* pElement, int iProperty, int iA, int iB, int iC) 
     DWORD dwLast = pElement->GetProperty(kClick, 1, 0, 0).m_iInteger;
     DWORD dwNow = GetTickCount();
     if (dwNow - dwLast < GetDoubleClickTime()) {
-        FUN_0063d640(pElement, 0xFFFF8038, iA, iB, iC);
+        UI_DragMenuDoubleClick(pElement, 0xFFFF8038, iA, iB, iC);
     }
     pElement->SetProperty((Property)(unsigned short)g_idPartDragMenu_last_click, (int)dwNow, 1);
     PropertyKey kChanged;
