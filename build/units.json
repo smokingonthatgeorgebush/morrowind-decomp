@@ -120281,6 +120281,62 @@
       ]
     },
     {
+      "source": "src/game/render_state_cache.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0065ee30",
+          "name": "?RestoreTextureStageState@RenderStateCache@@QAEXHH@Z"
+        },
+        {
+          "address": "0x0065ee80",
+          "name": "?SetTexture@RenderStateCache@@QAEXHPAX@Z"
+        },
+        {
+          "address": "0x0064f550",
+          "name": "?ClearDepthAndBeginScene@@YAXPAUD3DDevice@@@Z"
+        },
+        {
+          "address": "0x0064f580",
+          "name": "?EndSceneAndPresent@@YAXPAUD3DDevice@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/cleanup_helpers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00650360",
+          "name": "?ReleaseTargets@ComHolder@@QAEXXZ"
+        },
+        {
+          "address": "0x0065b1a0",
+          "name": "?Reset@VertexSet@@QAEJXZ"
+        },
+        {
+          "address": "0x0064f770",
+          "name": "?DestroyTextureGrid@@YAXPAUTextureGrid@@@Z"
+        },
+        {
+          "address": "0x0060b130",
+          "name": "?DeleteWindows@@YAXXZ"
+        },
+        {
+          "address": "0x004f30c0",
+          "name": "?Clear@DataListOwner@@QAEXXZ"
+        },
+        {
+          "address": "0x004c3ae0",
+          "name": "?DeleteChain@@YAXPAUChainedObject@@@Z"
+        },
+        {
+          "address": "0x00484740",
+          "name": "?DeleteRecord@RecordOwner@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_lookup_maps.cpp",
       "module": "game",
       "functions": [
