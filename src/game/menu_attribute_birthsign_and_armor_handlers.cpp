@@ -43,7 +43,7 @@ extern "C" void FUN_00642550();                 // 0x00642550
 extern "C" void FUN_006486a0();                 // 0x006486a0
 extern "C" void FUN_0064c180();                 // 0x0064c180
 bool ReturnTrueHandler(Element* pSource, int iA, int iB, int iC, Element* pLast);   // 0x00727b50
-void __cdecl FUN_0058f790();                    // 0x0058f790
+void __cdecl UI_IsConsoleEvent();                    // 0x0058f790
 Element* WidgetScrollPane_GetContentPane(Element* pScrollPane);   // 0x00649ca0
 Element* UI_ScrollGetHorLayout(Element* pScroll);   // 0x00649d40
 bool UI_ScrollStepEvent(Element* pSource, int iA, int iB, int iC);   // 0x00649bb0
@@ -76,7 +76,7 @@ void UI_SetupAttributesList(Element* pMenu) {   // 0x005a0350
     pMenu->SetAutoHeight(false);
     SetIntProperty(pMenu, 0xFFFF802B, 200, 1);
     SetIntProperty(pMenu, 0xFFFF802C, 250, 1);
-    pMenu->SetProperty((Property)0xFFFF8043, (int)FUN_0058f790, 0x20);
+    pMenu->SetProperty((Property)0xFFFF8043, (int)UI_IsConsoleEvent, 0x20);
     SetFloatProperty(pMenu, 0xFFFF8050, 1.0f);
     Element* pTitle = ((TooltipElement*)pMenu)->SetText((short)0xFFFF80B4,
         (const char*)g_pWorldController->GetGameSettingValue(0x27F), 0, 0);

@@ -9,8 +9,8 @@ extern UI_ID g_idMenuStatReview_message;            // 0x007d705e
 extern UI_ID g_idMenuAttributes_Attributes;         // 0x007d23ba
 
 void BuildSkillTooltip(int iValue);
-void FUN_00629cc0(int iValue);
-void FUN_0061f9c0(int iValue);
+void UI_ShowSkillHelp(int iValue);
+void UI_ShowSpecializationHelp(int iValue);
 
 bool UI_ServiceTrainingPick(int iA, int iB, int iC, int iD, Element* pElement) {
     PropertyKey kKey = *(PropertyKey*)&g_idMenuServiceTraining_ListNumber;
@@ -31,7 +31,7 @@ bool UI_SkillsMenuPick(int iA, int iB, int iC, int iD, Element* pElement) {
 bool UI_SpecializationPick(int iA, int iB, int iC, int iD, Element* pElement) {
     PropertyKey kKey = *(PropertyKey*)&g_idMenuSpecialization_Number;
     int iValue = pElement->GetProperty(kKey, 1, 0, 0).m_iInteger;
-    FUN_0061f9c0(iValue);
+    UI_ShowSpecializationHelp(iValue);
     return true;
 }
 
@@ -47,7 +47,7 @@ bool UI_AttributesPick(int iA, int iB, int iC, int iD, Element* pElement) {
     PropertyKey kKey;
     kKey.m_id = g_idMenuAttributes_Attributes;
     int iValue = pElement->GetProperty(kKey, 1, 0, 0).m_iInteger;
-    FUN_00629cc0(iValue);
+    UI_ShowSkillHelp(iValue);
     UI_ExpireHelpMenu();
     return true;
 }

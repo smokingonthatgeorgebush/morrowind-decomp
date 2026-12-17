@@ -8,7 +8,7 @@ extern UI_ID g_idMenuStatReview_message;            // 0x007d705e
 extern UI_ID g_idMenuStatReview_attribute_strength; // 0x007d7082
 
 void FUN_00629190(int iValue);
-void FUN_00629cc0(int iValue);
+void UI_ShowSkillHelp(int iValue);
 void BuildSkillTooltip(int iValue);
 
 bool UI_StatMessageClick(int iA, int iB, int iC, int iD, Element* pElement) {
@@ -28,7 +28,7 @@ bool UI_StatReviewMessageClick(int iA, int iB, int iC, int iD, Element* pElement
 bool UI_StatReviewAttributeClick(int iA, int iB, int iC, int iD, Element* pElement) {
     PropertyKey kKey;
     kKey.m_id = g_idMenuStatReview_attribute_strength;
-    FUN_00629cc0(pElement->GetProperty(kKey, 1, 0, 0).m_iInteger);
+    UI_ShowSkillHelp(pElement->GetProperty(kKey, 1, 0, 0).m_iInteger);
     return true;
 }
 

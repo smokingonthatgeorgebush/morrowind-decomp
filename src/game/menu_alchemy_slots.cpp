@@ -3,8 +3,8 @@
 #include <game/world_controller.h>
 #include <game/inventory_data.h>
 
-void FUN_005cbae0(InventoryTile* pTile, int iA, Element* pElement);   // 0x005cbae0
-void FUN_0059ac20(int iA, int iB, int iC, Element* pSlot);            // 0x0059ac20
+void UI_SelectInventoryTile(InventoryTile* pTile, int iA, Element* pElement);   // 0x005cbae0
+void UI_AlchemyPlaceItem(int iA, int iB, int iC, Element* pSlot);            // 0x0059ac20
 
 extern UI_ID g_idMenuAlchemy;                   // 0x007d225c
 extern UI_ID g_idMenuAlchemy_calcinator_slot;   // 0x007d2298
@@ -21,8 +21,8 @@ bool UI_AlchemyCalcinatorSlot() {
     Element* pSlot = UI_FindMenu(g_idMenuAlchemy)->FindChild(g_idMenuAlchemy_calcinator_slot);
     InventoryTile* pTile = g_pWorldController->m_pInventoryData->FindTileForItem(pObject, 0, 2);
     if (pTile) {
-        FUN_005cbae0(pTile, 1, pTile->m_pElement);
-        FUN_0059ac20(1, 0, 1, pSlot);
+        UI_SelectInventoryTile(pTile, 1, pTile->m_pElement);
+        UI_AlchemyPlaceItem(1, 0, 1, pSlot);
     }
     return true;
 }
@@ -32,8 +32,8 @@ bool UI_AlchemyMortarSlot() {
     Element* pSlot = UI_FindMenu(g_idMenuAlchemy)->FindChild(g_idMenuAlchemy_mortar_slot);
     InventoryTile* pTile = g_pWorldController->m_pInventoryData->FindTileForItem(pObject, 0, 2);
     if (pTile) {
-        FUN_005cbae0(pTile, 1, pTile->m_pElement);
-        FUN_0059ac20(1, 0, 1, pSlot);
+        UI_SelectInventoryTile(pTile, 1, pTile->m_pElement);
+        UI_AlchemyPlaceItem(1, 0, 1, pSlot);
     }
     return true;
 }
@@ -43,8 +43,8 @@ bool UI_AlchemyRetortSlot() {
     Element* pSlot = UI_FindMenu(g_idMenuAlchemy)->FindChild(g_idMenuAlchemy_retort_slot);
     InventoryTile* pTile = g_pWorldController->m_pInventoryData->FindTileForItem(pObject, 0, 2);
     if (pTile) {
-        FUN_005cbae0(pTile, 1, pTile->m_pElement);
-        FUN_0059ac20(1, 0, 1, pSlot);
+        UI_SelectInventoryTile(pTile, 1, pTile->m_pElement);
+        UI_AlchemyPlaceItem(1, 0, 1, pSlot);
     }
     return true;
 }
@@ -54,8 +54,8 @@ bool UI_AlchemyAlembicSlot() {
     Element* pSlot = UI_FindMenu(g_idMenuAlchemy)->FindChild(g_idMenuAlchemy_alembic_slot);
     InventoryTile* pTile = g_pWorldController->m_pInventoryData->FindTileForItem(pObject, 0, 2);
     if (pTile) {
-        FUN_005cbae0(pTile, 1, pTile->m_pElement);
-        FUN_0059ac20(1, 0, 1, pSlot);
+        UI_SelectInventoryTile(pTile, 1, pTile->m_pElement);
+        UI_AlchemyPlaceItem(1, 0, 1, pSlot);
     }
     return true;
 }
@@ -67,8 +67,8 @@ bool UI_AlchemyIngredientOneSlot() {
     Element* pSlot = UI_FindMenu(g_idMenuAlchemy)->FindChild(g_idMenuAlchemy_ingredient_one);
     InventoryTile* pTile = g_pWorldController->m_pInventoryData->FindTileForItem(pObject, 0, 2);
     if (pTile && pSlot) {
-        FUN_005cbae0(pTile, iCount, pTile->m_pElement);
-        FUN_0059ac20(1, 0, iCount, pSlot);
+        UI_SelectInventoryTile(pTile, iCount, pTile->m_pElement);
+        UI_AlchemyPlaceItem(1, 0, iCount, pSlot);
         return true;
     }
     return false;
@@ -80,8 +80,8 @@ bool UI_AlchemyIngredientTwoSlot() {
     Element* pSlot = UI_FindMenu(g_idMenuAlchemy)->FindChild(g_idMenuAlchemy_ingredient_two);
     InventoryTile* pTile = g_pWorldController->m_pInventoryData->FindTileForItem(pObject, 0, 2);
     if (pTile && pSlot) {
-        FUN_005cbae0(pTile, iCount, pTile->m_pElement);
-        FUN_0059ac20(1, 0, iCount, pSlot);
+        UI_SelectInventoryTile(pTile, iCount, pTile->m_pElement);
+        UI_AlchemyPlaceItem(1, 0, iCount, pSlot);
         return true;
     }
     return false;
@@ -93,8 +93,8 @@ bool UI_AlchemyIngredientThreeSlot() {
     Element* pSlot = UI_FindMenu(g_idMenuAlchemy)->FindChild(g_idMenuAlchemy_ingredient_three);
     InventoryTile* pTile = g_pWorldController->m_pInventoryData->FindTileForItem(pObject, 0, 2);
     if (pTile && pSlot) {
-        FUN_005cbae0(pTile, iCount, pTile->m_pElement);
-        FUN_0059ac20(1, 0, iCount, pSlot);
+        UI_SelectInventoryTile(pTile, iCount, pTile->m_pElement);
+        UI_AlchemyPlaceItem(1, 0, iCount, pSlot);
         return true;
     }
     return false;
@@ -106,8 +106,8 @@ bool UI_AlchemyIngredientFourSlot() {
     Element* pSlot = UI_FindMenu(g_idMenuAlchemy)->FindChild(g_idMenuAlchemy_ingredient_four);
     InventoryTile* pTile = g_pWorldController->m_pInventoryData->FindTileForItem(pObject, 0, 2);
     if (pTile && pSlot) {
-        FUN_005cbae0(pTile, iCount, pTile->m_pElement);
-        FUN_0059ac20(1, 0, iCount, pSlot);
+        UI_SelectInventoryTile(pTile, iCount, pTile->m_pElement);
+        UI_AlchemyPlaceItem(1, 0, iCount, pSlot);
         return true;
     }
     return false;

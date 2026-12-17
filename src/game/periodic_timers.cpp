@@ -23,6 +23,7 @@ PeriodicTimers::~PeriodicTimers() {
 // NOT MATCHING YET (0x0053a460): the original keeps a separate "return false"
 // after the found block (92 bytes against 90). Tried: several loop shapes, the
 // frame time in a local, and a second `return false` inside the found block.
+// (Maintenance round) also tried an inline tick helper and an else branch.
 bool PeriodicTimers::Advance(const PeriodicTimer& kTimer) {
     PeriodicTimer* pTimer = 0;
     if (m_kTimers.size()) {

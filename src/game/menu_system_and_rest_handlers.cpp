@@ -51,7 +51,7 @@ extern UI_ID g_idMenuOptions;                   // 0x007d4f10
 extern UI_ID g_idMenuDialog;                      // 0x007d3442
 void __cdecl UI_ShowQuestionBox(const char* pcText, const char* pcFirst, ...);   // 0x005f1aa0
 void __cdecl UI_ShowLoadGameMenu();             // 0x00611540
-void __cdecl FUN_005fcb30(Element* pMenu);      // 0x005fcb30
+void __cdecl UI_DetachOptionsBackground(Element* pMenu);      // 0x005fcb30
 
 bool UI_OptionsLoadButton() {                   // 0x005fcf90
     g_pWorldController->m_pMenuController->PlayMenuClick();
@@ -69,7 +69,7 @@ bool UI_OptionsLoadButton() {                   // 0x005fcf90
     return true;
 }
 
-void __cdecl FUN_005fcb30(Element* pMenu);      // 0x005fcb30
+void __cdecl UI_DetachOptionsBackground(Element* pMenu);      // 0x005fcb30
 struct MenuModes {
     void LeaveMenuMode(UI_ID id);               // 0x00596680
 };
@@ -90,7 +90,7 @@ bool UI_OptionsNewButton() {                    // 0x005fdcd0
         Element* pMenu = UI_FindMenu(g_idMenuOptions);
         if (pMenu) {
             pMenu->RemoveProperty((Property)0xFFFF8047);
-            FUN_005fcb30(pMenu);
+            UI_DetachOptionsBackground(pMenu);
             delete pMenu;
         }
         ((MenuModes*)g_pWorldController->m_pMenuController)->LeaveMenuMode(g_idMenuOptions);

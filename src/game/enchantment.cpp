@@ -76,7 +76,9 @@ void Enchantment::CalculateAutoCost(int iUnused) {
 // NOT MATCHING YET (0x004ab360): 131 bytes for 136; the original keeps two
 // separate "return false" tails and sets the book result straight in al.
 // Tried: combined and split conditions, break and return forms, a result
-// variable, negated tests and a break to a shared tail.
+// variable, negated tests and a break to a shared tail. (Maintenance round) also
+// tried inline helpers for the worn cast types and other forms of the book
+// result (129-163 bytes).
 bool Enchantment::CanEnchant(Object* pObject) {
     switch (pObject->m_kObjectType.Get()) {
     case 'KOOB':

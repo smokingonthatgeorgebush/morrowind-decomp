@@ -11,7 +11,7 @@ extern UI_ID g_idMenuPersuasion;            // 0x007d5050
 extern UI_ID g_idMenuDialog;                // 0x007d3442
 extern int g_i7D5000;                       // 0x007d5000: the options page last shown
 
-void FUN_005fcb30(Element* pMenu);
+void UI_DetachOptionsBackground(Element* pMenu);
 void UI_OpenLoadMenu();   // 0x005dcfe0
 bool UI_OptionsQuitConfirmEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // 0x005fdfa0
 
@@ -19,7 +19,7 @@ void UI_CloseOptionsMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuOptions);
     if (pMenu) {
         pMenu->RemoveProperty((Property)0xFFFF8047);
-        FUN_005fcb30(pMenu);
+        UI_DetachOptionsBackground(pMenu);
         delete pMenu;
     }
 }

@@ -8,11 +8,11 @@ extern UI_ID g_idMenuOptions_Newidlebutton;     // 0x007d4fe6
 extern UI_ID g_idMenuOptions_Newoverbutton;     // 0x007d4f28
 extern UI_ID g_idMenuOptions_Newpressedbutton;  // 0x007d4f5c
 
-int FUN_005f2160();                             // 0x005f2160
+int UI_GetMessageBoxButton();                             // 0x005f2160
 void NewGame();                            // 0x005faea0
 
 bool UI_OptionsNewButtonReset() {
-    if (!FUN_005f2160()) {
+    if (!UI_GetMessageBoxButton()) {
         NewGame();
         return true;
     }

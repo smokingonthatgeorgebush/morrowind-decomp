@@ -13,11 +13,11 @@ extern UI_ID g_idMenuMapNoteEdit;               // 0x007d4800
 extern UI_ID g_idMenuMapNoteEdit_click_x;       // 0x007d47f4
 extern UI_ID g_idMenuMapNoteEdit_click_y;       // 0x007d47b0
 extern UI_ID g_idMenuMapNoteEdit_cell;          // 0x007d47da
-extern "C" int __cdecl FUN_005f2160();          // 0x005f2160
+extern "C" int __cdecl UI_GetMessageBoxButton();          // 0x005f2160
 void __cdecl FUN_005e99c0();                    // 0x005e99c0
 
 bool UI_DeleteMapNote() {                       // 0x005f0c60
-    if (FUN_005f2160()) return true;
+    if (UI_GetMessageBoxButton()) return true;
     Element* pNote = UI_FindMenu(g_idMenuMapNoteEdit);
     float afPosition[2];
     PropertyKey kX = *(PropertyKey*)&g_idMenuMapNoteEdit_click_x;

@@ -7,7 +7,7 @@ extern UI_ID g_idMenuSkillsList;                // 0x007d6688
 extern UI_ID g_idMenuSkillsList_ServiceList;    // 0x007d6704
 void __cdecl FUN_00642550();                    // 0x00642550
 extern "C" void FUN_006486a0();                 // 0x006486a0
-void __cdecl FUN_0058f790();                    // 0x0058f790
+void __cdecl UI_IsConsoleEvent();                    // 0x0058f790
 Element* __cdecl WidgetScrollPane_GetContentPane(Element* pScrollPane);   // 0x00649ca0
 Element* __cdecl FUN_00649d40(Element* pScrollPane);   // 0x00649d40
 
@@ -30,7 +30,7 @@ void UI_BuildSkillServiceList(Element* pMenu) {   // 0x0061e890
     PropertyValue kHeight;
     kHeight.m_iInteger = 0xFA;
     pMenu->SetProperty((Property)0xFFFF802C, kHeight, 1);
-    pMenu->SetProperty((Property)0xFFFF8043, (int)FUN_0058f790, 0x20);
+    pMenu->SetProperty((Property)0xFFFF8043, (int)UI_IsConsoleEvent, 0x20);
     pMenu->m_fAlpha = 1.0f;
     pMenu->m_bFlagColourChanged = true;
     Element* pList = pMenu->CreateWidget(g_idMenuSkillsList_ServiceList, (int)FUN_006486a0, 0);
