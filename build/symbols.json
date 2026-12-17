@@ -68,7 +68,6 @@
     "?SetProperty@Element@@QAEXFHH@Z": "0x00581f30",
     "?SetProperty@Element@@QAEXFTPropertyValue@@H@Z": "0x00581f30",
     "?PerformLayout@Element@@QAEXH@Z": "0x00583b70",
-    "?SetText@Element@@QAEXPBD@Z": "0x0058ad30",
     "?UI_SaveMenuPosition@@YAXPAVElement@@H@Z": "0x00596fa0",
     "?UI_SelectDialogueTopic@@YAXPAVElement@@PBD@Z": "0x005bff00",
     "?UI_CreateResponseText@@YAXPAVElement@@PBDHH@Z": "0x005c00d0",
@@ -2729,6 +2728,18 @@
     "?FindActor@ContainerObject@@QAEPAXXZ": "0x004e50c0",
     "?AttachReference@ReferenceHolder@@QAEXPAUContainerObject@@@Z": "0x004d9e10",
     "?Find@TargetFinder@@QAEPAVFoundTarget@@H@Z": "0x00496ff0",
-    "??0SharedValue@@QAE@ABU0@@Z": "0x00405450"
+    "??0SharedValue@@QAE@ABU0@@Z": "0x00405450",
+    "?SetTextValue@ElementStringSink@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "0x00580d20",
+    "?SetIconValue@ElementStringSink@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "0x0058af10",
+    "??0BaseWindow@@QAE@H@Z": "0x006b33a0",
+    "?g_pGameState@@3PAVGame@@A": "0x007c67dc",
+    "?GetPlayer@Game@@QAEPAUPlayerView@@XZ": "0x0040ff20",
+    "?FindActor@WornObject@@QAEPAXXZ": "0x004e50c0",
+    "?g_usDeferredMenuID@@3GA": "0x007d3988",
+    "?DeferredHandler@@YAXXZ": "0x005d2400",
+    "?FindMenuElement@@YAHG@Z": "0x00595370",
+    "?g_pCallGame@@3PAUCallGame@@A": "0x007c67dc",
+    "?Push@CallSink@@QAEXUDeferredCall@@@Z": "0x0058e560",
+    "?Remove@CallSink@@QAEXUDeferredCall@@@Z": "0x0058e7d0"
   }
 }
