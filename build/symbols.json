@@ -2740,6 +2740,20 @@
     "?FindMenuElement@@YAHG@Z": "0x00595370",
     "?g_pCallGame@@3PAUCallGame@@A": "0x007c67dc",
     "?Push@CallSink@@QAEXUDeferredCall@@@Z": "0x0058e560",
-    "?Remove@CallSink@@QAEXUDeferredCall@@@Z": "0x0058e7d0"
+    "?Remove@CallSink@@QAEXUDeferredCall@@@Z": "0x0058e7d0",
+    "?Find@RecordTable@@QAE_NPAURecordQuery@@PBDH@Z": "0x004cc750",
+    "?Apply@RecordTable@@QAE_NPAURecordQuery@@H@Z": "0x004cd0a0",
+    "?Revert@RecordTable@@QAEXPAURecordQuery@@H@Z": "0x004cd460",
+    "?GetType@TypedObject@@QAEHXZ": "0x006b6e20",
+    "?ResetNode@NodeOwner@@QAEXH@Z": "0x004f1670",
+    "?SetProperty@SceneNode@@QAEXPAX@Z": "0x006ea1a0",
+    "?UpdateProperties@SceneNode@@QAEXXZ": "0x006eb0e0",
+    "?UpdateEffects@SceneNode@@QAEXXZ": "0x006eb380",
+    "?Update@SceneNode@@QAEXMHH@Z": "0x006eb000",
+    "?g_kNameBuffers@@3UNameBuffers@@A": "0x007cb478",
+    "?Get@NameBuffers@@QAEPADXZ": "0x004d51b0",
+    "?g_acNumberedName@@3QBDB": "0x007a8e98",
+    "?SetName@NamedNode@@QAEXPBD@Z": "0x006ea1a0",
+    "?Assign@NameString@@QAEXPBD@Z": "0x006e7cd0"
   }
 }
