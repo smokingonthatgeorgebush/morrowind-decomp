@@ -1,4 +1,4 @@
-// Small release, delete and lookup helpers. Class and member names are working
+// Small release and delete helpers. Class and member names are working
 // names unless a header already has the class.
 #include <game/iterated_list.h>
 
@@ -89,37 +89,6 @@ void DeleteWindows() {                          // 0x0060b130
     g_pSecondWindow = 0;
     ShutdownWindowsFirst();
     ShutdownWindowsSecond();
-}
-
-struct KeyedTable {
-    void* m_pField00;
-    void** m_apItems;                           // +0x04
-};
-struct KeyedEntry {
-    void* m_pField00;
-    int m_iKey;                                 // +0x04
-    KeyedTable* m_pTable;                       // +0x08
-};
-
-class KeyedLookup {
-public:
-    void* Find(int iKey, int iIndex);           // 0x004997a0
-    void* m_pField00;
-    IteratedList m_kEntries;                    // +0x04
-};
-
-// NOT MATCHING YET (0x004997a0): 2 bytes short; the original keeps the zero
-// result in a register from before the walk.
-void* KeyedLookup::Find(int iKey, int iIndex) {
-    void* pResult = 0;
-    for (IteratedList::Node* p = m_kEntries.GetFirst(); p; p = m_kEntries.GetNext()) {
-        if (((KeyedEntry*)p->m_pData)->m_iKey == iKey) {
-            KeyedEntry* pEntry = (KeyedEntry*)p->m_pData;
-            if (pEntry->m_pTable) return pEntry->m_pTable->m_apItems[iIndex];
-            break;
-        }
-    }
-    return pResult;
 }
 
 struct ListOwnerObject {
