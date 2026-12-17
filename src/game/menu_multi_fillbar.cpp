@@ -16,7 +16,7 @@ static inline void SetFloatProperty(Element* pElement, const UI_ID& idProperty, 
     pElement->SetProperty((Property)idProperty, kValue, 2);
 }
 
-void UI_SetMultiFillBar(int iCurrent, int iMax) {
+void UI_SetMultiFillBar(int iCurrent, int iMax, float fA, float fB, float fC) {
     Element* pMenu = UI_FindMenu(g_idMenuMulti);
     if (pMenu) {
         pMenu->TimingUpdate();

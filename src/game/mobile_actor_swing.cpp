@@ -12,7 +12,7 @@
 void CombatPhysicalHitDetection(MobileActor* pActor);                          // 0x00554960
 bool CombatHitRoll(MobileActor* pActor, int i1, int i2);          // 0x00555290
 bool CombatBlockRoll(MobileActor* pActor);                          // 0x005557f0
-void FUN_005f5410(int i1, int i2, float f1, float f2, float f3);   // 0x005f5410
+void UI_SetMultiFillBar(int i1, int i2, float f1, float f2, float f3);   // 0x005f5410
 
 void MobileActor::StopAlliesFighting() {
     MobileActor* pTarget = m_kActionData.m_pTarget;
@@ -80,7 +80,7 @@ void MobileActor::DamageReadiedWeapon() {
             m_pReference->UpdateShield();
             if (m_cActorType == 2) {
                 UI_SetCurrentMagicIcon(0);
-                FUN_005f5410(1, 1, 1.0f, 0.5f, 0.5f);
+                UI_SetMultiFillBar(1, 1, 1.0f, 0.5f, 0.5f);
             }
         }
     }

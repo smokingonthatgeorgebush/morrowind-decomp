@@ -4,7 +4,7 @@
 extern UI_ID g_idMenuConsole_scroll_pane;       // 0x007d2eb4
 extern UI_ID g_idPartScrollPane_pane;           // 0x007d821c
 
-void FUN_0063d760(Element* pElement, int iA, int iB, int iC, int iD);   // 0x0063d760
+bool UI_SaveMenuGeometry(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x0063d760
 
 bool UI_ConsoleFlagRows(Element* pElement, int iA, int iB, int iC, int iD) {
     Element* pMenu = pElement->GetTopLevelParent();
@@ -15,6 +15,6 @@ bool UI_ConsoleFlagRows(Element* pElement, int iA, int iB, int iC, int iD) {
         pMenu->TimingUpdate();
         pMenu->PerformLayout(1);
     }
-    FUN_0063d760(pElement, iA, iB, iC, iD);
+    UI_SaveMenuGeometry(pElement, iA, iB, iC, (Element*)iD);
     return true;
 }

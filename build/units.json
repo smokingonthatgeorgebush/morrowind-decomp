@@ -4740,6 +4740,10 @@
         {
           "address": "0x00602270",
           "name": "?UI_PrefsToggleCursorOff@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x00602170",
+          "name": "?UI_PrefsAISlider@@YA_NXZ"
         }
       ]
     },
@@ -6059,7 +6063,7 @@
       "functions": [
         {
           "address": "0x005d1ad0",
-          "name": "?UI_UpdateInventoryMenu@@YAXXZ"
+          "name": "?UI_UpdateInventoryMenu@@YAXHFHHH@Z"
         }
       ]
     },
@@ -6351,7 +6355,7 @@
       "functions": [
         {
           "address": "0x005f5410",
-          "name": "?UI_SetMultiFillBar@@YAXHH@Z"
+          "name": "?UI_SetMultiFillBar@@YAXHHMMM@Z"
         }
       ]
     },
@@ -120476,7 +120480,7 @@
         },
         {
           "address": "0x005d25b0",
-          "name": "?CancelDeferredCall@@YA_NXZ"
+          "name": "?CancelDeferredCall@@YA_NHHHHH@Z"
         }
       ]
     },
@@ -120696,7 +120700,7 @@
       "functions": [
         {
           "address": "0x00642820",
-          "name": "?UI_RaiseAndSelect@@YA_NPAVElement@@@Z"
+          "name": "?UI_RaiseAndSelect@@YA_NPAVElement@@HHHH@Z"
         },
         {
           "address": "0x005bcf90",
@@ -120796,7 +120800,7 @@
         },
         {
           "address": "0x00645090",
-          "name": "?UI_ActivateOption@@YA_NPAVElement@@HHH@Z"
+          "name": "?UI_ActivateOption@@YA_NPAVElement@@HHH0@Z"
         },
         {
           "address": "0x005b1600",
@@ -120917,6 +120921,16 @@
         {
           "address": "0x0064e560",
           "name": "?_Min@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@F@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@FU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@F@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@F@2@@std@@KAPAU_Node@12@PAU312@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_loading_screen.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005ded20",
+          "name": "?UI_ShowLoadingMenu@@YAXPBDM@Z"
         }
       ]
     }

@@ -118,7 +118,7 @@ bool QueueDeferredCall() {                      // 0x005d2560
     return true;
 }
 
-bool CancelDeferredCall() {                     // 0x005d25b0
+bool CancelDeferredCall(int iA, int iB, int iC, int iD, int iE) {   // 0x005d25b0
     DeferredCall kCall;
     kCall.m_pfnHandler = DeferredHandler;
     kCall.m_iElement = FindMenuElement(g_usDeferredMenuID);

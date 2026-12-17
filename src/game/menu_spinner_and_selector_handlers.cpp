@@ -144,7 +144,7 @@ extern UI_ID g_idMenuBook;                      // 0x007d2a18
 extern Reference* g_pBookReference;             // 0x007d2b24
 extern bool g_bBookKeepMenuMode;                // 0x007d2b28
 void __cdecl UI_ClearMagicLists();              // 0x005ad630
-void __cdecl FUN_005d25b0(int iA, int iB, int iC, int iD, int iE);   // 0x005d25b0
+bool __cdecl CancelDeferredCall(int iA, int iB, int iC, int iD, int iE);   // 0x005d25b0
 void __cdecl LeaveServiceMode(int iID);         // 0x00595270
 class Reference {
 public:
@@ -182,7 +182,7 @@ bool UI_TakeBook() {                            // 0x005adb30
         g_pBookReference->Activate(pPlayer->m_pReference, 0);
         DestroyBookMenu();
         UI_ClearMagicLists();
-        FUN_005d25b0(0, 0, 0, 0, 0);
+        CancelDeferredCall(0, 0, 0, 0, 0);
         g_pMenuSounds->Play("Book close", 0, 0,
             g_pBookGame->m_pSettings->m_ucEffectVolume * g_pBookGame->m_pSettings->m_ucMasterVolume / 250, 1.0f, 0);
         if (g_pBookReference || g_bBookKeepMenuMode) LeaveServiceMode((unsigned short)g_idMenuBook);

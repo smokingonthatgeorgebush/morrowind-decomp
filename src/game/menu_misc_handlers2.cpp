@@ -26,7 +26,7 @@ void UI_TraceDialogMenuClose(Element* pMenu) {
 
 extern UI_ID g_idMenuCreateClass;           // 0x007d3288
 
-void FUN_0061db40();
+void UI_RefreshSkillsMenu();
 void UI_SetSkillsMenuContents(int iSkills, int iType);   // 0x0061dc00
 
 bool UI_CloseCreateClassMenu(Element* pSource) {
@@ -41,7 +41,7 @@ bool UI_CloseCreateClassMenu(Element* pSource) {
 
 bool UI_ClassPickerEvent(Element* pSource, int iB, int iC, int iD, int iE) {
     if (pSource) {
-        FUN_0061db40();
+        UI_RefreshSkillsMenu();
         UI_SetSkillsMenuContents(iE, 0);
     }
     return true;

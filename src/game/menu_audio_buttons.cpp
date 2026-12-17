@@ -104,6 +104,9 @@ bool UI_AudioDetailSlider() {
 // Also tried: a PropertyValue local for the GetProperty result (with and without
 // the int copy), a float volume local, an AudioController* local. The original
 // has one more 4-byte stack slot than any of these produce.
+// Retried with the inline-conversion idiom: passing the int to an inline helper
+// does give the second slot, but the multiply then comes before the audio
+// controller is loaded (9 bytes differ), with or without the controller passed in.
 bool UI_AudioMusicSlider() {
     Element* pMenu = UI_FindMenu(g_idMenuAudio);
     if (pMenu) {

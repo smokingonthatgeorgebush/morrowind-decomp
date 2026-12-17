@@ -2,7 +2,8 @@
 // NOT MATCHING YET (0x00595f30): 115 vs 119 bytes. The original keeps the slider value
 // in a stack int (push ecx frame) and doubles the scaled float with "fadd st,st"; folding
 // *0.01f*2 gives one fmul, and "f + f" forms drop the int copy. Tried int/long locals, a
-// separate float local, and the word-key form.
+// separate float local, and the word-key form. The inline-conversion idiom
+// gives the fadd but still no `push ecx` slot (117 bytes).
 #include <game/ui.h>
 #include <game/world_controller.h>
 

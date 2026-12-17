@@ -697,7 +697,7 @@ extern UI_ID g_idMenuLoading_fill;    // 0x007d41ea
 extern UI_ID g_idMenuNotify3;         // 0x007d4d10
 extern UI_ID g_idMenuMulti_button_info;   // 0x007d4a64
 // Opens the loading screen's menu with a message and a fill amount.
-void UI_ShowLoadingMenu(const char* pcText, int iProgress);   // 0x005ded20
+void UI_ShowLoadingMenu(const char* pcText, float fProgress);   // 0x005ded20
 void UI_SetupLoadingMenu(Element* pMenu);       // 0x005deb50: working name
 extern bool g_bLoadingMenuShown;                // 0x007d4294: working name
 // Advances the loading bar; redraws the screen. Working names.

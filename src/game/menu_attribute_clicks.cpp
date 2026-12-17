@@ -9,8 +9,8 @@ extern char g_szOne[];                          // 0x007b6114
 extern char g_szTwo[];                          // 0x007b6118
 
 void UpdateTextSelectColorForState(Element* pElement, Property eProperty, int iA, int iB, Element* pSource);
-void FUN_005a73d0(int iA, int iB, int iC, int iD, int iE);
-void FUN_005a74c0(int iA, int iB, int iC, int iD, int iE);
+bool UI_BarterPriceDown(int iA, int iB, int iC, int iD, int iE);
+bool UI_BarterPriceUp(int iA, int iB, int iC, int iD, int iE);
 
 bool UI_AttributeOneClick(Element* pElement, int iB, int iC, int iD, int iE) {
     if (pElement) {
@@ -37,7 +37,7 @@ bool UI_BarterPressedA(int iA, int iB, int iC, int iD, int iE) {
         kOne.m_iInteger = 1;
         pMenu->SetProperty(g_idMenuBarter_pressed, kOne, 1);
         g_dwUnknown7D2874 = 0;
-        FUN_005a73d0(iA, iB, iC, iD, iE);
+        UI_BarterPriceDown(iA, iB, iC, iD, iE);
     }
     return true;
 }
@@ -49,7 +49,7 @@ bool UI_BarterPressedB(int iA, int iB, int iC, int iD, int iE) {
         kOne.m_iInteger = 1;
         pMenu->SetProperty(g_idMenuBarter_pressed, kOne, 1);
         g_dwUnknown7D2874 = 0;
-        FUN_005a74c0(iA, iB, iC, iD, iE);
+        UI_BarterPriceUp(iA, iB, iC, iD, iE);
     }
     return true;
 }

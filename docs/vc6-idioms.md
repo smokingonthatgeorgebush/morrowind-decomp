@@ -927,3 +927,15 @@ When both arms of an if/else do the same compare and `return 1`, VC6 shares the
 an inline helper that returns early from the first arm (`if (a > b) { if (...)
 return 1; return 0; }`), and return the helper's result (`NearlyEqual`,
 0x005547e0).
+
+## An int that visits the stack before fild
+
+`mov [esp+n],eax; fild [esp+n]` for a value that was just read through a
+pointer (and a frame one slot larger than yours) is an inline conversion
+helper, `static inline float F(int i) { return i * 0.01f; }`, called with the
+read as its argument. Written in place, VC6 loads it with `fild [eax]`
+(UI_PrefsAISlider, 0x00602170).
+
+A branch that lands a few bytes early or late after an `if (!pMenu)` block can
+mean a following call belongs inside the block (UI_ShowLoadingMenu, whose float
+argument is also copied as a dword).

@@ -286,10 +286,10 @@ Element* __cdecl UI_FindMenu(UI_ID id);         // 0x00595370
 extern bool g_bUnknown7D5DD4;                   // 0x007d5dd4
 extern UI_ID g_idMenuSave_savegame;                // 0x007d5d94
 extern UI_ID g_idMenuSave;                     // 0x007d5c20
-void __cdecl FUN_00595e20();                    // 0x00595e20
-void __cdecl FUN_0064caa0(void* pItem, int iValue);
+void __cdecl UI_RequestClearHelpMenu();                    // 0x00595e20
+void __cdecl UI_SetPartSelectState1(Element* pElement, bool bForward);
 void __cdecl UpdateTextSelectColorForState(Element* pElement, short sProperty, int iFirst, int iSecond, Element* pItem);
-void __cdecl FUN_0064cb20(Element* pElement, int iValue);
+void __cdecl UI_SetPartSelectState4(Element* pElement, bool bForward);
 void __cdecl FUN_0064ce30(Element* pElement, int iFirst, int iSecond, int iThird, Element* pOther);
 void __cdecl FUN_005c8c60(Element* pElement);
 
@@ -298,19 +298,19 @@ bool UI_PickSaveGame(int iFirst, int iSecond, int iThird, int iFourth, Element* 
     if (pMenu) {
         pMenu->TimingUpdate();
         g_bUnknown7D5DD4 = true;
-        FUN_00595e20();
+        UI_RequestClearHelpMenu();
         PropertyKey kKey = *(PropertyKey*)&g_idMenuSave_savegame;
         void* pItem = pMenu->GetProperty(kKey, 8, 0, 0).m_pPointer;
         if (pItem) {
-            FUN_0064caa0(pItem, 0);
+            UI_SetPartSelectState1((Element*)pItem, false);
             UpdateTextSelectColorForState((Element*)pItem, (short)0x8032, 0, 0, (Element*)pItem);
         }
-        FUN_0064cb20(pElement, 0);
+        UI_SetPartSelectState4(pElement, false);
         FUN_0064ce30(pElement, 0, 0, 0, pElement);
         PropertyValue kValue;
         kValue.m_pPointer = pElement;
         pMenu->SetProperty((Property)(unsigned short)g_idMenuSave_savegame, kValue, 8);
-        FUN_00595e20();
+        UI_RequestClearHelpMenu();
         FUN_005c8c60(pElement);
         pMenu->PerformLayout(1);
     }
