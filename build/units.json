@@ -7271,7 +7271,7 @@
         },
         {
           "address": "0x0063cc30",
-          "name": "?FUN_0063cc30@@YAXPAVElement@@@Z"
+          "name": "?FUN_0063cc30@@YAPAVElement@@PAV1@@Z"
         },
         {
           "address": "0x00642850",
@@ -120941,6 +120941,58 @@
         {
           "address": "0x005c8c60",
           "name": "?UI_OpenInputSaveMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_console_and_quantity_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005b20e0",
+          "name": "?UI_SetupConsoleLayout@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x005b1f60",
+          "name": "?UI_SetupConsoleMenu@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x005b2c20",
+          "name": "?UI_PrintConsoleLine@@YAXPBD_N@Z"
+        },
+        {
+          "address": "0x005d3b60",
+          "name": "?UI_ConfirmItemQuantity@@YA_NXZ"
+        },
+        {
+          "address": "0x005a0610",
+          "name": "?UI_PickListedAttribute@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x005b7830",
+          "name": "?UI_UpdateContentsEncumbrance@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_attribute_birthsign_and_armor_handlers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005cdc30",
+          "name": "?UI_UpdateArmorRating@@YAXXZ"
+        },
+        {
+          "address": "0x005a0350",
+          "name": "?UI_SetupAttributesList@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x005a04d0",
+          "name": "?UI_OpenAttributesList@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x005aaa20",
+          "name": "?UI_OpenBirthSignMenu@@YAXXZ"
         }
       ]
     },

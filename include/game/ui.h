@@ -127,6 +127,9 @@ public:
     void FUN_005837e0(Element* pElement);
     void SetMenuID(UI_ID id);                      // 0x00589680: working name; makes this a menu with the given id
     void ReattachToParent(Element* pParent);
+    void FUN_005784d0(int iUnknown);                // 0x005784d0
+    void FUN_005780f0();                            // 0x005780f0
+    Element* CreateBlock(UI_ID id, int iUnknown);   // 0x00588980: working name
     int GetUnknown104();                            // 0x0058a750: working name; follows the parent chain
     int GetUnknown108();                            // 0x0058a780: working name
     int GetInheritedWidth();                        // 0x0041d1b0: working name; absolute value
@@ -193,7 +196,9 @@ public:
     int m_iUnknown110;                              // +0x110: likewise
     bool m_bFlagAutoWidth;                          // +0x114
     bool m_bFlagAutoHeight;                         // +0x115
-    char m_pad116[0x120 - 0x116];
+    char m_pad116[2];
+    float m_fUnknown118;                            // +0x118: the console's scroll pane sets 1
+    float m_fUnknown11C;                            // +0x11C: likewise
     float m_fAbsolutePositionAlignX;                // +0x120
     float m_fAbsolutePositionAlignY;                // +0x124
     int m_iMinWidth;                                // +0x128: working names for these four

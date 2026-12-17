@@ -2906,6 +2906,15 @@
     "?g_idMenuBarter_Filter3@@3FA": "0x007d2852",
     "?g_idMenuBarter_Filter4@@3FA": "0x007d26ac",
     "?g_idMenuBarter_Filter5@@3FA": "0x007d2850",
-    "?DebugTrace@@YAXPBDZZ": "0x006e9a00"
+    "?DebugTrace@@YAXPBDZZ": "0x006e9a00",
+    "?g_bUnknown7B2CB4@@3_NA": "0x007b2cb4",
+    "?g_bUnknown7B2CB5@@3_NA": "0x007b2cb5",
+    "?g_iConsoleBufferLines@@3HA": "0x007b5b34",
+    "?SetText@TooltipElement@@QAEPAVElement@@FPBDHH@Z": "0x00588be0",
+    "?Select@SelectionWorld@@QAEXPAXHH@Z": "0x00411050",
+    "?GetCount@RecordKind@@QAEHXZ": "0x004ee8b0",
+    "?g_bCompanionShare@@3_NA": "0x007d318c",
+    "?g_fCompanionValue@@3MA": "0x007d3188",
+    "?CreateBlock@Element@@QAEPAV1@FH@Z": "0x00588980"
   }
 }
