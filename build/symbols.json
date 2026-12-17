@@ -2690,6 +2690,21 @@
     "?_Nil@?$_Tree@JU?$pair@$$CBJH@std@@U_Kfn@?$map@JHU?$less@J@std@@V?$allocator@H@2@@2@U?$less@J@2@V?$allocator@H@2@@std@@1PAU_Node@12@A": "0x007d1dd8",
     "??1Record36@@QAE@XZ": "0x0041f280",
     "?_Construct@std@@YAXPAURecord16@@ABU2@@Z": "0x00423bb0",
-    "?_Construct@std@@YAXPAURecord36@@ABU2@@Z": "0x00423d20"
+    "?_Construct@std@@YAXPAURecord36@@ABU2@@Z": "0x00423d20",
+    "?Apply@FourSetter@@QAEXXZ": "0x00429870",
+    "??1OwnedFirst@@QAE@XZ": "0x00404380",
+    "??1OwnedThird@@QAE@XZ": "0x0045c8e0",
+    "?Receive@RefReceiver@@QAEXV?$NiPointer@VNiRefObject@@@@@Z": "0x00405840",
+    "?Visit@ListItem@@QAEXH@Z": "0x00438df0",
+    "?WriteBytes@CountingStream@@QAEHPBXH@Z": "0x006941a0",
+    "?ShowWarning@@YAXPBDZZ": "0x00477400",
+    "?SetSize@GrowingArray@@QAEXH@Z": "0x00459e70",
+    "?SetAt@GrowingArray@@QAEXHH@Z": "0x00431180",
+    "?g_pOwnedObject@@3PAUOwnedObject@@A": "0x007c9f74",
+    "??1OwnedObject@@QAE@XZ": "0x004934a0",
+    "?g_pfnOwnedObjectHandler@@3P6AXXZA": "0x007c29e4",
+    "?DefaultOwnedObjectHandler@@YAXXZ": "0x00693f80",
+    "?Attach@Target@@QAEXPAUAttachable@@@Z": "0x006c9220",
+    "?FinishAttach@@YAXPAUTarget@@@Z": "0x0047c180"
   }
 }
