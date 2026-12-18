@@ -3044,6 +3044,9 @@
     "?g_bUnknown7D3B64@@3_NA": "0x007d3b64",
     "?LoadGame@SaveGameData@@QAE_NPBD@Z": "0x004c4800",
     "?g_idUnknown7D4318@@3FA": "0x007d4318",
-    "?g_idUnknown7D4446@@3FA": "0x007d4446"
+    "?g_idUnknown7D4446@@3FA": "0x007d4446",
+    "?Apply@PendingOwner@@QAEXHH@Z": "0x0048f5f0",
+    "?g_bFirstPending@@3_NA": "0x007c9a88",
+    "?g_bSecondPending@@3_NA": "0x007c9c90"
   }
 }

@@ -71,13 +71,13 @@ extern UI_ID g_idMenuInputSave;                 // 0x007d381c
 extern UI_ID g_idMenuInputSave_NameSpace;       // 0x007d386c
 extern UI_ID g_idMenuInputSave_SaveGame;        // 0x007d38a4
 Element* __cdecl CreateSkillsMenu(UI_ID id);    // 0x00595400
-void __cdecl FUN_005c89b0(Element* pMenu);      // 0x005c89b0
+void __cdecl UI_BuildSaveNameMenu(Element*);   // 0x005c89b0
 
 void UI_OpenInputSaveMenu(Element* pEntry) {    // 0x005c8c60
     Element* pMenu = UI_FindMenu(g_idMenuInputSave);
     if (!pMenu) {
         pMenu = CreateSkillsMenu(g_idMenuInputSave);
-        FUN_005c89b0(pMenu);
+        UI_BuildSaveNameMenu(pMenu);
         g_pWorldController->m_pMenuController->m_pMenuInputController->FlushBufferedTextEvents();
     }
     PropertyKey kName = *(PropertyKey*)&g_idMenuInputSave_NameSpace;

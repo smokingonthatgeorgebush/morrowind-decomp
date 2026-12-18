@@ -15,7 +15,7 @@ extern ClassGame* g_pClassGame;                     // 0x007c67dc
 Element* __cdecl CreateSkillsMenu(UI_ID id);        // 0x00595400
 void __cdecl FUN_005ae740(Element* pMenu);          // 0x005ae740
 void __cdecl FUN_005aef40(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x005aef40
-void __cdecl FUN_0064cb20(Element* pElement, int iArg);   // 0x0064cb20
+void __cdecl UI_SetPartSelectState4(Element*, bool);   // 0x0064cb20
 bool UI_RequestMenuModeOn(UI_ID id);                // 0x00595230
 void UI_ChooseClassScroll();                        // 0x00649bb0: working name
 void UI_ChooseClassKey();                           // 0x00727b50: working name
@@ -35,7 +35,7 @@ void UI_OpenChooseClassMenu() {   // 0x005afa00
     PropertyKey kSelected = *(PropertyKey*)&g_idMenuChooseClass_SelectedText;
     Element* pSelected = (Element*)pMenu->GetProperty(kSelected, 8, 0, 0).m_pPointer;
     if (!pSelected) {
-        FUN_0064cb20(g_pChooseClassFirstEntry, 1);
+        UI_SetPartSelectState4(g_pChooseClassFirstEntry, 1);
         pMenu->SetProperty((Property)(unsigned short)g_idMenuChooseClass_SelectedText, (int)g_pChooseClassFirstEntry, 8);
         pSelected = g_pChooseClassFirstEntry;
     }

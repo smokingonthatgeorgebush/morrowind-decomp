@@ -47,7 +47,7 @@ bool UI_InventorySelectFilterHasCharge() {
 
 extern UI_ID g_idMenuLevelUp;                    // 0x007d4010
 
-void FUN_005da050();
+void __cdecl UI_OpenLevelUpMenu();   // 0x005da050
 
 void UI_RefreshLevelUpMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuLevelUp);
@@ -56,7 +56,7 @@ void UI_RefreshLevelUpMenu() {
         kNone.m_iInteger = (short)0x80BD;
         pMenu->SetProperty((Property)0xFFFF801C, kNone, 0x10);
     } else {
-        FUN_005da050();
+        UI_OpenLevelUpMenu();
     }
     UI_RequestMenuModeOn(g_idMenuLevelUp);
 }

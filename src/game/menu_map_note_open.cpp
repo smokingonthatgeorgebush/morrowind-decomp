@@ -12,14 +12,14 @@ extern UI_ID g_idMenuNote_text;                     // 0x007d4878
 extern UI_ID g_idMenuNote_cell;                     // 0x007d47da
 extern UI_ID g_idMenuNote_delete_button;            // 0x007d4814: working name
 
-void __cdecl FUN_005f06d0(Element* pMenu);          // 0x005f06d0
+void __cdecl UI_BuildMapNoteEditMenu(Element*);   // 0x005f06d0
 void __cdecl FUN_00643780(Element* pElement, std::string kText);   // 0x00643780
 
 void __cdecl UI_OpenMapNoteMenu(Cell* pCell, int iX, int iY, MapNote* pNote) {   // 0x005f0950
     Element* pMenu = UI_FindMenu(g_idMenuNote);
     if (!pMenu) {
         pMenu = UI_CreateMenu(g_idMenuNote);
-        FUN_005f06d0(pMenu);
+        UI_BuildMapNoteEditMenu(pMenu);
         g_pWorldController->m_pMenuController->m_pMenuInputController->FlushBufferedTextEvents();
     }
     pMenu->SetProperty((Property)(unsigned short)g_idMenuNote_cell, (int)pCell, 8);

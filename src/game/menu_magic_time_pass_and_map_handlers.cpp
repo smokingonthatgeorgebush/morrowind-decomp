@@ -63,12 +63,12 @@ void UI_EndTimePass() {                         // 0x00634fa0
 
 extern UI_ID g_idMenuMap;                       // 0x007d45f2
 extern UI_ID g_idMenuMap_last_door;             // 0x007d472c
-void __cdecl FUN_005eefe0();                    // 0x005eefe0
+void __cdecl UI_MapDragStep();   // 0x005eefe0
 
 bool UI_ClearMapDoor(Element* pElement, int iA, int iB, int iC, Element* pSource) {   // 0x005ef550
     DeferredCall kCall;
     kCall.m_pElement = pSource;
-    kCall.m_pfnHandler = FUN_005eefe0;
+    kCall.m_pfnHandler = UI_MapDragStep;
     ((CallSink*)g_pWorldController->m_pMenuController->m_pMenuInputController)->Remove(kCall);
     Element* pMenu = UI_FindMenu(g_idMenuMap);
     PropertyKey kDoor = *(PropertyKey*)&g_idMenuMap_last_door;
@@ -108,7 +108,7 @@ void UI_UpdateEnchantmentCost(int iCost) {      // 0x005c6510
 
 extern UI_ID g_idMenuCtrls_key;                 // 0x007d3378
 extern UI_ID g_idMenuCtrls_action_number;       // 0x007d33e0
-void __cdecl FUN_005f96b0();                    // 0x005f96b0
+void __cdecl UI_MarkThreeElements();   // 0x005f96b0
 void __cdecl FUN_005bc900();                    // 0x005bc900
 
 static inline void DimElement(Element* pElement) {
@@ -124,7 +124,7 @@ bool UI_BeginRebind(Element* pElement, int iA, int iB, int iC, Element* pSource)
         pKey = pRow->Get58(g_idMenuCtrls_key);
     }
     DimElement(pKey->m_pParent);
-    FUN_005f96b0();
+    UI_MarkThreeElements();
     g_pWorldController->m_pInputController->FlushKeyboardInput();
     g_pWorldController->m_pMouseController->SetCursor(-1, 0);
     UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x288), 0, true);

@@ -26,9 +26,9 @@ extern "C" void UI_CreatePartHorizontalScrollPane();                     // 0x00
 extern "C" void UI_CreatePartButton();                     // 0x00639420
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
 bool UI_CloseRepairServiceMenu();                   // 0x00615520
-void __cdecl FUN_00616630();                        // 0x00616630
-void __cdecl FUN_00618130();                        // 0x00618130
-void __cdecl FUN_00619590();                        // 0x00619590
+bool __cdecl UI_CloseSpellsServiceMenu();   // 0x00616630
+bool __cdecl UI_CloseTrainingServiceMenu();   // 0x00618130
+bool __cdecl UI_CloseTravelServiceMenu();   // 0x00619590
 
 struct OwnedElement {
     void SetOwner(Element* pOwner);                 // 0x0057b850: working name
@@ -124,7 +124,7 @@ void UI_BuildSpellServiceMenu(Element* pMenu) {   // 0x00616120
         g_pWorldController->GetMobilePlayer()->GetGoldHeld());
     pFooter->CreateLabel((UI_ID)0xFFFF80B4, pcBuffer, 0, 0);
     Element* pOk = pFooter->CreateWidget(g_idMenuServiceSpells_Okbutton, (int)UI_CreatePartButton, 0);
-    pOk->SetProperty((Property)0xFFFF8035, (int)FUN_00616630, 0x20);
+    pOk->SetProperty((Property)0xFFFF8035, (int)UI_CloseSpellsServiceMenu, 0x20);
     pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1A));
 }
 
@@ -171,7 +171,7 @@ void UI_BuildTrainingServiceMenu(Element* pMenu) {   // 0x006178e0
         g_pWorldController->GetMobilePlayer()->GetGoldHeld());
     pFooter->CreateLabel((UI_ID)0xFFFF80B4, pcBuffer, 0, 0);
     Element* pOk = pFooter->CreateWidget(g_idMenuServiceTraining_Okbutton, (int)UI_CreatePartButton, 0);
-    pOk->SetProperty((Property)0xFFFF8035, (int)FUN_00618130, 0x20);
+    pOk->SetProperty((Property)0xFFFF8035, (int)UI_CloseTrainingServiceMenu, 0x20);
     pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1A));
 }
 
@@ -225,6 +225,6 @@ void UI_BuildTravelServiceMenu(Element* pMenu) {   // 0x00618f00
     pOk->SetAutoWidth(true);
     pOk->SetAutoHeight(true);
     pOk->SetProperty((Property)0xFFFF800A, (int)"MenuServiceTravel_Cancelbutton", 8);
-    pOk->SetProperty((Property)0xFFFF8035, (int)FUN_00619590, 0x20);
+    pOk->SetProperty((Property)0xFFFF8035, (int)UI_CloseTravelServiceMenu, 0x20);
     pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34));
 }

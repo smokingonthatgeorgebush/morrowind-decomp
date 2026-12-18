@@ -23,7 +23,7 @@ extern "C" void UI_CreatePartTextSelect();                     // 0x0064c180
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
 bool __cdecl ReturnTrueHandler(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00727b50
 void __cdecl FUN_0061c0d0();                        // 0x0061c0d0
-void __cdecl FUN_0061c830();                        // 0x0061c830
+bool __cdecl UI_CloseSetValues();   // 0x0061c830
 void __cdecl FUN_0061b870();                        // 0x0061b870
 void __cdecl FUN_0061fdd0();                        // 0x0061fdd0
 void __cdecl FUN_0061f890();                        // 0x0061f890
@@ -98,7 +98,7 @@ void UI_BuildSetValuesMenu(Element* pMenu) {   // 0x0061a690
     pOk->m_iBorderRight = 2;
     Element* pDelete = pFooter->CreateWidget(g_idMenuSetValues_Deletebutton, (int)UI_CreatePartButton, 0);
     pDelete->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34B));
-    pDelete->SetProperty((Property)0xFFFF8035, (int)FUN_0061c830, 0x20);
+    pDelete->SetProperty((Property)0xFFFF8035, (int)UI_CloseSetValues, 0x20);
     pDelete->m_iBorderAllSides = 0;
     pDelete->m_iBorderRight = 2;
     Element* pCancel = pFooter->CreateWidget(g_idMenuSetValues_Cancelbutton, (int)UI_CreatePartButton, 0);

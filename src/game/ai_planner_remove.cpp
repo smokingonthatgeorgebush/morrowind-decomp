@@ -17,7 +17,8 @@ static inline void DeletePackage(AIPackage* pPackage) {
 
 // NOT MATCHING YET (0x00564b30): the original stores the done flag before it
 // loads the vtable; ours loads first. Tried an inline helper by pointer and by
-// reference, a separate interface local and writing through the slot.
+// reference, a separate interface local, writing through the slot and mixing the
+// local with the slot between the store and the call (all longer).
 void AIPlanner::RemovePackages(bool bAll) {
     if (!bAll && m_iNextOpenPackageIndex == 1 && m_pMobileActor && m_pMobileActor->GetBaseAIPackageConfig()) return;
     if (m_iNextOpenPackageIndex && m_iCurrentPackageIndex != -1) {

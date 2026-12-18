@@ -178,7 +178,7 @@ bool UI_ApplyElementColour(Element* pSource, int iA, int iB, int iC, Element* pT
 extern UI_ID g_idMenuSwimFillBar;              // 0x007d71d0
 extern UI_ID g_idMenuSwimFillBar_fillbar;             // 0x007d718c
 Element* __cdecl UI_FindHelpLayerMenu(UI_ID id);        // 0x00595a10
-void __cdecl FUN_00630190();                    // 0x00630190
+void __cdecl UI_UpdateSwimFillBar();   // 0x00630190
 
 void UI_UpdateSwimFill(float fCurrent) {                   // 0x006300e0
     Element* pMenu = UI_FindHelpLayerMenu(g_idMenuSwimFillBar);
@@ -191,7 +191,7 @@ void UI_UpdateSwimFill(float fCurrent) {                   // 0x006300e0
             PropertyValue kValue;
             kValue.m_fFloat = fCurrent;
             pBar->SetProperty((Property)(unsigned short)g_idPartFillbar_current, kValue, 2);
-            FUN_00630190();
+            UI_UpdateSwimFillBar();
             if (pMenu->m_iUpdateReqTimestamp == 0) {
                 pMenu->TimingUpdate();
                 pMenu->PerformLayout(1);

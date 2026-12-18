@@ -22,8 +22,8 @@ bool FUN_00587970(Element* pElement, UI_ID idA, UI_ID idB, int iC, int iD);   //
 void __cdecl FUN_005e8de0(Element* pMenu);          // 0x005e8de0
 void __cdecl LoadMenuPosition(Element* pMenu, int iArg);   // 0x005972c0
 void __cdecl UI_MapHoverWorld(Element* pElement, int iProperty, int iData0, int iData1, Element* pSource);   // 0x005ed310
-void __cdecl FUN_005ed850(Element* pElement, int iProperty, int iData0, int iData1, Element* pSource);   // 0x005ed850
-void __cdecl FUN_005ec250(Element* pMenu);          // 0x005ec250
+void __cdecl UI_MapHoverLocal(Element*, int, int, int, Element*);   // 0x005ed850
+bool __cdecl UI_MapUpdateCells(Element*);   // 0x005ec250
 void UI_UpdateMapNotes();                           // 0x005e99c0
 void UI_OnMapDestroy();                             // 0x005e9830
 void UI_MapMouseOver();                             // 0x005eb650
@@ -66,12 +66,12 @@ void UI_OpenMapMenu() {   // 0x005e95a0
     pMenu->TimingUpdate();
     UI_MapHoverWorld(pMenu, 0xFFFF80B4, 0, 0, pMenu);
     UI_UpdateMapMarkers(0, 0);
-    FUN_005ec250(pMenu);
+    UI_MapUpdateCells(pMenu);
     pMenu->PerformLayout(1);
     pMenu->TimingUpdate();
-    FUN_005ed850(pMenu, 0xFFFF80B4, 0, 0, pMenu);
+    UI_MapHoverLocal(pMenu, 0xFFFF80B4, 0, 0, pMenu);
     UI_UpdateMapMarkers(0, 0);
-    FUN_005ec250(pMenu);
+    UI_MapUpdateCells(pMenu);
     pMenu->PerformLayout(1);
     pMenu->TimingUpdate();
     pMenu->SetVisible(bVisible);

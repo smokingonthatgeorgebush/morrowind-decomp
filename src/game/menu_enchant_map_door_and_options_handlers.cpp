@@ -19,7 +19,7 @@ void __cdecl FUN_005c19b0(Element* pMenu);      // 0x005c19b0
 void __cdecl FUN_00649bb0();                    // 0x00649bb0
 void __cdecl FUN_005c2a30();                    // 0x005c2a30
 void __cdecl FUN_005c6240();                    // 0x005c6240
-void __cdecl FUN_005c72a0();                    // 0x005c72a0
+bool __cdecl UI_EnchantmentFocusSpellName();   // 0x005c72a0
 
 void UI_InitEnchantmentMenu(Element* pMenu) {   // 0x005c18d0
     g_iUnknown7D3620 = 0;
@@ -32,7 +32,7 @@ void UI_InitEnchantmentMenu(Element* pMenu) {   // 0x005c18d0
     pMenu->SetProperty((Property)0xFFFF8037, (int)FUN_00649bb0, 0x20);
     pMenu->SetProperty((Property)0xFFFF8044, (int)FUN_005c2a30, 0x20);
     pMenu->SetProperty((Property)0xFFFF8043, (int)FUN_005c6240, 0x20);
-    pMenu->SetProperty((Property)0xFFFF80AE, (int)FUN_005c72a0, 0x20);
+    pMenu->SetProperty((Property)0xFFFF80AE, (int)UI_EnchantmentFocusSpellName, 0x20);
 }
 
 extern UI_ID g_idMenuMap_active_door;           // 0x007d46f4

@@ -9,8 +9,8 @@ extern UI_ID g_idMenuMagic_spell_percents;          // 0x007d4362
 extern UI_ID g_idUnknown7D4318;             // 0x007d4318
 extern UI_ID g_idUnknown7D4446;              // 0x007d4446
 
-void __cdecl FUN_0064caa0(Element* pElement, int iArg);      // 0x0064caa0
-void __cdecl FUN_0064cb20(Element* pElement, int iArg);      // 0x0064cb20
+void __cdecl UI_SetPartSelectState1(Element*, bool);   // 0x0064caa0
+void __cdecl UI_SetPartSelectState4(Element*, bool);   // 0x0064cb20
 void __cdecl TES3_ui_updateTextSelectColorForState(Element* pElement, int iProperty, int iA, int iB, Element* pSource);   // 0x0064cb60
 
 void __cdecl UI_HighlightMagicEntry(Element* pSelected) {   // 0x005e1ab0
@@ -20,10 +20,10 @@ void __cdecl UI_HighlightMagicEntry(Element* pSelected) {   // 0x005e1ab0
     for (Element** ppPower = pPowers->m_vChildren.begin(); ppPower != pPowers->m_vChildren.end(); ++ppPower) {
         Element* pPower = *ppPower;
         if (pPower == pSelected) {
-            FUN_0064cb20(pPower, 0);
+            UI_SetPartSelectState4(pPower, 0);
             TES3_ui_updateTextSelectColorForState(pPower, 0xFFFF8032, 0, 0, pPower);
         } else {
-            FUN_0064caa0(pPower, 0);
+            UI_SetPartSelectState1(pPower, 0);
             TES3_ui_updateTextSelectColorForState(pPower, 0xFFFF8032, 0, 0, pPower);
         }
         TES3_ui_updateTextSelectColorForState(pPower, 0xFFFF8032, 0, 0, pPower);
@@ -39,18 +39,18 @@ void __cdecl UI_HighlightMagicEntry(Element* pSelected) {   // 0x005e1ab0
         Element* pCost = *ppCost;
         Element* pPercent = *ppPercent;
         if (pName != pSelected && pCost != pSelected && pPercent != pSelected) {
-            FUN_0064caa0(pName, 0);
+            UI_SetPartSelectState1(pName, 0);
             TES3_ui_updateTextSelectColorForState(pName, 0xFFFF8032, 0, 0, pName);
-            FUN_0064caa0(pCost, 0);
+            UI_SetPartSelectState1(pCost, 0);
             TES3_ui_updateTextSelectColorForState(pCost, 0xFFFF8032, 0, 0, pCost);
-            FUN_0064caa0(pPercent, 0);
+            UI_SetPartSelectState1(pPercent, 0);
             TES3_ui_updateTextSelectColorForState(pPercent, 0xFFFF8032, 0, 0, pPercent);
         } else {
-            FUN_0064cb20(pName, 0);
+            UI_SetPartSelectState4(pName, 0);
             TES3_ui_updateTextSelectColorForState(pName, 0xFFFF8032, 0, 0, pName);
-            FUN_0064cb20(pCost, 0);
+            UI_SetPartSelectState4(pCost, 0);
             TES3_ui_updateTextSelectColorForState(pCost, 0xFFFF8032, 0, 0, pCost);
-            FUN_0064cb20(pPercent, 0);
+            UI_SetPartSelectState4(pPercent, 0);
             TES3_ui_updateTextSelectColorForState(pPercent, 0xFFFF8032, 0, 0, pPercent);
         }
     }

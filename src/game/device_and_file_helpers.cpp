@@ -43,7 +43,8 @@ void InputReader::Flush() {
     }
 }
 
-// NOT MATCHING YET (0x00406950): the offset pointer and the key data are
+// NOT MATCHING YET (0x00406950): (retried: dropping the data local and using a
+// byte or masked local made no difference) the offset pointer and the key data are
 // loaded in the other order.
 int InputReader::ReadKey(unsigned long* puiOffset) {
     if (m_pDevice) {
@@ -167,11 +168,9 @@ public:
     void Cancel();                              // 0x0048f900
     void Apply(int iFirst, int iSecond);        // 0x0048f5f0
     char m_pad00[0xB518];
-    bool m_bCancelled;                          // +0xB518
+    volatile bool m_bCancelled;                 // +0xB518
 };
 
-// NOT MATCHING YET (0x0048f900): the flag store comes after the
-// argument pushes.
 void PendingOwner::Cancel() {
     m_bCancelled = true;
     Apply(0, 0);

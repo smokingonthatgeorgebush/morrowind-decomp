@@ -9,7 +9,7 @@ extern bool g_bUnknown7D3E14;                   // 0x007d3e14
 
 void UI_CloseSaveMenu();   // 0x00611600
 void FUN_005feb30();   // 0x005feb30
-void FUN_005d8130();   // 0x005d8130
+void __cdecl UI_JournalShowBookmarkButtons();   // 0x005d8130
 void FUN_005d76e0();   // 0x005d76e0
 
 bool UI_CloseInputSaveMenu() {
@@ -29,7 +29,7 @@ bool UI_CloseJournalMenu() {
     bool bHadRequest = pMenu->m_iUpdateReqTimestamp != 0;
     pMenu->TimingUpdate();
     g_bUnknown7D3E14 = false;
-    FUN_005d8130();
+    UI_JournalShowBookmarkButtons();
     FUN_005d76e0();
     if (!bHadRequest && pMenu->m_iUpdateReqTimestamp) pMenu->PerformLayout(1);
     return true;

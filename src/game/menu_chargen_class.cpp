@@ -7,7 +7,7 @@ extern UI_ID g_idMenuChooseClass_Special;   // 0x007d2bd0
 extern UI_ID g_idMenuChooseClass_Favorite;  // 0x007d2b48
 
 void UI_RefreshRaceSexMenu();
-void FUN_005afa00();
+void __cdecl UI_OpenChooseClassMenu();   // 0x005afa00
 void UI_OpenCreateClassMenu();
 void BuildSkillTooltip(int iValue);
 void UI_ShowSkillHelp(int iValue);
@@ -33,7 +33,7 @@ bool UI_ClassChoiceCloseB(Element* pSource) {
 
 bool UI_ClassChoiceCloseC(Element* pSource) {
     if (pSource) {
-        FUN_005afa00();
+        UI_OpenChooseClassMenu();
         Element* pMenu = UI_FindMenu(g_idMenuClassChoice);
         if (pMenu) delete pMenu;
     }

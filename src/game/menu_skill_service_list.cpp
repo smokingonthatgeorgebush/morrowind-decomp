@@ -9,7 +9,7 @@ void __cdecl UI_CreatePartNonDragMenu();                    // 0x00642550
 extern "C" void UI_CreatePartVerticalScrollPane();                 // 0x006486a0
 void __cdecl UI_IsConsoleEvent();                    // 0x0058f790
 Element* __cdecl WidgetScrollPane_GetContentPane(Element* pScrollPane);   // 0x00649ca0
-Element* __cdecl FUN_00649d40(Element* pScrollPane);   // 0x00649d40
+Element* __cdecl UI_ScrollGetHorLayout(Element*);   // 0x00649d40
 
 struct OwnedElement {
     void SetOwner(Element* pOwner);             // 0x0057b850: working name
@@ -46,7 +46,7 @@ void UI_BuildSkillServiceList(Element* pMenu) {   // 0x0061e890
     pContent->SetProperty((Property)0xFFFF8059, kFlow, 0x10);
     pContent->SetAutoWidth(true);
     pContent->SetAutoHeight(true);
-    Element* pBar = FUN_00649d40(pList);
+    Element* pBar = UI_ScrollGetHorLayout(pList);
     PropertyValue kOff;
     kOff.m_iInteger = 0xFFFF80BE;
     pBar->SetProperty((Property)0xFFFF801C, kOff, 0x10);
