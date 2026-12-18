@@ -121517,6 +121517,48 @@
       ]
     },
     {
+      "source": "src/game/weather_sky_shape.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0043ef10",
+          "name": "?SetSkyShapeColor@WeatherController@@QAEXPAVSkyShape@@VNiColor@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_blends.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004422b0",
+          "name": "?GetBlendedUnknown100@WeatherController@@QAEMXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_particle.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00453340",
+          "name": "??0WeatherParticle@@QAE@XZ"
+        },
+        {
+          "address": "0x00451920",
+          "name": "??1WeatherParticle@@UAE@XZ"
+        },
+        {
+          "address": "0x00451a10",
+          "name": "??1WeatherRainParticle@@UAE@XZ"
+        },
+        {
+          "address": "0x00452250",
+          "name": "??1WeatherSnowParticle@@UAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/weather_destructors.cpp",
       "module": "game",
       "functions": [

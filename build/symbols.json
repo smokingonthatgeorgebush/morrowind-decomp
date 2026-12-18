@@ -3076,6 +3076,10 @@
     "?GetRotationMatrix@Reference@@QAEXPAVNiMatrix3@@H@Z": "0x004e8450",
     "?AddPlayerToSimulation@MobManager@@QAEXXZ": "0x005635d0",
     "?UI_ConsoleLogResult@@YAXPBD_N@Z": "0x005b2c20",
-    "?UI_SelectDialogueLink@@YAXHPAX@Z": "0x005c0960"
+    "?UI_SelectDialogueLink@@YAXHPAX@Z": "0x005c0960",
+    "?SetRed@SkyVertexColor@@QAEXM@Z": "0x006eced0",
+    "?SetGreen@SkyVertexColor@@QAEXM@Z": "0x006ecf20",
+    "?SetBlue@SkyVertexColor@@QAEXM@Z": "0x006ecf60",
+    "?BehavesAsExterior@Cell@@QAE_NXZ": "0x004e2320"
   }
 }
