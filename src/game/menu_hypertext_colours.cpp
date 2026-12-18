@@ -169,14 +169,14 @@ bool __cdecl UI_HyperTextMouseMove(Element* pElement, int iEvent, int iX, int iY
     Element* pPlain = pText->Get58(g_idPartHyperText_plain_text);
     PropertyKey kLast = *(PropertyKey*)&g_idPartHyperText_last_link;
     Element* pLast = (Element*)pText->GetProperty(kLast, 8, 0, 0).m_pPointer;
-    Element* pLink = pPlain->FUN_00587e20(iX, iY);
+    Element* pLink = pPlain->FindLinkAt(iX, iY);
     bool bResult = true;
     if (pLink != pLast) {
         if (pLast && pLast->GetProperty((Property)0xFFFF8032, 0x10, 0, 0).m_eProperty != (Property)0x80B4) {
             pText->GetTopLevelParent();
             UI_RestoreIdleColour(pLast, pText);
             ((UI_LinkHolder*)pText)->ClearLink(g_idPartHyperText_last_link, 0);
-            pLast->FUN_00583950();
+            pLast->UpdateSceneColour();
             pLast->UpdateSceneNodeIfShown(false);
         }
         if (pLink && pLink->GetProperty(*(PropertyKey*)&g_idPartHyperText_disabled, 0x10, 0, 0).m_eProperty != (Property)0x80BD
@@ -184,7 +184,7 @@ bool __cdecl UI_HyperTextMouseMove(Element* pElement, int iEvent, int iX, int iY
             pText->GetTopLevelParent();
             UI_ApplyOverColour(pLink, pText);
             ((UI_LinkHolder*)pText)->SetLink(g_idPartHyperText_last_link, pLink);
-            pLink->FUN_00583950();
+            pLink->UpdateSceneColour();
             pLink->UpdateSceneNodeIfShown(false);
         }
     } else {
@@ -200,7 +200,7 @@ bool __cdecl UI_HyperTextMouseEnter(Element* pElement, int iEvent, int iX, int i
     kWatch.m_pElement = pText;
     kWatch.m_pfnHandler = (void*)UI_HyperTextMouseMove;
     ((UI_HoverInput*)g_pWorldController->m_pMenuController->m_pMenuInputController)->WatchPointer(kWatch);
-    Element* pLink = pPlain->FUN_00587e20(iX, iY);
+    Element* pLink = pPlain->FindLinkAt(iX, iY);
     bool bResult = true;
     if (!pLink) {
         PropertyKey kLast = *(PropertyKey*)&g_idPartHyperText_last_link;
@@ -209,7 +209,7 @@ bool __cdecl UI_HyperTextMouseEnter(Element* pElement, int iEvent, int iX, int i
             pText->GetTopLevelParent();
             UI_ApplyIdleColour(pLink, pText);
             pText->SetProperty((Property)(unsigned short)g_idPartHyperText_last_link, UI_NullValue(), 1);
-            pLink->FUN_00583950();
+            pLink->UpdateSceneColour();
             pLink->UpdateSceneNodeIfShown(false);
         }
     } else {
@@ -218,7 +218,7 @@ bool __cdecl UI_HyperTextMouseEnter(Element* pElement, int iEvent, int iX, int i
         pText->GetTopLevelParent();
         UI_ApplyIdleColour(pLink, pText);
         pText->SetProperty((Property)(unsigned short)g_idPartHyperText_last_link, UI_NullValue(), 1);
-        pLink->FUN_00583950();
+        pLink->UpdateSceneColour();
         pLink->UpdateSceneNodeIfShown(false);
     }
     return bResult;

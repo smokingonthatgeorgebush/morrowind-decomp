@@ -2531,7 +2531,7 @@
     "?g_acLevelUpClassIconPath@@3PADA": "0x007d53f8",
     "?ResolveAssetPath@@YAHPBDPAD@Z": "0x0047a960",
     "?DisplayObjectTooltip@MenuInputController@@QAEXPAX0H@Z": "0x00590d90",
-    "?FUN_005c0960@@YAXPAX0@Z": "0x005c0960",
+    "?UI_SelectDialogueLink@@YAXPAX0@Z": "0x005c0960",
     "?FUN_00642820@@YAXPAVElement@@HHHH@Z": "0x00642820",
     "?g_idMenuMagicSelect_spell@@3FA": "0x007d44f8",
     "?FUN_005f9390@@YAXHH@Z": "0x005f9390",
@@ -2578,7 +2578,7 @@
     "?g_idUnknown7D7CF4@@3FA": "0x007d7cf4",
     "?g_idUnknown7D7C78@@3FA": "0x007d7c78",
     "?g_idUnknown7D7C80@@3FA": "0x007d7c80",
-    "?FUN_00587e20@Element@@QAEPAV1@HH@Z": "0x00587e20",
+    "?FindLinkAt@Element@@QAEPAV1@HH@Z": "0x00587e20",
     "?g_idUnknown7D36BA@@3FA": "0x007d36ba",
     "?g_idUnknown7D3602@@3FA": "0x007d3602",
     "?g_idUnknown7D36B8@@3FA": "0x007d36b8",
@@ -2604,7 +2604,7 @@
     "?g_idUnknown7D81CC@@3FA": "0x007d81cc",
     "?UpdateStatsScrollPane@@YAXPAVElement@@HHH0@Z": "0x00649870",
     "?UI_BuildEnchantmentMenu@@YAXPAVElement@@@Z": "0x005c18d0",
-    "?FUN_005c5bc0@@YAXHHHHH@Z": "0x005c5bc0",
+    "?UI_UpdateEnchantmentMenu@@YAXHHHHH@Z": "0x005c5bc0",
     "?UI_GetMessageBoxButton@@YAHXZ": "0x005f2160",
     "?FUN_0060d580@@YAXPAVInventoryTile@@@Z": "0x0060d580",
     "?g_pEnchantTile@@3PAVInventoryTile@@A": "0x007d3b68",
@@ -2627,7 +2627,7 @@
     "?CreateWidget@Element@@QAEPAV1@FHH@Z": "0x00588140",
     "?FUN_00640eb0@@YAXPAVElement@@HHH0@Z": "0x00640eb0",
     "?FUN_005cdd70@@YAPAXXZ": "0x005cdd70",
-    "?FUN_00583950@Element@@QAEXXZ": "0x00583950",
+    "?UpdateSceneColour@Element@@QAEXXZ": "0x00583950",
     "?NewGame@@YAXXZ": "0x005faea0",
     "?FUN_005e8de0@@YAXPAVElement@@@Z": "0x005e8de0",
     "?FUN_005e9830@@YAXXZ": "0x005e9830",
@@ -3075,6 +3075,7 @@
     "?AddReference@Cell@@QAEXPAVReference@@@Z": "0x004dc0a0",
     "?GetRotationMatrix@Reference@@QAEXPAVNiMatrix3@@H@Z": "0x004e8450",
     "?AddPlayerToSimulation@MobManager@@QAEXXZ": "0x005635d0",
-    "?UI_ConsoleLogResult@@YAXPBD_N@Z": "0x005b2c20"
+    "?UI_ConsoleLogResult@@YAXPBD_N@Z": "0x005b2c20",
+    "?UI_SelectDialogueLink@@YAXHPAX@Z": "0x005c0960"
   }
 }

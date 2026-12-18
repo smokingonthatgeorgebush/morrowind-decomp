@@ -93,7 +93,7 @@ public:
     // culled; always when its parent is a root, otherwise only if bUpdate.
     // Working name.
     void UpdateSceneNodeIfShown(bool bUpdate);                          // 0x00587160
-    void FUN_00583950();                                                // 0x00583950
+    void UpdateSceneColour();                                                // 0x00583950
     // Recomputes the absolute position from the parent's, flagging a change,
     // then does the same for the children. Working name.
     void UpdateAbsolutePosition();                                      // 0x00586b00
@@ -115,7 +115,7 @@ public:
     bool CheckMouseEventInElement(int iX, int iY);  // 0x00587730
     void UpdateScreenPosition();                   // 0x00587050: working name; updates the position
     void UpdateElementSceneNode();                 // 0x005871b0: working name; updates the scene node
-    Element* FUN_00587e20(int iUnknown1, int iUnknown2);   // 0x00587e20
+    Element* FindLinkAt(int iUnknown1, int iUnknown2);   // 0x00587e20
     Element* FindPartRootOrComponent(UI_ID id);                // 0x00582b80
     Element* FindChildByTag58(UI_ID id);           // 0x00582c10: working name
     Element* FindChildAfter(UI_ID id, Element** ppSkipUntil);   // 0x00582e60: working name

@@ -181,7 +181,7 @@ bool __cdecl UI_JournalLinkClick(Element* pSource, int iA, int iX, int iY, Eleme
     if (pMenu->GetPropertyType((int)0xFFFF80B0)) fScale = pMenu->GetProperty((int)0xFFFF80B0, 2, 0, 0).m_fFloat;
     Element* pPage = pSource->Get58(g_idMenuJournal_page);
     Element* pLink;
-    if (pPage) pLink = pPage->FUN_00587e20((int)(iX * fScale), (int)(iY * fScale));
+    if (pPage) pLink = pPage->FindLinkAt((int)(iX * fScale), (int)(iY * fScale));
     else pLink = pSource;
     if (pLink) {
         PropertyKey kTopic;

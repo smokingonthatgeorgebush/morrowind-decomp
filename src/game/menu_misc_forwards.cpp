@@ -7,7 +7,7 @@ extern UI_ID g_idMenuSwimFillBar;               // 0x007d71d0
 
 void UI_RefreshSkillsMenu();                            // 0x0061db40
 void FUN_005c7fc0(int iA, int iB, int iC, int iD, int iE);   // 0x005c7fc0
-void FUN_005c5bc0(int iA, int iB, int iC, int iD, int iE);   // 0x005c5bc0
+void UI_UpdateEnchantmentMenu(int iA, int iB, int iC, int iD, int iE);   // 0x005c5bc0
 void UI_SelectInventoryTile(InventoryTile* pTile, int iA, Element* pElement);   // 0x005cbae0
 void UI_SetSkillsMenuContents(int iSkills, int iType);
 
@@ -43,7 +43,7 @@ bool UI_InventorySelectToTile(int iA, int iB, int iC, int iD, int iE) {
     InventoryTile* pTile = g_pWorldController->m_pInventoryData->FindTileForItem((BaseObject*)pObject, pExtra, 2);
     if (pTile) {
         UI_SelectInventoryTile(pTile, iCount, pTile->m_pElement);
-        FUN_005c5bc0(iA, iB, iC, iD, iE);
+        UI_UpdateEnchantmentMenu(iA, iB, iC, iD, iE);
     }
     return true;
 }

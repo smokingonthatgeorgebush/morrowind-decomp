@@ -30,7 +30,7 @@ inline void UI_SetRootTransparency(Element* pRoot) {
     if (pRoot) {
         if ((short)pRoot->GetProperty((int)0xFFFF8051, 0x10, 0, 0).m_eProperty == (short)0x80BD) {
             pRoot->SetMenuAlpha(g_pWorldController->m_fMenuAlpha);
-            pRoot->FUN_00583950();
+            pRoot->UpdateSceneColour();
             pRoot->UpdateSceneNodeIfShown(true);
         }
         for (Element** it = pRoot->m_vChildren.begin(), **pEnd = pRoot->m_vChildren.end(); it != pEnd; ++it)
