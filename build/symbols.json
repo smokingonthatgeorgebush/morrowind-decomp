@@ -2226,7 +2226,6 @@
     "?GetMovementKind@MobileActor@@QAEHH@Z": "0x00561e80",
     "?UpdateShield@Reference@@QAEXXZ": "0x004e9390",
     "?UI_CreateInventoryMenu@@YAXXZ": "0x005caaa0",
-    "?UI_RefreshInventoryMenu@@YAXXZ": "0x005ca900",
     "?UI_CreateStatsMenu@@YAXXZ": "0x00626280",
     "?UI_RefreshStatsMenu@@YAXXZ": "0x00626220",
     "?UI_CreateMagicMenu@@YAXXZ": "0x005e13a0",
@@ -3013,6 +3012,24 @@
     "?UI_DialogScroll@@YAXXZ": "0x005bfb10",
     "?UI_DialogByeClick@@YAXXZ": "0x005bf7c0",
     "?UI_NameMenuAccept@@YAXXZ": "0x005f8260",
-    "?GetNext@CollectionNext@@QAEPAVReference@@XZ": "0x006b6890"
+    "?GetNext@CollectionNext@@QAEPAVReference@@XZ": "0x006b6890",
+    "?UI_HoursUntilHealed@@YAHXZ": "0x0060f900",
+    "?IsInventoryMenuUsable@UI_MenuState@@QAE_NXZ": "0x00596810",
+    "?Restock@UI_CloneHolder@@QAEXXZ": "0x004957e0",
+    "?UI_UpdateInventoryPaperDoll@@YAXXZ": "0x005cab40",
+    "?GetBuyPrice@UI_Merchant@@QAEHHH@Z": "0x0052aa50",
+    "?Play@UI_SoundPlayer@@QAEXPAVBaseObject@@HH@Z": "0x00411050",
+    "?UI_RemoveSpellFromList@@YAXPAVSpell@@@Z": "0x005e3d10",
+    "?UI_DialogKeyHandler@@YA_NPAVElement@@HHH0@Z": "0x00727b50",
+    "?UI_SetupServiceSpells@@YAXPAVMobileActor@@@Z": "0x00616360",
+    "?AddTile@UI_TileOwner@@QAEXPAVInventoryTile@@@Z": "0x00632fc0",
+    "?MenuInventory_Rebuild@@YA_NPAVElement@@HHH0@Z": "0x005d1ad0",
+    "?UI_BarterOnUpdateOffer@@YA_NPAVElement@@HHH0@Z": "0x005a4180",
+    "?UI_MoveContentsTile@@YAXPAVInventoryTile@@HPAVElement@@H@Z": "0x005b4d70",
+    "?UI_MoveBarterTile@@YAXPAVInventoryTile@@HPAVElement@@@Z": "0x005a4310",
+    "?UI_BarterOnUpdate@@YA_NPAVElement@@HHH0@Z": "0x005a3e80",
+    "?UI_InventoryOnUpdateDrag@@YA_NPAVElement@@HHH0@Z": "0x005cb530",
+    "?UI_HyperTextMouseMove@@YA_NPAVElement@@HHH0@Z": "0x00640fb0",
+    "?WatchPointer@UI_HoverInput@@QAEXUUI_HoverWatch@@@Z": "0x0058e7d0"
   }
 }
