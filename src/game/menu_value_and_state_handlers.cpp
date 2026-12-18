@@ -242,8 +242,8 @@ extern UI_ID g_idMenuSetValues;                   // 0x007d6474
 extern UI_ID g_idMenuSpellmaking;           // 0x007d698c
 extern UI_ID g_idMenuEnchantment;                 // 0x007d36bc
 extern UI_ID g_idMenuSetValues_effectBrick;              // 0x007d64ec
-void __cdecl FUN_00622020();                    // 0x00622020
-void __cdecl FUN_005c3840();                    // 0x005c3840
+void __cdecl TES3_UI_UpdateSpellmakingMenu();                    // 0x00622020
+void __cdecl TES3_UI_UpdateEnchantingMenu();                    // 0x005c3840
 
 bool UI_CloseSetValues() {                      // 0x0061c830
     Element* pOwner = UI_FindMenu(g_idMenuSetValues);
@@ -254,8 +254,8 @@ bool UI_CloseSetValues() {                      // 0x0061c830
         PropertyKey kKey = *(PropertyKey*)&g_idMenuSetValues_effectBrick;
         Element* pPopup = (Element*)pOwner->GetProperty(kKey, 8, 0, 0).m_pPointer;
         if (pPopup) delete pPopup;
-        FUN_00622020();
-        FUN_005c3840();
+        TES3_UI_UpdateSpellmakingMenu();
+        TES3_UI_UpdateEnchantingMenu();
         if (pSelect) pSelect->PerformLayout(1);
         else pOther->PerformLayout(1);
         Element* pMenu = UI_FindMenu(g_idMenuSetValues);

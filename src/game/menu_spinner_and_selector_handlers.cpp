@@ -255,7 +255,7 @@ struct SelectGame {
     const char* GetSettingText(int iID);        // 0x0040f930
 };
 extern SelectGame* g_pSelectGame;               // 0x007c67dc
-void __cdecl FUN_005d35b0(void* pInventory, void (*pfnPicked)(), const char* pcTitle);   // 0x005d35b0
+void __cdecl TES3_UI_showInventorySelectMenu(void* pInventory, void (*pfnPicked)(), const char* pcTitle);   // 0x005d35b0
 void __cdecl FUN_005c5490(int iA, int iB, int iC, int iD, Element* pElement);   // 0x005c5490
 
 bool UI_ClickEnchantItem(int iA, int iB, int iC, int iD) {   // 0x005c3080
@@ -271,7 +271,7 @@ bool UI_ClickEnchantItem(int iA, int iB, int iC, int iD) {   // 0x005c3080
             } else {
                 g_pfnSelectFilter = EnchantItemFilter;
                 void* pInventory = g_pSelectGame->GetPlayer()->m_pInventory;
-                FUN_005d35b0(pInventory, EnchantItemPicked, g_pSelectGame->GetSettingText(0x323));
+                TES3_UI_showInventorySelectMenu(pInventory, EnchantItemPicked, g_pSelectGame->GetSettingText(0x323));
             }
         }
     }

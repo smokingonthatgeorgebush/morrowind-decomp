@@ -24,6 +24,7 @@ static inline void Peek(Element* pElement, unsigned short id) {
 
 // NOT MATCHING YET (0x0059df40): the closing re-reads of the ids load a dword and mask
 // it; the original zero-extends a word. Tried casts, unsigned externs and inline helpers.
+// Retried with named PropertyKey locals: still differs.
 void __cdecl UI_AlchemyAddIngredient(int iA, void* pTile) {   // 0x0059df40
     Element* pMenu = UI_FindMenu(g_idMenuAlchemy);
     if (pMenu) {

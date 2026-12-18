@@ -27,7 +27,7 @@ extern SelectGame* g_pSelectGame;                   // 0x007c67dc
 
 void SoulGemFilter();                               // 0x005c6b00: working name
 void SoulGemPicked();                               // 0x005c6c40: working name
-void __cdecl FUN_005d35b0(void* pInventory, void (*pfnPicked)(), const char* pcTitle);   // 0x005d35b0
+void __cdecl TES3_UI_showInventorySelectMenu(void* pInventory, void (*pfnPicked)(), const char* pcTitle);   // 0x005d35b0
 void FUN_005c5bc0(int iA, int iB, int iC, int iD, int iE);   // 0x005c5bc0
 void FUN_005c6050(int iA, int iB, int iC, int iD, int iE);   // 0x005c6050
 void __cdecl FUN_0064caa0(Element* pElement, int iArg);      // 0x0064caa0
@@ -51,7 +51,7 @@ bool __cdecl UI_EnchantSoulGemClick(int iA, int iB, int iC, int iD, int iE) {   
             } else {
                 g_pfnSelectFilter = SoulGemFilter;
                 void* pInventory = g_pSelectGame->GetPlayer()->m_pInventory;
-                FUN_005d35b0(pInventory, SoulGemPicked, g_pSelectGame->GetSettingText(0x324));
+                TES3_UI_showInventorySelectMenu(pInventory, SoulGemPicked, g_pSelectGame->GetSettingText(0x324));
             }
         }
         FUN_005c6050(iA, iB, iC, iD, iE);

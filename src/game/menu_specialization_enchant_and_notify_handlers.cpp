@@ -51,7 +51,7 @@ bool UI_PickSpecialization(Element* pTarget, int iA, int iB, int iC, Element* pS
 extern bool g_bUnknown7D36F0;                   // 0x007d36f0
 extern UI_ID g_idMenuEnchantment;               // 0x007d36bc
 extern UI_ID g_idMenuEnchantment_casttype;      // 0x007d35e4
-int __cdecl FUN_0047b3b0(int iUnknown);         // 0x0047b3b0
+int TES3_Rand(unsigned int uiSeed);         // 0x0047b3b0
 struct FatigueHolder {
     float GetFatigueTerm();                     // 0x00527610: working name
 };
@@ -69,7 +69,7 @@ bool UI_RollEnchantSuccess(float fCost) {       // 0x005c6280
     if (pType->GetProperty(kValue, 1, 0, 0).m_iInteger == 3) {
         iChance = (int)(g_pWorldController->GetFloatGameSetting(0x454) * iChance);
     }
-    int iRoll = FUN_0047b3b0(0) % 100;
+    int iRoll = TES3_Rand(0) % 100;
     if (iRoll < iChance) return true;
     return false;
 }

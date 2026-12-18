@@ -26,6 +26,7 @@ void __cdecl FUN_005bc800();                        // 0x005bc800
 // NOT MATCHING YET (0x0061e9c0): 19 bytes differ; the original loads the world
 // controller and saves the new row before computing 0x380 + i. Tried: reusing the
 // row variable and the other operand order.
+// Retried with named PropertyKey locals: still differs.
 void UI_ShowSkillServiceList(Element* pActorElement) {
     Element* pMenu = UI_FindMenu(g_idMenuSkillsList);
     if (!pMenu) {
