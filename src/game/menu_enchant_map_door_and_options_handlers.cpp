@@ -74,7 +74,7 @@ int __cdecl UI_GetMessageBoxButton();                     // 0x005f2160
 void __cdecl FUN_005fe7b0(int iA, int iB, int iC, int iD, int iE);   // 0x005fe7b0
 void __cdecl FUN_005fe0d0(int iA, int iB, int iC, int iD, int iE);   // 0x005fe0d0
 void __cdecl UI_DetachOptionsBackground(Element* pMenu);      // 0x005fcb30
-void __cdecl FUN_005f8490();                    // 0x005f8490
+void __cdecl UI_OpenNameMenu();                    // 0x005f8490
 
 bool UI_DispatchOptionsKey(int iA, int iB, int iC, int iD, int iE) {   // 0x005fe6a0
     Element* pMenu;
@@ -92,7 +92,7 @@ bool UI_DispatchOptionsKey(int iA, int iB, int iC, int iD, int iE) {   // 0x005f
             UI_DetachOptionsBackground(pMenu);
             delete pMenu;
         }
-        FUN_005f8490();
+        UI_OpenNameMenu();
         return true;
     }
     if (iState == 1) {

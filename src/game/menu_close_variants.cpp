@@ -11,7 +11,7 @@ extern UI_ID g_idPartButton_state;              // 0x007d78c2
 extern bool g_bUnknown7B62C8;                   // 0x007b62c8
 extern bool g_bUnknown7D3E16;                   // 0x007d3e16
 
-void FUN_005f8490();   // 0x005f8490
+void UI_OpenNameMenu();   // 0x005f8490
 
 bool UI_CloseRaceSexMenu(Element* pSource) {
     if (pSource) {
@@ -20,7 +20,7 @@ bool UI_CloseRaceSexMenu(Element* pSource) {
             UI_SaveMenuPosition(pMenu, 0);
             delete pMenu;
         }
-        FUN_005f8490();
+        UI_OpenNameMenu();
     }
     return true;
 }
