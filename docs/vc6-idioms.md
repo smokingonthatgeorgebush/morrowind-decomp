@@ -947,3 +947,18 @@ argument is also copied as a dword).
 usually inside an inline setter:
 `PropertyValue kValue; kValue.m_iInteger = n; e->SetProperty(id, kValue, type);`
 The same setter taking a float explains `mov [esp+n],imm; mov edx,[esp+n]`.
+
+## A property key loaded through eax: name the key
+
+`GetProperty(*(PropertyKey*)&g_id, ...)` can load the id into edx or ecx (6 bytes)
+where the original has `mov eax,ds:g_id` (5 bytes), leaving the function one byte
+long with otherwise identical code. Declaring `PropertyKey kKey = *(PropertyKey*)&g_id;`
+and passing `kKey` gives the eax load. When a function reads the same property
+twice, reuse the one local and assign it again before the second read.
+
+## An inherited size is asked of the parent
+
+The inline width and height getters test `m_pParent && m_iWidth == 0xFFFF80CD`
+and then call the out-of-line inherited getter **on the parent**
+(`m_pParent->GetInheritedWidth()`), so ecx holds `+0x28`. Calling it on the
+element itself compiles two bytes longer.

@@ -8,9 +8,6 @@
 
 #include <game/reference.h>
 
-struct MenuInputSink {
-    void FUN_0058e9c0();                            // 0x0058e9c0
-};
 struct MenuCursor {
     void UI_ShowCursorAndRestoreMenus();            // 0x00596790
 };
@@ -120,7 +117,7 @@ bool __cdecl UI_MessageButtonClick(Element* pElement, int iA, int iEvent, int iC
         Element* pMessage = UI_FindMenu(g_idMenuMessage);
         if (pMessage) delete pMessage;
         if (pfnResult) pfnResult(pElement, iA, 0x20, iC, iD);
-        ((MenuInputSink*)g_pWorldController->m_pMenuController->m_pMenuInputController)->FUN_0058e9c0();
+        g_pWorldController->m_pMenuController->m_pMenuInputController->FlushBufferedTextEvents();
     }
     return true;
 }

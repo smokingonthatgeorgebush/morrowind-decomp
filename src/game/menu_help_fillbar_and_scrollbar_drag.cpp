@@ -40,6 +40,7 @@ extern bool g_b7D207D;                          // 0x007d207d
 // NOT MATCHING YET (0x00647230): 275 bytes for 280; the original keeps the element
 // in ebx and multiplies with fld/fimul. Tried: compound assignment, both operand
 // orders, a reference to the returned value and inline scaling helpers.
+// Retried with named PropertyKey locals: still differs.
 bool UI_DragScrollBar(Element* pElement, int iX, int iY) {   // 0x00647230
     Element* pTop = pElement->GetTopLevelParent();
     if (pTop->GetPropertyType((int)0xFFFF80B0)) {

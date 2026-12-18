@@ -20,13 +20,14 @@ extern SelectGame* g_pSelectGame;                   // 0x007c67dc
 
 void QuickItemFilter();                             // 0x00608a90: working name
 void QuickItemPicked();                             // 0x00608af0: working name
-void __cdecl FUN_005d35b0(void* pInventory, void (*pfnPicked)(), const char* pcTitle);   // 0x005d35b0
+void __cdecl TES3_UI_showInventorySelectMenu(void* pInventory, void (*pfnPicked)(), const char* pcTitle);   // 0x005d35b0
 int UI_GetMessageBoxButton();                       // 0x005f2160
 void TES3_UI_showMagicSelectMenu();                 // 0x005e7580
 void UI_RequestCloseMessageBox();                   // 0x00595450
 
 // NOT MATCHING YET (0x00607540): ours reserves 8 bytes of stack, the original 4
 // (the menu spill and the property key share a slot). Tried an inline getter.
+// Retried with named PropertyKey locals: still differs.
 bool UI_QuickKeyChoice() {   // 0x00607540
     Element* pMenu = UI_FindMenu(g_idMenuQuick);
     if (!pMenu) {
@@ -37,7 +38,7 @@ bool UI_QuickKeyChoice() {   // 0x00607540
     if (UI_GetMessageBoxButton() == 0) {
         g_pfnSelectFilter = QuickItemFilter;
         void* pInventory = g_pSelectGame->GetPlayer()->m_pInventory;
-        FUN_005d35b0(pInventory, QuickItemPicked, g_pSelectGame->GetSettingText(0x35D));
+        TES3_UI_showInventorySelectMenu(pInventory, QuickItemPicked, g_pSelectGame->GetSettingText(0x35D));
     } else if (UI_GetMessageBoxButton() == 1) {
         TES3_UI_showMagicSelectMenu();
     } else if (UI_GetMessageBoxButton() == 2) {

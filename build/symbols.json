@@ -3002,6 +3002,9 @@
     "?GetSettingText@ClassGame@@QAEPBDH@Z": "0x0040f930",
     "?UI_ChooseClassOk@@YAXXZ": "0x005aee90",
     "?g_bUnknown7BA890@@3_NA": "0x007ba890",
-    "?RequestRelayout@Element@@QAEXXZ": "0x00583060"
+    "?RequestRelayout@Element@@QAEXXZ": "0x00583060",
+    "?TES3_UI_UpdateSpellmakingMenu@@YAXXZ": "0x00622020",
+    "?TES3_UI_UpdateEnchantingMenu@@YAXXZ": "0x005c3840",
+    "?TES3_UI_showInventorySelectMenu@@YAXPAXP6AXXZPBD@Z": "0x005d35b0"
   }
 }

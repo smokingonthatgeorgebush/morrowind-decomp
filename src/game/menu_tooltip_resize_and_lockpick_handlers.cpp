@@ -117,7 +117,7 @@ bool UI_SizeHelpToCorner(Element* pElement) {   // 0x0063f8b0
     return true;
 }
 
-int __cdecl FUN_0047b3b0(int iUnknown);         // 0x0047b3b0
+int TES3_Rand(unsigned int uiSeed);         // 0x0047b3b0
 struct FatigueHolder {
     float GetFatigueTerm();                     // 0x00527610: working name
 };
@@ -134,7 +134,7 @@ float UI_RollLockpick() {                       // 0x0060ee80
     }
     float fChance = (fIntelligence + fLuck + fSkill)
         * ((FatigueHolder*)g_pWorldController->GetMobilePlayer())->GetFatigueTerm();
-    int iRoll = FUN_0047b3b0(0) % 100;
+    int iRoll = TES3_Rand(0) % 100;
     float fRoll = (float)iRoll;
     if (fRoll <= fChance) return fRoll / fChance;
     return 0.0f;

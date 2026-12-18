@@ -14,7 +14,7 @@ extern UI_ID g_idMenuMapNoteEdit_click_x;       // 0x007d47f4
 extern UI_ID g_idMenuMapNoteEdit_click_y;       // 0x007d47b0
 extern UI_ID g_idMenuMapNoteEdit_cell;          // 0x007d47da
 extern "C" int __cdecl UI_GetMessageBoxButton();          // 0x005f2160
-void __cdecl FUN_005e99c0();                    // 0x005e99c0
+void __cdecl UI_UpdateMapNotes();                    // 0x005e99c0
 
 bool UI_DeleteMapNote() {                       // 0x005f0c60
     if (UI_GetMessageBoxButton()) return true;
@@ -33,7 +33,7 @@ bool UI_DeleteMapNote() {                       // 0x005f0c60
         g_pWorldController->m_pMenuController->m_pMenuInputController->m_pTextInputFocus = 0;
         delete pMenu;
     }
-    FUN_005e99c0();
+    UI_UpdateMapNotes();
     return true;
 }
 

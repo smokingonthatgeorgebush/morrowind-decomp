@@ -6,7 +6,7 @@ extern UI_ID g_idMenuAlchemy;                       // 0x007d225c
 extern UI_ID g_idMenuAlchemy_mortar_layout;         // 0x007d221c: working name
 extern UI_ID g_idMenuAlchemy_object;                // 0x007d2344: working name
 
-int __cdecl TES3_rand(unsigned int uiSeed);         // 0x0047b3b0
+int TES3_Rand(unsigned int uiSeed);         // 0x0047b3b0
 
 struct AlchemyStatistic {
     virtual float GetCurrent();                     // 0x00
@@ -40,6 +40,7 @@ extern AlchemyGame* g_pAlchemyGame;                 // 0x007c67dc
 
 // NOT MATCHING YET (0x0059d610): 8 bytes; the first multiply by 0.1 is scheduled one
 // instruction later than ours and the property key uses another register.
+// Retried with named PropertyKey locals: still differs.
 float TES3_alchemySkillRoll() {   // 0x0059d610
     Element* pMenu = UI_FindMenu(g_idMenuAlchemy);
     float fResult = -1.0f;
@@ -47,7 +48,7 @@ float TES3_alchemySkillRoll() {   // 0x0059d610
         float fSkill = g_pAlchemyGame->GetPlayer()->GetSkillValue(0x10);
         float fSecond = g_pAlchemyGame->GetPlayer()->m_kSecond.GetCurrent() * 0.1f;
         float fTotal = g_pAlchemyGame->GetPlayer()->m_kFirst.GetCurrent() * 0.1f + fSkill + fSecond;
-        if (TES3_rand(0) % 100 > fTotal) return -1.0f;
+        if (TES3_Rand(0) % 100 > fTotal) return -1.0f;
         Element* pSlot = pMenu->Get58(g_idMenuAlchemy_mortar_layout);
         float fQuality = 0.0f;
         Object* pObject = (Object*)pSlot->GetProperty(*(PropertyKey*)&g_idMenuAlchemy_object, 8, 0, 0).m_pPointer;
