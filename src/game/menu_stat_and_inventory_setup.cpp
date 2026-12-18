@@ -39,7 +39,7 @@ void __cdecl FUN_005f5c90();                        // 0x005f5c90
 bool UI_ScrollStepEvent(Element* pSource, int iA, int iB, int iC);   // 0x00649bb0
 bool __cdecl ReturnTrueHandler(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00727b50
 void __cdecl UI_SetButtonState4(Element* pElement);   // 0x00639e40
-void __cdecl UI_WidgetButton_UpdateStateColor(Element* pElement, int iProperty, int iA, int iB, Element* pSource);   // 0x00639e60
+bool __cdecl UI_WidgetButton_UpdateStateColor(Element* pElement, int iProperty, int iA, int iB, Element* pSource);   // 0x00639e60
 Element* __cdecl FUN_00649cc0(Element* pMenu);      // 0x00649cc0
 Element* __cdecl WidgetScrollPane_GetContentPane(Element* pScrollPane);   // 0x00649ca0
 

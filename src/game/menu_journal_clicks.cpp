@@ -19,6 +19,18 @@ extern int g_iUnknown7D3E18;                        // 0x007d3e18
 extern UI_ID g_idMenuJournal_selecttopics;          // 0x007d3dc8
 extern UI_ID g_idMenuJournal_button_bookmark_quests_idle;   // 0x007d3d50
 extern bool g_bUnknown7D3E14;                       // 0x007d3e14
+extern UI_ID g_idMenuJournal_button_bookmark_quests_all_idle;   // 0x007d3ce2
+extern UI_ID g_idMenuJournal_button_bookmark_quests_all_over;   // 0x007d3cde
+extern UI_ID g_idMenuJournal_button_bookmark_quests_all_pressed;   // 0x007d3de0
+extern UI_ID g_idMenuJournal_button_bookmark_quests_active_idle;   // 0x007d3dfc
+extern UI_ID g_idMenuJournal_button_bookmark_quests_active_over;   // 0x007d3d7c
+extern UI_ID g_idMenuJournal_button_bookmark_quests_active_pressed;   // 0x007d3d48
+extern UI_ID g_idMenuJournal_button_bookmark_topics_idle;   // 0x007d3cee
+extern UI_ID g_idMenuJournal_button_bookmark_topics_over;   // 0x007d3cb4
+extern UI_ID g_idMenuJournal_button_bookmark_topics_pressed;   // 0x007d3dfa
+extern UI_ID g_idMenuJournal_button_bookmark_quests_over;   // 0x007d3d98
+extern UI_ID g_idMenuJournal_button_bookmark_quests_pressed;   // 0x007d3d14
+extern bool g_bUnknown7D3E15;                       // 0x007d3e15
 extern int g_iBookPage;                             // 0x007d2b20
 extern IteratedList* g_pMagicEntries;               // 0x007d2b14: the book menus' page list
 extern UI_ID g_idMenuBook_journal_idle;              // 0x007d2aac: working name
@@ -252,4 +264,38 @@ void __cdecl UI_JournalOpenQuest(const char* pcQuest) {   // 0x005d8360
         pPressed->SetVisible(false);
         pMenu->PerformLayout(1);
     }
+}
+
+static inline void UI_SetChildVisible(Element* pMenu, const UI_ID& id, bool bVisible) {
+    Element* pChild = pMenu->Get58(id);
+    pChild->SetVisible(bVisible);
+}
+
+void UI_JournalShowBookmarkButtons() {   // 0x005d8130
+    Element* pMenu = UI_FindMenu(g_idMenuJournal);
+    UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_quests_all_idle, false);
+    UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_quests_all_over, false);
+    UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_quests_all_pressed, false);
+    UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_quests_active_idle, false);
+    UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_quests_active_over, false);
+    UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_quests_active_pressed, false);
+    UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_topics_idle, false);
+    UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_topics_over, false);
+    UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_topics_pressed, false);
+    UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_quests_idle, false);
+    UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_quests_over, false);
+    UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_quests_pressed, false);
+    if (g_bUnknown7D3E14) {
+        UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_quests_pressed, true);
+        UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_topics_idle, true);
+        if (g_bUnknown7D3E15) {
+            UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_quests_all_idle, true);
+        } else {
+            UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_quests_active_idle, true);
+        }
+    } else {
+        UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_topics_pressed, true);
+        UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_quests_idle, true);
+    }
+    UI_PlayPageSound();
 }

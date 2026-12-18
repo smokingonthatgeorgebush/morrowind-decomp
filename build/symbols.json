@@ -2602,7 +2602,6 @@
     "?g_idUnknown7D4CC8@@3FA": "0x007d4cc8",
     "?g_idUnknown7D4D10@@3FA": "0x007d4d10",
     "?g_idUnknown7D4CA4@@3FA": "0x007d4ca4",
-    "?FUN_00633c50@InventoryData@@QAEXPAX@Z": "0x00633c50",
     "?FUN_005c0b60@@YAXXZ": "0x005c0b60",
     "?g_pUnknown7D2894@@3PAXA": "0x007d2894",
     "?FindPartRootOrComponent@Element@@QAEPAV1@F@Z": "0x00582b80",
@@ -3005,6 +3004,15 @@
     "?RequestRelayout@Element@@QAEXXZ": "0x00583060",
     "?TES3_UI_UpdateSpellmakingMenu@@YAXXZ": "0x00622020",
     "?TES3_UI_UpdateEnchantingMenu@@YAXXZ": "0x005c3840",
-    "?TES3_UI_showInventorySelectMenu@@YAXPAXP6AXXZPBD@Z": "0x005d35b0"
+    "?TES3_UI_showInventorySelectMenu@@YAXPAXP6AXXZPBD@Z": "0x005d35b0",
+    "?UI_DialogResize@@YAXXZ": "0x005bfdf0",
+    "?UI_DialogReflow@@YAXXZ": "0x005bfcc0",
+    "?UI_DialogDestroy@@YAXXZ": "0x005be610",
+    "?UI_DialogVisibility@@YAXXZ": "0x005be660",
+    "?UI_DialogKey@@YAXXZ": "0x00727b50",
+    "?UI_DialogScroll@@YAXXZ": "0x005bfb10",
+    "?UI_DialogByeClick@@YAXXZ": "0x005bf7c0",
+    "?UI_NameMenuAccept@@YAXXZ": "0x005f8260",
+    "?GetNext@CollectionNext@@QAEPAVReference@@XZ": "0x006b6890"
   }
 }

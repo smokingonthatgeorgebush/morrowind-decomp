@@ -159,6 +159,20 @@ public:
         m_bFlagColourChanged = true;
     }
     bool DispatchInputEvent(UI_ID id, int iData0, int iData1, Element* pSource);   // 0x00583460: MWSE ui_dispatchInputEvent
+    void MovePositionX(int iX) {                    // working name; inline
+        if (m_iPositionX != iX) {
+            m_bFlagPosChanged = true;
+            m_iUnknown094 += iX - m_iPositionX;
+            m_iPositionX = iX;
+        }
+    }
+    void MovePositionY(int iY) {                    // working name; inline
+        if (m_iPositionY != iY) {
+            m_bFlagPosChanged = true;
+            m_iUnknown098 += iY - m_iPositionY;
+            m_iPositionY = iY;
+        }
+    }
     void SetPosition(int iX, int iY) {              // working name; inline
         if (m_iPositionX != iX) {
             m_bFlagPosChanged = true;
@@ -207,7 +221,9 @@ public:
     bool m_bFlagContentChanged;                     // +0x07C
     char m_pad07D[2];
     bool m_bFlagConsumeMouseEvents;                 // +0x07F
-    char m_pad080[0x88 - 0x80];
+    char m_pad080[3];
+    bool m_bUnknown083;                             // +0x083: set around the layout of a dragged window
+    char m_pad084[0x88 - 0x84];
     NiAVObject* m_pSceneNode;                       // +0x088 (an NiPointer)
     void* m_pExtraData;                             // +0x08C
     char m_pad090[4];

@@ -44,7 +44,7 @@ void __cdecl FUN_005a2f00(Element* pMenu);      // 0x005a2f00
 void __cdecl FUN_005a7780();                    // 0x005a7780
 bool UI_ScrollStepEvent(Element* pSource, int iA, int iB, int iC);   // 0x00649bb0
 void __cdecl UI_SetButtonState4(Element* pElement);   // 0x00639e40
-void __cdecl UI_WidgetButton_UpdateStateColor(Element* pElement, int iProperty, int iA, int iB, Element* pSource);   // 0x00639e60
+bool __cdecl UI_WidgetButton_UpdateStateColor(Element* pElement, int iProperty, int iA, int iB, Element* pSource);   // 0x00639e60
 
 void UI_SetupBarterMenu(Element* pMenu) {       // 0x005a2de0
     FUN_005a2f00(pMenu);

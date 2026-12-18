@@ -121505,6 +121505,82 @@
       ]
     },
     {
+      "source": "src/game/menu_create_class_skill_find.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005baac0",
+          "name": "?UI_FindMinorSkillSlot@@YAPAVElement@@H@Z"
+        },
+        {
+          "address": "0x005bac80",
+          "name": "?UI_FindMajorSkillSlot@@YAPAVElement@@H@Z"
+        },
+        {
+          "address": "0x005ba7b0",
+          "name": "?UI_CountSkillSlots@@YAHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_journal_clicks.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d8130",
+          "name": "?UI_JournalShowBookmarkButtons@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_dialog_setup.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005bdc20",
+          "name": "?UI_SetupDialogMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_name_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f8490",
+          "name": "?UI_OpenNameMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_part_button_colours.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00639e60",
+          "name": "?UI_WidgetButton_UpdateStateColor@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x0063a140",
+          "name": "?UI_WidgetButton_UpdateOverColor@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x0063a430",
+          "name": "?UI_WidgetButton_UpdatePressedColor@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_ownership_clear.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00633c50",
+          "name": "?FUN_00633c50@InventoryData@@QAEXPAX@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_map_note_open.cpp",
       "module": "game",
       "functions": [
