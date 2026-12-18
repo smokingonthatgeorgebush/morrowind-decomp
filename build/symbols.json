@@ -2400,7 +2400,6 @@
     "?ShowBorders@Landscape@@QAEXE@Z": "0x004ce0e0",
     "?RetireMagicCastByReference@MagicInstanceController@@QAEXPAVReference@@@Z": "0x00454f90",
     "?RetireItemConstantEffect@MagicInstanceController@@QAEXPAVItemData@@@Z": "0x00454df0",
-    "?FlashHitFader@WorldController@@QAEXM@Z": "0x004117d0",
     "?OnActorDeath@ActorAnimationController@@QAEXXZ": "0x0053f120",
     "?UpdateEnemyHealthBar@@YAXPAVStatistic@@@Z": "0x005f73d0",
     "?ForgetItemData@WorldController@@QAEXPAVItemData@@@Z": "0x00410740",
@@ -2409,7 +2408,6 @@
     "?UpdateElementSceneNode@Element@@QAEXXZ": "0x005871b0",
     "?MoveToParent@Element@@QAEXPAV1@H@Z": "0x00583300",
     "?UpdateMenuFocus@@YAXXZ": "0x005958e0",
-    "?ConsolePrintf@@YAXPAXPBDZZ": "0x0040f970",
     "?CalculateCastChance@Spell@@QAEMPAVMobileActor@@_NPAH@Z": "0x004aa950",
     "?EquipItem@Actor@@QAEXPAVBaseObject@@PAVItemData@@PAPAUEquipmentStack@@PAVMobileActor@@@Z": "0x004958b0",
     "?UI_AddInventoryTile@@YAXPAVBaseObject@@PAVItemData@@H@Z": "0x005d1f00",
@@ -3075,6 +3073,8 @@
     "?Update0055edd0@MobileObject@@QAEXXZ": "0x0055edd0",
     "?GetOrCreatePickObjectsRoot@Cell@@QAEPAVNiNode@@XZ": "0x004e2680",
     "?AddReference@Cell@@QAEXPAVReference@@@Z": "0x004dc0a0",
-    "?GetRotationMatrix@Reference@@QAEXPAVNiMatrix3@@H@Z": "0x004e8450"
+    "?GetRotationMatrix@Reference@@QAEXPAVNiMatrix3@@H@Z": "0x004e8450",
+    "?AddPlayerToSimulation@MobManager@@QAEXXZ": "0x005635d0",
+    "?UI_ConsoleLogResult@@YAXPBD_N@Z": "0x005b2c20"
   }
 }
