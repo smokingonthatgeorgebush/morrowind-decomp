@@ -2266,7 +2266,6 @@
     "?SetCurrentMagicFromSourceCombo@MobileActor@@QAEXPAXH@Z": "0x0052b220",
     "?SetCurrentMagicFromEquipmentStack@MobileActor@@QAEXPAUEquipmentStack@@@Z": "0x0052b2a0",
     "?TestBinding@InputController@@QAEHUInputCode@@H@Z": "0x00406dc0",
-    "?TestKey@InputController@@QAEHHH@Z": "0x00406c30",
     "?UI_GetColorRed@@YAMH@Z": "0x0057f4f0",
     "?UI_GetColorGreen@@YAMH@Z": "0x0057f530",
     "?UI_GetColorBlue@@YAMH@Z": "0x0057f570",
@@ -2894,7 +2893,6 @@
     "?g_bUnknown7D207D@@3_NA": "0x007d207d",
     "?UpdateFrustum@CameraData@WorldControllerRenderCamera@@QAEXXZ": "0x00404960",
     "?g_bUnknown7D16DD@@3_NA": "0x007d16dd",
-    "?SetUseJoystick@InputController@@QAEXH@Z": "0x004078b0",
     "?UI_ShowRestartNotice@@YAXXZ": "0x005bcc00",
     "?g_idMenuBarter_Filter2@@3FA": "0x007d26c0",
     "?g_idMenuBarter_Filter3@@3FA": "0x007d2852",
@@ -3064,6 +3062,15 @@
     "?UI_PickGeneratedClass@@YAPBDXZ": "0x00605390",
     "?GetForThread@ThreadSafeStringBuffer@@QAEPADXZ": "0x004d5220",
     "?GetSettingText@QuizSettings@@QAEPBDH@Z": "0x0040f930",
-    "?UI_ShowClassImage@@YAXPAD@Z": "0x005b1530"
+    "?UI_ShowClassImage@@YAXPAD@Z": "0x005b1530",
+    "?GetGameLanguage@@YAHXZ": "0x004678f0",
+    "?g_akCharacterTables@@3PAUCharacterTable@@A": "0x00775148",
+    "_GUID_XAxis": "0x0074b848",
+    "_GUID_YAxis": "0x0074b838",
+    "_GUID_ZAxis": "0x0074b828",
+    "_GUID_RxAxis": "0x0074b818",
+    "_GUID_RyAxis": "0x0074b808",
+    "_GUID_RzAxis": "0x0074b7f8",
+    "?EnumJoystickCallback@@YGHPBXPAX@Z": "0x00407010"
   }
 }

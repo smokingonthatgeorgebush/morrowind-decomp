@@ -121509,6 +121509,56 @@
       ]
     },
     {
+      "source": "src/game/input_enum.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004069b0",
+          "name": "?TranslateScanCode@@YGHHH@Z"
+        },
+        {
+          "address": "0x004071b0",
+          "name": "?EnumJoystickObjectCallback@@YGHPBUDeviceObjectInstance@@PAUJoystickObjects@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mouse_cursor_move.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00408760",
+          "name": "?SetDepth@MouseController@@QAEXM@Z"
+        },
+        {
+          "address": "0x00408790",
+          "name": "?SetPosition@MouseController@@QAEXHH@Z"
+        },
+        {
+          "address": "0x00408820",
+          "name": "?Move@MouseController@@QAEXHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/input_state.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00406780",
+          "name": "?GetJoystickAxis@InputController@@QAEHHH@Z"
+        },
+        {
+          "address": "0x00406c30",
+          "name": "?TestKey@InputController@@QAEHHH@Z"
+        },
+        {
+          "address": "0x004078b0",
+          "name": "?SetUseJoystick@InputController@@QAEXH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_equip_ammo.cpp",
       "module": "game",
       "functions": [
