@@ -121517,6 +121517,52 @@
       ]
     },
     {
+      "source": "src/game/weather_destructors.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00446d60",
+          "name": "??1WeatherClear@@UAE@XZ"
+        },
+        {
+          "address": "0x00447b00",
+          "name": "??1WeatherCloudy@@UAE@XZ"
+        },
+        {
+          "address": "0x00448910",
+          "name": "??1WeatherFoggy@@UAE@XZ"
+        },
+        {
+          "address": "0x004497d0",
+          "name": "??1WeatherOvercast@@UAE@XZ"
+        },
+        {
+          "address": "0x0044a740",
+          "name": "??1WeatherRain@@UAE@XZ"
+        },
+        {
+          "address": "0x0044c1c0",
+          "name": "??1WeatherThunderstorm@@UAE@XZ"
+        },
+        {
+          "address": "0x0044dd10",
+          "name": "??1WeatherAshstorm@@UAE@XZ"
+        },
+        {
+          "address": "0x0044ef20",
+          "name": "??1WeatherBlight@@UAE@XZ"
+        },
+        {
+          "address": "0x00450220",
+          "name": "??1WeatherSnow@@UAE@XZ"
+        },
+        {
+          "address": "0x004512d0",
+          "name": "??1WeatherBlizzard@@UAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/world_controller_player.cpp",
       "module": "game",
       "functions": [

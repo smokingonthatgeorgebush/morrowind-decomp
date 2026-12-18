@@ -24,7 +24,7 @@ struct Moon {
 
 class Weather {
 public:
-    void* m_pVTable;                       // +0x00
+    virtual ~Weather() {}                  // the vtable is at +0x00
     int m_iIndex;                          // +0x04
     float m_fTransitionDelta;              // +0x08
     float m_fGlareView;                    // +0x0C
@@ -52,6 +52,35 @@ public:
     char m_pad318[0x434 - 0x318];
     Sound* m_pThunderSound;                // +0x434
     bool m_bThunderPlaying;                // +0x438
+};
+
+// The ten weathers (MWSE names). Only their destructors are declared so far;
+// each stops the looping sounds it started.
+class WeatherClear : public WeatherWithSound { public: virtual ~WeatherClear(); };         // 0x00446d60
+class WeatherCloudy : public WeatherWithSound { public: virtual ~WeatherCloudy(); };       // 0x00447b00
+class WeatherFoggy : public WeatherWithSound { public: virtual ~WeatherFoggy(); };         // 0x00448910
+class WeatherOvercast : public WeatherWithSound { public: virtual ~WeatherOvercast(); };   // 0x004497d0
+class WeatherRain : public WeatherWithThunder { public: virtual ~WeatherRain(); };         // 0x0044a740
+class WeatherAshstorm : public WeatherWithSound { public: virtual ~WeatherAshstorm(); };   // 0x0044dd10
+class WeatherSnow : public WeatherWithSound { public: virtual ~WeatherSnow(); };           // 0x00450220
+class WeatherBlizzard : public WeatherWithSound { public: virtual ~WeatherBlizzard(); };   // 0x004512d0
+
+class WeatherThunderstorm : public WeatherWithSound {
+public:
+    virtual ~WeatherThunderstorm();                      // 0x0044c1c0
+
+    char m_pad318[0x82C - 0x318];
+    Sound* m_apThunderSounds[4];                         // +0x82C
+    char m_pad83C[0x840 - 0x83C];
+    Sound* m_pRainSound;                                 // +0x840: working name
+};
+
+class WeatherBlight : public WeatherWithSound {
+public:
+    virtual ~WeatherBlight();                            // 0x0044ef20
+
+    char m_pad318[0x320 - 0x318];
+    IteratedList m_kList320;                             // +0x320: purpose unknown
 };
 
 // A colour passed by value: the original copies it a member at a time.
