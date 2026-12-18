@@ -32,6 +32,8 @@ public:
     char m_pad14[0xD4 - 0x14];
     float m_afColourD4[3];                 // +0xD4: a colour the controller blends (working name)
     float m_fPrecipitationAmount;          // +0xE0: working name; used for rain, thunder and snow
+    char m_padE4[0x100 - 0xE4];
+    float m_fUnknown100;                   // +0x100: blended across a change of weather
 };
 
 // A weather with a looping sound. Working names.
@@ -39,7 +41,7 @@ class WeatherWithSound : public Weather {
 public:
     void StopAmbientSound();               // 0x00451350
 
-    char m_pad0E4[0x20C - 0xE4];
+    char m_pad104[0x20C - 0x104];
     bool m_bSoundPlaying;                  // +0x20C
     char m_pad20D[0x314 - 0x20D];
     Sound* m_pSound;                       // +0x314
@@ -114,6 +116,9 @@ public:
     bool UpdateWeatherSchedule(float fHour);   // 0x00441990
     // The precipitation amount, blended between the current and next weather. Working name.
     float GetPrecipitationAmount();        // 0x00442460
+    float GetBlendedUnknown100();          // 0x004422b0: working name
+    // Gives every vertex of a sky mesh the one colour. Working name.
+    void SetSkyShapeColor(class SkyShape* pShape, NiColor kColor);   // 0x0043ef10
     // 0 to 4 for the phase step of a moon (0 and 1 both read Secunda's), -1 otherwise. Working name.
     int GetMoonPhaseStep(int iMoon);       // 0x00442500
     int GetNextWeatherIndex();             // 0x004424f0: -1 without a next weather

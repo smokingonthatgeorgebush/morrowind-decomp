@@ -233,6 +233,7 @@ public:
     void SaveMapImage(TES3File* pFile);                       // 0x004e3050
     void SetModified(bool bModified);                         // 0x004e1cf0: flag 0x8
     bool IsInterior();                                        // 0x004e22f0
+    bool BehavesAsExterior();                                 // 0x004e2320: working name
     // The first persistent, temporary or actor reference.
     Reference* GetFirstReference();                           // 0x004dbb80
     // Searches the actor, persistent and temporary lists; with bSkipDeleted
