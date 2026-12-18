@@ -121505,6 +121505,84 @@
       ]
     },
     {
+      "source": "src/game/menu_map_note_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f0950",
+          "name": "?UI_OpenMapNoteMenu@@YAXPAVCell@@HHPAUMapNote@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_level_up_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005da050",
+          "name": "?UI_OpenLevelUpMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_choose_class_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005afa00",
+          "name": "?UI_OpenChooseClassMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_set_values_close.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0061b870",
+          "name": "?TES3_UI_closeMenuSetValues@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_hud_resize.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f5c90",
+          "name": "?UI_HudResized@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_resize.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e2ca0",
+          "name": "?UI_MagicMenuLimitSize@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_list_scroll.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005bfcc0",
+          "name": "?UI_DialogReflow@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x005bfdf0",
+          "name": "?UI_DialogResize@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x00636540",
+          "name": "?UI_TopicListReflow@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_class_kind_help.cpp",
       "module": "game",
       "functions": [
@@ -121551,6 +121629,10 @@
         {
           "address": "0x005d70c0",
           "name": "?UI_JournalLinkClick@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x005d8360",
+          "name": "?UI_JournalOpenQuest@@YAXPBD@Z"
         }
       ]
     },

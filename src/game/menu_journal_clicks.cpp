@@ -32,6 +32,7 @@ bool __cdecl UI_ScrollStepEvent(Element* pSource, int iA, int iB, int iC, Elemen
 void __cdecl ShowBookPage(Element* pMenu, int iPage, int iUnknown);   // 0x005ad6f0
 int __cdecl FUN_004678f0();                         // 0x004678f0
 void __cdecl FUN_005d67e0(const char* pcTopic);     // 0x005d67e0
+void __cdecl FUN_005d84d0(const char* pcQuest);     // 0x005d84d0
 void __cdecl FUN_005aca60(int iA, int iB);          // 0x005aca60
 void __cdecl FUN_005ad340(int iA);                  // 0x005ad340
 void FUN_005d76e0();                                // 0x005d76e0
@@ -217,4 +218,38 @@ bool __cdecl UI_JournalPageForward(int iA, int iB, int iC, int iD) {   // 0x005d
         }
     }
     return true;
+}
+
+void __cdecl UI_JournalOpenQuest(const char* pcQuest) {   // 0x005d8360
+    Element* pMenu = UI_FindMenu(g_idMenuJournal);
+    if (pMenu) {
+        Element* pIdle = pMenu->Get58(g_idMenuBook_journal_idle);
+        pIdle->SetIcon("Textures\\Tx_menubook_journal_idle.tga");
+        pIdle->SetWidth(0x39);
+        pIdle->SetHeight(0x18);
+        pIdle->SetVisible(true);
+        Element* pOver = pMenu->Get58(g_idMenuBook_journal_over);
+        pOver->SetIcon("Textures\\Tx_menubook_journal_over.tga");
+        pOver->SetWidth(0x39);
+        pOver->SetHeight(0x18);
+        pOver->SetVisible(true);
+        Element* pPressed = pMenu->Get58(g_idMenuBook_journal_pressed);
+        pPressed->SetIcon("Textures\\Tx_menubook_journal_pressed.tga");
+        pPressed->SetWidth(0x39);
+        pPressed->SetHeight(0x18);
+        pPressed->SetVisible(true);
+        if (g_iJournalSavedPage == -1) g_iJournalSavedPage = g_iBookPage;
+        g_iBookPage = 0;
+        FUN_005d84d0(pcQuest);
+        FUN_005aca60(g_iJournalTopicPage, 0);
+        FUN_005ad340(1);
+        pMenu->TimingUpdate();
+        ShowBookPage(pMenu, g_iBookPage, 1);
+        ShowBookPage(pMenu, g_iBookPage + 1, 1);
+        g_bJournalShowingTopic = true;
+        pIdle->SetVisible(true);
+        pOver->SetVisible(false);
+        pPressed->SetVisible(false);
+        pMenu->PerformLayout(1);
+    }
 }

@@ -76,6 +76,7 @@ public:
     const char* GetText();                          // 0x00580bb0
     void SetUnknown15C(void* pUnknown);              // 0x00580B90: stores it at +0x15C
     void SetText(const char* pcText);               // 0x0058ad30
+    void SetEventHandler(int iEvent, void* pfnHandler);   // 0x005b03e0: working name; SetProperty with the callback type
     void SetIcon(const char* pcPath);               // 0x0058ae20
     void SetVisibleUnlessTrue(bool bVisible);       // 0x0057f270
     void RestoreVisibility();                       // 0x0057f290: back to the last update's
@@ -138,6 +139,7 @@ public:
     Element* CreateLabel(UI_ID id, const char* pcText, int iUnknown1, int iUnknown2);   // 0x00588be0: working name
     int GetUnknown104();                            // 0x0058a750: working name; follows the parent chain
     int GetUnknown108();                            // 0x0058a780: working name
+    void RequestRelayout();                         // 0x00583060: working name
     int GetInheritedWidth();                        // 0x0041d1b0: working name; absolute value
     int GetInheritedHeight();                       // 0x0041d1e0: working name; absolute value
     int GetUnknown0FC();                            // 0x0058a2c0: working name

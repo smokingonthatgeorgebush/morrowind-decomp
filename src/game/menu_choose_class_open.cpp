@@ -1,0 +1,58 @@
+// Opening the class list menu. Function names are working names.
+#include <game/ui.h>
+#include <game/world_controller.h>
+
+extern UI_ID g_idMenuChooseClass;                   // 0x007d2b58
+extern UI_ID g_idMenuChooseClass_SelectedText;      // 0x007d2c38
+extern UI_ID g_idMenuChooseClass_Okbutton;          // 0x007d2bd2
+extern Element* g_pChooseClassFirstEntry;           // 0x007d2c64: working name
+
+struct ClassGame {
+    const char* GetSettingText(int iID);            // 0x0040f930
+};
+extern ClassGame* g_pClassGame;                     // 0x007c67dc
+
+Element* __cdecl CreateSkillsMenu(UI_ID id);        // 0x00595400
+void __cdecl FUN_005ae740(Element* pMenu);          // 0x005ae740
+void __cdecl FUN_005aef40(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x005aef40
+void __cdecl FUN_0064cb20(Element* pElement, int iArg);   // 0x0064cb20
+bool UI_RequestMenuModeOn(UI_ID id);                // 0x00595230
+void UI_ChooseClassScroll();                        // 0x00649bb0: working name
+void UI_ChooseClassKey();                           // 0x00727b50: working name
+void UI_ChooseClassOk();                            // 0x005aee90: working name
+
+void UI_OpenChooseClassMenu() {   // 0x005afa00
+    Element* pMenu = UI_FindMenu(g_idMenuChooseClass);
+    if (!pMenu) {
+        pMenu = CreateSkillsMenu(g_idMenuChooseClass);
+        FUN_005ae740(pMenu);
+        pMenu->SetProperty((Property)0xFFFF8037, (int)UI_ChooseClassScroll, 0x20);
+        pMenu->SetEventHandler(0xFFFF8036, UI_ChooseClassScroll);
+        pMenu->SetEventHandler(0xFFFF8037, UI_ChooseClassScroll);
+        pMenu->SetEventHandler(0xFFFF80AE, UI_ChooseClassKey);
+    }
+    pMenu->TimingUpdate();
+    PropertyKey kSelected = *(PropertyKey*)&g_idMenuChooseClass_SelectedText;
+    Element* pSelected = (Element*)pMenu->GetProperty(kSelected, 8, 0, 0).m_pPointer;
+    if (!pSelected) {
+        FUN_0064cb20(g_pChooseClassFirstEntry, 1);
+        pMenu->SetProperty((Property)(unsigned short)g_idMenuChooseClass_SelectedText, (int)g_pChooseClassFirstEntry, 8);
+        pSelected = g_pChooseClassFirstEntry;
+    }
+    FUN_005aef40(pSelected, 0, 0, 0, pSelected);
+    pMenu->PerformLayout(1);
+    UI_ScrollPane_UpdateScrollBars(pMenu);
+    pMenu = UI_FindMenu(g_idMenuChooseClass);
+    if (pMenu && g_pWorldController->m_pMenuController->m_pMenuInputController->m_abUnknownA0[2]) {
+        pMenu->TimingUpdate();
+        PropertyKey kOk;
+        kOk.m_id = g_idMenuChooseClass_Okbutton;
+        Element* pOk = (Element*)pMenu->GetProperty(kOk, 8, 0, 0).m_pPointer;
+        pOk->SetText(g_pClassGame->GetSettingText(0x1D));
+        pOk->SetProperty((Property)0xFFFF8035, (int)UI_ChooseClassOk, 0x20);
+        pMenu->PerformLayout(1);
+    }
+    UI_RequestMenuModeOn(0);
+    pMenu->PerformLayout(1);
+    pMenu->PerformLayout(1);
+}
