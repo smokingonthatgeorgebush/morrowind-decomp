@@ -85,7 +85,7 @@ public:
     virtual void ClearCollisionActive();                       // 0x38
     virtual void SetupCollision();                             // 0x3C
     virtual void SetPosition(float* pPosition);                // 0x40
-    virtual void SetFacing(float fFacing);                     // 0x44
+    virtual void SetFacing(float fFacing);                     // 0x44: 0x0055fe70
     virtual NiMatrix3 GetOrientation();                        // 0x48
     virtual void SetReference(BaseObject* pObject);            // 0x4C
     virtual void JumpingFalling(bool b);                       // 0x50
@@ -110,6 +110,7 @@ public:
     unsigned int GetPrimaryMovementFlag(unsigned int uiFlags);   // 0x00561e80
     void ClearMovementFlags();                                 // 0x00561a20: actors keep the top five
     void SetCell(Cell* pCell);                                 // 0x0055ff20: working name
+    void Initialize();                                         // 0x0055e690: working name
     void GetCellCoordinates(int* piX, int* piY);               // 0x00561660: working name
     void SetImpulseVelocity(const NiPoint3& kVelocity);        // 0x0055e960: working name
     void SetInstantVelocity(const NiPoint3& kVelocity);        // 0x0055eba0
@@ -120,6 +121,7 @@ public:
     void SetLightEffectFalloff(unsigned int uiRadius);         // 0x00562490
     void RemoveLight();                                        // 0x00562510
     void ResetCollisionGroup();   // 0x0055ecb0
+    void Update0055edd0();        // 0x0055edd0: purpose unknown
     float GetFacing();                                         // 0x0055ff00: the reference's z rotation, 0 without one
     // Moves the reference to a point, refusing (with a warning) a NaN or
     // infinite x.
@@ -153,7 +155,8 @@ public:
     short m_sCellY;                        // +0x1E
     short m_sCollisionSubCellX;            // +0x20
     short m_sCollisionSubCellY;            // +0x22
-    int m_iUnknown24;                      // +0x24
+    short m_sUnknown24;                    // +0x24
+    char m_pad26[2];
     float m_fCollisionDeltaTime;           // +0x28
     float m_fHeight;                       // +0x2C
     float m_afBoundSize[2];                // +0x30
@@ -456,6 +459,7 @@ public:
     float GetBootsWeight();                                    // 0x00526f30
     float CalculateRunSpeed();                                 // 0x00527050
     float CalculateSwimRunSpeed();                             // 0x00527130: working name
+    void UpdateSettling();                                     // 0x005239c0: working name
     // Another actor died or is going away: forget about it.
     void NotifyActorDeadOrDestroyed(MobileActor* pActor);      // 0x0051feb0
     void ApplyEquippedConstantEffectEnchantments();            // 0x0052cf40

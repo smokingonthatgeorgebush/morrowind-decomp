@@ -119345,6 +119345,14 @@
         {
           "address": "0x00561660",
           "name": "?GetCellCoordinates@MobileObject@@QAEXPAH0@Z"
+        },
+        {
+          "address": "0x0055ff20",
+          "name": "?SetCell@MobileObject@@QAEXPAVCell@@@Z"
+        },
+        {
+          "address": "0x0055e690",
+          "name": "?Initialize@MobileObject@@QAEXXZ"
         }
       ]
     },
@@ -121505,6 +121513,36 @@
         {
           "address": "0x005ef720",
           "name": "?UI_ShowMapNoteHelp@@YA_NHHHHPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_settle.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005239c0",
+          "name": "?UpdateSettling@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_object_facing.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0055fe70",
+          "name": "?SetFacing@MobileObject@@UAEXM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_swim_run.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00527130",
+          "name": "?CalculateSwimRunSpeed@MobileActor@@QAEMXZ"
         }
       ]
     },
