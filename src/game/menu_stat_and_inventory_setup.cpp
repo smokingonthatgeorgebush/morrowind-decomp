@@ -34,7 +34,7 @@ void __cdecl FUN_00627390();                        // 0x00627390
 void __cdecl FUN_005c9f90(Element* pMenu);          // 0x005c9f90
 void __cdecl FUN_005cab10();                        // 0x005cab10
 bool __cdecl MenuInventory_OnUpdate(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x005cadd0
-void __cdecl FUN_005cc4c0();                        // 0x005cc4c0
+bool __cdecl UI_InventoryFilterClick(Element* pElement, int iEvent, int iData0, int iData1, Element* pSource);   // 0x005cc4c0
 void __cdecl FUN_005f5c90();                        // 0x005f5c90
 bool UI_ScrollStepEvent(Element* pSource, int iA, int iB, int iC);   // 0x00649bb0
 bool __cdecl ReturnTrueHandler(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00727b50
@@ -72,7 +72,7 @@ void UI_SetUpStatBars(Element* pMenu) {
 
 #define FILTER_BUTTON(button, id) \
     Element* button = pMenu->Get58(id); \
-    button->SetProperty((Property)0xFFFF8035, (int)FUN_005cc4c0, 0x20); \
+    button->SetProperty((Property)0xFFFF8035, (int)UI_InventoryFilterClick, 0x20); \
     UI_WidgetButton_UpdateStateColor(button, 0xFFFF8032, 0, 0, button);
 
 void UI_SetUpInventoryMenu(Element* pMenu) {   // 0x005c9ca0
@@ -94,7 +94,7 @@ void UI_SetUpInventoryMenu(Element* pMenu) {   // 0x005c9ca0
     kOn.m_iInteger = 1;
     pWorn->SetProperty((Property)(unsigned short)g_idMenuInventory_FilterOnOff, kOn, 1);
     UI_SetButtonState4(pWorn);
-    pWorn->SetProperty((Property)0xFFFF8035, (int)FUN_005cc4c0, 0x20);
+    pWorn->SetProperty((Property)0xFFFF8035, (int)UI_InventoryFilterClick, 0x20);
     UI_WidgetButton_UpdateStateColor(pWorn, 0xFFFF8032, 0, 0, pWorn);
     FILTER_BUTTON(pWeapons, g_idMenuInventory_weapon_filter)
     FILTER_BUTTON(pApparel, g_idMenuInventory_apparel_filter)

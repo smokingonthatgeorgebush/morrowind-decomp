@@ -4,13 +4,13 @@
 #include <game/inventory_data.h>
 #include <game/mobile.h>
 #include <game/object.h>
+#include <game/string_buffer.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
 
 extern "C" __declspec(dllimport) int sprintf(char* pcBuffer, const char* pcFormat, ...);
 extern UI_ID g_idMenuInventory;                     // 0x007d3988
 extern UI_ID g_idMenuInventory_count;               // 0x007d3966
-char* __cdecl UI_GetTextBuffer();                   // 0x004d51b0: working name
 bool __cdecl MenuInventory_OnUpdate(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x005cadd0
 
 // NOT MATCHING YET (0x005d0fc0): 475 bytes against 462; the original keeps the
@@ -31,7 +31,7 @@ void SetInventoryTileCount(InventoryTile* pTile, int iCount) {   // 0x005d0fc0
         } else {
             Element* pCount = pElement->FindChild(g_idMenuInventory_count);
             if (pCount) {
-                char* pcBuffer = UI_GetTextBuffer();
+                char* pcBuffer = g_kThreadSafeStringBuffer.Get();
                 if (pTile->m_iCount > 9999) {
                     sprintf(pcBuffer, "%d%s", pTile->m_iCount / 1000, "k");
                     pCount->SetText(pcBuffer);

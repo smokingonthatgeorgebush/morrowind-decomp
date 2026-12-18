@@ -121509,6 +121509,100 @@
       ]
     },
     {
+      "source": "src/game/menu_inventory_select_count.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d4980",
+          "name": "?UI_UpdateSelectCount@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_fade_entry.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e5f60",
+          "name": "?UI_FadeMagicEntry@@YAXHHM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_map_frame_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005eb760",
+          "name": "?UI_MapFrameUpdateMenu@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_quantity_slider.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00603b00",
+          "name": "?UI_QuantitySliderChange@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_dialog_wheel.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005bfb10",
+          "name": "?UI_DialogScroll@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_level_up_undo.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005db100",
+          "name": "?UI_LevelUpUndoPick@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_filter_click.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a51d0",
+          "name": "?UI_BarterFilterClick@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x005cc4c0",
+          "name": "?UI_InventoryFilterClick@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_load_delete_overwrite.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005dd4f0",
+          "name": "?UI_LoadChosenSave@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_highlight.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e1ab0",
+          "name": "?UI_HighlightMagicEntry@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_inventory_open.cpp",
       "module": "game",
       "functions": [

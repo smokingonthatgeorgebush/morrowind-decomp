@@ -3030,6 +3030,20 @@
     "?UI_BarterOnUpdate@@YA_NPAVElement@@HHH0@Z": "0x005a3e80",
     "?UI_InventoryOnUpdateDrag@@YA_NPAVElement@@HHH0@Z": "0x005cb530",
     "?UI_HyperTextMouseMove@@YA_NPAVElement@@HHH0@Z": "0x00640fb0",
-    "?WatchPointer@UI_HoverInput@@QAEXUUI_HoverWatch@@@Z": "0x0058e7d0"
+    "?WatchPointer@UI_HoverInput@@QAEXUUI_HoverWatch@@@Z": "0x0058e7d0",
+    "?Split@UI_TileSplitter@@QAEPAVInventoryTile@@PAPAV2@H@Z": "0x00632ae0",
+    "?UI_MapUpdateCells@@YA_NPAVElement@@@Z": "0x005ec250",
+    "?UI_MapUpdatePlayer@@YA_NPAVElement@@@Z": "0x005eb8c0",
+    "?IsPointInside@UI_HitTest@@QAE_NPAH0HHHHH@Z": "0x00586ba0",
+    "?UI_ScrollStepForward@@YA_NPAVElement@@HHH0@Z": "0x00649bb0",
+    "?ReturnTo@UI_LevelUpIcon@@QAEXPAVElement@@@Z": "0x00583340",
+    "?GetRatio@UI_Statistic@@QAEMXZ": "0x00401030",
+    "?g_bUnknown7D2898@@3_NA": "0x007d2898",
+    "?UI_SetButtonState1@@YAXPAVElement@@@Z": "0x00639e20",
+    "?UI_UpdateBarterTotals@@YAXXZ": "0x005a5620",
+    "?g_bUnknown7D3B64@@3_NA": "0x007d3b64",
+    "?LoadGame@SaveGameData@@QAE_NPBD@Z": "0x004c4800",
+    "?g_idUnknown7D4318@@3FA": "0x007d4318",
+    "?g_idUnknown7D4446@@3FA": "0x007d4446"
   }
 }
