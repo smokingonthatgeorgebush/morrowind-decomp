@@ -14,8 +14,8 @@ struct UI_RaceRecord {
     char m_szID[32];
 };
 
-void __cdecl FUN_0064caa0(Element* pElement, int iArg);      // 0x0064caa0
-void __cdecl FUN_0064cb20(Element* pElement, int iArg);      // 0x0064cb20
+void __cdecl UI_SetPartSelectState1(Element*, bool);   // 0x0064caa0
+void __cdecl UI_SetPartSelectState4(Element*, bool);   // 0x0064cb20
 void __cdecl TES3_ui_updateTextSelectColorForState(Element* pElement, int iProperty, int iA, int iB, Element* pSource);   // 0x0064cb60
 void __cdecl UI_ShowRaceDetails(UI_RaceRecord* pRace);        // 0x0060c510: working name
 void RefreshSwitches();                                       // 0x0060aeb0
@@ -34,10 +34,10 @@ bool __cdecl UI_RaceSexSelectRace(Element* pElement, int iEvent, int iData0, int
         PropertyKey kSelected = *(PropertyKey*)&g_idMenuRaceSex_SelectedText;
         Element* pSelected = (Element*)pMenu->GetProperty(kSelected, 8, 0, 0).m_pPointer;
         if (pSelected) {
-            FUN_0064caa0(pSelected, 0);
+            UI_SetPartSelectState1(pSelected, 0);
             TES3_ui_updateTextSelectColorForState(pSelected, 0, 0, 0, pSelected);
         }
-        FUN_0064cb20(pSource, 0);
+        UI_SetPartSelectState4(pSource, 0);
         TES3_ui_updateTextSelectColorForState(pSource, 0, 0, 0, pSource);
         pMenu->SetProperty((Property)(unsigned short)g_idMenuRaceSex_SelectedText, (int)pSource, 8);
         UI_ShowRaceDetails(pRace);

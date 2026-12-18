@@ -52,14 +52,14 @@ void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
 Element* __cdecl FUN_00642850(Element* pMenu);      // 0x00642850
 Element* __cdecl WidgetScrollPane_GetContentPane(Element* pScrollPane);   // 0x00649ca0
 bool UI_ScrollStepEvent(Element* pSource, int iA, int iB, int iC);   // 0x00649bb0
-void __cdecl FUN_0060efa0();                        // 0x0060efa0
-void __cdecl FUN_0060e110();                        // 0x0060e110
-void __cdecl FUN_005f0c00();                        // 0x005f0c00
-void __cdecl FUN_005f0d40();                        // 0x005f0d40
-void __cdecl FUN_005f0ab0();                        // 0x005f0ab0
+bool __cdecl UI_RepairClearEvent();   // 0x0060efa0
+bool __cdecl UI_RepairSelectItem();   // 0x0060e110
+bool __cdecl UI_AskConfirm5F0C00();   // 0x005f0c00
+bool __cdecl UI_CloseMapNoteEditMenu();   // 0x005f0d40
+bool __cdecl UI_SaveMapNote();   // 0x005f0ab0
 void __cdecl FUN_0063b5e0();                        // 0x0063b5e0
 void __cdecl FUN_00636210();                        // 0x00636210
-void __cdecl FUN_00636160();                        // 0x00636160
+bool __cdecl UI_CloseTopicMenuReset();   // 0x00636160
 
 void UI_BuildMessageMenu(Element* pMenu) {   // 0x005f18c0
     g_bUnknown7B2CB4 = true;
@@ -174,7 +174,7 @@ void UI_BuildRepairMenu(Element* pMenu) {   // 0x0060d330
     kHeight.m_iInteger = 0xFA;
     pMenu->SetProperty((Property)0xFFFF802C, kHeight, 1);
     pMenu->SetProperty((Property)0xFFFF8043, (int)UI_IsConsoleEvent, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8044, (int)FUN_0060efa0, 0x20);
+    pMenu->SetProperty((Property)0xFFFF8044, (int)UI_RepairClearEvent, 0x20);
     Element* pHeader = pMenu->CreateBlock(UI_RegisterID("title layout"), 0);
     pHeader->m_fUnknown118 = 1.0f;
     pHeader->SetAutoHeight(true);
@@ -211,7 +211,7 @@ void UI_BuildRepairMenu(Element* pMenu) {   // 0x0060d330
     pOk->SetAutoHeight(true);
     pOk->SetAutoHeight(true);   // original bug: the width is never set
     pOk->SetProperty((Property)0xFFFF800A, (int)"MenuRepair_Cancelbutton", 8);
-    pOk->SetProperty((Property)0xFFFF8035, (int)FUN_0060e110, 0x20);
+    pOk->SetProperty((Property)0xFFFF8035, (int)UI_RepairSelectItem, 0x20);
     pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34));
 }
 
@@ -252,13 +252,13 @@ void UI_BuildMapNoteEditMenu(Element* pMenu) {   // 0x005f06d0
     pFooter->SetProperty((Property)0xFFFF8054, kRight, 2);
     pFooter->m_iBorderAllSides = 4;
     Element* pDelete = pFooter->CreateWidget(g_idMenuMapNoteEdit_button_delete, (int)UI_CreatePartButton, 0);
-    pDelete->SetProperty((Property)0xFFFF8035, (int)FUN_005f0c00, 0x20);
+    pDelete->SetProperty((Property)0xFFFF8035, (int)UI_AskConfirm5F0C00, 0x20);
     pDelete->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34B));
     Element* pCancel = pFooter->CreateWidget(g_idMenuMapNoteEdit_button_cancel, (int)UI_CreatePartButton, 0);
-    pCancel->SetProperty((Property)0xFFFF8035, (int)FUN_005f0d40, 0x20);
+    pCancel->SetProperty((Property)0xFFFF8035, (int)UI_CloseMapNoteEditMenu, 0x20);
     pCancel->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34));
     Element* pOk = pFooter->CreateWidget(g_idMenuMapNoteEdit_button_ok, (int)UI_CreatePartButton, 0);
-    pOk->SetProperty((Property)0xFFFF8035, (int)FUN_005f0ab0, 0x20);
+    pOk->SetProperty((Property)0xFFFF8035, (int)UI_SaveMapNote, 0x20);
     pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1A));
 }
 
@@ -327,7 +327,7 @@ void UI_BuildTopicMenu(Element* pMenu) {
     PropertyValue kClosePadding;
     kClosePadding.m_iInteger = 4;
     pClose->SetProperty((Property)0xFFFF800B, kClosePadding, 1);
-    pClose->SetProperty((Property)0xFFFF8035, (int)FUN_00636160, 0x20);
+    pClose->SetProperty((Property)0xFFFF8035, (int)UI_CloseTopicMenuReset, 0x20);
     pClose->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1B));
     Element* pBucket = pMenu->CreateBlock(g_idMenuTopic_bucket, 0);
     pBucket->SetFlag57F2(0);

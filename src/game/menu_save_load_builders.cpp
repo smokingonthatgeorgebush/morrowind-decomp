@@ -20,11 +20,11 @@ extern "C" void UI_CreatePartHorizontalScrollPane();                     // 0x00
 extern "C" void UI_CreatePartButton();                     // 0x00639420
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
 void __cdecl FUN_005dd170();                        // 0x005dd170
-void __cdecl FUN_005dd6b0();                        // 0x005dd6b0
+bool __cdecl UI_CancelLoadMenu();   // 0x005dd6b0
 void __cdecl FUN_006116b0();                        // 0x006116b0
 void __cdecl FUN_006116f0();                        // 0x006116f0
 void __cdecl FUN_00611770();                        // 0x00611770
-void __cdecl FUN_00611c70();                        // 0x00611c70
+bool __cdecl UI_CancelSaveMenu();   // 0x00611c70
 
 void UI_BuildLoadMenu(Element* pMenu) {   // 0x005dce20
     pMenu->TimingUpdate();
@@ -60,7 +60,7 @@ void UI_BuildLoadMenu(Element* pMenu) {   // 0x005dce20
     kAlign.m_fFloat = 1.0f;
     pFooter->SetProperty((Property)0xFFFF8054, kAlign, 2);
     Element* pOk = pFooter->CreateWidget(g_idMenuLoad_Okbutton, (int)UI_CreatePartButton, 0);
-    pOk->SetProperty((Property)0xFFFF8035, (int)FUN_005dd6b0, 0x20);
+    pOk->SetProperty((Property)0xFFFF8035, (int)UI_CancelLoadMenu, 0x20);
     PropertyValue kBorder;
     kBorder.m_iInteger = 5;
     pOk->SetProperty((Property)0xFFFF800B, kBorder, 1);
@@ -103,7 +103,7 @@ void UI_BuildSaveMenu(Element* pMenu) {   // 0x00611350
     kAlign.m_fFloat = 1.0f;
     pFooter->SetProperty((Property)0xFFFF8054, kAlign, 2);
     Element* pCancel = pFooter->CreateWidget(g_idMenuSave_Cancelbutton, (int)UI_CreatePartButton, 0);
-    pCancel->SetProperty((Property)0xFFFF8035, (int)FUN_00611c70, 0x20);
+    pCancel->SetProperty((Property)0xFFFF8035, (int)UI_CancelSaveMenu, 0x20);
     PropertyValue kBorder;
     kBorder.m_iInteger = 5;
     pCancel->SetProperty((Property)0xFFFF800B, kBorder, 1);

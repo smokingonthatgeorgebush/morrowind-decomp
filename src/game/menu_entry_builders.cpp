@@ -25,7 +25,7 @@ extern "C" void UI_CreatePartTextSelect();                     // 0x0064c180
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
 void __cdecl FUN_005f8090();                        // 0x005f8090
 void __cdecl FUN_005c8d70();                        // 0x005c8d70
-void __cdecl FUN_005c9070();                        // 0x005c9070
+bool __cdecl UI_CloseInputSaveMenu();   // 0x005c9070
 void __cdecl FUN_0059faa0();                        // 0x0059faa0
 void __cdecl FUN_0059f730();                        // 0x0059f730
 void __cdecl FUN_0059f6f0();                        // 0x0059f6f0
@@ -148,7 +148,7 @@ void UI_BuildSaveNameMenu(Element* pMenu) {   // 0x005c89b0
     pOk->SetProperty((Property)0xFFFF8035, (int)FUN_005c8d70, 0x20);
     pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1A));
     Element* pCancel = pFooter->CreateWidget(g_idMenuInputSave_Cancelbutton, (int)UI_CreatePartButton, 0);
-    pCancel->SetProperty((Property)0xFFFF8035, (int)FUN_005c9070, 0x20);
+    pCancel->SetProperty((Property)0xFFFF8035, (int)UI_CloseInputSaveMenu, 0x20);
     pCancel->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34));
     pMenu->PerformLayout(1);
 }

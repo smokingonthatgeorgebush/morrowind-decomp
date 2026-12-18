@@ -121509,6 +121509,16 @@
       ]
     },
     {
+      "source": "src/game/device_and_file_helpers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0048f900",
+          "name": "?Cancel@PendingOwner@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_inventory_select_count.cpp",
       "module": "game",
       "functions": [

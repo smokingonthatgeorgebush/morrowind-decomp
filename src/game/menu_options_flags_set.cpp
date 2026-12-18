@@ -6,7 +6,7 @@ extern UI_ID g_idUnknown7D4CC8;                 // 0x007d4cc8
 extern UI_ID g_idUnknown7D4D10;                 // 0x007d4d10
 extern UI_ID g_idUnknown7D4CA4;                 // 0x007d4ca4
 
-void FUN_005f97d0();               // 0x005f97d0
+void __cdecl UI_StackNotifications();   // 0x005f97d0
 
 void UI_MarkThreeElements() {
     Element* pA = UI_FindHelpLayerMenu(g_idUnknown7D4D2C);
@@ -27,5 +27,5 @@ void UI_MarkThreeElements() {
         kValue.m_iInteger = (short)0x80BE;
         pA->SetProperty(g_idUnknown7D4CA4, kValue, 0x10);
     }
-    FUN_005f97d0();
+    UI_StackNotifications();
 }

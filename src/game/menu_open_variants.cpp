@@ -15,7 +15,7 @@ void FUN_006241c0(Element* pMenu);              // 0x006241c0
 void FUN_00628de0();                            // 0x00628de0
 void LoadMenuPosition(Element* pMenu, int iArg);    // 0x005972c0
 void FUN_005c7bf0(Element* pMenu);              // 0x005c7bf0
-void FUN_0061f490(Element* pMenu);              // 0x0061f490
+void __cdecl UI_BuildSpecializationMenu(Element*);   // 0x0061f490
 void FUN_005dfea0(Element* pMenu);              // 0x005dfea0
 void UpdateActiveMagicEffectIcons();                            // 0x005e2480
 void FUN_00606600(Element* pMenu);              // 0x00606600
@@ -37,7 +37,7 @@ void UI_OpenSpecializationMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuSpecialization);
     if (!pMenu) {
         pMenu = UI_CreateMenu(g_idMenuSpecialization);
-        FUN_0061f490(pMenu);
+        UI_BuildSpecializationMenu(pMenu);
     }
     pMenu->TimingUpdate();
     pMenu->SetProperty((Property)0xFFFF80AE, (int)&ReturnTrueHandler, 0x20);

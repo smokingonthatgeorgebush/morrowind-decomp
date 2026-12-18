@@ -30,8 +30,8 @@ void SoulGemPicked();                               // 0x005c6c40: working name
 void __cdecl TES3_UI_showInventorySelectMenu(void* pInventory, void (*pfnPicked)(), const char* pcTitle);   // 0x005d35b0
 void FUN_005c5bc0(int iA, int iB, int iC, int iD, int iE);   // 0x005c5bc0
 void FUN_005c6050(int iA, int iB, int iC, int iD, int iE);   // 0x005c6050
-void __cdecl FUN_0064caa0(Element* pElement, int iArg);      // 0x0064caa0
-void __cdecl FUN_0064cb20(Element* pElement, int iArg);      // 0x0064cb20
+void __cdecl UI_SetPartSelectState1(Element*, bool);   // 0x0064caa0
+void __cdecl UI_SetPartSelectState4(Element*, bool);   // 0x0064cb20
 void __cdecl TES3_ui_updateTextSelectColorForState(Element* pElement, int iProperty, int iA, int iB, Element* pSource);   // 0x0064cb60
 void __cdecl FUN_0064ce30(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x0064ce30
 void UI_RequestClearHelpMenu();                     // 0x00595e20
@@ -75,10 +75,10 @@ bool __cdecl UI_SaveOverClick(int iA, int iB, int iC, int iD, Element* pEntry) {
                 kSave = *(PropertyKey*)&g_idMenuSave_savegame;
                 Element* pOld = (Element*)pList->GetProperty(kSave, 8, 0, 0).m_pPointer;
                 if (pOld) {
-                    FUN_0064caa0(pOld, 0);
+                    UI_SetPartSelectState1(pOld, 0);
                     TES3_ui_updateTextSelectColorForState(pOld, 0xFFFF8032, 0, 0, pOld);
                 }
-                FUN_0064cb20(pEntry, 0);
+                UI_SetPartSelectState4(pEntry, 0);
                 FUN_0064ce30(pEntry, 0, 0, 0, pEntry);
                 pList->SetProperty((Property)(unsigned short)g_idMenuSave_savegame, (int)pEntry, 8);
                 UI_RequestClearHelpMenu();

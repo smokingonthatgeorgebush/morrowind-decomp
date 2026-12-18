@@ -13,7 +13,7 @@ struct ChargenPicks {
 
 extern ChargenPicks* g_pUnknown7D32D0;          // 0x007d32d0
 
-int FUN_005ba7b0(int iPick);                    // 0x005ba7b0
+int __cdecl UI_CountSkillSlots(int);   // 0x005ba7b0
 
 bool UI_CheckChargenPicks() {
     if (g_pUnknown7D32D0->m_iBegin == g_pUnknown7D32D0->m_iEnd) {
@@ -21,7 +21,7 @@ bool UI_CheckChargenPicks() {
         return false;
     }
     for (int i = 0; i < 5; ++i) {
-        if (FUN_005ba7b0(g_pUnknown7D32D0->m_aPairs[i].m_iSecond) > 1 || FUN_005ba7b0(g_pUnknown7D32D0->m_aPairs[i].m_iFirst) > 1) {
+        if (UI_CountSkillSlots(g_pUnknown7D32D0->m_aPairs[i].m_iSecond) > 1 || UI_CountSkillSlots(g_pUnknown7D32D0->m_aPairs[i].m_iFirst) > 1) {
             UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x215), 0, true);
             return false;
         }
