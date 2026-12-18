@@ -157,6 +157,18 @@ public:
         m_bFlagColourChanged = true;
     }
     bool DispatchInputEvent(UI_ID id, int iData0, int iData1, Element* pSource);   // 0x00583460: MWSE ui_dispatchInputEvent
+    void SetPosition(int iX, int iY) {              // working name; inline
+        if (m_iPositionX != iX) {
+            m_bFlagPosChanged = true;
+            m_iUnknown094 += iX - m_iPositionX;
+            m_iPositionX = iX;
+        }
+        if (m_iPositionY != iY) {
+            m_bFlagPosChanged = true;
+            m_iUnknown098 += iY - m_iPositionY;
+            m_iPositionY = iY;
+        }
+    }
     void SetMenuAlpha(float fAlpha) {              // working name; inline
         m_fAlpha = fAlpha;
         m_bFlagColourChanged = true;

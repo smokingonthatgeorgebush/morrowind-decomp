@@ -121503,6 +121503,70 @@
           "name": "?UI_ShowMapNoteHelp@@YA_NHHHHPAVElement@@@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_class_kind_help.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0061c900",
+          "name": "?UI_ShowClassKindHelp@@YA_NHHHHPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_map_and_resize.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f0ab0",
+          "name": "?UI_SaveMapNote@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_journal_clicks.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d7fd0",
+          "name": "?UI_JournalTopicClick@@YA_NHHHHPAVElement@@@Z"
+        },
+        {
+          "address": "0x005d6cc0",
+          "name": "?UI_JournalBookmarkClick@@YA_NXZ"
+        },
+        {
+          "address": "0x005d6e20",
+          "name": "?UI_JournalPageBack@@YA_NHHHH@Z"
+        },
+        {
+          "address": "0x005d6f60",
+          "name": "?UI_JournalPageForward@@YA_NHHHH@Z"
+        },
+        {
+          "address": "0x005d6650",
+          "name": "?UI_JournalOpenTopic@@YAXPBD@Z"
+        },
+        {
+          "address": "0x005d70c0",
+          "name": "?UI_JournalLinkClick@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_item_clicks.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00611770",
+          "name": "?UI_SaveOverClick@@YA_NHHHHPAVElement@@@Z"
+        },
+        {
+          "address": "0x005964b0",
+          "name": "?UI_HideWindows@@YAXXZ"
+        }
+      ]
     }
   ]
 }

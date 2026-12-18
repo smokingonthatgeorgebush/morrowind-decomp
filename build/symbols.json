@@ -2970,6 +2970,25 @@
     "?UI_MapDestroyed@@YAXXZ": "0x005eb760",
     "?g_idMenuPrefs_DifficultyValue@@3FA": "0x007d51a0",
     "?UI_MapHoverWorld@@YAXPAVElement@@HHH0@Z": "0x005ed310",
-    "?UI_MapHoverLocal@@YAXPAVElement@@HHH0@Z": "0x005ed850"
+    "?UI_MapHoverLocal@@YAXPAVElement@@HHH0@Z": "0x005ed850",
+    "?TES3_ui_createTooltipMenu@@YAPAVElement@@F@Z": "0x00595a40",
+    "?g_pHelpGame@@3PAUHelpGame@@A": "0x007c67dc",
+    "?GetSettingText@HelpGame@@QAEPBDH@Z": "0x0040f930",
+    "?g_idMenuNote@@3FA": "0x007d4800",
+    "?g_idMenuNote_x@@3FA": "0x007d47f4",
+    "?g_idMenuNote_y@@3FA": "0x007d47b0",
+    "?g_idMenuNote_text@@3FA": "0x007d4878",
+    "?UI_GetInputText@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVElement@@@Z": "0x006435b0",
+    "?g_idMenuNote_cell@@3FA": "0x007d47da",
+    "?UI_UpdateMapNotes@@YAXXZ": "0x005e99c0",
+    "?UI_ScrollStepEvent@@YA_NPAVElement@@HHH0@Z": "0x00649bb0",
+    "?g_idMenuBook_journal_idle@@3FA": "0x007d2aac",
+    "?g_idMenuBook_journal_over@@3FA": "0x007d29d4",
+    "?g_idMenuBook_journal_pressed@@3FA": "0x007d2a84",
+    "?g_iJournalSavedPage@@3HA": "0x007b72cc",
+    "?g_iJournalTopicPage@@3HA": "0x007d3e1c",
+    "?g_bJournalShowingTopic@@3_NA": "0x007d3e24",
+    "?g_idMenuJournal_page@@3FA": "0x007d7ce0",
+    "?TES3_ui_updateTextSelectColorForState@@YAXPAVElement@@HHH0@Z": "0x0064cb60"
   }
 }
