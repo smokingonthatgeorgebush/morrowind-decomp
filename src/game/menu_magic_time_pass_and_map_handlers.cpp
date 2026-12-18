@@ -75,7 +75,7 @@ bool UI_ClearMapDoor(Element* pElement, int iA, int iB, int iC, Element* pSource
     Element* pDoor = (Element*)pMenu->GetProperty(kDoor, 8, 0, 0).m_pPointer;
     if (pDoor) {
         pDoor->SetPaletteColour((UI_ID)0xFFFF80D1);
-        pDoor->FUN_00583950();
+        pDoor->UpdateSceneColour();
         pDoor->UpdateSceneNodeIfShown(false);
         PropertyValue kOff;
         kOff.m_iInteger = 0xFFFF80B4;

@@ -12,7 +12,7 @@ bool UI_HyperTextClick(Element* pElement, int iEvent, int iX, int iY) {
     Element* pPlain = pText->FindChild(g_idPartHyperText_plain_text);
     int iArgX = iX;
     int iArgY = iY;
-    Element* pLink = pPlain->FUN_00587e20(iArgX, iArgY);
+    Element* pLink = pPlain->FindLinkAt(iArgX, iArgY);
     if (pLink) {
         PropertyKey kKey = *(PropertyKey*)&g_idPartHyperText_disabled;
         if ((unsigned short)pLink->GetProperty(kKey, 0x10, 0, 0).m_iInteger != 0x80BD) {

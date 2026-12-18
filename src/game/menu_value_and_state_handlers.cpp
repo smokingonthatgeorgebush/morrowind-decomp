@@ -335,14 +335,14 @@ void UI_CloseContentsMenu() {                   // 0x005b46b0
 
 extern UI_ID g_idPartHyperText_dialog;          // 0x007d7c80
 extern int g_iTargetOwner;                      // 0x007d356c
-void __cdecl FUN_005c0960(int iOwner, void* pTarget);   // 0x005c0960
+void __cdecl UI_SelectDialogueLink(int iOwner, void* pTarget);   // 0x005c0960
 
 bool UI_ClickDialogTopic(const char* pcOwner, int iFirst, int iSecond, int iThird, Element* pSource) {   // 0x005bfab0
     if (*pcOwner == 'X' && pSource->m_cTag == 'X') {
         PropertyKey kKey;
         kKey.m_id = g_idPartHyperText_dialog;
         void* pTarget = pSource->GetProperty(kKey, 8, 0, 0).m_pPointer;
-        FUN_005c0960(g_iTargetOwner, pTarget);
+        UI_SelectDialogueLink(g_iTargetOwner, pTarget);
     } else {
         DebugTrace("@#$ DANGER WILL ROBINSON! Bad target pointer in MenuDialog::OnClickTopic!");
     }

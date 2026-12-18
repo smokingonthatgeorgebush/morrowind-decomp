@@ -31,7 +31,8 @@ void UI_QuantityMenuCancel();                       // 0x00603950: working name
 void __cdecl UI_RequestClearHelpMenu();             // 0x00595e20
 
 // NOT MATCHING YET (0x00603540): 1 byte short; the original loads the scroll bar maximum id
-// into ecx where ours uses eax. Tried decrement and argument forms.
+// into ecx where ours uses eax. Tried decrement and argument forms, --iMax in the
+// call, a second local for the lowered value and a local for the property id.
 void __cdecl UI_ShowQuantityMenu(const char* pcName, int iUnused, void* pfnDone, int iMax) {   // 0x00603540
     char acName[64];
     strcpy(acName, pcName);

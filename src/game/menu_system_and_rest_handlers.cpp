@@ -170,7 +170,7 @@ bool UI_ApplyElementColour(Element* pSource, int iA, int iB, int iC, Element* pT
     SetAlpha(pTarget, pSource->GetProperty(kAlpha, 2, 0, 0).m_fFloat);
     pSource->SetProperty((Property)(unsigned short)g_idPartHyperText_last_link, (int)pTarget, 8);
     g_pWorldController->m_pSoundMenuClick->Play(0, g_pWorldController->m_pAudioController->m_ucVolumeMaster, 1.0f, true);
-    pTarget->FUN_00583950();
+    pTarget->UpdateSceneColour();
     pTarget->UpdateSceneNodeIfShown(false);
     return true;
 }

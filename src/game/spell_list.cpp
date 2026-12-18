@@ -86,7 +86,8 @@ void SpellList::Save(TES3File* pFile) {
 // After loading, the list holds spell ids; replace each with its spell.
 // NOT MATCHING YET (0x004ac980): the original stores m_bHasSpells before
 // loading the count; ours loads first (9 bytes). Tried: count in a local, early
-// return, reference and pointer forms, and joining the store to the condition.
+// return, reference and pointer forms, joining the store to the condition and a
+// volatile store.
 void SpellList::ResolveIDs(NonDynamicData* pData, int iUnused) {
     m_bHasSpells = true;
     if (m_kList.m_uiCount) {

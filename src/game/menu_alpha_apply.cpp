@@ -10,7 +10,7 @@ void UI_ApplyMenuAlpha(Element* pElement) {
         if ((unsigned short)pElement->GetProperty((Property)0xFFFF8051, 0x10, 0, 0).m_iInteger == 0x80BD) {
             CopyFloat(pElement->m_fAlpha, g_pWorldController->m_fMenuAlpha);
             pElement->m_bFlagColourChanged = true;
-            pElement->FUN_00583950();
+            pElement->UpdateSceneColour();
             pElement->UpdateSceneNodeIfShown(true);
         }
         Element** pp = pElement->m_vChildren.begin();

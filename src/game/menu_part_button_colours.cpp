@@ -110,7 +110,7 @@ bool __cdecl UI_WidgetButton_UpdateStateColor(Element* pElement, int iProperty, 
         }
         pText->SetPropertyFloat((Property)0xFFFF8050, pElement->GetPropertyFloat((unsigned short)g_idPartButton_active_alpha, 0));
     }
-    pText->FUN_00583950();
+    pText->UpdateSceneColour();
     pText->UpdateSceneNodeIfShown(false);
     return true;
 }
@@ -174,7 +174,7 @@ bool __cdecl UI_WidgetButton_UpdateOverColor(Element* pElement, int iProperty, i
         }
         pText->SetPropertyFloat((Property)0xFFFF8050, pElement->GetPropertyFloat((unsigned short)g_idPartButton_active_over_alpha, 0));
     }
-    pText->FUN_00583950();
+    pText->UpdateSceneColour();
     pText->UpdateSceneNodeIfShown(false);
     return true;
 }
@@ -239,7 +239,7 @@ bool __cdecl UI_WidgetButton_UpdatePressedColor(Element* pElement, int iProperty
     if (g_pWorldController->m_pSoundMenuClick) {
         g_pWorldController->m_pSoundMenuClick->Play(0, g_pWorldController->m_pAudioController->m_ucVolumeMaster, 1.0f, true);
     }
-    pText->FUN_00583950();
+    pText->UpdateSceneColour();
     pText->UpdateSceneNodeIfShown(false);
     return true;
 }

@@ -3,7 +3,7 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-void FUN_005c0960(void* pFirst, void* pSecond);   // 0x005c0960
+void UI_SelectDialogueLink(void* pFirst, void* pSecond);   // 0x005c0960
 
 extern UI_ID g_idPartHyperText_actor;           // 0x007d7c78
 extern UI_ID g_idPartHyperText_dialog;          // 0x007d7c80
@@ -54,7 +54,7 @@ bool UI_HyperTextActorEvent(Element* pFirst, int iB, int iC, int iD, Element* pS
     PropertyKey kDialog;
     kDialog.m_id = g_idPartHyperText_dialog;
     void* pDialog = pSecond->GetProperty(kDialog, 8, 0, 0).m_pPointer;
-    FUN_005c0960(pActor, pDialog);
+    UI_SelectDialogueLink(pActor, pDialog);
     return true;
 }
 

@@ -28,7 +28,7 @@ extern SelectGame* g_pSelectGame;                   // 0x007c67dc
 void SoulGemFilter();                               // 0x005c6b00: working name
 void SoulGemPicked();                               // 0x005c6c40: working name
 void __cdecl TES3_UI_showInventorySelectMenu(void* pInventory, void (*pfnPicked)(), const char* pcTitle);   // 0x005d35b0
-void FUN_005c5bc0(int iA, int iB, int iC, int iD, int iE);   // 0x005c5bc0
+void UI_UpdateEnchantmentMenu(int iA, int iB, int iC, int iD, int iE);   // 0x005c5bc0
 void FUN_005c6050(int iA, int iB, int iC, int iD, int iE);   // 0x005c6050
 void __cdecl UI_SetPartSelectState1(Element*, bool);   // 0x0064caa0
 void __cdecl UI_SetPartSelectState4(Element*, bool);   // 0x0064cb20
@@ -47,7 +47,7 @@ bool __cdecl UI_EnchantSoulGemClick(int iA, int iB, int iC, int iD, int iE) {   
             PropertyKey kKey;
             kKey.m_id = g_idMenuEnchantment_SoulGem;
             if (pSlot->GetProperty(kKey, 8, 0, 0).m_pPointer) {
-                FUN_005c5bc0(iA, iB, iC, iD, (int)pMenu->Get58(g_idMenuEnchantment_SoulGem));
+                UI_UpdateEnchantmentMenu(iA, iB, iC, iD, (int)pMenu->Get58(g_idMenuEnchantment_SoulGem));
             } else {
                 g_pfnSelectFilter = SoulGemFilter;
                 void* pInventory = g_pSelectGame->GetPlayer()->m_pInventory;
