@@ -3080,6 +3080,17 @@
     "?SetRed@SkyVertexColor@@QAEXM@Z": "0x006eced0",
     "?SetGreen@SkyVertexColor@@QAEXM@Z": "0x006ecf20",
     "?SetBlue@SkyVertexColor@@QAEXM@Z": "0x006ecf60",
-    "?BehavesAsExterior@Cell@@QAE_NXZ": "0x004e2320"
+    "?BehavesAsExterior@Cell@@QAE_NXZ": "0x004e2320",
+    "?_Construct@std@@YAXPAU?$pair@$$CBIPAVMagicSourceInstance@@@1@ABU21@@Z": "0x00458370",
+    "?_Construct@std@@YAXPAU?$pair@QAVItemData@@I@1@ABU21@@Z": "0x00458370",
+    "?_Construct@std@@YAXPAU?$pair@QAVReference@@I@1@ABU21@@Z": "0x00458370",
+    "?_Construct@std@@YAXPAU?$pair@$$CBFUPropertyEntry@@@1@ABU21@@Z": "0x00653de0",
+    "?_Construct@std@@YAXPAU?$pair@$$CBFH@1@ABU21@@Z": "0x00458370",
+    "?_Destroy@?$vector@URecord16@@V?$allocator@URecord16@@@std@@@std@@IAEXPAURecord16@@0@Z": "0x00422280",
+    "?size@?$vector@URecord16@@V?$allocator@URecord16@@@std@@@std@@QBEIXZ": "0x0065a160",
+    "?fill@std@@YAXPAURecord16@@0ABU2@@Z": "0x00423340",
+    "?copy_backward@std@@YAPAURecord16@@PAU2@00@Z": "0x004235b0",
+    "?fill@std@@YAXPAURecord36@@0ABU2@@Z": "0x00423840",
+    "?copy_backward@std@@YAPAURecord36@@PAU2@00@Z": "0x004239f0"
   }
 }
