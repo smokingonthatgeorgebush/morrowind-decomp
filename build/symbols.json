@@ -3047,6 +3047,23 @@
     "?g_idUnknown7D4446@@3FA": "0x007d4446",
     "?Apply@PendingOwner@@QAEXHH@Z": "0x0048f5f0",
     "?g_bFirstPending@@3_NA": "0x007c9a88",
-    "?g_bSecondPending@@3_NA": "0x007c9c90"
+    "?g_bSecondPending@@3_NA": "0x007c9c90",
+    "?UI_GetIDNameString@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@F@Z": "0x0057b120",
+    "?g_idUnknown7D5E30@@3FA": "0x007d5e30",
+    "?g_idUnknown7D5E06@@3FA": "0x007d5e06",
+    "?g_idUnknown7D5ED0@@3FA": "0x007d5ed0",
+    "?g_idUnknown7D5E20@@3FA": "0x007d5e20",
+    "?g_idUnknown7D5E44@@3FA": "0x007d5e44",
+    "?g_idUnknown7D5E3A@@3FA": "0x007d5e3a",
+    "?g_iStealthAnswers@@3HA": "0x007d5580",
+    "?g_iMagicAnswers@@3HA": "0x007d53d8",
+    "?g_iCombatAnswers@@3HA": "0x007d53b8",
+    "?g_iClassQuestion@@3HA": "0x007d5574",
+    "?UI_AskClassQuestion@@YAXH@Z": "0x006049c0",
+    "?UI_CloseAndForget@@YAXPAVElement@@@Z": "0x00595870",
+    "?UI_PickGeneratedClass@@YAPBDXZ": "0x00605390",
+    "?GetForThread@ThreadSafeStringBuffer@@QAEPADXZ": "0x004d5220",
+    "?GetSettingText@QuizSettings@@QAEPBDH@Z": "0x0040f930",
+    "?UI_ShowClassImage@@YAXPAD@Z": "0x005b1530"
   }
 }
