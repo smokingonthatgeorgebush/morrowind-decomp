@@ -121517,6 +121517,58 @@
       ]
     },
     {
+      "source": "src/game/world_controller_player.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0040f130",
+          "name": "?InitializePlayer@WorldController@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/fader_queue.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0040a1d0",
+          "name": "?StartNextFade@Fader@@QAEXXZ"
+        },
+        {
+          "address": "0x004097c0",
+          "name": "?FinishFade@Fader@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/world_controller_console.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0040f970",
+          "name": "?ConsolePrintf@@YAXPAXPBDZZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/world_controller_faders.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00411750",
+          "name": "?UpdateScreenFaders@WorldController@@QAEXXZ"
+        },
+        {
+          "address": "0x004117d0",
+          "name": "?FlashHitFader@WorldController@@QAEXM@Z"
+        },
+        {
+          "address": "0x00420400",
+          "name": "?RefreshMapMenu@WorldController@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_actor_settle.cpp",
       "module": "game",
       "functions": [

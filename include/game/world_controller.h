@@ -135,6 +135,9 @@ public:
     // Sets m_bShowSubtitles and writes it to the settings file. Working name.
     void SetShowSubtitles(bool bShow);             // 0x00411970
     void FlashHitFader(float fUnused);             // 0x004117d0: working name; flashes the hit fader (the player was hurt)
+    void UpdateScreenFaders();                     // 0x00411750: working name
+    void RefreshMapMenu();                         // 0x00420400: working name
+    void InitializePlayer();                       // 0x0040f130: working name
     // The cursor stays hidden while m_bCursorOff is set.
     void SetCursorHidden(bool bHidden);            // 0x004106c0
     void ClearRecharger();                         // 0x00410700

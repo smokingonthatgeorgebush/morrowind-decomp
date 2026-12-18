@@ -22,6 +22,8 @@ public:
     void Activate();                              // 0x00409890
     void Deactivate();                            // 0x004098d0
     void UpdateForFrame();                        // 0x00409590
+    void FinishFade();                            // 0x004097c0: working name; ends the running fade at once
+    void StartNextFade();                         // 0x0040a1d0: working name
     void FadeTo(float fTarget, float fDuration, FaderCallback pfnCallback);   // 0x004096b0
     void AddToQueue(float fTarget, float fDuration, FaderCallback pfnCallback);   // 0x0040a180
     // FadeTo with a target of 0. Working name.
