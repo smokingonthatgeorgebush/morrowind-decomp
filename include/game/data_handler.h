@@ -256,6 +256,8 @@ public:
     void SetCentralPosition(const float* pfPosition, bool bFlag);   // 0x00485610
     // For the temple and divine markers: finds the nearest marker to the player (or to the last exterior cell when inside). Working name.
     void FindMarkerNearPlayer(Static* pMarker);   // 0x0048ef40
+    // The nearest prison marker and the stolen goods container of its cell. Working name.
+    void GetClosestPrisonReferences(Reference** ppMarker, Reference** ppContainer);   // 0x0048ee30
     // Unloads the three cells of one edge of the 3x3 (the direction bit 1, 2, 4 or 8). Working name.
     void UnloadExteriorEdge(int iDirection);   // 0x00487210
     // Releases the cells of the exterior buffer, or with bKeepNeeded only those that are not the current interior cell nor within the 3x3 around the player. Working name.

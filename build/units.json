@@ -121509,6 +121509,38 @@
       ]
     },
     {
+      "source": "src/game/data_handler_prison.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0048ee30",
+          "name": "?GetClosestPrisonReferences@DataHandler@@QAEXPAPAVReference@@0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/land_texture.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c9490",
+          "name": "??0LandTexture@@QAE@XZ"
+        },
+        {
+          "address": "0x004c9590",
+          "name": "??1LandTexture@@UAE@XZ"
+        },
+        {
+          "address": "0x004c97c0",
+          "name": "?LoadObjectSpecific@LandTexture@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004c9860",
+          "name": "?SaveRecordSpecific@LandTexture@@UAE_NPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/input_enum.cpp",
       "module": "game",
       "functions": [
