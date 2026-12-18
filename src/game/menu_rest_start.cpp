@@ -21,6 +21,8 @@ void DebugTrace(...);                               // 0x006e9a00
 void UI_ShowQuestionBox(const char* pcText, const char* pcYes, ...);   // 0x005f1aa0
 void __cdecl FUN_00634b90(int bSleep);              // 0x00634b90
 
+int __cdecl UI_HoursUntilHealed();                  // 0x0060f900: working name
+
 struct SaveGameData {
     bool SaveGame(const char* pcFileName, const char* pcName);   // 0x004c4250: working name
 };
@@ -67,3 +69,34 @@ bool NAME() { \
 
 START_RESTING(UI_StartSleeping, m_bSleeping, 1)   // 0x00610490
 START_RESTING(UI_StartWaiting, m_bWaiting, 0)   // 0x006107d0
+
+bool UI_StartRestingUntilHealed() {   // 0x00610640
+    int iHours = UI_HoursUntilHealed();
+    if (iHours < 1) iHours = 1;
+    if (g_pWorldController->m_bQuickSaveWhenResting && g_pWorldController->m_pGvarCharGenState->m_fValue == -1.0f) {
+        if (!g_bAutoSaveNameRead) {
+            GetPrivateProfileStringA("SaveNames", "autosave", "autosave", g_acAutoSaveName, 0x64, ".\\Morrowind.ini");
+            g_bAutoSaveNameRead = true;
+        }
+        if (!((SaveGameData*)g_pDataHandler->m_pNonDynamicData)->SaveGame(g_acAutoSaveName, g_acAutoSaveName) &&
+            !UI_FindMenu(g_idMenuMessage)) {
+            UI_ShowQuestionBox(g_acUnknown7D5C44, (const char*)g_pWorldController->GetGameSettingValue(0x1A), 0);
+        }
+    }
+    MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer();
+    if (!pPlayer->m_bSleeping) {
+        pPlayer->m_bSleeping = true;
+    }
+    g_pWorldController->m_pTransitionFader->FadeOut(0.5f);
+    g_pWorldController->GetMobilePlayer()->m_iRestHoursRemaining = iHours;
+    ((RestingPlayer*)g_pWorldController->GetMobilePlayer())->SetRestPosition(
+        *g_pWorldController->GetMobilePlayer()->GetReferencePosition());
+    FUN_00634b90(1);
+    Element* pMenu = UI_FindMenu(g_idMenuRestWait);
+    if (pMenu) {
+        DebugTrace(pMenu, UI_GetIDName(g_idMenuRestWait));
+        delete pMenu;
+    }
+    g_pGame->RenderNextFrame(1);
+    return true;
+}

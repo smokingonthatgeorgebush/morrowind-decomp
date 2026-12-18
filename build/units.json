@@ -121483,6 +121483,10 @@
         {
           "address": "0x006107d0",
           "name": "?UI_StartWaiting@@YA_NXZ"
+        },
+        {
+          "address": "0x00610640",
+          "name": "?UI_StartRestingUntilHealed@@YA_NXZ"
         }
       ]
     },
@@ -121501,6 +121505,90 @@
         {
           "address": "0x005ef720",
           "name": "?UI_ShowMapNoteHelp@@YA_NHHHHPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_inventory_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005ca900",
+          "name": "?UI_RefreshInventoryMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_sort_key_compare.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005ddd40",
+          "name": "?UI_SortWordsLess@@YA_NABUUI_SortWords@@0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_spell_buy.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00616690",
+          "name": "?UI_BuySpell@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_repair_select.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0060e110",
+          "name": "?UI_RepairSelectItem@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_quantity_ok.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006037c0",
+          "name": "?UI_QuantityMenuOk@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_drag_title_property.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0063ca20",
+          "name": "?UI_DragMenuTitleProperty@@YA_NPAVElement@@FTPropertyValue@@E@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_swim_fill_bar.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00630190",
+          "name": "?UI_UpdateSwimFillBar@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_hypertext_colours.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00640c50",
+          "name": "?UI_HyperTextSetColour@@YA_NPAVElement@@FFE@Z"
+        },
+        {
+          "address": "0x00641250",
+          "name": "?UI_HyperTextMouseEnter@@YA_NPAVElement@@HHH@Z"
         }
       ]
     },
