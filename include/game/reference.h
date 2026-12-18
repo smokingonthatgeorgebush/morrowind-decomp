@@ -200,6 +200,7 @@ public:
     void DetachDynamicLightFromAffectedNodes();     // 0x004eba00
     void UpdateLightingInCell(Cell* pCell);         // 0x004eb7b0: working name
     NiMatrix3 GetAdjustedRotation(const NiMatrix3& kRotation, int iUnknown);   // 0x004e86b0: working name
+    void GetRotationMatrix(NiMatrix3* pResult, int iUnknown);  // 0x004e8450: working name
     // Attachment setters (working names).
     AnimationStateAttachment* AddAnimationStateAttachment();                                   // 0x004e4d00
     Attachment* SetAttachedBodyPartManager(BodyPartManager* pManager);    // 0x004e4fb0

@@ -2250,7 +2250,6 @@
     "?Actor1000@MobileCollisionHandler@@QAEXPAVMobileObject@@PAUCollision@@@Z": "0x005516f0",
     "?Actor2000@MobileCollisionHandler@@QAEXPAVMobileObject@@PAUCollision@@@Z": "0x005516f0",
     "?ActorFalling@MobileCollisionHandler@@QAEXPAVMobileObject@@PAUCollision@@@Z": "0x00551710",
-    "?CalculateSwimRunSpeed@MobileActor@@QAEMXZ": "0x00527130",
     "?ClearUnknown1B8@MobileActor@@QAEXXZ": "0x0052fbb0",
     "?ClearUnknown1BC@MobileActor@@QAEXH@Z": "0x00530390",
     "?RemovePackage@AIPlanner@@QAEXH@Z": "0x00564bd0",
@@ -2412,7 +2411,6 @@
     "?UpdateMenuFocus@@YAXXZ": "0x005958e0",
     "?ConsolePrintf@@YAXPAXPBDZZ": "0x0040f970",
     "?CalculateCastChance@Spell@@QAEMPAVMobileActor@@_NPAH@Z": "0x004aa950",
-    "?SetFacing@MobileObject@@UAEXM@Z": "0x0055fe70",
     "?EquipItem@Actor@@QAEXPAVBaseObject@@PAVItemData@@PAPAUEquipmentStack@@PAVMobileActor@@@Z": "0x004958b0",
     "?UI_AddInventoryTile@@YAXPAVBaseObject@@PAVItemData@@H@Z": "0x005d1f00",
     "?g_kDefaultOrientation@@3VNiMatrix3@@A": "0x007de63c",
@@ -2421,7 +2419,6 @@
     "?FUN_00531f20@MobileActor@@QAEXXZ": "0x00531f20",
     "?g_asZeroDirection@@3PAFA": "0x007de70c",
     "?SetPosition@MobileObject@@UAEXPAM@Z": "0x0055fd20",
-    "?SetCell@MobileObject@@QAEXPAVCell@@@Z": "0x0055ff20",
     "?AlertAlliesAgainst@MobileActor@@QAEXPAV1@0@Z": "0x00556320",
     "?GetFriendlyActorList@MobileActor@@QAEPAVIteratedList@@XZ": "0x00521b50",
     "?HitStunTestAndReportCrime@MobileActor@@QAEXM_N@Z": "0x00557840",
@@ -3074,6 +3071,10 @@
     "?EnumJoystickCallback@@YGHPBXPAX@Z": "0x00407010",
     "?FindContainer@PrisonCell@@QAEPAVReference@@PBDH@Z": "0x004dbbc0",
     "?UnloadTexture@LandTexture@@QAEXXZ": "0x004c9ba0",
-    "?g_iLandTextureSaveIndex@@3HA": "0x007caf24"
+    "?g_iLandTextureSaveIndex@@3HA": "0x007caf24",
+    "?Update0055edd0@MobileObject@@QAEXXZ": "0x0055edd0",
+    "?GetOrCreatePickObjectsRoot@Cell@@QAEPAVNiNode@@XZ": "0x004e2680",
+    "?AddReference@Cell@@QAEXPAVReference@@@Z": "0x004dc0a0",
+    "?GetRotationMatrix@Reference@@QAEXPAVNiMatrix3@@H@Z": "0x004e8450"
   }
 }

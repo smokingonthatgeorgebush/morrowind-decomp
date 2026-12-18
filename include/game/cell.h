@@ -166,6 +166,7 @@ public:
     virtual ~Cell();                                          // 0x004db660
     // Working names.
     void SetFlag10(bool bSet);                                // 0x004de040
+    NiNode* GetOrCreatePickObjectsRoot();                     // 0x004e2680: working name
     const char* GetNameOrEmpty();                             // 0x004b3120 (folded)
     ReferenceList* GetTemporaryRefs();                        // 0x004de060
     int GetReferenceCount();                                  // 0x004de070
