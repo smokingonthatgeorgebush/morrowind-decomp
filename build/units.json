@@ -121509,6 +121509,56 @@
       ]
     },
     {
+      "source": "src/game/menu_equip_ammo.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d13b0",
+          "name": "?UI_ReadyFirstAmmo@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_repair_chance.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0060ecd0",
+          "name": "?UI_RollRepair@@YAHXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_property_id_name.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0061d240",
+          "name": "?GetPropertyIDName@UI_NamedElement@@QAEPBDUPropertyKey@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_book_tab_state.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00613b40",
+          "name": "?UI_BookButtonState@@YA_NPAVElement@@GHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_class_question_answer.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00605240",
+          "name": "?UI_AnswerClassQuestion@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/device_and_file_helpers.cpp",
       "module": "game",
       "functions": [

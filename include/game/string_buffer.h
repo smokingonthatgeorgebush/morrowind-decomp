@@ -9,6 +9,7 @@
 class ThreadSafeStringBuffer {
 public:
     char* Get();                       // 0x004d51b0
+    char* GetForThread();                           // 0x004d5220
     char* GetSecondary();              // 0x004d51e0: the second pair of buffers
 
     char m_acMain[0x1400];             // +0x0000
