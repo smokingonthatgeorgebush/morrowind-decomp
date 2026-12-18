@@ -120289,24 +120289,56 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004572e0",
+          "name": "?lower_bound@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@QAE?AViterator@12@ABI@Z"
+        },
+        {
           "address": "0x00457320",
           "name": "?_Erase@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@IAEXPAU_Node@12@@Z"
+        },
+        {
+          "address": "0x00457380",
+          "name": "?_Insert@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@$$CBIPAVMagicSourceInstance@@@2@@Z"
         },
         {
           "address": "0x004577c0",
           "name": "?_Erase@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@IAEXPAU_Node@12@@Z"
         },
         {
+          "address": "0x00457840",
+          "name": "?_Insert@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@QAVItemData@@I@2@@Z"
+        },
+        {
           "address": "0x00457bb0",
           "name": "?_Erase@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$map@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@IAEXPAU_Node@12@@Z"
+        },
+        {
+          "address": "0x00457bf0",
+          "name": "?_Insert@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$map@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@QAVReference@@I@2@@Z"
+        },
+        {
+          "address": "0x0058b0c0",
+          "name": "?lower_bound@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@QAE?AViterator@12@ABF@Z"
         },
         {
           "address": "0x0058b100",
           "name": "?_Erase@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@IAEXPAU_Node@12@@Z"
         },
         {
+          "address": "0x0058b1d0",
+          "name": "?_Insert@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@$$CBFUPropertyEntry@@@2@@Z"
+        },
+        {
           "address": "0x0058bca0",
           "name": "?_Erase@?$_Tree@FU?$pair@$$CBFH@std@@U_Kfn@?$map@FHU?$less@F@std@@V?$allocator@H@2@@2@U?$less@F@2@V?$allocator@H@2@@std@@IAEXPAU_Node@12@@Z"
+        },
+        {
+          "address": "0x0058bce0",
+          "name": "?_Insert@?$_Tree@FU?$pair@$$CBFH@std@@U_Kfn@?$map@FHU?$less@F@std@@V?$allocator@H@2@@2@U?$less@F@2@V?$allocator@H@2@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@$$CBFH@2@@Z"
+        },
+        {
+          "address": "0x0058d3c0",
+          "name": "?_Inc@const_iterator@?$_Tree@JU?$pair@$$CBJH@std@@U_Kfn@?$map@JHU?$less@J@std@@V?$allocator@H@2@@2@U?$less@J@2@V?$allocator@H@2@@std@@QAEXXZ"
         },
         {
           "address": "0x0058d810",
@@ -120331,6 +120363,14 @@
         {
           "address": "0x00421df0",
           "name": "??1?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@QAE@XZ"
+        },
+        {
+          "address": "0x00421f00",
+          "name": "?insert@?$vector@URecord16@@V?$allocator@URecord16@@@std@@@std@@QAEPAURecord16@@PAU3@ABU3@@Z"
+        },
+        {
+          "address": "0x004222e0",
+          "name": "?insert@?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@QAEPAURecord36@@PAU3@ABU3@@Z"
         },
         {
           "address": "0x004227d0",
