@@ -19,11 +19,11 @@ void __cdecl UI_CreatePartNonDragMenu();                        // 0x00642550
 extern "C" void UI_CreatePartHorizontalScrollPane();                     // 0x00648fd0
 extern "C" void UI_CreatePartButton();                     // 0x00639420
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
-void __cdecl FUN_005dd170();                        // 0x005dd170
+void UI_FreeLoadMenuFiles(Element*);            // 0x005dd170
 bool __cdecl UI_CancelLoadMenu();   // 0x005dd6b0
-void __cdecl FUN_006116b0();                        // 0x006116b0
-void __cdecl FUN_006116f0();                        // 0x006116f0
-void __cdecl FUN_00611770();                        // 0x00611770
+bool UI_SaveEventFilter(Element*, int, int, int, Element*);// 0x006116b0
+void UI_FreeSaveMenuFiles(Element*);            // 0x006116f0
+bool UI_SaveOverClick(int, int, int, int, Element*);// 0x00611770
 bool __cdecl UI_CancelSaveMenu();   // 0x00611c70
 
 void UI_BuildLoadMenu(Element* pMenu) {   // 0x005dce20
@@ -38,7 +38,7 @@ void UI_BuildLoadMenu(Element* pMenu) {   // 0x005dce20
     kWidth.m_iInteger = 0x138;
     pMenu->SetProperty((Property)0xFFFF802B, kWidth, 1);
     pMenu->SetProperty((Property)0xFFFF8043, (int)UI_IsConsoleEvent, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8047, (int)FUN_005dd170, 8);
+    pMenu->SetProperty((Property)0xFFFF8047, (int)UI_FreeLoadMenuFiles, 8);
     PropertyValue kHelp;
     kHelp.m_iInteger = 0xFFFF80BD;
     pMenu->SetProperty((Property)(unsigned short)g_idMenuMulti_uses_small_help, kHelp, 0x10);
@@ -79,9 +79,9 @@ void UI_BuildSaveMenu(Element* pMenu) {   // 0x00611350
     PropertyValue kWidth;
     kWidth.m_iInteger = 0x138;
     pMenu->SetProperty((Property)0xFFFF802B, kWidth, 1);
-    pMenu->SetProperty((Property)0xFFFF8043, (int)FUN_006116b0, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8047, (int)FUN_006116f0, 8);
-    pMenu->SetProperty((Property)0xFFFF803F, (int)FUN_00611770, 0x20);
+    pMenu->SetProperty((Property)0xFFFF8043, (int)UI_SaveEventFilter, 0x20);
+    pMenu->SetProperty((Property)0xFFFF8047, (int)UI_FreeSaveMenuFiles, 8);
+    pMenu->SetProperty((Property)0xFFFF803F, (int)UI_SaveOverClick, 0x20);
     PropertyValue kHelp;
     kHelp.m_iInteger = 0xFFFF80BD;
     pMenu->SetProperty((Property)(unsigned short)g_idMenuMulti_uses_small_help, kHelp, 0x10);

@@ -39,7 +39,7 @@ bool UI_CloseBook() {                           // 0x005ac7f0
 extern "C" UI_ID g_g007d3d16;                   // 0x007d3d16
 extern "C" UI_ID g_g007d3dea;                   // 0x007d3dea
 void __cdecl FUN_00641730(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00641730
-void __cdecl FUN_005d70c0();                    // 0x005d70c0
+bool UI_JournalLinkClick(Element*, int, int, int, Element*);// 0x005d70c0
 
 bool UI_RefreshListPanes(Element* pSource, int iA, int iB, int iC) {   // 0x005d7260
     Element* pMenu = pSource->GetTopLevelParent();
@@ -50,12 +50,12 @@ bool UI_RefreshListPanes(Element* pSource, int iA, int iB, int iC) {   // 0x005d
     Element* pList = pMenu->Get58(g_g007d3d16);
     for (std::vector<Element*>::iterator it = pList->m_vChildren.begin(); it != pList->m_vChildren.end(); ++it) {
         FUN_00641730(*it, iA, iB, iC, *it);
-        (*it)->SetProperty((Property)0xFFFF8035, (int)FUN_005d70c0, 0x20);
+        (*it)->SetProperty((Property)0xFFFF8035, (int)UI_JournalLinkClick, 0x20);
     }
     pList = pMenu->Get58(g_g007d3dea);
     for (std::vector<Element*>::iterator it2 = pList->m_vChildren.begin(); it2 != pList->m_vChildren.end(); ++it2) {
         FUN_00641730(*it2, iA, iB, iC, *it2);
-        (*it2)->SetProperty((Property)0xFFFF8035, (int)FUN_005d70c0, 0x20);
+        (*it2)->SetProperty((Property)0xFFFF8035, (int)UI_JournalLinkClick, 0x20);
     }
     pMenu->PerformLayout(1);
     PropertyValue kFalse;

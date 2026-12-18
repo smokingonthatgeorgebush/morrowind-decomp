@@ -16,9 +16,9 @@ extern int g_iUnknown7D3664;                    // 0x007d3664
 extern int g_iUnknown7D35F4;                    // 0x007d35f4
 extern Enchantment* g_pUnknown7D363C;           // 0x007d363c: the enchantment being made
 void __cdecl FUN_005c19b0(Element* pMenu);      // 0x005c19b0
-void __cdecl FUN_00649bb0();                    // 0x00649bb0
+bool UI_ScrollStepEvent(Element*, int, int, int);// 0x00649bb0
 void __cdecl FUN_005c2a30();                    // 0x005c2a30
-void __cdecl FUN_005c6240();                    // 0x005c6240
+bool UI_IsNotEnchantmentOrIsInventory(Element*, int, int, int, Element*);// 0x005c6240
 bool __cdecl UI_EnchantmentFocusSpellName();   // 0x005c72a0
 
 void UI_InitEnchantmentMenu(Element* pMenu) {   // 0x005c18d0
@@ -28,10 +28,10 @@ void UI_InitEnchantmentMenu(Element* pMenu) {   // 0x005c18d0
     g_iUnknown7D35F4 = 0;
     g_pUnknown7D363C = new Enchantment;
     FUN_005c19b0(pMenu);
-    pMenu->SetProperty((Property)0xFFFF8036, (int)FUN_00649bb0, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8037, (int)FUN_00649bb0, 0x20);
+    pMenu->SetProperty((Property)0xFFFF8036, (int)UI_ScrollStepEvent, 0x20);
+    pMenu->SetProperty((Property)0xFFFF8037, (int)UI_ScrollStepEvent, 0x20);
     pMenu->SetProperty((Property)0xFFFF8044, (int)FUN_005c2a30, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8043, (int)FUN_005c6240, 0x20);
+    pMenu->SetProperty((Property)0xFFFF8043, (int)UI_IsNotEnchantmentOrIsInventory, 0x20);
     pMenu->SetProperty((Property)0xFFFF80AE, (int)UI_EnchantmentFocusSpellName, 0x20);
 }
 

@@ -25,9 +25,9 @@ bool __cdecl ReturnTrueHandler(Element* pElement, int iA, int iB, int iC, Elemen
 void __cdecl FUN_0061c0d0();                        // 0x0061c0d0
 bool __cdecl UI_CloseSetValues();   // 0x0061c830
 void __cdecl FUN_0061b870();                        // 0x0061b870
-void __cdecl FUN_0061fdd0();                        // 0x0061fdd0
-void __cdecl FUN_0061f890();                        // 0x0061f890
-void __cdecl FUN_0061f850();                        // 0x0061f850
+bool UI_SpecializationPick(int, int, int, int, Element*);// 0x0061fdd0
+bool UI_PickSpecialization(Element*, int, int, int, Element*);// 0x0061f890
+bool UI_CloseSpecializationMenuHandler(Element*);// 0x0061f850
 
 void UI_BuildSetValuesMenu(Element* pMenu) {   // 0x0061a690
     pMenu->CreateWidget(g_idMenuSetValues, (int)UI_CreatePartNonDragMenu, 1);
@@ -110,8 +110,8 @@ void UI_BuildSetValuesMenu(Element* pMenu) {   // 0x0061a690
 #define SPECIALIZATION_CHOICE(button, iName, iNumber) \
     Element* button = pList->CreateWidget((UI_ID)0xFFFF80B4, (int)UI_CreatePartTextSelect, 0); \
     button->SetText((const char*)g_pWorldController->GetGameSettingValue(iName)); \
-    button->SetProperty((Property)0xFFFF8063, (int)FUN_0061fdd0, 0x20); \
-    button->SetProperty((Property)0xFFFF8035, (int)FUN_0061f890, 0x20); \
+    button->SetProperty((Property)0xFFFF8063, (int)UI_SpecializationPick, 0x20); \
+    button->SetProperty((Property)0xFFFF8035, (int)UI_PickSpecialization, 0x20); \
     PropertyValue button##Number; \
     button##Number.m_iInteger = iNumber; \
     button->SetProperty((Property)(unsigned short)g_idMenuSpecialization_Number, button##Number, 1);
@@ -160,7 +160,7 @@ void UI_BuildSpecializationMenu(Element* pMenu) {   // 0x0061f490
     pCancel->SetAutoWidth(true);
     pCancel->SetAutoHeight(true);
     pCancel->SetProperty((Property)0xFFFF800A, (int)"MenuSpecialization_Cancelbutton", 8);
-    pCancel->SetProperty((Property)0xFFFF8035, (int)FUN_0061f850, 0x20);
+    pCancel->SetProperty((Property)0xFFFF8035, (int)UI_CloseSpecializationMenuHandler, 0x20);
     pCancel->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34));
     pMenu->PerformLayout(1);
 }

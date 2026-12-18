@@ -26,9 +26,9 @@ void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
 void __cdecl FUN_005f8090();                        // 0x005f8090
 void __cdecl FUN_005c8d70();                        // 0x005c8d70
 bool __cdecl UI_CloseInputSaveMenu();   // 0x005c9070
-void __cdecl FUN_0059faa0();                        // 0x0059faa0
+bool UI_AttributesPick(int, int, int, int, Element*);// 0x0059faa0
 void __cdecl FUN_0059f730();                        // 0x0059f730
-void __cdecl FUN_0059f6f0();                        // 0x0059f6f0
+bool UI_CloseAttributesMenu(Element*);          // 0x0059f6f0
 
 void UI_BuildNameMenu(Element* pMenu) {   // 0x005f7e00
     pMenu->TimingUpdate();
@@ -187,7 +187,7 @@ void UI_BuildAttributesMenu(Element* pMenu) {   // 0x0059f3d0
         Element* pChoice = pList->CreateWidget((UI_ID)0xFFFF80B4, (int)UI_CreatePartTextSelect, 0);
         pChoice->SetProperty((Property)(unsigned short)g_idMenuAttributes_Attributes, i, 1);
         pChoice->SetText((const char*)g_pWorldController->GetGameSettingValue(0x378 + i));
-        pChoice->SetProperty((Property)0xFFFF8063, (int)FUN_0059faa0, 0x20);
+        pChoice->SetProperty((Property)0xFFFF8063, (int)UI_AttributesPick, 0x20);
         pChoice->SetProperty((Property)0xFFFF8035, (int)FUN_0059f730, 0x20);
     }
     Element* pFooter = pMenu->CreateBlock((UI_ID)0xFFFF80B4, 0);
@@ -203,7 +203,7 @@ void UI_BuildAttributesMenu(Element* pMenu) {   // 0x0059f3d0
     pCancel->SetAutoWidth(true);
     pCancel->SetAutoHeight(true);
     pCancel->SetProperty((Property)0xFFFF800A, (int)"MenuAttributes_Cancelbutton", 8);
-    pCancel->SetProperty((Property)0xFFFF8035, (int)FUN_0059f6f0, 0x20);
+    pCancel->SetProperty((Property)0xFFFF8035, (int)UI_CloseAttributesMenu, 0x20);
     pCancel->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34));
     pMenu->PerformLayout(1);
 }
