@@ -3071,6 +3071,9 @@
     "_GUID_RxAxis": "0x0074b818",
     "_GUID_RyAxis": "0x0074b808",
     "_GUID_RzAxis": "0x0074b7f8",
-    "?EnumJoystickCallback@@YGHPBXPAX@Z": "0x00407010"
+    "?EnumJoystickCallback@@YGHPBXPAX@Z": "0x00407010",
+    "?FindContainer@PrisonCell@@QAEPAVReference@@PBDH@Z": "0x004dbbc0",
+    "?UnloadTexture@LandTexture@@QAEXXZ": "0x004c9ba0",
+    "?g_iLandTextureSaveIndex@@3HA": "0x007caf24"
   }
 }
