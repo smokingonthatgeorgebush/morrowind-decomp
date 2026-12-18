@@ -2989,6 +2989,19 @@
     "?g_iJournalTopicPage@@3HA": "0x007d3e1c",
     "?g_bJournalShowingTopic@@3_NA": "0x007d3e24",
     "?g_idMenuJournal_page@@3FA": "0x007d7ce0",
-    "?TES3_ui_updateTextSelectColorForState@@YAXPAVElement@@HHH0@Z": "0x0064cb60"
+    "?TES3_ui_updateTextSelectColorForState@@YAXPAVElement@@HHH0@Z": "0x0064cb60",
+    "?g_idMenuNote_delete_button@@3FA": "0x007d4814",
+    "?g_iLevelUpPicked@@3HA": "0x007d4000",
+    "?UI_LevelUpKey@@YAXXZ": "0x00727b50",
+    "?GetRatio@LevelStatistic@@QAEMXZ": "0x00401030",
+    "?UI_ChooseClassScroll@@YAXXZ": "0x00649bb0",
+    "?SetEventHandler@Element@@QAEXHPAX@Z": "0x005b03e0",
+    "?UI_ChooseClassKey@@YAXXZ": "0x00727b50",
+    "?g_pChooseClassFirstEntry@@3PAVElement@@A": "0x007d2c64",
+    "?g_pClassGame@@3PAUClassGame@@A": "0x007c67dc",
+    "?GetSettingText@ClassGame@@QAEPBDH@Z": "0x0040f930",
+    "?UI_ChooseClassOk@@YAXXZ": "0x005aee90",
+    "?g_bUnknown7BA890@@3_NA": "0x007ba890",
+    "?RequestRelayout@Element@@QAEXXZ": "0x00583060"
   }
 }

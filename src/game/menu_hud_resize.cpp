@@ -1,0 +1,45 @@
+// The HUD window's resize handler. Function names are working names.
+#include <game/ui.h>
+#include <game/world_controller.h>
+
+extern UI_ID g_idMenuMulti;                         // 0x007d4ab0
+extern UI_ID g_idMenuMulti_main;                    // 0x007d4b02
+
+void FUN_005f43a0(int iUnknown);                    // 0x005f43a0
+bool __cdecl FUN_005f58b0(Element* pElement, int iEvent, int iA, int iB, Element* pSource);   // 0x005f58b0
+
+bool __cdecl UI_HudResized(Element* pSource) {   // 0x005f5c90
+    Element* pMenu = pSource->GetTopLevelParent();
+    Element* pHud = UI_FindMenu(g_idMenuMulti);
+    if (!pHud) {
+        FUN_005f43a0(1);
+        pHud = UI_FindMenu(g_idMenuMulti);
+    }
+    bool bPending = pMenu->m_iUpdateReqTimestamp != 0;
+    pHud->Get58(g_idMenuMulti_main);
+    pMenu->TimingUpdate();
+    if (g_pWorldController->m_pMenuController->m_pMenuInputController->m_iUnknown9C & 4) {
+        if ((short)pMenu->GetProperty((int)0xFFFF8074, 0x10, 0, 0).m_eProperty == (short)0x80BD) {
+            PropertyValue kOn;
+            kOn.m_iInteger = 0xFFFF80BE;
+            pMenu->SetProperty((Property)0xFFFF8074, kOn, 0x10);
+            UIEventCallback pfnShow = (UIEventCallback)pMenu->GetProperty((int)0xFFFF8077, 0x20, 0, 0).m_pPointer;
+            if (pfnShow) pfnShow(pMenu, 0xFFFF8077, 0, 0, pMenu);
+        } else {
+            PropertyValue kOff;
+            kOff.m_iInteger = 0xFFFF80BD;
+            pMenu->SetProperty((Property)0xFFFF8074, kOff, 0x10);
+            UIEventCallback pfnHide = (UIEventCallback)pMenu->GetProperty((int)0xFFFF8076, 0x20, 0, 0).m_pPointer;
+            if (pfnHide) pfnHide(pMenu, 0xFFFF8076, 0, 0, pMenu);
+        }
+        UI_SaveMenuPosition(pMenu, 0);
+        pMenu->SetVisible(true);
+    } else {
+        FUN_005f58b0(pMenu, 0xFFFF8038, 0, 0, pMenu);
+    }
+    if (!bPending && pMenu->m_iUpdateReqTimestamp) {
+        pMenu->PerformLayout(1);
+        UI_ScrollPane_UpdateScrollBars(pMenu);
+    }
+    return true;
+}
