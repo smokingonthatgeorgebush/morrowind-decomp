@@ -33,6 +33,7 @@ static inline EquipmentStack* FindEquipped(IteratedList& kEquipment, BaseObject*
 // Also tried a goto into the found test and the two calls the other way round.
 // Retried with a goto out of the search (165) and the item data taken inside
 // the loop (167, in other registers).
+// Retried with the found path out of line and jumped to by goto (161 bytes).
 void Actor::RemoveOneItem(BaseObject* pObject) {
     if (IsActorInstance()) {
         EquipmentStack* pStack = 0;

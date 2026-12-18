@@ -20,8 +20,8 @@ Element* __cdecl WidgetScrollPane_GetContentPane(Element* pScrollPane);   // 0x0
 bool UI_ScrollStepEvent(Element* pSource, int iA, int iB, int iC);   // 0x00649bb0
 bool __cdecl ReturnTrueHandler(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00727b50
 extern "C" void UI_CreatePartTextSelect();                     // 0x0064c180
-void __cdecl FUN_0061eb20();                        // 0x0061eb20
-void __cdecl FUN_005bc800();                        // 0x005bc800
+bool UI_SpellmakingPickSkill(Element*);         // 0x0061eb20
+bool UI_BeginRebind(Element*, int, int, int, Element*);// 0x005bc800
 
 // NOT MATCHING YET (0x0061e9c0): 19 bytes differ; the original loads the world
 // controller and saves the new row before computing 0x380 + i. Tried: reusing the
@@ -50,7 +50,7 @@ void UI_ShowSkillServiceList(Element* pActorElement) {
         pRow = pRow->CreateWidget((UI_ID)0xFFFF80B4, (int)UI_CreatePartTextSelect, 0);
         pRow->SetText((const char*)g_pWorldController->GetGameSettingValue(0x380 + i));
         pRow->SetProperty((Property)(unsigned short)g_idMenuSkillsList_ListNumber, i, 1);
-        pRow->SetProperty((Property)0xFFFF8035, (int)FUN_0061eb20, 0x20);
+        pRow->SetProperty((Property)0xFFFF8035, (int)UI_SpellmakingPickSkill, 0x20);
     }
     pMenu->PerformLayout(1);
 }
@@ -77,7 +77,7 @@ void UI_FillControlsList() {
                 pLine->m_fUnknown118 = 1.0f;
                 pLine->SetAutoHeight(true);
                 pLine->SetProperty((Property)0xFFFF8054, kLeft, 2);
-                pLine->SetProperty((Property)0xFFFF8035, (int)FUN_005bc800, 0x20);
+                pLine->SetProperty((Property)0xFFFF8035, (int)UI_BeginRebind, 0x20);
                 Element* pLabel = pLine->CreateLabel(UI_RegisterID("label"),
                     (const char*)g_pWorldController->GetGameSettingValue(0x78 + i), 0, 0);
                 pLabel->SetProperty((Property)0xFFFF8035, kPass, 0x10);

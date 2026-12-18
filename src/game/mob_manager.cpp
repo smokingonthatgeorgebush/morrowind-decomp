@@ -25,6 +25,7 @@ void ProcessManager::Unlock() {
 // player pointer chain. Tried locals for the process manager, the reference
 // (once and twice) and the scene node, GetMobilePlayer and inline accessors,
 // a local pointer to the critical section, and a pointer to the manager field.
+// Retried with locals for the player and reference at each use (13 bytes, as before).
 void MobManager::AddPlayerAsCollider() {
     if (m_pProcessManager->m_pMobilePlayer) {
         m_kCriticalSectionMobs.Enter("MobManager::AddPlayerAsCollider");

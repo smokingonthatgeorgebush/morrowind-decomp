@@ -78,7 +78,7 @@ extern UI_ID g_idMenuSave_SaveScroll;           // 0x007d5c0c
 extern UI_ID g_idMenuSave_savegame;             // 0x007d5d94
 extern UI_ID g_idPartScrollPane_pane;           // 0x007d821c
 extern "C" void UI_CreatePartTextSelect();                 // 0x0064c180
-void __cdecl FUN_00611890();                    // 0x00611890
+bool UI_PickSaveGame(int, int, int, int, Element*);// 0x00611890
 
 bool UI_AddNewSaveEntry() {                     // 0x00611950
     if (g_bUnknown7BA3EC && g_pWorldController->m_pGvarCharGenState) {
@@ -92,7 +92,7 @@ bool UI_AddNewSaveEntry() {                     // 0x00611950
             PropertyValue kOne;
             kOne.m_iInteger = 1;
             pEntry->SetProperty((Property)(unsigned short)g_idMenuSave_savegame, kOne, 1);
-            pEntry->SetProperty((Property)0xFFFF8035, (int)FUN_00611890, 0x20);
+            pEntry->SetProperty((Property)0xFFFF8035, (int)UI_PickSaveGame, 0x20);
             if (pPane) {
                 for (int i = pPane->m_vChildren.size() - 1; i > 0; i--) {
                     pEntry->MoveTowardsFront(1);

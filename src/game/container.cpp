@@ -154,6 +154,7 @@ ContainerInstance::ContainerInstance() {
 // NOT MATCHING YET (0x004a51a0): the original keeps the reference in edi
 // across the GetBaseActor call (4 bytes). Tried: a local, a reference to the
 // field, casts and calling through the base record.
+// Retried by assigning through the member and through a pointer to it (167 bytes).
 bool ContainerInstance::SaveRecordSpecific(TES3File* pFile) {
     if (!m_kInventory.m_kItemStacks.m_uiCount) {
         if (m_pReferenceToThis) {
