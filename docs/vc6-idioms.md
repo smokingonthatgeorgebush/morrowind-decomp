@@ -126,6 +126,18 @@ the last 13). The switch point depends on the helper's source size, so
 reshape it (named locals, a reference local at the call site) until the
 original's switch point appears in your build.
 
+Nesting counts too. When the original *calls* `DecRefCount` (0x00404630)
+inside an inlined destructor but inlines it elsewhere in the same
+function, put the `delete` in a one-line inline helper
+(`static inline void DeleteEffect(VisualEffect* p) { delete p; }`). The
+extra level pushes the destructor's reference drops out of line and
+leaves the rest alone (`VFXManager::Remove`).
+
+`NiPointer` has no copy constructor, so
+`NiPointer<NiNode> spNode = pOther->m_spNode;` copies the pointer without
+taking a reference. If the original increments the count, construct from
+the raw pointer: `NiPointer<NiNode> spNode = (NiNode*)pOther->m_spNode;`.
+
 ## Stack frames and SEH
 
 Every function with a C++ object and exceptions starts:

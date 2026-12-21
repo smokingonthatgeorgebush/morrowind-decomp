@@ -42,14 +42,14 @@ extern bool g_bJournalShowingTopic;                 // 0x007d3e24: working name
 
 bool __cdecl UI_ScrollStepEvent(Element* pSource, int iA, int iB, int iC, Element* pLast);   // 0x00649bb0
 void __cdecl ShowBookPage(Element* pMenu, int iPage, int iUnknown);   // 0x005ad6f0
-int __cdecl FUN_004678f0();                         // 0x004678f0
+int __cdecl GetGameLanguage();                      // 0x004678f0: working name
 void __cdecl FUN_005d67e0(const char* pcTopic);     // 0x005d67e0
 void __cdecl FUN_005d84d0(const char* pcQuest);     // 0x005d84d0
 void __cdecl FUN_005aca60(int iA, int iB);          // 0x005aca60
 void __cdecl FUN_005ad340(int iA);                  // 0x005ad340
 void FUN_005d76e0();                                // 0x005d76e0
 void FUN_005d7cd0(int iA, int iB, int iC, int iD, int iE);   // 0x005d7cd0
-void __cdecl FUN_005d8360(void* pTopic);            // 0x005d8360
+void __cdecl UI_JournalOpenQuest(const char* pcTopic);   // 0x005d8360: working name
 
 inline void UI_PlayPageSound() {
     g_pDataHandler->AddSoundById("Book page", 0, 0,
@@ -69,7 +69,7 @@ bool __cdecl UI_JournalTopicClick(int iA, int iB, int iC, int iD, Element* pSour
     PropertyKey kCurrent;
     kCurrent.m_id = g_idPartScrollBar_current;
     g_iUnknown7D3E18 = pBar->GetProperty(kCurrent, 1, 0, 0).m_iInteger;
-    FUN_005d8360(pTopic);
+    UI_JournalOpenQuest((const char*)pTopic);
     pMenu->TimingUpdate();
     if (pBookmark->m_bVisibleAtLastUpdate) {
         pBookmark->SetVisible(false);
@@ -139,7 +139,7 @@ void __cdecl UI_JournalOpenTopic(const char* pcTopic) {   // 0x005d6650
     Element* pMenu = UI_FindMenu(g_idMenuJournal);
     if (pMenu) {
         int iWidth;
-        switch (FUN_004678f0()) {
+        switch (GetGameLanguage()) {
         case 2: iWidth = 0x50; break;
         default: iWidth = 0x39; break;
         }

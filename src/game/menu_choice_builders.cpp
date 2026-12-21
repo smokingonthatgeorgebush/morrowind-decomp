@@ -24,7 +24,7 @@ void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
 bool __cdecl ReturnTrueHandler(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00727b50
 void __cdecl FUN_0061c0d0();                        // 0x0061c0d0
 bool __cdecl UI_CloseSetValues();   // 0x0061c830
-void __cdecl FUN_0061b870();                        // 0x0061b870
+bool __cdecl TES3_UI_closeMenuSetValues(Element* pSource);   // 0x0061b870
 bool UI_SpecializationPick(int, int, int, int, Element*);// 0x0061fdd0
 bool UI_PickSpecialization(Element*, int, int, int, Element*);// 0x0061f890
 bool UI_CloseSpecializationMenuHandler(Element*);// 0x0061f850
@@ -102,7 +102,7 @@ void UI_BuildSetValuesMenu(Element* pMenu) {   // 0x0061a690
     pDelete->m_iBorderAllSides = 0;
     pDelete->m_iBorderRight = 2;
     Element* pCancel = pFooter->CreateWidget(g_idMenuSetValues_Cancelbutton, (int)UI_CreatePartButton, 0);
-    pCancel->SetProperty((Property)0xFFFF8035, (int)FUN_0061b870, 0x20);
+    pCancel->SetProperty((Property)0xFFFF8035, (int)TES3_UI_closeMenuSetValues, 0x20);
     pCancel->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34));
     pCancel->m_iBorderAllSides = 0;
 }
