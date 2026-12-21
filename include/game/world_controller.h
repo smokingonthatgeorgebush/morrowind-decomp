@@ -138,6 +138,10 @@ public:
     void UpdateScreenFaders();                     // 0x00411750: working name
     void RefreshMapMenu();                         // 0x00420400: working name
     void InitializePlayer();                       // 0x0040f130: working name
+    // Give an effect's node the textures of a magic effect or a source. Working names.
+    void ApplyEffectTexture(class NiNode* pNode, void* pMagicEffect);      // 0x00410a70
+    void ApplySourceTexture(class NiNode* pNode, void* pSource);           // 0x00410b90
+    void RemoveEffectTexture(class NiNode* pNode);                         // 0x00410c30
     // The cursor stays hidden while m_bCursorOff is set.
     void SetCursorHidden(bool bHidden);            // 0x004106c0
     void ClearRecharger();                         // 0x00410700
