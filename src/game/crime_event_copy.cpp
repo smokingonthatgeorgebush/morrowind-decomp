@@ -4,7 +4,8 @@
 // NOT MATCHING YET (0x0051f3a0): 515 bytes against 478. The original calls the
 // string's _Tidy out of line where ours inlines it. Tried the member
 // initializer, assign with and without the range, and the string copied first or
-// last (456 to 516 bytes).
+// last (456 to 516 bytes). An inline copy helper (=, assign, ranged assign)
+// changes nothing.
 CrimeEvent::CrimeEvent(const CrimeEvent& kOther) {
     m_afPosition[0] = kOther.m_afPosition[0];
     m_afPosition[1] = kOther.m_afPosition[1];
