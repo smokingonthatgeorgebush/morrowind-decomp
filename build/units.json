@@ -122267,6 +122267,40 @@
           "name": "?UI_HideWindows@@YAXXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/vfx_manager.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004680f0",
+          "name": "??0VFXManager@@QAE@XZ"
+        },
+        {
+          "address": "0x00468370",
+          "name": "?CreateForReference@VFXManager@@QAEPAUVisualEffect@@HHPAVReference@@HHHM@Z"
+        },
+        {
+          "address": "0x00468470",
+          "name": "?CreateAtPosition@VFXManager@@QAEPAUVisualEffect@@HHPBVNiPoint3@@HHHM@Z"
+        },
+        {
+          "address": "0x00468560",
+          "name": "?CreateForAVObject@VFXManager@@QAEPAUVisualEffect@@HHPAVNiAVObject@@HHHM@Z"
+        },
+        {
+          "address": "0x00469570",
+          "name": "?CreateForSource@VFXManager@@QAEPAUVisualEffect@@PAXPAVReference@@M@Z"
+        },
+        {
+          "address": "0x004696a0",
+          "name": "?CreateForMagicEffect@VFXManager@@QAEPAUVisualEffect@@PAXPAVReference@@M@Z"
+        },
+        {
+          "address": "0x004697c0",
+          "name": "?Update@VFXManager@@QAEXXZ"
+        }
+      ]
     }
   ]
 }
