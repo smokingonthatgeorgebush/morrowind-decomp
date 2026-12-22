@@ -1024,3 +1024,24 @@ The inline width and height getters test `m_pParent && m_iWidth == 0xFFFF80CD`
 and then call the out-of-line inherited getter **on the parent**
 (`m_pParent->GetInheritedWidth()`), so ecx holds `+0x28`. Calling it on the
 element itself compiles two bytes longer.
+
+## A member address through `lea`: pass the object to an inline helper
+
+`p->m_pBaseObject->m_kObjectType.Get()` compiles to `mov ecx,[..+0x28]; add ecx,4`.
+Where the original has `mov eax,[..+0x28]; lea ecx,[eax+4]`, pass the object to
+an inline helper that takes the address itself, such as
+`inline int ObjectType(BaseObject* p) { return p->m_kObjectType.Get(); }`
+(Disintegrate Weapon, Lock). A helper that looks the object up itself, or a
+local inside it, still gives the `add` form.
+
+## A lookup helper moves calls ahead of the other arguments
+
+With `inline MobileActor* Target(MagicEffectInstance* p)` returning
+`(MobileActor*)p->m_pTarget->GetAttachedMobileObject()`, VC6 makes that call
+before it evaluates the call's other arguments. Where the original pushes an
+argument first, or works out a value before the lookup, write the lookup out in
+place: `((MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject())->...`
+(Chameleon's opacity, Disintegrate Weapon's UnequipItem). The same applies to a
+member read in a switch: `ActionData& kAction = <direct lookup>->m_kActionData;`
+keeps the two offsets apart (`add eax,0xcc` and then `+0x11`), where the lookup
+through the helper folds them into one (Invisibility).
