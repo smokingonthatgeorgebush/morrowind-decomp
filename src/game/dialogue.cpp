@@ -2,6 +2,7 @@
 #include <game/dialogue.h>
 #include <game/mobile.h>
 #include <game/world_controller.h>
+#include <ctype.h>
 #include <stdlib.h>
 #include <string.h>
 #include <game/reference.h>
@@ -42,7 +43,7 @@ DialogueInfo* Dialogue::GetFilteredInfo(Object* pActor, Reference* pReference, b
     return 0;
 }
 
-void __stdcall MarkHyperlink(int iStart, int iEnd) {
+void DialogueInfo::MarkHyperlink(int iStart, int iEnd) {
     int iLength = strlen(g_pcHyperlinkText);
     char* pcText = new char[iLength + 3];
     pcText[iLength + 2] = 0;
@@ -357,4 +358,34 @@ void Dialogue::ResetResponses() {
             pInfo->SetObjectModified(false);
         }
     }
+}
+
+int __stdcall Dialogue_SortsAfter(Dialogue* pA, Dialogue* pB, int iUnknown) {
+    if ((unsigned char)TopicName(pA)[0] < 0x80 && (unsigned char)TopicName(pB)[0] < 0x80) {
+        return _stricmp(TopicName(pA), TopicName(pB)) >= 0;
+    }
+    char szB[64];
+    char szA[64];
+    strcpy(szA, TopicName(pA));
+    strcpy(szB, TopicName(pB));
+    if ((unsigned char)szA[0] >= 0x80 && (unsigned char)szB[0] >= 0x80) {
+        szA[0] = g_aucTopicSortChars[(unsigned char)szA[0]] + 1;
+        szB[0] = g_aucTopicSortChars[(unsigned char)szB[0]] + 1;
+    } else {
+        if ((unsigned char)szA[0] >= 0x80) {
+            if (tolower(g_aucTopicSortChars[(unsigned char)szA[0]] + 1) != tolower((unsigned char)szB[0])) {
+                szA[0] = g_aucTopicSortChars[(unsigned char)szA[0]] + 1;
+            } else {
+                szA[0] = g_aucTopicSortChars[(unsigned char)szA[0]];
+            }
+        }
+        if ((unsigned char)szB[0] >= 0x80) {
+            if (tolower(g_aucTopicSortChars[(unsigned char)szB[0]] + 1) != tolower((unsigned char)szA[0])) {
+                szB[0] = g_aucTopicSortChars[(unsigned char)szB[0]] + 1;
+            } else {
+                szB[0] = g_aucTopicSortChars[(unsigned char)szB[0]];
+            }
+        }
+    }
+    return _stricmp(szA, szB) >= 0;
 }

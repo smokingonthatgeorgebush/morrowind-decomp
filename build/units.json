@@ -1260,7 +1260,7 @@
       "functions": [
         {
           "address": "0x004b20e0",
-          "name": "?MarkHyperlink@@YGXHH@Z"
+          "name": "?MarkHyperlink@DialogueInfo@@QAEXHH@Z"
         },
         {
           "address": "0x004b2230",
@@ -1333,6 +1333,10 @@
         {
           "address": "0x004b30f0",
           "name": "?HasBeenHeard@Dialogue@@QAE_NXZ"
+        },
+        {
+          "address": "0x004ae5c0",
+          "name": "?Dialogue_SortsAfter@@YGHPAVDialogue@@0H@Z"
         }
       ]
     },
@@ -1395,6 +1399,22 @@
         {
           "address": "0x004b2690",
           "name": "?FreeAllLoadLinks@@YAXXZ"
+        },
+        {
+          "address": "0x004b1e40",
+          "name": "?RunScript@DialogueInfo@@QAEXPAVReference@@@Z"
+        },
+        {
+          "address": "0x004b2f80",
+          "name": "?AddToJournal@Dialogue@@QAE_NHPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x004ae7a0",
+          "name": "??0DialogueInfo@@QAE@XZ"
+        },
+        {
+          "address": "0x004aebb0",
+          "name": "?ConditionInfoToMemberVars@DialogueInfo@@QAEXXZ"
         }
       ]
     },
