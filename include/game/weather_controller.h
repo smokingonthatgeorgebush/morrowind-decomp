@@ -107,6 +107,8 @@ struct WeatherClouds {
 class WeatherController {
 public:
     float GetWindSpeed();                  // 0x004420e0: working name
+    // How strongly the sun burns now: 0 indoors or under cloud (MWSE).
+    float CalcSunDamageScalar();           // 0x00440630
     Moon* GetMoonSecunda();                // 0x006b6e00 (folded): m_pMoonSecunda
     void UpdateClouds(float fDeltaTime);   // 0x0043ec20
     // The current weather's colour at +0xD4, or the blend with the next weather's. Working name.

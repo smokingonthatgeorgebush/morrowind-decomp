@@ -19,6 +19,8 @@ struct EquipmentStack {
         m_pObject = 0;
         m_pItemData = 0;
     }
+    // A new stack for the same item and data (MWSE canonicalCopy).
+    static EquipmentStack* CanonicalCopy(EquipmentStack* pStack);   // 0x00465420
     BaseObject* m_pObject;    // +0x00
     ItemData* m_pItemData;    // +0x04
 };
@@ -197,7 +199,7 @@ public:
     virtual bool CanSwim();                                              // 0x168: working name
     virtual bool CanWalk();                                              // 0x16C: working name
     virtual bool CanFly();                                               // 0x170: working name
-    virtual void VirtualSlot174();
+    virtual bool IsOrganic();                                            // 0x174 (MWSE isOrganic)
     virtual void* GetAIPackageConfig();                                  // 0x178: working name
     virtual void VirtualSlot17C(int iUnknown, Reference* pReference);
     // Working name.

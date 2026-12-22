@@ -34,6 +34,8 @@ public:
     void StartFade(float fTarget, float fDuration, FaderCallback pfnCallback);   // 0x00409290
     void FadeOut(float fDuration);                // 0x004092f0: working name
     void UpdateMaterialProperty(float fAlpha);    // 0x004098f0: sets m_fCurrentAlpha
+    // Moves the alpha by fDelta, at once when fDuration is 0. Working name.
+    void ModAlpha(float fDelta, float fDuration);   // 0x004099c0
     void SetUpSceneGraph(int iUnknown1, int iUnknown2);   // sets up the scene graph
     void Destroy();                               // 0x0040a0b0: detaches from the scene, frees the queue
 
