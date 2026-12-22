@@ -76,12 +76,36 @@ void SortDialoguesByNameLength();                 // 0x004b2c90: longest first
 void ResetModifiedDialogues();                    // 0x004b2d70
 extern const char* g_apcDialogueTypeNames[];      // 0x00793200
 void StripHyperlinkMarks(char* pcText);           // 0x004b2c30: removes '@' and '#'
-// Wraps characters iStart to iEnd of g_pcHyperlinkText in '@' and '#'.
-void __stdcall MarkHyperlink(int iStart, int iEnd);   // 0x004b20e0
 // Fills pTopics with the player's topics that have a response from pActor.
 void FreeAllLoadLinks();                          // 0x004b2690: of the modified topics
 int CollectTopics(MobileObject* pActor, IteratedList* pTopics);   // 0x004b2f00
 extern char* g_pcHyperlinkText;                   // 0x007ca5ac
+
+// The journal window's text (MWSE JournalHTML).
+class JournalHTML {
+public:
+    void UpdateJournal(DialogueInfo* pInfo, MobileActor* pActor);   // 0x00415150 (MWSE)
+};
+
+// The world controller's list of quests (MWSE Quest: a name, its topics at
+// +0x14 and the entries reached at +0x28).
+class QuestList : public IteratedList {
+public:
+    // Adds pInfo to the reached entries of the quest that holds pDialogue,
+    // and updates its started and finished flags. Working name.
+    void AddActiveInfo(Dialogue* pDialogue, DialogueInfo* pInfo);   // 0x00432350
+};
+// What the response being loaded names, before it becomes conditions.
+// Working names.
+extern Actor* g_pDialogueLoadActor;               // 0x007ca5b0
+extern Race* g_pDialogueLoadRace;                 // 0x007ca5b4
+extern Class* g_pDialogueLoadClass;               // 0x007ca5b8
+extern Faction* g_pDialogueLoadNPCFaction;        // 0x007ca5bc
+extern Cell* g_pDialogueLoadCell;                 // 0x007ca5c0
+extern Faction* g_pDialogueLoadPCFaction;         // 0x007ca5c4
+extern char* g_pcDialogueLoadSoundPath;           // 0x007ca5c8
+// The last response's result script text (its BNAM), or null.
+extern char* g_pcDialogueResultScript;            // 0x007ca5a8
 
 // Where a response sits in its topic's list while loading.
 struct DialogueLoadLinkNode {
@@ -102,9 +126,18 @@ enum {
     DIALOGUE_CONDITION_CONDITIONAL = 7   // to 12
 };
 
+// One SCVR condition (MWSE DialogueConditional).
 struct DialogueConditional {
-    int m_aiData[4];
+    void* m_pValue;                    // +0x00: an object, a variable name or a function
+    unsigned char m_ucType;            // +0x04: 0 for none
+    char m_cConstantType;              // +0x05
+    short m_sLocalVarIndex;            // +0x06
+    unsigned char m_ucCompareOperator; // +0x08
+    float m_fCompareValue;             // +0x0C
 };
+MW_ASSERT_SIZE(DialogueConditional, 0x10);
+// The conditions (SCVR) of the response being loaded. Working name.
+extern DialogueConditional g_akDialogueLoadConditionals[6];   // 0x007ca458
 
 struct DialogueCondition {
     DialogueCondition(int iType, void* pValue) {
@@ -128,14 +161,33 @@ struct DialogueCondition {
 
 class DialogueInfo : public BaseObject {
 public:
+    DialogueInfo();                    // 0x004ae7a0
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004af3f0
     bool LoadId();                     // 0x004b1a10
     // Records the first actor to give this response. Working name.
     void SetFirstHeardFrom(Actor* pActor);   // 0x004b2170
+    // Credits the speaker and runs the response's result script. MWSE name.
+    void RunScript(Reference* pReference);   // 0x004b1e40
+    // Reads the response text (and result script) back from its file, with
+    // the known topics marked as hyperlinks. MWSE name.
+    char* GetText();                         // 0x004b1b80 (MWSE getText)
+    // Marks each mention of pcTopic in g_pcHyperlinkText. Working name.
+    void MarkTopicHyperlinks(const char* pcTopic);   // 0x004b1fc0
+    // Wraps characters iStart to iEnd of g_pcHyperlinkText in '@' and '#'.
+    // The response itself is not used.
+    void MarkHyperlink(int iStart, int iEnd);        // 0x004b20e0
     void UnloadId();                   // 0x004af3a0
     // Condition list accessors: working names.
     DialogueCondition* FindCondition(int iType);               // 0x004aea00
     void RemoveCondition(DialogueCondition* pCondition);       // 0x004aeb60
+    // Frees every condition. The name is from the original's warning.
+    void RemoveAllConditionData();                             // 0x004aea20
+    // Copies the conditions into the g_*DialogueLoad* globals. The name is
+    // from the original's warning.
+    void ConditionInfoToMemberVars();                          // 0x004aebb0
+    // The reverse: sets or removes each condition from the globals. The
+    // name is from the original's warning.
+    void MemberVarsToConditionInfo();                          // 0x004aed30
     void AppendCondition(DialogueCondition* pCondition);       // inlined only
     DialogueCondition* SetActorCondition(Actor* pActor);                      // 0x004aef60
     DialogueCondition* SetRaceCondition(Race* pRace);                        // 0x004aefd0
@@ -162,6 +214,9 @@ public:
 MW_ASSERT_OFFSET(DialogueInfo, m_pLoadLinkNode, 0x10);
 MW_ASSERT_OFFSET(DialogueInfo, m_pFirstHeardFrom, 0x28);
 
+// For each character, the one an accented initial sorts with, less one.
+// Working name.
+extern unsigned char g_aucTopicSortChars[256];    // 0x007933f8
 // Nonzero when topic pA sorts after pB by name (iUnknown is passed as 0).
 // __stdcall: it pops its own arguments.
 int __stdcall Dialogue_SortsAfter(Dialogue* pA, Dialogue* pB, int iUnknown);   // 0x004ae5c0

@@ -16,6 +16,8 @@ class MagicInstanceController;
 class MobilePlayer;
 class ItemData;
 class IteratedList;
+class JournalHTML;
+class QuestList;
 class InventoryData;
 class MenuController;
 class VFXManager;
@@ -186,9 +188,9 @@ public:
     WeatherController* m_pWeatherController; // +0x058
     MobManager* m_pMobManager;               // +0x05C
     KillCounter* m_pPlayerKills;             // +0x060
-    void* m_pJournalHTML;                    // +0x064
+    JournalHTML* m_pJournalHTML;             // +0x064
     SplashController* m_pSplashController;   // +0x068
-    IteratedList* m_pJournalController;      // +0x06C
+    QuestList* m_pJournalController;         // +0x06C: the quests
     MagicInstanceController* m_pMagicInstanceController;   // +0x070
     VFXManager* m_pVFXManager;               // +0x074
     int m_iViewWidth;                        // +0x078
