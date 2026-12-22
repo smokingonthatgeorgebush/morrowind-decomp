@@ -204,6 +204,7 @@ enum MobileActorFlag {
     MOBILE_FLAG_TALKED_TO = 0x1000,
     MOBILE_FLAG_WEAPON_DRAWN = 0x2000,
     MOBILE_FLAG_SPELL_READIED = 0x4000,
+    MOBILE_FLAG_COMMANDED = 0x8000,   // working name: set and cleared by the Command effects
     MOBILE_FLAG_IN_COMBAT = 0x10000,
     MOBILE_FLAG_ATTACKED = 0x20000
 };
@@ -827,6 +828,8 @@ public:
     float GetHoldBreathTime() const { return m_fHoldBreathTime; }   // inline
     Reference* GetFirstPersonReference();                      // 0x0050f9e0: m_pFirstPersonReference
     Birthsign* GetBirthsign();                                 // 0x0050f9f0: m_pBirthsign
+    // Readies the weapon and lowers the spell. Working name.
+    void SetWeaponReady();                                     // 0x0056a100
     // Working names for the next four.
     AnimationData* GetActiveAnimationData();                   // 0x00568740
     void ReleaseThrownWeapon();                                // 0x0056a320

@@ -117549,6 +117549,18 @@
         {
           "address": "0x0045f9a0",
           "name": "?SpellEffectLock@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00465b70",
+          "name": "?TriggerSpellBoundWeaponEvent@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@HPBD@Z"
+        },
+        {
+          "address": "0x00466950",
+          "name": "?TriggerSpellSummonEvent@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@HPBD@Z"
+        },
+        {
+          "address": "0x00463270",
+          "name": "?SpellEffectSoultrap@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         }
       ]
     },
@@ -122391,6 +122403,14 @@
         {
           "address": "0x00465670",
           "name": "?RemoveCreatedItem@@YAXPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x004657b0",
+          "name": "?EquipBoundWeapon@@YA_NPAUMagicEffectInstance@@PBD@Z"
+        },
+        {
+          "address": "0x00465c40",
+          "name": "?EquipBoundArmor@@YAXPAUMagicEffectInstance@@PAVArmor@@1@Z"
         }
       ]
     }

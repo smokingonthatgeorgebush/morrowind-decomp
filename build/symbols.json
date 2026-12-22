@@ -3323,6 +3323,15 @@
     "?IsUnderwater@MobileActor@@QAE_NM@Z": "0x005293b0",
     "?SetOpacity@ActorAnimationController@@QAEXM@Z": "0x00542030",
     "??_R0X@8": "0x00788778",
-    "??_R0PAX@8": "0x007887f8"
+    "??_R0PAX@8": "0x007887f8",
+    "?SetWeaponReady@MobilePlayer@@QAEXXZ": "0x0056a100",
+    "?RemoveBoundWeapon@@YAXPAUMagicEffectInstance@@@Z": "0x004658f0",
+    "?ReloadModel@BaseObject@@QAE_NXZ": "0x004efd50",
+    "?SummonCreature@@YAXPAVMagicSourceInstance@@PAUMagicEffectInstance@@HPBD@Z": "0x004664c0",
+    "?UnsummonCreature@@YAXPAVMagicSourceInstance@@PAUMagicEffectInstance@@H@Z": "0x00466760",
+    "?TrapSoul@Inventory@@QAE_NPAVMobileActor@@@Z": "0x0049ac30",
+    "?PlaySpellVFX@@YAXPAVMagicSourceInstance@@MUVector3@@PAVReference@@HPAVStatic@@HH@Z": "0x00515d60",
+    "?g_pVFXSoulTrap@@3PAVStatic@@A": "0x007cf104",
+    "?SetTargetActorAsFriendIfActive@AIPackage@@QAEXPAVMobileActor@@@Z": "0x00535730"
   }
 }

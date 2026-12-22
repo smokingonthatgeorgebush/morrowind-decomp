@@ -1,6 +1,8 @@
 // The magic effect handlers: effects that move one of the target's values, the
 // cures, bound armour and a few others.
 #include <game/actor.h>
+#include <game/iterated_list.h>
+#include <game/armor.h>
 #include <game/game.h>
 #include <game/audio_controller.h>
 #include <game/creature.h>
@@ -396,6 +398,88 @@ inline int ObjectType(BaseObject* pObject) {
     g_pDataHandler->AddSoundById(pcSound, (pReference), 0, \
         g_pWorldController->m_pAudioController->m_ucVolumeEffects * g_pWorldController->m_pAudioController->m_ucVolumeMaster / 250, 1.0f, 0);
 
+// Disintegrate Armor (effect 38) picks the piece to wear down: the first
+// equipped armour piece, replaced by a later one only where the slot order
+// below allows, and the shield at once.
+inline void ChooseArmorToDisintegrate(MagicEffectInstance* pInstance, Actor* pActor) {
+    int iChosenSlot = -1;
+    for (IteratedList::Node* pNode = pActor->m_kEquipment.GetFirst(); pNode; pNode = pActor->m_kEquipment.GetNext()) {
+        EquipmentStack* pStack = (EquipmentStack*)pNode->m_pData;
+        if (pStack->m_pObject->m_kObjectType.Get() != 0x4F4D5241) continue;   // ARMO
+        switch (((Armor*)pStack->m_pObject)->m_iSlot) {
+        case 1:
+            if (iChosenSlot == 8) continue;
+            break;
+        case 2:
+            switch (iChosenSlot) { case 1: case 8: continue; }
+            break;
+        case 3:
+            switch (iChosenSlot) { case 1: case 2: case 8: continue; }
+            break;
+        case 9:
+            switch (iChosenSlot) { case 1: case 2: case 3: case 8: continue; }
+            break;
+        case 10:
+            switch (iChosenSlot) { case 1: case 2: case 3: case 8: case 9: continue; }
+            break;
+        case 6:
+            switch (iChosenSlot) { case 1: case 2: case 3: case 8: case 9: case 10: continue; }
+            break;
+        case 7:
+            switch (iChosenSlot) { case 1: case 2: case 3: case 6: case 8: case 9: case 10: continue; }
+            break;
+        case 0:
+            switch (iChosenSlot) { case 1: case 2: case 3: case 6: case 7: case 8: case 9: case 10: continue; }
+            break;
+        case 4:
+            switch (iChosenSlot) { case 0: case 1: case 2: case 3: case 6: case 7: case 8: case 9: case 10: continue; }
+            break;
+        case 5:
+            switch (iChosenSlot) { case 0: case 1: case 2: case 3: case 4: case 6: case 7: case 8: case 9: case 10: continue; }
+            break;
+        case 8:
+            break;
+        default:
+            continue;
+        }
+        pInstance->m_apCreatedData[0] = pStack;
+        iChosenSlot = ((Armor*)pStack->m_pObject)->m_iSlot;
+        if (iChosenSlot == 8) break;
+    }
+}
+
+// NOT MATCHING YET (0x004608c0): 6 bytes. Same size; in the inner switches for
+// slots 3 and 9 the original tests "== 8" with je to the skip and jmp to the
+// choose block, ours with jne/jmp the other way. Tried: default: break, the 8
+// case first, split case groups, if chains (three forms) and an inverted
+// switch. The outer case order (1,2,3,9,10,6,7,0,4,5,8) is already right.
+// Disintegrate Armor (effect 38): wears down a piece of an NPC's armour and
+// unequips it once it breaks. Any other target retires the effect.
+SPELL_EFFECT(SpellEffectDisintegrateArmor) {
+    if (pInstance->m_pTarget->m_pBaseObject->IsActorInstance()
+        && (ObjectType(pInstance->m_pTarget->m_pBaseObject) == 0x4343504E        // NPCC
+            || ObjectType(pInstance->m_pTarget->m_pBaseObject) == 0x5F43504E)) {  // NPC_
+        Actor* pActor = (Actor*)pInstance->m_pTarget->m_pBaseObject;
+        if (pInstance->m_apCreatedData[0] || pInstance->m_iState >= MAGIC_EFFECT_STATE_ENDING
+            || (ChooseArmorToDisintegrate(pInstance, pActor), pInstance->m_apCreatedData[0] != 0)) {
+            if (pInstance->m_apCreatedData[0]) {
+                CHANGE_VALUE(false, &pInstance->m_apCreatedData[0]->m_pItemData->m_iCondition, typeid(int), EFFECT_ATTRIBUTE_SANCTUARY);
+            } else {
+                CHANGE_VALUE(false, 0, typeid(void), EFFECT_ATTRIBUTE_SANCTUARY);
+            }
+            if (pInstance->m_apCreatedData[0] && pInstance->m_apCreatedData[0]->m_pItemData->m_iCondition < 1) {
+                pInstance->m_apCreatedData[0]->m_pItemData->m_iCondition = 0;
+                pActor->UnequipItem(pInstance->m_apCreatedData[0]->m_pObject, true, (MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject(), true,
+                                    pInstance->m_apCreatedData[0]->m_pItemData);
+                pInstance->m_apCreatedData[0] = 0;
+                if (pInstance->m_iState != MAGIC_EFFECT_STATE_RETIRED) pInstance->m_iState = MAGIC_EFFECT_STATE_ENDING;
+            }
+            return;
+        }
+    }
+    pInstance->m_iState = MAGIC_EFFECT_STATE_RETIRED;
+}
+
 // Lock (effect 12): locks a door or a container that is not organic, unless it
 // is already locked at least as tightly.
 SPELL_EFFECT(SpellEffectLock) {
@@ -423,6 +507,44 @@ SPELL_EFFECT(SpellEffectLock) {
     EFFECT_SOUND(pInstance->m_pTarget, "Open Lock")
     UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x5AA), 0, true);
     g_pGame->ClearTarget();
+}
+
+// Soultrap (effect 58). On the cast the caster needs a soul gem and the victim
+// must be a creature with a soul; the magnitude field marks the trap as set.
+// When the victim dies under it the soul goes into a gem.
+SPELL_EFFECT(SpellEffectSoultrap) {
+    int iChange = 0;
+    CHANGE_VALUE(false, &iChange, typeid(int), NO_RESIST_ATTRIBUTE);
+    if (!pSource->m_pCaster) return;
+    MobileActor* pVictim = Target(pInstance);
+    MobileActor* pCaster = (MobileActor*)pSource->m_pCaster->GetAttachedMobileObject();
+    if (iChange < 0) {
+        pInstance->m_fCumulativeMagnitude = 1.0f;
+        if (!pCaster->GetActorBase()->m_kInventory.CountSoulGems()) {
+            pInstance->m_fCumulativeMagnitude = 0.0f;
+            pInstance->m_iState = MAGIC_EFFECT_STATE_RETIRED;
+            return;
+        }
+        if (pVictim->m_cActorType == 0) {
+            CreatureData* pData = &((CreatureInstance*)pVictim->GetActorBase())->m_pCreature->m_kData;
+            if (pData->m_iSoul) return;
+        }
+        if (pCaster == g_pWorldController->GetMobilePlayer()) {
+            UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x5A9), 0, true);
+        }
+        pInstance->m_fCumulativeMagnitude = 0.0f;
+        pInstance->m_iState = MAGIC_EFFECT_STATE_RETIRED;
+    } else if (iChange == 0) {
+        if (pVictim->m_cActorType != 0 || !pVictim->IsDyingOrDeadAnim()) return;
+        if (pInstance->m_fCumulativeMagnitude != 1.0f) return;
+        if (pCaster->GetActorBase()->m_kInventory.TrapSoul(pVictim)) {
+            if (g_pVFXSoulTrap) {
+                PlaySpellVFX(pSource, 1.0f, *pVictim->GetReferencePosition(), pInstance->m_pTarget, 0, g_pVFXSoulTrap, iEffectIndex, 0);
+            }
+            EFFECT_SOUND(pInstance->m_pTarget, "conjuration hit")
+        }
+        pInstance->m_iState = MAGIC_EFFECT_STATE_ENDING;
+    }
 }
 
 // Disintegrate Weapon (effect 37): wears down an NPC's readied weapon and
@@ -795,6 +917,42 @@ SPELL_EFFECT(SpellEffectAbsorbSkill) {
 
 INTERVENTION_EFFECT(SpellEffectDivineIntervention, g_bDivineInterventionRunning, g_pDivineMarker)
 INTERVENTION_EFFECT(SpellEffectAlmsiviIntervention, g_bAlmsiviInterventionRunning, g_pTempleMarker)
+
+// The bound weapon effects: the weapon comes when the effect starts and goes
+// when it ends. A target that is not the player and is dying has its model
+// reloaded.
+void TriggerSpellBoundWeaponEvent(MagicSourceInstance* pSource, float fDeltaTime, MagicEffectInstance* pInstance,
+                                  int iEffectIndex, const char* pcWeaponID) {
+    int iChange = 0;
+    CHANGE_VALUE(false, &iChange, typeid(int), NO_RESIST_ATTRIBUTE);
+    if (iChange < 0) {
+        EquipBoundWeapon(pInstance, pcWeaponID);
+    } else if (iChange > 0) {
+        RemoveBoundWeapon(pInstance);
+        if (Target(pInstance) && (MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject() != g_pWorldController->GetMobilePlayer()
+            && Target(pInstance)->IsDyingOrDeadAnim()) {
+            pInstance->m_pTarget->m_pBaseObject->ReloadModel();
+        }
+    }
+}
+
+// The summon effects. The summoned reference is kept in the created data;
+// the effect ends early once the creature is dying.
+void TriggerSpellSummonEvent(MagicSourceInstance* pSource, float fDeltaTime, MagicEffectInstance* pInstance,
+                             int iEffectIndex, const char* pcCreatureID) {
+    int iChange = 0;
+    CHANGE_VALUE(false, &iChange, typeid(int), NO_RESIST_ATTRIBUTE);
+    if (iChange < 0) {
+        SummonCreature(pSource, pInstance, iEffectIndex, pcCreatureID);
+    } else if (iChange > 0) {
+        UnsummonCreature(pSource, pInstance, iEffectIndex);
+    } else if (pInstance->m_apCreatedData[0] && pInstance->m_apCreatedData[0]->m_pObject) {
+        MobileActor* pSummon = (MobileActor*)((Reference*)pInstance->m_apCreatedData[0]->m_pObject)->GetAttachedMobileObject();
+        if (pSummon && pSummon->m_kActionData.m_ucAnimStateAttack == 0x13) {
+            pInstance->m_iState = MAGIC_EFFECT_STATE_ENDING;
+        }
+    }
+}
 
 // Lives apart from RemoveCreatedItem (spell_effects_bound.cpp), its caller,
 // which the original does not inline it into.

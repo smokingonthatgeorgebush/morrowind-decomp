@@ -149,7 +149,9 @@ public:
     NiPoint3 m_kStayPoint;            // +0x3C: FLT_MAX x for none
     char m_pad48[0x4C - 0x48];
     std::list<NiPoint3> m_kPoints;      // +0x4C
+    char m_pad58[0x68 - 0x58];          // not read by the code matched so far
 };
+MW_ASSERT_SIZE(AIPackageFollow, 0x68);
 
 class AIPackageActivate : public AIPackage {
 public:
