@@ -159,13 +159,31 @@ struct MapNote {
     int m_iUnknown08;                  // +0x08
     char* m_pcText;                    // +0x0C
 };
+// A point of a path grid (MWSE PathGrid::Node; only its destructor declared).
+struct PathGridNode {
+    ~PathGridNode();                                  // 0x004f30c0
+};
+
 class PathGrid : public BaseObject {
 public:
+    PathGrid();                                       // 0x004f3b50
+    virtual ~PathGrid();                              // 0x004f3c10
+    void Hide();                                      // 0x004f48d0
     virtual void SetObjectModified(bool bModified);   // 0x14 (override): 0x004f3ce0
 
-    char m_pad10[8];
+    NiPointer<NiNode> m_spSceneNode;   // +0x10
+    bool m_bUnknown14;                 // +0x14
+    char m_pad15[3];
     class Cell* m_pCell;               // +0x18
+    short m_sGranularity;              // +0x1C
+    unsigned short m_usNodeCount;      // +0x1E
+    IteratedList m_kNodes;             // +0x20
+    unsigned int m_uiFileOffset;       // +0x34
+    bool m_bIsLoaded;                  // +0x38
 };
+MW_ASSERT_OFFSET(PathGrid, m_pCell, 0x18);
+MW_ASSERT_OFFSET(PathGrid, m_kNodes, 0x20);
+MW_ASSERT_OFFSET(PathGrid, m_bIsLoaded, 0x38);
 
 class Cell : public BaseObject {
 public:

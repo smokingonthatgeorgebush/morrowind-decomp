@@ -3346,6 +3346,18 @@
         {
           "address": "0x004f1380",
           "name": "?LoadMesh@Object@@UAE_NXZ"
+        },
+        {
+          "address": "0x004eef50",
+          "name": "??1PhysicalObject@@UAE@XZ"
+        },
+        {
+          "address": "0x004ee8d0",
+          "name": "??0BaseObject@@QAE@XZ"
+        },
+        {
+          "address": "0x004f0be0",
+          "name": "??0Object@@QAE@XZ"
         }
       ]
     },
@@ -122451,6 +122463,20 @@
         {
           "address": "0x00465c40",
           "name": "?EquipBoundArmor@@YAXPAUMagicEffectInstance@@PAVArmor@@1@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/path_grid.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f3b50",
+          "name": "??0PathGrid@@QAE@XZ"
+        },
+        {
+          "address": "0x004f3c10",
+          "name": "??1PathGrid@@UAE@XZ"
         }
       ]
     }
