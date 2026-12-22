@@ -3,6 +3,7 @@
 #define GAME_REFERENCE_H
 
 #include <ni/NiPoint3.h>
+#include <ni/NiRefObject.h>
 #include <game/object.h>
 
 class ItemData;
@@ -26,6 +27,7 @@ enum {
     ATTACHMENT_LEVELED_BASE = 4,
     ATTACHMENT_TRAVEL_DESTINATION = 5,
     ATTACHMENT_VARIABLES = 6,
+    ATTACHMENT_TYPE_7 = 7,            // not in MWSE; only removed, it owns no data
     ATTACHMENT_ACTOR_DATA = 8,
     ATTACHMENT_ACTION = 9,
     ATTACHMENT_NEW_ORIENTATION = 10,
@@ -44,7 +46,7 @@ struct Attachment {
 // the linker folded it with an NiPointer destructor.
 struct LightAttachmentData {
     ~LightAttachmentData();  // 0x0040a880
-    NiLight* m_pLight;       // +0x00
+    NiPointer<NiLight> m_spLight;   // +0x00
 };
 
 // Working names: a light's radius, and lighting what is under a node.
@@ -129,9 +131,15 @@ struct LockData {
     int m_iLocked;           // +0x0C
 };
 
+class BodyPart;
+
 class BodyPartManager {
 public:
     void RemoveThrownWeapon();   // 0x00473100: working name
+    void FUN_00473170(BaseObject* pWeapon);   // 0x00473170: shows the readied weapon
+    void RemoveActiveBodyPart(int iLayer, int iIndex, bool bSetOverride, int iOverrideData);   // 0x00472ea0 (see body_part_manager.h)
+    void FUN_00473650(BaseObject* pShield, BodyPart* pPart);   // 0x00473650: shows the readied shield
+    void FUN_00473970(BaseObject* pLight);   // 0x00473970: shows the carried light
     ~BodyPartManager();      // 0x00472b40
 };
 
@@ -183,6 +191,10 @@ public:
     Reference();                                    // 0x004e4510
     // A modified reference also marks its cell modified.
     virtual void SetObjectModified(bool bModified); // 0x14 (override): 0x004e5a40
+    // Also drops the actor's body parts and shield first. Working name.
+    virtual void ReleaseClone(int iUnused);         // 0xF8 (override): 0x004e8ab0
+    // Takes down the offhand model: clears the torch (and its sound) and the
+    // readied shield, removes the shield body part and the light attachment.
     void UpdateShield();                            // 0x004e9390: working name
     void Activate(Reference* pActivator, int iDefault);   // 0x004e9610: working name
     Cell* GetCell();                                // 0x004eb670: working name
@@ -193,6 +205,8 @@ public:
     bool IsKeyReference();                          // 0x004eb620: working name; a MISC base object that is a key
     void SetLeveledBaseReference(Reference* pReference, bool bUnknown);   // 0x004e7f30: working name
     // Rebuilds the equipped item's scene graph. Working name.
+    // Puts up the offhand model: the readied shield, else the carried light
+    // (and then the reference's dynamic lighting). Working name.
     void UpdateEquippedModel();                     // 0x004e9170
     void RemoveAttachment(Attachment* pAttachment); // 0x004e4c10
     void DeleteDynamicLightAttachment();            // 0x004e50f0
@@ -201,12 +215,20 @@ public:
     Reference* GetLeveledBaseReference();           // 0x004e7ee0: actors placed by a leveled list
     void DetachDynamicLightFromAffectedNodes();     // 0x004eba00
     void UpdateLightingInCell(Cell* pCell);         // 0x004eb7b0: working name
-    NiMatrix3 GetAdjustedRotation(const NiMatrix3& kRotation, int iUnknown);   // 0x004e86b0: working name
+    // An NPC's rotation scaled by its race's weight and height (divided by
+    // them with bInverse); the player's first-person reference is left as is.
+    NiMatrix3 GetAdjustedRotation(const NiMatrix3& kRotation, bool bInverse);   // 0x004e86b0: working name
     NiMatrix3* GetRotationMatrix(NiMatrix3* pResult, int iUnknown);  // 0x004e8450: working name; returns pResult
-    // The same function seen as returning by value (the result is the hidden first argument).
-    NiMatrix3 GetRotationMatrix(int iUnknown);                         // 0x004e8450
+    // The same function seen as returning by value (the result is the hidden
+    // first argument): the rotation from the orientation angles (or from a
+    // new-orientation attachment, applied in reverse order with bReverse),
+    // scaled like GetAdjustedRotation for NPCs.
+    NiMatrix3 GetRotationMatrix(bool bReverse);                        // 0x004e8450
     // Attachment setters (working names).
     AnimationStateAttachment* AddAnimationStateAttachment();                                   // 0x004e4d00
+    // Copies the lower-body animation group and timing into the animation
+    // state attachment, for activators and for busy actors. Working name.
+    void UpdateAnimationStateAttachment();          // 0x004e4da0
     Attachment* SetAttachedBodyPartManager(BodyPartManager* pManager);    // 0x004e4fb0
     Attachment* SetAttachedLockData(LockData* pLock);                     // 0x004e5190
     Attachment* SetLeveledBaseReference(Reference* pReference);           // 0x004e5240
@@ -229,7 +251,12 @@ public:
     // The action attachment, added (flags 1, no reference) if missing.
     ActionAttachment* GetOrAddActionAttachment();   // 0x004e5480
 
-    void FUN_004e9080(int iUnknown);
+    // Drops the actor's thrown weapon and resets its arrow bone (the player's
+    // first-person reference too); with bUpdateOffhand also the offhand.
+    void FUN_004e9080(bool bUpdateOffhand);           // 0x004e9080
+    // Shows the readied weapon again (the player's first-person reference
+    // too), then resolves the arrow bone and the offhand.
+    void FUN_004e8f50();                              // 0x004e8f50
     Attachment* SetMobileActorAttachment(MobileObject* pMobile);   // 0x004e5670: sets the actor data attachment (working name)
     MobileObject* SetMobile(MobileObject* pMobile);    // 0x004e5770 (MWSE name)
     void AnimIdleUpdate();                          // 0x004e6e20
@@ -264,10 +291,27 @@ public:
     ItemData* GetOrAddAttachedItemData();                   // 0x004e7640: working name
     void ReplaceAttachedItemData(ItemData* pItemData);      // 0x004e7890: working name
     void DeleteAttachedTravelDestination();                 // 0x004e7ab0: working name
+    // A new travel destination: a door marker placed at kPosition facing
+    // kOrientation, named after this reference's base object.
+    TravelDestination* SetTravelDestination(const NiPoint3& kPosition, const NiPoint3& kOrientation);   // 0x004e7b80 (MWSE setTravelDestination)
+    // Inline in the original (no out-of-line copy).
+    Attachment* SetAttachedTravelDestination(TravelDestination* pDestination);
     // Each deletes the attachment and its data. Working names.
     void RemoveAnimationDataAttachment();                   // 0x004e4c60
     void RemoveBodyPartManagerAttachment();                 // 0x004e5040
     void RemoveTravelDestinationAttachment();               // 0x004e52d0: leaves the marker
+    // Removes every attachment, freeing what each one owns.
+    void RemoveAllAttachments();                            // 0x004e4a10 (MWSE removeAllAttachments)
+    // Inline in the original (no out-of-line copies): each removes one
+    // attachment type and frees what it owns.
+    void RemoveNewOrientationAttachment();
+    void RemoveActorDataAttachment();
+    void RemoveActionAttachment();
+    void RemoveType7Attachment();
+    void RemoveVariablesAttachment();
+    void RemoveLeveledBaseAttachment();
+    void RemoveLockAttachment();
+    void RemoveLightAttachment();
     void ClearActionFlag(unsigned int uiFlag);
     void SetActionFlag(unsigned int uiFlag);
     bool TestActionFlag(unsigned int uiFlag);

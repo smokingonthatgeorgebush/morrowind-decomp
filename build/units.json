@@ -3774,6 +3774,42 @@
         {
           "address": "0x004efd50",
           "name": "?ReloadModelFromBase@Reference@@QAE_NXZ"
+        },
+        {
+          "address": "0x004e8ab0",
+          "name": "?ReleaseClone@Reference@@UAEXH@Z"
+        },
+        {
+          "address": "0x004e4a10",
+          "name": "?RemoveAllAttachments@Reference@@QAEXXZ"
+        },
+        {
+          "address": "0x004e4f50",
+          "name": "?RemoveAnimationStateAttachment@Reference@@QAEXXZ"
+        },
+        {
+          "address": "0x004e7d70",
+          "name": "?ResolveTravelDestination@@YA_NPAUTravelDestination@@@Z"
+        },
+        {
+          "address": "0x004e9080",
+          "name": "?FUN_004e9080@Reference@@QAEX_N@Z"
+        },
+        {
+          "address": "0x004e8f50",
+          "name": "?FUN_004e8f50@Reference@@QAEXXZ"
+        },
+        {
+          "address": "0x004e7b80",
+          "name": "?SetTravelDestination@Reference@@QAEPAUTravelDestination@@ABVNiPoint3@@0@Z"
+        },
+        {
+          "address": "0x004e9390",
+          "name": "?UpdateShield@Reference@@QAEXXZ"
+        },
+        {
+          "address": "0x004e9170",
+          "name": "?UpdateEquippedModel@Reference@@QAEXXZ"
         }
       ]
     },

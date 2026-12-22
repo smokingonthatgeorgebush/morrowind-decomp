@@ -9,15 +9,26 @@
 #include <game/magic.h>
 #include <game/light.h>
 #include <game/mobile.h>
+#include <game/mobile_active.h>
 #include <game/reference.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
+#include <ni/NiLight.h>
 #include <ni/NiNode.h>
 #include <ni/NiPoint3.h>
 #include <stdlib.h>
 #include <string.h>
 #include <game/data_handler.h>
+#include <game/creature.h>
+#include <game/weapon.h>
+#include <stdio.h>
+#include <game/activator.h>
+#include <game/string_buffer.h>
+#include <game/static.h>
+#include <game/ni_matrix.h>
+#include <game/race.h>
 #include <game/actor.h>
+#include <game/armor.h>
 #include <game/script.h>
 
 Reference::Reference() {
@@ -93,25 +104,22 @@ void* Reference::GetAttachedTravelDestination() {
 }
 
 // Takes the first attachment of pAttachment's type out of the list (the one
-// before it, or the head, takes over its link).
-static inline void UnlinkAttachment(Attachment*& pHead, Attachment* pAttachment) {
+// before it, or the head, takes over its link) and deletes pAttachment.
+void Reference::RemoveAttachment(Attachment* pAttachment) {
     int iType = pAttachment->m_iType;
     Attachment* pPrev = 0;
-    for (Attachment* p = pHead; p; p = p->m_pNext) {
+    for (Attachment* p = m_pAttachments; p; p = p->m_pNext) {
         if (p->m_iType == iType) {
             if (pPrev) {
                 pPrev->m_pNext = pAttachment->m_pNext;
-                return;
+                goto unlinked;
             }
             break;
         }
         pPrev = p;
     }
-    pHead = pAttachment->m_pNext;
-}
-
-void Reference::RemoveAttachment(Attachment* pAttachment) {
-    UnlinkAttachment(m_pAttachments, pAttachment);
+    m_pAttachments = pAttachment->m_pNext;
+unlinked:
     delete pAttachment;
 }
 
@@ -350,7 +358,7 @@ Reference* Reference::GetLeveledBaseReference() {
 void Reference::DetachDynamicLightFromAffectedNodes() {
     Attachment* p = GetAttachment(ATTACHMENT_LIGHT);
     if (p) {
-        NiLight* pLight = ((LightAttachmentData*)p->m_pData)->m_pLight;
+        NiLight* pLight = ((LightAttachmentData*)p->m_pData)->m_spLight;
         if (pLight) DetachAffectedNodes(pLight);
     }
 }
@@ -385,9 +393,6 @@ AnimationStateAttachment::AnimationStateAttachment(AnimationData* pData) {
     }
 }
 
-// NOT MATCHING YET (0x004e4f50): inlines RemoveAttachment; the original keeps
-// the list head in eax from the search to the unlink, ours reloads it. Tried
-// GetAttachment, open search loops and calling UnlinkAttachment directly.
 void Reference::RemoveAnimationStateAttachment() {
     Attachment* p = GetAttachment(ATTACHMENT_ANIMATION_STATE);
     if (p) RemoveAttachment(p);
@@ -397,6 +402,48 @@ AnimationStateAttachment* Reference::AddAnimationStateAttachment() {
     AnimationStateAttachment* p = new AnimationStateAttachment;
     AppendAttachment((Attachment*)p);
     return p;
+}
+
+// The animation data an animation attachment holds.
+static inline AnimationData* GetAnimationData(Attachment* pAnimation) { return (AnimationData*)pAnimation->m_pData; }
+
+// NOT MATCHING YET (0x004e4da0): only the inlined IsActiveInline differs. The
+// original keeps the active flag in cl and tests it again after the disabled
+// check; VC6 here jumps straight to the return and spills the flag (the
+// early-return "is active" spill family). The inlining already matches: the
+// first lookup is a direct GetAttachment, and the four GetAnimationData sites
+// leave the second lookup's GetAttachment a call. Tried: a bool local, one
+// combined condition, nested ifs with a goto.
+void Reference::UpdateAnimationStateAttachment() {
+    Attachment* pAnimation = GetAttachment(ATTACHMENT_ANIMATION);
+    if (!pAnimation) return;
+    switch (m_pBaseObject->m_kObjectType.Get()) {
+    case 0x41455243:   // CREA
+    case 0x5F43504E:   // NPC_
+        {
+            Attachment* pActorData = GetAttachment(ATTACHMENT_ACTOR_DATA);
+            if (!pActorData || !pActorData->m_pData) return;
+        }
+        if (!GetAttachedMobileObject()->GetFlagBit28()) {
+            if (!((MobileActor*)GetAttachedMobileObject())->IsActiveInline()) return;
+            // The original tests only the low byte of the result.
+            if (!(unsigned char)((MobileActor*)GetAttachedMobileObject())->IsAttackingOrCasting()) return;
+        }
+        break;
+    case 0x49544341:   // ACTI
+        break;
+    default:
+        return;
+    }
+    if ((unsigned char)GetAnimationData(pAnimation)->m_acCurrentAnimGroup[0] > 0) {
+        AnimationStateAttachment* p = GetAttachedAnimationStateAttachment();
+        if (p) {
+            p->m_cAnimGroup = GetAnimationData(pAnimation)->m_acCurrentAnimGroup[0];
+            p->m_fTiming = GetLowerBodyTiming(GetAnimationData(pAnimation));
+        } else {
+            AppendAttachment((Attachment*)new AnimationStateAttachment((AnimationData*)pAnimation->m_pData));
+        }
+    }
 }
 
 Attachment* Reference::SetAttachedBodyPartManager(BodyPartManager* pManager) {
@@ -441,18 +488,18 @@ void Reference::ClearAttachedItemData() {
 }
 
 // Exterior cells are 8192 units square.
-// NOT MATCHING YET (0x004e7d70): the original loads x then y onto the FPU stack
-// before fetching the data handler. Tried: a marker local and inline helpers
-// taking floats, float references or the point.
 bool ResolveTravelDestination(TravelDestination* pDestination) {
     if (pDestination && pDestination->m_pMarker) {
         if (pDestination->m_pcCellName) {
-            pDestination->m_pCell = g_pDataHandler->m_pNonDynamicData->GetCellByName(pDestination->m_pcCellName);
+            NonDynamicData* pData = g_pDataHandler->m_pNonDynamicData;
+            pDestination->m_pCell = pData->GetCellByName(pDestination->m_pcCellName);
             free(pDestination->m_pcCellName);
             pDestination->m_pcCellName = 0;
         } else {
-            pDestination->m_pCell = g_pDataHandler->m_pNonDynamicData->GetCellByGrid(
-                (int)pDestination->m_pMarker->m_kPosition.x >> 13, (int)pDestination->m_pMarker->m_kPosition.y >> 13);
+            float fX = pDestination->m_pMarker->m_kPosition.x;
+            float fY = pDestination->m_pMarker->m_kPosition.y;
+            NonDynamicData* pData = g_pDataHandler->m_pNonDynamicData;
+            pDestination->m_pCell = pData->GetCellByGrid((int)fX >> 13, (int)fY >> 13);
         }
         if (pDestination->m_pCell) {
             pDestination->m_pCell->InsertReference(pDestination->m_pMarker);
@@ -526,12 +573,46 @@ void Reference::DeleteAttachedTravelDestination() {
         if (pDestination->m_pCell) pDestination->m_pCell->m_kPersistentRefs.Remove(pDestination->m_pMarker);
         if (((TravelDestination*)p->m_pData)->m_pcCellName) free(((TravelDestination*)p->m_pData)->m_pcCellName);
         delete ((TravelDestination*)p->m_pData)->m_pMarker;
-        Attachment* pAttachment = GetAttachment(ATTACHMENT_TRAVEL_DESTINATION);
-        if (pAttachment) {
-            delete (TravelDestination*)pAttachment->m_pData;
-            RemoveAttachment(pAttachment);
-        }
+        RemoveTravelDestinationAttachment();
     }
+}
+
+// The door marker record, looked up on first use.
+static inline Static* GetDoorMarker() {
+    if (!g_pDoorMarker) g_pDoorMarker = (Static*)g_pDataHandler->m_pNonDynamicData->ResolveObject("DoorMarker");
+    return g_pDoorMarker;
+}
+
+inline Attachment* Reference::SetAttachedTravelDestination(TravelDestination* pDestination) {
+    Attachment* p = GetAttachment(ATTACHMENT_TRAVEL_DESTINATION);
+    if (p) {
+        delete (TravelDestination*)p->m_pData;
+        p->m_pData = pDestination;
+        return p;
+    }
+    p = new TravelDestinationAttachment(pDestination);
+    AppendAttachment(p);
+    return p;
+}
+
+TravelDestination* Reference::SetTravelDestination(const NiPoint3& kPosition, const NiPoint3& kOrientation) {
+    Attachment* p = SetAttachedTravelDestination(new TravelDestination);
+    memset(p->m_pData, 0, sizeof(TravelDestination));
+    Static* pDoorMarker = GetDoorMarker();
+    if (pDoorMarker) {
+        ((TravelDestination*)p->m_pData)->m_pCell = 0;
+        char* pcBuffer = g_kThreadSafeStringBuffer.Get();
+        sprintf(pcBuffer, "%s for %s", "DoorMarker", GetBaseObject()->GetObjectID());
+        g_pcAnimGroupListName = pcBuffer;
+        ((TravelDestination*)p->m_pData)->m_pMarker = new Reference;
+        ReferencePlacement* pPlacement = ((TravelDestination*)p->m_pData)->m_pMarker->GetPlacement();
+        pPlacement->m_kPosition = kPosition;
+        pPlacement->m_kOrientation = kOrientation;
+        pPlacement->m_pBaseObject = pDoorMarker;
+        sprintf(pcBuffer, "DoorMarker for %s", GetBaseObject()->GetObjectID());
+        ((TravelDestination*)p->m_pData)->m_pMarker->SetID(pcBuffer);
+    }
+    return (TravelDestination*)p->m_pData;
 }
 
 ItemData* CreateItemData(BaseObject* pObject) {
@@ -587,6 +668,295 @@ void Reference::RemoveBodyPartManagerAttachment() {
         delete (BodyPartManager*)p->m_pData;
         RemoveAttachment(p);
     }
+}
+
+inline void Reference::RemoveNewOrientationAttachment() {
+    Attachment* p = GetAttachment(ATTACHMENT_NEW_ORIENTATION);
+    if (p) {
+        RemoveAttachment(p);
+    }
+}
+
+inline void Reference::RemoveActorDataAttachment() {
+    Attachment* p = GetAttachment(ATTACHMENT_ACTOR_DATA);
+    if (p) {
+        MobileObject* pMobile = (MobileObject*)p->m_pData;
+        if (pMobile) delete pMobile;
+        RemoveAttachment(p);
+    }
+}
+
+inline void Reference::RemoveActionAttachment() {
+    Attachment* p = GetAttachment(ATTACHMENT_ACTION);
+    if (p) {
+        RemoveAttachment(p);
+    }
+}
+
+inline void Reference::RemoveType7Attachment() {
+    Attachment* p = GetAttachment(ATTACHMENT_TYPE_7);
+    if (p) {
+        RemoveAttachment(p);
+    }
+}
+
+inline void Reference::RemoveVariablesAttachment() {
+    Attachment* p = GetAttachment(ATTACHMENT_VARIABLES);
+    if (p) {
+        ItemData* pItemData = (ItemData*)p->m_pData;
+        if (pItemData) delete pItemData;
+        RemoveAttachment(p);
+    }
+}
+
+inline void Reference::RemoveLeveledBaseAttachment() {
+    Attachment* p = GetAttachment(ATTACHMENT_LEVELED_BASE);
+    if (p) {
+        if (p->m_pData) {
+            if (m_pBaseObject->m_kObjectType.Get() == 0x4356454C /* LEVC */) ((Reference*)p->m_pData)->SetLeveledBaseReference(0, true);
+            else ((Reference*)p->m_pData)->SetLeveledBaseReference(0, false);
+        }
+        RemoveAttachment(p);
+    }
+}
+
+inline void Reference::RemoveLockAttachment() {
+    Attachment* p = GetAttachment(ATTACHMENT_LOCK);
+    if (p) {
+        delete (LockData*)p->m_pData;
+        RemoveAttachment(p);
+    }
+}
+
+inline void Reference::RemoveLightAttachment() {
+    Attachment* p = GetAttachment(ATTACHMENT_LIGHT);
+    if (p) {
+        if (((LightAttachmentData*)p->m_pData)->m_spLight) {
+            DetachAffectedNodes(((LightAttachmentData*)p->m_pData)->m_spLight);
+            ((LightAttachmentData*)p->m_pData)->m_spLight = 0;
+        }
+        DeleteDynamicLightAttachment();
+    }
+}
+
+
+// The getters matter: with 14 inline sites, the mobile lookup's own
+// GetAttachment call gets too small a share and stays a call, as in the
+// original.
+void Reference::UpdateEquippedModel() {
+    MobileActor* pMobile = (MobileActor*)GetAttachedMobileObject();
+    Attachment* pBodyParts = GetAttachment(ATTACHMENT_BODY_PART_MANAGER);
+    if (!pMobile) return;
+    PhysicalObject* pBase = GetBaseObject();
+    if (pMobile == g_pWorldController->GetMobilePlayer()) pBase = ((MobileNPC*)g_pWorldController->GetMobilePlayer())->m_pNPCInstance;
+    switch (m_pBaseObject->m_kObjectType.Get()) {
+    case 0x41455243:   // CREA
+        if (pMobile->m_pReadiedShield) {
+            ((CreatureInstance*)pBase)->FUN_0049eb30(this);
+        } else if (pMobile->m_pTorchSlot) {
+            ((CreatureInstance*)pBase)->FUN_0049ec70(this);
+            if (pMobile->GetReference()->GetAttachedLightData()) {
+                pMobile->GetReference()->GetAttachedAnimationData()->UpdateTextKeys(0);
+                g_pDataHandler->SetDynamicLightingForReference(pMobile->GetReference());
+            }
+        }
+        break;
+    case 0x5F43504E:   // NPC_
+        if (pMobile->m_cActorType == 2 && this == pMobile->GetReference()) ((MobilePlayer*)pMobile)->m_pFirstPersonReference->UpdateEquippedModel();
+        if (pBodyParts) {
+            EquipmentStack* pShield = pMobile->m_pReadiedShield;
+            if (pShield) {
+                ((BodyPartManager*)pBodyParts->m_pData)->FUN_00473650(pShield->m_pObject, ((Armor*)pShield->m_pObject)->GetPartBodyPart(pBase->IsFemale(), 0));
+            } else if (pMobile->m_pTorchSlot) {
+                ((BodyPartManager*)pBodyParts->m_pData)->FUN_00473970(pMobile->m_pTorchSlot->m_pObject);
+                if (pMobile->GetReference()->GetAttachedLightData()) {
+                    pMobile->GetReference()->GetAttachedAnimationData()->UpdateTextKeys(0);
+                    g_pDataHandler->SetDynamicLightingForReference(pMobile->GetReference());
+                }
+            }
+        }
+        break;
+    }
+    pMobile->ResolveArrowBone();
+}
+
+// Stops the sound a carried light plays on pReference.
+static inline void StopLightSound(EquipmentStack* pLight, Reference* pReference) {
+    g_pDataHandler->RemoveSound(pLight->m_pObject->GetSound(), pReference);
+}
+
+void Reference::UpdateShield() {
+    MobileActor* pMobile = (MobileActor*)GetAttachedMobileObject();
+    if (pMobile) {
+        EquipmentStack* pTorch = pMobile->m_pTorchSlot;
+        if (pTorch) {
+            pMobile->m_uiActorFlags &= ~0x80000;
+            if (pMobile == g_pWorldController->GetMobilePlayer()) {
+                StopLightSound(pTorch, g_pWorldController->GetMobilePlayer()->m_pReference);
+                StopLightSound(pTorch, g_pWorldController->GetMobilePlayer()->m_pFirstPersonReference);
+            } else {
+                StopLightSound(pTorch, pMobile->m_pReference);
+            }
+        }
+        pMobile->m_pReadiedShield = 0;
+        pMobile->SetTorchSlot(0);
+    }
+    switch (m_pBaseObject->m_kObjectType.Get()) {
+    case 0x41455243:   // CREA
+        if (!((Actor*)m_pBaseObject)->GetCloneShared()) {
+            ((CreatureInstance*)m_pBaseObject)->DetachEffectNode(this);
+            ((CreatureInstance*)m_pBaseObject)->FUN_0049eed0(this);
+        }
+        break;
+    case 0x5F43504E: { // NPC_
+        Attachment* p = GetAttachment(ATTACHMENT_BODY_PART_MANAGER);
+        if (p) ((BodyPartManager*)p->m_pData)->RemoveActiveBodyPart(2, 10, true, 0);
+        if (pMobile && pMobile->m_cActorType == 2 && this == pMobile->m_pReference) ((MobilePlayer*)pMobile)->m_pFirstPersonReference->UpdateShield();
+        break;
+    }
+    }
+    RemoveLightAttachment();
+}
+
+void Reference::RemoveAllAttachments() {
+    RemoveNewOrientationAttachment();
+    RemoveActorDataAttachment();
+    RemoveActionAttachment();
+    RemoveType7Attachment();
+    RemoveVariablesAttachment();
+    RemoveLeveledBaseAttachment();
+    RemoveLockAttachment();
+    RemoveLightAttachment();
+    DeleteAttachedTravelDestination();
+    RemoveAnimationDataAttachment();
+    RemoveAnimationStateAttachment();
+    RemoveBodyPartManagerAttachment();
+}
+
+void Reference::FUN_004e9080(bool bUpdateOffhand) {
+    MobileActor* pMobile = (MobileActor*)GetAttachedMobileObject();
+    if (!pMobile) return;
+    switch (m_pBaseObject->m_kObjectType.Get()) {
+    case 0x41455243:   // CREA
+        if (!((Actor*)m_pBaseObject)->GetCloneShared()) ((CreatureInstance*)m_pBaseObject)->DetachSoundNode(this);
+        break;
+    case 0x5F43504E: { // NPC_
+        Attachment* p = GetAttachment(ATTACHMENT_BODY_PART_MANAGER);
+        if (p) ((BodyPartManager*)p->m_pData)->RemoveThrownWeapon();
+        if (pMobile->m_cActorType == 2 && this == pMobile->m_pReference) ((MobilePlayer*)pMobile)->m_pFirstPersonReference->FUN_004e9080(true);
+        break;
+    }
+    default:
+        return;
+    }
+    pMobile->SetArrowBone(0);
+    if (g_pDataHandler && !g_pDataHandler->m_pNonDynamicData->m_bUnknownB379 && bUpdateOffhand && !GetDeleted()) pMobile->UpdateOffhand();
+}
+
+// Sets a creature's ranged-weapon node from the animation timing (working name).
+void FUN_004735c0(NiRefObject* pNode, float fTiming);   // 0x004735c0
+
+void Reference::FUN_004e8f50() {
+    MobileActor* pMobile = (MobileActor*)GetAttachedMobileObject();
+    Attachment* pBodyParts = GetAttachment(ATTACHMENT_BODY_PART_MANAGER);
+    if (!pMobile) return;
+    switch (m_pBaseObject->m_kObjectType.Get()) {
+    case 0x41455243:   // CREA
+        ((CreatureInstance*)m_pBaseObject)->FUN_0049ea60(this);
+        if (pMobile->m_pReadiedWeapon && pMobile->m_pReadiedWeapon->m_pObject) {
+            int iType = ((Weapon*)pMobile->m_pReadiedWeapon->m_pObject)->m_cWeaponType;
+            Attachment* pAnimation = GetAttachment(ATTACHMENT_ANIMATION);
+            if (pAnimation && g_aiWeaponTypeSkills[iType] == 23) {   // Marksman
+                float fTiming = ((AnimationData*)pAnimation->m_pData)->FUN_00470a70(g_aucWeaponTypeAnimationGroups[iType], 0);
+                FUN_004735c0(((CreatureInstance*)m_pBaseObject)->m_sp74, fTiming);
+            }
+        }
+        break;
+    case 0x5F43504E:   // NPC_
+        if (pMobile->m_cActorType == 2 && this == pMobile->m_pReference) ((MobilePlayer*)pMobile)->m_pFirstPersonReference->FUN_004e8f50();
+        if (pBodyParts && pMobile->m_pReadiedWeapon && pMobile->GetFlagWeaponDrawn()) ((BodyPartManager*)pBodyParts->m_pData)->FUN_00473170(pMobile->m_pReadiedWeapon->m_pObject);
+        break;
+    }
+    pMobile->ResolveArrowBone();
+    pMobile->UpdateOffhand();
+}
+
+// NOT MATCHING YET (0x004e8450): one x87 store is scheduled differently. The
+// original stores entry [1][1] (fstp) before pushing iFemale for GetHeight;
+// VC6 here pushes first. The height local already puts the [2][2] store after
+// the operator* pushes, as in the original. Tried: both chain orders, a weight
+// local (chained and separate), [1][1] copied from [0][0], both values in
+// locals (spills), and a second IsFemale call. GetAdjustedRotation has the
+// same pattern.
+NiMatrix3 Reference::GetRotationMatrix(bool bReverse) {
+    NiMatrix3 kResult(g_kIdentityMatrix);
+    NiMatrix3 kRotation;
+    NiPoint3* pPosition = GetPositionFromAttachment();
+    if (pPosition && m_pBaseObject->m_kObjectType.Get() != 0x5F43504E /* NPC_ */
+        && m_pBaseObject->m_kObjectType.Get() != 0x41455243 /* CREA */) {
+        // The attachment's orientation follows its position.
+        kRotation.MakeXRotation(pPosition[1].x);
+        if (bReverse) kResult = kRotation * kResult;
+        else kResult = kResult * kRotation;
+        kRotation.MakeYRotation(pPosition[1].y);
+        if (bReverse) kResult = kRotation * kResult;
+        else kResult = kResult * kRotation;
+        kRotation.MakeZRotation(pPosition[1].z);
+        if (bReverse) kResult = kRotation * kResult;
+        else kResult = kResult * kRotation;
+    } else {
+        kRotation.MakeXRotation(m_kOrientation.x);
+        kResult = kResult * kRotation;
+        kRotation.MakeYRotation(m_kOrientation.y);
+        kResult = kResult * kRotation;
+        kRotation.MakeZRotation(m_kOrientation.z);
+        kResult = kResult * kRotation;
+    }
+    if (m_pBaseObject->m_kObjectType.Get() == 0x5F43504E /* NPC_ */
+        && (!g_pWorldController->GetMobilePlayer() || this != g_pWorldController->GetMobilePlayer()->m_pFirstPersonReference)) {
+        NiMatrix3 kScale(g_kDefaultOrientation);
+        Race* pRace = m_pBaseObject->GetRace();
+        int iFemale = m_pBaseObject->IsFemale();
+        kScale.m_pEntry[1][1] = kScale.m_pEntry[0][0] = pRace->GetWeightScale(iFemale);
+        float fHeight = pRace->GetHeight(iFemale);
+        kScale.m_pEntry[2][2] = fHeight;
+        kResult = kResult * kScale;
+    }
+    return kResult;
+}
+
+// NOT MATCHING YET (0x004e86b0): same instructions, but the original keeps this
+// in esi (reused for iFemale) and the race in edi; ours swaps the two, and the
+// height's fstp lands before the first argument push. Tried: ternaries on
+// bInverse, float locals, the locals declared first (either order), a nested
+// if with an early return, GetBaseObject(), and a base-object local (right
+// registers, but it caches the base pointer the original reloads).
+NiMatrix3 Reference::GetAdjustedRotation(const NiMatrix3& kRotation, bool bInverse) {
+    NiMatrix3 kResult(kRotation);
+    if (m_pBaseObject->m_kObjectType.Get() == 0x5F43504E /* NPC_ */
+        && (!g_pWorldController->GetMobilePlayer() || this != g_pWorldController->GetMobilePlayer()->m_pFirstPersonReference)) {
+        NiMatrix3 kScale(g_kDefaultOrientation);
+        Race* pRace = m_pBaseObject->GetRace();
+        int iFemale = m_pBaseObject->IsFemale();
+        float fHeight;
+        if (bInverse) {
+            kScale.m_pEntry[1][1] = kScale.m_pEntry[0][0] = 1.0f / pRace->GetWeightScale(iFemale);
+            fHeight = 1.0f / pRace->GetHeight(iFemale);
+        } else {
+            kScale.m_pEntry[1][1] = kScale.m_pEntry[0][0] = pRace->GetWeightScale(iFemale);
+            fHeight = pRace->GetHeight(iFemale);
+        }
+        kScale.m_pEntry[2][2] = fHeight;
+        kResult = kResult * kScale;
+    }
+    return kResult;
+}
+
+void Reference::ReleaseClone(int iUnused) {
+    FUN_004e9080(true);
+    UpdateShield();
+    RemoveBodyPartManagerAttachment();
+    Object::ReleaseClone(iUnused);
 }
 
 void Reference::RemoveTravelDestinationAttachment() {
