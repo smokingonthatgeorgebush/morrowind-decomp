@@ -203,7 +203,9 @@ public:
     virtual bool CanFly();                                               // 0x170: working name
     virtual bool IsOrganic();                                            // 0x174 (MWSE isOrganic)
     virtual void* GetAIPackageConfig();                                  // 0x178: working name
-    virtual void VirtualSlot17C(int iUnknown, Reference* pReference);
+    // MWSE setAIPackage. The config pointer is passed as an int: with a pointer
+    // parameter Script::executeScriptOpCode no longer matches.
+    virtual void SetAIPackage(int iConfig, Reference* pReference);   // 0x17C
     // Working name.
     void EquipItem(BaseObject* pObject, ItemData* pItemData, EquipmentStack** ppStack, MobileActor* pMobile);   // 0x004958b0
     // Without a mobile the stacks are simply dropped.

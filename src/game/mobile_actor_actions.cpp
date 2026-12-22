@@ -25,8 +25,8 @@ EquipmentStack* MobileActor::AddAndEquipItem(BaseObject* pObject, ItemData* pIte
     return pStack;
 }
 
-void MobileActor::FUN_0052d360(int iUnknown) {
+void MobileActor::SetAIPackage(AIPackageConfig* pConfig) {
     if (!m_pReference) return;
     Actor* pActor = (Actor*)m_pReference->m_pBaseObject;
-    if (pActor && pActor->IsActorInstance()) pActor->VirtualSlot17C(iUnknown, m_pReference);
+    if (pActor && pActor->IsActorInstance()) pActor->SetAIPackage((int)pConfig, m_pReference);
 }

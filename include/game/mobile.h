@@ -13,6 +13,7 @@
 
 class AnimationData;
 class Reference;
+struct AIPackageConfig;
 class Dialogue;
 class TES3File;
 class NiNode;
@@ -574,7 +575,8 @@ public:
     void SaveStateToCast(int iUnused);                         // 0x0052f930
     void ResumeAfterCast(int iType);                           // 0x00530390
     void PlayVoiceover(int iVoiceover);                        // 0x00528f80
-    void FUN_0052d360(int iUnknown);                           // ApplyHealthDamage calls it with 0 on death
+    // Hands the AI package to the actor (the callers pass 0 to clear it).
+    void SetAIPackage(AIPackageConfig* pConfig);               // 0x0052d360
     // Takes the damage (scaled by the difficulty for the player and for the
     // player's attacks), plays the hit or drowning sound and handles death.
     // True when this kills the actor.

@@ -1208,7 +1208,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             pMobile->Simulate();
             pMobile->m_kActionData.SetAnimStateAttack(0x12);
             pMobile->GetHealthStatistic()->SetCurrentCapped(0.0f, true);
-            pMobile->FUN_0052d360(0);
+            pMobile->SetAIPackage(0);
             if (pMobile->IsActive()) pMobile->PlayVoiceover(4);
         }
         if (pMobile == (MobileActor*)g_pWorldController->GetMobilePlayer()) {
@@ -1315,7 +1315,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             pAction->SetAnimStateAttack(0x12);
             pAction->SetAIBehaviorState(0x0F);
             pMobile->GetHealthStatistic()->SetCurrentCapped(0.0f, true);
-            pMobile->FUN_0052d360(0);
+            pMobile->SetAIPackage(0);
             if (pMobile->IsActive()) pMobile->PlayVoiceover(4);
         }
         if (pMobile == (MobileActor*)g_pWorldController->GetMobilePlayer()) {
@@ -1355,7 +1355,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             pAction->SetAnimStateAttack(0x12);
             pAction->SetAIBehaviorState(0x0F);
             pMobile->GetHealthStatistic()->SetCurrentCapped(0.0f, true);
-            pMobile->FUN_0052d360(0);
+            pMobile->SetAIPackage(0);
             if (pMobile->IsActive()) pMobile->PlayVoiceover(4);
         }
         if (pMobile == (MobileActor*)g_pWorldController->GetMobilePlayer()) {
@@ -2204,7 +2204,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         Actor* pActor = (Actor*)DAT_007cebec->GetPlacement()->m_pBaseObject;
         int iType = pActor->m_kObjectType.Get();
         if (iType != 0x41455243 /* CREA */ && iType != 0x5F43504E /* NPC_ */) break;
-        pActor->VirtualSlot17C((int)pConfig, DAT_007cebec);   // slot 0x17C: sets the AI package
+        pActor->SetAIPackage((int)pConfig, DAT_007cebec);
         break;
     }
     case 0x10F4: {   // 0x0050a3d8
@@ -2230,7 +2230,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         Actor* pActor = (Actor*)DAT_007cebec->GetPlacement()->m_pBaseObject;
         int iType = pActor->m_kObjectType.Get();
         if (iType != 0x41455243 /* CREA */ && iType != 0x5F43504E /* NPC_ */) break;
-        pActor->VirtualSlot17C((int)pConfig, DAT_007cebec);
+        pActor->SetAIPackage((int)pConfig, DAT_007cebec);
         break;
     }
     case 0x10F5: {   // 0x0050a4fc
@@ -2257,7 +2257,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         Actor* pActor = (Actor*)DAT_007cebec->GetPlacement()->m_pBaseObject;
         int iType = pActor->m_kObjectType.Get();
         if (iType != 0x41455243 /* CREA */ && iType != 0x5F43504E /* NPC_ */) break;
-        pActor->VirtualSlot17C((int)pConfig, DAT_007cebec);
+        pActor->SetAIPackage((int)pConfig, DAT_007cebec);
         break;
     }
     case 0x10F6: {   // 0x0050a62b
@@ -2283,7 +2283,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         Actor* pActor = (Actor*)DAT_007cebec->GetPlacement()->m_pBaseObject;
         int iType = pActor->m_kObjectType.Get();
         if (iType != 0x41455243 /* CREA */ && iType != 0x5F43504E /* NPC_ */) break;
-        pActor->VirtualSlot17C((int)pConfig, DAT_007cebec);
+        pActor->SetAIPackage((int)pConfig, DAT_007cebec);
         if (pMobile && pMobile->GetAnimationController()) pMobile->GetAnimationController()->StopTurning();
         break;
     }
@@ -2311,7 +2311,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         Actor* pActor = (Actor*)DAT_007cebec->GetPlacement()->m_pBaseObject;
         int iType = pActor->m_kObjectType.Get();
         if (iType != 0x41455243 /* CREA */ && iType != 0x5F43504E /* NPC_ */) break;
-        pActor->VirtualSlot17C((int)pConfig, DAT_007cebec);
+        pActor->SetAIPackage((int)pConfig, DAT_007cebec);
         if (pMobile && pMobile->GetAnimationController()) pMobile->GetAnimationController()->StopTurning();
         break;
     }
@@ -2324,7 +2324,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         Actor* pActor = (Actor*)DAT_007cebec->GetPlacement()->m_pBaseObject;
         int iType = pActor->m_kObjectType.Get();
         if (iType != 0x41455243 /* CREA */ && iType != 0x5F43504E /* NPC_ */) break;
-        pActor->VirtualSlot17C((int)pConfig, DAT_007cebec);
+        pActor->SetAIPackage((int)pConfig, DAT_007cebec);
         break;
     }
     case 0x10F9: {   // 0x0050a93d
@@ -2342,7 +2342,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         Actor* pActor = (Actor*)DAT_007cebec->GetPlacement()->m_pBaseObject;
         int iType = pActor->m_kObjectType.Get();
         if (iType != 0x41455243 /* CREA */ && iType != 0x5F43504E /* NPC_ */) break;
-        pActor->VirtualSlot17C((int)pConfig, DAT_007cebec);
+        pActor->SetAIPackage((int)pConfig, DAT_007cebec);
         break;
     }
     case 0x10FA: {   // 0x0050a9f6
