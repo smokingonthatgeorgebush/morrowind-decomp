@@ -142,7 +142,7 @@ void MobileActor::UnreadyWeapon() {
         m_kActionData.m_pNockedProjectile = 0;
     }
     m_uiActorFlags &= ~MOBILE_FLAG_WEAPON_DRAWN;
-    if (m_pReference && !g_pDataHandler->m_pNonDynamicData->m_bIsSavingOrLoading) m_pReference->FUN_004e9080(1);
+    if (m_pReference && !g_pDataHandler->m_pNonDynamicData->m_bIsSavingOrLoading) m_pReference->FUN_004e9080(true);
 }
 
 float MobileActor::GetFacingOffsetByDegrees(float fValue) {

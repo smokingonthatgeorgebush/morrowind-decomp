@@ -97,7 +97,7 @@ public:
     virtual void SetAutoCalc(bool bAutoCalc);              // 0xEC
     virtual void VirtualSlotF0();
     virtual NiNode* CloneNewSceneNode();                   // 0xF4
-    virtual void ReleaseClone();                           // 0xF8
+    virtual void ReleaseClone(int iUnused);                // 0xF8: 0x004f1120 (the argument is passed on, never read)
     virtual void SetModelPath(const char* pcPath);         // 0xFC
     virtual void VirtualSlot100();
     virtual void VirtualSlot104();

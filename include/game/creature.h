@@ -71,6 +71,14 @@ public:
     virtual NiNode* CloneNewModelWithBodyParts(Reference* pReference);   // 0x13C (override): 0x0049f070
     virtual void ReevaluateEquipment();                                  // 0x110 (override): 0x0049ef60
     void SetAIData(void* pData, Reference* pReference);                  // 0x0049f090: working name
+    // Working name (matched as ActorEffects::DetachSoundNode in scene_attachments.cpp).
+    void DetachSoundNode(Reference* pReference);                         // 0x0049edd0
+    void FUN_0049ea60(Reference* pReference);                            // 0x0049ea60
+    // Working name (matched as ActorEffects::DetachEffectNode in scene_attachments.cpp).
+    void DetachEffectNode(Reference* pReference);                        // 0x0049ee50
+    void FUN_0049eed0(Reference* pReference);                            // 0x0049eed0: releases the node at +0x84
+    void FUN_0049eb30(Reference* pReference);                            // 0x0049eb30: shows the readied shield
+    void FUN_0049ec70(Reference* pReference);                            // 0x0049ec70: shows the carried light
     virtual void ResolveInternalIDs(NonDynamicData* pData);              // 0xE0 (override): 0x0049e9c0
 
     Creature* m_pCreature;             // +0x6C: the base record

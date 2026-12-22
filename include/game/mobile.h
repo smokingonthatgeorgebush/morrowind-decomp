@@ -148,6 +148,7 @@ public:
     void SetFlagAttacked(bool bSet);                           // 0x0050f670: MOBILE_FLAG_ATTACKED
     bool GetFlagAttacked() { return (m_uiActorFlags >> 17) & 1; }   // 0x0050f660 out of line
     void SetFlagBit28(bool bSet);                              // 0x0050f840: flag 0x10000000
+    bool GetFlagBit28() { return (m_uiActorFlags >> 28) & 1; }
     bool GetFlagBit4() { return (m_uiActorFlags >> 4) & 1; }
     bool GetFlagBit6() { return (m_uiActorFlags >> 6) & 1; }
     bool GetFlagUnderwater() { return (m_uiActorFlags >> 11) & 1; }
@@ -512,7 +513,7 @@ public:
     virtual void OnReleaseProjectile();                        // 0xF4
     virtual void OnNewProjectile();                            // 0xF8
     virtual void ResolveArrowBone();                           // 0xFC
-    virtual void SetArrowBone();                               // 0x100
+    virtual void SetArrowBone(int iUnknown);                   // 0x100
     virtual bool DropObjectRayTests();                         // 0x104
 
     bool IsActive();                                           // 0x0050f5f0

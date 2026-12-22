@@ -145,6 +145,21 @@ named temporary +5. Log the total with a patched copy of C2.DLL rather than
 estimating it. Sites after the cut add nothing. VC6 never inlines a
 constructor that builds a by-value argument.
 
+A nested callee gets a share, not the whole budget: when an inline site at
+one level is accepted, each callee inside it may use
+`(remaining budget - its own size) / sites left at that level`, where the
+sites left include the current one and every later inline call in the
+function, however small. A site over 40 that is bigger than its share
+becomes a call. So when the original *calls* `GetAttachment` (0x004e4bc0)
+inside the first `GetAttachedMobileObject()` but inlines it everywhere
+else, the function has more inline sites than your version. Small getters
+count as sites (`pMobile->GetReference()` instead of `pMobile->m_pReference`,
+`GetBaseObject()`), which is how `Reference::UpdateEquippedModel` reaches 14
+sites and refuses it. To inline one lookup but call the next, write the
+first as a direct `GetAttachment(...)` (judged against the full budget, not
+a share). Log the counts with the patched C2.DLL; the target count is
+usually exact to one site.
+
 ## Which variable is the base in `p[i]`
 
 When both the pointer and the index are register variables, VC6 makes the
@@ -269,6 +284,10 @@ passes `kParser.m_iError`. Faithful, not beautiful.
 
 * `xor eax,eax` followed by several `mov [reg+n],eax` is `memset`; separate
   `= 0` assignments store immediates and come out longer.
+  With many separate `= 0` stores VC6 may also keep 0 in a callee-saved
+  register for the whole function (`xor ebp,ebp`, `cmp reg,ebp` instead of
+  `test reg,reg`); `memset(p, 0, sizeof(*p))` avoids that
+  (`Reference::SetTravelDestination`).
 * Before writing out an attachment search with a type test, look for a matched
   accessor in the same file: it is often what got inlined.
 
@@ -772,6 +791,13 @@ decides the branch polarity; read the original's `je`/`jne` to pick.
 Split the chain into `Element* pIcon = pMenu->FindChild(idIcon);
 pIcon->SetFlag57F2(iFlag);` to get the original's order. The same applies to
 any `f(a)->g(b)` where the original reads `b` after the first call.
+
+The reverse happens with a virtual call in the first argument:
+`RemoveSound(pStack->m_pObject->GetSound(), GetMobilePlayer()->m_pReference)`
+loads `pStack->m_pObject` before calling `GetMobilePlayer`, where the
+original calls first. A static inline helper that takes the second value as
+a parameter (`StopLightSound(pStack, GetMobilePlayer()->m_pReference)`)
+evaluates the argument first and gives the original's order.
 
 ## A merged tail call
 

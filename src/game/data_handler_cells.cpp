@@ -61,10 +61,10 @@ void DataHandler::RemoveMobilesFromCell(Cell* pCell) {
 void DataHandler::SetDynamicLightingForReference(Reference* pReference) {
     if (!pReference->GetAttachedLightData()) return;
     pReference->DetachDynamicLightFromAffectedNodes();
-    if (pReference->GetAttachedLightData()->m_pLight) {
+    if (pReference->GetAttachedLightData()->m_spLight) {
         NiNode* pNode = pReference->m_spSceneNode;
-        float fRadius = GetLightRadius(pReference->GetAttachedLightData()->m_pLight);
-        NiLight* pLight = pReference->GetAttachedLightData()->m_pLight;
+        float fRadius = GetLightRadius(pReference->GetAttachedLightData()->m_spLight);
+        NiLight* pLight = pReference->GetAttachedLightData()->m_spLight;
         AttachLightToNodes(pLight, pNode, (int)fRadius, 1, 0, 0);
     }
     if (m_pCurrentInteriorCell) {
