@@ -82,7 +82,8 @@ bool UI_DialogueCloseClick() {   // 0x005bef00
 
 // NOT MATCHING YET (0x005bf6f0): 3 bytes, the reference is in ecx in the
 // original and edx here. Tried locals and member types for the target, a base
-// record local before the call and passing the member without a local.
+// record local before the call, passing the member without a local, and the
+// call wrapped in an inline helper taking the reference as an argument.
 bool __cdecl UI_DialogueShareClick(Element* pElement) {   // 0x005bf6f0
     Element* pTop = pElement->GetTopLevelParent();
     if (pTop->Get58(g_idMenuDialog_answer_block) && g_bUnknown7D3568) return true;

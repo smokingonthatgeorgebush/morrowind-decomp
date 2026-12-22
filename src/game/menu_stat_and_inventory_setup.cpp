@@ -59,7 +59,8 @@ Element* __cdecl WidgetScrollPane_GetContentPane(Element* pScrollPane);   // 0x0
 // NOT MATCHING YET (0x005f2f50): 560 bytes. The original computes each statistic
 // with "lea ecx" and loads the property id before storing the value; ours use
 // "mov ecx,eax; add" (566 bytes). Tried: float locals, a pointer local, inline
-// accessors and setter helpers.
+// accessors and setter helpers, inline helpers taking the statistic or the world
+// controller as an argument, and a float setter taking the value by argument.
 void UI_SetUpStatBars(Element* pMenu) {
     FUN_005f3180(pMenu);
     pMenu->SetProperty((Property)0xFFFF8047, (int)FUN_005f4830, 8);
