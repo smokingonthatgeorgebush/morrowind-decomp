@@ -31,4 +31,7 @@ public:
 };
 MW_ASSERT_SIZE(ContainerInstance, 0x70);
 
+// Points a reference at its base container again. Working name.
+void ResetReferenceToContainer(Actor* pContainer, Reference* pReference);   // 0x00495690
+
 #endif // GAME_CONTAINER_H

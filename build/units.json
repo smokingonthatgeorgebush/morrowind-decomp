@@ -116975,6 +116975,26 @@
         {
           "address": "0x004bafe0",
           "name": "?CountGameFiles@NonDynamicData@@QAEHH@Z"
+        },
+        {
+          "address": "0x004c3b00",
+          "name": "?RespawnContainers@NonDynamicData@@QAEXXZ"
+        },
+        {
+          "address": "0x004b8980",
+          "name": "?AddNewObject@NonDynamicData@@QAE_NPAVBaseObject@@@Z"
+        },
+        {
+          "address": "0x004c4050",
+          "name": "?IsCellNearStartingCell@NonDynamicData@@QAE_NPAVCell@@@Z"
+        },
+        {
+          "address": "0x004c1730",
+          "name": "?GetOrCreateExteriorCell@NonDynamicData@@QAEPAVCell@@VNiPoint3@@PA_N@Z"
+        },
+        {
+          "address": "0x004c18a0",
+          "name": "?ResolveRaceBodyParts@NonDynamicData@@QAEXXZ"
         }
       ]
     },
@@ -117873,6 +117893,10 @@
         {
           "address": "0x00485b00",
           "name": "?SetDynamicLightingForReference@DataHandler@@QAEXPAVReference@@@Z"
+        },
+        {
+          "address": "0x00484e50",
+          "name": "?AddMobilesToCell@DataHandler@@QAEXPAVCell@@@Z"
         }
       ]
     },
@@ -117939,6 +117963,22 @@
         {
           "address": "0x004902d0",
           "name": "?FindLandRenderData@DataHandler@@QAEPAXPAX@Z"
+        },
+        {
+          "address": "0x0048e410",
+          "name": "?GetLandHeightAtPosition@DataHandler@@QAE_NPBVNiPoint3@@PAM@Z"
+        },
+        {
+          "address": "0x0048e530",
+          "name": "?GetLandNormalAtPosition@DataHandler@@QAE_NPBVNiPoint3@@PAV2@@Z"
+        },
+        {
+          "address": "0x0048e660",
+          "name": "?GetLandShapeAtPosition@DataHandler@@QAEPAVNiTriShape@@PBVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x00488950",
+          "name": "?UpdateCollisionGroupsForActiveCells@DataHandler@@QAEX_N@Z"
         }
       ]
     },

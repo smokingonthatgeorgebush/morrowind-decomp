@@ -10,6 +10,7 @@
 #include <ni/NiRefObject.h>
 
 class Cell;
+class NiTriShape;
 class NonDynamicData;
 class Reference;
 class NiNode;
@@ -64,6 +65,12 @@ class Landscape : public BaseObject {
 public:
     Landscape();                                              // 0x004c9ff0
     void ShowBorders(unsigned char ucShow);        // 0x004ce0e0: working name; shows or hides the borders
+    // The land's height at a point of this cell; false outside it. Working name.
+    bool GetHeightAtPosition(const NiPoint3* pPoint, float* pfHeight);   // 0x004cd060
+    // The land's normal at a point of this cell. Working name.
+    bool GetNormalAtPosition(const NiPoint3* pPoint, NiPoint3* pNormal);   // 0x004ccc30
+    // The land mesh under a point of this cell. Working name.
+    NiTriShape* GetShapeAtPosition(const NiPoint3* pPoint);   // 0x004cd000
 
     char m_pad10[0x220];
     int m_iGridX;                      // +0x230
