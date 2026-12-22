@@ -174,7 +174,7 @@ bool MobileActor::ApplyHealthDamage(float fDamage, bool bIsPlayerAttack, bool bS
         if (m_pActorAnimationController) m_pActorAnimationController->OnActorDeath();
         m_kActionData.m_ucAnimStateAttack = 0x12;   // dying
         m_kHealth.SetCurrentCapped(0.0f, true);
-        FUN_0052d360(0);
+        SetAIPackage(0);
         PlayVoiceover(4);
         if (m_cActorType == 2) {
             RetireMagic();
