@@ -53,18 +53,11 @@
 #include <game/audio_controller.h>
 #include <game/actor_animation_controller.h>
 #include <game/magic_instance.h>
+#include <game/font.h>
 
 class Actor;
 class MobileObject;
 class ItemData;
-
-// The game's text font; working layout.
-class Font {
-public:
-    // Replaces %PCName-style macros in the text, writing the result to
-    // g_pcSubstitutedText.
-    void SubstituteTextMacros(Actor* pActor, char* pcText);   // 0x0040be50
-};
 
 // Each decoded operand's type ('s', 'l', 'f' for a local, 'S', 'L', 'F'
 // for a global) and its value: the local's index, or the GlobalVariable.
@@ -76,7 +69,6 @@ extern int g_aiScriptParamValues[10];        // 0x007ce9a4: working name
 extern const char* g_apcScriptMessageButtons[10];   // 0x007ce9f0: working name
 extern int DAT_007cebc8;                     // 0x007cebc8
 extern char DAT_007cebdc;                    // 0x007cebdc: running from the console
-extern char* g_pcSubstitutedText;            // 0x007c6568: working name
 extern WorldController* g_pWorldController;  // 0x007c67dc
 extern DataHandler* g_pDataHandler;          // 0x007c67e0
 // The first dword of DAT_007ce6f8 when the operand is an object: the
