@@ -22,6 +22,7 @@ public:
         if (iWeather >= 0 && iWeather < 10) m_iCurrentWeatherIndex = iWeather;
     }
     void RandomizeWeather();                   // 0x004812a0
+    void ChangeWeather(int iWeather);          // 0x004812f0 (MWSE changeWeather)
     Region();                                  // 0x00480c40
     virtual ~Region();                         // 0x00480d10
     virtual bool LoadObjectSpecific(TES3File* pFile);   // 0x04 (override): 0x00480fc0

@@ -7,6 +7,7 @@
 
 class Birthsign : public BaseObject {
 public:
+    IteratedList* GetSpellsList();             // 0x0050fcd0: &m_kSpells.m_kList
     Birthsign();                               // 0x004745c0
     virtual ~Birthsign();                      // 0x00474680
     virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x00474840

@@ -21,6 +21,7 @@ class AIPlanner;
 class Cell;
 class NiCollisionGroup;
 class Weapon;
+class Birthsign;
 class MobileActor;
 class MobileProjectile;
 class SpellList;
@@ -114,6 +115,8 @@ public:
     void GetCellCoordinates(int* piX, int* piY);               // 0x00561660: working name
     void SetImpulseVelocity(const NiPoint3& kVelocity);        // 0x0055e960: working name
     void SetInstantVelocity(const NiPoint3& kVelocity);        // 0x0055eba0
+    // Working name: the velocity Move and MoveWorld give an actor.
+    void SetVelocity(const NiPoint3* pVelocity);               // 0x0055ea90
     void EnterLeaveSimulationByDistance();                     // 0x0055ffc0
     NiPoint3* GetReferencePosition();                          // 0x0055fe60: folded getter
 
@@ -127,8 +130,24 @@ public:
     // infinite x.
     void SetFootPoint(const NiPoint3& kPoint);                 // 0x00561960
     IteratedList* GetItemStacks();                                 // 0x00521620
-    bool GetFlagWerewolf() { return (m_uiActorFlags >> 10) & 1; }
-    bool GetFlagInCombat() { return (m_uiActorFlags >> 16) & 1; }
+    bool GetFlagWerewolf() { return (m_uiActorFlags >> 10) & 1; }   // 0x0050f6a0 out of line
+    bool GetFlagInCombat() { return (m_uiActorFlags >> 16) & 1; }   // 0x0050f710 out of line
+    float GetHeight() { return m_fHeight; }                    // 0x0050f590 out of line
+    bool GetFlagBit21();                                       // 0x0050f6b0: actor flag 0x200000, no MWSE name
+    bool GetFlagSpellReadied() { return (m_uiActorFlags >> 14) & 1; }   // 0x0050f820 out of line
+    bool GetFlagWeaponDrawn() { return (m_uiActorFlags >> 13) & 1; }    // 0x0050f830 out of line
+    // Sets or clears actor flag 0x80000000 (no MWSE name); BecomeWerewolf clears it.
+    void SetFlagBit31(bool bSet);                              // 0x0050f880
+    // Movement bits, called: 9 running, 10 sneaking, 11 swimming, 12 jumping,
+    // 13 flying.
+    bool GetMovementRunning();                                 // 0x0050f5b0
+    bool GetMovementSneaking();                                // 0x0050f5a0
+    bool GetMovementJumping();                                 // 0x0050f5c0
+    bool GetMovementFlying();                                  // 0x0050f5d0
+    Reference* GetReference() { return m_pReference; }         // 0x00467350 out of line
+    void SetFlagAttacked(bool bSet);                           // 0x0050f670: MOBILE_FLAG_ATTACKED
+    bool GetFlagAttacked() { return (m_uiActorFlags >> 17) & 1; }   // 0x0050f660 out of line
+    void SetFlagBit28(bool bSet);                              // 0x0050f840: flag 0x10000000
     bool GetFlagBit4() { return (m_uiActorFlags >> 4) & 1; }
     bool GetFlagBit6() { return (m_uiActorFlags >> 6) & 1; }
     bool GetFlagUnderwater() { return (m_uiActorFlags >> 11) & 1; }
@@ -137,7 +156,7 @@ public:
     // A bit of m_usMovementFlags.
     bool GetMovementBit(int iBit) { return (m_usMovementFlags >> iBit) & 1; }
     bool GetPrevMovementBit(int iBit) { return (m_usPrevMovementFlags >> iBit) & 1; }
-    bool GetMovementSwimming() { return (m_usMovementFlags >> 11) & 1; }
+    bool GetMovementSwimming() { return (m_usMovementFlags >> 11) & 1; }   // 0x0050f5e0 out of line
     // MWSE IsCrittable (0x8000000).
     bool GetFlagCrittable() { return (m_uiActorFlags >> 27) & 1; }
     // Bit 25 (0x2000000) has no MWSE name; with no breath left it means the
@@ -236,9 +255,24 @@ NiPoint3 UnpackDirection(QuantizedDirection kPacked);   // 0x00532170
 extern short g_asZeroDirection[3];   // 0x007de70c: working name
 
 // What an actor is doing (MWSE ActionData), kept twice: now and before combat.
+class CrimeEvent;
+
+// A std::list<CrimeEvent> by layout; only the out-of-line members are declared.
+class CrimeEventList {
+public:
+    void push_back(const CrimeEvent& kCrime);   // 0x0050f4b0 (std::list<CrimeEvent>::push_back)
+
+    void* m_pAllocator;   // +0x00
+    void* m_pHead;        // +0x04
+    unsigned int m_uiSize;   // +0x08
+};
+
 struct ActionData {
     ActionData();                                          // 0x0052e7a0
     ActionData& operator=(const ActionData& kOther);   // 0x0052f690 (memberwise)
+    void SetAIBehaviorState(signed char cState) { m_cAIBehaviorState = cState; }   // 0x0050f640 out of line
+    void SetAnimStateAttack(unsigned char ucState);        // 0x0050f650
+    MobileActor* GetTarget() { return m_pTarget; }         // 0x0050f630 out of line
     short m_sFightAttrCombatChange;          // +0x00
     short m_sDispositionCombatChange;        // +0x02
     float m_fAttackSwing;                    // +0x04
@@ -323,8 +357,27 @@ struct ActiveMagicEffectNode {
     ActiveMagicEffectNode* m_pPrev;          // +0x04
     ActiveMagicEffect m_kData;               // +0x08
 };
+// Its iterator (std::list's). The out-of-line copies are noted.
+class ActiveMagicEffectIterator {
+public:
+    ActiveMagicEffectIterator() {}                                      // 0x0050f440 out of line
+    ActiveMagicEffectIterator(ActiveMagicEffectNode* pNode) : m_pNode(pNode) {}
+    bool operator!=(const ActiveMagicEffectIterator& kOther) const {   // 0x0050f490 out of line
+        return m_pNode != kOther.m_pNode;
+    }
+    ActiveMagicEffect& operator*() const { return m_pNode->m_kData; }  // 0x0050f450 out of line
+    ActiveMagicEffectIterator operator++(int) {                         // 0x0050f480 out of line
+        ActiveMagicEffectIterator kOld = *this;
+        m_pNode = m_pNode->m_pNext;
+        return kOld;
+    }
+
+    ActiveMagicEffectNode* m_pNode;          // +0x00
+};
 struct ActiveMagicEffectList {
     bool RemoveBySerial(unsigned int uiSerial, unsigned char ucEffectIndex);   // 0x0055c9d0
+    ActiveMagicEffectIterator begin() { return ActiveMagicEffectIterator(m_pHead->m_pNext); }   // 0x0058d240 out of line
+    ActiveMagicEffectIterator end() { return ActiveMagicEffectIterator(m_pHead); }               // 0x0050f430 out of line
 
     char m_cAllocator;                       // +0x00
     char m_pad01[3];
@@ -368,6 +421,7 @@ public:
     virtual void Save(TES3File* pFile);                        // 0x04 (override): 0x0051ffc0
     Actor* GetActorBase();                                     // 0x00521610: working name
     void Resurrect(bool bResetState);                          // 0x00529af0: working name
+    void StartDialogue();                                      // 0x00529260 (MWSE startDialogue)
     virtual bool OnObjectCollision(int iCollision, bool b);    // 0x84 (override): 0x005233b0
     virtual bool OnTerrainCollision(int iCollision);           // 0x88 (override): 0x00523310
     virtual void OnActorCollision(int iCollision);             // 0x80 (override): 0x005234a0
@@ -389,6 +443,17 @@ public:
     EquipmentStack* AddAndEquipItem(BaseObject* pObject, ItemData* pItemData, int iCount);   // 0x0052d070
     // Ends the fights among this actor's friends, and its target's.
     void StopAlliesFighting();                                 // 0x005564f0: working name
+    // Working placeholders: both walk the actor's target list (0x00521b50).
+    void FUN_00556e50(bool bUnknown);                          // 0x00556e50
+    // Statistic getters where the original calls them out of line.
+    Statistic* GetAttribute(int iAttribute);                   // 0x0050f720: &m_akAttributes[i]
+    int GetActorType();                                        // 0x0050f700: m_cActorType
+    Statistic* GetHealthStatistic();                           // 0x0050f740: &m_kHealth
+    Statistic* GetMagickaStatistic();                          // 0x0050f750: &m_kMagicka
+    Statistic* GetFatigueStatistic();                          // 0x0050f760: &m_kFatigue
+    int GetEffectAttribute(int iEffect);                       // 0x0050f7b0: m_aiEffectAttributes[i]
+    void SetEffectAttribute(int iEffect, int iValue);          // 0x0050f7c0
+    int FUN_00556de0();                                        // 0x00556de0: -1 or 0 when it has none
     // The moment a swing lands: rolls the hit and the damage.
     void ResolveSwing();                                       // 0x00556810: working name
     void DamageReadiedWeapon();                                // 0x005583d0: working name
@@ -537,6 +602,20 @@ public:
     void CalculateWidth();                                     // 0x0055a4b0
     void CalculateHeight();                                    // 0x0055a4e0
     void ModFight(int iDelta);                                 // 0x0054dcb0
+    int GetFight() { return m_iFight; }                        // 0x0050f770 out of line
+    Reference* GetCollidingReference();                        // 0x0050f6c0: m_pCollidingReference
+    Reference* GetMoreCollidingReference(int iIndex);          // 0x0050f6d0: m_apMoreCollidingReferences[iIndex]
+    ActiveMagicEffectList* GetActiveMagicEffects();            // 0x0050f870: &m_kActiveMagicEffects
+    int GetFlee() { return m_iFlee; }                          // 0x0050f780 out of line
+    int GetHello() { return m_iHello; }                        // 0x0050f790 out of line
+    int GetAlarm() { return m_iAlarm; }                        // 0x0050f7a0 out of line
+    void SetFight(int iFight);                                 // 0x0050f7e0
+    void SetFlee(int iFlee);                                   // 0x0050f7f0
+    void SetHello(int iHello);                                 // 0x0050f800
+    void SetAlarm(int iAlarm);                                 // 0x0050f810
+    // MWSE dropItem and wearItem.
+    void DropItem(BaseObject* pItem, ItemData* pItemData, int iCount, bool bMatchExact);   // 0x0052c460
+    void WearItem(BaseObject* pItem, ItemData* pItemData, bool bAddItem, bool bUpdateGUI);   // 0x0052c770
     void ModFlee(int iDelta);                                  // 0x0054dce0
     void FUN_00521ce0();                                       // 0x00521ce0
     // A dead or paralysed actor sinks; a dead one is then dropped from the
@@ -583,7 +662,7 @@ public:
     AIPlanner* m_pAIPlanner;               // +0xC8
     ActionData m_kActionData;              // +0xCC
     ActionData m_kActionBeforeCombat;      // +0x13C
-    char m_aCommittedCrimes[0xC];          // +0x1AC: a list of CrimeEvent, laid out like ActiveMagicEffectList
+    CrimeEventList m_kCommittedCrimes;     // +0x1AC: a std::list of CrimeEvent
     PursuitData* m_pPursuit;               // +0x1B8
     UnknownActorRecord* m_pUnknown1BC;     // +0x1BC
     void* m_pCombatSession;                // +0x1C0
@@ -679,6 +758,7 @@ public:
 class MobileNPC : public MobileActor {
 public:
     MobileNPC(Reference* pReference);                          // 0x0054c930
+    Actor* GetNPCInstance() { return m_pNPCInstance; }         // 0x0050f950 out of line
     virtual ~MobileNPC();                                      // 0x0054ca50
     virtual void Save(TES3File* pFile);                        // 0x04 (override): 0x0054cb40
     // The weapon's range, or the fists' from the hand-to-hand skill.
@@ -705,6 +785,14 @@ public:
     // working name.
     void SetSkillValues(const int* piValues);
     void InitializeFromInstance();                             // 0x0054ccc0: working name
+    void SetFlagForceSneak(bool bSet);                         // 0x0050f960
+    bool GetFlagForceSneak();                                  // 0x0050f970
+    void SetFlagForceRun(bool bSet);                           // 0x0050f980
+    bool GetFlagForceRun();                                    // 0x0050f990
+    void SetFlagForceJump(bool bSet);                          // 0x0050f9a0
+    bool GetFlagForceJump();                                   // 0x0050f9b0
+    void SetFlagForceMoveJump(bool bSet);                      // 0x0050f9c0
+    bool GetFlagForceMoveJump();                               // 0x0050f9d0
     char m_cUnknown564;                    // +0x564
     bool m_bFlagForceSneak;                // +0x565
     bool m_bFlagForceRun;                  // +0x566
@@ -733,6 +821,8 @@ struct MarkLocation {
 class MobilePlayer : public MobileNPC {
 public:
     float GetHoldBreathTime() const { return m_fHoldBreathTime; }   // inline
+    Reference* GetFirstPersonReference();                      // 0x0050f9e0: m_pFirstPersonReference
+    Birthsign* GetBirthsign();                                 // 0x0050f9f0: m_pBirthsign
     // Working names for the next four.
     AnimationData* GetActiveAnimationData();                   // 0x00568740
     void ReleaseThrownWeapon();                                // 0x0056a320
@@ -771,6 +861,28 @@ public:
     void AddTopic(Dialogue* pTopic);                           // 0x0056a470
     void ExerciseSkill(int iSkill, float fProgress);           // 0x0056a5d0
     void WakeUp();                                             // 0x0056bbb0
+    // Out-of-line flag accessors (0x0050fa00-0x0050fb10).
+    bool GetSleeping();                                        // 0x0050fa00
+    bool GetWaiting();                                         // 0x0050fa10
+    bool GetControlsDisabled();                                // 0x0050fa40
+    void SetControlsDisabled(bool bDisabled);                  // 0x0050fa50
+    bool GetJumpingDisabled();                                 // 0x0050fa60
+    void SetJumpingDisabled(bool bDisabled);                   // 0x0050fa70
+    bool GetMouseLookDisabled();                               // 0x0050fa80
+    void SetMouseLookDisabled(bool bDisabled);                 // 0x0050fa90
+    bool GetVanityDisabled();                                  // 0x0050fac0
+    void SetVanityDisabled(bool bDisabled);                    // 0x0050fad0
+    bool GetAttackDisabled();                                  // 0x0050fae0
+    void SetAttackDisabled(bool bDisabled);                    // 0x0050faf0
+    bool GetMagicDisabled();                                   // 0x0050fb00
+    void SetMagicDisabled(bool bDisabled);                     // 0x0050fb10
+    bool GetViewSwitchDisabled();                              // 0x0050faa0
+    bool GetInJail();                                          // 0x0050fa20: m_bInJail
+    bool GetTraveling();                                       // 0x0050fa30: m_bTraveling
+    void SetViewSwitchDisabled(bool bDisabled);                // 0x0050fab0
+    // The PayFine and PayFineThief script functions. Working names.
+    void PayFine();                                            // 0x0056ae70
+    void PayFineThief();                                       // 0x0056b3a0
     void ProgressSkillLevelIfRequirementsMet(int iSkill);      // 0x0056bbe0
 
     int m_aiLevelupPerAttributeCount[8];   // +0x56C
@@ -794,8 +906,9 @@ public:
     bool m_bWeaponReady;                   // +0x5BD
     bool m_bCastReady;                     // +0x5BE
     char m_pad5BF;                         // +0x5BF
-    bool m_bUnknown5C0;                    // +0x5C0: set on release from jail
-    char m_pad5C1[0x5C8 - 0x5C1];
+    bool m_bInJail;                        // +0x5C0: set by ServeJailTime; read by GetPCInJail
+    bool m_bTraveling;                     // +0x5C1: read by GetPCTraveling
+    char m_pad5C2[0x5C8 - 0x5C2];
     float m_fNightEye;                     // +0x5C8: 0 to 1
     int m_iDetectKeyDistance;              // +0x5CC
     int m_iDetectEnchantmentDistance;      // +0x5D0

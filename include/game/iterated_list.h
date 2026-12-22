@@ -11,7 +11,9 @@ public:
         Node* m_pPrev;   // +0x00
         Node* m_pNext;   // +0x04
         void* m_pData;   // +0x08
+        void* GetData() { return m_pData; }   // 0x004396a0 out of line
     };
+    unsigned int GetCount() { return m_uiCount; }   // 0x0050fba0 out of line
 
     IteratedList();                               // 0x0047e1e0
     virtual ~IteratedList();                      // 0x0047e280
@@ -32,6 +34,7 @@ public:
     void AddList(IteratedList* pList);            // 0x0047e3c0: working name
     Node* GetFirst();                             // 0x0047e710: also resets the cursor
     Node* GetNext();                              // 0x0047e720: advances the cursor
+    Node* GetEnd() { return 0; }                  // 0x00408b30 out of line
     Node* FindData(void* pData);                  // 0x0047e780
     Node* GetAt(unsigned int uiIndex);            // 0x0047e740: moves the cursor there
 

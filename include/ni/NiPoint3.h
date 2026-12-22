@@ -29,6 +29,7 @@ public:
     // Out-of-line helpers; the originals compute into a caller-supplied
     // result object (VC6's explicit constructor-call form).
     NiPoint3& Add(NiPoint3& kResult, const NiPoint3& kPt) const;        // 0x00438820
+    NiPoint3 operator+(const NiPoint3& kPt) const;                      // 0x00438820 (the same function)
     NiPoint3& Subtract(NiPoint3& kResult, const NiPoint3& kPt) const;   // 0x00438850
     NiPoint3& Multiply(NiPoint3& kResult, float f) const;               // 0x004521a0
     NiPoint3& Cross(NiPoint3& kResult, const NiPoint3& kPt) const;      // 0x00438db0

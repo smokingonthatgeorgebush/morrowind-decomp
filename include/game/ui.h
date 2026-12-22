@@ -65,6 +65,7 @@ public:
     // MWSE's 4-byte Property enum).
     PropertyValue GetProperty(int iProperty, int iType, int iUnknown1, int iUnknown2);           // 0x00581440
     void SetProperty(Property eProperty, int iValue, int iType);   // 0x00581f30
+    void SetPropertyInt(Property eProperty, int iValue);       // 0x0050fc30: SetProperty(eProperty, iValue, 1)
     void SetProperty(Property eProperty, PropertyValue kValue, int iType);   // 0x00581f30 (MWSE's signature)
     // Changes places with the sibling before it. Working name.
     void SwapWithPrevious(int iUnknown);            // 0x00583420
@@ -713,6 +714,11 @@ void UI_SaveMenuPosition(Element* pMenu, int iUnknown);   // 0x00596fa0
 // Saves the position of the menu when there is one (the property id 0xFFFF80B4). Working names.
 void UI_SaveMenuPositionIfAny(Element* pMenu);   // 0x005b2370
 void UI_UpdateInventoryTiles();                // 0x005cc910
+void UI_UpdateContainerContents(int iUnknown);   // 0x005e3070
+void UI_ShowRestMenu(bool bResting);             // 0x00610170 (MWSE ShowRestMenu)
+void UI_OpenNameMenu();                          // 0x005f8490
+void UI_RefreshRaceSexMenu();                    // 0x0060bcb0
+void UI_OpenBirthSignMenu();                     // 0x005aaa20
 // The message for gold gained or lost. Working name.
 void UI_ShowItemRemovedMessage(BaseObject* pItem, int iUnknown, int iCount);   // 0x005d2150
 extern BaseObject* g_pGoldItem;                 // 0x00791c60: working name

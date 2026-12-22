@@ -11,6 +11,7 @@ class MobileObject;
 class NiLight;
 class ReferenceList;
 class ScriptVariables;
+struct Vector3;
 
 // The warning a reference with a non-actor base object reports when a mobile
 // is set on it.
@@ -185,6 +186,7 @@ public:
     void UpdateShield();                            // 0x004e9390: working name
     void Activate(Reference* pActivator, int iDefault);   // 0x004e9610: working name
     Cell* GetCell();                                // 0x004eb670: working name
+    PhysicalObject* GetBaseObject() { return m_pBaseObject; }   // 0x0050f580 out of line
     bool ReloadModelFromBase();                     // 0x004efd50: working name
     void SetPlacement(ReferencePlacement* pPlacement);   // 0x004e75b0: working name
     void Delete();                                  // 0x004e95a0: working name
@@ -200,7 +202,9 @@ public:
     void DetachDynamicLightFromAffectedNodes();     // 0x004eba00
     void UpdateLightingInCell(Cell* pCell);         // 0x004eb7b0: working name
     NiMatrix3 GetAdjustedRotation(const NiMatrix3& kRotation, int iUnknown);   // 0x004e86b0: working name
-    void GetRotationMatrix(NiMatrix3* pResult, int iUnknown);  // 0x004e8450: working name
+    NiMatrix3* GetRotationMatrix(NiMatrix3* pResult, int iUnknown);  // 0x004e8450: working name; returns pResult
+    // The same function seen as returning by value (the result is the hidden first argument).
+    NiMatrix3 GetRotationMatrix(int iUnknown);                         // 0x004e8450
     // Attachment setters (working names).
     AnimationStateAttachment* AddAnimationStateAttachment();                                   // 0x004e4d00
     Attachment* SetAttachedBodyPartManager(BodyPartManager* pManager);    // 0x004e4fb0
@@ -215,6 +219,8 @@ public:
     void AppendAttachment(Attachment* pAttachment); // 0x004e4be0 (also inlined)
     // The data of the first attachment of a type (MWSE AttachmentType).
     AnimationData* GetAttachedAnimationData();      // 0x004e4ce0
+    void UpdateBipedParts();                        // 0x004e8b50 (MWSE updateBipedParts)
+    NiNode* GetSceneNode() { return m_spSceneNode; }   // 0x0050fb90 out of line
     AnimationStateAttachment* GetAttachedAnimationStateAttachment();   // 0x004e4d50: working name
     void* GetAttachedBodyPartManager();             // 0x004e50c0
     LightAttachmentData* GetAttachedLightData();    // 0x004e5170
@@ -243,6 +249,12 @@ public:
     // they return the value set.
     NiPoint3* SetAttachedOrientation(NiPoint3* pResult, NiPoint3 kOrientation);   // 0x004e59a0
     NiPoint3* SetAttachedPosition(NiPoint3* pResult, NiPoint3 kPosition); // 0x004e59f0
+    // The same four seen as returning by value (the result is the hidden
+    // first argument), for callers whose result is a temporary.
+    NiPoint3 GetAttachedOrientation();                  // 0x004e58f0
+    NiPoint3 GetAttachedPosition();                     // 0x004e5930
+    NiPoint3 SetAttachedOrientation(Vector3 kOrientation);         // 0x004e59a0
+    NiPoint3 SetAttachedPosition(Vector3 kPosition);               // 0x004e59f0
     const char* GetBaseObjectID();                  // 0x004e5a70: "" without a base object
     ScriptVariables* GetScriptVariables();   // 0x004e7020
     void FUN_004e7050();                     // 0x004e7050 (MWSE: ensureScriptDataIsInstanced)
@@ -261,7 +273,7 @@ public:
     bool TestActionFlag(unsigned int uiFlag);
     void SetActionReference(Reference* pReference);
     // The record, orientation and position, read as one block.
-    ReferencePlacement* GetPlacement() { return (ReferencePlacement*)&m_pBaseObject; }
+    ReferencePlacement* GetPlacement() { return (ReferencePlacement*)&m_pBaseObject; }   // 0x0045e5c0 out of line
 
     PhysicalObject* m_pBaseObject;   // +0x28
     NiPoint3 m_kOrientation;         // +0x2C

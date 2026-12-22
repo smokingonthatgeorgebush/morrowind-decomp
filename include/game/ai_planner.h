@@ -10,6 +10,7 @@ class MobileActor;
 class AIPlanner {
 public:
     AIPackage* GetActivePackage();      // 0x00564df0
+    MobileActor* GetMobileActor() { return m_pMobileActor; }   // 0x0050fba0 out of line
     unsigned short GetCurrentPackageIndex() {
         return m_iNextOpenPackageIndex ? m_iCurrentPackageIndex : -1;
     }

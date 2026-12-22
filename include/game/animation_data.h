@@ -12,6 +12,7 @@ class NiNode;
 
 class AnimationData {
 public:
+    float GetLipsyncLevel();                 // 0x0050f560: m_fLipsyncLevel
     ~AnimationData();   // 0x0046b830
     void UpdateTextKeys(int iUnknown);   // 0x0046e970: working name
     AnimationData();                         // 0x0046b7a0
@@ -19,6 +20,9 @@ public:
     void SetLipsyncLevel(float fLevel);      // 0x004706a0
     // True when the animation group has a layer assigned. Working name.
     bool HasAnimGroupLayer(unsigned char ucGroup);   // 0x00470a50
+    // MWSE TES3::AnimationData::playAnimationGroupForIndex.
+    void PlayAnimationGroupForIndex(int iGroup, int iIndex, int iStartFlag, int iLoopCount);   // 0x00470ae0
+    void AddFlags(unsigned int uiFlags);     // 0x0046c850: m_uiFlags |= uiFlags
 
     NiPoint3* FUN_00470400(NiPoint3* pResult, int i1, int i2);   // 0x00470400
 

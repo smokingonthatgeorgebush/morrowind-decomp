@@ -5,8 +5,16 @@
 #include <game/object.h>
 #include <game/iterated_list.h>
 
+// A weapon's record data from the weight on, as a getter returns it.
+struct WeaponData {
+    float m_fWeight;                     // +0x00
+    int m_iValue;                        // +0x04
+    signed char m_cWeaponType;           // +0x08
+};
+
 class Weapon : public PhysicalObject {
 public:
+    WeaponData* GetWeaponData();         // 0x0050fcc0: (WeaponData*)&m_fWeight
     virtual bool LoadObjectSpecific(TES3File* pFile);         // 0x04 (override): 0x004f2190
     virtual bool SaveRecordSpecific(TES3File* pFile);        // 0x08 (override): 0x004f2490
     virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004f2600

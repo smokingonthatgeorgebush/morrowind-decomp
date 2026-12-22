@@ -110,12 +110,15 @@ struct WorldControllerRenderCamera {
 
         NiPointer<NiCamera> GetCamera();     // 0x00430f70 (folded)
         void UpdateFrustum();                // 0x00404960
+        void SetFOV(float fDegrees);         // 0x0050f8c0 (MWSE name)
     };
     void* m_pVTable;                         // +0x00
     NiPointer<NiRenderer> m_spRenderer;      // +0x04
     NiPointer<NiNode> m_spRoot;              // +0x08
     NiPointer<NiNode> m_spCameraRoot;        // +0x0C
     CameraData m_kCameraData;                // +0x10
+
+    CameraData* GetCameraData();             // 0x004c9560: &m_kCameraData
 };
 MW_ASSERT_SIZE(WorldControllerRenderCamera, 0x2C);
 
@@ -128,6 +131,12 @@ public:
     int GetGlobalScriptTarget(Script* pScript);    // 0x0040fa30: working name
     void ProcessGlobalScripts();                   // 0x0040fbe0
     MobilePlayer* GetMobilePlayer();               // 0x0040ff20
+    float GetDeltaTime() { return m_fDeltaTime; }  // 0x0050f590 out of line
+    bool GetMenuMode();                            // 0x0050f900: m_bFlagMenuMode
+    bool GetShowSubtitles();                       // 0x0050f8f0: m_bShowSubtitles
+    Fader* GetTransitionFader();                   // 0x0050f780: m_pTransitionFader
+    Fader* GetSunglareFader();                     // 0x0050f7a0: m_pSunglareFader
+    Fader* GetWerewolfFader();                     // 0x0050f8e0: m_pWerewolfFader
     float FUN_0040ff30();                          // 0x0040ff30: working name
     void ForgetItemData(ItemData* pItemData);      // 0x00410740: working name; forgets references to an item data
     // The setting's raw value: a long, or a string setting's char*.
@@ -191,7 +200,7 @@ public:
     bool m_bCursorOff;                       // +0x094
     float m_fAIDistanceScale;                // +0x098
     float m_fDifficulty;                     // +0x09C
-    int m_iWerewolfFOV;                      // +0x0A0
+    unsigned int m_uiWerewolfFOV;            // +0x0A0: the script code converts it as unsigned
     float m_fProjectionDistance;             // +0x0A4
     GlobalVariable* m_pGvarGameHour;         // +0x0A8
     GlobalVariable* m_pGvarYear;             // +0x0AC

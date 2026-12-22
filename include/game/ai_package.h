@@ -23,6 +23,7 @@ class MobileActor;
 // The five kinds derive from this; m_iPackageType is -1 once destroyed.
 class AIPackage {
 public:
+    int GetPackageType() { return m_iPackageType; }   // 0x0050fb90 out of line
     AIPackage() {
         m_pStartPosition = 0;
         m_usDuration = 0;

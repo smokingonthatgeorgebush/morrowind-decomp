@@ -44,7 +44,9 @@ public:
     short* m_psShortValues;            // +0x00
     long* m_plLongValues;              // +0x04
     float* m_pfFloatValues;            // +0x08
-    int m_iUnknown0C;                  // +0x0C
+    unsigned char m_bDisabled : 1;     // +0x0C bit 0: the reference is disabled (Enable/Disable)
+    unsigned char m_ucUnknown0C : 7;
+    char m_pad0D[3];                   // +0x0D
     IteratedList* m_pHitWeapons;       // +0x10
 };
 MW_ASSERT_SIZE(ScriptVariables, 0x14);

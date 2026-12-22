@@ -195,6 +195,8 @@ struct SoundEvent {
 
 class DataHandler {
 public:
+    bool GetCellChanged();                     // 0x0050e4d0: m_bCellChanged
+    void UpdateWater();                        // 0x0048a540: working name
     void FUN_0048f900();                       // 0x0048f900
     void UpdateInteriorLighting(Cell* pCell);  // 0x0048a2d0: working name
     Sound* AddSoundById(const char* pcID, Reference* pReference, int iPlaybackFlags, unsigned char ucVolume, float fPitch, int iUnused);   // 0x0048bcb0
@@ -222,10 +224,17 @@ public:
     bool GetLandHeightAtPosition(const NiPoint3* pPoint, float* pfHeight);   // 0x0048e410
     Cell* GetExteriorCellByGrid(int iGridX, int iGridY);     // 0x00485820: working name
     Cell* GetCurrentCell();                    // the cell the player is in
+    NonDynamicData* GetNonDynamicData() { return m_pNonDynamicData; }   // 0x00431170 out of line
+    Cell* GetCurrentInteriorCell();            // 0x004dae60: m_pCurrentInteriorCell
     // Loaded, or (unless bCurrentOnly) still held in a cell buffer.
     bool IsCellInMemory(Cell* pCell, bool bCurrentOnly);     // 0x00484af0
     void RemoveMobilesFromCell(Cell* pCell);                 // 0x00484d80
     void SetDynamicLightingForReference(Reference* pReference);   // 0x00485b00
+    void UpdateLightingForReference(Reference* pReference);      // 0x00485e40
+    // MWSE addTemporySound.
+    void AddTemporarySound(const char* pcPath, Reference* pReference, int iPlaybackFlags, int iVolume,
+                           float fPitch, bool bIsVoiceover, Sound* pSound);   // 0x0048c2b0
+    void UpdateCollisionGroupsForActiveCells(bool bForce);       // 0x00488950
     void IncrementLoadedRecords(int iCount); // 0x0048ed70
     float GetTotalLoadedRecordsFraction();   // 0x0048ed90: -1 when not loading
     // Sets how many records are to be loaded (0 ends the loading) and restarts the progress. Working name.

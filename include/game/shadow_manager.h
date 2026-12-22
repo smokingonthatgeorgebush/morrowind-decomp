@@ -13,6 +13,8 @@ struct ShadowEntry {
 
 class ShadowManager {
 public:
+    void FUN_004350a0();                     // 0x004350a0
+    void FUN_00435110();                     // 0x00435110
     void SetUseRealtimeShadows(bool bUse);   // 0x004360f0
 
     int m_iUnknown00;                  // +0x00

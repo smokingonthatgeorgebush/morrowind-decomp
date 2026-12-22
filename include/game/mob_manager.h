@@ -53,6 +53,8 @@ public:
     bool RollDetection(MobileActor* pActor, MobileActor* pTarget, int iUnknown);   // 0x00570600
     // Appends the planners of the actors within fAlarmRadius of pActor.
     void CheckAlarmRadius(MobileActor* pActor, IteratedList* pResults);   // 0x005704b0
+    bool DetectPresence(MobileActor* pActor, bool bUnknown);   // 0x00570a60 (MWSE detectPresence)
+    IteratedList* GetAIPlanners();                   // 0x0050f910: &m_kAIPlanners
     void Lock(const char* pcOwner);       // 0x00571170
     void Unlock();                        // 0x00571180
 
@@ -72,7 +74,11 @@ MW_ASSERT_OFFSET(ProcessManager, m_kCriticalSection, 0x1C);
 class MobManager {
 public:
     MobilePlayer* GetMobilePlayer();      // 0x00563cc0
+    ProcessManager* GetProcessManager();  // 0x0050f920: m_pProcessManager
     void AddPlayerAsCollider();           // 0x00563640
+    // Working name: queues a moved reference for its collision update.
+    void AddMovedReference(Reference* pReference, int iUnknown);   // 0x00563a20
+    void AddMob(Reference* pReference);      // 0x005636a0
     void RemoveMob(Reference* pReference);   // 0x005637f0
     void RemoveProps();                   // 0x005639a0
     bool ContainsCollider(NiAVObject* pCollider);   // 0x00563d00

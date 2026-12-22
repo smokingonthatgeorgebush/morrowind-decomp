@@ -32,9 +32,12 @@ struct AIConfig {
 };
 MW_ASSERT_SIZE(AIConfig, 0x10);
 
+struct NPCStats;
+
 class NPC : public Actor {
 public:
     bool IsGuard();                    // 0x004da5e0
+    NPCStats* GetStats();              // 0x0050f930: (NPCStats*)&m_sLevel
     virtual const char* GetRaceID();                          // 0x54 (override): 0x004d5ca0
     virtual const char* GetClassID();                         // 0x58 (override): 0x004d5cc0
     virtual const char* GetFactionID();                       // 0x5C (override): 0x004d5cf0
@@ -86,10 +89,26 @@ MW_ASSERT_OFFSET(NPC, m_kSpellList, 0xC4);
 MW_ASSERT_SIZE(NPC, 0xF0);
 
 // An NPC placed in the world: its own disposition, reputation and inventory.
+// NPC record statistics, from the level on (NPC +0x7C), as a getter returns them.
+struct NPCStats {
+    short m_sLevel;                    // +0x00
+    unsigned char m_aucAttributes[8];  // +0x02
+    unsigned char m_aucSkills[27];     // +0x0A
+    unsigned char m_ucUnknown25;       // +0x25
+    short m_sHealth;                   // +0x26
+    short m_sMagicka;                  // +0x28
+    short m_sFatigue;                  // +0x2A
+    signed char m_cBaseDisposition;    // +0x2C
+    unsigned char m_ucInitialReputation;   // +0x2D
+    unsigned char m_ucFactionRank;     // +0x2E
+};
+
 class NPCInstance : public Actor {
 public:
     NPCInstance();                                            // 0x004d82b0
     NPCInstance(NPC* pNPC, Reference* pReference);            // 0x004d8300
+    NPCStats* GetStats();                                     // 0x0050f940: &m_pNPC->m_sLevel
+    NPC* GetBaseNPC();                                        // 0x004daec0: m_pNPC
     virtual ~NPCInstance();                                   // 0x004d83d0
     virtual void ReevaluateEquipment();                       // 0x110 (override): 0x004d9a20
     virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x004d9980

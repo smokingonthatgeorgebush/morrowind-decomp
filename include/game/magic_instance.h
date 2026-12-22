@@ -12,12 +12,23 @@ struct EquipmentStack;
 class MobileProjectile;
 class MobileActor;
 
+// Two words of a magic instance; the second is its state (MWSE
+// MagicSourceInstance.state). Working name.
+struct MagicInstanceStateBlock {
+    int m_iUnknown00;                       // +0x00
+    int m_iState;                           // +0x04
+};
+
 class MagicSourceInstance : public BaseObject {
 public:
     void ProjectileHit(Collision* pCollision);   // 0x005175c0
     // A spell absorbed by Spell Absorption: the caster's magicka cost (or the
     // enchantment's charge cost) goes to the absorbing actor's magicka.
     void OnAbsorbedMagic(MobileActor* pMobile);  // 0x00519900
+    void Retire();                               // 0x005127e0 (MWSE retire)
+    void RetireEffectsOnReference(Reference* pReference);   // 0x00512940 (MWSE retireEffectsOnReference)
+    MagicSourceCombo* GetSourceCombo() { return &m_kSourceCombo; }   // 0x0050fc20 out of line
+    MagicInstanceStateBlock* GetStateBlock();    // 0x0050fc10: &m_kStateBlock
     float m_fOverrideCastChance;            // +0x10
     Reference* m_pTarget;                   // +0x14
     bool m_bBypassResistances;              // +0x18
@@ -26,7 +37,8 @@ public:
     MobileProjectile* m_pMagicProjectile;   // +0x9C
     MagicSourceCombo m_kSourceCombo;        // +0xA0
     unsigned int m_uiSerialNumber;          // +0xA8
-    char m_padAC[0xB8 - 0xAC];
+    int m_iUnknownAC;                       // +0xAC
+    MagicInstanceStateBlock m_kStateBlock;  // +0xB0
     Reference* m_pCaster;                   // +0xB8
 };
 MW_ASSERT_OFFSET(MagicSourceInstance, m_kSourceCombo, 0xA0);
@@ -39,6 +51,7 @@ public:
     MagicSourceInstance* GetInstanceFromSerial(unsigned int uiSerial);   // 0x004553b0
     // Starts a cast from a source held by an equipped item. Working name.
     void ActivateEquippedMagic(Reference* pCaster, EquipmentStack* pStack, MagicSourceCombo* pCombo);   // 0x00454a60
+    unsigned int ActivateSpell(Reference* pCaster, EquipmentStack* pStack, MagicSourceCombo* pCombo);   // 0x00454a60: the same, with the serial it returns
     // Ends the reference's magic from spells of one cast type, each with
     // iChance percent. 0x004556c0 (MWSE: clearSpellEffect).
     void ClearSpellEffect(Reference* pReference, int iCastType, int iChance, bool bRemoveSpell);
