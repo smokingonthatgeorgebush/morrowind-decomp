@@ -2589,7 +2589,6 @@
     "?g_idUnknown7D4CA4@@3FA": "0x007d4ca4",
     "?FUN_005c0b60@@YAXXZ": "0x005c0b60",
     "?g_pUnknown7D2894@@3PAXA": "0x007d2894",
-    "?FindPartRootOrComponent@Element@@QAEPAV1@F@Z": "0x00582b80",
     "?g_idUnknown7D8134@@3FA": "0x007d8134",
     "?g_idUnknown7D8214@@3FA": "0x007d8214",
     "?g_idUnknown7D8228@@3FA": "0x007d8228",
@@ -3359,6 +3358,15 @@
     "?g_pcDialogueLoadSoundPath@@3PADA": "0x007ca5c8",
     "?RemoveAllConditionData@DialogueInfo@@QAEXXZ": "0x004aea20",
     "?MemberVarsToConditionInfo@DialogueInfo@@QAEXXZ": "0x004aed30",
-    "?g_aucTopicSortChars@@3PAEA": "0x007933f8"
+    "?g_aucTopicSortChars@@3PAEA": "0x007933f8",
+    "?FindPartRootOrComponent@Element@@QAEPAV1@F@Z": "0x00582b80",
+    "?g_aucFontCharMap@@3PAEA": "0x00775a3c",
+    "?GetTextExtent@Font@@QAEXPBDPAM1HH_N@Z": "0x0040b190",
+    "?g_uiSubstitutedTextSize@@3IA": "0x007c656c",
+    "?DrawText@Font@@QAEHMMMPBDHH_N@Z": "0x0040b290",
+    "?DrawMarkupText@Font@@QAEHPAXPAVMobileActor@@MMMPADHH0_N@Z": "0x0040b500",
+    "??_F?$NiPointer@VNiProperty@@@@QAEXXZ": "0x0040b080",
+    "??1?$NiPointer@VNiProperty@@@@QAE@XZ": "0x0040a880",
+    "?Load@Font@@QAEXXZ": "0x0040c7b0"
   }
 }

@@ -122499,6 +122499,38 @@
           "name": "??1PathGrid@@UAE@XZ"
         }
       ]
+    },
+    {
+      "source": "src/game/font.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0040bbc0",
+          "name": "?WrapTextInPlace@Font@@QAEHPADI_ND@Z"
+        },
+        {
+          "address": "0x0040afc0",
+          "name": "??0Font@@QAE@PBD_N@Z"
+        },
+        {
+          "address": "0x0040b090",
+          "name": "??1Font@@QAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/font_draw.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0040bce0",
+          "name": "?DrawWrappedText@Font@@QAEHMMMMPBDHH_N@Z"
+        },
+        {
+          "address": "0x0040bdc0",
+          "name": "?DrawWrappedMarkupText@Font@@QAEHPAXPAVMobileActor@@MMMMPADHH0_N@Z"
+        }
+      ]
     }
   ]
 }
