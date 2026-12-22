@@ -116,6 +116,8 @@ public:
     virtual void ApplyCollisionMode(NiNode* pNode, int i1, int i2);   // 0x138
     virtual NiNode* CloneNewModelWithBodyParts(Reference* pReference); // 0x13C
     virtual bool ReloadBaseModel(const char* pcPath);      // 0x140
+    // ReloadBaseModel(GetModelPath()); folded with Reference::ReloadModelFromBase.
+    bool ReloadModel();                                    // 0x004efd50
     virtual IteratedList* GetStolenList();                 // 0x144
 
     // Bit 3 of the flags: the object's strings belong to someone else.

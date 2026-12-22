@@ -138,6 +138,8 @@ public:
     bool Contains(BaseObject* pObject);              // 0x0049a680
     int CountItemDataByCondition(int iCondition);    // 0x0049a9b0
     int CountSoulGems();                             // 0x0049aa10
+    // Puts the dying victim's soul in an empty gem big enough for it. Working name.
+    bool TrapSoul(MobileActor* pVictim);             // 0x0049ac30
     ItemStack* FindStackByCondition(int iCondition);     // 0x0049aa80
     void RemoveItemByCondition(MobileActor* pMobile, int iCondition);   // 0x0049ab60
     void RemoveItemData(MobileActor* pMobile, BaseObject* pObject, ItemData* pItemData);   // 0x00499170
