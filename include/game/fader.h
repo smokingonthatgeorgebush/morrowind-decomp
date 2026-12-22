@@ -28,6 +28,10 @@ public:
     void AddToQueue(float fTarget, float fDuration, FaderCallback pfnCallback);   // 0x0040a180
     // FadeTo with a target of 0. Working name.
     void FadeIn(float fDuration, FaderCallback pfnCallback);   // 0x004092b0
+    // FadeTo with a target of 1. Working name.
+    void FadeOut(float fDuration, FaderCallback pfnCallback);  // 0x004092d0
+    // Calls FadeTo. Working name.
+    void StartFade(float fTarget, float fDuration, FaderCallback pfnCallback);   // 0x00409290
     void FadeOut(float fDuration);                // 0x004092f0: working name
     void UpdateMaterialProperty(float fAlpha);    // 0x004098f0: sets m_fCurrentAlpha
     void SetUpSceneGraph(int iUnknown1, int iUnknown2);   // sets up the scene graph

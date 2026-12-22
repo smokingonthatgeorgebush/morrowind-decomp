@@ -35,8 +35,12 @@ public:
     virtual bool LoadObjectSpecific(TES3File* pFile);    // 0x04 (override): 0x004aceb0
     // Turns the loaded faction ids into pointers. Working name.
     void ResolveReactions(NonDynamicData* pData);        // 0x004ad050
-    bool GetPlayerJoined() { return (m_uiPlayerMembershipFlags & 1) != 0; }
-    bool GetPlayerExpelled() { return (m_uiPlayerMembershipFlags >> 1) & 1; }
+    bool GetPlayerJoined() { return (m_uiPlayerMembershipFlags & 1) != 0; }   // 0x0050fb30 out of line
+    bool GetPlayerExpelled() { return (m_uiPlayerMembershipFlags >> 1) & 1; }   // 0x0050fb40 out of line
+    int GetPlayerReputation() { return m_iPlayerReputation; }   // 0x0050fb50 out of line
+    void SetPlayerJoined();                              // 0x0050fb20: sets bit 0
+    void SetPlayerReputation(int iReputation);           // 0x0050fb60
+    void ModPlayerReputation(int iDelta);                // 0x0050fb70
     // What the player meets for the next rank: 0 nothing, 1 the attributes
     // and skills, 2 the reputation, 3 both (MWSE AdvancementPotential).
     int GetAdvancementPotential();                       // 0x004ad420

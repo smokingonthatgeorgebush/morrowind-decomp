@@ -23,6 +23,7 @@ public:
     virtual void VirtualSlot04();
     virtual void VirtualSlot08();
     virtual void VirtualSlot0C();
+    void SetUnknown70(NiMatrix3 kMatrix);         // 0x0045e9b0: copies into m_kUnknown70
 
     void CastAnimationStateMachine();            // 0x00541c30
     float GetOpacity();                          // 0x00542130
@@ -93,6 +94,8 @@ MW_ASSERT_SIZE(ActorAnimationController, 0xD4);
 
 class PlayerAnimationController : public ActorAnimationController {
 public:
+    bool GetIs3rdPerson();                       // 0x0050fc50: m_bIs3rdPerson
+    void SetSwitchPOVMode(unsigned char ucMode); // 0x0050fc60: m_ucSwitchPOVMode
     void SetVanityCameraState(int iState);               // 0x00542530
     // The body's rotation, with the look pitch unless swimming, flying or
     // without collision. Working name.

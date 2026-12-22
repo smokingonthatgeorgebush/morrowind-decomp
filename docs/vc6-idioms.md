@@ -133,6 +133,30 @@ function, put the `delete` in a one-line inline helper
 extra level pushes the destructor's reference drops out of line and
 leaves the rest alone (`VFXManager::Remove`).
 
+In a very large function the limit that bites is the running total, not
+the budget. The total starts at the caller's own front-end size, and each
+inlined site adds the callee's size; a nested callee bigger than 40 counts
+twice. Once the total passes 35000, every later site becomes a call, even a
+one-line getter, so the original calls out-of-line copies of everything
+after that point (`Script::executeScriptOpCode` crosses it inside Move). To
+move the cut, change the front-end size before it. Approximate costs: a
+call +6, a field read +4, a field read turned into a getter +25, and a
+named temporary +5. Log the total with a patched copy of C2.DLL rather than
+estimating it. Sites after the cut add nothing. VC6 never inlines a
+constructor that builds a by-value argument.
+
+## Which variable is the base in `p[i]`
+
+When both the pointer and the index are register variables, VC6 makes the
+one it numbered later the base and the other the index. Variables are
+numbered at their first use in the function: an initialiser counts, a bare
+declaration does not. With `char* pcBuffer = Get();` at the top and the
+counter first used in a later loop, `p[i]` comes out as `[i+buffer]`
+(`mov cl,[esi+ebx]`, i in esi). For the original's `[buffer+i]`, give the
+counter an initialiser above the buffer's (`int iWeather = 0;` before
+`char* pcBuffer = Get();`). The spelling (`p[i]`, `*(p + i)`, `i[p]`) and
+the declaration order make no difference.
+
 `NiPointer` has no copy constructor, so
 `NiPointer<NiNode> spNode = pOther->m_spNode;` copies the pointer without
 taking a reference. If the original increments the count, construct from

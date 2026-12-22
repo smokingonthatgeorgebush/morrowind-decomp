@@ -80,6 +80,9 @@ public:
     int GetEffectsVolume(unsigned char ucRaw);             // 0x0050e410
     int GetVoiceVolume(unsigned char ucRaw);               // 0x0050e450
     int GetFootstepsVolume(unsigned char ucRaw);           // 0x0050e490
+    void SetEffectsVolume(unsigned char ucVolume);         // 0x0050e3e0
+    void SetVoiceVolume(unsigned char ucVolume);           // 0x0050e3f0
+    void SetFootstepsVolume(unsigned char ucVolume);       // 0x0050e400
     SoundBuffer* DuplicateSoundBuffer(SoundBuffer* pSource);
     float GetSoundBufferAmplitude(SoundBuffer* pBuffer);
     void PlaySoundBuffer(SoundBuffer* pBuffer, DWORD dwFlags);

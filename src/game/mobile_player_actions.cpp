@@ -27,7 +27,7 @@ void MobilePlayer::ServeJailTime(int iDays) {
     g_pDataHandler->FUN_0048f900();
     if (!iDays) iDays = 1;
     UpdateCrimeGoldGlobals();
-    m_bUnknown5C0 = true;
+    m_bInJail = true;
     m_pBounty->SetBountyValue(0);
     UI_UpdateStatsPane();
     m_iRestHoursRemaining = iDays * 24;

@@ -3946,6 +3946,16 @@
       ]
     },
     {
+      "source": "src/game/script_opcode.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00505770",
+          "name": "?executeScriptOpCode@Script@@QAEMIDPAVBaseObject@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_compiler.cpp",
       "module": "game",
       "functions": [

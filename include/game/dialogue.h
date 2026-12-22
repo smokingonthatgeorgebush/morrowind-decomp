@@ -9,6 +9,7 @@
 class DialogueInfo;
 class Object;
 class MobileObject;
+class MobileActor;
 class Actor;
 class Cell;
 class Class;
@@ -40,6 +41,9 @@ public:
     // Places the response after the one it names as previous, or at the end.
     void AddInfo(DialogueInfo* pInfo, bool bAppend);    // 0x004b2840
     void ResetResponses();                              // 0x004b2e00
+    bool AddToJournal(int iIndex, MobileActor* pActor); // 0x004b2f80 (MWSE journalAdd)
+    void SetJournalIndex(int iIndex);                   // 0x0050f8b0
+    int GetJournalIndex() { return m_iJournalIndex; }   // 0x0050e030 out of line
     void LoadInfoIDs();                                 // 0x004b2660
     void FreeLoadLinks(int iUnused);                    // 0x004b2720
     DialogueInfo* FindInfo(const char* pcID);           // 0x004b2920

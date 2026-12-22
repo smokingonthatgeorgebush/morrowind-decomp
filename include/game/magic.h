@@ -129,6 +129,7 @@ struct EnchantmentBlock {
 
 class Spell : public Object {
 public:
+    signed char& GetCastTypeRef();   // 0x004195e0: m_cCastType
     virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004aa360
     Spell();                      // 0x004a9fd0
     virtual ~Spell();             // 0x004aa0e0
@@ -191,6 +192,7 @@ MW_ASSERT_SIZE(Enchantment, 0xF8);
 
 struct MagicSourceCombo {
     Effect* GetSourceEffects();     // 0x00496fa0: the source's eight effects
+    int GetSourceType();            // 0x0050f610: m_ucSourceType
 
     void Set(BaseObject* pSource, unsigned char ucType) {
         m_ucSourceType = ucType;

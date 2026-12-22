@@ -20,6 +20,7 @@ public:
     ~KillCounter();                    // 0x0055d7d0
     void Clear();                      // 0x0055dbd0
     int GetKillCount(Actor* pActor);   // 0x0055d900
+    unsigned int GetWerewolfKills();   // 0x00431170 (folded): m_iWerewolfKills
     void Save(TES3File* pFile);        // 0x0055d950
     void Load(TES3File* pFile);        // 0x0055da90
 

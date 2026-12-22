@@ -139,6 +139,8 @@ public:
     void SetFlag40(bool bSet);                             // 0x004eedc0
     void SetFlag80(bool bSet);                             // 0x004eede0
     void SetDisabled(bool bDisabled);                      // 0x004eee10: flag 0x800
+    bool GetDisabled() { return (m_uiObjectFlags >> 11) & 1; }   // 0x0050e3b0 out of line: flag 0x800
+    bool GetEmptyInventoryFlag() const;                    // 0x0050e3a0: flag 0x2000 (MWSE EmptyInventory)
 
     IteratedList* GetItemStacks();                  // the inventory's stacks (actors and containers)
     TES3File* GetSourceMod();                       // 0x004eee40
@@ -164,6 +166,7 @@ public:
     // m_pReferenceToThis, or 0 for instances and actors that are cloned.
     // Working name.
     void* GetUniqueReference();                     // 0x004f10d0
+    Reference* GetReferenceToThis();                // 0x0050e590: m_pReferenceToThis
 
     NiPointer<NiNode> m_spSceneNode;                // +0x10
     ReferenceList* m_pOwningCollection;             // +0x14

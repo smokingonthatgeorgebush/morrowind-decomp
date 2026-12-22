@@ -13,12 +13,22 @@ public:
     // Working names.
     void GetNextTip(char* pcBuffer, int iKind);   // 0x00459830
     void SetTip(const char* pcText);         // 0x00459420
+    void ClearMovieState(int iUnknown);      // 0x004599e0 (MWSE name)
+    // Passes the value to the movie's virtual slot 0x1C, if there is a movie. Working name.
+    void SetMovieUnknown(int iValue);        // 0x0050fc70
+    // MWSE TES3_LoadScreenManager_open; parameters past the name are unknown.
+    void Open(const char* pcName, bool bUnknown, int iUnknown1, int iUnknown2, int iUnknown3, int iUnknown4, int iUnknown5);   // 0x004587e0
+    // MWSE TES3_LoadScreenManager_render.
+    void Render(int iUnknown1, int iUnknown2, int iUnknown3);   // 0x00458910
+    // True while the movie's state is 2 or 3. Working name.
+    bool IsMoviePlaying();                   // 0x0050fc90
 
     int m_iMode;                             // +0x00
 };
 
 class Game {
 public:
+    LoadScreenManager* GetLoadScreenManager();   // 0x0050f8d0: m_pLoadScreenManager
     void RenderNextFrame(int iRenderType);   // 0x0041be90
     void ClearTarget();                      // 0x0041cd00
     // Writes the options (volumes, difficulty, sensitivity, screen size...) to the registry. Working name.

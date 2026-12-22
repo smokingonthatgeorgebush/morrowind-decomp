@@ -24,6 +24,7 @@ struct RaceHeightWeight {
 
 class Race : public BaseObject {
 public:
+    IteratedList* GetAbilitiesList();          // 0x004a7760: &m_pAbilities->m_kList
     virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004a7920
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a7810
     void ClearBodyParts();                     // 0x004a7770: zeroes m_apBodyParts

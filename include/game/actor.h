@@ -187,7 +187,7 @@ public:
     bool GetCloneShared() { return (m_uiActorFlags >> 3) & 1; }
     virtual void VirtualSlot148();
     virtual Actor* GetBaseActor();                                       // 0x14C: working name
-    virtual void VirtualSlot150();
+    virtual void AddItem(BaseObject* pItem, int iCount, int iUnknown);   // 0x150: working name
     virtual int GetBaseBarterGold();                                     // 0x154: working name
     virtual void VirtualSlot158();
     virtual void InitializeReference(Reference* pReference);             // 0x15C: working name
@@ -218,6 +218,7 @@ public:
     EquipmentStack* GetEquippedItem(BaseObject* pObject);                // 0x00496dd0
     EquipmentStack* GetEquippedClothingBySlot(int iSlot);                // 0x00496e00
     EquipmentStack* GetEquippedArmorBySlot(int iSlot);                   // 0x00496e60
+    Inventory* GetInventory() { return &m_kInventory; }                  // 0x0050f620 out of line
     EquipmentStack* GetEquippedWeapon();                                 // 0x00496eb0: also probes and lockpicks
     EquipmentStack* GetEquippedAmmo();                                   // 0x00496f00
     EquipmentStack* GetEquippedLight();                                  // 0x00496f40

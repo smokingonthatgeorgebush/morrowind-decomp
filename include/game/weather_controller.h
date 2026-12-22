@@ -18,6 +18,9 @@ class WeatherController;
 // What the controller keeps per moon (working name; only the phase is known).
 struct Moon {
     void FUN_00444e20(int iArg);           // 0x00444e20
+    // The TurnMoonRed and TurnMoonWhite script functions. Working names.
+    void TurnRed();                        // 0x00445760
+    void TurnWhite();                      // 0x00445770
     char m_pad00[0x4C];
     int m_iPhase;                          // +0x4C: 0-7
 };
@@ -103,6 +106,8 @@ struct WeatherClouds {
 
 class WeatherController {
 public:
+    float GetWindSpeed();                  // 0x004420e0: working name
+    Moon* GetMoonSecunda();                // 0x006b6e00 (folded): m_pMoonSecunda
     void UpdateClouds(float fDeltaTime);   // 0x0043ec20
     // The current weather's colour at +0xD4, or the blend with the next weather's. Working name.
     void GetBlendedColour(struct Vector3* pkOut);   // 0x00443290
