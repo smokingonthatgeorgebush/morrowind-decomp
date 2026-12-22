@@ -27,6 +27,7 @@ class ActorAnimationController;
 // folded with every other "return the first field" function (0x004ee8b0).
 class ObjectTypeTag {
 public:
+    ObjectTypeTag() { m_iType = 0; }
     int Get();       // 0x004ee8b0
     void Set(int iType);   // 0x004ee8c0
     int m_iType;     // a four-character code, e.g. 'ACTI' = 0x49544341
@@ -146,6 +147,9 @@ public:
 
     IteratedList* GetItemStacks();                  // the inventory's stacks (actors and containers)
     TES3File* GetSourceMod();                       // 0x004eee40
+    // True for editor-only objects: marker statics and doors, activators using
+    // the editor marker model, and lights without a model. Working name.
+    bool IsEditorMarker();                          // 0x004f1030
     bool WriteFileHeader(TES3File* pFile);          // 0x004eee60
 
     ObjectTypeTag m_kObjectType;     // +0x04
