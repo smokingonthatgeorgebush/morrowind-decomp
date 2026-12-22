@@ -58,6 +58,34 @@ void DataHandler::RemoveMobilesFromCell(Cell* pCell) {
     }
 }
 
+void DataHandler::AddMobilesToCell(Cell* pCell) {
+    if (!g_pWorldController->m_pMobManager) return;
+    if (!pCell) {
+        if (m_pCurrentInteriorCell) {
+            AddMobilesToCell(m_pCurrentInteriorCell);
+            return;
+        }
+        for (int x = 0; x < 3; x++) {
+            for (int y = 0; y < 3; y++) {
+                if (m_apExteriorCellData[x * 3 + y]->m_pCell) AddMobilesToCell(m_apExteriorCellData[x * 3 + y]->m_pCell);
+            }
+        }
+        return;
+    }
+    ReferenceList* pList = &pCell->m_kActors;
+    for (Reference* pReference = pList->GetHead(); pReference; pReference = pList->GetNext(pReference)) {
+        int iType = pReference->m_pBaseObject->m_kObjectType.Get();
+        if (iType == 'AERC' || iType == '_CPN') {
+            if (_stricmp(pReference->m_pBaseObject->GetObjectID(), "Player")
+                && _stricmp(pReference->m_pBaseObject->GetObjectID(), "PlayerSaveGame")
+                && _stricmp(pReference->m_pBaseObject->GetObjectID(), "Player1stPerson")
+                && pReference->GetSceneGraphNode()) {
+                g_pWorldController->m_pMobManager->AddMob(pReference);
+            }
+        }
+    }
+}
+
 void DataHandler::SetDynamicLightingForReference(Reference* pReference) {
     if (!pReference->GetAttachedLightData()) return;
     pReference->DetachDynamicLightFromAffectedNodes();

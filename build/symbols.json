@@ -2448,7 +2448,6 @@
     "?SetFacing@MobileActor@@UAEXM@Z": "0x00524c50",
     "?FUN_00470400@AnimationData@@QAEPAVNiPoint3@@PAV2@HH@Z": "0x00470400",
     "?Multiply@NiMatrix3@@QBEPAV1@PAV1@ABV1@@Z": "0x006e80a0",
-    "?GetLandHeightAtPosition@DataHandler@@QAE_NPBVNiPoint3@@PAM@Z": "0x0048e410",
     "?GetExteriorCellByGrid@DataHandler@@QAEPAVCell@@HH@Z": "0x00485820",
     "?ResetCombatState@MobileActor@@QAEXXZ": "0x00531c30",
     "?UpdateConstantVelocity@MobileActor@@QAEXABVNiPoint3@@@Z": "0x0055e7a0",
@@ -3188,7 +3187,6 @@
     "?SetPlayerReputation@Faction@@QAEXH@Z": "0x0050fb60",
     "?SetUnknown70@ActorAnimationController@@QAEXVNiMatrix3@@@Z": "0x0045e9b0",
     "?SetVanityDisabled@MobilePlayer@@QAEX_N@Z": "0x0050fad0",
-    "?UpdateCollisionGroupsForActiveCells@DataHandler@@QAEX_N@Z": "0x00488950",
     "?UpdateLightingForReference@DataHandler@@QAEXPAVReference@@@Z": "0x00485e40",
     "??0CrimeEvent@@QAE@XZ": "0x0051f250",
     "?CheckAlarmRadius@ProcessManager@@QAEXPAVMobileActor@@PAVIteratedList@@@Z": "0x005704b0",
@@ -3332,6 +3330,18 @@
     "?TrapSoul@Inventory@@QAE_NPAVMobileActor@@@Z": "0x0049ac30",
     "?PlaySpellVFX@@YAXPAVMagicSourceInstance@@MUVector3@@PAVReference@@HPAVStatic@@HH@Z": "0x00515d60",
     "?g_pVFXSoulTrap@@3PAVStatic@@A": "0x007cf104",
-    "?SetTargetActorAsFriendIfActive@AIPackage@@QAEXPAVMobileActor@@@Z": "0x00535730"
+    "?SetTargetActorAsFriendIfActive@AIPackage@@QAEXPAVMobileActor@@@Z": "0x00535730",
+    "?GetHeightAtPosition@Landscape@@QAE_NPBVNiPoint3@@PAM@Z": "0x004cd060",
+    "?g_pLandQueryCell@@3PAVCell@@A": "0x007c9cc0",
+    "?GetNormalAtPosition@Landscape@@QAE_NPBVNiPoint3@@PAV2@@Z": "0x004ccc30",
+    "?GetShapeAtPosition@Landscape@@QAEPAVNiTriShape@@PBVNiPoint3@@@Z": "0x004cd000",
+    "?GetNextInList@Object@@QAEPAV1@XZ": "0x006b6890",
+    "?ResetReferenceToContainer@@YAXPAVActor@@PAVReference@@@Z": "0x00495690",
+    "?AddReferencesToCollisionGrid@DataHandler@@QAEXPAVReferenceList@@@Z": "0x00488ac0",
+    "?g_bChangingCells@@3_NA": "0x007c9a78",
+    "?g_bCollisionUpdatePending@@3_NA": "0x007c9bcc",
+    "?ResetCollisionGroup@ProcessManager@@QAEXXZ": "0x0056fa80",
+    "?FindObjectByID@NonDynamicData@@QAEPAVBaseObject@@PBD@Z": "0x004b9a80",
+    "?CreateCell@NonDynamicData@@QAEPAVCell@@PBDHH@Z": "0x004b8b80"
   }
 }

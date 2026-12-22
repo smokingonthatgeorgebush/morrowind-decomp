@@ -11,6 +11,7 @@
 
 class Birthsign;
 class Cell;
+class NiTriShape;
 class Static;
 class Class;
 class Dialogue;
@@ -67,6 +68,11 @@ public:
     // Working name.
     Reference* CreateReference(Object* pObject, class NiPoint3* pPosition, class NiPoint3* pOrientation);   // 0x004c1320
     BaseObject* ResolveObject(const char* pcID);               // 0x004b8b60
+    // The object with this ID, if any. Working name.
+    BaseObject* FindObjectByID(const char* pcID);              // 0x004b9a80
+    // Adds a new object under its own ID, or a generated one when it has none;
+    // false when there is no object or its ID is taken.
+    bool AddNewObject(BaseObject* pObject);                    // 0x004b8980
     // Working name: sets a new reference up from its record and puts it in a cell.
     void PlaceReference(PhysicalObject* pObject, NiPoint3* pPosition, NiPoint3* pOrientation, bool& rbResult,
                         Reference* pReference, Cell* pCell);   // 0x004c0e80
@@ -102,6 +108,19 @@ public:
     // Marks every exterior cell whose name starts with pcName.
     void ShowLocationOnMap(const char* pcName);                // 0x004c8480
     void DrawCellMapMarker(Cell* pCell, int iUnknown);         // 0x004c8540
+    // Throws away the cloned contents of respawning containers, and empties
+    // the respawning containers placed in the cells.
+    void RespawnContainers();                                  // 0x004c3b00
+    // True for the starting cell and, outdoors, the cells next to it. Working name.
+    bool IsCellNearStartingCell(Cell* pCell);                  // 0x004c4050
+    // Makes a new cell record. Working name.
+    Cell* CreateCell(const char* pcName, int iGridX, int iGridY);   // 0x004b8b80
+    // The exterior cell holding a position, made (and *pbCreated set) when
+    // there is none yet. Working name.
+    Cell* GetOrCreateExteriorCell(NiPoint3 kPosition, bool* pbCreated);   // 0x004c1730
+    // Gives every race its skin body parts again (first-person parts and
+    // deleted ones excepted). Working name.
+    void ResolveRaceBodyParts();                               // 0x004c18a0
     void DeleteAllCellMapImages();                                       // calls Cell::DeleteMapImage(0) on every cell
     Cell* GetCellByGrid(int iX, int iY);                       // 0x004baa10
     // Working name; the result is unused by its caller.
@@ -185,6 +204,14 @@ extern unsigned int g_uiExteriorCellBufferSize;   // 0x007c9b48
 extern unsigned int g_uiInteriorCellBufferSize;   // 0x007c9b10
 extern int g_iBackgroundThreadPriority;           // 0x007c9b30: working name
 
+// The exterior cell the last land query used. Working name.
+extern Cell* g_pLandQueryCell;   // 0x007c9cc0
+
+// Set while the cells around the player change; collision updates asked for
+// meanwhile are only marked pending. Working names.
+extern bool g_bChangingCells;              // 0x007c9a78
+extern bool g_bCollisionUpdatePending;     // 0x007c9bcc
+
 extern bool g_bSoundsUnderwater;   // 0x007c9c9c: SetSoundsUnderwater's state
 
 // A sound playing on a reference (MWSE SoundEvent; only the start declared).
@@ -223,6 +250,10 @@ public:
     static void __stdcall UpdateCellLighting(Cell* pCell, Cell* pFrom);   // 0x00485a70
     // The land's height at a point; false outside the loaded land.
     bool GetLandHeightAtPosition(const NiPoint3* pPoint, float* pfHeight);   // 0x0048e410
+    // The land's normal at a point (straight up outside the loaded land).
+    bool GetLandNormalAtPosition(const NiPoint3* pPoint, NiPoint3* pNormal);   // 0x0048e530
+    // The land mesh under a point; 0 outside the loaded land and in interiors.
+    NiTriShape* GetLandShapeAtPosition(const NiPoint3* pPoint);   // 0x0048e660
     Cell* GetExteriorCellByGrid(int iGridX, int iGridY);     // 0x00485820: working name
     Cell* GetCurrentCell();                    // the cell the player is in
     NonDynamicData* GetNonDynamicData() { return m_pNonDynamicData; }   // 0x00431170 out of line
@@ -230,12 +261,17 @@ public:
     // Loaded, or (unless bCurrentOnly) still held in a cell buffer.
     bool IsCellInMemory(Cell* pCell, bool bCurrentOnly);     // 0x00484af0
     void RemoveMobilesFromCell(Cell* pCell);                 // 0x00484d80
+    // Gives the cell's actors (the player excepted) mobiles; with no cell, the
+    // current interior cell or each loaded exterior cell.
+    void AddMobilesToCell(Cell* pCell);                      // 0x00484e50
     void SetDynamicLightingForReference(Reference* pReference);   // 0x00485b00
     void UpdateLightingForReference(Reference* pReference);      // 0x00485e40
     // MWSE addTemporySound.
     void AddTemporarySound(const char* pcPath, Reference* pReference, int iPlaybackFlags, int iVolume,
                            float fPitch, bool bIsVoiceover, Sound* pSound);   // 0x0048c2b0
     void UpdateCollisionGroupsForActiveCells(bool bForce);       // 0x00488950
+    // Puts a cell list's references into the collision grid. Working name.
+    void AddReferencesToCollisionGrid(ReferenceList* pList);      // 0x00488ac0
     void IncrementLoadedRecords(int iCount); // 0x0048ed70
     float GetTotalLoadedRecordsFraction();   // 0x0048ed90: -1 when not loading
     // Sets how many records are to be loaded (0 ends the loading) and restarts the progress. Working name.

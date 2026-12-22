@@ -169,6 +169,7 @@ public:
     // Working name.
     void* GetUniqueReference();                     // 0x004f10d0
     Reference* GetReferenceToThis();                // 0x0050e590: m_pReferenceToThis
+    Object* GetNextInList();                        // 0x006b6890 (folded): m_pNextInCollection
 
     NiPointer<NiNode> m_spSceneNode;                // +0x10
     ReferenceList* m_pOwningCollection;             // +0x14

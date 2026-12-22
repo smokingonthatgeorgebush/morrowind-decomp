@@ -6,6 +6,7 @@
 #include <game/debug.h>
 #include <game/util.h>
 #include <game/water_controller.h>
+#include <game/mob_manager.h>
 #include <game/mobile.h>
 #include <game/static.h>
 #include <game/world_controller.h>
@@ -303,4 +304,91 @@ bool DataHandler::IsExteriorGridInMemory(int iX, int iY, bool bCurrentOnly) {
     if (iY < iFirstY) return false;
     bool bIn = iY < iFirstY + 3;
     return bIn;
+}
+
+bool DataHandler::GetLandHeightAtPosition(const NiPoint3* pPoint, float* pfHeight) {
+    int iX = FloatToInt(pPoint->x);
+    int iY = FloatToInt(pPoint->y);
+    if (iX % 8192 == 0 && iX > pPoint->x) iX--;
+    if (iY % 8192 == 0 && iY > pPoint->y) iY--;
+    *pfHeight = 0.0f;
+    iX >>= 13;
+    iY >>= 13;
+    if (!g_pLandQueryCell || g_pLandQueryCell->GetExteriorGridX() != iX || g_pLandQueryCell->GetExteriorGridY() != iY) {
+        g_pLandQueryCell = GetExteriorCell(iX, iY);
+    }
+    if (g_pLandQueryCell) {
+        return g_pLandQueryCell->GetOrCreateLandscape()->GetHeightAtPosition(pPoint, pfHeight);
+    }
+    return false;
+}
+
+bool DataHandler::GetLandNormalAtPosition(const NiPoint3* pPoint, NiPoint3* pNormal) {
+    int iX = FloatToInt(pPoint->x);
+    int iY = FloatToInt(pPoint->y);
+    if (iX % 8192 == 0 && iX > pPoint->x) iX--;
+    if (iY % 8192 == 0 && iY > pPoint->y) iY--;
+    pNormal->x = NiPoint3::ZERO.x;
+    pNormal->y = NiPoint3::ZERO.y;
+    pNormal->z = 1.0f;
+    iX >>= 13;
+    iY >>= 13;
+    if (!g_pLandQueryCell || g_pLandQueryCell->GetExteriorGridX() != iX || g_pLandQueryCell->GetExteriorGridY() != iY) {
+        g_pLandQueryCell = GetExteriorCell(iX, iY);
+    }
+    if (g_pLandQueryCell) {
+        return g_pLandQueryCell->GetOrCreateLandscape()->GetNormalAtPosition(pPoint, pNormal);
+    }
+    return false;
+}
+
+NiTriShape* DataHandler::GetLandShapeAtPosition(const NiPoint3* pPoint) {
+    int iX = FloatToInt(pPoint->x);
+    int iY = FloatToInt(pPoint->y);
+    if (iX % 8192 == 0 && iX > pPoint->x) iX--;
+    if (iY % 8192 == 0 && iY > pPoint->y) iY--;
+    iX >>= 13;
+    iY >>= 13;
+    if (!g_pLandQueryCell || g_pLandQueryCell->GetExteriorGridX() != iX || g_pLandQueryCell->GetExteriorGridY() != iY) {
+        g_pLandQueryCell = GetExteriorCell(iX, iY);
+    }
+    if (g_pLandQueryCell && !g_pLandQueryCell->IsInterior()) {
+        return g_pLandQueryCell->GetOrCreateLandscape()->GetShapeAtPosition(pPoint);
+    }
+    return 0;
+}
+
+void DataHandler::UpdateCollisionGroupsForActiveCells(bool bForce) {
+    if (g_bChangingCells) {
+        if (bForce) g_bCollisionUpdatePending = true;
+        return;
+    }
+    if (!g_bCollisionUpdatePending) {
+        if (!bForce && m_iCentralGridX == m_iCollisionGridOriginX && m_iCentralGridY == m_iCollisionGridOriginY) return;
+    } else {
+        g_pWorldController->m_pMobManager->m_pProcessManager->ResetCollisionGroup();
+    }
+    ClearCollisionReferenceGrid();
+    m_iCollisionGridOriginX = m_iCentralGridX;
+    m_iCollisionGridOriginY = m_iCentralGridY;
+    if (m_pCurrentInteriorCell) {
+        AddReferencesToCollisionGrid(&m_pCurrentInteriorCell->m_kPersistentRefs);
+        AddReferencesToCollisionGrid(&m_pCurrentInteriorCell->m_kActors);
+        AddReferencesToCollisionGrid(m_pCurrentInteriorCell->GetTemporaryRefs());
+    } else {
+        for (int x = 0; x < 3; x++) {
+            for (int y = 0; y < 3; y++) {
+                ExteriorCellData* pData = m_apExteriorCellData[x * 3 + y];
+                if (pData->m_iLoadingState == 1) {
+                    Cell* pCell = pData->m_pCell;
+                    if (pCell) {
+                        AddReferencesToCollisionGrid(&pCell->m_kPersistentRefs);
+                        AddReferencesToCollisionGrid(&pCell->m_kActors);
+                        AddReferencesToCollisionGrid(pCell->GetTemporaryRefs());
+                    }
+                }
+            }
+        }
+    }
+    g_bCollisionUpdatePending = false;
 }
