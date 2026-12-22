@@ -1045,3 +1045,29 @@ place: `((MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject())->...`
 member read in a switch: `ActionData& kAction = <direct lookup>->m_kActionData;`
 keeps the two offsets apart (`add eax,0xcc` and then `+0x11`), where the lookup
 through the helper folds them into one (Invisibility).
+
+## A map find called out of line
+
+The game has out-of-line copies of `_Tree::find` with `_Lbound` folded in
+(0x004571e0, 0x00456290), where an ordinary `map::find` inlines and calls
+`_Lbound`. Two things produce the call:
+
+- The container is a `std::multimap`: its find stays out of line where the
+  map's inlines. `MagicInstanceController::m_mapReferenceToSerial` is one
+  (a reference can have several casts), and its callers walk every entry with
+  the key.
+- More inline sites after the find shrink its share of the budget (see "The
+  inlining budget"). In `RetireMagicCastedByActor` (0x00454ec0) an inline
+  `GetStateBlock()` getter after the lookup pushed the serial map's find out of
+  line; with the plain field read, find inlined and called `lower_bound`. A
+  loop whose condition the original repeats (once before the loop, once at its
+  end) has two finds: the first gets the smaller share and is the one called.
+
+## A character spilled just before the glyph lookup
+
+When the original stores a character to the stack only right before a
+table lookup (`cmp al,0x80; mov [esp+x],al; jb ...`), don't keep it in a named
+local from the top of the loop. Read `pcText[i]` in each earlier test and take
+the copy at the lookup: `unsigned char c = pcText[i]; if (c >= 0x80) c =
+g_aucFontCharMap[c];` (`Font::WrapTextInPlace`, 0x0040bbc0). A named local
+read once at the top is stored at once.

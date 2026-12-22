@@ -3367,6 +3367,15 @@
     "?DrawMarkupText@Font@@QAEHPAXPAVMobileActor@@MMMPADHH0_N@Z": "0x0040b500",
     "??_F?$NiPointer@VNiProperty@@@@QAEXXZ": "0x0040b080",
     "??1?$NiPointer@VNiProperty@@@@QAE@XZ": "0x0040a880",
-    "?Load@Font@@QAEXXZ": "0x0040c7b0"
+    "?Load@Font@@QAEXXZ": "0x0040c7b0",
+    "?find@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$multimap@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@QAE?AViterator@12@ABQAVReference@@@Z": "0x004571e0",
+    "?_Inc@const_iterator@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$multimap@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@QAEXXZ": "0x00457250",
+    "?find@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@QAE?AViterator@12@ABI@Z": "0x00456290",
+    "?InterruptCasting@MagicInstanceController@@QAEXPAVReference@@@Z": "0x00455610",
+    "?Process@MagicSourceInstance@@QAEXM@Z": "0x00514380",
+    "?RetireMagicBySerial@MagicInstanceController@@QAEXI@Z": "0x00455070",
+    "?GetSerialForReference@MagicInstanceController@@QAEIPAVReference@@I@Z": "0x00455410",
+    "?RetireMagicCastedByActor@MagicInstanceController@@QAEXPAVReference@@@Z": "0x00454ec0",
+    "?GetMagnitudeForIndex@MagicSourceInstance@@QAEHH@Z": "0x00518380"
   }
 }
