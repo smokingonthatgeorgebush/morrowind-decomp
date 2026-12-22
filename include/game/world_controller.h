@@ -18,6 +18,7 @@ class ItemData;
 class IteratedList;
 class InventoryData;
 class MenuController;
+class VFXManager;
 class Cell;
 class Fader;
 class NiCamera;
@@ -189,7 +190,7 @@ public:
     SplashController* m_pSplashController;   // +0x068
     IteratedList* m_pJournalController;      // +0x06C
     MagicInstanceController* m_pMagicInstanceController;   // +0x070
-    void* m_pVFXManager;                     // +0x074
+    VFXManager* m_pVFXManager;               // +0x074
     int m_iViewWidth;                        // +0x078
     int m_iViewHeight;                       // +0x07C
     int m_iBitDepth;                         // +0x080

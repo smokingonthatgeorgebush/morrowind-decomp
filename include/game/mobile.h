@@ -538,6 +538,9 @@ public:
     // Magicka, encumbrance and fatigue from the attributes; pChanged limits
     // the work to what depends on that statistic (0: everything).
     void CalcDerivedStats(Statistic* pChanged);                // 0x00527bc0
+    // Whether the actor stands in water deeper than its swim height (plus
+    // fDepth). Working name.
+    bool IsUnderwater(float fDepth);                           // 0x005293b0
     bool IsNotKnockedDownOrOut();                              // 0x00527580
     int GetGoldHeld();                                         // 0x0052b450
     bool IsKnockedDown();                                      // 0x005275d0

@@ -2275,7 +2275,7 @@
     "?SetNodeAlpha@@YAXPAVNiNode@@M@Z": "0x00467790",
     "?g_aiMagicEffectNameSettings@@3PAHA": "0x0079454c",
     "?SwapWithPrevious@Element@@QAEXH@Z": "0x00583420",
-    "?UI_ShowItemRemovedMessage@@YAXPAVBaseObject@@HH@Z": "0x005d2150",
+    "?UI_ShowItemRemovedMessage@@YAXPAVBaseObject@@PAVItemData@@H@Z": "0x005d2150",
     "?g_pGoldItem@@3PAVBaseObject@@A": "0x00791c60",
     "?GetTemporaryRefs@Cell@@QAEPAVReferenceList@@XZ": "0x004de060",
     "?AnimIdleUpdate@Reference@@QAEXXZ": "0x004e6e20",
@@ -3314,6 +3314,15 @@
     "??4?$NiPointer@VNiLight@@@@QAEAAV0@PAVNiLight@@@Z": "0x00471b00",
     "?DetachSoundNode@CreatureInstance@@QAEXPAVReference@@@Z": "0x0049edd0",
     "?UpdateOffhand@MobileActor@@QAEXXZ": "0x0052d5b0",
-    "?DetachEffectNode@CreatureInstance@@QAEXPAVReference@@@Z": "0x0049ee50"
+    "?DetachEffectNode@CreatureInstance@@QAEXPAVReference@@@Z": "0x0049ee50",
+    "?ModAlpha@Fader@@QAEXMM@Z": "0x004099c0",
+    "?CalcSunDamageScalar@WeatherController@@QAEMXZ": "0x00440630",
+    "?CanonicalCopy@EquipmentStack@@SAPAU1@PAU1@@Z": "0x00465420",
+    "?Remove@VFXManager@@QAEXPAVVisualEffect@@@Z": "0x00468d00",
+    "?RemoveItemCount@Inventory@@QAEHPAVMobileActor@@PAVBaseObject@@PAVItemData@@H_N@Z": "0x00499550",
+    "?IsUnderwater@MobileActor@@QAE_NM@Z": "0x005293b0",
+    "?SetOpacity@ActorAnimationController@@QAEXM@Z": "0x00542030",
+    "??_R0X@8": "0x00788778",
+    "??_R0PAX@8": "0x007887f8"
   }
 }

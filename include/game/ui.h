@@ -720,7 +720,7 @@ void UI_OpenNameMenu();                          // 0x005f8490
 void UI_RefreshRaceSexMenu();                    // 0x0060bcb0
 void UI_OpenBirthSignMenu();                     // 0x005aaa20
 // The message for gold gained or lost. Working name.
-void UI_ShowItemRemovedMessage(BaseObject* pItem, int iUnknown, int iCount);   // 0x005d2150
+void UI_ShowItemRemovedMessage(BaseObject* pItem, class ItemData* pItemData, int iCount);   // 0x005d2150
 extern BaseObject* g_pGoldItem;                 // 0x00791c60: working name
 void UI_UpdateStatsPane();                     // 0x006266d0
 void UI_UpdateFillBar(UI_ID id, float fCurrent, float fMax);   // 0x006262d0

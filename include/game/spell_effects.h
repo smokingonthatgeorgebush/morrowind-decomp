@@ -8,15 +8,39 @@
 #include <game/magic_instance.h>
 #include <game/reference.h>
 
+class ItemData;
 class Statistic;
 class Static;
+class VisualEffect;
 
 // One effect applied to one target. Only the fields used here are declared.
 struct MagicEffectInstance {
-    Reference* m_pTarget;     // +0x00
-    char m_pad04[0x10];
-    int m_iState;             // +0x14
+    Reference* m_pTarget;                 // +0x00
+    float m_fResistedPercent;             // +0x04
+    int m_iMagnitude;                     // +0x08
+    float m_fTimeActive;                  // +0x0C
+    float m_fCumulativeMagnitude;         // +0x10
+    int m_iState;                         // +0x14
+    VisualEffect* m_pVisual;              // +0x18
+    // What the effect made or works on (MWSE createdData): a bound item (the
+    // gloves use both), the item a Disintegrate effect wears down. The Sound
+    // effect keeps its sound in the first one's m_pObject.
+    EquipmentStack* m_apCreatedData[2];   // +0x1C
+    EquipmentStack* m_pLastUsedWeapon;    // +0x24
+    EquipmentStack* m_pLastUsedArmor;     // +0x28
+    EquipmentStack* m_pLastUsedShield;    // +0x2C
+    EquipmentStack* m_pLastUsedLight;     // +0x30
+    EquipmentStack* m_pLastUsedEnchItem;  // +0x34
 };
+MW_ASSERT_SIZE(MagicEffectInstance, 0x38);
+
+// Takes one of an item out of the reference's inventory, unequipping it first,
+// and out of the player's inventory menu. The item data is deleted when
+// bDeleteItemData is set. Working name.
+void RemoveItemFromReference(Reference* pReference, BaseObject* pItem, ItemData* pItemData, bool bDeleteItemData);   // 0x00465700
+// Ends one of an effect's created items (a bound item): tells the player, takes
+// it away and frees the stack. Working name.
+void RemoveCreatedItem(MagicEffectInstance* pInstance, int iIndex);   // 0x00465670
 
 // Setting an instance to this state ends it. Working name.
 const int MAGIC_EFFECT_STATE_RETIRED = 7;

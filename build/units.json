@@ -117513,6 +117513,42 @@
         {
           "address": "0x00464f20",
           "name": "?SpellEffectStuntedMagicka@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00463b90",
+          "name": "?SpellEffectSpellAbsorption@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x0045f750",
+          "name": "?SpellEffectLevitate@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00460be0",
+          "name": "?SpellEffectChameleon@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00460d30",
+          "name": "?SpellEffectInvisibility@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x004614f0",
+          "name": "?SpellEffectBlind@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00461690",
+          "name": "?SpellEffectSound@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00460780",
+          "name": "?SpellEffectDisintegrateWeapon@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00465700",
+          "name": "?RemoveItemFromReference@@YAXPAVReference@@PAVBaseObject@@PAVItemData@@_N@Z"
+        },
+        {
+          "address": "0x0045f9a0",
+          "name": "?SpellEffectLock@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         }
       ]
     },
@@ -122345,6 +122381,16 @@
         {
           "address": "0x004697c0",
           "name": "?Update@VFXManager@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/spell_effects_bound.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00465670",
+          "name": "?RemoveCreatedItem@@YAXPAUMagicEffectInstance@@H@Z"
         }
       ]
     }

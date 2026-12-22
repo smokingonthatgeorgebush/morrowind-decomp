@@ -1,7 +1,13 @@
 // The magic effect handlers: effects that move one of the target's values, the
 // cures, bound armour and a few others.
 #include <game/actor.h>
+#include <game/game.h>
+#include <game/audio_controller.h>
 #include <game/creature.h>
+#include <game/fader.h>
+#include <game/inventory_data.h>
+#include <game/item_data.h>
+#include <game/data_handler.h>
 #include <game/magic.h>
 #include <game/magic_effect.h>
 #include <game/mobile.h>
@@ -9,6 +15,8 @@
 #include <game/static.h>
 #include <game/statistic.h>
 #include <game/ui.h>
+#include <game/vfx_manager.h>
+#include <game/weather_controller.h>
 #include <game/world_controller.h>
 
 // The applied-once flag is tested in the argument itself: through a helper VC6
@@ -205,6 +213,263 @@ inline void UpdateBar(const UI_ID& id, Statistic* const& pStat) {
 }
 #define IS_PLAYER(pReference) Same((pReference)->GetAttachedMobileObject(), g_pWorldController->GetMobilePlayer())
 #define UPDATE_BAR(id, pStat) UpdateBar(id, pStat)
+
+// Spell Absorption and Reflect (effects 67 and 68). Nothing changes here: the
+// spells that land read the magnitude.
+SPELL_EFFECT(SpellEffectSpellAbsorption) { CHANGE_VALUE(true, 0, typeid(void*), NO_RESIST_ATTRIBUTE); }
+
+// Levitate (effect 10). Where levitation is disabled it ends at once, with a
+// message.
+SPELL_EFFECT(SpellEffectLevitate) {
+    if (!g_pWorldController->m_bFlagLevitationDisabled) {
+        MobileActor* pMobile = Target(pInstance);
+        int* piLevitate = &pMobile->m_aiEffectAttributes[EFFECT_ATTRIBUTE_LEVITATE];
+        CHANGE_VALUE(true, piLevitate, typeid(int), NO_RESIST_ATTRIBUTE);
+        pMobile->SetLevitating(*piLevitate > 0);
+        if (!pMobile->GetMovementBit(13) && !pMobile->GetMovementSwimming()) pMobile->JumpingFalling(true);
+    } else {
+        UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x242), 0, true);
+        pInstance->m_iState = MAGIC_EFFECT_STATE_RETIRED;
+        if (pInstance->m_pVisual) {
+            g_pWorldController->m_pVFXManager->Remove(pInstance->m_pVisual);
+            pInstance->m_pVisual = 0;
+        }
+    }
+}
+
+// Paralyze (effect 45): the actor stops where it is, and drops if it flies.
+// NOT MATCHING YET (0x00461350): the original stores the AI state before it
+// loads the vtable for the call after it, and uses eax for the vtable and the
+// last flag test (one byte shorter). Tried: SetAIBehaviorState, a separate
+// MobileActor or ActionData pointer for the stores, and the flag tests written
+// out or through parameterless accessors, and the target looked up without
+// Target().
+SPELL_EFFECT(SpellEffectParalyze) {
+    MobileActor* pMobile = Target(pInstance);
+    int* piParalyze = &pMobile->m_aiEffectAttributes[EFFECT_ATTRIBUTE_PARALYZE];
+    CHANGE_VALUE(true, piParalyze, typeid(int), EFFECT_ATTRIBUTE_RESIST_PARALYSIS);
+    if (*piParalyze > 0) {
+        if (!pMobile->GetActorBit(9)) pMobile->SetInstantVelocity(NiPoint3::ZERO);
+        if (pMobile->GetMovementBit(13)) {
+            if (pMobile->IsActor()) {
+                if (!pMobile->IsUnderwater(64.0f)) {
+                    pMobile->m_kActionData.m_cAIBehaviorState = 15;
+                    pMobile->JumpingFalling(true);
+                } else {
+                    pMobile->SetImpulseVelocity(NiPoint3::ZERO);
+                    pMobile->m_kActionData.m_cAIBehaviorState = -1;
+                    pMobile->ClearUseAirPhysicsFlag();
+                }
+            } else {
+                pMobile->ClearMovementFlags();
+                pMobile->JumpingFalling(true);
+            }
+        } else if (pMobile->GetMovementSwimming()) {
+            if (pMobile->IsActor()) pMobile->m_kActionData.m_cAIBehaviorState = 14;
+            else pMobile->ClearMovementFlags();
+        }
+        if (!pMobile->GetMovementBit(14)) {
+            pMobile->ClearMovementFlags();
+            pMobile->SetImpulseVelocity(NiPoint3::ZERO);
+        }
+    }
+}
+
+// Invisibility (effect 39): the actor fades, to a quarter for the player. An
+// attack or a cast (attack states 3, 4, 10 and 16) breaks it.
+// The attack state is read through a reference to the action data, looked up
+// without Target(): VC6 then adds the two offsets apart.
+SPELL_EFFECT(SpellEffectInvisibility) {
+    int iBefore = Target(pInstance)->m_aiEffectAttributes[EFFECT_ATTRIBUTE_INVISIBILITY];
+    CHANGE_VALUE(true, &Target(pInstance)->m_aiEffectAttributes[EFFECT_ATTRIBUTE_INVISIBILITY], typeid(int), NO_RESIST_ATTRIBUTE);
+    ActorAnimationController* pController = Target(pInstance)->GetAnimationController();
+    if (Target(pInstance)->GetAnimationController()) {
+        int iInvisibility = Target(pInstance)->m_aiEffectAttributes[EFFECT_ATTRIBUTE_INVISIBILITY];
+        if (iInvisibility > 0) {
+            if (iInvisibility != iBefore || pController->GetOpacity() == 1.0f) {
+                MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer();
+                if (pPlayer == Target(pInstance)) pController->SetOpacity(0.25f);
+                else pController->SetOpacity(0.05f);
+            }
+        } else {
+            pController->SetOpacity(1.0f);
+        }
+    }
+    if (pInstance->m_iState != MAGIC_EFFECT_STATE_RETIRED) {
+        ActionData& kAction = ((MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject())->m_kActionData;
+        switch (kAction.m_ucAnimStateAttack) {
+        case 3:
+        case 4:
+        case 10:
+        case 16:
+            pInstance->m_iState = MAGIC_EFFECT_STATE_ENDING;
+            break;
+        }
+    }
+}
+
+// Chameleon (effect 40): the actor fades by its chameleon value, to at most
+// 75% and, for the player, at least 25%. Invisibility, if any, wins. The
+// opacity calls look the target up without Target(), so that the opacity is
+// worked out before it.
+SPELL_EFFECT(SpellEffectChameleon) {
+    int iBefore = Target(pInstance)->m_aiEffectAttributes[EFFECT_ATTRIBUTE_CHAMELEON];
+    CHANGE_VALUE(true, &Target(pInstance)->m_aiEffectAttributes[EFFECT_ATTRIBUTE_CHAMELEON], typeid(int), NO_RESIST_ATTRIBUTE);
+    if (Target(pInstance)->m_aiEffectAttributes[EFFECT_ATTRIBUTE_INVISIBILITY] > 0) return;
+    if (!Target(pInstance)->GetAnimationController()) return;
+    int iNow = Target(pInstance)->m_aiEffectAttributes[EFFECT_ATTRIBUTE_CHAMELEON];
+    if (iNow > 0) {
+        if (iBefore == iNow && Target(pInstance)->GetAnimationController()->GetOpacity() < 1.0f) return;
+        int iChameleon = Target(pInstance)->m_aiEffectAttributes[EFFECT_ATTRIBUTE_CHAMELEON];
+        if (iChameleon >= 75) iChameleon = 75;
+        MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer();
+        if (pPlayer == Target(pInstance) && iChameleon <= 25) iChameleon = 25;
+        ((MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject())->GetAnimationController()->SetOpacity(1.0f - iChameleon * 0.01f);
+    } else {
+        ((MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject())->GetAnimationController()->SetOpacity(1.0f);
+    }
+}
+
+// Blind (effect 47). The player's view darkens through the blindness fader;
+// other actors keep the value, which their attacks read.
+SPELL_EFFECT(SpellEffectBlind) {
+    if (IS_PLAYER(pInstance->m_pTarget)) {
+        int iBlind = 0;
+        CHANGE_VALUE(true, &iBlind, typeid(int), EFFECT_ATTRIBUTE_RESIST_MAGICKA);
+        if (iBlind) {
+            float fAlpha = iBlind * 0.01f;
+            if (fAlpha > 1.0f) fAlpha = 1.0f;
+            else if (fAlpha < -1.0f) fAlpha = -1.0f;
+            g_pWorldController->m_pBlindnessFader->ModAlpha(fAlpha, 0.0f);
+            if (!g_pDataHandler->m_pNonDynamicData->m_bIsSavingOrLoading) {
+                g_pWorldController->GetMobilePlayer()->ModEffectAttribute(EFFECT_ATTRIBUTE_BLIND, -iBlind, false);
+            }
+        }
+    } else if (Target(pInstance)) {
+        MobileActor* pMobile = Target(pInstance);
+        int iBlind = pMobile->m_aiEffectAttributes[EFFECT_ATTRIBUTE_BLIND];
+        CHANGE_VALUE(true, &iBlind, typeid(int), EFFECT_ATTRIBUTE_RESIST_MAGICKA);
+        if (!g_pDataHandler->m_pNonDynamicData->m_bIsSavingOrLoading) {
+            pMobile->m_aiEffectAttributes[EFFECT_ATTRIBUTE_BLIND] = iBlind;
+        }
+    }
+}
+
+// Sound (effect 48): the player hears a noise, louder the stronger the effect.
+SPELL_EFFECT(SpellEffectSound) {
+    if (!Target(pInstance)) {
+        pInstance->m_iState = MAGIC_EFFECT_STATE_RETIRED;
+        return;
+    }
+    int iBefore = Target(pInstance)->m_aiEffectAttributes[EFFECT_ATTRIBUTE_SOUND];
+    if (!CHANGE_VALUE(false, &Target(pInstance)->m_aiEffectAttributes[EFFECT_ATTRIBUTE_SOUND], typeid(int), EFFECT_ATTRIBUTE_RESIST_MAGICKA)) return;
+    if (!IS_PLAYER(pInstance->m_pTarget)) return;
+    int iNow = Target(pInstance)->m_aiEffectAttributes[EFFECT_ATTRIBUTE_SOUND];
+    if (iNow < iBefore) {
+        Reference* pPlayerReference = g_pWorldController->GetMobilePlayer()->m_pReference;
+        Sound* pSound = g_pDataHandler->AddSoundById("magic sound", pPlayerReference, 1, (unsigned char)(iBefore - iNow), 1.0f, 0);
+        if (pSound) {
+            pInstance->m_apCreatedData[0] = new EquipmentStack;
+            pInstance->m_apCreatedData[0]->m_pObject = (BaseObject*)pSound;
+        }
+    } else if (pInstance->m_apCreatedData[0]) {
+        if (pInstance->m_apCreatedData[0]->m_pObject) {
+            g_pDataHandler->RemoveSound((Sound*)pInstance->m_apCreatedData[0]->m_pObject, g_pWorldController->GetMobilePlayer()->m_pReference);
+        }
+        delete pInstance->m_apCreatedData[0];
+        pInstance->m_apCreatedData[0] = 0;
+    }
+}
+
+// The record type of an object. Taking the object as an argument makes VC6
+// load it into eax and point ecx at the tag with lea, as the original does.
+inline int ObjectType(BaseObject* pObject) {
+    return pObject->m_kObjectType.Get();
+}
+
+// Plays an effect's sound at the target, at the effects volume, after warning
+// when the target is not a reference.
+#define EFFECT_SOUND(pReference, pcSound) \
+    if ((pReference) && ObjectType(pReference) != 0x52464552) {   /* REFR */ \
+        ReportWarning("SpellEffect adding sound '" pcSound "' for invalid target!"); \
+    } \
+    g_pDataHandler->AddSoundById(pcSound, (pReference), 0, \
+        g_pWorldController->m_pAudioController->m_ucVolumeEffects * g_pWorldController->m_pAudioController->m_ucVolumeMaster / 250, 1.0f, 0);
+
+// Lock (effect 12): locks a door or a container that is not organic, unless it
+// is already locked at least as tightly.
+SPELL_EFFECT(SpellEffectLock) {
+    int iLevel = 0;
+    CHANGE_VALUE(true, &iLevel, typeid(int), NO_RESIST_ATTRIBUTE);
+    if (iLevel <= 0) return;
+    if (ObjectType(pInstance->m_pTarget->m_pBaseObject) != 0x524F4F44         // DOOR
+        && ObjectType(pInstance->m_pTarget->m_pBaseObject) != 0x544E4F43) {  // CONT
+        return;
+    }
+    if (ObjectType(pInstance->m_pTarget->m_pBaseObject) == 0x544E4F43
+        && ((Actor*)pInstance->m_pTarget->m_pBaseObject)->IsOrganic()) {
+        return;
+    }
+    LockData* pLock = (LockData*)pInstance->m_pTarget->GetAttachedLockData();
+    if (!pLock) {
+        pLock = pInstance->m_pTarget->GetOrAddLockData();
+        pLock->m_pKey = 0;
+        pLock->m_pTrap = 0;
+    }
+    if ((pLock->m_iLocked & 1) && pLock->m_iLevel >= iLevel) return;
+    pLock->m_iLocked |= 1;
+    pLock->m_iLevel = iLevel;
+    pInstance->m_pTarget->SetObjectModified(true);
+    EFFECT_SOUND(pInstance->m_pTarget, "Open Lock")
+    UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x5AA), 0, true);
+    g_pGame->ClearTarget();
+}
+
+// Disintegrate Weapon (effect 37): wears down an NPC's readied weapon and
+// unequips it once it breaks. Any other target retires the effect. The
+// resistance passed is Sanctuary's, as in the original.
+SPELL_EFFECT(SpellEffectDisintegrateWeapon) {
+    if (pInstance->m_pTarget->m_pBaseObject->IsActorInstance()
+        && (ObjectType(pInstance->m_pTarget->m_pBaseObject) == 0x4343504E        // NPCC
+            || ObjectType(pInstance->m_pTarget->m_pBaseObject) == 0x5F43504E)) {  // NPC_
+        Actor* pActor = (Actor*)pInstance->m_pTarget->m_pBaseObject;
+        if (pInstance->m_apCreatedData[0] || pInstance->m_iState >= MAGIC_EFFECT_STATE_ENDING
+            || ((pInstance->m_apCreatedData[0] = EquipmentStack::CanonicalCopy(Target(pInstance)->m_pReadiedWeapon)) != 0
+                && pInstance->m_apCreatedData[0]->m_pItemData)) {
+            if (pInstance->m_apCreatedData[0] && pInstance->m_apCreatedData[0]->m_pItemData) {
+                CHANGE_VALUE(false, &pInstance->m_apCreatedData[0]->m_pItemData->m_iCondition, typeid(int), EFFECT_ATTRIBUTE_SANCTUARY);
+            } else {
+                CHANGE_VALUE(false, 0, typeid(void), EFFECT_ATTRIBUTE_SANCTUARY);
+            }
+            if (pInstance->m_apCreatedData[0] && pInstance->m_apCreatedData[0]->m_pItemData && pInstance->m_apCreatedData[0]->m_pItemData->m_iCondition < 1) {
+                pInstance->m_apCreatedData[0]->m_pItemData->m_iCondition = 0;
+                pActor->UnequipItem(pInstance->m_apCreatedData[0]->m_pObject, true, (MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject(), true,
+                                    pInstance->m_apCreatedData[0]->m_pItemData);
+                pInstance->m_apCreatedData[0] = 0;
+                pInstance->m_iState = MAGIC_EFFECT_STATE_ENDING;
+            }
+            return;
+        }
+    }
+    pInstance->m_iState = MAGIC_EFFECT_STATE_RETIRED;
+}
+
+// Sun Damage (effect 135): the magnitude scaled by how strongly the sun burns.
+// NOT MATCHING YET (0x00464bb0): the original compares the stored product with
+// 0 and pops it, then reloads fDamage for both arms; VC6 keeps it on the FPU
+// stack (fcom, or fld st(0) with the assignment inside the condition). Tried:
+// the absolute value as a ternary, inline helpers by value and by reference,
+// if/else with returns, a bool local, and reads through a pointer.
+SPELL_EFFECT(SpellEffectSunDamage) {
+    float fDamage = 0.0f;
+    CHANGE_VALUE(false, &fDamage, typeid(float), NO_RESIST_ATTRIBUTE);
+    MobileActor* pMobile = Target(pInstance);
+    fDamage *= g_pWorldController->m_pWeatherController->CalcSunDamageScalar();
+    if (!(fDamage > 0.0f ? fDamage < 0.001f : -fDamage < 0.001f)) {
+        ModStatisticByEffect(&pMobile->m_kHealth, fDamage, false, false, false);
+        pMobile->TakeDamage(fDamage, false);
+    }
+}
 
 // Drain and Damage Magicka, and the same for fatigue.
 #define DAMAGE_BAR_EFFECT(name, bIncreases, kStat, id, eResist) \
@@ -530,3 +795,19 @@ SPELL_EFFECT(SpellEffectAbsorbSkill) {
 
 INTERVENTION_EFFECT(SpellEffectDivineIntervention, g_bDivineInterventionRunning, g_pDivineMarker)
 INTERVENTION_EFFECT(SpellEffectAlmsiviIntervention, g_bAlmsiviInterventionRunning, g_pTempleMarker)
+
+// Lives apart from RemoveCreatedItem (spell_effects_bound.cpp), its caller,
+// which the original does not inline it into.
+void RemoveItemFromReference(Reference* pReference, BaseObject* pItem, ItemData* pItemData, bool bDeleteItemData) {
+    Actor* pActor = (Actor*)pReference->m_pBaseObject;
+    MobileActor* pMobile = (MobileActor*)pReference->GetAttachedMobileObject();
+    if (pActor->m_kInventory.Contains(pItem)) {
+        pActor->UnequipItem(pItem, true, pMobile, true, pItemData);
+        pActor->m_kInventory.RemoveItemCount(pMobile, pItem, pItemData, 1, bDeleteItemData);
+        if (pMobile == g_pWorldController->GetMobilePlayer()) {
+            InventoryTile* pTile = g_pWorldController->m_pInventoryData->FindTileForItem(pItem, pItemData, 2);
+            if (pTile) g_pWorldController->m_pInventoryData->RemoveTile(pTile, true);
+        }
+    }
+    if (bDeleteItemData && pItemData) delete pItemData;
+}
