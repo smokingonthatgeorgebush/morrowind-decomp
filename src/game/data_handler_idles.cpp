@@ -82,7 +82,10 @@ void DataHandler::UpdateAllIdles() {
 }
 
 // NOT MATCHING YET (0x00485c50): eax and ecx are swapped in the neighbour cell
-// lookup (4 bytes).
+// lookup (4 bytes): the original reloads this into ecx and the cell data into
+// eax. Tried: an ExteriorCellData local, the index in a local or reordered,
+// the lookup twice in the call, and a static inline helper taking this (the
+// per-case reload idiom).
 void DataHandler::UpdateAllLights() {
     for (int x = 0; x < 3; x++) {
         for (int y = 0; y < 3; y++) {
