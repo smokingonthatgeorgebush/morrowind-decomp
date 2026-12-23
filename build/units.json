@@ -118035,6 +118035,10 @@
         {
           "address": "0x00487070",
           "name": "?UnloadCells@DataHandler@@QAEX_N@Z"
+        },
+        {
+          "address": "0x0048a1f0",
+          "name": "?ReleaseBufferedExteriorCells@DataHandler@@QAEX_N@Z"
         }
       ]
     },

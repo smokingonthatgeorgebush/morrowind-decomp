@@ -40,7 +40,9 @@ static inline bool CellInMemory(DataHandler* pHandler, Cell* pCell, bool bCurren
 // setl, each exit reloading the grid pointer) and tests it once before the
 // release; VC6 folds ours into the branches. Tried a bool local, a result
 // variable in GridInMemory, an int return (materialises on the stack), the
-// bCurrentOnly parameter passed through, ? true : false, and continue.
+// bCurrentOnly parameter passed through, ? true : false, and continue. A
+// ?: of inline helpers (as in PrepareGridAroundCell) gives 373 bytes and moves
+// the interior branch after the release.
 void DataHandler::ClearBackgroundLoadGrid() {
     g_ucGridEdgesLoading = 0;
     for (int i = 0; i < 5; i++) {

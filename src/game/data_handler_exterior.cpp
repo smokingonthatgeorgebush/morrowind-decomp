@@ -159,26 +159,33 @@ void* DataHandler::FindLandRenderData(void* pOwner) {
 // branch out after the exterior one (180 bytes against our 176). Tried:
 // nested and continue forms, a goto to the loop end, exterior-first ordering,
 // min-corner locals.
+// True when a buffered cell is still needed: the current interior cell, or an
+// exterior cell in the 3x3 around the player while outside.
+static inline bool IsBufferedCellNeeded(DataHandler* pHandler, Cell* pCell) {
+    if (pCell) {
+        if (!pCell->IsInterior()) {
+            int iY = pCell->GetExteriorGridY();
+            int iX = pCell->GetExteriorGridX();
+            if (pHandler->m_pCurrentInteriorCell) return false;
+            int iMinX = pHandler->m_iCentralGridX - 1;
+            int iMinY = pHandler->m_iCentralGridY - 1;
+            if (iX < iMinX) return false;
+            if (iX >= iMinX + 3) return false;
+            if (iY < iMinY) return false;
+            if (iY >= iMinY + 3) return false;
+            return true;
+        }
+        if (pHandler->m_pCurrentInteriorCell == pCell) return true;
+    }
+    return false;
+}
+
 void DataHandler::ReleaseBufferedExteriorCells(bool bKeepNeeded) {
     for (unsigned int i = 0; i < g_uiExteriorCellBufferSize; i++) {
-        Cell* pCell = m_ppExteriorCellBuffer[i];
-        if (pCell) {
-            if (bKeepNeeded && pCell) {
-                if (!pCell->IsInterior()) {
-                    int iY = pCell->GetExteriorGridY();
-                    int iX = pCell->GetExteriorGridX();
-                    if (!m_pCurrentInteriorCell) {
-                        int iMinX = m_iCentralGridX - 1;
-                        int iMinY = m_iCentralGridY - 1;
-                        if (iX >= iMinX && iX < iMinX + 3 && iY >= iMinY && iY < iMinY + 3) continue;
-                    }
-                } else if (m_pCurrentInteriorCell == pCell) {
-                    continue;
-                }
-            }
-            m_pNonDynamicData->ReleaseCell(m_ppExteriorCellBuffer[i]);
-            m_ppExteriorCellBuffer[i] = 0;
-        }
+        if (!m_ppExteriorCellBuffer[i]) continue;
+        if (bKeepNeeded && IsBufferedCellNeeded(this, m_ppExteriorCellBuffer[i])) continue;
+        m_pNonDynamicData->ReleaseCell(m_ppExteriorCellBuffer[i]);
+        m_ppExteriorCellBuffer[i] = 0;
     }
 }
 

@@ -1197,3 +1197,72 @@ and an `_$E<n>` destructor stub. Name the guard and the object in
 `_?s@?<k>??Func...@4VStatistic@@A`, as the tool prints them). The stub is a
 file-local symbol, so it resolves only when it is registered in the same unit
 (`SpellEffectCharm`, `_$E35`).
+
+## Pass a smart pointer's raw member to avoid a conversion call
+
+Passing an `NiPointer` where a raw pointer is expected (or casting it) can
+emit an out-of-line conversion call. `spProperty.m_pObject` passes the raw
+pointer with no call, as the original does (`DataHandler::UpdateCollisionBoxes`).
+
+## A null-tested downcast
+
+`if (p) return IsKindOf(p) ? p : 0; return 0;` gives the original's node cast;
+the same expression written inline as `p ? (IsKindOf(p) ? p : 0) : 0` matched
+too (`UpdateCollisionBoxes`).
+
+## One `return false` after both loops
+
+When an interior and an exterior search loop share one epilogue, write
+`if (...) { loop } else { loop } return false;` with the `return true` inside
+each loop: separate `return false`s duplicate the epilogue
+(`DataHandler::FindCellInLoadingState`).
+
+## Declaration order and if-assignment instead of a ternary
+
+`unsigned int uiTotal = 0;` declared first and `int iCount = 25; if (iMode != 2) iCount = g;`
+instead of `iMode != 2 ? g : 25` fixed the instruction order
+(`DataHandler::CountRecordsToLoad`).
+
+## Keep the original's redundant null test
+
+Passing the array element `m_ppExteriorCellBuffer[i]` to an inline helper that
+tests for null keeps the original's second test; a null-checked local lets VC6
+drop it (`DataHandler::UnloadCells`, `ReleaseOldestExteriorCell`).
+
+## Duplicated tail code is a duplicated inline helper
+
+When the original repeats the same block in two branches (interior and
+exterior), the source calls one inline helper from both. Lists walked in
+different orders need separate selector helpers (`DataHandler::SetupCellReferences`).
+
+## The case label after a `for` needs braces
+
+VC6 leaks a `for` loop variable to the end of the enclosing scope, so a later
+`case` label skips its initialisation (C2360). Brace the case body.
+
+## Only earlier-defined functions are inlined
+
+In one file, a function defined *after* its caller is still called out of
+line; one defined before is inlined (`UnloadCells` calls the later
+`IsExteriorGridInMemory` but inlines `UnloadLoadedExteriorCells`).
+
+## A classifying switch as an inline bool helper
+
+When the original runs a type switch first and then tests a pointer once for
+all the matching cases, write the switch as an inline `bool` helper and test
+`IsX(...) && pPicks` once. A `switch` whose cases attach directly gives a
+different block order and stack slot. Inside the helper, `if (flags & 2) return true; break;`
+gives `test byte [..],2`, where `return (flags & 2) != 0` materialises a bool
+(`DataHandler::AttachReferenceToCellRoots`).
+
+## Getter call order in a sum
+
+`g_fTimer = g_pWorldController->GetDeltaTime() + g_fTimer;` loads the delta
+first (`fld [wc+0x2C]; fadd [timer]`). Writing `g_fTimer += m_fDeltaTime` or
+reading the field directly loads the timer first (`UpdateEnvironmentalSounds`).
+
+## A call in the comparison, not a local
+
+`if (TES3_Rand(0) % 100 < GetGameSettingValue(x))` keeps the setting in a
+spilled slot and a zero in `ebx`, as the original does; an `int iOdds` local
+takes `ebx` (`ActorAnimationController::StartCastAnimation`).
