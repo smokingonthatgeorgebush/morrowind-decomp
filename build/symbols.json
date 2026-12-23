@@ -1514,11 +1514,8 @@
     "?m_RTTI@NiTriBasedGeomData@@2VNiRTTI@@B": "0x007dee7c",
     "??1InfixToPostfix@@QAE@XZ": "0x006e9a00",
     "?Parse@InfixToPostfix@@QAEPADPBD_N@Z": "0x00478620",
-    "?ParseArgument@ScriptCompiler@@QAEHXZ": "0x004fd0c0",
     "?ParseVariableReference@ScriptCompiler@@QAEDPAHH@Z": "0x004fc900",
     "?GetVariableType@ScriptCompiler@@QAEHPBD@Z": "0x004fc090",
-    "?ParseExpression@ScriptCompiler@@QAEHXZ": "0x004fbf20",
-    "?ParseFloatExpression@ScriptCompiler@@QAEHXZ": "0x004fbfe0",
     "?FindFirstInstanceOfObjectId@NonDynamicData@@QAEPAVReference@@PBD@Z": "0x004b8f50",
     "?FUN_004ffcc0@Script@@QAEHXZ": "0x004ffcc0",
     "?FUN_00500510@Script@@QAEXH@Z": "0x00500510",
@@ -3490,6 +3487,8 @@
     "?ReleaseObjectRoots@Cell@@QAEX_N@Z": "0x004e2480",
     "?ReleaseNodes@PathGrid@@QAEX_N@Z": "0x004f44a0",
     "?GetSoundGenCreature@Creature@@QAEPAV1@XZ": "0x0049d190",
-    "?CreateMapTexture@NonDynamicData@@QAEXXZ": "0x004c8070"
+    "?CreateMapTexture@NonDynamicData@@QAEXXZ": "0x004c8070",
+    "?g_apcAnimationGroupNames@@3PAPBDA": "0x0078a970",
+    "?g_pRunningScript@@3PAVScript@@A": "0x007cec14"
   }
 }
