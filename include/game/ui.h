@@ -133,11 +133,11 @@ public:
     void Reinitialize();                            // 0x005780f0
     // The type of a property (2 is float). Working name.
     short GetPropertyType(int iProperty);           // 0x00582ad0
-    Element* CreateBlock(UI_ID id, int iUnknown);   // 0x00588980: working name
-    Element* CreateNif(UI_ID id, const char* pcPath, int iUnknown);   // 0x00588830
-    Element* CreateImage(UI_ID id, const char* pcPath, int iUnknown);   // 0x00588630: working name
-    Element* CreateRect(UI_ID id, int iUnknown1, int iUnknown2);   // 0x00588340: working name
-    Element* CreateLabel(UI_ID id, const char* pcText, int iUnknown1, int iUnknown2);   // 0x00588be0: working name
+    Element* CreateBlock(UI_ID id, bool bReplace);   // 0x00588980: MWSE createBlock
+    Element* CreateNif(UI_ID id, const char* pcPath, bool bReplace);   // 0x00588830
+    Element* CreateImage(UI_ID id, const char* pcPath, bool bReplace);   // 0x00588630: MWSE createImage
+    Element* CreateRect(UI_ID id, bool bReplace, bool bRandomColour);   // 0x00588340: MWSE createRect
+    Element* CreateLabel(UI_ID id, const char* pcText, bool bNormal, bool bReplace);   // 0x00588be0: MWSE createLabel
     int GetUnknown104();                            // 0x0058a750: working name; follows the parent chain
     int GetUnknown108();                            // 0x0058a780: working name
     void RequestRelayout();                         // 0x00583060: working name
@@ -194,10 +194,15 @@ public:
     void SetAutoHeight(bool bAuto);                       // 0x00581400
     void SetWidth(int iWidth);                      // 0x00581130: working name
     void SetHeight(int iHeight);                    // 0x00581210: working name
-    Element* AllocateChild();                      // 0x0057b390: working name; allocates a child
+    static Element* AllocateChild();               // 0x0057b390: working name; allocates and constructs an element
     void AttachChild(Element* pChild, int iUnknown);   // adds a child
     short RemoveChild(Element* pChild);             // 0x0057b4a0 (working name): 0x8002/0x8003 on failure
-    void CallHandler5D(UI_ID idEvent, int iA, int iB);   // 0x00582980: working name; calls the pointer in property 0xFFFF805D
+    void CallHandler5D(UI_ID idEvent, int iA, unsigned char ucType);   // 0x00582980: working name; calls the pointer in property 0xFFFF805D
+    // Asks the handler in property 0xFFFF805C whether a property may change;
+    // it may rewrite the type. Working name.
+    bool CallHandler5C(UI_ID id, int iValue, unsigned char* pucType);   // 0x00582010
+    // Stores a property value without the handlers. Working name.
+    void SetPropertyRaw(UI_ID id, int iValue, unsigned char ucType);   // 0x005829c0
     void ReaddToParent();                          // 0x00583400: working name; takes itself out of its parent and adds itself back
     void MoveToParent(Element* pParent, int iUnknown);   // 0x00583300: working name; moves to the top of the parent
 
@@ -299,6 +304,11 @@ public:
     void DisplayObjectTooltip(void* pFirst, void* pSecond, int iThird);   // 0x00590d90
     void Reset();                           // 0x0058e0f0: working name
     void FlushBufferedTextEvents();         // 0x0058e9c0
+    // Turns a key read from the input controller into a pending text event
+    // for the focused text input, with key repeat while the input repeats.
+    bool KeyboardInput();                   // 0x0058e8a0 (MWSE keyboardInput)
+    // The character or control code for a key press. Working name.
+    int TranslateKey(int iPressed, unsigned long dwKey);   // 0x0058f570
     void SetPendingEvent(int iA, int iB, int iC, int iD);   // 0x0058ee60: working name
 
     int m_iUnknown00;                       // +0x00: set to 1 by the reset (working name)
