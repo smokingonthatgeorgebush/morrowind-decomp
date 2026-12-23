@@ -858,6 +858,86 @@ SPELL_EFFECT(SpellEffectNightEye) {
     }
 }
 
+// Only works on NPCs other than the player. The magnitude raises the
+// disposition, capped at 100: the part over the cap is kept in the cumulative
+// magnitude and handed back when the effect takes its points away. The static
+// is set up from the first target's disposition and never read.
+SPELL_EFFECT(SpellEffectCharm) {
+    MobileActor* pTarget = Target(pInstance);
+    if (!pTarget->m_cActorType || pTarget == g_pWorldController->GetMobilePlayer()) {
+        pInstance->m_iState = MAGIC_EFFECT_STATE_RETIRED;
+        return;
+    }
+    static Statistic s_kDisposition((float)((MobileNPC*)Target(pInstance))->GetDisposition());
+    int iDelta = 0;
+    if (!SpellEffectEvent(pSource, fDeltaTime, pInstance, iEffectIndex, true,
+                          (g_auiEffectFlags[pSource->m_kSourceCombo.GetSourceEffects()[iEffectIndex].m_sEffectID] >> 12) & 1,
+                          &iDelta, typeid(int), EFFECT_ATTRIBUTE_RESIST_MAGICKA, 0))
+        return;
+    int iDisposition = ((MobileNPC*)Target(pInstance))->GetDisposition() + iDelta;
+    if (iDisposition > 100) {
+        iDelta += 100 - iDisposition;
+        pInstance->m_fCumulativeMagnitude = iDisposition - 100.0f;
+    }
+    if (iDelta < 0 && pInstance->m_fCumulativeMagnitude != 0.0f) iDelta += (int)pInstance->m_fCumulativeMagnitude;
+    ((MobileNPC*)pInstance->m_pTarget->GetAttachedMobileObject())->ModInstanceDisposition(iDelta);
+}
+
+// Plays the clothes sound at an actor; this effect's warning says "reference".
+#define CLOTHES_SOUND(pReference, pcSound) \
+    if ((pReference) && ObjectType(pReference) != 0x52464552) {   /* REFR */ \
+        ReportWarning("SpellEffect adding sound '" pcSound "' for invalid reference!"); \
+    } \
+    g_pDataHandler->AddSoundById(pcSound, (pReference), 0, \
+        g_pWorldController->m_pAudioController->m_ucVolumeEffects * g_pWorldController->m_pAudioController->m_ucVolumeMaster / 250, 1.0f, 0);
+
+// Extra Spell (effect 126), unused by the game: an NPC other than the player
+// takes off up to seven pieces of armour and clothing, and puts them back on
+// when the effect takes its points away.
+SPELL_EFFECT(SpellEffectExtraSpell) {
+    int iValue = 0;
+    GATHER_VALUE(iValue);
+    MobileActor* pMobile = Target(pInstance);
+    Actor* pActor = (Actor*)pInstance->m_pTarget->m_pBaseObject;
+    if (iValue > 0) {
+        if (!pMobile || pMobile == g_pWorldController->GetMobilePlayer() || ObjectType(pActor) != 0x5F43504E) return;   // NPC_
+        IteratedList::Node* pNode = pActor->m_kEquipment.GetFirst();
+        if (!pNode) return;
+        int iCount = 0;
+        EquipmentStack** ppSlot = pInstance->m_apStacks;
+        while (pNode) {
+            if (iCount >= 7) break;
+            EquipmentStack* pStack = (EquipmentStack*)pNode->m_pData;
+            if (pStack && ((Object*)pStack->m_pObject)->GetType()) {
+                int iType = pStack->m_pObject->m_kObjectType.Get();
+                if (iType == 0x4F4D5241 || iType == 0x544F4C43) {   // ARMO, CLOT
+                    *ppSlot = EquipmentStack::CanonicalCopy(pStack);
+                    iCount++;
+                    ppSlot++;
+                    pActor->UnequipItem(pStack->m_pObject, true, pMobile, true, pStack->m_pItemData);
+                }
+            }
+            pNode = pActor->m_kEquipment.GetNext();
+        }
+        if (iCount <= 0) return;
+        CLOTHES_SOUND(pMobile->m_pReference, "Item Clothes Down")
+    } else if (iValue < 0) {
+        if (!pMobile || pMobile == g_pWorldController->GetMobilePlayer() || ObjectType(pActor) != 0x5F43504E) return;   // NPC_
+        int iCount = 0;
+        EquipmentStack** ppSlot = pInstance->m_apStacks;
+        for (int i = 7; i; i--, ppSlot++) {
+            if (*ppSlot) {
+                pMobile->WearItem((*ppSlot)->m_pObject, (*ppSlot)->m_pItemData, false, true);
+                delete *ppSlot;
+                *ppSlot = 0;
+                iCount++;
+            }
+        }
+        if (iCount <= 0) return;
+        CLOTHES_SOUND(pMobile->m_pReference, "Item Clothes Up")
+    }
+}
+
 SPELL_EFFECT(SpellEffectRestoreSkill) {
     CHOSEN_OR_RETIRE(iSkill, m_cSkillID)
     SkillStatistic* pSkill = Target(pInstance)->GetSkillStatistic(iSkill);

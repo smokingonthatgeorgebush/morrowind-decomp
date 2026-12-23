@@ -247,22 +247,23 @@ void DataHandler::UpdateCurrentCell() {
     if (!m_pNonDynamicData->m_bIsSavingOrLoading) m_pLastExteriorCell = m_pCurrentCell;
 }
 
-// NOT MATCHING YET (0x0048ef40): the original runs `xor eax,eax` between the
-// load of the first marker global and its compare (171 bytes against our 168),
-// as if a zero local were live across the test. Tried: a cached first global,
-// an unused zero int, an unused Reference* local, a bool set in an if/else.
-void DataHandler::FindMarkerNearPlayer(Static* pMarker) {
-    bool bMarker = false;
-    if (pMarker == g_pTempleMarker) bMarker = true;
-    else if (pMarker == g_pDivineMarker) bMarker = true;
-    if (bMarker) {
+// NOT MATCHING YET (0x0048ef40): same size; 16 bytes differ. The original keeps
+// the last-exterior X in eax and reuses esi (this) for Y; we use ecx/eax. The
+// old `xor eax,eax` puzzle was the 0 return value. Tried: the bool flag, nested
+// tests with int locals, both locals up front, `* 8192`, a whole NiPoint3
+// assignment, direct returns instead of pResult.
+Reference* DataHandler::FindMarkerNearPlayer(Static* pMarker) {
+    Reference* pResult = 0;
+    if (pMarker == g_pTempleMarker || pMarker == g_pDivineMarker) {
         NiPoint3 kPosition = *g_pWorldController->GetMobilePlayer()->GetReferencePosition();
         if (m_pCurrentInteriorCell && m_iLastExteriorCellPositionX != 0x7FFFFFFF && m_iLastExteriorCellPositionY != 0x7FFFFFFF) {
             kPosition.x = (float)(m_iLastExteriorCellPositionX << 13);
             kPosition.y = (float)(m_iLastExteriorCellPositionY << 13);
         }
-        g_pDataHandler->m_pNonDynamicData->FindNearestMarker(pMarker, &kPosition.x, 0, -1);
+        NonDynamicData* pData = g_pDataHandler->m_pNonDynamicData;
+        pResult = (Reference*)pData->FindNearestMarker(pMarker, &kPosition.x, 0, -1);
     }
+    return pResult;
 }
 
 void DataHandler::SetCentralPosition(const float* pfPosition, bool bFlag) {

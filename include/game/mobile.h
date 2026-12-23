@@ -120,6 +120,7 @@ public:
     void SetVelocity(const NiPoint3* pVelocity);               // 0x0055ea90
     void EnterLeaveSimulationByDistance();                     // 0x0055ffc0
     NiPoint3* GetReferencePosition();                          // 0x0055fe60: folded getter
+    NiPoint3* GetPosition();                                   // 0x00467360: a second copy of GetReferencePosition
 
     void SetLightEffectDiffuseCol(float fRed, float fGreen, float fBlue);   // 0x00562350
     void SetLightEffectFalloff(unsigned int uiRadius);         // 0x00562490
