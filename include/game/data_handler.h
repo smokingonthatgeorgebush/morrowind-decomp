@@ -266,6 +266,8 @@ public:
     void AddMobilesToCell(Cell* pCell);                      // 0x00484e50
     void SetDynamicLightingForReference(Reference* pReference);   // 0x00485b00
     void UpdateLightingForReference(Reference* pReference);      // 0x00485e40
+    void FUN_00485fe0(Reference* pReference);                    // 0x00485fe0
+    void FUN_00486330(Reference* pReference, NiNode* pStaticRoot, NiNode* pPickRoot, int iUnknown);   // 0x00486330
     // MWSE addTemporySound.
     void AddTemporarySound(const char* pcPath, Reference* pReference, int iPlaybackFlags, int iVolume,
                            float fPitch, bool bIsVoiceover, Sound* pSound);   // 0x0048c2b0

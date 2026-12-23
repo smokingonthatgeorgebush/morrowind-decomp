@@ -3400,6 +3400,15 @@
     "?TES3_UI_showInventorySelectMenu@@YAXPAXP6AXXZPBD@Z": "0x005d35b0",
     "?UI_ToggleMultiMenuPart@@YAXHH@Z": "0x005f65f0",
     "?g_bUnknown7D3178@@3_NA": "0x007d3178",
-    "?GetProperty@Element@@QAE?ATPropertyValue@@FHHH@Z": "0x00581440"
+    "?GetProperty@Element@@QAE?ATPropertyValue@@FHHH@Z": "0x00581440",
+    "?AddCollidee@NiCollisionGroupCollidees@@QAEXPAVNiAVObject@@HH@Z": "0x006fd460",
+    "?ContainsCollidee@NiCollisionGroupCollidees@@QAE_NPAVNiAVObject@@@Z": "0x006fd840",
+    "?AttachLightToNode@@YAXPAVNiAVObject@@PAXHHH@Z": "0x004d2c20",
+    "?AttachToNode@Light@@QAEXPAVNiLight@@PAVCell@@H@Z": "0x004d2bf0",
+    "?g_szReturningToStartCell@@3QBDB": "0x007a89ec",
+    "?g_szReturnDone@@3QBDB": "0x007a89e4",
+    "?GetOrCreateStaticObjectsRoot@Cell@@QAEPAVNiNode@@XZ": "0x004e2330",
+    "?FUN_00485fe0@DataHandler@@QAEXPAVReference@@@Z": "0x00485fe0",
+    "?FUN_00486330@DataHandler@@QAEXPAVReference@@PAVNiNode@@1H@Z": "0x00486330"
   }
 }

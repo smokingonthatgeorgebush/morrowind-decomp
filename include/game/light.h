@@ -10,6 +10,8 @@ class MobileActor;
 class Light : public SceneObject {
 public:
     void LightActor(MobileActor* pMobile);   // 0x004d3580: working name
+    // Lights the cell with this record's radius and flags. Working name.
+    void AttachToNode(class NiLight* pLight, class Cell* pCell, int iUnknown);   // 0x004d2bf0
     virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004d2120
     virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x004d1d30
     virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004d1dc0

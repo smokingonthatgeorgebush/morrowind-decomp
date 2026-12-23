@@ -3842,6 +3842,10 @@
         {
           "address": "0x004e9170",
           "name": "?UpdateEquippedModel@Reference@@QAEXXZ"
+        },
+        {
+          "address": "0x004eba30",
+          "name": "?RemoveLightAttachment@Reference@@QAEXXZ"
         }
       ]
     },
@@ -122645,6 +122649,56 @@
         {
           "address": "0x005b4bd0",
           "name": "?UI_ContentsTileClicked@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/reference_tool_use.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004eb0d0",
+          "name": "?CanUseLockTool@Reference@@QAE_NPAVBaseObject@@PAVItemData@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/reference_dynamic_light.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004eb690",
+          "name": "?SetAttachedDynamicLight@Reference@@QAEXPAVNiLight@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/reference_collidee.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004e8390",
+          "name": "?AddCollideeToGroup@Reference@@QAEXPAVNiAVObject@@HPAVNiCollisionGroupCollidees@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/reference_light_node.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004eb7b0",
+          "name": "?AttachDynamicLightToCell@Reference@@QAEXPAVCell@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/reference_return_start.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ebb00",
+          "name": "?ReturnToStartCell@@YAXPAVReference@@@Z"
         }
       ]
     }
