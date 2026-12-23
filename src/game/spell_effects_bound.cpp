@@ -91,6 +91,29 @@ void BeginCommand(MagicSourceInstance* pSource, MagicEffectInstance* pInstance) 
     pTarget->m_pAIPlanner->AddPackage(pFollow);
 }
 
+// The target is no longer commanded. If it was following someone before the
+// spell (BeginCommand kept that actor), and that actor is not dying, it
+// follows them again.
+void EndCommand(MagicSourceInstance* pSource, MagicEffectInstance* pInstance) {
+    MobileActor* pTarget = (MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject();
+    pTarget->m_uiActorFlags &= ~MOBILE_FLAG_COMMANDED;
+    if (pTarget->m_pAIPlanner) pTarget->m_pAIPlanner->RemoveCurrentPackage();
+    pTarget->ResetFriendlyActors();
+    if (pInstance->m_apCreatedData[0]) {
+        MobileActor* pFollowed = (MobileActor*)((Reference*)pInstance->m_apCreatedData[0]->m_pObject)->GetAttachedMobileObject();
+        if (pFollowed && !pFollowed->IsDyingOrDeadAnim()) {
+            pFollowed->GetReferencePosition();   // the result is not used
+            AIPackageFollow* pFollow = new AIPackageFollow;
+            pFollow->SetOwningActor(pTarget);
+            pFollow->m_pTargetActor = pFollowed;
+            pFollow->SetDestinationCell(0);
+            pTarget->m_pAIPlanner->AddPackageAtEnd(pFollow);
+        }
+        delete pInstance->m_apCreatedData[0];
+        pInstance->m_apCreatedData[0] = 0;
+    }
+}
+
 void EquipBoundArmor(MagicEffectInstance* pInstance, Armor* pFirst, Armor* pSecond) {
     MobileActor* pMobile = (MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject();
     Actor* pActor = (Actor*)pInstance->m_pTarget->m_pBaseObject;

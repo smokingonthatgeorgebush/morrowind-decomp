@@ -713,8 +713,8 @@ SPELL_EFFECT(SpellEffectDetectAnimal) {
         TriggerDetectEvent(pSource, pInstance, iMagnitude, 'AERC', iEffectIndex);
 }
 
-SPELL_EFFECT(SpellEffectCommandCreature) { TriggerCommandEvent(pSource, fDeltaTime, pInstance, iEffectIndex, false); }
-SPELL_EFFECT(SpellEffectCommandHumanoid) { TriggerCommandEvent(pSource, fDeltaTime, pInstance, iEffectIndex, true); }
+SPELL_EFFECT(SpellEffectCommandCreature) { TriggerCommandEvent(pSource, fDeltaTime, pInstance, iEffectIndex, 0); }
+SPELL_EFFECT(SpellEffectCommandHumanoid) { TriggerCommandEvent(pSource, fDeltaTime, pInstance, iEffectIndex, 1); }
 
 SPELL_EFFECT(SpellEffectTelekinesis) {
     int iMagnitude = 0;

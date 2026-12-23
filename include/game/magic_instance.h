@@ -46,7 +46,13 @@ public:
     int m_iUnknownAC;                       // +0xAC
     MagicInstanceStateBlock m_kStateBlock;  // +0xB0
     Reference* m_pCaster;                   // +0xB8
+    void* m_pUnknownBC;                     // +0xBC
+    void* m_pUnknownC0;                     // +0xC0
+    // Per effect: the time since a detect effect last refreshed its map
+    // markers. Working name.
+    float m_afDetectTimers[8];              // +0xC4
 };
+MW_ASSERT_OFFSET(MagicSourceInstance, m_afDetectTimers, 0xC4);
 MW_ASSERT_OFFSET(MagicSourceInstance, m_kSourceCombo, 0xA0);
 MW_ASSERT_OFFSET(MagicSourceInstance, m_uiSerialNumber, 0xA8);
 

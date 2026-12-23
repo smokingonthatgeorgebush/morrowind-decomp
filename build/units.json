@@ -122483,6 +122483,10 @@
         {
           "address": "0x00465c40",
           "name": "?EquipBoundArmor@@YAXPAUMagicEffectInstance@@PAVArmor@@1@Z"
+        },
+        {
+          "address": "0x004650d0",
+          "name": "?EndCommand@@YAXPAVMagicSourceInstance@@PAUMagicEffectInstance@@@Z"
         }
       ]
     },
@@ -122555,6 +122559,42 @@
         {
           "address": "0x00588340",
           "name": "?CreateRect@Element@@QAEPAV1@F_N0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/magic_source_retire.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005127e0",
+          "name": "?Retire@MagicSourceInstance@@QAEXXZ"
+        },
+        {
+          "address": "0x00512940",
+          "name": "?RetireEffectsOnReference@MagicSourceInstance@@QAEXPAVReference@@@Z"
+        },
+        {
+          "address": "0x00512b10",
+          "name": "?LoadMagicVFX@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/spell_effect_command.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004651c0",
+          "name": "?TriggerCommandEvent@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@HH@Z"
+        },
+        {
+          "address": "0x004652c0",
+          "name": "?TriggerDetectEvent@@YAXPAVMagicSourceInstance@@PAUMagicEffectInstance@@HHH@Z"
+        },
+        {
+          "address": "0x00466270",
+          "name": "?TriggerSpellBoundArmorEvent@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@HPBD2@Z"
         }
       ]
     }

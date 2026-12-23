@@ -46,6 +46,7 @@ public:
     RaceHeightWeight m_kHeight;                // +0x0C8
     RaceHeightWeight m_kWeight;                // +0x0D0
     unsigned int m_uiFlags;                    // +0x0D8: bit 0 playable, bit 1 beast
+    bool GetBeast() { return (m_uiFlags >> 1) & 1; }   // working name
     SpellList* m_pAbilities;                   // +0x0DC
     char* m_pcDescription;                     // +0x0E0
     unsigned int m_uiDescriptionFileOffset;    // +0x0E4
