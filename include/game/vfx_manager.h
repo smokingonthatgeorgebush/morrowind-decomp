@@ -37,6 +37,7 @@ public:
     VisualEffect* CreateEffect(int iArg1, int iArg2, int iArg4, int iArg5, int iArg6, float fHeight);   // 0x00468940
     VisualEffect* CreateForReference(int iArg1, int iArg2, Reference* pReference, int iArg4, int iArg5,
         int iArg6, float fHeight);                                                  // 0x00468370
+    void RemoveForSerialForReference(unsigned int uiSerial, Reference* pReference);   // 0x004691e0 (MWSE)
     VisualEffect* CreateAtPosition(int iArg1, int iArg2, const NiPoint3* pPosition, int iArg4, int iArg5,
         int iArg6, float fHeight);                                                  // 0x00468470
     VisualEffect* CreateForAVObject(int iArg1, int iArg2, NiAVObject* pObject, int iArg4, int iArg5,

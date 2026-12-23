@@ -57,12 +57,17 @@ bool EquipBoundWeapon(MagicEffectInstance* pInstance, const char* pcWeaponID);  
 // The Command effects start: the target drops out of combat and follows the
 // caster. A follow target it had is remembered in the created data. Working name.
 void BeginCommand(MagicSourceInstance* pSource, MagicEffectInstance* pInstance);   // 0x00464fb0
+// Undoes BeginCommand. Working name.
+void EndCommand(MagicSourceInstance* pSource, MagicEffectInstance* pInstance);   // 0x004650d0
 // Gives the target one or two bound armour pieces and equips them,
 // remembering what they replace. Working name.
 void EquipBoundArmor(MagicEffectInstance* pInstance, Armor* pFirst, Armor* pSecond);   // 0x00465c40
 // Takes the bound armour away and gives back what the target wore before.
 // Working name.
 void RemoveBoundArmor(MagicEffectInstance* pInstance);   // 0x00465f80
+// Gives the target the bound armour by id (and its pair) in place of what it
+// wears. MWSE name.
+void SwapBoundArmor(MagicEffectInstance* pInstance, const char* pcItemID, const char* pcPairedItemID);   // 0x00465de0
 // Takes the bound weapon away and gives back what the target held before.
 // Working name.
 void RemoveBoundWeapon(MagicEffectInstance* pInstance);   // 0x004658f0
@@ -101,8 +106,9 @@ void TriggerSpellBoundArmorEvent(MagicSourceInstance* pSource, float fDeltaTime,
 void TriggerDetectEvent(MagicSourceInstance* pSource, MagicEffectInstance* pInstance, int iMagnitude, int iObjectType,
                         int iEffectIndex);
 // Command Creature and Command Humanoid. 0x004651c0: working name.
+// iActorType is the kind the effect works on: 0 creatures, 1 NPCs.
 void TriggerCommandEvent(MagicSourceInstance* pSource, float fDeltaTime, MagicEffectInstance* pInstance, int iEffectIndex,
-                         bool bHumanoid);
+                         int iActorType);
 
 // Set while Recall is being applied, so that it cannot start again from inside.
 extern bool g_bRecallRunning;             // 0x007c8320: working name
@@ -115,7 +121,14 @@ void ModStatisticByEffect(Statistic* pStat, float fDelta, bool bModBase, bool bU
 // Shows a spell's visual effect at a position (MWSE name).
 void PlaySpellVFX(MagicSourceInstance* pSource, float fScale, Vector3 kPosition, Reference* pReference, int iUnknown,
                   Static* pVFX, int iEffectIndex, int iUnknown2);   // 0x00515d60
+extern Static* g_pVFXHands;         // 0x007cf100: "VFX_Hands"
 extern Static* g_pVFXSoulTrap;   // 0x007cf104: "VFX_Soul_Trap"
+extern Static* g_pVFXSummonStart;   // 0x007cf108: "VFX_Summon_Start"
+extern Static* g_pVFXSummonEnd;     // 0x007cf10c: "VFX_Summon_End"
+extern Static* g_pVFXReflect;       // 0x007cf110: "VFX_Reflect"
+extern Static* g_pVFXAbsorb;        // 0x007cf114: "VFX_Absorb"
+// Looks up the magic visual effects above. Working name.
+void LoadMagicVFX();                // 0x00512b10
 
 void TeleportToNearestMarker(MagicSourceInstance* pSource, Static* pMarker, int iEffectIndex);
 // The resistance check of Water Walking. 0x00466a10: working name.

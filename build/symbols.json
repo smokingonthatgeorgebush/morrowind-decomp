@@ -2171,7 +2171,6 @@
     "?ClearSpellEffect@MagicInstanceController@@QAEXPAVReference@@HH_N@Z": "0x004556c0",
     "?RemoveSpellsByEffect@MagicInstanceController@@QAEXPAVReference@@HH@Z": "0x00455880",
     "?StopCombat@MobileActor@@QAEX_N@Z": "0x00558720",
-    "?TriggerSpellBoundArmorEvent@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@HPBD2@Z": "0x00466270",
     "?g_iCureCommonDiseaseValue@@3HA": "0x007c8304",
     "?g_iCureBlightDiseaseValue@@3HA": "0x007c8308",
     "?g_iDispelValue@@3HA": "0x007c830c",
@@ -2184,8 +2183,6 @@
     "?SetTelekinesis@MobilePlayer@@QAEXH@Z": "0x0056b810",
     "?GetTelekinesis@MobilePlayer@@QAEHXZ": "0x0056b820",
     "?RecallToMarkLocation@MobilePlayer@@QAEXXZ": "0x0056b770",
-    "?TriggerDetectEvent@@YAXPAVMagicSourceInstance@@PAUMagicEffectInstance@@HHH@Z": "0x004652c0",
-    "?TriggerCommandEvent@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H_N@Z": "0x004651c0",
     "?g_bRecallRunning@@3_NA": "0x007c8320",
     "??_R0M@8": "0x00788700",
     "?ModStatisticByEffect@@YAXPAVStatistic@@M_N11@Z": "0x00519850",
@@ -3240,8 +3237,6 @@
     "?GetSourceCombo@MagicSourceInstance@@QAEPAUMagicSourceCombo@@XZ": "0x0050fc20",
     "?GetSourceType@MagicSourceCombo@@QAEHXZ": "0x0050f610",
     "?GetStateBlock@MagicSourceInstance@@QAEPAUMagicInstanceStateBlock@@XZ": "0x0050fc10",
-    "?Retire@MagicSourceInstance@@QAEXXZ": "0x005127e0",
-    "?RetireEffectsOnReference@MagicSourceInstance@@QAEXPAVReference@@@Z": "0x00512940",
     "?UI_RemoveSpellFromGUIList@@YAXPAVSpell@@@Z": "0x005e3bd0",
     "?begin@ActiveMagicEffectList@@QAE?AVActiveMagicEffectIterator@@XZ": "0x0058d240",
     "?end@ActiveMagicEffectList@@QAE?AVActiveMagicEffectIterator@@XZ": "0x0050f430",
@@ -3378,6 +3373,16 @@
     "?TranslateKey@MenuInputController@@QAEHHK@Z": "0x0058f570",
     "?KeyboardInput@MenuInputController@@QAE_NXZ": "0x0058e8a0",
     "?CallHandler5C@Element@@QAE_NFHPAE@Z": "0x00582010",
-    "?SetPropertyRaw@Element@@QAEXFHE@Z": "0x005829c0"
+    "?SetPropertyRaw@Element@@QAEXFHE@Z": "0x005829c0",
+    "?RemoveForSerialForReference@VFXManager@@QAEXIPAVReference@@@Z": "0x004691e0",
+    "?g_pVFXHands@@3PAVStatic@@A": "0x007cf100",
+    "?g_pVFXSummonStart@@3PAVStatic@@A": "0x007cf108",
+    "?g_pVFXSummonEnd@@3PAVStatic@@A": "0x007cf10c",
+    "?g_pVFXReflect@@3PAVStatic@@A": "0x007cf110",
+    "?g_pVFXAbsorb@@3PAVStatic@@A": "0x007cf114",
+    "?NiSetAnimationNodesFlag10@@YAXPAVNiAVObject@@_N@Z": "0x006f21d0",
+    "?BeginCommand@@YAXPAVMagicSourceInstance@@PAUMagicEffectInstance@@@Z": "0x00464fb0",
+    "?SwapBoundArmor@@YAXPAUMagicEffectInstance@@PBD1@Z": "0x00465de0",
+    "?RemoveBoundArmor@@YAXPAUMagicEffectInstance@@@Z": "0x00465f80"
   }
 }
