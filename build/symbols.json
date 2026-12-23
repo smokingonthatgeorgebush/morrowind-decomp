@@ -3170,7 +3170,6 @@
     "?SetPlayerReputation@Faction@@QAEXH@Z": "0x0050fb60",
     "?SetUnknown70@ActorAnimationController@@QAEXVNiMatrix3@@@Z": "0x0045e9b0",
     "?SetVanityDisabled@MobilePlayer@@QAEX_N@Z": "0x0050fad0",
-    "?UpdateLightingForReference@DataHandler@@QAEXPAVReference@@@Z": "0x00485e40",
     "??0CrimeEvent@@QAE@XZ": "0x0051f250",
     "?CheckAlarmRadius@ProcessManager@@QAEXPAVMobileActor@@PAVIteratedList@@@Z": "0x005704b0",
     "?DetectPresence@ProcessManager@@QAE_NPAVMobileActor@@_N@Z": "0x00570a60",
@@ -3403,7 +3402,6 @@
     "?g_szReturningToStartCell@@3QBDB": "0x007a89ec",
     "?g_szReturnDone@@3QBDB": "0x007a89e4",
     "?GetOrCreateStaticObjectsRoot@Cell@@QAEPAVNiNode@@XZ": "0x004e2330",
-    "?FUN_00485fe0@DataHandler@@QAEXPAVReference@@@Z": "0x00485fe0",
     "?FUN_00486330@DataHandler@@QAEXPAVReference@@PAVNiNode@@1H@Z": "0x00486330",
     "?g_idMenuAlchemy_slot_one@@3FA": "0x007d2234",
     "?g_idMenuAlchemy_slot_two@@3FA": "0x007d2290",
@@ -3413,6 +3411,14 @@
     "?GetPosition@MobileObject@@QAEPAVNiPoint3@@XZ": "0x00467360",
     "_?$S34@?4??SpellEffectCharm@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z@4EA": "0x007c826c",
     "_?s_kDisposition@?4??SpellEffectCharm@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z@4VStatistic@@A": "0x007c81a8",
-    "?SwapBoundArmor@@YA_NPAUMagicEffectInstance@@PBD1@Z": "0x00465de0"
+    "?SwapBoundArmor@@YA_NPAUMagicEffectInstance@@PBD1@Z": "0x00465de0",
+    "?AttachLightToReference@@YAXPAVNiLight@@PAVReference@@HEH@Z": "0x004d32f0",
+    "?DetachAllEffects@EffectNode@@QAEXXZ": "0x006c92c0",
+    "?DetachEffect@EffectNode@@QAEXPAVNiDynamicEffect@@@Z": "0x006c9220",
+    "?AttachAffectedNode@AffectedLight@@QAEXPAVNiNode@@@Z": "0x006f3790",
+    "?g_fInteriorLowestZ@@3MA": "0x007b217c",
+    "?g_bUpdatingCentralPosition@@3_NA": "0x007c9c98",
+    "?UpdateCellThreadLoader@DataHandler@@QAEXPBM@Z": "0x00486620",
+    "?UpdateCentralPosition@DataHandler@@QAEXPBM@Z": "0x00485680"
   }
 }

@@ -15,6 +15,7 @@ class KillCounter;
 class MagicInstanceController;
 class MobilePlayer;
 class ItemData;
+class NiDynamicEffect;
 class IteratedList;
 class JournalHTML;
 class QuestList;
@@ -280,6 +281,10 @@ public:
     Fader* m_pSunglareFader;                 // +0x35C
     Fader* m_pHitFader;                      // +0x360
     Fader* m_pWerewolfFader;                 // +0x364
+    int m_iUnknown368;                       // +0x368
+    // The one dynamic light a reference's node keeps when its lighting is
+    // rebuilt (DataHandler::UpdateLightingForReference). Working name.
+    NiDynamicEffect* m_pKeptLight;           // +0x36C
 };
 MW_ASSERT_OFFSET(WorldController, m_fDeltaTime, 0x2C);
 MW_ASSERT_OFFSET(WorldController, m_pInputController, 0x4C);
@@ -291,6 +296,7 @@ MW_ASSERT_OFFSET(WorldController, m_bFlagMenuMode, 0xD6);
 MW_ASSERT_OFFSET(WorldController, m_pMenuController, 0x2E4);
 MW_ASSERT_OFFSET(WorldController, m_pGlobalScripts, 0x338);
 MW_ASSERT_OFFSET(WorldController, m_iMusicSituation, 0x350);
+MW_ASSERT_OFFSET(WorldController, m_pKeptLight, 0x36C);
 
 extern WorldController* g_pWorldController;   // 0x007c67dc
 

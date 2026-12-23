@@ -80,7 +80,7 @@ found:
         if (g_pDataHandler->IsCellInMemory(pCell, false)) {
             g_pDataHandler->FUN_00486330(pReference, pCell->GetOrCreateStaticObjectsRoot(), pCell->GetOrCreatePickObjectsRoot(), 0);
             g_pWorldController->m_pMobManager->AddMob(pReference);
-            g_pDataHandler->FUN_00485fe0(pReference);
+            g_pDataHandler->SetupReferenceInCell(pReference);
         }
     }
     DebugTrace(g_szReturnDone);

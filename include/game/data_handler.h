@@ -248,6 +248,15 @@ public:
     void UpdateAllLights();                  // 0x00485c50
     // Lights pCell's references with the lights of pFrom. Working name.
     static void __stdcall UpdateCellLighting(Cell* pCell, Cell* pFrom);   // 0x00485a70
+    // Lights pTarget with pSource's light, or with the light of a Light
+    // spell effect on its mobile. Working name.
+    void LightReferenceFrom(Reference* pTarget, Reference* pSource);   // 0x00485d80
+    // Starts the looping sounds of a cell's lights and of the torches its
+    // actors carry. Working name.
+    void StartCellLoopSounds(Cell* pCell);   // 0x00484c10
+    // Takes an actor out of the target lists of every actor in the cached
+    // cells; the player stays in them while known as a werewolf. Working name.
+    void RemoveFromAllTargetLists(class MobileActor* pActor);   // 0x00490580
     // The land's height at a point; false outside the loaded land.
     bool GetLandHeightAtPosition(const NiPoint3* pPoint, float* pfHeight);   // 0x0048e410
     // The land's normal at a point (straight up outside the loaded land).
@@ -266,7 +275,9 @@ public:
     void AddMobilesToCell(Cell* pCell);                      // 0x00484e50
     void SetDynamicLightingForReference(Reference* pReference);   // 0x00485b00
     void UpdateLightingForReference(Reference* pReference);      // 0x00485e40
-    void FUN_00485fe0(Reference* pReference);                    // 0x00485fe0
+    // Finishes placing a reference in a loaded cell: culls it when disabled,
+    // keeps the interior's lowest point and updates its scene. Working name.
+    void SetupReferenceInCell(Reference* pReference);            // 0x00485fe0
     void FUN_00486330(Reference* pReference, NiNode* pStaticRoot, NiNode* pPickRoot, int iUnknown);   // 0x00486330
     // MWSE addTemporySound.
     void AddTemporarySound(const char* pcPath, Reference* pReference, int iPlaybackFlags, int iVolume,
@@ -302,6 +313,10 @@ public:
     void LoadExteriorCells(bool bFlag);   // 0x00484f60
     // Recentres the grid on a position (when no interior cell is current) and loads the cells around it. Working name.
     void SetCentralPosition(const float* pfPosition, bool bFlag);   // 0x00485610
+    // Follows a position across the exterior grid: a step to a neighbouring
+    // cell goes to the cell loader, a jump recentres the grid. Working name.
+    void UpdateCentralPosition(const float* pfPosition);   // 0x00485680
+    void UpdateCellThreadLoader(const float* pfPosition);  // 0x00486620 (MWSE name)
     // For the temple and divine markers: finds the nearest marker to the player (or to the last exterior cell when inside). Working name.
     // The nearest temple or divine marker to the player (from the last
     // exterior cell when inside); 0 for any other marker.
