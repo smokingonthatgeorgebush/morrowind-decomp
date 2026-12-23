@@ -229,8 +229,5 @@ extern const char* g_apcObjectTypeNames[];          // 0x0079253c
 void FUN_00472b70(NiNode* pNode, int i);
 bool IsGold(PhysicalObject* pObject);               // a gold pile, or a reference to one
 
-// The object is one of the built-in markers, effects, gold piles or soul
-// gems.
-bool __stdcall IsSourcelessObject(BaseObject* pObject);   // 0x004c1980
 
 #endif // GAME_OBJECT_H

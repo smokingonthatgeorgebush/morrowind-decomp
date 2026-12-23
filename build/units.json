@@ -3197,7 +3197,7 @@
         },
         {
           "address": "0x004c1980",
-          "name": "?IsSourcelessObject@@YG_NPAVBaseObject@@@Z"
+          "name": "?IsSourcelessObject@NonDynamicData@@QAE_NPAVBaseObject@@@Z"
         },
         {
           "address": "0x004c2720",
@@ -3206,6 +3206,66 @@
         {
           "address": "0x004c8480",
           "name": "?ShowLocationOnMap@NonDynamicData@@QAEXPBD@Z"
+        },
+        {
+          "address": "0x004bd670",
+          "name": "?ConstructObject@NonDynamicData@@QAEHPAVTES3File@@_NPAVIteratedList@@@Z"
+        },
+        {
+          "address": "0x004c8680",
+          "name": "?GetCellAtMapPixel@NonDynamicData@@QAEPAVCell@@HH@Z"
+        }
+      ],
+      "data": {
+        "_s_pLoadingDialogue": "0x007ca984",
+        "_s_pLoadingCell": "0x007ca988"
+      }
+    },
+    {
+      "source": "src/game/non_dynamic_data_objects.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ba470",
+          "name": "?RevertObject@NonDynamicData@@QAE_NPAVObject@@@Z"
+        },
+        {
+          "address": "0x004bab00",
+          "name": "?ReleaseCellObjects@NonDynamicData@@QAEHPAVCell@@@Z"
+        },
+        {
+          "address": "0x004c17f0",
+          "name": "?AddReferenceToCell@NonDynamicData@@QAE_NPAVCell@@PAVReference@@@Z"
+        },
+        {
+          "address": "0x004c1a40",
+          "name": "?IsBuiltInObject@NonDynamicData@@QAE_NPAVBaseObject@@@Z"
+        },
+        {
+          "address": "0x004c7e60",
+          "name": "?GetCreatureSound@NonDynamicData@@QAEPAVSound@@PAVCreature@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/non_dynamic_data_map.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c7f10",
+          "name": "?SaveMapImage@NonDynamicData@@QAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004c7fd0",
+          "name": "?LoadMapImage@NonDynamicData@@QAE_NPAVTES3File@@_N@Z"
+        },
+        {
+          "address": "0x004c8540",
+          "name": "?DrawCellMapMarker@NonDynamicData@@QAEXPAVCell@@H@Z"
+        },
+        {
+          "address": "0x004c8a80",
+          "name": "?SetMapPixel@NonDynamicData@@QAEXHHMMM@Z"
         }
       ]
     },
@@ -3873,11 +3933,11 @@
         },
         {
           "address": "0x004f19f0",
-          "name": "?InsertAfter@ReferenceList@@QAEXPAVReference@@0@Z"
+          "name": "?InsertAfter@ReferenceList@@QAEPAVReference@@PAV2@0@Z"
         },
         {
           "address": "0x004f1a40",
-          "name": "?PushBack@ReferenceList@@QAEXPAVReference@@@Z"
+          "name": "?PushBack@ReferenceList@@QAEPAVReference@@PAV2@@Z"
         },
         {
           "address": "0x004f1a60",

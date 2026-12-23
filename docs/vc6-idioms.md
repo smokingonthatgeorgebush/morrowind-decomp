@@ -1266,3 +1266,64 @@ reading the field directly loads the timer first (`UpdateEnvironmentalSounds`).
 `if (TES3_Rand(0) % 100 < GetGameSettingValue(x))` keeps the setting in a
 spilled slot and a zero in `ebx`, as the original does; an `int iOdds` local
 takes `ebx` (`ActorAnimationController::StartCastAnimation`).
+
+## A file-static global is tested in a scratch register
+
+When the original loads a global, tests the scratch register and only then
+copies it (`mov eax,[g]; cmp eax,esi; mov ebp,eax`, or `test ecx,ecx; mov
+esi,ecx`), the global is `static` in that file. An `extern` one is loaded
+straight into its final register. No local, cast or helper imitates this. Map
+the address in the unit's `data` table (`NonDynamicData::ConstructObject`,
+`s_pLoadingCell`, `s_pLoadingDialogue`).
+
+## An extra tail copy can be caused by another case
+
+In a very large function VC6 may copy a short `call; return 1` tail in one
+`case` because of how a different `case` is written. If a tail is copied and no
+rewrite of that case helps, turn `if (x) { ...; return 1; }` into plain
+`if`/`else` in the *other* cases. In `ConstructObject` the script record's copy
+came from the dialogue info record.
+
+## Clear the pointer after a delete and fall through
+
+`if (p) delete p; p = 0;` followed by `if (p) list->AddTail(p); return 1;`
+makes the delete's null jump go to the last `return 1`. An early `return 1`
+sends it to a nearer copy (sounds in `ConstructObject`).
+
+## `switch` on a single subrecord tag
+
+A read loop that reloads the file pointer at the end of the body, not at the
+top, has a `switch` with one `case` where an `if` compiles to the same compare
+(the `GAME` record in `ConstructObject`).
+
+## Split an `||` condition into `if` / `else if`
+
+`if (a && b) p = g; else if (c && d) p = g;` leaves the compared fields in
+memory and `this` in its register, where one `||` condition or an inline helper
+copies them to registers (the `PGRD` record in `ConstructObject`).
+
+## An inline lookup that tests what it returns
+
+`if (p) { Cell* pCell = (Cell*)p->m_pData; if (pCell) return pCell; } return 0;`
+lets the caller drop its own null test. `if (p && p->m_pData) return ...`
+matches on its own but leaves a third test in the caller
+(`NonDynamicData::GetCellByGrid`).
+
+## The scope of an uninitialised local picks its stack slot
+
+Declaring a scratch variable inside the `if` that fills it lets it share an
+earlier slot; declared at the top of the `case` it gets a later one.
+
+## A `return` in a case saves a register only there
+
+When a register is pushed and popped around one `case` and not the whole
+function, that case ends in `return` and the switch has `default: return`
+(`NonDynamicData::RevertObject`).
+
+## Cases that only `break` still shape the comparisons
+
+The pivots of a compiled `switch` count every listed case, also the ones that
+do nothing. If the first compare is not the middle of the known cases, look for
+listed types that are ignored (`RevertObject` lists books, spells, enchantments
+and potions). The order of the cases decides which tails are merged; with few
+cases, try every order (`NonDynamicData::IsBuiltInObject`).

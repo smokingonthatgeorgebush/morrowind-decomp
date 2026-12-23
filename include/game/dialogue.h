@@ -84,6 +84,7 @@ extern char* g_pcHyperlinkText;                   // 0x007ca5ac
 // The journal window's text (MWSE JournalHTML).
 class JournalHTML {
 public:
+    void Load(TES3File* pFile);        // 0x00415040: the JOUR record; working name
     void UpdateJournal(DialogueInfo* pInfo, MobileActor* pActor);   // 0x00415150 (MWSE)
 };
 
@@ -91,6 +92,9 @@ public:
 // +0x14 and the entries reached at +0x28).
 class QuestList : public IteratedList {
 public:
+    QuestList();                                         // 0x00431fc0
+    // The quest with this name, or null. Working name.
+    BaseObject* FindQuest(const char* pcName);           // 0x00432300
     // Adds pInfo to the reached entries of the quest that holds pDialogue,
     // and updates its started and finished flags. Working name.
     void AddActiveInfo(Dialogue* pDialogue, DialogueInfo* pInfo);   // 0x00432350
@@ -162,6 +166,8 @@ struct DialogueCondition {
 class DialogueInfo : public BaseObject {
 public:
     DialogueInfo();                    // 0x004ae7a0
+    // Takes over a newer copy of the response. Working name.
+    void Merge(DialogueInfo* pFrom, bool bArg2);   // 0x004aff10
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004af3f0
     bool LoadId();                     // 0x004b1a10
     // Records the first actor to give this response. Working name.

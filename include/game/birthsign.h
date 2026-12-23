@@ -9,6 +9,7 @@ class Birthsign : public BaseObject {
 public:
     IteratedList* GetSpellsList();             // 0x0050fcd0: &m_kSpells.m_kList
     Birthsign();                               // 0x004745c0
+    void CopyFrom(Birthsign* pFrom);           // 0x00474ba0: working name
     virtual ~Birthsign();                      // 0x00474680
     virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x00474840
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x00474720

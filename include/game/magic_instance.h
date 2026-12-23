@@ -58,6 +58,7 @@ MW_ASSERT_OFFSET(MagicSourceInstance, m_uiSerialNumber, 0xA8);
 
 class MagicInstanceController {
 public:
+    void Load(TES3File* pFile);   // 0x004545b0: the SPLM record; working name
     void RetireItemConstantEffect(ItemData* pItemData);   // 0x00454df0: working name; retires an item's constant effect
     void RetireMagicCastByReference(Reference* pReference);   // 0x00454f90: working name; retires the magic a reference cast
     MagicSourceInstance* GetInstanceFromSerial(unsigned int uiSerial);   // 0x004553b0

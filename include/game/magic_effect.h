@@ -10,6 +10,7 @@ public:
     virtual ~MagicEffect();
     void* GetBoltEffect();              // 0x004a9ed0: folded getter
     void ClearData();   // 0x004a8d20 (MWSE: clearData)
+    void CopyFromLoading(MagicEffect* pFrom);   // 0x004a9990 (MWSE copyFromLoading)
     Sound* GetSpellFailureSound();   // 0x004a9f00: the school's, else "Spell Failure"
     const char* GetCastSoundID();
     const char* GetBoltSoundID();

@@ -30,6 +30,7 @@ struct FactionPlayerData {
 class Faction : public BaseObject {
 public:
     Faction();                                           // 0x004acc20
+    void CopyFrom(Faction* pFrom);                       // 0x004ad110: working name
     virtual ~Faction();                                  // 0x004accf0
     virtual bool SaveRecordSpecific(TES3File* pFile);    // 0x08 (override): 0x004acda0
     virtual bool LoadObjectSpecific(TES3File* pFile);    // 0x04 (override): 0x004aceb0
