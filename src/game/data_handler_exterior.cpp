@@ -201,6 +201,47 @@ void DataHandler::UnloadLoadedExteriorCells() {
     }
 }
 
+// IsCellInMemory(pCell, true), with the grid test left as a call.
+static inline bool CellInMemoryCurrent(DataHandler* pHandler, Cell* pCell) {
+    if (pCell) {
+        if (!pCell->IsInterior()) {
+            return pHandler->IsExteriorGridInMemory(pCell->GetExteriorGridX(), pCell->GetExteriorGridY(), true);
+        }
+        if (pHandler->m_pCurrentInteriorCell == pCell) return true;
+    }
+    return false;
+}
+
+void DataHandler::UnloadCells(bool bKeepCurrent) {
+    if (!bKeepCurrent || m_pCurrentInteriorCell) UnloadLoadedExteriorCells();
+    unsigned int i;
+    for (i = 0; i < g_uiExteriorCellBufferSize; i++) {
+        if (!m_ppExteriorCellBuffer[i]) continue;
+        if (bKeepCurrent && CellInMemoryCurrent(this, m_ppExteriorCellBuffer[i])) continue;
+        m_pNonDynamicData->ReleaseCell(m_ppExteriorCellBuffer[i]);
+        m_ppExteriorCellBuffer[i] = 0;
+    }
+    ClearBackgroundLoadGrid();
+    if (m_pCurrentInteriorCell && !bKeepCurrent) {
+        for (i = 0; i < g_uiInteriorCellBufferSize; i++) {
+            if (m_ppInteriorCellBuffer[i] == m_pCurrentInteriorCell) goto Buffered;
+        }
+        m_pNonDynamicData->ReleaseCell(m_pCurrentInteriorCell);
+    }
+Buffered:
+    for (i = 0; i < g_uiInteriorCellBufferSize; i++) {
+        Cell* pCell = m_ppInteriorCellBuffer[i];
+        if (!pCell) continue;
+        if (bKeepCurrent && m_pCurrentInteriorCell && pCell == m_pCurrentInteriorCell) continue;
+        m_pNonDynamicData->ReleaseCell(pCell);
+        m_ppInteriorCellBuffer[i] = 0;
+    }
+    if (!bKeepCurrent) m_pCurrentInteriorCell = 0;
+    ClearCollisionReferenceGrid();
+    m_bCellChanged = false;
+    m_bUseCellTransitionFader = true;
+}
+
 void DataHandler::UnloadExteriorEdge(int iDirection) {
     int iRow = 0;
     int iColumn = 0;

@@ -190,11 +190,20 @@ MW_ASSERT_OFFSET(NonDynamicData, m_kSoundsCriticalSection, 0xB388);
 MW_ASSERT_SIZE(NonDynamicData, 0xB3AC);
 
 // One of the 3x3 exterior cells around the player.
+// One entry of the land render buffer (0x10C bytes). Working names.
+class Landscape;
+struct LandRenderData {
+    void SetLand(Landscape* pLand);              // 0x004133a0: 0 clears it
+    Landscape* m_pLand;                         // +0x000
+    char m_acUnknown004[0x104];              // +0x004
+    unsigned int m_uiFlags;                  // +0x108
+};
+
 struct ExteriorCellData {
     void Unload();                           // 0x00483410: working name
     int m_iLoadingState;                     // +0x00: 1 fully loaded
     Cell* m_pCell;                           // +0x04
-    void* m_pLandRenderData;                 // +0x08
+    LandRenderData* m_pLandRenderData;       // +0x08
 };
 
 struct SoundBuffer;
@@ -257,6 +266,30 @@ public:
     // Takes an actor out of the target lists of every actor in the cached
     // cells; the player stays in them while known as a werewolf. Working name.
     void RemoveFromAllTargetLists(class MobileActor* pActor);   // 0x00490580
+    // Releases the background-load grid's cells that are no longer in memory
+    // and clears the land render buffer. Working name.
+    void ClearBackgroundLoadGrid();   // 0x0048eff0
+    // Finds a cell in loading state iState: in the background-load grid, in
+    // g_aaiBackgroundLoadOrder's order (then the matching 3x3 cell), or in the
+    // 3x3 grid row by row. Its grid position goes to *piX, *piY. Working name.
+    bool FindCellInLoadingState(int iState, int* piX, int* piY, bool bBackground);   // 0x004901f0
+    // Moves the 3x3 grid one step: iDirection 1 and 2 set the central y, 4
+    // and 8 the central x, to iCoord, and the row or column that comes into
+    // view is loaded. Working names.
+    void ShiftExteriorGrid(int iDirection, int iCoord);   // 0x004873d0
+    void LoadCellIntoGrid(int iSlotX, int iSlotY, int iGridX, int iGridY);   // 0x00485880
+    void CountRecordsToLoad(int iMode);   // 0x0048eb70
+    // Sets up the references of a newly loaded exterior cell under its two
+    // roots. Working name.
+    void SetupCellReferences(NiNode* pStatics, NiNode* pPicks, Cell* pCell);   // 0x00486100
+    // Puts an exterior cell in the exterior cell buffer, releasing one that is
+    // out of range. Working name.
+    void AddExteriorCellToBuffer(Cell* pCell);   // 0x00489ec0
+    // Writes the grid edges set in ucEdges as text, such as "[ L T TL ]":
+    // 1 top, 2 bottom, 4 left, 8 right, then the corners. Working name.
+    void FormatGridEdges(char* pcBuffer, unsigned char ucEdges);   // 0x004879d0
+    // Gives each landscape of the 3x3 grid its eight neighbours. Working name.
+    void UpdateLandscapeNeighbours();   // 0x0048e150
     // The land's height at a point; false outside the loaded land.
     bool GetLandHeightAtPosition(const NiPoint3* pPoint, float* pfHeight);   // 0x0048e410
     // The land's normal at a point (straight up outside the loaded land).
@@ -303,6 +336,9 @@ public:
     void ClearCollisionReferenceGrid();   // 0x00488920
     // Unloads the fully loaded cells of the 3x3 around the player. Working name.
     void UnloadLoadedExteriorCells();     // 0x00487040
+    // Unloads the grid and releases the buffered cells; with bKeepCurrent the
+    // current cell and the cells around it stay. Working name.
+    void UnloadCells(bool bKeepCurrent);  // 0x00487070
     // Sets the current cell: the interior one, else the exterior cell under the player. Working name.
     void UpdateCurrentCell();             // 0x0048e360
     // True when the exterior cell at the grid position is in the buffer or inside the 3x3 around the player. Working name.
@@ -398,7 +434,7 @@ public:
     Sound* m_pSoundRegionalRandomSfx;                      // +0xB548
     Sound* m_pCurrentAmbientWaterSound;                    // +0xB54C
     int m_iExteriorCellDataBufferSize;                     // +0xB550
-    void* m_pExteriorCellDataBuffer;                       // +0xB554
+    LandRenderData* m_pExteriorCellDataBuffer;             // +0xB554
 };
 MW_ASSERT_OFFSET(DataHandler, m_pWorldObjectRoot, 0x8C);
 MW_ASSERT_OFFSET(DataHandler, m_pCurrentInteriorCell, 0xAC);
