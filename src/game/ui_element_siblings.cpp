@@ -1,11 +1,11 @@
 // The Element handler-pointer properties.
 #include <game/ui.h>
 
-typedef void (__cdecl *ElementHandler)(Element* pElement, UI_ID idEvent, int iA, int iB);
+typedef void (__cdecl *ElementHandler)(Element* pElement, UI_ID idEvent, int iA, unsigned char ucType);
 
-void Element::CallHandler5D(UI_ID idEvent, int iA, int iB) {
+void Element::CallHandler5D(UI_ID idEvent, int iA, unsigned char ucType) {
     if (idEvent > (UI_ID)0x8108) {
         ElementHandler pHandler = (ElementHandler)GetProperty((Property)0xFFFF805D, 0x40, 0, 0).m_pPointer;
-        if (pHandler) pHandler(this, idEvent, iA, iB);
+        if (pHandler) pHandler(this, idEvent, iA, ucType);
     }
 }

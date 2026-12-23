@@ -5443,7 +5443,7 @@
       "functions": [
         {
           "address": "0x00582980",
-          "name": "?CallHandler5D@Element@@QAEXFHH@Z"
+          "name": "?CallHandler5D@Element@@QAEXFHE@Z"
         }
       ]
     },
@@ -122529,6 +122529,32 @@
         {
           "address": "0x0040bdc0",
           "name": "?DrawWrappedMarkupText@Font@@QAEHPAXPAVMobileActor@@MMMMPADHH0_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_element_create.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00588830",
+          "name": "?CreateNif@Element@@QAEPAV1@FPBD_N@Z"
+        },
+        {
+          "address": "0x00588980",
+          "name": "?CreateBlock@Element@@QAEPAV1@F_N@Z"
+        },
+        {
+          "address": "0x00588630",
+          "name": "?CreateImage@Element@@QAEPAV1@FPBD_N@Z"
+        },
+        {
+          "address": "0x00588be0",
+          "name": "?CreateLabel@Element@@QAEPAV1@FPBD_N1@Z"
+        },
+        {
+          "address": "0x00588340",
+          "name": "?CreateRect@Element@@QAEPAV1@F_N0@Z"
         }
       ]
     }

@@ -2396,7 +2396,7 @@
     "?OnActorDeath@ActorAnimationController@@QAEXXZ": "0x0053f120",
     "?UpdateEnemyHealthBar@@YAXPAVStatistic@@@Z": "0x005f73d0",
     "?ForgetItemData@WorldController@@QAEXPAVItemData@@@Z": "0x00410740",
-    "?AllocateChild@Element@@QAEPAV1@XZ": "0x0057b390",
+    "?AllocateChild@Element@@SAPAV1@XZ": "0x0057b390",
     "?UpdateScreenPosition@Element@@QAEXXZ": "0x00587050",
     "?UpdateElementSceneNode@Element@@QAEXXZ": "0x005871b0",
     "?MoveToParent@Element@@QAEXPAV1@H@Z": "0x00583300",
@@ -2893,7 +2893,6 @@
     "?GetCount@RecordKind@@QAEHXZ": "0x004ee8b0",
     "?g_bCompanionShare@@3_NA": "0x007d318c",
     "?g_fCompanionValue@@3MA": "0x007d3188",
-    "?CreateBlock@Element@@QAEPAV1@FH@Z": "0x00588980",
     "?GetPropertyType@Element@@QAEFH@Z": "0x00582ad0",
     "?g_bUnknown7BA3EC@@3_NA": "0x007ba3ec",
     "?GetFatigueTerm@FatigueHolder@@QAEMXZ": "0x00527610",
@@ -2926,11 +2925,8 @@
     "?UI_ShowSpecializationHelp@@YAXH@Z": "0x0061f9c0",
     "_UI_GetMessageBoxButton": "0x005f2160",
     "?UI_WidgetButton_UpdateStateColor@@YAXPAVElement@@HHH0@Z": "0x00639e60",
-    "?CreateLabel@Element@@QAEPAV1@FPBDHH@Z": "0x00588be0",
     "?g_acUnknown7D5C44@@3PADA": "0x007d5c44",
-    "?CreateNif@Element@@QAEPAV1@FPBDH@Z": "0x00588830",
     "?g_iUnknown7D752C@@3HA": "0x007d752c",
-    "?CreateImage@Element@@QAEPAV1@FPBDH@Z": "0x00588630",
     "?g_iUnknown7D3B74@@3HA": "0x007d3b74",
     "?g_bAutoSaveNameRead@@3_NA": "0x007d5bbc",
     "?g_acAutoSaveName@@3PADA": "0x007d5aa4",
@@ -3378,6 +3374,10 @@
     "?RetireMagicCastedByActor@MagicInstanceController@@QAEXPAVReference@@@Z": "0x00454ec0",
     "?GetMagnitudeForIndex@MagicSourceInstance@@QAEHH@Z": "0x00518380",
     "?UI_MainMenuPaneEvent@@YAXHUPropertyKey@@HHPAVElement@@@Z": "0x005f58b0",
-    "?UI_MainMenuPaneEvent@@YA_NPAVElement@@HHH0@Z": "0x005f58b0"
+    "?UI_MainMenuPaneEvent@@YA_NPAVElement@@HHH0@Z": "0x005f58b0",
+    "?TranslateKey@MenuInputController@@QAEHHK@Z": "0x0058f570",
+    "?KeyboardInput@MenuInputController@@QAE_NXZ": "0x0058e8a0",
+    "?CallHandler5C@Element@@QAE_NFHPAE@Z": "0x00582010",
+    "?SetPropertyRaw@Element@@QAEXFHE@Z": "0x005829c0"
   }
 }
