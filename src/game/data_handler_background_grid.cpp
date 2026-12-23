@@ -2,8 +2,6 @@
 #include <game/cell.h>
 #include <game/data_handler.h>
 
-extern bool g_bFirstPending;   // 0x007c9a88
-
 // IsExteriorGridInMemory(iX, iY, false) and IsCellInMemory(pCell, false),
 // which the original inlines here with the buffered-exterior test left as a
 // call.
@@ -44,7 +42,7 @@ static inline bool CellInMemory(DataHandler* pHandler, Cell* pCell, bool bCurren
 // variable in GridInMemory, an int return (materialises on the stack), the
 // bCurrentOnly parameter passed through, ? true : false, and continue.
 void DataHandler::ClearBackgroundLoadGrid() {
-    g_bFirstPending = false;
+    g_ucGridEdgesLoading = 0;
     for (int i = 0; i < 5; i++) {
         for (int j = 0; j < 5; j++) {
             ExteriorCellData* pData = m_apBackgroundLoadExteriorCellData[i * 5 + j];

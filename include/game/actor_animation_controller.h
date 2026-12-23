@@ -103,6 +103,7 @@ public:
     // Overrides of the controller's virtuals. Working names.
     void ProcessPlayerActions(float fDeltaTime); // 0x005439c0
     void UpdatePlayerSounds();                   // 0x00542e20
+    void UpdateCameraPosition();                 // 0x00542e60 (MWSE name)
     void SetPlayerModelNode(NiNode* pNode);      // 0x00543b30
     void ResetCamera();                          // 0x005424c0
     void SyncRotation();                         // 0x005438f0

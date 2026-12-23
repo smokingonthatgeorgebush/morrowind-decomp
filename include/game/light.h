@@ -19,6 +19,10 @@ public:
     virtual ~Light();                  // 0x004d1c90
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004d1fc0
 
+    // An empty method, folded with AudioController::Unknown402eb0; called
+    // with the reference's orientation when a light is attached to a cell.
+    void Unknown402eb0(NiPoint3* pOrientation);   // 0x00402eb0
+
     IteratedList m_kStolenList;        // +0x34
     char* m_pcName;                    // +0x48
     Script* m_pScript;                 // +0x4C: the script's id until resolved
