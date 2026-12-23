@@ -1096,3 +1096,44 @@ arguments are evaluated right to left, and the body fixes the compare order
 - A clamp that the original writes as a conditional move-like branch can need
   the ternary `m = w > Max() ? Max() : w`, where an `if` does not match
   (`Element::CreateImage`).
+
+## An unsigned short id passed as a `Property`
+
+`GetProperty((int)(unsigned short)g_id, ...)` loads the id as a dword and masks it
+(`mov eax,ds:g_id; and eax,0xffff`). When the original zero-extends a word
+(`xor eax,eax; mov ax,ds:g_id`), call the `Element::GetProperty(Property, ...)`
+overload (`Property` is a `short`) with `(Property)(unsigned short)g_id`
+(`UI_ContentsTileClicked`, `UI_AlchemyAddIngredient`). Literal ids such as
+`0xFFFF802C` are then ambiguous between the overloads: cast them to `int`.
+
+## An out-of-line copy of a function inlined in its own file
+
+When a function is inlined into callers in its own file and the original also
+has a standalone copy, define it without `inline`. /Ob2 still inlines it at
+the callers in that file and emits the copy as well
+(`Reference::RemoveLightAttachment`). Check with `find_matches.py` first:
+the other `inline` removers in `reference.cpp` have no standalone copies.
+
+## A two-sided compare as one ternary condition
+
+`if (!(f > 0 ? f < c : -f < c)) return;` keeps the original's shape, with the
+positive arm's failed test returning on its own (`pop`/`ret`) and the negative
+arm (`fchs`) jumping to the shared exit. Nested `if`/`else` returns merge both
+exits, and a ternary absolute value `(f > 0 ? f : -f) >= c` makes one compare
+(`Reference::AddCollideeToGroup`).
+
+## Copying a point: whole-struct assignment vs fields
+
+Assigning a point as a whole (`m_kPosition = kStart.AsPoint();`) stores x, y,
+z in order. Field-by-field assignments from the same local schedule the stores
+differently. The reverse case also happens: a temporary copied field by field
+(`m_kOrientation.x = kTmp.x; ...`) gives the `fld`/`fstp` first field and the
+spilled y and z of the original (`ReturnToStartCell`).
+
+## Read the member again for each virtual call
+
+When the original reloads `[edi+0x28]` (a member pointer) before each of
+several virtual calls, write the member expression at each call
+(`m_pBaseObject->GetSound()` three times). A helper taking the pointer as a
+parameter caches it in a register. Writing the code out at each site matches;
+a macro also matches but reads worse (`Reference::AttachDynamicLightToCell`).

@@ -2578,7 +2578,6 @@
     "?SetQuickMenuSlot@@YAXHPAX0H@Z": "0x006084e0",
     "?FUN_00596000@@YAXXZ": "0x00596000",
     "?g_bUnknown7D32D4@@3_NA": "0x007d32d4",
-    "?FUN_00595a10@@YAPAVElement@@F@Z": "0x00595a10",
     "?FUN_005f97d0@@YAXXZ": "0x005f97d0",
     "?g_idUnknown7D4D2C@@3FA": "0x007d4d2c",
     "?g_idUnknown7D4CC8@@3FA": "0x007d4cc8",
@@ -3409,6 +3408,10 @@
     "?g_szReturnDone@@3QBDB": "0x007a89e4",
     "?GetOrCreateStaticObjectsRoot@Cell@@QAEPAVNiNode@@XZ": "0x004e2330",
     "?FUN_00485fe0@DataHandler@@QAEXPAVReference@@@Z": "0x00485fe0",
-    "?FUN_00486330@DataHandler@@QAEXPAVReference@@PAVNiNode@@1H@Z": "0x00486330"
+    "?FUN_00486330@DataHandler@@QAEXPAVReference@@PAVNiNode@@1H@Z": "0x00486330",
+    "?g_idMenuAlchemy_slot_one@@3FA": "0x007d2234",
+    "?g_idMenuAlchemy_slot_two@@3FA": "0x007d2290",
+    "?g_idMenuAlchemy_slot_three@@3FA": "0x007d2316",
+    "?g_idMenuAlchemy_slot_four@@3FA": "0x007d225e"
   }
 }

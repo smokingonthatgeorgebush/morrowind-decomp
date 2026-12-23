@@ -19,12 +19,11 @@ static inline void* GetStored(Element* pElement, UI_ID id) {
 }
 
 static inline void Peek(Element* pElement, unsigned short id) {
-    pElement->GetProperty((int)id, 8, 0, 0);
+    pElement->GetProperty((Property)id, 8, 0, 0);
 }
 
-// NOT MATCHING YET (0x0059df40): the closing re-reads of the ids load a dword and mask
-// it; the original zero-extends a word. Tried casts, unsigned externs and inline helpers.
-// Retried with named PropertyKey locals: still differs.
+// Puts the ingredient tile in the first free slot. The closing re-reads pass
+// the ids as a Property (a short), which loads them zero-extended.
 void __cdecl UI_AlchemyAddIngredient(int iA, void* pTile) {   // 0x0059df40
     Element* pMenu = UI_FindMenu(g_idMenuAlchemy);
     if (pMenu) {
