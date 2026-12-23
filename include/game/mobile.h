@@ -857,6 +857,7 @@ struct MarkLocation {
 
 class MobilePlayer : public MobileNPC {
 public:
+    void LoadPlayerData(TES3File* pFile);                      // 0x00567040: the PCDT record; working name
     float GetHoldBreathTime() const { return m_fHoldBreathTime; }   // inline
     Reference* GetFirstPersonReference();                      // 0x0050f9e0: m_pFirstPersonReference
     Birthsign* GetBirthsign();                                 // 0x0050f9f0: m_pBirthsign

@@ -36,6 +36,7 @@ struct NPCStats;
 
 class NPC : public Actor {
 public:
+    NPC();                             // 0x004d5980
     bool IsGuard();                    // 0x004da5e0
     NPCStats* GetStats();              // 0x0050f930: (NPCStats*)&m_sLevel
     virtual const char* GetRaceID();                          // 0x54 (override): 0x004d5ca0

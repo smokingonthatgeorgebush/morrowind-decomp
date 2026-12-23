@@ -22,6 +22,12 @@ inline void StlList::LinkAfter(Node* pNode, Node* pAfter) {
     m_uiCount++;
 }
 
+StlList::Node::Node() {
+    m_pPrev = 0;
+    m_pNext = 0;
+    m_pData = 0;
+}
+
 StlList::Node* StlList::InsertAfter(Node* pAfter, void* pData) {
     Node* pNode = new Node;
     pNode->m_pPrev = pAfter;

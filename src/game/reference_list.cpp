@@ -19,7 +19,7 @@ void ReferenceList::Remove(Reference* pReference) {
     m_iCount--;
 }
 
-void ReferenceList::InsertAfter(Reference* pAfter, Reference* pReference) {
+Reference* ReferenceList::InsertAfter(Reference* pAfter, Reference* pReference) {
     pReference->m_pPreviousInCollection = pAfter;
     if (pAfter) {
         pReference->m_pNextInCollection = pAfter->m_pNextInCollection;
@@ -32,10 +32,11 @@ void ReferenceList::InsertAfter(Reference* pAfter, Reference* pReference) {
     if (!pReference->m_pPreviousInCollection) m_pHead = pReference;
     m_iCount++;
     pReference->m_pOwningCollection = this;
+    return pReference;
 }
 
-void ReferenceList::PushBack(Reference* pReference) {
-    InsertAfter(m_pTail, pReference);
+Reference* ReferenceList::PushBack(Reference* pReference) {
+    return InsertAfter(m_pTail, pReference);
 }
 
 // Deletes every reference, last first.

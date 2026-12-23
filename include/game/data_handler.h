@@ -129,6 +129,19 @@ public:
     void ReleaseCell(Cell* pCell);                             // 0x004baaf0 (wraps 0x004bab00)
     TES3File* GetGameFile(const char* pcName);                 // 0x004baf80
     const char* GetBaseAnimationFile(int iSex, int iFirstPerson);   // 0x004c2720
+    // Reads the next record of pFile and adds or merges what it holds; 0 on
+    // an error. With bCheck the plain records skip the merge. Each object
+    // loaded is also put in pLoadedList when there is one. The name is from
+    // the original's warnings.
+    int ConstructObject(TES3File* pFile, bool bCheck, IteratedList* pLoadedList);   // 0x004bd670
+    // The object is one of the built-in markers, effects, gold piles or soul
+    // gems.
+    bool IsSourcelessObject(BaseObject* pObject);              // 0x004c1980 (MWSE isSourcelessObject)
+    // True for the objects the game makes itself (the default VFX, gold and
+    // the like), which a record must merge into. Working name.
+    bool IsBuiltInObject(BaseObject* pObject);                 // 0x004c1a40
+    // Reads a save game's map image (the FMAP record). Working name.
+    void LoadMapImage(TES3File* pFile, int iUnused);           // 0x004c7fd0
 
     int m_iActiveModCount;                         // +0x0000
     TES3File* m_pSaveGameDuringLoadSave;           // +0x0004
@@ -188,6 +201,9 @@ MW_ASSERT_OFFSET(NonDynamicData, m_pCells, 0xB264);
 MW_ASSERT_OFFSET(NonDynamicData, m_bIsSavingOrLoading, 0xB375);
 MW_ASSERT_OFFSET(NonDynamicData, m_kSoundsCriticalSection, 0xB388);
 MW_ASSERT_SIZE(NonDynamicData, 0xB3AC);
+
+// What ConstructObject is loading. Working names.
+extern StlList::Node* g_pMapLoadCellNode;          // 0x007ca9ac: the cell the next map record should be for
 
 // One of the 3x3 exterior cells around the player.
 // One entry of the land render buffer (0x10C bytes). Working names.

@@ -16,6 +16,7 @@ public:
     void CalculateMovement();                      // 0x00575350
     void ResolveCollisions(float fDeltaTime);      // 0x005753a0
     void SaveProjectiles(TES3File* pFile);         // 0x005754f0
+    void LoadProjectiles(TES3File* pFile);         // 0x005755e0: working name
     // Working names for the next two.
     MobileProjectile* CreateProjectile(Object* pObject, MobileActor* pFiringActor);   // 0x00575100
     void Update();                                 // 0x00575410

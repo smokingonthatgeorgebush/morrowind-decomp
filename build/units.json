@@ -3197,7 +3197,7 @@
         },
         {
           "address": "0x004c1980",
-          "name": "?IsSourcelessObject@@YG_NPAVBaseObject@@@Z"
+          "name": "?IsSourcelessObject@NonDynamicData@@QAE_NPAVBaseObject@@@Z"
         },
         {
           "address": "0x004c2720",
@@ -3206,8 +3206,16 @@
         {
           "address": "0x004c8480",
           "name": "?ShowLocationOnMap@NonDynamicData@@QAEXPBD@Z"
+        },
+        {
+          "address": "0x004bd670",
+          "name": "?ConstructObject@NonDynamicData@@QAEHPAVTES3File@@_NPAVIteratedList@@@Z"
         }
-      ]
+      ],
+      "data": {
+        "_s_pLoadingDialogue": "0x007ca984",
+        "_s_pLoadingCell": "0x007ca988"
+      }
     },
     {
       "source": "src/game/npc.cpp",
@@ -3873,11 +3881,11 @@
         },
         {
           "address": "0x004f19f0",
-          "name": "?InsertAfter@ReferenceList@@QAEXPAVReference@@0@Z"
+          "name": "?InsertAfter@ReferenceList@@QAEPAVReference@@PAV2@0@Z"
         },
         {
           "address": "0x004f1a40",
-          "name": "?PushBack@ReferenceList@@QAEXPAVReference@@@Z"
+          "name": "?PushBack@ReferenceList@@QAEPAVReference@@PAV2@@Z"
         },
         {
           "address": "0x004f1a60",

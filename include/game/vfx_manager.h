@@ -33,6 +33,7 @@ MW_ASSERT_SIZE(VisualEffect, 0x40);
 class VFXManager {
 public:
     VFXManager();                                  // 0x004680f0
+    void Load(TES3File* pFile);                    // 0x00469f00: the VFXM record; working name
     void RemoveForReference(Reference* pReference);   // 0x00468ea0 (MWSE removeForReference)
     // Working names; the arguments that only pass through are left unnamed.
     VisualEffect* CreateEffect(int iArg1, int iArg2, int iArg4, int iArg5, int iArg6, float fHeight);   // 0x00468940

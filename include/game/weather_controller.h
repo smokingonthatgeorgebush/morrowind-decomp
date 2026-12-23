@@ -110,6 +110,7 @@ public:
     // How strongly the sun burns now: 0 indoors or under cloud (MWSE).
     float CalcSunDamageScalar();           // 0x00440630
     Moon* GetMoonSecunda();                // 0x006b6e00 (folded): m_pMoonSecunda
+    void SwitchWeather(int iWeather, float fTransition);   // 0x00441c40 (MWSE switchWeather)
     void UpdateClouds(float fDeltaTime);   // 0x0043ec20
     // The current weather's colour at +0xD4, or the blend with the next weather's. Working name.
     void GetBlendedColour(struct Vector3* pkOut);   // 0x00443290

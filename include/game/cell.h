@@ -27,8 +27,9 @@ public:
     ReferenceList(Cell* pCell);                               // 0x004f1980: the argument is unused
     ~ReferenceList() { Clear(); }
     void Remove(Reference* pReference);                       // 0x004f19a0
-    void InsertAfter(Reference* pAfter, Reference* pReference);   // 0x004f19f0
-    void PushBack(Reference* pReference);                     // 0x004f1a40
+    // Both give back pReference.
+    Reference* InsertAfter(Reference* pAfter, Reference* pReference);   // 0x004f19f0
+    Reference* PushBack(Reference* pReference);               // 0x004f1a40
     void Clear();                                             // 0x004f1a60
     int GetCount();                                           // 0x004ee8b0 (folded)
     Reference* GetNext(Reference* pReference);                // 0x004f1aa0
@@ -77,7 +78,8 @@ public:
     NiTriShape* GetShapeAtPosition(const NiPoint3* pPoint);   // 0x004cd000
 
     NiNode* m_pSceneNode;              // +0x10 (MWSE sceneNode)
-    char m_pad14[0x21C];
+    unsigned int m_uiDataFlags;        // +0x14: which parts the record held (bits 0-2 the land itself)
+    char m_pad18[0x218];
     int m_iGridX;                      // +0x230
     int m_iGridY;                      // +0x234
     char m_pad238[8];
@@ -125,6 +127,7 @@ MW_ASSERT_SIZE(InteriorFogOfWar, 0x2C);
 struct CellSourceMod {
     TES3File* m_pFile;                 // +0x00
     unsigned int m_uiFileOffset;       // +0x04
+    int m_iUnknown08;                  // +0x08: -1 when made
 };
 
 // The picture of a cell on the map. An interior cell has one with a list of
@@ -196,7 +199,11 @@ public:
     Cell();                                                   // 0x004db500
     virtual ~Cell();                                          // 0x004db660
     // Working names.
+    bool GetFlag10();                                         // 0x004de030
     void SetFlag10(bool bSet);                                // 0x004de040
+    void SetCellFlags(unsigned char ucFlags);                 // 0x004db9c0: the low byte of m_uiCellFlags
+    // Reads one reference record into pReference (MWSE loadReference).
+    static bool __cdecl LoadReference(Reference* pReference, TES3File* pFile, bool bArg3, bool bArg4, Cell* pCell);   // 0x004de380
     NiNode* GetOrCreatePickObjectsRoot();                     // 0x004e2680: working name
     NiNode* GetOrCreateStaticObjectsRoot();                   // 0x004e2330: working name (makes the pick root first)
     const char* GetNameOrEmpty();                             // 0x004b3120 (folded)
