@@ -1284,3 +1284,15 @@ bool NonDynamicData::IsSourcelessObject(BaseObject* pObject) {
     }
     return false;
 }
+
+// The world map is 512 pixels wide with nine pixels to a cell; cell 0, 0
+// starts at its centre.
+Cell* NonDynamicData::GetCellAtMapPixel(int iX, int iY) {
+    float fX = (iX - 256.0f) * (1.0f / 9.0f);
+    float fY = (256.0f - iY) * (1.0f / 9.0f);
+    int iGridX = (int)(fX < 0.0f ? fX - 1.0f : fX);
+    int iGridY = (int)(fY > 0.0f ? fY + 1.0f : fY);
+    Cell* pCell = GetCellByGrid(iGridX, iGridY);
+    if (pCell && pCell->m_uiCellFlags & 0x20) return pCell;
+    return 0;
+}

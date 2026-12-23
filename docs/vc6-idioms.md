@@ -1313,3 +1313,17 @@ matches on its own but leaves a third test in the caller
 
 Declaring a scratch variable inside the `if` that fills it lets it share an
 earlier slot; declared at the top of the `case` it gets a later one.
+
+## A `return` in a case saves a register only there
+
+When a register is pushed and popped around one `case` and not the whole
+function, that case ends in `return` and the switch has `default: return`
+(`NonDynamicData::RevertObject`).
+
+## Cases that only `break` still shape the comparisons
+
+The pivots of a compiled `switch` count every listed case, also the ones that
+do nothing. If the first compare is not the middle of the known cases, look for
+listed types that are ignored (`RevertObject` lists books, spells, enchantments
+and potions). The order of the cases decides which tails are merged; with few
+cases, try every order (`NonDynamicData::IsBuiltInObject`).

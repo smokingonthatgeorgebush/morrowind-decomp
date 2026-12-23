@@ -177,6 +177,7 @@ public:
     PathGrid();                                       // 0x004f3b50
     virtual ~PathGrid();                              // 0x004f3c10
     void Hide();                                      // 0x004f48d0
+    void ReleaseNodes(bool bForce);                   // 0x004f44a0: working name
     bool Load();                                      // 0x004f40e0: working name; true when loaded
     virtual void SetObjectModified(bool bModified);   // 0x14 (override): 0x004f3ce0
 
@@ -262,6 +263,10 @@ public:
     // Takes the reference out of its list into this cell's, keeping track of
     // the cell it came from.
     void AddReference(Reference* pReference);                 // 0x004dc0a0
+    // Working names. The first moves the temporary references to the
+    // persistent list; loose items past the limit go into a loot bag.
+    void StoreTemporaryRefs();                                // 0x004ddde0
+    void ReleaseObjectRoots(bool bUnknown);                   // 0x004e2480
     // Clears or respawns the corpses that are due; returns how many
     // references it touched.
     int UpdateCorpses();                                      // 0x004e29b0: working name
