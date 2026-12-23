@@ -2980,7 +2980,6 @@
     "?RequestRelayout@Element@@QAEXXZ": "0x00583060",
     "?TES3_UI_UpdateSpellmakingMenu@@YAXXZ": "0x00622020",
     "?TES3_UI_UpdateEnchantingMenu@@YAXXZ": "0x005c3840",
-    "?TES3_UI_showInventorySelectMenu@@YAXPAXP6AXXZPBD@Z": "0x005d35b0",
     "?UI_DialogResize@@YAXXZ": "0x005bfdf0",
     "?UI_DialogReflow@@YAXXZ": "0x005bfcc0",
     "?UI_DialogDestroy@@YAXXZ": "0x005be610",
@@ -3385,6 +3384,22 @@
     "?SwapBoundArmor@@YAXPAUMagicEffectInstance@@PBD1@Z": "0x00465de0",
     "?RemoveBoundArmor@@YAXPAUMagicEffectInstance@@@Z": "0x00465f80",
     "?MenuName_OnAccept@@YAXXZ": "0x005f8090",
-    "?MenuInputSave_OnAccept@@YAXXZ": "0x005c8d70"
+    "?MenuInputSave_OnAccept@@YAXXZ": "0x005c8d70",
+    "?g_idMenuMagic_ItemData@@3FA": "0x007d4420",
+    "?UI_MagicMenu_UpdateEnchantedItemSelection@@YAXXZ": "0x005e2e80",
+    "?UI_EquipInventoryTileToPlayer@@YA_NPAVInventoryTile@@H@Z": "0x005ce130",
+    "?UI_InventoryAddTile@@YAXHPAVInventoryTile@@@Z": "0x005cbcc0",
+    "?_Construct@std@@YAXPAPAVInventoryTile@@ABQAV2@@Z": "0x00661170",
+    "?_Ufill@?$vector@PAVInventoryTile@@V?$allocator@PAVInventoryTile@@@std@@@std@@IAEXPAPAVInventoryTile@@IABQAV3@@Z": "0x00661140",
+    "?_Ucopy@?$vector@PAVInventoryTile@@V?$allocator@PAVInventoryTile@@@std@@@std@@IAEPAPAVInventoryTile@@PBQAV3@0PAPAV3@@Z": "0x00421ed0",
+    "?_Destroy@?$vector@PAVInventoryTile@@V?$allocator@PAVInventoryTile@@@std@@@std@@IAEXPAPAVInventoryTile@@0@Z": "0x0058d230",
+    "?SortTiles@InventoryData@@QAEXH@Z": "0x00631ea0",
+    "?UI_BuildInventorySelectMenu@@YAXPAVElement@@@Z": "0x005d3390",
+    "?UI_FillInventorySelectMenu@@YAHXZ": "0x005d3e70",
+    "?FUN_00587970@@YA_NPAVElement@@FFZZ": "0x00587970",
+    "?TES3_UI_showInventorySelectMenu@@YAXPAXP6AXXZPBD@Z": "0x005d35b0",
+    "?UI_ToggleMultiMenuPart@@YAXHH@Z": "0x005f65f0",
+    "?g_bUnknown7D3178@@3_NA": "0x007d3178",
+    "?GetProperty@Element@@QAE?ATPropertyValue@@FHHH@Z": "0x00581440"
   }
 }

@@ -116,21 +116,21 @@ void UI_StackNotifications() {                  // 0x005f97d0
     int iY = 0x30 - g_pWorldController->m_iViewHeight / 2;
     if (pThird) {
         pThird->TimingUpdate();
-        iY += pThird->GetProperty(0xFFFF802C, 1, 0, 0).m_iInteger;
+        iY += pThird->GetProperty((int)0xFFFF802C, 1, 0, 0).m_iInteger;
         pThird->SetProperty((Property)0xFFFF8019, iY, 1);
         iY += 4;
         pThird->PerformLayout(1);
     }
     if (pSecond) {
         pSecond->TimingUpdate();
-        iY += pSecond->GetProperty(0xFFFF802C, 1, 0, 0).m_iInteger;
+        iY += pSecond->GetProperty((int)0xFFFF802C, 1, 0, 0).m_iInteger;
         pSecond->SetProperty((Property)0xFFFF8019, iY, 1);
         iY += 4;
         pSecond->PerformLayout(1);
     }
     if (pFirst) {
         pFirst->TimingUpdate();
-        int iHeight = pFirst->GetProperty(0xFFFF802C, 1, 0, 0).m_iInteger;
+        int iHeight = pFirst->GetProperty((int)0xFFFF802C, 1, 0, 0).m_iInteger;
         pFirst->SetProperty((Property)0xFFFF8019, iY + iHeight, 1);
         pFirst->PerformLayout(1);
     }
@@ -138,23 +138,23 @@ void UI_StackNotifications() {                  // 0x005f97d0
 
 bool UI_DragMenuDoubleClick(Element* pElement, int iProperty, int iA, int iB, int iC) {   // 0x0063d640
     Element* pMenu = pElement->GetTopLevelParent();
-    QuantityCallback pCallback = (QuantityCallback)pMenu->GetProperty(0xFFFF8038, 0x20, 0, 0).m_pPointer;
+    QuantityCallback pCallback = (QuantityCallback)pMenu->GetProperty((int)0xFFFF8038, 0x20, 0, 0).m_pPointer;
     if (pCallback) {
         pCallback(pMenu, 0xFFFF8038, iA, iB, pMenu);
         return true;
     }
     if (g_pWorldController->m_pMenuController->m_pMenuInputController->m_iUnknown9C & 4) {
-        if ((unsigned short)pMenu->GetProperty(0xFFFF8074, 0x10, 0, 0).m_iInteger == 0x80BD) {
+        if ((unsigned short)pMenu->GetProperty((int)0xFFFF8074, 0x10, 0, 0).m_iInteger == 0x80BD) {
             PropertyValue kNo;
             kNo.m_iInteger = 0xFFFF80BE;
             pMenu->SetProperty((Property)0xFFFF8074, kNo, 0x10);
-            QuantityCallback pOff = (QuantityCallback)pMenu->GetProperty(0xFFFF8077, 0x20, 0, 0).m_pPointer;
+            QuantityCallback pOff = (QuantityCallback)pMenu->GetProperty((int)0xFFFF8077, 0x20, 0, 0).m_pPointer;
             if (pOff) pOff(pMenu, 0xFFFF8077, 0, 0, pMenu);
         } else {
             PropertyValue kYes;
             kYes.m_iInteger = 0xFFFF80BD;
             pMenu->SetProperty((Property)0xFFFF8074, kYes, 0x10);
-            QuantityCallback pOn = (QuantityCallback)pMenu->GetProperty(0xFFFF8076, 0x20, 0, 0).m_pPointer;
+            QuantityCallback pOn = (QuantityCallback)pMenu->GetProperty((int)0xFFFF8076, 0x20, 0, 0).m_pPointer;
             if (pOn) pOn(pMenu, 0xFFFF8076, 0, 0, pMenu);
         }
         UI_SaveMenuPosition(pMenu, 0);

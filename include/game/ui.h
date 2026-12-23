@@ -64,6 +64,9 @@ public:
     // The same function, for a fixed property id (pushed sign-extended, as
     // MWSE's 4-byte Property enum).
     PropertyValue GetProperty(int iProperty, int iType, int iUnknown1, int iUnknown2);           // 0x00581440
+    // And for an id passed as a Property (a short): an unsigned short id is then
+    // loaded zero-extended (xor eax,eax; mov ax,id).
+    PropertyValue GetProperty(Property eProperty, int iType, int iUnknown1, int iUnknown2);      // 0x00581440
     void SetProperty(Property eProperty, int iValue, int iType);   // 0x00581f30
     void SetPropertyInt(Property eProperty, int iValue);       // 0x0050fc30: SetProperty(eProperty, iValue, 1)
     void SetProperty(Property eProperty, PropertyValue kValue, int iType);   // 0x00581f30 (MWSE's signature)
