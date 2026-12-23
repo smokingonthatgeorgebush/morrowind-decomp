@@ -1137,3 +1137,63 @@ several virtual calls, write the member expression at each call
 (`m_pBaseObject->GetSound()` three times). A helper taking the pointer as a
 parameter caches it in a register. Writing the code out at each site matches;
 a macro also matches but reads worse (`Reference::AttachDynamicLightToCell`).
+
+## A member re-read in each switch case
+
+If the original reads a member again inside every case of an inlined switch
+(`mov edi,[ebx+0xac]; add edi,0x40` in one case, `mov ecx,[ebx+0xac]` before
+the call in another), pass the owner to the helper and read the member in
+each case:
+
+```cpp
+static inline ReferenceList* GetInteriorReferenceList(DataHandler* pHandler, int iList) {
+    switch (iList) {
+    case 0: return &pHandler->m_pCurrentInteriorCell->m_kPersistentRefs;
+    ...
+```
+
+Passing `m_pCurrentInteriorCell` as an argument loads it once before the
+switch, and every register after that moves. A path that holds the cell in a
+local (the exterior one) keeps the `Cell*` helper
+(`DataHandler::UpdateLightingForReference`).
+
+## An argument evaluated before the object
+
+`Target(pInstance)->Method(iDelta)` through an inline helper fetches the
+object first and then reloads `iDelta` (its address was taken earlier). The
+original pushes `iDelta` from its register before the
+`GetAttachedMobileObject` call: write the object expression out
+(`((MobileNPC*)pInstance->m_pTarget->GetAttachedMobileObject())->...`)
+(`SpellEffectCharm`).
+
+## Operand order decides `cmp` and the register of a sum
+
+`i < m_uiSize` compiles to `cmp ebp,eax; jae`; the original's
+`cmp eax,ebp; jbe` comes from `m_uiSize > i` (`SetNodeAlpha`). In the same way,
+`a + b` loads `a` first: `g_uiInteriorCellBufferSize + g_uiExteriorCellBufferSize`
+gives `mov eax,[ext]; add eax,ecx`, the other order a `lea`
+(`DataHandler::RemoveFromAllTargetLists`).
+
+## A loop that tests its count at the top and its node at the bottom
+
+`cmp ebp,7; jge exit` at the top and `GetNext(); test; jne top` at the bottom
+come from `while (pNode) { if (iCount >= 7) break; ...; pNode = GetNext(); }`
+after an early `if (!pNode) return;`. A `do { if (...) break; } while (pNode = GetNext())`
+moves the count test to the bottom (`SpellEffectExtraSpell`).
+
+## A flags value computed before a call that comes first in the arguments
+
+`int iFlags = pLight->m_uiObjectFlags | 1;` on its own line puts the `or` before
+the second `GetAttachedLightData()` call, as in the original, even though the
+callee takes an `unsigned char`. Writing the expression in the argument list
+evaluates it after that call, and a byte local stores a byte
+(`DataHandler::LightReferenceFrom`).
+
+## A function-local static and its atexit stub
+
+`static Statistic s(...)` inside a function produces a guard byte, the object
+and an `_$E<n>` destructor stub. Name the guard and the object in
+`build/symbols.json` (`_?$S<n>@?<k>??Func...@4EA` and
+`_?s@?<k>??Func...@4VStatistic@@A`, as the tool prints them). The stub is a
+file-local symbol, so it resolves only when it is registered in the same unit
+(`SpellEffectCharm`, `_$E35`).
