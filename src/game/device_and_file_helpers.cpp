@@ -160,8 +160,8 @@ int CachedValue::Get() {
     return m_iValue;
 }
 
-extern bool g_bFirstPending;                    // 0x007c9a88
-extern bool g_bSecondPending;                   // 0x007c9c90
+extern unsigned char g_ucGridEdgesLoading;      // 0x007c9a88
+extern char g_cGridEdgesKept;                   // 0x007c9c90
 
 class PendingOwner {
 public:
@@ -174,8 +174,8 @@ public:
 void PendingOwner::Cancel() {
     m_bCancelled = true;
     Apply(0, 0);
-    g_bFirstPending = false;
-    g_bSecondPending = false;
+    g_ucGridEdgesLoading = 0;
+    g_cGridEdgesKept = 0;
 }
 
 struct Switchable {

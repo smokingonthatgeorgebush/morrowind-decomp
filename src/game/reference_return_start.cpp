@@ -78,7 +78,7 @@ found:
         pReference->m_kOrientation.y = kOrientation.y;
         pReference->m_kOrientation.z = kOrientation.z;
         if (g_pDataHandler->IsCellInMemory(pCell, false)) {
-            g_pDataHandler->FUN_00486330(pReference, pCell->GetOrCreateStaticObjectsRoot(), pCell->GetOrCreatePickObjectsRoot(), 0);
+            g_pDataHandler->AttachReferenceToCellRoots(pReference, pCell->GetOrCreateStaticObjectsRoot(), pCell->GetOrCreatePickObjectsRoot(), 0);
             g_pWorldController->m_pMobManager->AddMob(pReference);
             g_pDataHandler->SetupReferenceInCell(pReference);
         }

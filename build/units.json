@@ -122847,6 +122847,56 @@
           "name": "?FormatGridEdges@DataHandler@@QAEXPADE@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/data_handler_cell_references.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00486100",
+          "name": "?SetupCellReferences@DataHandler@@QAEXPAVNiNode@@0PAVCell@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/data_handler_cell_data_unload.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00483410",
+          "name": "?Unload@ExteriorCellData@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/data_handler_reference_attach.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00486330",
+          "name": "?AttachReferenceToCellRoots@DataHandler@@QAEXPAVReference@@PAVNiNode@@1H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/data_handler_background_wait.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0048f5f0",
+          "name": "?WaitForBackgroundThread@DataHandler@@QAEXHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/data_handler_region_sounds.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0048a9e0",
+          "name": "?UpdateEnvironmentalSounds@DataHandler@@QAEXXZ"
+        }
+      ]
     }
   ]
 }

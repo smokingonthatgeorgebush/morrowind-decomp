@@ -208,6 +208,12 @@ struct ExteriorCellData {
 
 struct SoundBuffer;
 
+// Edge flags of the background-load grid (1 top, 2 bottom, 4 left, 8 right,
+// 0x10 TL, 0x20 BL, 0x40 TR, 0x80 BR): the edges being loaded, and the edges
+// whose cells are to be kept. Working names.
+extern unsigned char g_ucGridEdgesLoading;   // 0x007c9a88
+extern char g_cGridEdgesKept;                // 0x007c9c90
+
 // How many cells the two buffers hold. Working names.
 extern unsigned int g_uiExteriorCellBufferSize;   // 0x007c9b48
 extern unsigned int g_uiInteriorCellBufferSize;   // 0x007c9b10
@@ -285,6 +291,21 @@ public:
     // Puts an exterior cell in the exterior cell buffer, releasing one that is
     // out of range. Working name.
     void AddExteriorCellToBuffer(Cell* pCell);   // 0x00489ec0
+    void UpdateSounds();   // 0x0048b000: from its lock label
+    // Plays a random sound of the current region every few seconds (the
+    // [Weather] minimum and maximum times), stopping it outside. Working name.
+    void UpdateEnvironmentalSounds();   // 0x0048a9e0
+    // Marks the 3x3 around a cell as loaded or to load, then resumes the
+    // background loading thread unless DontThreadLoad is set. Working name.
+    void PrepareGridAroundCell(Cell* pCell);   // 0x00490350
+    // Lets the background loading thread finish at normal priority, showing
+    // the loading menu (mode 0 never does, mode 2 counts the 3x3, others the
+    // kept border cells). Working name.
+    void WaitForBackgroundThread(int iMode, int iUnused);   // 0x0048f5f0
+    // Releases the oldest buffered exterior cell past the 3x3 that is not
+    // being kept at its place; with bOnlyWhenFull only when no slot is free.
+    // Working name.
+    bool ReleaseOldestExteriorCell(bool bOnlyWhenFull);   // 0x0048fa00
     // Writes the grid edges set in ucEdges as text, such as "[ L T TL ]":
     // 1 top, 2 bottom, 4 left, 8 right, then the corners. Working name.
     void FormatGridEdges(char* pcBuffer, unsigned char ucEdges);   // 0x004879d0
@@ -311,7 +332,11 @@ public:
     // Finishes placing a reference in a loaded cell: culls it when disabled,
     // keeps the interior's lowest point and updates its scene. Working name.
     void SetupReferenceInCell(Reference* pReference);            // 0x00485fe0
-    void FUN_00486330(Reference* pReference, NiNode* pStaticRoot, NiNode* pPickRoot, int iUnknown);   // 0x00486330
+    // Counts the reference as loaded and moves the loading bar (mode 0), then
+    // attaches its scene node to the pick root (items, actors, doors and
+    // carried lights) or the static root and sets it up in the cell; mode 1
+    // only counts, mode 2 does not count. Working name.
+    void AttachReferenceToCellRoots(Reference* pReference, NiNode* pStaticRoot, NiNode* pPickRoot, int iMode);   // 0x00486330
     // MWSE addTemporySound.
     void AddTemporarySound(const char* pcPath, Reference* pReference, int iPlaybackFlags, int iVolume,
                            float fPitch, bool bIsVoiceover, Sound* pSound);   // 0x0048c2b0
