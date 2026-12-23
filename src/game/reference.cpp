@@ -833,7 +833,7 @@ void Reference::RemoveAllAttachments() {
     RemoveBodyPartManagerAttachment();
 }
 
-void Reference::FUN_004e9080(bool bUpdateOffhand) {
+void Reference::DetachWeaponNodes(bool bUpdateOffhand) {
     MobileActor* pMobile = (MobileActor*)GetAttachedMobileObject();
     if (!pMobile) return;
     switch (m_pBaseObject->m_kObjectType.Get()) {
@@ -843,7 +843,7 @@ void Reference::FUN_004e9080(bool bUpdateOffhand) {
     case 0x5F43504E: { // NPC_
         Attachment* p = GetAttachment(ATTACHMENT_BODY_PART_MANAGER);
         if (p) ((BodyPartManager*)p->m_pData)->RemoveThrownWeapon();
-        if (pMobile->m_cActorType == 2 && this == pMobile->m_pReference) ((MobilePlayer*)pMobile)->m_pFirstPersonReference->FUN_004e9080(true);
+        if (pMobile->m_cActorType == 2 && this == pMobile->m_pReference) ((MobilePlayer*)pMobile)->m_pFirstPersonReference->DetachWeaponNodes(true);
         break;
     }
     default:
@@ -856,7 +856,7 @@ void Reference::FUN_004e9080(bool bUpdateOffhand) {
 // Sets a creature's ranged-weapon node from the animation timing (working name).
 void FUN_004735c0(NiRefObject* pNode, float fTiming);   // 0x004735c0
 
-void Reference::FUN_004e8f50() {
+void Reference::AttachWeaponNodes() {
     MobileActor* pMobile = (MobileActor*)GetAttachedMobileObject();
     Attachment* pBodyParts = GetAttachment(ATTACHMENT_BODY_PART_MANAGER);
     if (!pMobile) return;
@@ -873,7 +873,7 @@ void Reference::FUN_004e8f50() {
         }
         break;
     case 0x5F43504E:   // NPC_
-        if (pMobile->m_cActorType == 2 && this == pMobile->m_pReference) ((MobilePlayer*)pMobile)->m_pFirstPersonReference->FUN_004e8f50();
+        if (pMobile->m_cActorType == 2 && this == pMobile->m_pReference) ((MobilePlayer*)pMobile)->m_pFirstPersonReference->AttachWeaponNodes();
         if (pBodyParts && pMobile->m_pReadiedWeapon && pMobile->GetFlagWeaponDrawn()) ((BodyPartManager*)pBodyParts->m_pData)->FUN_00473170(pMobile->m_pReadiedWeapon->m_pObject);
         break;
     }
@@ -953,7 +953,7 @@ NiMatrix3 Reference::GetAdjustedRotation(const NiMatrix3& kRotation, bool bInver
 }
 
 void Reference::ReleaseClone(int iUnused) {
-    FUN_004e9080(true);
+    DetachWeaponNodes(true);
     UpdateShield();
     RemoveBodyPartManagerAttachment();
     Object::ReleaseClone(iUnused);

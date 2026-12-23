@@ -23,8 +23,8 @@ extern "C" void UI_CreatePartButton();                     // 0x00639420
 extern "C" void UI_CreatePartTextInput(void* pValue);         // 0x0064a8e0
 extern "C" void UI_CreatePartTextSelect();                     // 0x0064c180
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
-void __cdecl FUN_005f8090();                        // 0x005f8090
-void __cdecl FUN_005c8d70();                        // 0x005c8d70
+void __cdecl MenuName_OnAccept();          // 0x005f8090: working name; enter or OK
+void __cdecl MenuInputSave_OnAccept();     // 0x005c8d70: working name; enter or OK
 bool __cdecl UI_CloseInputSaveMenu();   // 0x005c9070
 bool UI_AttributesPick(int, int, int, int, Element*);// 0x0059faa0
 void __cdecl FUN_0059f730();                        // 0x0059f730
@@ -33,7 +33,7 @@ bool UI_CloseAttributesMenu(Element*);          // 0x0059f6f0
 void UI_BuildNameMenu(Element* pMenu) {   // 0x005f7e00
     pMenu->TimingUpdate();
     pMenu->CreateWidget(g_idMenuName, (int)UI_CreatePartNonDragMenu, 1);
-    pMenu->SetProperty((Property)0xFFFF803F, (int)FUN_005f8090, 0x20);
+    pMenu->SetProperty((Property)0xFFFF803F, (int)MenuName_OnAccept, 0x20);
     pMenu->SetProperty((Property)0xFFFF8043, (int)UI_IsConsoleEvent, 0x20);
     PropertyValue kAlpha;
     kAlpha.m_fFloat = 1.0f;
@@ -75,7 +75,7 @@ void UI_BuildNameMenu(Element* pMenu) {   // 0x005f7e00
     kLimit.m_iInteger = 0x1F;
     pInput->SetProperty((Property)(unsigned short)g_idPartTextInput_length_limit, kLimit, 1);
     g_pWorldController->m_pMenuController->m_pMenuInputController->m_pTextInputFocus = pInput;
-    pInput->SetProperty((Property)(unsigned short)g_idPartTextInput_on_enter, (int)FUN_005f8090, 0x20);
+    pInput->SetProperty((Property)(unsigned short)g_idPartTextInput_on_enter, (int)MenuName_OnAccept, 0x20);
     PropertyValue kErase;
     kErase.m_iInteger = 0xFFFF80BD;
     pInput->SetProperty((Property)(unsigned short)g_idPartTextInput_erase_on_first_key, kErase, 0x10);
@@ -86,14 +86,14 @@ void UI_BuildNameMenu(Element* pMenu) {   // 0x005f7e00
     kRight.m_fFloat = 1.0f;
     pFooter->SetProperty((Property)0xFFFF8054, kRight, 2);
     Element* pOk = pFooter->CreateWidget(g_idMenuName_OkNextbutton, (int)UI_CreatePartButton, 0);
-    pOk->SetProperty((Property)0xFFFF8035, (int)FUN_005f8090, 0x20);
+    pOk->SetProperty((Property)0xFFFF8035, (int)MenuName_OnAccept, 0x20);
     pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1A));
 }
 
 void UI_BuildSaveNameMenu(Element* pMenu) {   // 0x005c89b0
     pMenu->TimingUpdate();
     pMenu->CreateWidget(g_idMenuInputSave, (int)UI_CreatePartNonDragMenu, 1);
-    pMenu->SetProperty((Property)0xFFFF803F, (int)FUN_005c8d70, 0x20);
+    pMenu->SetProperty((Property)0xFFFF803F, (int)MenuInputSave_OnAccept, 0x20);
     pMenu->SetProperty((Property)0xFFFF8043, (int)UI_IsConsoleEvent, 0x20);
     PropertyValue kAlpha;
     kAlpha.m_fFloat = 1.0f;
@@ -137,7 +137,7 @@ void UI_BuildSaveNameMenu(Element* pMenu) {   // 0x005c89b0
     kPadTop.m_iInteger = 5;
     pInput->SetProperty((Property)0xFFFF800F, kPadTop, 1);
     g_pWorldController->m_pMenuController->m_pMenuInputController->m_pTextInputFocus = pInput;
-    pInput->SetProperty((Property)(unsigned short)g_idPartTextInput_on_enter, (int)FUN_005c8d70, 0x20);
+    pInput->SetProperty((Property)(unsigned short)g_idPartTextInput_on_enter, (int)MenuInputSave_OnAccept, 0x20);
     Element* pFooter = pMenu->CreateBlock((UI_ID)0xFFFF80B4, 0);
     pFooter->m_fUnknown118 = 1.0f;
     pFooter->SetAutoHeight(true);
@@ -145,7 +145,7 @@ void UI_BuildSaveNameMenu(Element* pMenu) {   // 0x005c89b0
     kRight.m_fFloat = 1.0f;
     pFooter->SetProperty((Property)0xFFFF8054, kRight, 2);
     Element* pOk = pFooter->CreateWidget(g_idMenuInputSave_OkNextbutton, (int)UI_CreatePartButton, 0);
-    pOk->SetProperty((Property)0xFFFF8035, (int)FUN_005c8d70, 0x20);
+    pOk->SetProperty((Property)0xFFFF8035, (int)MenuInputSave_OnAccept, 0x20);
     pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1A));
     Element* pCancel = pFooter->CreateWidget(g_idMenuInputSave_Cancelbutton, (int)UI_CreatePartButton, 0);
     pCancel->SetProperty((Property)0xFFFF8035, (int)UI_CloseInputSaveMenu, 0x20);
