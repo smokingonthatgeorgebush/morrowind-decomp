@@ -1,4 +1,5 @@
 // DataHandler: finding an exterior cell near the player.
+#include <stdlib.h>
 #include <windows.h>
 #include <game/cell.h>
 #include <game/data_handler.h>
@@ -273,6 +274,36 @@ void DataHandler::SetCentralPosition(const float* pfPosition, bool bFlag) {
         m_pWaterController->SetCentralGrid(m_iCentralGridX, m_iCentralGridY);
         LoadExteriorCells(bFlag);
     }
+}
+
+// Set while UpdateCentralPosition runs, so it does not run again from inside.
+// Working name.
+extern bool g_bUpdatingCentralPosition;   // 0x007c9c98
+
+// NOT MATCHING YET (0x00485680): 24 bytes short. The original saves edi only in
+// the valid-grid branch, so its two inlined SetCentralPosition bodies differ
+// (one reads the position through edi, one through eax) and are both kept; ours
+// saves edi at entry and VC6 merges the two copies (the early-return spill
+// family). Tried: separate returns, nested ifs, a position local in the branch,
+// the inverted neighbour test.
+void DataHandler::UpdateCentralPosition(const float* pfPosition) {
+    if (!m_pNonDynamicData || m_pCurrentInteriorCell || g_bUpdatingCentralPosition) return;
+    g_bUpdatingCentralPosition = true;
+    if (m_iCentralGridX != 0x7FFFFFFF && m_iCentralGridY != 0x7FFFFFFF) {
+        int iX = FloatToInt(pfPosition[0]) >> 13;
+        int iY = FloatToInt(pfPosition[1]) >> 13;
+        if (m_iCentralGridX != iX || m_iCentralGridY != iY) {
+            if (abs(iX - m_iCentralGridX) <= 1 && abs(iY - m_iCentralGridY) <= 1) {
+                UpdateCellThreadLoader(pfPosition);
+                g_bUpdatingCentralPosition = false;
+                return;
+            }
+            SetCentralPosition(pfPosition, false);
+        }
+    } else {
+        SetCentralPosition(pfPosition, false);
+    }
+    g_bUpdatingCentralPosition = false;
 }
 
 void DataHandler::ResumeBackgroundThread() {

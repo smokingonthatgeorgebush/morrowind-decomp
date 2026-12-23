@@ -118115,6 +118115,10 @@
         {
           "address": "0x0048aed0",
           "name": "?UpdateAllIdles@DataHandler@@QAEXXZ"
+        },
+        {
+          "address": "0x00485e40",
+          "name": "?UpdateLightingForReference@DataHandler@@QAEXPAVReference@@@Z"
         }
       ]
     },
@@ -122737,6 +122741,46 @@
         {
           "address": "0x004658f0",
           "name": "?RemoveBoundWeapon@@YAXPAUMagicEffectInstance@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/data_handler_light_reference.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00485d80",
+          "name": "?LightReferenceFrom@DataHandler@@QAEXPAVReference@@0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/data_handler_reference_setup.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00485fe0",
+          "name": "?SetupReferenceInCell@DataHandler@@QAEXPAVReference@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/data_handler_cell_sounds.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00484c10",
+          "name": "?StartCellLoopSounds@DataHandler@@QAEXPAVCell@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/data_handler_target_lists.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00490580",
+          "name": "?RemoveFromAllTargetLists@DataHandler@@QAEXPAVMobileActor@@@Z"
         }
       ]
     }
