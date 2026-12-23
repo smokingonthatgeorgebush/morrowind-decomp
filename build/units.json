@@ -102294,10 +102294,6 @@
           "name": "?Get@F0045e5c0@@QAEPADXZ"
         },
         {
-          "address": "0x00461340",
-          "name": "?Init@F00461340@@QAEXXZ"
-        },
-        {
           "address": "0x00463be0",
           "name": "?Cmd00463be0@@YAXHHHH@Z"
         },
@@ -117617,6 +117613,18 @@
         {
           "address": "0x00463270",
           "name": "?SpellEffectSoultrap@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x004611f0",
+          "name": "?SpellEffectCharm@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00461340",
+          "name": "_$E35"
+        },
+        {
+          "address": "0x00464c90",
+          "name": "?SpellEffectExtraSpell@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         }
       ]
     },
@@ -122709,6 +122717,26 @@
         {
           "address": "0x0059df40",
           "name": "?UI_AlchemyAddIngredient@@YAXHPAX@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/scene_node_alpha.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00467790",
+          "name": "?SetNodeAlpha@@YAXPAVNiNode@@M@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/spell_effects_bound_weapon.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004658f0",
+          "name": "?RemoveBoundWeapon@@YAXPAUMagicEffectInstance@@@Z"
         }
       ]
     }

@@ -66,8 +66,9 @@ void EquipBoundArmor(MagicEffectInstance* pInstance, Armor* pFirst, Armor* pSeco
 // Working name.
 void RemoveBoundArmor(MagicEffectInstance* pInstance);   // 0x00465f80
 // Gives the target the bound armour by id (and its pair) in place of what it
-// wears. MWSE name.
-void SwapBoundArmor(MagicEffectInstance* pInstance, const char* pcItemID, const char* pcPairedItemID);   // 0x00465de0
+// wears; false when the id is not armour or the target is not an actor.
+// MWSE name.
+bool SwapBoundArmor(MagicEffectInstance* pInstance, const char* pcItemID, const char* pcPairedItemID);   // 0x00465de0
 // Takes the bound weapon away and gives back what the target held before.
 // Working name.
 void RemoveBoundWeapon(MagicEffectInstance* pInstance);   // 0x004658f0

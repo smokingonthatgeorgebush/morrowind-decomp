@@ -2265,7 +2265,6 @@
     "?UpdateCloudLayer@WeatherController@@QAEXMPAX0M@Z": "0x0043ed00",
     "?Assign@NiMatrix3@@QAEXABV1@@Z": "0x006e93d0",
     "?GetAdjustedRotation@Reference@@QAE?AVNiMatrix3@@ABV2@_N@Z": "0x004e86b0",
-    "?SetNodeAlpha@@YAXPAVNiNode@@M@Z": "0x00467790",
     "?g_aiMagicEffectNameSettings@@3PAHA": "0x0079454c",
     "?SwapWithPrevious@Element@@QAEXH@Z": "0x00583420",
     "?UI_ShowItemRemovedMessage@@YAXPAVBaseObject@@PAVItemData@@H@Z": "0x005d2150",
@@ -2430,7 +2429,6 @@
     "?CombatPhysicalHitDetection@@YAXPAVMobileActor@@@Z": "0x00554960",
     "?CombatHitRoll@@YA_NPAVMobileActor@@HH@Z": "0x00555290",
     "?CombatBlockRoll@@YA_NPAVMobileActor@@@Z": "0x005557f0",
-    "?FUN_005f5410@@YAXHHMMM@Z": "0x005f5410",
     "?FUN_00551af0@MobileCollisionHandler@@QAEXPAVMobileObject@@PAUCollision@@@Z": "0x00551af0",
     "?SwingAnimationStateMachine@ActorAnimationController@@QAEXXZ": "0x005415f0",
     "?MovementPhysics@ActorAnimationController@@QAEXXZ": "0x0053e270",
@@ -3306,7 +3304,6 @@
     "??_R0X@8": "0x00788778",
     "??_R0PAX@8": "0x007887f8",
     "?SetWeaponReady@MobilePlayer@@QAEXXZ": "0x0056a100",
-    "?RemoveBoundWeapon@@YAXPAUMagicEffectInstance@@@Z": "0x004658f0",
     "?ReloadModel@BaseObject@@QAE_NXZ": "0x004efd50",
     "?SummonCreature@@YAXPAVMagicSourceInstance@@PAUMagicEffectInstance@@HPBD@Z": "0x004664c0",
     "?UnsummonCreature@@YAXPAVMagicSourceInstance@@PAUMagicEffectInstance@@H@Z": "0x00466760",
@@ -3380,7 +3377,6 @@
     "?g_pVFXAbsorb@@3PAVStatic@@A": "0x007cf114",
     "?NiSetAnimationNodesFlag10@@YAXPAVNiAVObject@@_N@Z": "0x006f21d0",
     "?BeginCommand@@YAXPAVMagicSourceInstance@@PAUMagicEffectInstance@@@Z": "0x00464fb0",
-    "?SwapBoundArmor@@YAXPAUMagicEffectInstance@@PBD1@Z": "0x00465de0",
     "?RemoveBoundArmor@@YAXPAUMagicEffectInstance@@@Z": "0x00465f80",
     "?MenuName_OnAccept@@YAXXZ": "0x005f8090",
     "?MenuInputSave_OnAccept@@YAXXZ": "0x005c8d70",
@@ -3412,6 +3408,11 @@
     "?g_idMenuAlchemy_slot_one@@3FA": "0x007d2234",
     "?g_idMenuAlchemy_slot_two@@3FA": "0x007d2290",
     "?g_idMenuAlchemy_slot_three@@3FA": "0x007d2316",
-    "?g_idMenuAlchemy_slot_four@@3FA": "0x007d225e"
+    "?g_idMenuAlchemy_slot_four@@3FA": "0x007d225e",
+    "?FindMarkerNearPlayer@DataHandler@@QAEPAVReference@@PAVStatic@@@Z": "0x0048ef40",
+    "?GetPosition@MobileObject@@QAEPAVNiPoint3@@XZ": "0x00467360",
+    "_?$S34@?4??SpellEffectCharm@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z@4EA": "0x007c826c",
+    "_?s_kDisposition@?4??SpellEffectCharm@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z@4VStatistic@@A": "0x007c81a8",
+    "?SwapBoundArmor@@YA_NPAUMagicEffectInstance@@PBD1@Z": "0x00465de0"
   }
 }
