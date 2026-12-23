@@ -122701,6 +122701,16 @@
           "name": "?ReturnToStartCell@@YAXPAVReference@@@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_alchemy_add.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0059df40",
+          "name": "?UI_AlchemyAddIngredient@@YAXHPAX@Z"
+        }
+      ]
     }
   ]
 }

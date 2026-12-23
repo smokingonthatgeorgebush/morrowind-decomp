@@ -16,7 +16,6 @@ public:
     bool IsInventoryMenuUsable();                   // 0x00596810
 };
 
-Element* FUN_00595a10(UI_ID id);                    // 0x00595a10
 void UI_MoveContentsTile(InventoryTile* pTile, int iCount, Element* pElement, int iUnknown);   // 0x005b4d70
 void FUN_005b5d00(int iA, int iB);                  // 0x005b5d00
 void UI_UpdateContentsEncumbrance();                // 0x005b7830
@@ -29,7 +28,7 @@ bool __cdecl UI_ContentsTileClicked(Element* pElement, int iA, int iB, int iC, E
     if (!pSource || !((UI_MenuState*)g_pWorldController->m_pMenuController)->IsInventoryMenuUsable()) return true;
     Element* pMenu = UI_FindMenu(g_idMenuContents);
     if (pMenu) {
-        if (!FUN_00595a10(0xFFFF8106)) {
+        if (!UI_FindHelpLayerMenu(0xFFFF8106)) {
             PropertyKey kContainer;
             kContainer.m_id = g_idMenuContents_Container;
             void* pContainer = pMenu->GetProperty(kContainer, 8, 0, 0).m_pPointer;
@@ -50,7 +49,7 @@ bool __cdecl UI_ContentsTileClicked(Element* pElement, int iA, int iB, int iC, E
             UI_UpdateEncumbrance();
             if (g_fUnknown7D3184 != 0.0f) UI_UpdateContentsEncumbrance();
         } else {
-            FUN_00595a10(0xFFFF8106);
+            UI_FindHelpLayerMenu(0xFFFF8106);
             FUN_005b5d00(1, 0);
             UI_UpdateEncumbrance();
             if (g_fUnknown7D3184 != 0.0f) UI_UpdateContentsEncumbrance();

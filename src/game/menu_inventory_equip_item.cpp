@@ -10,7 +10,6 @@ extern UI_ID g_idMenuInventory;                     // 0x007d3988
 bool __cdecl MenuInventory_OnUpdate(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x005cadd0
 bool UI_EquipInventoryTileToPlayer(InventoryTile* pTile, int iUnknown);   // 0x005ce130 (MWSE)
 void UI_InventoryAddTile(int iUnknown, InventoryTile* pTile);              // 0x005cbcc0 (MWSE)
-Element* FUN_00595a10(UI_ID id);                                           // 0x00595a10
 
 // Redraws the inventory menu, its encumbrance bar and its title (the readied
 // weapon's name, or the plain inventory title).
@@ -37,7 +36,7 @@ bool UI_EquipInventoryItemToPlayer(BaseObject* pItem, ItemData* pItemData) {   /
         if (!pTile) return false;
     }
     bool bEquipped = UI_EquipInventoryTileToPlayer(pTile, 0);
-    FUN_00595a10(0xFFFF8106);
+    UI_FindHelpLayerMenu(0xFFFF8106);
     if (bEquipped) {
         Element* pElement = pTile->m_pElement;
         if (pElement) delete pElement;
@@ -46,7 +45,7 @@ bool UI_EquipInventoryItemToPlayer(BaseObject* pItem, ItemData* pItemData) {   /
         if (pItem->GetEnchantment()) UI_UpdateContainerContents(0);
         RefreshInventoryMenu();
     } else {
-        Element* pHelp = FUN_00595a10(0xFFFF8106);
+        Element* pHelp = UI_FindHelpLayerMenu(0xFFFF8106);
         if (pHelp) delete pHelp;
     }
     return bEquipped;
