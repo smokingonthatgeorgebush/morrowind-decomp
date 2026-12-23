@@ -65,6 +65,10 @@ class Landscape : public BaseObject {
 public:
     Landscape();                                              // 0x004c9ff0
     void ShowBorders(unsigned char ucShow);        // 0x004ce0e0: working name; shows or hides the borders
+    // Takes the eight neighbouring landscapes: 0 x-1/y+1, 1 y+1, 2 x+1/y+1,
+    // 3 x-1, 4 x+1, 5 x-1/y-1, 6 y-1, 7 x+1/y-1 (0 where there is none).
+    // Working name.
+    void SetNeighbours(Landscape** ppNeighbours);   // 0x004cbf10
     // The land's height at a point of this cell; false outside it. Working name.
     bool GetHeightAtPosition(const NiPoint3* pPoint, float* pfHeight);   // 0x004cd060
     // The land's normal at a point of this cell. Working name.
@@ -72,7 +76,8 @@ public:
     // The land mesh under a point of this cell. Working name.
     NiTriShape* GetShapeAtPosition(const NiPoint3* pPoint);   // 0x004cd000
 
-    char m_pad10[0x220];
+    NiNode* m_pSceneNode;              // +0x10 (MWSE sceneNode)
+    char m_pad14[0x21C];
     int m_iGridX;                      // +0x230
     int m_iGridY;                      // +0x234
     char m_pad238[8];
@@ -169,6 +174,7 @@ public:
     PathGrid();                                       // 0x004f3b50
     virtual ~PathGrid();                              // 0x004f3c10
     void Hide();                                      // 0x004f48d0
+    bool Load();                                      // 0x004f40e0: working name; true when loaded
     virtual void SetObjectModified(bool bModified);   // 0x14 (override): 0x004f3ce0
 
     NiPointer<NiNode> m_spSceneNode;   // +0x10
@@ -207,6 +213,7 @@ public:
     void RemoveMovedReference(CellMovedReference* pMoved);    // 0x004dc550: does not delete it
     void DeleteMovedReferences();                             // 0x004dc590
     Landscape* GetOrCreateLandscape();                        // 0x004e2790: 0 for interiors
+    PathGrid* GetPathGrid();                                  // 0x004e2850: m_pPathGrid
     void ProcessMovedReferenceFor(Reference* pReference);     // 0x004dc200
     void ClearFogOfWar();                                     // 0x004e2d90
     bool SetExteriorFogOfWar(int iX, int iY, bool bSet);      // 0x004e2de0

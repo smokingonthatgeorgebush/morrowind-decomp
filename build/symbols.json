@@ -2312,7 +2312,6 @@
     "?g_pcScriptReferenceOperator@@3PBDB": "0x007a92b8",
     "?ReadLine@ScriptCompiler@@QAE_NXZ": "0x004fce50",
     "?ReportError@@YAXPBDZZ": "0x00476e20",
-    "?UpdateCollisionBoxes@DataHandler@@QAEXPAVNiNode@@@Z": "0x0048dd10",
     "?GetCurrentCell@DataHandler@@QAEPAVCell@@XZ": "0x0048e350",
     "?GetItemStacks@BaseObject@@QAEPAVIteratedList@@XZ": "0x004957e0",
     "?DetachAffectedNodes@@YAXPAVNiLight@@@Z": "0x004d3360",
@@ -3419,6 +3418,19 @@
     "?g_fInteriorLowestZ@@3MA": "0x007b217c",
     "?g_bUpdatingCentralPosition@@3_NA": "0x007c9c98",
     "?UpdateCellThreadLoader@DataHandler@@QAEXPBM@Z": "0x00486620",
-    "?UpdateCentralPosition@DataHandler@@QAEXPBM@Z": "0x00485680"
+    "?UpdateCentralPosition@DataHandler@@QAEXPBM@Z": "0x00485680",
+    "?ClearBackgroundLoadGrid@DataHandler@@QAEXXZ": "0x0048eff0",
+    "?ShowBoundingBox@@YAXPAVNiNode@@_N@Z": "0x0048ded0",
+    "?m_RTTI@RootCollisionNode@@2VNiRTTI@@B": "0x007dd7ac",
+    "?g_aaiBackgroundLoadOrder@@3QAY01$$CBHA": "0x00789ff0",
+    "?g_iGridLoadCellCount@@3HA": "0x007c9a94",
+    "?SetLand@LandRenderData@@QAEXPAVLandscape@@@Z": "0x004133a0",
+    "?SetupCellReferences@DataHandler@@QAEXPAVNiNode@@0PAVCell@@@Z": "0x00486100",
+    "?AddExteriorCellToBuffer@DataHandler@@QAEXPAVCell@@@Z": "0x00489ec0",
+    "?Load@PathGrid@@QAE_NXZ": "0x004f40e0",
+    "?GetPathGrid@Cell@@QAEPAVPathGrid@@XZ": "0x004e2850",
+    "?GetOrCreateExteriorCell@ExteriorCellSource@@QAEPAVCell@@VPointArgument@@PA_N@Z": "0x004c1730",
+    "?SetNeighbours@Landscape@@QAEXPAPAV1@@Z": "0x004cbf10",
+    "?UpdateLandscapeNeighbours@DataHandler@@QAEXXZ": "0x0048e150"
   }
 }

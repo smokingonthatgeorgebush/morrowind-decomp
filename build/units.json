@@ -118023,6 +118023,10 @@
         {
           "address": "0x00488950",
           "name": "?UpdateCollisionGroupsForActiveCells@DataHandler@@QAEX_N@Z"
+        },
+        {
+          "address": "0x00487070",
+          "name": "?UnloadCells@DataHandler@@QAEX_N@Z"
         }
       ]
     },
@@ -122781,6 +122785,66 @@
         {
           "address": "0x00490580",
           "name": "?RemoveFromAllTargetLists@DataHandler@@QAEXPAVMobileActor@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/data_handler_collision_boxes.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0048dd10",
+          "name": "?UpdateCollisionBoxes@DataHandler@@QAEXPAVNiNode@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/data_handler_grid_search.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004901f0",
+          "name": "?FindCellInLoadingState@DataHandler@@QAE_NHPAH0_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/data_handler_grid_shift.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004873d0",
+          "name": "?ShiftExteriorGrid@DataHandler@@QAEXHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/data_handler_record_count.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0048eb70",
+          "name": "?CountRecordsToLoad@DataHandler@@QAEXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/data_handler_grid_load.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00485880",
+          "name": "?LoadCellIntoGrid@DataHandler@@QAEXHHHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/data_handler_grid_text.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004879d0",
+          "name": "?FormatGridEdges@DataHandler@@QAEXPADE@Z"
         }
       ]
     }
