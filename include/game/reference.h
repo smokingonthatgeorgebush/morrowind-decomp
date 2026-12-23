@@ -253,10 +253,10 @@ public:
 
     // Drops the actor's thrown weapon and resets its arrow bone (the player's
     // first-person reference too); with bUpdateOffhand also the offhand.
-    void FUN_004e9080(bool bUpdateOffhand);           // 0x004e9080
+    void DetachWeaponNodes(bool bUpdateOffhand);      // 0x004e9080: working name
     // Shows the readied weapon again (the player's first-person reference
     // too), then resolves the arrow bone and the offhand.
-    void FUN_004e8f50();                              // 0x004e8f50
+    void AttachWeaponNodes();                         // 0x004e8f50: working name
     Attachment* SetMobileActorAttachment(MobileObject* pMobile);   // 0x004e5670: sets the actor data attachment (working name)
     MobileObject* SetMobile(MobileObject* pMobile);    // 0x004e5770 (MWSE name)
     void AnimIdleUpdate();                          // 0x004e6e20

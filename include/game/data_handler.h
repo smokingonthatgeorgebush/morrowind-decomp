@@ -171,7 +171,7 @@ public:
     // their source files when first asked.
     bool m_bIsModifyingMasters;                    // +0xB376
     char m_acUnknownB377[2];                       // +0xB377
-    bool m_bUnknownB379;                           // +0xB379: while set, Reference::FUN_004e9080 does not update the offhand
+    bool m_bUnknownB379;                           // +0xB379: while set, Reference::DetachWeaponNodes does not update the offhand
     bool m_bAllSavegameMastersMatchLoadOrder;      // +0xB37A
     IteratedList* m_pInitiallyLoadedObjects;       // +0xB37C
     NiPointer<NiSourceTexture> m_spMapTexture;     // +0xB380

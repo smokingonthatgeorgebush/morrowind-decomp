@@ -3383,6 +3383,8 @@
     "?NiSetAnimationNodesFlag10@@YAXPAVNiAVObject@@_N@Z": "0x006f21d0",
     "?BeginCommand@@YAXPAVMagicSourceInstance@@PAUMagicEffectInstance@@@Z": "0x00464fb0",
     "?SwapBoundArmor@@YAXPAUMagicEffectInstance@@PBD1@Z": "0x00465de0",
-    "?RemoveBoundArmor@@YAXPAUMagicEffectInstance@@@Z": "0x00465f80"
+    "?RemoveBoundArmor@@YAXPAUMagicEffectInstance@@@Z": "0x00465f80",
+    "?MenuName_OnAccept@@YAXXZ": "0x005f8090",
+    "?MenuInputSave_OnAccept@@YAXXZ": "0x005c8d70"
   }
 }

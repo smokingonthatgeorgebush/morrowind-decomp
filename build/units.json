@@ -3825,11 +3825,11 @@
         },
         {
           "address": "0x004e9080",
-          "name": "?FUN_004e9080@Reference@@QAEX_N@Z"
+          "name": "?DetachWeaponNodes@Reference@@QAEX_N@Z"
         },
         {
           "address": "0x004e8f50",
-          "name": "?FUN_004e8f50@Reference@@QAEXXZ"
+          "name": "?AttachWeaponNodes@Reference@@QAEXXZ"
         },
         {
           "address": "0x004e7b80",

@@ -1071,3 +1071,28 @@ local from the top of the loop. Read `pcText[i]` in each earlier test and take
 the copy at the lookup: `unsigned char c = pcText[i]; if (c >= 0x80) c =
 g_aucFontCharMap[c];` (`Font::WrapTextInPlace`, 0x0040bbc0). A named local
 read once at the top is stored at once.
+
+## Comparison operands through a two-argument helper
+
+`a == b` evaluates `a` first. Where the original calls the target's lookup
+before `GetMobilePlayer()` but then compares `cmp eax,esi` (player in eax),
+neither plain order matches. Pass both through
+`inline bool Same(MobileObject* pPlayer, MobileObject* pMobile) { return pMobile == pPlayer; }`
+called as `Same(GetMobilePlayer(), pRef->GetAttachedMobileObject())`: the
+arguments are evaluated right to left, and the body fixes the compare order
+(`TriggerSpellBoundArmorEvent`, 0x00466270).
+
+## Small signature facts
+
+- A member function that never reads `ecx` is `static`; otherwise callers set
+  up `this` for nothing (`Element::AllocateChild`).
+- A byte parameter the callee only passes on is `unsigned char`: an `int`
+  makes the caller zero-extend it with `and edx,0xff` (`CallHandler5D`).
+- A flag compared as a whole dword (`cmp [esp+x],eax`) is an `int`, not a
+  `bool` (`TriggerCommandEvent`'s actor type).
+- A bit test written `test byte [eax+0xd8],2` comes from an inline `bool`
+  getter (`Race::GetBeast`); the open shift `(m_uiFlags >> 1) & 1` gives
+  `shr`/`test al,1`.
+- A clamp that the original writes as a conditional move-like branch can need
+  the ternary `m = w > Max() ? Max() : w`, where an `if` does not match
+  (`Element::CreateImage`).
