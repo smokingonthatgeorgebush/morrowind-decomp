@@ -195,7 +195,7 @@ public:
     virtual int GetBaseBarterGold();                                     // 0x154: working name
     virtual void VirtualSlot158();
     virtual void InitializeReference(Reference* pReference);             // 0x15C: working name
-    virtual void VirtualSlot160();
+    virtual void OnCloseInventory(Reference* pReference, int iUnknown);   // 0x160 (MWSE onCloseInventory)
     virtual bool VirtualSlot164();
     // Creature's answers come from its record flags; NPCs swim and walk.
     virtual bool CanSwim();                                              // 0x168: working name

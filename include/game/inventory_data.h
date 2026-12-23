@@ -95,7 +95,7 @@ public:
                            int iFlags, InventoryTile* pTile);   // 0x00632830
     // One tile for each item with data and one for the rest; returns how many.
     int AddStackTiles(ItemStack* pStack, int iTileType, Inventory* pInventory, int iUnused, InventoryTile* pSource);   // 0x00633400
-    void SortTiles();   // 0x00631ea0: working name
+    void SortTiles(int iTileType);   // 0x00631ea0: working name
     void AddInventoryItems(Inventory* pInventory, int iTileType);   // 0x00633510
 
     std::vector<InventoryTile*> m_vecTiles;  // +0x00

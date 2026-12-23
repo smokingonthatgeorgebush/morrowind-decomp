@@ -122597,6 +122597,56 @@
           "name": "?TriggerSpellBoundArmorEvent@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@HPBD2@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_inventory_equip_item.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d1190",
+          "name": "?UI_EquipInventoryItemToPlayer@@YA_NPAVBaseObject@@PAVItemData@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_inventory_bound_item.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d1f00",
+          "name": "?UI_PostAddAndEquipBoundItem@@YAXPAVBaseObject@@PAVItemData@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_sort_stacks.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005dfc40",
+          "name": "?UI_SortItemStacksByName@@YAXPAVIteratedList@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_inventory_filter.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005cc720",
+          "name": "?TES3_FilterInventoryTile@@YA_NPAVInventoryTile@@PAVBaseObject@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_contents_tile_click.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005b4bd0",
+          "name": "?UI_ContentsTileClicked@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
     }
   ]
 }
