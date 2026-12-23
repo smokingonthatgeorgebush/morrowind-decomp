@@ -186,6 +186,9 @@ struct ReferencePlacement {
     NiPoint3 m_kPosition;
 };
 
+// Sends an NPC or creature back to its starting cell. Working name.
+void ReturnToStartCell(Reference* pReference);   // 0x004ebb00
+
 class Reference : public Object {
 public:
     Reference();                                    // 0x004e4510
@@ -238,6 +241,7 @@ public:
     // Prepares the inventory, then runs the item data's script. Working name.
     void RunItemScript();                                                 // 0x004e7170
     Attachment* GetAttachment(int iType);           // 0x004e4bc0 (also inlined)
+    bool CanUseLockTool(BaseObject* pTool, ItemData* pItemData);   // 0x004eb0d0: working name
     void AppendAttachment(Attachment* pAttachment); // 0x004e4be0 (also inlined)
     // The data of the first attachment of a type (MWSE AttachmentType).
     AnimationData* GetAttachedAnimationData();      // 0x004e4ce0
@@ -311,7 +315,10 @@ public:
     void RemoveVariablesAttachment();
     void RemoveLeveledBaseAttachment();
     void RemoveLockAttachment();
-    void RemoveLightAttachment();
+    void RemoveLightAttachment();                           // 0x004eba30 (also inlined)
+    void SetAttachedDynamicLight(NiLight* pLight);          // 0x004eb690: working name
+    void AttachDynamicLightToCell(Cell* pCell);             // 0x004eb7b0: working name
+    void AddCollideeToGroup(class NiAVObject* pObject, int iUnused, class NiCollisionGroupCollidees* pGroup);   // 0x004e8390: working name
     void ClearActionFlag(unsigned int uiFlag);
     void SetActionFlag(unsigned int uiFlag);
     bool TestActionFlag(unsigned int uiFlag);

@@ -728,7 +728,7 @@ inline void Reference::RemoveLockAttachment() {
     }
 }
 
-inline void Reference::RemoveLightAttachment() {
+void Reference::RemoveLightAttachment() {   // 0x004eba30 (also inlined)
     Attachment* p = GetAttachment(ATTACHMENT_LIGHT);
     if (p) {
         if (((LightAttachmentData*)p->m_pData)->m_spLight) {
