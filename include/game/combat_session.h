@@ -42,6 +42,7 @@ float GetCurrentMoveSpeed(MobileActor* pActor);                  // 0x00548d20
 
 class CombatSession {
 public:
+    CombatSession(MobileActor* pActor);                              // 0x00537120
     ~CombatSession();                                                // 0x005372f0
     // 1 slash, 2 chop, 3 thrust: mostly the strongest of the weapon's.
     int ChooseAttackDirection();                                     // 0x005373b0

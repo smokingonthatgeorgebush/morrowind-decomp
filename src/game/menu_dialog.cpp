@@ -43,7 +43,7 @@ void ShowDialogueMessage(const char* pcText, int iUnknown1, int iUnknown2) {
     UI_CreateResponseText(pMenu, pcText, iUnknown1, iUnknown2);
 }
 
-void FUN_005c0050(const char* pcText, void* pDialogue, int iUnknown1, int iUnknown2) {
+void ShowDialogueTopicMessage(const char* pcText, void* pDialogue, int iUnknown1, int iUnknown2) {
     Element* pMenu = UI_FindMenu(g_idMenuDialog);
     PropertyValue kValue;
     kValue.m_pPointer = pDialogue;

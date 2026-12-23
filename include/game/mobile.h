@@ -9,7 +9,11 @@
 #include <game/iterated_list.h>
 #include <game/magic.h>
 #include <game/statistic.h>
+#include <ni/NiColor.h>
 #include <ni/NiPoint3.h>
+#include <ni/NiRefObject.h>
+
+class NPC;
 
 class AnimationData;
 class Reference;
@@ -41,13 +45,15 @@ struct Collision {
     float m_afPoint[3];               // +0x08
     float m_afObjectPosition[3];      // +0x14
     float m_afVelocity[3];            // +0x20
-    NiNode* m_pColliderRoot;          // +0x2C (an NiPointer)
+    NiPointer<NiNode> m_spColliderRoot;   // +0x2C
     Reference* m_pColliderRef;        // +0x30
-    NiNode* m_pNode34;                // +0x34 (an NiPointer)
+    NiPointer<NiNode> m_spNode34;     // +0x34
     short m_asQuantizedNormal[3];     // +0x38
     unsigned char m_ucCollisionType;  // +0x3E
     unsigned char m_ucProcessingState;// +0x3F
 
+    Collision();                                               // 0x00405350
+    ~Collision();                                              // 0x00405550
     // Working name.
     void SetNormal(const class NiPoint3& kNormal);             // 0x00562d60
 };
@@ -63,6 +69,7 @@ struct PursuitData {
 // What +0x1BC of an actor refers to; only the actor it names is used. Working
 // name.
 struct UnknownActorRecord {
+    ~UnknownActorRecord();           // 0x005449f0 (folded with ~AIPath)
     char m_pad00[0xB8];
     MobileActor* m_pActor;           // +0xB8
 };
@@ -116,6 +123,8 @@ public:
     void GetCellCoordinates(int* piX, int* piY);               // 0x00561660: working name
     void SetImpulseVelocity(const NiPoint3& kVelocity);        // 0x0055e960: working name
     void SetInstantVelocity(const NiPoint3& kVelocity);        // 0x0055eba0
+    // Adds to the constant velocity, capped at the terminal fall speed. MWSE name.
+    void UpdateConstantVelocity(const NiPoint3& kVelocity);    // 0x0055e7a0 (MWSE)
     // Working name: the velocity Move and MoveWorld give an actor.
     void SetVelocity(const NiPoint3* pVelocity);               // 0x0055ea90
     void EnterLeaveSimulationByDistance();                     // 0x0055ffc0
@@ -124,6 +133,8 @@ public:
 
     void SetLightEffectDiffuseCol(float fRed, float fGreen, float fBlue);   // 0x00562350
     void SetLightEffectFalloff(unsigned int uiRadius);         // 0x00562490
+    // Sets the light effect's colour, creating the light when there is none. Working name.
+    void SetLightEffectColor(NiColor kColor);                  // 0x005623c0
     void RemoveLight();                                        // 0x00562510
     void ResetCollisionGroup();   // 0x0055ecb0
     void Update0055edd0();        // 0x0055edd0: purpose unknown
@@ -414,12 +425,21 @@ public:
     // own. Working names.
     bool ActorHitObjectFalling(MobileObject* pMobile, Collision* pCollision);   // 0x00551150
     bool ActorHitObject2000(MobileObject* pMobile, Collision* pCollision);   // 0x00551180
+    bool ActorHitObject1000(MobileObject* pMobile, Collision* pCollision);   // 0x00551150 (folded with ActorHitObjectFalling)
+    bool ActorHitObjectGround(MobileObject* pMobile, Collision* pCollision);   // 0x00550df0
+    bool ActorHitObjectSwimming(MobileObject* pMobile, Collision* pCollision);   // 0x005511b0: forwards to ActorHitObjectGround
     void FUN_00551af0(MobileObject* pMobile, Collision* pCollision);   // 0x00551af0
 };
 extern MobileCollisionHandler g_kMobileCollisionHandler;   // 0x007cf5b8: working name
 
+// Whether one point at a height has a line of sight to another.
+bool CanSee(const NiPoint3* pFrom, float fFromHeight, const NiPoint3* pTo, float fToHeight);   // 0x0053b200
+
 class MobileActor : public MobileObject {
 public:
+    // The attack range: hand-to-hand reach, a melee weapon's reach, or for
+    // spells and projectiles a speed. MWSE getAttackReach.
+    float GetAttackReach();                                    // 0x005584c0
     MobileActor(Reference* pReference);                        // 0x0051f600
     virtual ~MobileActor();                                    // 0x0051f970
     virtual void Save(TES3File* pFile);                        // 0x04 (override): 0x0051ffc0
@@ -429,6 +449,7 @@ public:
     virtual bool OnObjectCollision(int iCollision, bool b);    // 0x84 (override): 0x005233b0
     virtual bool OnTerrainCollision(int iCollision);           // 0x88 (override): 0x00523310
     virtual void OnActorCollision(int iCollision);             // 0x80 (override): 0x005234a0
+    virtual bool OnActivatorCollision(int iCollision);         // 0x90 (override): 0x00523590 (MWSE)
     virtual void SetReference(BaseObject* pObject);            // 0x4C (override): 0x005218f0
     virtual void WaterImpact(bool bEntering);                  // 0x6C (override): 0x00529880
     virtual void SetActorFlag40(bool bSet);                    // 0x78 (override): 0x00525200
@@ -469,7 +490,6 @@ public:
     bool CanFlyAt(const NiPoint3* pPoint);                     // 0x005289d0: working name
     bool CanWalkAt(const NiPoint3* pPoint);                    // 0x00528630: working name
     const char* GetBaseObjectName();                           // 0x00554700: working name
-    void UpdateConstantVelocity(const NiPoint3& kVelocity);    // 0x0055e7a0 (MWSE)
     void WitnessCrime(class CrimeEvent kEvent);              // 0x00521dc0: working name
     void ResumeCombat();                                       // 0x0052fbb0
     void SetReadiedWeapon(EquipmentStack* pStack);             // 0x0052cb70 (MWSE)
@@ -479,6 +499,8 @@ public:
     void SaveStateBeforeCombat(int iUnused);                   // 0x00531e70: working name
     void FUN_00531f20();                                       // 0x00531f20
     void StartCombat(MobileActor* pTarget);                   // 0x00530470 (MWSE: startCombat)
+    // Turns towards a point by at most fMaxStep degrees. Working name.
+    bool TurnTowards(const NiPoint3* pPoint, float fMaxStep, bool bFromReference);   // 0x005266d0
     // Working names. Moves to a point in a cell, facing the given degrees.
     void Teleport(NiPoint3 kPosition, float fDegrees, Cell* pCell, bool bUnknown);   // 0x0052bfc0
     // Only the player's crimes are answered; a small enough bounty just gets
@@ -549,7 +571,13 @@ public:
     bool IsKnockedDown();                                      // 0x005275d0
     bool IsKnockedOut();                                       // 0x005275f0
     float GetFatigueTerm();                                    // 0x00527610
+    // Whether this actor catches pThief taking an item worth iValue. MWSE
+    // name; true means the theft is noticed.
+    bool Pickpocket(int iValue, MobileActor* pThief);          // 0x0052afd0
     void ModFatigue(float fDelta, int iUnknown);             // changes the fatigue
+    // A hand-to-hand hit: plays the hit sound, takes the fatigue (scaled by
+    // the swing) and maybe a hit voice and stagger; returns the fatigue taken.
+    float ApplyFatigueDamage(float fDamage, float fSwing, bool bAlwaysPlayHitVoice);   // 0x005581b0 (MWSE)
     void ApplyJumpFatigueCost();                               // 0x00527a60
     void UnreadyWeapon();                                      // 0x00528000
     bool IsWeaponAnimNotCreatureAttack();                      // 0x00528050
@@ -590,7 +618,7 @@ public:
     float GetActionWeightFight(MobileActor* pTarget);          // 0x00530a20
     bool IsValidCombatTarget(MobileActor* pTarget, int iUnknown);     // 0x005588f0: working name
     void RetireMagic();                                        // 0x0052c990
-    void StopCombat(bool bUnknown);                            // 0x00558720
+    bool StopCombat(bool bForce);                              // 0x00558720
     IteratedList* GetTargetActorList();                        // 0x00521b60: folded getter
     IteratedList* GetFriendlyActorList();                      // 0x00521b50: folded getter
     // Working names. A friendly actor puts up with the player's first few hits.
@@ -663,7 +691,7 @@ public:
     float m_fScanTimer;                    // +0xA8
     float m_fScanInterval;                 // +0xAC
     float m_fGreetTimer;                   // +0xB0
-    char m_padB4[0xC0 - 0xB4];
+    NiPoint3 m_kTurnTarget;                // +0xB4: the point StartCombat turns towards
     char m_cUnknownC0;                     // +0xC0: set, forced casting doesn't save the combat state
     char m_padC1[0xC4 - 0xC1];
     float m_fUnknownC4;                    // +0xC4: nothing is attacked while above zero
@@ -814,6 +842,7 @@ MW_ASSERT_SIZE(MobileNPC, 0x56C);
 // The player's bounty and other crime statistics.
 class PlayerBounty {
 public:
+    ~PlayerBounty();                             // 0x0055ba30
     int GetValueByName(const char* pcName);      // a value by name
     void ModBountyValue(int iDelta);             // changes the bounty
     void SetBountyValue(int iValue);             // sets the bounty
@@ -831,8 +860,10 @@ public:
     float GetHoldBreathTime() const { return m_fHoldBreathTime; }   // inline
     Reference* GetFirstPersonReference();                      // 0x0050f9e0: m_pFirstPersonReference
     Birthsign* GetBirthsign();                                 // 0x0050f9f0: m_pBirthsign
+    virtual ~MobilePlayer();                                   // 0x005662f0 (MWSE)
     // Readies the weapon and lowers the spell. Working name.
     void SetWeaponReady();                                     // 0x0056a100
+    virtual void OnDeath();                                    // 0xB8 (override): 0x0056a120 (MWSE)
     // Working names for the next four.
     AnimationData* GetActiveAnimationData();                   // 0x00568740
     void ReleaseThrownWeapon();                                // 0x0056a320
@@ -923,13 +954,14 @@ public:
     int m_iDetectKeyDistance;              // +0x5CC
     int m_iDetectEnchantmentDistance;      // +0x5D0
     int m_iDetectAnimalDistance;           // +0x5D4
-    char m_pad5D8[0x5E8 - 0x5D8];
+    char m_pad5D8[0x5E4 - 0x5D8];
+    int m_iUnknown5E4;                     // +0x5E4: cleared by the destructor
     int m_iLevelUpProgress;                // +0x5E8
     int m_iRestHoursRemaining;             // +0x5EC
     int m_iLastUsedAmmoCount;              // +0x5F0
     float m_afSkillProgress[27];           // +0x5F4
     Reference* m_pFirstPersonReference;    // +0x660
-    void* m_pFirstPerson;                  // +0x664: the first-person NPC
+    NPC* m_pFirstPerson;                   // +0x664: the first-person NPC
     bool m_bBountySuspended;               // +0x668
     char m_acUnknown669[3];                // +0x669
     void* m_pUnknown66C;                   // +0x66C

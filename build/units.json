@@ -2330,7 +2330,7 @@
         },
         {
           "address": "0x005c0050",
-          "name": "?FUN_005c0050@@YAXPBDPAXHH@Z"
+          "name": "?ShowDialogueTopicMessage@@YAXPBDPAXHH@Z"
         },
         {
           "address": "0x005c00a0",
@@ -2639,6 +2639,10 @@
         {
           "address": "0x005567d0",
           "name": "?IsAttackingOrCasting@MobileActor@@QAEHXZ"
+        },
+        {
+          "address": "0x0052cb70",
+          "name": "?SetReadiedWeapon@MobileActor@@QAEXPAUEquipmentStack@@@Z"
         }
       ]
     },
@@ -117815,6 +117819,10 @@
         {
           "address": "0x00574150",
           "name": "?SaveSpellProjectile@MobileSpellProjectile@@QAEXPAD@Z"
+        },
+        {
+          "address": "0x00561cb0",
+          "name": "?EnterLeaveSimulation@MobileObject@@UAEX_N@Z"
         }
       ]
     },
@@ -119051,6 +119059,10 @@
         {
           "address": "0x0056b8b0",
           "name": "?SetDetectionDistance@MobilePlayer@@QAEXHH@Z"
+        },
+        {
+          "address": "0x0056a120",
+          "name": "?OnDeath@MobilePlayer@@UAEXXZ"
         }
       ]
     },
@@ -119469,6 +119481,10 @@
         {
           "address": "0x00521610",
           "name": "?GetActorBase@MobileActor@@QAEPAVActor@@XZ"
+        },
+        {
+          "address": "0x00529af0",
+          "name": "?Resurrect@MobileActor@@QAEX_N@Z"
         }
       ]
     },
@@ -122895,6 +122911,16 @@
         {
           "address": "0x0048a9e0",
           "name": "?UpdateEnvironmentalSounds@DataHandler@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/actor_animation_cast_start.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00541a90",
+          "name": "?StartCastAnimation@ActorAnimationController@@QAEXXZ"
         }
       ]
     }

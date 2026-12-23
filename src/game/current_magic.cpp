@@ -6,7 +6,9 @@
 #include <game/world_controller.h>
 
 // NOT MATCHING YET (0x0052b2a0): VC6 keeps a zero in ebx for our stores; the
-// original reuses the null pStack in eax.
+// original reuses the null pStack in eax. Tried: storing pStack itself (it is
+// folded to the same constant), the property value as a PropertyValue local,
+// as (int)pStack, and with the id cast to unsigned short.
 void MobileActor::SetCurrentMagicFromEquipmentStack(EquipmentStack* pStack) {
     if (!pStack) {
         m_kCurrentEnchantedItem.m_pObject = 0;

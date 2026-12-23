@@ -19,6 +19,10 @@ extern GameSettingInfo g_akGameSettingInfo[];   // 0x00794800
 // Index of a setting in NonDynamicData::m_ppGameSettings.
 const int GMST_sDefaultCellname = 952;
 const int GMST_fMagicDetectRefreshRate = 0x5AE;
+const int GMST_fHandToHandReach = 0x45B;
+const int GMST_fProjectileMaxSpeed = 0x460;
+const int GMST_fTargetSpellMaxSpeed = 0x463;
+const int GMST_iGreetDuration = 0x4A8;
 
 class GameSetting : public BaseObject {
 public:

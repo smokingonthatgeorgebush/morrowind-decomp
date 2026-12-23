@@ -9,7 +9,7 @@ class MobileActor;
 
 class Light : public SceneObject {
 public:
-    void LightActor(MobileActor* pMobile);   // 0x004d3580: working name
+    void SetupInternalLight(MobileActor* pMobile);   // 0x004d3580 (MWSE name)
     // Lights the cell with this record's radius and flags. Working name.
     void AttachToNode(class NiLight* pLight, class Cell* pCell, int iUnknown);   // 0x004d2bf0
     virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004d2120
@@ -32,7 +32,10 @@ public:
     long m_lValue;                     // +0x5C
     int m_iTime;                       // +0x60
     int m_iRadius;                     // +0x64
-    unsigned char m_aucColor[4];       // +0x68
+    union {
+        unsigned char m_aucColor[4];   // +0x68: red, green, blue
+        unsigned int m_uiColor;        // +0x68: 0x00BBGGRR
+    };
     unsigned int m_uiFlags;            // +0x6C: bit 1 is "can be carried"
     Sound* m_pSound;                   // +0x70: the sound's id until resolved
 };

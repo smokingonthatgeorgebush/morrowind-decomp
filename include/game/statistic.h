@@ -19,6 +19,9 @@ public:
     void SetCurrentCapped(float value, bool capped);
     void SetBaseAndCurrent(float value);
     void SetCurrentToBase();
+    // Raises base and current together; the same code as
+    // SkillStatistic::ModSkillCapped.
+    void ModBaseAndCurrentCapped(float delta, bool capLow, bool capHigh);   // 0x00401060
     float GetNormalized();
 protected:
     float m_base;     // +0x04
