@@ -28,7 +28,6 @@ extern UI_ID g_idMenuMessage;                       // 0x007d492c
 extern UI_ID g_idMenuMessage_on_result;             // 0x007d4964
 extern int g_iUnknown7D5BB8;                        // 0x007d5bb8
 
-void __cdecl FUN_0061a9c0(void* pObject, Element* pSource, int iSkill, int iAttribute, int iFlag);   // 0x0061a9c0
 Element* __cdecl CreateSkillsMenu(UI_ID id);        // 0x00595400
 bool FUN_00587970(Element* pMenu, UI_ID idMenu, UI_ID idHourText, int iScrollbar, int iRestButton,
     int iWaitButton, int iCancelButton, int iProperty);   // 0x00587970
@@ -61,7 +60,7 @@ bool __cdecl UI_SpellmakingPickSkill(Element* pSource) {   // 0x0061eb20
             }
             kNumber = *(PropertyKey*)&g_idMenuSkillsList_ListNumber;
             int iChosen = pSource->GetProperty(kNumber, 1, 0, 0).m_iInteger;
-            FUN_0061a9c0(pEffect, pBrick, iChosen, -1, 0);
+            UI_ShowSetValuesMenu(pEffect, pBrick, iChosen, -1, 0);
         }
         Element* pMenu = UI_FindMenu(g_idMenuSkillsList);
         if (pMenu) delete pMenu;

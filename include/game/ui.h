@@ -540,6 +540,9 @@ extern Element* g_pUIMainRoot;   // 0x007d1c28
 extern Element* g_pUIHelpRoot;   // 0x007d1c74
 
 Element* UI_FindMenu(UI_ID id);                // 0x00595370
+// Opens the Set Values menu (spellmaking and enchanting) for an effect,
+// with its skill or attribute. Working name.
+void UI_ShowSetValuesMenu(void* pEffect, Element* pBrick, int iSkill, int iAttribute, int iFlag);   // 0x0061a9c0
 Element* UI_CreateMenu(UI_ID id);
 // The audio menu and its handlers (working names, in address order).
 void UI_SetOptionsPage(int iPage);             // 0x005ff260: 0 prefs, 1 video, 2 controls, 3 audio

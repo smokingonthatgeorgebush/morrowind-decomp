@@ -6,7 +6,6 @@ extern UI_ID g_idUnknown7D36BA;                 // 0x007d36ba
 extern UI_ID g_idUnknown7D3602;                 // 0x007d3602
 extern UI_ID g_idUnknown7D36B8;                 // 0x007d36b8
 
-void FUN_0061a9c0(void* pA, Element* pElement, int iB, int iC, int iD);   // 0x0061a9c0
 
 bool UI_EnchantmentForward(Element* pElement) {
     if (pElement && UI_FindMenu(g_idMenuEnchantment)) {
@@ -18,7 +17,7 @@ bool UI_EnchantmentForward(Element* pElement) {
         int iB = pElement->GetProperty(kB, 1, 0, 0).m_iInteger;
         PropertyKey kC = *(PropertyKey*)&g_idUnknown7D36B8;
         int iC = pElement->GetProperty(kC, 1, 0, 0).m_iInteger;
-        FUN_0061a9c0(pA, pElement, iB, iC, 1);
+        UI_ShowSetValuesMenu(pA, pElement, iB, iC, 1);
     }
     return true;
 }

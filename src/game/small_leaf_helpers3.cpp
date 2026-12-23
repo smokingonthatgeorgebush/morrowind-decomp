@@ -1,5 +1,6 @@
 // Third batch of small call-free helpers on classes that are not identified yet; the class
 // and member names are working names taken from what the code does.
+#include <game/entry20_table.h>
 
 struct TripleStore5D8 {
     char m_pad00[0x5D8];
@@ -68,23 +69,15 @@ ThreeShorts::ThreeShorts(const ThreeShorts& rOther) {
     m_sC = rOther.m_sC;
 }
 
-struct Entry20Array3 {
-    char m_pad00[0x24];
-    unsigned int m_uiCount;                     // +0x24
-    char* m_pEntries;                           // +0x28
-    void SetEntryInt(unsigned int uiIndex, int iValue);      // 0x00492b00
-    void SetEntryFloat(unsigned int uiIndex, float fValue);  // 0x00492b50
-};
-
-void Entry20Array3::SetEntryInt(unsigned int uiIndex, int iValue) {
+void Entry20Table::SetEntryInt(unsigned int uiIndex, int iValue) {
     if (uiIndex < m_uiCount && m_pEntries) {
-        *(int*)(m_pEntries + uiIndex * 20 + 0x10) = iValue;
+        m_pEntries[uiIndex].m_iValue = iValue;
     }
 }
 
-void Entry20Array3::SetEntryFloat(unsigned int uiIndex, float fValue) {
+void Entry20Table::SetEntryFloat(unsigned int uiIndex, float fValue) {
     if (uiIndex < m_uiCount && m_pEntries) {
-        *(float*)(m_pEntries + uiIndex * 20 + 0x0C) = fValue;
+        m_pEntries[uiIndex].m_fValue = fValue;
     }
 }
 

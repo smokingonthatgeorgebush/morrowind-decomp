@@ -290,7 +290,6 @@ extern UI_ID g_idMenuSpellmaking_Value;         // 0x007d694c
 extern UI_ID g_idMenuSpellmaking_Start;         // 0x007d6894
 extern UI_ID g_idMenuSpellmaking_Effect;        // 0x007d698e
 extern UI_ID g_idMenuEnchantment_Effect;        // 0x007d36ba
-void __cdecl FUN_0061a9c0(void* pEffect, Element* pBrick, int iA, int iB, int iC);   // 0x0061a9c0
 
 bool UI_PickListedAttribute(Element* pSource) {   // 0x005a0610
     Element* pMenu = UI_FindMenu(g_idMenuAttributesList);
@@ -314,7 +313,7 @@ bool UI_PickListedAttribute(Element* pSource) {   // 0x005a0610
         }
         PropertyKey kList = *(PropertyKey*)&g_idMenuAttributesList_ListNumber;
         int iListed = pSource->GetProperty(kList, 1, 0, 0).m_iInteger;
-        FUN_0061a9c0(pEffect, pBrick, -1, iListed, 0);
+        UI_ShowSetValuesMenu(pEffect, pBrick, -1, iListed, 0);
         Element* pList = UI_FindMenu(g_idMenuAttributesList);
         if (pList) delete pList;
     }
