@@ -1327,3 +1327,47 @@ do nothing. If the first compare is not the middle of the known cases, look for
 listed types that are ignored (`RevertObject` lists books, spells, enchantments
 and potions). The order of the cases decides which tails are merged; with few
 cases, try every order (`NonDynamicData::IsBuiltInObject`).
+
+## A shared function-wide variable stops constant folding
+
+After `if (n == 4)` VC6 uses the constant 4 only when `n` is a local that is
+assigned once. The same size stored in a variable the whole function reuses
+keeps its value, so `memcpy(p, q, n)` stays a `rep movs` instead of one dword
+move (`ScriptCompiler::compileFunction`).
+
+## Which stack slot a function-wide variable gets
+
+In a large `switch`, a value kept in a shared variable and the same value kept
+in a case local give the same code but a different frame. If two slots are
+swapped or one variable is 4 bytes off, list the cases that use each slot and
+move single uses between the shared variable and a case local.
+
+## An optional value written error-first
+
+`if (!Parse()) n = 0; else n = atoi(s);` compiles without an `xor eax,eax`,
+because eax is already zero on that path. `n = Parse(); if (n) n = atoi(s);`
+gives the same instructions, but another register choice for the values around
+it; the form with the `else n = 0` last adds a jump and an `xor`.
+
+## An inline search that returns a "not found" value
+
+`return 0xFF` at the end of an inline search, tested by the caller with
+`== 0xFF`, leaves two copies of the error block: one after the loop and one
+after the compare. An explicit loop needs a second test that the original does
+not have.
+
+## Name the pointer passed from a table
+
+`const char* name = table[i].name; stricmp(name, s)` reuses the register of the
+index. With the expression written as the argument VC6 takes a new register,
+which shifts every scratch register after it.
+
+## The number of exits decides which error copy survives
+
+VC6 merges identical error blocks across cases, but only when their exits agree,
+and an extra exit can reverse which copy is kept, even in a distant case. When
+everything else matches and one `jne` goes to the wrong copy, change the
+`return false` statements, not the block: let the failures of one case leave
+through a common exit, then check the other merged blocks again. The block that
+holds the shared exit always stays in place. In `compileFunction` three commands
+share one `fail` label.

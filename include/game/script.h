@@ -124,17 +124,18 @@ public:
     int m_iUnknown444;         // +0x444
     char m_pad448[0x648 - 0x448];
     int m_iUnknown648;         // +0x648
-    char m_pad64C[0x658 - 0x64C];
+    char m_pad64C[0x650 - 0x64C];
 };
 MW_ASSERT_OFFSET(InfixToPostfix, m_iUnknown444, 0x444);
 MW_ASSERT_OFFSET(InfixToPostfix, m_iUnknown648, 0x648);
-MW_ASSERT_SIZE(InfixToPostfix, 0x658);
+MW_ASSERT_SIZE(InfixToPostfix, 0x650);
 
 class ScriptCompiler {
 public:
     ScriptCompiler();                  // 0x004f7260
     ~ScriptCompiler();                 // 0x004f72c0
     bool compileFunction(int function);   // 0x004f73e0
+    bool Compile(const char* pcText);     // 0x004f7350: working name
 
     // Reading the source: the next command line (false at the end), the
     // "object->" prefix of a command, and the command's opcode (0xFFFF if none).
@@ -144,38 +145,9 @@ public:
     // Compiler helpers (defined in script_parser.cpp).
     int ParseArgument();               // 0x004fd0c0: next argument into m_acTokenBuffer, returns its length
     char ParseVariableReference(int* pIndex, int bFlag);   // 0x004fc900
-    int GetVariableType(const char* pcName);               // 0x004fc090: 4 for a local variable, 0 if unknown
+    int GetVariableType(const char* pcName);               // 0x004fc090: compiles into m_acCommandBuffer, returns the size (0 on failure)
     int ParseExpression();             // 0x004fbf20
     int ParseFloatExpression();        // 0x004fbfe0
-
-    // Emit helpers, inlined into every compileFunction case.
-    void EmitWord(unsigned int uiValue) {
-        *(unsigned short*)(m_iCompiledScriptLength + m_pucScriptBuffer) = (unsigned short)uiValue;
-        m_iCompiledScriptLength += 2;
-    }
-    void EmitByte(unsigned char ucValue) {
-        m_pucScriptBuffer[m_iCompiledScriptLength] = ucValue;
-        m_iCompiledScriptLength++;
-    }
-    void EmitShort(unsigned short usValue) {
-        *(unsigned short*)(m_iCompiledScriptLength + m_pucScriptBuffer) = usValue;
-        m_iCompiledScriptLength += 2;
-    }
-    void EmitInt(int iValue) {
-        *(int*)(m_iCompiledScriptLength + m_pucScriptBuffer) = iValue;
-        m_iCompiledScriptLength += 4;
-    }
-    void EmitFloat(float fValue) {
-        *(float*)(m_iCompiledScriptLength + m_pucScriptBuffer) = fValue;
-        m_iCompiledScriptLength += 4;
-    }
-    void EmitString(const char* pcValue) {
-        unsigned int uiLength = strlen(pcValue);
-        if (uiLength < 4) uiLength = 4;
-        EmitByte((unsigned char)uiLength);
-        memcpy(m_iCompiledScriptLength + m_pucScriptBuffer, pcValue, uiLength);
-        m_iCompiledScriptLength += uiLength;
-    }
 
     char** m_ppcShortVarNames;         // +0x000
     char** m_ppcLongVarNames;          // +0x004

@@ -4102,6 +4102,32 @@
         {
           "address": "0x004f72c0",
           "name": "??1ScriptCompiler@@QAE@XZ"
+        },
+        {
+          "address": "0x004f73e0",
+          "name": "?compileFunction@ScriptCompiler@@QAE_NH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/script_parser.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f7350",
+          "name": "?Compile@ScriptCompiler@@QAE_NPBD@Z"
+        },
+        {
+          "address": "0x004fbf20",
+          "name": "?ParseExpression@ScriptCompiler@@QAEHXZ"
+        },
+        {
+          "address": "0x004fbfe0",
+          "name": "?ParseFloatExpression@ScriptCompiler@@QAEHXZ"
+        },
+        {
+          "address": "0x004fd0c0",
+          "name": "?ParseArgument@ScriptCompiler@@QAEHXZ"
         }
       ]
     },
