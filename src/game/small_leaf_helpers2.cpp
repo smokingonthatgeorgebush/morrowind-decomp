@@ -1,5 +1,6 @@
 // More small call-free helpers on classes that are not identified yet; the class and member
 // names are working names taken from what the code does.
+#include <game/entry20_table.h>
 
 struct IntHolder {
     int m_iValue;                               // +0x00
@@ -104,14 +105,7 @@ void __stdcall SetPairStore(PairStore* pOut, int iFirst, int iSecond) {   // 0x0
     pOut->m_iSecond = iSecond;
 }
 
-struct Entry20Array2 {
-    char m_pad00[0x24];
-    unsigned int m_uiCount;                     // +0x24
-    int* m_piEntries;                           // +0x28
-    int* GetEntry(unsigned int uiIndex);        // 0x00492c50
-};
-
-int* Entry20Array2::GetEntry(unsigned int uiIndex) {
-    if (uiIndex < m_uiCount) return m_piEntries + uiIndex * 5;
+int* Entry20Table::GetEntry(unsigned int uiIndex) {
+    if (uiIndex < m_uiCount) return &m_pEntries[uiIndex].m_iFirst;
     return 0;
 }

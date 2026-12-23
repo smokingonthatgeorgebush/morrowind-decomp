@@ -176,7 +176,6 @@ bool UI_UpdateSwitches(Element* pSource) {      // 0x0060b9b0
 extern UI_ID g_idMenuSpellmaking_Effect;               // 0x007d698e
 extern UI_ID g_idMenuSpellmaking_Skill;               // 0x007d6984
 extern UI_ID g_idMenuSpellmaking_Attribute;               // 0x007d68fc
-void __cdecl FUN_0061a9c0(void* pObject, Element* pSource, int iSkill, int iAttribute, int iFlag);   // 0x0061a9c0
 
 bool UI_PickSpellEffect(Element* pSource) {         // 0x00621bb0
     if (pSource) {
@@ -190,7 +189,7 @@ bool UI_PickSpellEffect(Element* pSource) {         // 0x00621bb0
             int iSkill = pSource->GetProperty(kSkill, 1, 0, 0).m_iInteger;
             PropertyKey kAttribute = *(PropertyKey*)&g_idMenuSpellmaking_Attribute;
             int iAttribute = pSource->GetProperty(kAttribute, 1, 0, 0).m_iInteger;
-            FUN_0061a9c0(pObject, pSource, iSkill, iAttribute, 1);
+            UI_ShowSetValuesMenu(pObject, pSource, iSkill, iAttribute, 1);
         }
     }
     return true;

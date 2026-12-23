@@ -6,7 +6,7 @@ extern UI_ID g_idMenuMulti;                         // 0x007d4ab0
 extern UI_ID g_idMenuMulti_main;                    // 0x007d4b02
 
 void FUN_005f43a0(int iUnknown);                    // 0x005f43a0
-bool __cdecl FUN_005f58b0(Element* pElement, int iEvent, int iA, int iB, Element* pSource);   // 0x005f58b0
+bool __cdecl UI_MainMenuPaneEvent(Element* pElement, int iEvent, int iA, int iB, Element* pSource);   // 0x005f58b0
 
 bool __cdecl UI_HudResized(Element* pSource) {   // 0x005f5c90
     Element* pMenu = pSource->GetTopLevelParent();
@@ -35,7 +35,7 @@ bool __cdecl UI_HudResized(Element* pSource) {   // 0x005f5c90
         UI_SaveMenuPosition(pMenu, 0);
         pMenu->SetVisible(true);
     } else {
-        FUN_005f58b0(pMenu, 0xFFFF8038, 0, 0, pMenu);
+        UI_MainMenuPaneEvent(pMenu, 0xFFFF8038, 0, 0, pMenu);
     }
     if (!bPending && pMenu->m_iUpdateReqTimestamp) {
         pMenu->PerformLayout(1);

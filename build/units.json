@@ -5577,7 +5577,7 @@
         },
         {
           "address": "0x00492ae0",
-          "name": "?SetEntryFirst@Entry20Array@@QAEXIH@Z"
+          "name": "?SetEntryFirst@Entry20Table@@QAEXIH@Z"
         },
         {
           "address": "0x004d3760",
@@ -5635,7 +5635,7 @@
         },
         {
           "address": "0x00492c50",
-          "name": "?GetEntry@Entry20Array2@@QAEPAHI@Z"
+          "name": "?GetEntry@Entry20Table@@QAEPAHI@Z"
         },
         {
           "address": "0x00493490",
@@ -5673,11 +5673,11 @@
         },
         {
           "address": "0x00492b00",
-          "name": "?SetEntryInt@Entry20Array3@@QAEXIH@Z"
+          "name": "?SetEntryInt@Entry20Table@@QAEXIH@Z"
         },
         {
           "address": "0x00492b50",
-          "name": "?SetEntryFloat@Entry20Array3@@QAEXIM@Z"
+          "name": "?SetEntryFloat@Entry20Table@@QAEXIM@Z"
         },
         {
           "address": "0x004c2760",

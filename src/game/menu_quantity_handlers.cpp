@@ -51,32 +51,32 @@ bool UI_QuantityEvent(Element* pOwner, int iEvent, int iData0, int iData1, Eleme
 
 // The four main menus (stats, inventory, magic, map) share one routine that
 // takes the menu id and the menu; each of these wrappers feeds it its own.
-void FUN_005f58b0(int iA, PropertyKey kMenuId, int iC, int iD, Element* pMenu);
+void UI_MainMenuPaneEvent(int iA, PropertyKey kMenuId, int iC, int iD, Element* pMenu);   // 0x005f58b0: working name
 
 void UI_StatMenuPaneEvent(int iA, int iB, int iC, int iD) {
     Element* pMenu = UI_FindMenu(g_idMenuStat);
     PropertyKey kId;
     kId.m_id = g_idMenuStat;
-    FUN_005f58b0(iA, kId, iC, iD, pMenu);
+    UI_MainMenuPaneEvent(iA, kId, iC, iD, pMenu);
 }
 
 void UI_InventoryMenuPaneEvent(int iA, int iB, int iC, int iD) {
     Element* pMenu = UI_FindMenu(g_idMenuInventory);
     PropertyKey kId;
     kId.m_id = g_idMenuInventory;
-    FUN_005f58b0(iA, kId, iC, iD, pMenu);
+    UI_MainMenuPaneEvent(iA, kId, iC, iD, pMenu);
 }
 
 void UI_MagicMenuPaneEvent(int iA, int iB, int iC, int iD) {
     Element* pMenu = UI_FindMenu(g_idMenuMagic);
     PropertyKey kId;
     kId.m_id = g_idMenuMagic;
-    FUN_005f58b0(iA, kId, iC, iD, pMenu);
+    UI_MainMenuPaneEvent(iA, kId, iC, iD, pMenu);
 }
 
 void UI_MapMenuPaneEvent(int iA, int iB, int iC, int iD) {
     Element* pMenu = UI_FindMenu(g_idMenuMap);
     PropertyKey kId;
     kId.m_id = g_idMenuMap;
-    FUN_005f58b0(iA, kId, iC, iD, pMenu);
+    UI_MainMenuPaneEvent(iA, kId, iC, iD, pMenu);
 }
