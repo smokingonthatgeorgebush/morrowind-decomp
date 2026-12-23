@@ -19,6 +19,9 @@ public:
     AnimationData();                         // 0x0046b7a0
     // -1 stops lip movement.
     void SetLipsyncLevel(float fLevel);      // 0x004706a0
+    // Poses the head at fPhase (0-1) of morph iMorph: 0 talking, 1 blinking.
+    // Working name.
+    void SetHeadMorphPhase(int iMorph, float fPhase);   // 0x00470700
     // True when the animation group has a layer assigned. Working name.
     bool HasAnimGroupLayer(unsigned char ucGroup);   // 0x00470a50
     // MWSE TES3::AnimationData::playAnimationGroupForIndex.

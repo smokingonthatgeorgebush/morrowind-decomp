@@ -25,6 +25,7 @@ public:
     virtual void VirtualSlot0C();
     void SetUnknown70(NiMatrix3 kMatrix);         // 0x0045e9b0: copies into m_kUnknown70
 
+    void StartCastAnimation();                   // 0x00541a90 (MWSE name)
     void CastAnimationStateMachine();            // 0x00541c30
     float GetOpacity();                          // 0x00542130
     // Turns the actor to face another, or away from it. Working names.

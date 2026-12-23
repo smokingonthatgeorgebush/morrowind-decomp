@@ -2,8 +2,10 @@
 // readied weapon and spell, the magic effects on it).
 #include <stdlib.h>
 #include <string.h>
+#include <game/actor.h>
 #include <game/cell.h>
 #include <game/data_handler.h>
+#include <game/dialogue.h>
 #include <game/magic_instance.h>
 #include <game/misc_item.h>
 #include <game/mobile.h>
@@ -14,6 +16,7 @@
 #include <game/weapon.h>
 #include <game/world_controller.h>
 #include <game/ui.h>
+#include <game/util.h>
 
 extern int DAT_0078b0a8[];         // per animation group: 2 = a creature attack
 
@@ -128,6 +131,34 @@ float MobileActor::GetFatigueTerm() {
     if (fTerm < 0.0f) fTerm = 0.0f;
     return fTerm;
 }
+
+// NOT MATCHING YET (0x0052afd0): 2 bytes long; the formula and call order
+// match. Left: (1) the original packs its temporaries into the dead argument
+// slots in a different order from our locals; (2) the second fatigue term
+// is clamped with fstp st(0)/store 0 rather than fst; (3) the max-chance
+// clamp loads fChance first and keeps it (fld st(1); fcompp); (4) each
+// return is a bare setle al where ours zeroes a register first. Tried: four orders for the value term, a float-parameter helper, a
+// double literal, a two-step multiply (fixed the fimul), and lt/le/gt/ge
+// clamps with plain, ternary and flipped returns.
+bool MobileActor::Pickpocket(int iValue, MobileActor* pThief) {
+    float fThiefSneak = pThief->GetSkillValue(SKILL_SNEAK);
+    float fThiefLuck = pThief->m_akAttributes[ATTRIBUTE_LUCK].GetCurrent() * 0.1f;
+    float fThiefAgility = pThief->m_akAttributes[ATTRIBUTE_AGILITY].GetCurrent() * 0.2f;
+    float fThief = (fThiefSneak + fThiefAgility + fThiefLuck) * pThief->GetFatigueTerm();
+    float fSneak = GetSkillValue(SKILL_SNEAK);
+    float fLuck = m_akAttributes[ATTRIBUTE_LUCK].GetCurrent() * 0.1f;
+    float fAgility = m_akAttributes[ATTRIBUTE_AGILITY].GetCurrent() * 0.2f;
+    float fValueTerm = g_pWorldController->GetFloatGameSetting(GMST_fPickPocketMod) * 10.0f;
+    fValueTerm *= iValue;
+    float fFatigue = GetFatigueTerm();
+    int iRoll = TES3_Rand(0) % 100;
+    float fChance = fThief - (fValueTerm + fSneak + fLuck + fAgility) * fFatigue + fThief;
+    if (fThiefSneak / g_pWorldController->GetGameSettingValue(GMST_iPickMinChance) > fChance) {
+        return iRoll <= (int)(fThiefSneak / g_pWorldController->GetGameSettingValue(GMST_iPickMinChance));
+    }
+    return iRoll <= (int)(fChance < g_pWorldController->GetGameSettingValue(GMST_iPickMaxChance) ? fChance : g_pWorldController->GetGameSettingValue(GMST_iPickMaxChance));
+}
+
 
 void MobileActor::ApplyJumpFatigueCost() {
     float fJumpBase = g_pWorldController->GetFloatGameSetting(GMST_fFatigueJumpBase);
@@ -323,4 +354,85 @@ void MobileActor::ForceSpellCast(MobileActor* pTarget) {
     }
     if (pTarget) m_kActionData.m_pTarget = pTarget;
     m_kActionData.m_cAIBehaviorState = 0x10;
+}
+
+// The actor record behind a mobile's reference; null without a reference.
+inline Actor* GetReferenceActor(Reference* pReference) {
+    BaseObject* pObject = pReference;
+    if (pReference) pObject = pReference->m_pBaseObject;
+    return (Actor*)pObject;
+}
+
+void MobileActor::SetReadiedWeapon(EquipmentStack* pStack) {
+    if (!pStack) {
+        if (m_kActionData.m_pNockedProjectile) {
+            delete m_kActionData.m_pNockedProjectile;
+            m_kActionData.m_pNockedProjectile = 0;
+        }
+        SetActorFlags(0x2000, false);
+        if (m_pReference && !g_pDataHandler->m_pNonDynamicData->m_bIsSavingOrLoading) m_pReference->DetachWeaponNodes(true);
+        m_pReadiedWeapon = 0;
+        return;
+    }
+    Weapon* pWeapon = (Weapon*)pStack->m_pObject;
+    if (!pWeapon) return;
+    m_pReadiedWeapon = pStack;
+    if (pWeapon->m_cWeaponType == 11) {
+        if (m_cActorType != 2) {
+            Actor* pActor = GetReferenceActor(m_pReference);
+            ItemStack* pItem = pActor->m_kInventory.FindItemStack(pStack->m_pObject);
+            if (pItem) {
+                m_pReadiedAmmo = pStack;
+                m_sReadiedAmmoCount = abs(pItem->m_iCount);
+            }
+        } else {
+            m_pReadiedAmmo = pStack;
+        }
+    }
+    if (m_cActorType == 2) return;
+    if (pWeapon->m_cWeaponType != 9 && pWeapon->m_cWeaponType != 10) return;
+    Actor* pActor = GetReferenceActor(m_pReference);
+    ItemStack* pAmmo = pActor->m_kInventory.FindBestAmmo(pWeapon);
+    if (!pAmmo) return;
+    if (m_pReadiedAmmo && m_pReadiedAmmo->m_pObject == pAmmo->m_pObject) return;
+    EquipmentStack* pEquipped = 0;
+    pActor = !m_pReference ? 0 : (Actor*)m_pReference->m_pBaseObject;
+    pActor->EquipItem(pAmmo->m_pObject, 0, &pEquipped, this);
+    m_pReadiedAmmo = pEquipped;
+    m_sReadiedAmmoCount = abs(pAmmo->m_iCount);
+}
+
+// NOT MATCHING YET (0x00529260): 2 bytes. (1) The original tests pInfo
+// again after the greeting loop; ours knows it is null there and returns
+// straight away. Tried: for with break, do/while with the test in the
+// condition, the test in the for condition, an if around the rest, and an
+// inline search helper. (2) The original tests only al after
+// UI_IsMenuVisible, so it returns bool there; ours is declared int, and its
+// definition in ui_manager.cpp is under another worker's claim.
+void MobileActor::StartDialogue() {
+    if (IsDyingOrDeadAnim()) return;
+    if (m_kFatigue.GetCurrent() < 0.0f) return;
+    if (m_kActionData.m_ucAnimStateAttack == 14) return;
+    if (m_kActionData.m_ucAnimStateAttack == 1 && m_kActionData.m_ucAnimGroupCurrentAction == 34) return;
+    if (m_kActionData.m_ucAnimStateAttack == 15) return;
+    if (m_kActionData.m_ucAnimStateAttack == 1 && m_kActionData.m_ucAnimGroupCurrentAction == 35) return;
+    if (g_pDataHandler->m_pNonDynamicData->m_bIsSavingOrLoading) return;
+    if (GetFlagWerewolf()) return;
+    UpdateCrimeGoldGlobals();
+    Dialogue* pDialogue;
+    DialogueInfo* pInfo;
+    for (int i = 0; i < 10; i++) {
+        pDialogue = GetDialogue(2, i);
+        pInfo = pDialogue->GetFilteredInfo(m_pReference->m_pBaseObject, m_pReference, true);
+        if (pInfo) break;
+    }
+    if (!pInfo) return;
+    m_uiActorFlags |= 0x1000;
+    char* pcText = pInfo->GetText();
+    if (!pcText || !strlen(pcText)) return;
+    UI_RequestMenuModeOn(g_idMenuDialog);
+    UI_OpenDialogueMenu(this);
+    ShowDialogueTopicMessage(pcText, pDialogue, 0, 0);
+    if (UI_IsMenuVisible(g_idMenuTopic)) UI_RefreshTopicMenu();
+    pInfo->RunScript(m_pReference);
 }

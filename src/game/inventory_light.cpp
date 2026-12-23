@@ -18,7 +18,7 @@ void Inventory::UpdateInternalLight(MobileActor* pMobile) {
         if (pStack && pStack->m_pObject->m_kObjectType.Get() == 'HGIL') {
             Light* pLight = (Light*)pStack->m_pObject;
             if (!(pLight->m_uiFlags & 2)) {
-                pLight->LightActor(pMobile);
+                pLight->SetupInternalLight(pMobile);
                 m_pInternalLight = pLight;
             }
         }

@@ -11,7 +11,6 @@ extern UI_ID g_idPartHyperText_actor;               // 0x007d7c78
 bool FUN_00587970(Element* pElement, UI_ID idA, UI_ID idB, int iC, int iD);   // 0x00587970
 void __cdecl FUN_00635d00(Element* pMenu);          // 0x00635d00
 void __cdecl LoadMenuPosition(Element* pMenu, int iArg);   // 0x005972c0
-void __cdecl FUN_00636270();                        // 0x00636270
 void __cdecl UI_ScrollSetCurrent(Element* pElement, int iValue);   // 0x00649da0
 void UI_TopicScroll();                              // 0x00649bb0: working name
 void UI_TopicGeometry();                            // 0x0063d760
@@ -42,7 +41,7 @@ void __cdecl UI_OpenTopicMenu(int iActor) {   // 0x00635fa0
         pMenu->TimingUpdate();
         LoadMenuPosition(pMenu, 0);
         pMenu->SetProperty((Property)(unsigned short)g_idPartHyperText_actor, iActor, 8);
-        FUN_00636270();
+        UI_RefreshTopicMenu();
         UI_ScrollSetCurrent(pMenu->Get58(g_idMenuTopic_scroll_pane), 0);
         pMenu->PerformLayout(1);
     }

@@ -11,6 +11,7 @@
 #include <game/ui_id.h>
 
 class BaseObject;
+class ItemData;
 class MobileActor;
 class Reference;
 class Statistic;
@@ -669,6 +670,15 @@ bool UI_VideoToGame();                         // 0x006380f0
 bool UI_VideoGammaSlider(Element* pSlider);    // 0x00638240: gamma is (value + 50) / 100
 bool UI_VideoAskConfirm(Element* pOwner, int iEvent, int iData0, int iData1, int iSelection);   // 0x00638350
 void UI_OpenGameMenu(int iUnknown);            // 0x005fc540: the options menu
+// The death message's answer: load the last game or return to the menu.
+// Working name.
+void UI_OnDeathMessageAnswer();                // 0x005fb5c0
+bool UI_EquipInventoryItemToPlayer(BaseObject* pItem, ItemData* pItemData);   // 0x005d1190 (MWSE)
+void UI_CloseSwimFillBar();                    // 0x006300b0
+void ShowSkillRaisedNotification(int iSkill, int iUnknown);   // 0x00629fc0 (MWSE)
+extern UI_ID g_idMenuMessage;                  // 0x007d492c
+extern UI_ID g_idMenuMessage_on_result;        // 0x007d4964
+extern UI_ID g_idMenuOptions;                  // 0x007d4f10
 void UI_OpenAudioMenu();                       // 0x005a1a70
 void UI_CloseAudioMenu();                      // 0x005a1ae0
 bool UI_AudioToVideo();                         // 0x005a1b20: closes it and opens the video menu
@@ -847,7 +857,12 @@ extern UI_ID g_idPartHyperText_dialog;          // 0x007d7c80
 void UI_CreateResponseText(Element* pMenu, const char* pcText, int iUnknown1, int iUnknown2);   // 0x005c00d0
 void ShowDialogueMessage(const char* pcText, int iUnknown1, int iUnknown2);
 // ShowDialogueMessage, first storing pDialogue in the menu's dialog property.
-void FUN_005c0050(const char* pcText, void* pDialogue, int iUnknown1, int iUnknown2);
+void ShowDialogueTopicMessage(const char* pcText, void* pDialogue, int iUnknown1, int iUnknown2);   // 0x005c0050
+// Opens the dialogue menu on an actor (it becomes g_iTargetOwner). Working name.
+void UI_OpenDialogueMenu(MobileActor* pActor);   // 0x005be3d0
+// Refreshes the topic list of the open dialogue menu. Working name.
+void UI_RefreshTopicMenu();                      // 0x00636270
+extern UI_ID g_idMenuTopic;                      // 0x007d75c4
 void UI_SelectDialogueTopic(Element* pMenu, const char* pcText);   // looks pcText up as a topic
 void UI_SelectDialogueMenuTopic(const char* pcText);          // UI_SelectDialogueTopic on the dialogue menu
 bool UI_WasDialogMenuVisible();                 // 0x005c0840: at its last update

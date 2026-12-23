@@ -87,7 +87,8 @@ public:
     unsigned int m_uiMipmapSkipLevel;        // +0x34
     unsigned int m_uiPresentationInterval;   // +0x38
     float m_fGamma;                          // +0x3C
-    char m_pad040[0x50 - 0x40];
+    char m_pad040[0x4C - 0x40];
+    float m_fRenderDistance;                 // +0x4C (MWSE renderDistance)
     unsigned char m_ucVolumeMaster;          // +0x50: the audio options, copied to the AudioController
     unsigned char m_ucVolumeVoice;           // +0x51
     unsigned char m_ucVolumeEffects;         // +0x52

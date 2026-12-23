@@ -2,6 +2,9 @@
 // and the light a mobile carries while a light effect is on it.
 #include <float.h>
 #include <game/debug.h>
+#include <game/data_handler.h>
+#include <game/game.h>
+#include <math.h>
 #include <game/ai_planner.h>
 #include <game/mob_manager.h>
 #include <game/mobile.h>
@@ -126,5 +129,121 @@ void MobileObject::ResetCollisionGroup() {
             if (m_pReference->m_spSceneNode) m_pCollisionGroup->AddCollider(m_pReference->m_spSceneNode, -1, 1);
             SetActorFlag40(true);
         }
+    }
+}
+
+// Whether a point equals NiPoint3::ZERO.
+inline bool IsZeroPoint(const NiPoint3& kPoint) {
+    return kPoint.x == NiPoint3::ZERO.x && kPoint.y == NiPoint3::ZERO.y && kPoint.z == NiPoint3::ZERO.z;
+}
+
+// The node's velocity, or zero when it has none.
+inline const NiPoint3& GetWorldVelocity(NiAVObject* pNode) {
+    const NiPoint3* pVelocity = (const NiPoint3*)pNode->m_pkVelocities;
+    if (!pVelocity) return NiPoint3::ZERO;
+    return *pVelocity;
+}
+
+// NOT MATCHING YET (0x0055eba0): 6 bytes. Each sum loads the impulse
+// velocity first and adds the velocity (fld [+0x48]; fadd [+0x3C]); ours
+// loads the velocity first, whichever way round the sum is written. Tried:
+// both operand orders, a three-float constructor, an add helper, NiPoint3
+// references, and NiPoint3-typed velocity fields.
+void MobileObject::SetInstantVelocity(const NiPoint3& kVelocity) {
+    NiAVObject* pNode = m_pReference->m_spSceneNode;
+    if (!pNode) return;
+    if (_isnan(kVelocity.x)) ReportWarning("SetInstantVelocity qnan %s", m_pReference->GetObjectID());
+    if (!_finite(kVelocity.x)) ReportWarning("SetInstantVelocity  finite %s", m_pReference->GetObjectID());
+    *(NiPoint3*)m_afImpulseVelocity = kVelocity;
+    NiPoint3 kTotal;
+    kTotal.x = m_afVelocity[0] + m_afImpulseVelocity[0];
+    kTotal.y = m_afImpulseVelocity[1] + m_afVelocity[1];
+    kTotal.z = m_afImpulseVelocity[2] + m_afVelocity[2];
+    pNode->SetVelocity(kTotal);
+    SetActorFlag8(!IsZeroPoint(GetWorldVelocity(pNode)));
+}
+
+// The reference's height.
+static inline float GetPositionZ(Reference* pReference) { return pReference->m_kPosition.z; }
+
+// NOT MATCHING YET (0x0055e7a0): same size; only the fld/fadd operand order
+// of the velocity sums differs (the original loads the velocity first in all
+// but the first sum; ours loads the impulse velocity first, whichever way
+// round the source is written). The same split as SetInstantVelocity.
+// Tried: one shared NiPoint3 temporary (fixed the frame), the flag as a bool
+// local (fixed the shr/test), the add through a float pointer (fixed the
+// reload), a float getter for the height (fixed the fld/fstp copy), both
+// operand orders, and a three-float constructor.
+void MobileObject::UpdateConstantVelocity(const NiPoint3& kVelocity) {
+    NiAVObject* pNode = m_pReference->m_spSceneNode;
+    NiPoint3 kTotal;
+    bool bFlag9 = (m_uiActorFlags >> 9) & 1;
+    if (bFlag9) {
+        m_uiActorFlags &= ~0x200;
+        if (m_afVelocity[2] < 0.0f) {
+            kTotal.x = m_afImpulseVelocity[0] + m_afVelocity[0];
+            kTotal.y = m_afImpulseVelocity[1] + m_afVelocity[1];
+            kTotal.z = m_afImpulseVelocity[2] + m_afVelocity[2];
+            pNode->SetVelocity(kTotal);
+            return;
+        }
+    }
+    if (_isnan(kVelocity.x)) ReportWarning("UpdateConstantVelocity Velocity qnan %s", m_pReference->GetObjectID());
+    if (!_finite(kVelocity.x)) ReportWarning("UpdateConstantVelocity Velocity finite %s", m_pReference->GetObjectID());
+    if (m_afVelocity[2] > 0.0f && kVelocity.z + m_afVelocity[2] < 0.0f && IsActor()) {
+        ((MobileActor*)this)->m_fLastGroundZ = GetPositionZ(m_pReference);
+    }
+    float* pVelocity = m_afVelocity;
+    pVelocity[0] += kVelocity.x;
+    pVelocity[1] += kVelocity.y;
+    pVelocity[2] += kVelocity.z;
+    MobManager* pMobManager = g_pWorldController->m_pMobManager;
+    if (m_afVelocity[2] < pMobManager->m_afTerminalVelocity[2]) m_afVelocity[2] = pMobManager->m_afTerminalVelocity[2];
+    kTotal.x = m_afVelocity[0] + m_afImpulseVelocity[0];
+    kTotal.y = m_afVelocity[1] + m_afImpulseVelocity[1];
+    kTotal.z = m_afVelocity[2] + m_afImpulseVelocity[2];
+    pNode->SetVelocity(kTotal);
+    SetActorFlag8(!IsZeroPoint(GetWorldVelocity(pNode)));
+}
+
+// In the simulation, and not on a disabled reference.
+inline bool IsActiveAndEnabled(MobileObject* pMobile) {
+    bool bActive = (pMobile->m_uiActorFlags >> 2) & 1;
+    if (bActive && pMobile->m_pReference && pMobile->m_pReference->GetDisabled()) return false;
+    return bActive;
+}
+
+// NOT MATCHING YET (0x0055ffc0): 408 bytes against 388. This is the
+// early-return "is active" spill family (a dead end this cycle): the
+// original keeps the active flag in al across the disabled test, ours spills
+// it to a stack byte (one more frame slot). Tried: three shapes of the
+// helper (return, assign, ternary, nested reference test).
+void MobileObject::EnterLeaveSimulationByDistance() {
+    if (!g_pWorldController->GetMobilePlayer()) {
+        EnterLeaveSimulation(false);
+        return;
+    }
+    if (this == (MobileObject*)g_pWorldController->GetMobilePlayer()) {
+        if (!IsActiveAndEnabled(this)) EnterLeaveSimulation(true);
+        return;
+    }
+    Cell* pInterior = g_pDataHandler->m_pCurrentInteriorCell;
+    if (pInterior && pInterior != m_pReference->GetCell()) {
+        if (IsActiveAndEnabled(this)) EnterLeaveSimulation(false);
+        return;
+    }
+    Reference* pPlayer = g_pWorldController->GetMobilePlayer()->m_pReference;
+    NiPoint3 kDiff;
+    kDiff.x = pPlayer->m_kPosition.x - m_pReference->m_kPosition.x;
+    kDiff.y = pPlayer->m_kPosition.y - m_pReference->m_kPosition.y;
+    kDiff.z = pPlayer->m_kPosition.z - m_pReference->m_kPosition.z;
+    float fLimit = g_pGame->m_fRenderDistance;
+    float fDistance = sqrt(kDiff.y * kDiff.y + kDiff.z * kDiff.z + kDiff.x * kDiff.x);
+    m_fSimulationDistance = fDistance;
+    if (fLimit < 4912.0f) fLimit = 4912.0f;
+    if (fDistance > fLimit) {
+        if (IsActiveAndEnabled(this)) EnterLeaveSimulation(false);
+    } else {
+        if (!IsActiveAndEnabled(this)) EnterLeaveSimulation(true);
     }
 }
