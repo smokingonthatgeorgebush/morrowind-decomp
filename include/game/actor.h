@@ -40,11 +40,57 @@ enum ClothingSlot {
 
 // The instance data of a stack's items (an NiTArray of ItemData*).
 struct ItemDataArray {
+    ItemDataArray(unsigned int uiMaxSize = 1, unsigned int uiGrowBy = 1) {
+        m_uiMaxSize = uiMaxSize;
+        m_uiGrowBy = uiGrowBy;
+        m_uiSize = 0;
+        m_uiFilled = 0;
+        m_pData = (ItemData**)operator new(uiMaxSize * sizeof(ItemData*));
+    }
     virtual ~ItemDataArray();     // +0x00: 0x004974a0 deletes
     ItemData** m_pData;           // +0x04
     unsigned int m_uiMaxSize;     // +0x08
     unsigned int m_uiSize;        // +0x0C
     unsigned int m_uiFilled;      // +0x10
+    unsigned int m_uiGrowBy;      // +0x14
+
+    void SetSize(unsigned int uiSize) {   // 0x0047c5a0
+        if (uiSize == m_uiMaxSize) return;
+        if (uiSize < m_uiSize) {
+            for (unsigned int i = uiSize; i < m_uiSize; i++) {
+                if (m_pData[i]) {
+                    m_pData[i] = 0;
+                    m_uiFilled--;
+                }
+            }
+            m_uiSize = uiSize;
+        }
+        ItemData** ppOld = m_pData;
+        m_uiMaxSize = uiSize;
+        m_pData = (ItemData**)operator new(m_uiMaxSize * sizeof(ItemData*));
+        for (unsigned int j = 0; j < m_uiSize; j++) m_pData[j] = ppOld[j];
+        operator delete(ppOld);
+    }
+
+    unsigned int SetAtGrow(unsigned int uiIndex, ItemData* const& rpItemData) {   // 0x004cf0b0
+        if (uiIndex >= m_uiMaxSize) SetSize(uiIndex + m_uiGrowBy);
+        SetAt(uiIndex, rpItemData);
+        return uiIndex;
+    }
+
+    // NiTArray::AddFirstEmpty, for an element that may be null.
+    void AddFirstEmpty(ItemData* const& rpItemData) {
+        if (rpItemData) {
+            for (unsigned int i = 0; i < m_uiSize; i++) {
+                if (!m_pData[i]) {
+                    m_pData[i] = rpItemData;
+                    m_uiFilled++;
+                    return;
+                }
+            }
+            SetAtGrow(m_uiSize, rpItemData);
+        }
+    }
 
     // NiTArray::RemoveAtAndFill's shape: hands the element back and drops a
     // trailing slot. Working name.
@@ -81,7 +127,21 @@ struct ItemDataArray {
         return pItemData;
     }
 
-    void SetAt(unsigned int uiIndex, ItemData* const& rpItemData);   // 0x004975d0
+    void SetAt(unsigned int uiIndex, ItemData* const& rpItemData) {   // 0x004975d0
+        if (uiIndex < m_uiMaxSize) {
+            if (uiIndex >= m_uiSize) {
+                m_uiSize = uiIndex + 1;
+                if (rpItemData) m_uiFilled++;
+            } else {
+                if (rpItemData) {
+                    if (!m_pData[uiIndex]) m_uiFilled++;
+                } else {
+                    if (m_pData[uiIndex]) m_uiFilled--;
+                }
+            }
+            m_pData[uiIndex] = rpItemData;
+        }
+    }
 
     // NiTArray::RemoveAt, without shrinking.
     void RemoveAt(unsigned int uiIndex) {

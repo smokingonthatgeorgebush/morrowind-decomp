@@ -15,6 +15,8 @@ public:
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a2390
     // Reads the text from the book's source file into g_pcBookTextCache.
     char* LoadBookText();              // 0x004a2a90
+    // Raises the book's skill the first time it is read. Working name.
+    void TeachSkill(class MobilePlayer* pPlayer);   // 0x004a2700
 
     IteratedList m_kStolenList;        // +0x30
     char* m_pcName;                    // +0x44

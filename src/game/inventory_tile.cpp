@@ -133,3 +133,59 @@ InventoryTile* InventoryData::AddTile(BaseObject* pItem, ItemData* pItemData, in
     m_vecTiles.push_back(pResult);
     return pResult;
 }
+
+static inline bool IsEquipped(InventoryTile* pTile) { return (pTile->m_uiFlags >> 3) & 1; }
+
+// Looks for another tile with the same item, data, type and flags. If there is
+// one, copies of pTile's sources are added to it (a source it already has just
+// gets a higher count), and pTile is removed. Returns the tile that is left.
+// Outside barter every source counts as the same one.
+InventoryTile* InventoryData::AddTile(InventoryTile* pTile) {   // 0x00632fc0
+    for (std::vector<InventoryTile*>::iterator it = m_vecTiles.begin(); it != m_vecTiles.end(); ++it) {
+        InventoryTile* pOther = *it;
+        if (pOther != pTile && pOther->m_cUnknown14 && pOther->GetItem() == pTile->GetItem()
+            && pOther->GetItemData() == pTile->GetItemData() && pOther->m_iTileType == pTile->m_iTileType
+            && IsEquipped(pTile) == IsEquipped(pOther) && pOther->m_uiFlags == pTile->m_uiFlags) {
+            IteratedList* pFrom = pTile->m_pUnknown08;
+            IteratedList kSources;
+            for (IteratedList::Node* p = pFrom->GetFirst(); p; p = pFrom->GetNext()) {
+                InventoryTileSource* pSource = (InventoryTileSource*)p->m_pData;
+                InventoryTileSource* pCopy = new InventoryTileSource;
+                pCopy->m_iCount = pSource->m_iCount;
+                pCopy->m_pInventory = pSource->m_pInventory;
+                pCopy->m_iTotal = pSource->m_iTotal;
+                pCopy->m_pOwnerInventory = pSource->m_pOwnerInventory;
+                pCopy->m_pReference = pSource->m_pReference;
+                kSources.AddTail(pCopy);
+            }
+            IteratedList::Node* pNode = kSources.GetFirst();
+            int iAdded = 0;
+            IteratedList* pTo = pOther->m_pUnknown08;
+            pTo->GetFirst();   // only resets the cursor
+            for (; pNode; pNode = kSources.GetNext()) {
+                InventoryTileSource* pSource = (InventoryTileSource*)pNode->m_pData;
+                IteratedList::Node* p;
+                for (p = pTo->GetFirst(); p; p = pTo->GetNext()) {
+                    InventoryTileSource* pListed = (InventoryTileSource*)p->m_pData;
+                    if (!UI_FindMenu(g_idMenuBarter) || (pSource->m_pInventory == pListed->m_pInventory
+                        && pSource->m_pOwnerInventory == pListed->m_pOwnerInventory && pSource->m_pReference == pListed->m_pReference)) {
+                        pListed->m_iCount += pSource->m_iCount;
+                        break;
+                    }
+                }
+                if (!p) {
+                    pTo->AddTail(pSource);
+                    iAdded += pSource->m_iCount;
+                } else {
+                    iAdded += pSource->m_iCount;
+                    delete pSource;
+                }
+            }
+            if (!iAdded) iAdded = pTile->m_iCount;
+            pOther->m_iCount = pOther->GetCount() + iAdded;
+            RemoveTile(pTile, false);
+            return pOther;
+        }
+    }
+    return pTile;
+}

@@ -30,6 +30,7 @@ class NiRenderer;
 class SplashController;
 class GlobalVariable;
 class Sound;
+class BaseObject;
 class Object;
 class Enchantment;
 class Reference;
@@ -39,6 +40,19 @@ class NiNode;
 enum GameSettingID {
     GMST_fCorpseClearDelay = 0x435,
     GMST_fCorpseRespawnDelay = 0x436,
+    GMST_sNotifyMessage13 = 0x209,        // "Beast races can not wear full helmets."
+    GMST_sNotifyMessage14 = 0x20A,        // "Beast races can not wear boots."
+    GMST_sNotifyMessage15 = 0x20B,        // "Beast races can not wear shoes."
+    GMST_sNotifyMessage32 = 0x21D,        // "Only soul gems with a soul can be put in the soulgem slot."
+    GMST_sInventoryMessage1 = 0x277,      // "You can not equip objects whose health is less then one!"
+    GMST_sInventoryMessage2 = 0x278,      // "You can not repair items duing battle!"
+    GMST_sInventoryMessage3 = 0x279,      // "You can not make potions during battle!"
+    GMST_sInventoryMessage4 = 0x27A,      // "You can not read duing battle!"
+    GMST_sInventoryMessage5 = 0x27B,      // "You can not use soul gems duing battle!"
+    GMST_sInventoryMenu1 = 0x2A5,         // "You can't equip items being bartered!"
+    GMST_sDoYouWantTo = 0x325,
+    GMST_sRechargeEnchantment = 0x326,
+    GMST_sMakeEnchantment = 0x327,
     GMST_sSkillHandtohand = 0x39A,
     GMST_fMinWalkSpeedCreature = 0x3BB,
     GMST_fMaxWalkSpeedCreature = 0x3BC,
@@ -167,6 +181,9 @@ public:
     void PlayEventMusic(const char* pcPath, bool bCrossfade);   // 0x00410fa0
     float GetSimulationTimestamp();                // 0x00411000: hours since the start of year 0
     void UpdateTiming();                           // 0x00453610
+    // The sound an item makes when it is picked up (0) or put down (1), at
+    // pReference if there is one (MWSE playItemUpDownSound).
+    void PlayItemUpDownSound(BaseObject* pItem, int iState, Reference* pReference);   // 0x00411050
     WorldController* InitTiming();                 // 0x004535d0: working name; clears and sets the frame timing fields
     void UpdateDeltaTime();                        // 0x00453630 (MWSE: updateDeltaTime)
 

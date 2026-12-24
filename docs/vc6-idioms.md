@@ -1399,3 +1399,40 @@ register order where the direct assignment does not (`LandTexture::CopyFrom`).
 The reverse also happens: a local for a member that is read twice can cost a
 reload (`ContainerInstance::SaveRecordSpecific`). Try both when only scratch
 registers differ.
+
+## The function before it in the file
+
+VC6 carries some state over from the function it compiled before. The first
+function of a file can come out differently from the same code further down:
+`return` blocks are copied for every exit instead of shared, and some register
+choices change. If a function's exits are private copies where the original
+jumps to one, and nothing in its source changes that, compile it after another
+function. Any function will do, but use its real neighbour in the original.
+`UI_EquipInventoryTileToPlayer` needs `UI_UpdateInventoryWindowTitle` before it,
+and `InventoryData::AddTile` (0x00632fc0) also only matches this way.
+
+## The limit on tracked locals
+
+In a very large function VC6 only keeps track of so many locals. Past that
+number it leaves small things undone: a pointer goes through a second register
+(`mov eax,[..]` ... `mov ecx,eax`), an address stays in a register
+(`lea edi,[esi+4]`), a value is stored that nobody reads. When several of these
+show up near the end of a large function, the original has more locals than
+yours. Initialised locals count, also those in inlined functions
+(`T* p = m_p; return p;`); parameters and plain getters do not. Add them where
+they make sense: `UI_EquipInventoryTileToPlayer` gets there with three named
+locals in a macro that is used 15 times and six accessors with a local.
+
+## Exception states give the source order
+
+The state numbers of a function with `/GX` (`mov dword ptr [esp+58h],5`) follow
+the order of the source, not of the code. In a large `switch` they tell in which
+order the cases were written, as far as the cases create objects.
+
+## One getter can decide the registers
+
+A field read through an inline getter and the same field read directly give the
+same instructions but not always the same registers. Once a class's getters are
+known from one function, try them in its other near misses:
+`InventoryTile::GetItem`, `GetItemData` and `GetCount` fixed three of them at
+once, one from 481 different bytes to 33.

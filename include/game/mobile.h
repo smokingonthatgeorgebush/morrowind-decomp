@@ -629,6 +629,8 @@ public:
     bool PickNewTarget();                                      // 0x00558b40
     // Working names. True with a thrown weapon, or ammunition that fits.
     bool HasUsableAmmo();                                      // 0x00528070
+    // Puts the readied ammunition on the readied weapon. Working name.
+    void LoadReadiedAmmo();                                    // 0x005280f0
     void ResetFriendlyActors();                                // 0x00521c80: leaves only itself
     void RestoreStatistics();                                  // 0x0052b970: unless dying or dead
     // Working names for those below.
@@ -749,7 +751,8 @@ public:
     EquipmentStack* m_pReadiedAmmo;        // +0x38C
     EquipmentStack* m_pReadiedShield;      // +0x390
     EquipmentStack* m_pTorchSlot;          // +0x394
-    char m_pad398[0x3A0 - 0x398];          // not declared by MWSE either
+    char m_pad398[0x39C - 0x398];          // not declared by MWSE either
+    NiNode* m_pArrowBone;                  // +0x39C: where readied ammunition hangs, found by ResolveArrowBone
     void* m_pList3A0;                      // +0x3A0: an owned std::list
     char m_pad3A4[0x3B0 - 0x3A4];
 };

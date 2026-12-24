@@ -8,14 +8,14 @@ extern InventoryTile* g_pEnchantTile;           // 0x007d3b68
 extern bool g_bUnknown7D36F0;                   // 0x007d36f0
 
 int UI_GetMessageBoxButton();                             // 0x005f2160
-void FUN_0060d580(InventoryTile* pTile);        // 0x0060d580
+void UI_ShowRepairMenu(InventoryTile* pTile);   // 0x0060d580: working name
 void UI_OpenEnchantmentMenu(InventoryTile* pTile);   // 0x005c2990
 
 bool UI_OpenRepairOrEnchant() {
     if (UI_GetMessageBoxButton() == 0) {
         if (!UI_FindMenu(g_idMenuRepair)) {
             if (!g_pWorldController->m_bFlagMenuMode) UI_RequestMenuModeOn(g_idMenuRepair);
-            FUN_0060d580(g_pEnchantTile);
+            UI_ShowRepairMenu(g_pEnchantTile);
         }
     } else if (UI_GetMessageBoxButton() != 0) {
         if (!g_pWorldController->m_bFlagMenuMode) UI_RequestMenuModeOn(g_idMenuRepair);

@@ -494,6 +494,8 @@ extern char g_acEmptyText[];                        // 0x007c6180
 
 // The help menu's fixed id (MWSE Property HelpMenu).
 const UI_ID UI_ID_HELP_MENU = -0x7EFB;
+// The id UI_FindHelpLayerMenu is called with (MWSE Property HelpLayerMenu).
+const UI_ID UI_ID_HELP_LAYER = -0x7EFA;
 
 // Hides the 3D cursor and every menu, and the help menu with its event.
 void HideCursor();                                  // 0x005966f0
