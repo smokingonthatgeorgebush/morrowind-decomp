@@ -1548,3 +1548,26 @@ the small inline functions used *later* in the body. Here it came out right with
 the colours scaled by an inline `operator*=`, and `WeatherSnow` (0x0044f710)
 needed one more. `fmul` delayed behind the next call's pushes after `atof` is a
 local: `float f = atof(pc); m_f = f * 0.5f;`.
+
+## A constant that is not kept in a register
+
+When the original compares with an immediate twice (`cmp [ecx+4],2`) and yours
+loads the 2 into a register, the two comparisons were not written alike: one
+goes through an inline helper with a second result
+(`p->m_pCur ? p->m_pCur->m_iIndex : -1`), which also explains a null check before
+the comparison (`WeatherFoggy::Update`, 0x00448990).
+
+## Which block of an if/else comes first
+
+VC6 puts the blocks of `if (a || (b && c)) X; else Y;` in the same order however
+they are written, even with `goto`. When the original has them the other way
+round, the condition is an inline function that returns early
+(`if (...) return false; return true;`; `WeatherRain::UpdateSoundVolume`,
+0x0044a840).
+
+## Vectors that share stack slots
+
+Small vectors on overlapping stack slots come from inline helpers returning them
+by value, or from an inner block; vectors in one block get slots of their own.
+In `WeatherAshstorm::Update` (0x0044ddb0) `NiPoint3 k; k = p;` also gave the
+original's copy, where `NiPoint3 k = p;` came out 8 bytes longer.

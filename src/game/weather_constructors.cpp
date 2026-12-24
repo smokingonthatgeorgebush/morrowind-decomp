@@ -386,7 +386,7 @@ WeatherBlight::WeatherBlight(WeatherController* pController) {   // 0x0044e470
     READ_FLOAT(m_fDiseaseChance, "Disease Chance", ".050");
     READ_STRING(m_acAmbientSoundID, "Ambient Loop Sound ID", "None");
     READ_FLOAT(m_fStormThreshold, "Storm Threshold", ".7");
-    m_fDiseaseThreshold = 1.0f;
+    m_fDiseaseMaxStrength = 1.0f;
 }
 
 #undef SECTION

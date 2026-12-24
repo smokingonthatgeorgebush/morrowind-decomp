@@ -11,6 +11,7 @@ public:
     void MakeXRotation(float fAngle);           // 0x006e7d20
     void MakeYRotation(float fAngle);           // 0x006e7d60: working name
     void MakeZRotation(float fAngle);           // 0x006e7da0: working name
+    void MakeRotation(float fAngle, float fX, float fY, float fZ);   // 0x006e7de0: about an axis; working name
     void Assign(const NiMatrix3& kMat);         // 0x006e93d0: working name
     NiMatrix3 operator*(const NiMatrix3& kMat) const;
     // operator* with the result passed explicitly, for callers that hand it

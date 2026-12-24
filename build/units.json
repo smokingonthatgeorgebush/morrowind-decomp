@@ -7753,7 +7753,7 @@
         },
         {
           "address": "0x0044a7f0",
-          "name": "?StopAmbientSound@WeatherRain@@QAEXXZ"
+          "name": "?StopAmbientSound@WeatherRain@@UAEXXZ"
         }
       ]
     },
@@ -118799,12 +118799,74 @@
       ]
     },
     {
+      "source": "src/game/weather_updates.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00446de0",
+          "name": "?Update@WeatherClear@@UAEXMM@Z"
+        },
+        {
+          "address": "0x00447b80",
+          "name": "?Update@WeatherCloudy@@UAEXMM@Z"
+        },
+        {
+          "address": "0x00448990",
+          "name": "?Update@WeatherFoggy@@UAEXMM@Z"
+        },
+        {
+          "address": "0x00449850",
+          "name": "?Update@WeatherOvercast@@UAEXMM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_sound_volume.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00446170",
+          "name": "?UpdateSoundVolume@Weather@@UAEXXZ"
+        },
+        {
+          "address": "0x0044a840",
+          "name": "?UpdateSoundVolume@WeatherRain@@UAEXXZ"
+        },
+        {
+          "address": "0x0044c2c0",
+          "name": "?StopAmbientSound@WeatherThunderstorm@@UAEXXZ"
+        },
+        {
+          "address": "0x0044c360",
+          "name": "?UpdateSoundVolume@WeatherThunderstorm@@UAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_storms.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0044ddb0",
+          "name": "?Update@WeatherAshstorm@@UAEXMM@Z"
+        },
+        {
+          "address": "0x0044efb0",
+          "name": "?Update@WeatherBlight@@UAEXMM@Z"
+        },
+        {
+          "address": "0x00451380",
+          "name": "?Update@WeatherBlizzard@@UAEXMM@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/weather_sound.cpp",
       "module": "game",
       "functions": [
         {
           "address": "0x00451350",
-          "name": "?StopAmbientSound@Weather@@QAEXXZ"
+          "name": "?StopAmbientSound@Weather@@UAEXXZ"
         }
       ]
     },
