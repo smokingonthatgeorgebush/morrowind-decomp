@@ -192,6 +192,7 @@ void ReturnToStartCell(Reference* pReference);   // 0x004ebb00
 class Reference : public Object {
 public:
     Reference();                                    // 0x004e4510
+    virtual ~Reference();                           // 0x004e45c0
     // A modified reference also marks its cell modified.
     virtual void SetObjectModified(bool bModified); // 0x14 (override): 0x004e5a40
     // Also drops the actor's body parts and shield first. Working name.

@@ -199,6 +199,11 @@ struct MagicSourceCombo {
         m_pGeneric = pSource;
     }
 
+    // Each sets the source and its type and returns this. Working names.
+    MagicSourceCombo* SetSpell(Spell* pSpell);                      // 0x00496fc0
+    MagicSourceCombo* SetEnchantment(Enchantment* pEnchantment);    // 0x00496fd0
+    MagicSourceCombo* SetAlchemy(Alchemy* pAlchemy);                // 0x00496fe0
+
     union {
         BaseObject* m_pGeneric;
         Spell* m_pSpell;

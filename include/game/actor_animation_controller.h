@@ -18,6 +18,7 @@ void SetNodeAlpha(NiNode* pNode, float fAlpha);      // 0x00467790
 
 class ActorAnimationController {
 public:
+    ActorAnimationController();                  // 0x0053da30
     virtual ~ActorAnimationController();
     // Working names.
     virtual void VirtualSlot04();
@@ -95,6 +96,7 @@ MW_ASSERT_SIZE(ActorAnimationController, 0xD4);
 
 class PlayerAnimationController : public ActorAnimationController {
 public:
+    PlayerAnimationController();                 // 0x00542290
     bool GetIs3rdPerson();                       // 0x0050fc50: m_bIs3rdPerson
     void SetSwitchPOVMode(unsigned char ucMode); // 0x0050fc60: m_ucSwitchPOVMode
     void SetVanityCameraState(int iState);               // 0x00542530
@@ -123,7 +125,9 @@ public:
     int m_iUnknownF4;                            // +0xF4
     int m_iUnknownF8;                            // +0xF8
     int m_iUnknownFC;                            // +0xFC
+    char m_pad100[0x124 - 0x100];
 };
 MW_ASSERT_OFFSET(PlayerAnimationController, m_iVanityCameraEnabled, 0xEC);
+MW_ASSERT_SIZE(PlayerAnimationController, 0x124);
 
 #endif // GAME_ACTOR_ANIMATION_CONTROLLER_H

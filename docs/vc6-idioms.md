@@ -1436,3 +1436,36 @@ same instructions but not always the same registers. Once a class's getters are
 known from one function, try them in its other near misses:
 `InventoryTile::GetItem`, `GetItemData` and `GetCount` fixed three of them at
 once, one from 481 different bytes to 33.
+
+## The stack slots show what the source looked like
+
+When the instructions match but the stack offsets do not, compile with `/FAs`
+and compare the slot of each variable with the original's. In
+`Cell::LoadReference` (9,704 bytes) this found every remaining difference:
+
+- Slots are given out by use, the most used variables nearest to `esp`, not by
+  the order or the names of the declarations.
+- Variables whose scopes do not overlap share a slot, aligned to its end. A
+  slot that is too large or too small is a structure of the wrong size.
+- The locals of an inlined function go with the compiler's own temporaries. An
+  object in their slot was made in a small helper, not in the function.
+
+## How a function leaves a loop
+
+These give the same instructions nearly everywhere, but not the same registers
+and slots, because each counts as a use of the variable:
+
+- `return bResult;` in several places, or one `goto done;` to a single return.
+- `if (p && p->x) f();` or `if (!p) break;` first.
+- `do { } while (iTag != 'ATAD');` or an endless loop with the test at its end.
+  Only in the second does a `continue` go straight to the top without the test.
+  With it the order of the cases in the `switch` also shows: the last case that
+  reaches the test is the one laid out before it.
+
+## The declarations before a function
+
+In a very large function a choice between two registers can depend on how much
+the headers declare. Three unrelated additions to three headers moved 7 bytes of
+`UI_EquipInventoryTileToPlayer`; leaving out any one of them put it right. After
+changing a shared header run the full build, and try moving a declaration that
+only one file needs into that file.
