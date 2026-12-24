@@ -14,7 +14,7 @@ extern UI_ID g_idPartScrollPane_hide_if_unneeded;   // 0x007d81a4
 extern UI_ID g_idPartScrollPane_outer_frame;        // 0x007d81c0
 extern UI_ID g_idPartScrollPane_pane;               // 0x007d821c
 
-bool FUN_00587970(Element* pElement, UI_ID idMenu, UI_ID idA, int iB, int iC, int iD, int iE, int iF);   // 0x00587970
+bool UI_RestoreSavedLayout(Element* pElement, UI_ID idMenu, UI_ID idA, int iB, int iC, int iD, int iE, int iF);   // 0x00587970
 void __cdecl FUN_005bdd90(Element* pMenu);          // 0x005bdd90
 void UI_DialogResize();                             // 0x005bfdf0
 void UI_DialogReflow();                             // 0x005bfcc0
@@ -25,7 +25,7 @@ void UI_DialogScroll();                             // 0x005bfb10: working name
 void UI_DialogByeClick();                           // 0x005bf7c0: working name
 
 void __cdecl UI_SetupDialogMenu(Element* pMenu) {   // 0x005bdc20
-    if (!FUN_00587970(pMenu, g_idMenuDialog, g_idMenuDialog_button_topics, (short)g_idMenuDialog_button_services,
+    if (!UI_RestoreSavedLayout(pMenu, g_idMenuDialog, g_idMenuDialog_button_topics, (short)g_idMenuDialog_button_services,
                       (short)g_idMenuDialog_button_persuasion, (short)g_idMenuDialog_scroll_pane,
                       (short)g_idMenuDialog_button_bye, 0xFFFF80B4)) {
         FUN_005bdd90(pMenu);

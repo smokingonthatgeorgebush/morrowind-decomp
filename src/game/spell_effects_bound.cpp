@@ -64,11 +64,6 @@ bool EquipBoundWeapon(MagicEffectInstance* pInstance, const char* pcWeaponID) {
     return false;
 }
 
-// NOT MATCHING YET (0x00464fb0): two bytes short. The original updates the
-// actor flags in edx (ours eax, whose `and` is shorter) and reloads the created
-// stack into ecx (ours edx). Tried: the flags in two statements and through a
-// local, the followed actor with and without a local, and the reference stored
-// without a cast.
 void BeginCommand(MagicSourceInstance* pSource, MagicEffectInstance* pInstance) {
     MobileActor* pCaster = (MobileActor*)pSource->m_pCaster->GetAttachedMobileObject();
     MobileActor* pTarget = (MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject();
@@ -76,7 +71,8 @@ void BeginCommand(MagicSourceInstance* pSource, MagicEffectInstance* pInstance) 
     MobileActor* pFollowed;
     if (pActive && pActive->m_iPackageType == 3 && (pFollowed = pActive->m_pTargetActor) != 0) {
         pInstance->m_apCreatedData[0] = new EquipmentStack;
-        pInstance->m_apCreatedData[0]->m_pObject = (BaseObject*)pFollowed->m_pReference;
+        BaseObject* pFollowedObject = (BaseObject*)pFollowed->m_pReference;
+        pInstance->m_apCreatedData[0]->m_pObject = pFollowedObject;
         pInstance->m_apCreatedData[0]->m_pItemData = 0;
     } else {
         pInstance->m_apCreatedData[0] = 0;

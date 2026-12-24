@@ -29,7 +29,7 @@ extern "C" float g_g007d2ee0;                   // 0x007d2ee0
 extern "C" void __cdecl FUN_0063b5e0(Element* pElement);   // 0x0063b5e0
 Element* FUN_0063cc30(Element* pElement);       // 0x0063cc30
 extern "C" void UI_CreatePartHorizontalScrollPane();                 // 0x00648fd0
-bool FUN_00587970(Element* pElement, UI_ID idMenu, UI_ID idPane, int iC);   // 0x00587970
+bool UI_RestoreSavedLayout(Element* pElement, UI_ID idMenu, UI_ID idPane, int iC);   // 0x00587970: working name; false when nothing was saved
 void UI_SaveMenuPositionIfAny(Element* pMenu);  // 0x005b2370
 void __cdecl FUN_005b29b0();                    // 0x005b29b0
 void __cdecl FUN_005b25f0();                    // 0x005b25f0
@@ -80,7 +80,7 @@ void UI_SetupConsoleLayout(Element* pMenu) {    // 0x005b20e0
 
 void UI_SetupConsoleMenu(Element* pElement) {   // 0x005b1f60
     Element* pMenu = pElement->GetTopLevelParent();
-    if (!FUN_00587970(pMenu, g_idMenuConsole, g_idMenuConsole_scroll_pane, 0xFFFF80B4)) {
+    if (!UI_RestoreSavedLayout(pMenu, g_idMenuConsole, g_idMenuConsole_scroll_pane, 0xFFFF80B4)) {
         UI_SetupConsoleLayout(pMenu);
     }
     pMenu->SetProperty((Property)0xFFFF8047, (int)UI_SaveMenuPositionIfAny, 8);

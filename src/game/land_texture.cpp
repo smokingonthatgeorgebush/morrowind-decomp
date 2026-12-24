@@ -28,13 +28,13 @@ LandTexture::~LandTexture() {
     m_spTexture = 0;
 }
 
-// NOT MATCHING YET (0x004c96c0): the original holds m_iUnknown138 in eax and the
-// loaded reference in esi; ours uses ecx, edx and eax.
 void LandTexture::CopyFrom(LandTexture* pFrom, int iUnused) {
     memcpy(m_szID, pFrom->GetObjectID(), sizeof(m_szID));
     memcpy(m_szFilename, pFrom->m_szFilename, sizeof(m_szFilename));
-    m_iIndex = pFrom->m_iIndex;
-    m_iUnknown138 = pFrom->m_iUnknown138;
+    int iIndex = pFrom->m_iIndex;
+    m_iIndex = iIndex;
+    int iUnknown138 = pFrom->m_iUnknown138;
+    m_iUnknown138 = iUnknown138;
     m_spTexture = pFrom->GetTexture();
 }
 

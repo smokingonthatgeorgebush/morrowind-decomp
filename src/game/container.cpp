@@ -151,10 +151,6 @@ ContainerInstance::ContainerInstance() {
 }
 
 // An empty clone is not saved: its reference goes back to the base record.
-// NOT MATCHING YET (0x004a51a0): the original keeps the reference in edi
-// across the GetBaseActor call (4 bytes). Tried: a local, a reference to the
-// field, casts and calling through the base record.
-// Retried by assigning through the member and through a pointer to it (167 bytes).
 bool ContainerInstance::SaveRecordSpecific(TES3File* pFile) {
     if (!m_kInventory.m_kItemStacks.m_uiCount) {
         if (m_pReferenceToThis) {
@@ -168,8 +164,7 @@ bool ContainerInstance::SaveRecordSpecific(TES3File* pFile) {
     m_kObjectType.m_iType = 'CTNC';
     WriteFileHeader(pFile);
     m_kObjectType.m_iType = 'TNOC';
-    Container* pContainer = m_pContainer;
-    pFile->WriteChunkData('EMAN', pContainer->GetObjectID(), lstrlenA(pContainer->GetObjectID()) + 1);
+    pFile->WriteChunkData('EMAN', m_pContainer->GetObjectID(), lstrlenA(m_pContainer->GetObjectID()) + 1);
     pFile->WriteChunkData('XDNI', &m_iCloneCount, 4);
     m_kInventory.Save(pFile, 1);
     pFile->EndRecord();

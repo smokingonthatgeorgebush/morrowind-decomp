@@ -296,15 +296,11 @@ void DataHandler::UpdateCurrentCell() {
     if (!m_pNonDynamicData->m_bIsSavingOrLoading) m_pLastExteriorCell = m_pCurrentCell;
 }
 
-// NOT MATCHING YET (0x0048ef40): same size; 16 bytes differ. The original keeps
-// the last-exterior X in eax and reuses esi (this) for Y; we use ecx/eax. The
-// old `xor eax,eax` puzzle was the 0 return value. Tried: the bool flag, nested
-// tests with int locals, both locals up front, `* 8192`, a whole NiPoint3
-// assignment, direct returns instead of pResult.
 Reference* DataHandler::FindMarkerNearPlayer(Static* pMarker) {
     Reference* pResult = 0;
     if (pMarker == g_pTempleMarker || pMarker == g_pDivineMarker) {
-        NiPoint3 kPosition = *g_pWorldController->GetMobilePlayer()->GetReferencePosition();
+        NiPoint3 kPosition;
+        kPosition = *g_pWorldController->GetMobilePlayer()->GetReferencePosition();
         if (m_pCurrentInteriorCell && m_iLastExteriorCellPositionX != 0x7FFFFFFF && m_iLastExteriorCellPositionY != 0x7FFFFFFF) {
             kPosition.x = (float)(m_iLastExteriorCellPositionX << 13);
             kPosition.y = (float)(m_iLastExteriorCellPositionY << 13);

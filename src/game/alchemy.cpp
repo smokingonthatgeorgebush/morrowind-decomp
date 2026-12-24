@@ -37,22 +37,19 @@ struct AlchemyData {
     int m_iFlags;
 };
 
-// NOT MATCHING YET (0x004abc10): the three values copied into the ALDT block
-// are loaded and stored in another order (27 bytes). Tried: every assignment
-// order, locals, aggregate and constructor initialisation.
 bool Alchemy::SaveRecordSpecific(TES3File* pFile) {
+    AlchemyData kData;
     WriteFileHeader(pFile);
     pFile->WriteChunkData('EMAN', PhysicalObject::GetObjectID(), lstrlenA(PhysicalObject::GetObjectID()) + 1);
     if (strlen(GetModelPath())) pFile->WriteChunkData('LDOM', GetModelPath(), lstrlenA(GetModelPath()) + 1);
     if (GetIconPath()[0] && _stricmp("Inventory Image", GetIconPath())) pFile->WriteChunkData('TXET', GetIconPath(), lstrlenA(GetIconPath()) + 1);
     if (m_pScript) pFile->WriteChunkData('IRCS', m_pScript->GetObjectID(), lstrlenA(m_pScript->GetObjectID()) + 1);
     if (strlen(GetName())) pFile->WriteChunkData('MANF', GetName(), lstrlenA(GetName()) + 1);
-    AlchemyData kData;
-    kData.m_fWeight = m_fWeight;
     kData.m_iFlags = m_usFlags;
     kData.m_iValue = m_usValue;
+    kData.m_fWeight = m_fWeight;
     pFile->WriteChunkData('TDLA', &kData, 12);
-    for (int i = 0; i < 8; i++) {
+    for (char i = 0; i < 8; i++) {
         if (m_akEffects[i].m_sEffectID != -1) pFile->WriteChunkData('MANE', &m_akEffects[i], 24);
     }
     pFile->EndRecord();

@@ -6,7 +6,7 @@ extern UI_ID g_idMenuMap_panel;                 // 0x007d45ae
 extern UI_ID g_idMenuMap_pane;                  // 0x007d4750
 extern UI_ID g_idPartDragMenu_on_resizing;      // 0x007d7992
 
-bool FUN_00587970(Element* pElement, UI_ID idA, UI_ID idB, int iC, int iD);   // 0x00587970
+bool UI_RestoreSavedLayout(Element* pElement, UI_ID idA, UI_ID idB, int iC, int iD);   // 0x00587970
 void FUN_005e8de0(Element* pMenu);              // 0x005e8de0
 void UI_OnMapDestroy(Element*);                 // 0x005e9830
 bool UI_MapMenuToggleEvent(Element* pMenu);   // 0x005eb710
@@ -16,7 +16,7 @@ void FUN_005eddb0();                            // 0x005eddb0
 bool UI_MapMenuUpdateEvent(Element* pMenu);   // 0x005ebc50
 
 void UI_SetupMapMenu(Element* pMenu) {
-    if (!FUN_00587970(pMenu, g_idMenuMap, g_idMenuMap_panel, (short)g_idMenuMap_pane, 0xFFFF80B4)) {
+    if (!UI_RestoreSavedLayout(pMenu, g_idMenuMap, g_idMenuMap_panel, (short)g_idMenuMap_pane, 0xFFFF80B4)) {
         FUN_005e8de0(pMenu);
     }
     pMenu->SetProperty((Property)0xFFFF8047, (int)&UI_OnMapDestroy, 8);

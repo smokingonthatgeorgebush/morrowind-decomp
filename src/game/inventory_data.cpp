@@ -72,18 +72,14 @@ int InventoryData::RemoveEquippedTiles(Actor* pActor, int iTileType) {
     return iRemoved;
 }
 
-// NOT MATCHING YET (0x00633d90): ours loads the NPC instance into eax and
-// moves it to ecx; the original loads ecx directly (ours is 2 bytes longer).
-// Tried: the NPC instance in an Actor* local before the IsFemale call (same
-// code: the load still goes through eax).
 InventoryTile* InventoryData::FindTileForItem(BaseObject* pItem, ItemData* pItemData, int iTileType) {
     for (std::vector<InventoryTile*>::iterator it = m_vecTiles.begin(); it != m_vecTiles.end(); it++) {
         BaseObject* pObject = (*it)->m_pItem;
         if (pObject->m_kObjectType.Get() == 'OMRA' && ((Armor*)pObject)->m_iSlot == 8) {
             if (pObject == pItem && ((*it)->m_pItemData == pItemData || !pItemData)
                 && (*it)->m_iTileType == iTileType) return *it;
-            pObject = (BaseObject*)((Armor*)pObject)->GetPartBodyPart(
-                g_pWorldController->GetMobilePlayer()->m_pNPCInstance->IsFemale(), 0);
+            MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer();
+            pObject = (BaseObject*)((Armor*)pObject)->GetPartBodyPart(pPlayer->m_pNPCInstance->IsFemale(), 0);
         }
         if (pObject == pItem && ((*it)->m_pItemData == pItemData || !pItemData)
             && (*it)->m_iTileType == iTileType) return *it;
