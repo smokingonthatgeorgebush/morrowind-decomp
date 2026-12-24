@@ -92,6 +92,7 @@ public:
     bool CheckActiveMasters(StlList* pFiles);            // 0x004b5ae0: working name
     bool CollectActiveMods2(StlList* pFiles, bool bReport);  // 0x004b5bb0
     const char* GetMasterName(unsigned int uiIndex);  // 0x004b5d30: 1-based
+    unsigned int GetMasterCount();                    // 0x004b5dc0: working name
     bool HasMaster(const char* pcName);               // 0x004b5dd0
     void ClearMasters();                              // 0x004b5ea0: working name
     void AddMaster(const char* pcName);               // 0x004b5f50: working name

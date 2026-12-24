@@ -3214,12 +3214,50 @@
         {
           "address": "0x004c8680",
           "name": "?GetCellAtMapPixel@NonDynamicData@@QAEPAVCell@@HH@Z"
+        },
+        {
+          "address": "0x004c2e30",
+          "name": "?ClearBaseSkeleton@NonDynamicData@@QAEXPAVNiNode@@@Z"
+        },
+        {
+          "address": "0x004c2fa0",
+          "name": "?ClearBaseAnimation@NonDynamicData@@QAEXPAX@Z"
         }
       ],
       "data": {
         "_s_pLoadingDialogue": "0x007ca984",
         "_s_pLoadingCell": "0x007ca988"
       }
+    },
+    {
+      "source": "src/game/master_files.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004bb0b0",
+          "name": "?AddMasterFiles@@YA_NPAVTES3File@@PAVStlList@@PAVIteratedList@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/scene_node_reference.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c3c40",
+          "name": "?GetNodeReference@@YAPAVReference@@PAVReferenceSceneNode@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/non_dynamic_data_files.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c7be0",
+          "name": "?DetachSaveGame@NonDynamicData@@QAEXXZ"
+        }
+      ]
     },
     {
       "source": "src/game/non_dynamic_data_objects.cpp",
