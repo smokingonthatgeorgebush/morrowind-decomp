@@ -3,6 +3,7 @@
 #ifndef GAME_MOBILE_H
 #define GAME_MOBILE_H
 
+#include <list>
 #include <mw/common.h>
 #include <game/actor.h>
 #include <game/actor_animation_controller.h>
@@ -59,12 +60,27 @@ struct Collision {
 };
 MW_ASSERT_SIZE(Collision, 0x40);
 
+// A pursuit as a save game stores it. Working name.
+struct SavedPursuit {
+    unsigned char m_ucUnknown00;     // +0x00
+    char m_pad01[3];
+    NiPoint3 m_kUnknown04;           // +0x04
+};
+
 // What an actor holds while pursuing another. Working name and members.
 struct PursuitData {
+    PursuitData(const SavedPursuit* pSaved, MobileActor* pActor);   // 0x005769c0
     ~PursuitData();                  // 0x00576910
-    char m_pad00[0x10];
+    std::list<NiPoint3> m_kPath;     // +0x00: the points to walk along
+    MobileActor* m_pActor;           // +0x0C
     MobileActor* m_pQuarry;          // +0x10
+    unsigned char m_ucUnknown14;     // +0x14
+    unsigned char m_aucUnknown15[4]; // +0x15
+    char m_pad19[0x28 - 0x19];
+    NiPoint3 m_kUnknown28;           // +0x28
+    char m_pad34[4];
 };
+MW_ASSERT_SIZE(PursuitData, 0x38);
 
 // What +0x1BC of an actor refers to; only the actor it names is used. Working
 // name.
@@ -512,7 +528,9 @@ public:
     void StopMoving();                                         // 0x00561a20: working name
     // The one movement kind among the flags. Working name.
     int GetMovementKind(int iFlags);                           // 0x00561e80
-    virtual void InitializeStats();                            // 0x98
+    // Takes the state a save game keeps for an actor (the ACDT record).
+    // Working name.
+    virtual void LoadActorData(const void* pSaved);            // 0x98
     virtual int GetDispositionRaw();                           // 0x9C
     virtual void CalculateNPCWidth();                          // 0xA0
     virtual void CalculateNPCHeight();                         // 0xA4
@@ -786,9 +804,8 @@ public:
     virtual float GetReadiedWeaponCurrentSkill();              // 0xE8 (override): 0x0055a8b0
     virtual unsigned char GetReadiedWeaponAnimationGroup();    // 0xEC (override): 0x0055aa70
     virtual void OnReleaseProjectile();                        // 0xF4 (override): 0x005590e0
-    // Takes each skill group's current and base value. 0x0055a460 (vtable
-    // 0x108): working name.
-    void SetSkillValues(const int* piValues);
+    // Takes each skill group's current and base value. Working name.
+    virtual void SetSkillValues(const int* piValues);          // 0x108: 0x0055a460
 
     Actor* m_pCreatureInstance;            // +0x3B0: a creature instance
     Statistic m_akSkillGroups[3];          // +0x3B4: combat, magic, stealth
@@ -807,7 +824,8 @@ public:
     int GetInstanceReputation();                               // 0x0054dc50: working name
     void SetInstanceDisposition(int iDisposition);             // 0x0054dc20: working name
     virtual float CalculateWalkSpeed();                        // 0xB4 (override): 0x00526f70
-    virtual void VirtualSlot108();                             // 0x108: SetSkillValues
+    // Takes each skill's current and base value.
+    virtual void SetSkillValues(const int* piValues);          // 0x108: 0x0054cbc0
     virtual int GetDisposition();                              // 0x10C: working name
     SkillStatistic m_akSkills[27];         // +0x3B0
     Actor* m_pNPCInstance;                 // +0x560: an NPC instance
@@ -820,9 +838,6 @@ public:
     virtual float GetSkillValue(int iSkill);                   // 0xD4 (override): 0x0054d130
     virtual float GetReadiedWeaponCurrentSkill();              // 0xE8 (override): 0x0054d380
     virtual unsigned char GetReadiedWeaponAnimationGroup();    // 0xEC (override): 0x0054d330
-    // Takes each skill's current and base value. 0x0054cbc0 (vtable 0x108):
-    // working name.
-    void SetSkillValues(const int* piValues);
     void InitializeFromInstance();                             // 0x0054ccc0: working name
     void SetFlagForceSneak(bool bSet);                         // 0x0050f960
     bool GetFlagForceSneak();                                  // 0x0050f970

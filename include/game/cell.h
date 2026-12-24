@@ -204,7 +204,7 @@ public:
     void SetFlag10(bool bSet);                                // 0x004de040
     void SetCellFlags(unsigned char ucFlags);                 // 0x004db9c0: the low byte of m_uiCellFlags
     // Reads one reference record into pReference (MWSE loadReference).
-    static bool __cdecl LoadReference(Reference* pReference, TES3File* pFile, bool bArg3, bool bArg4, Cell* pCell);   // 0x004de380
+    static bool __cdecl LoadReference(Reference* pReference, TES3File* pFile, bool bMustBeInMaster, bool bAddToCell, Cell* pCell);   // 0x004de380
     NiNode* GetOrCreatePickObjectsRoot();                     // 0x004e2680: working name
     NiNode* GetOrCreateStaticObjectsRoot();                   // 0x004e2330: working name (makes the pick root first)
     const char* GetNameOrEmpty();                             // 0x004b3120 (folded)
@@ -344,6 +344,12 @@ MW_ASSERT_OFFSET(Cell, m_kPersistentRefs, 0x40);
 MW_ASSERT_OFFSET(Cell, m_kTemporaryRefs, 0x58);
 MW_ASSERT_OFFSET(Cell, m_pMapNotes, 0x88);
 MW_ASSERT_SIZE(Cell, 0x94);
+
+// Reads the record of the creature a leveled list spawned (from its LVCR on)
+// into pLeveled and ties it to pReference. False if the record broke off;
+// *piNextTag is then the subrecord it stopped at. Working names.
+bool LoadLeveledReference(Reference* pReference, Reference* pLeveled, TES3File* pFile, bool bMustBeInMaster,
+    bool bAddToCell, Cell* pCell, int* piNextTag);   // 0x004de0a0
 
 // Like FindReferenceByTargetID, on the source ID. Working name.
 Reference* __stdcall FindReferenceBySourceID(unsigned int uiSourceID, bool bSkipDeleted, ReferenceList* pList);   // 0x004dba60

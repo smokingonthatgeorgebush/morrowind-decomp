@@ -2390,7 +2390,6 @@
     "?EquipItem@Actor@@QAEXPAVBaseObject@@PAVItemData@@PAPAUEquipmentStack@@PAVMobileActor@@@Z": "0x004958b0",
     "?UI_AddInventoryTile@@YAXPAVBaseObject@@PAVItemData@@H@Z": "0x005d1f00",
     "?g_kDefaultOrientation@@3VNiMatrix3@@A": "0x007de63c",
-    "??1PursuitData@@QAE@XZ": "0x00576910",
     "?StartCombat@MobileActor@@QAEXPAV1@@Z": "0x00530470",
     "?FUN_00531f20@MobileActor@@QAEXXZ": "0x00531f20",
     "?g_asZeroDirection@@3PAFA": "0x007de70c",
@@ -3467,7 +3466,6 @@
     "?SwitchWeather@WeatherController@@QAEXHM@Z": "0x00441c40",
     "?LoadProjectiles@ProjectileManager@@QAEXPAVTES3File@@@Z": "0x005755e0",
     "?LoadPlayerData@MobilePlayer@@QAEXPAVTES3File@@@Z": "0x00567040",
-    "?LoadReference@Cell@@SA_NPAVReference@@PAVTES3File@@_N2PAV1@@Z": "0x004de380",
     "??0NPC@@QAE@XZ": "0x004d5980",
     "?Merge@DialogueInfo@@QAEXPAV1@_N@Z": "0x004aff10",
     "?CopyFrom@Faction@@QAEXPAV1@@Z": "0x004ad110",
@@ -3503,6 +3501,15 @@
     "?UI_FindHelpLayerElement@@YAPAVElement@@H@Z": "0x00595a10",
     "?UI_ShowNotice@@YAXPBDHH@Z": "0x005f90c0",
     "?UI_ShowCountMenu@@YAXPBDMPAVInventoryTile@@PAVElement@@HH@Z": "0x00603170",
-    "?UI_DropDraggedTile@@YAXHH@Z": "0x005a4820"
+    "?UI_DropDraggedTile@@YAXHH@Z": "0x005a4820",
+    "??1Reference@@UAE@XZ": "0x004e45c0",
+    "?g_bLoadIntoTemporaryRefs@@3_NA": "0x007ce054",
+    "?SetSpell@MagicSourceCombo@@QAEPAU1@PAVSpell@@@Z": "0x00496fc0",
+    "?SetEnchantment@MagicSourceCombo@@QAEPAU1@PAVEnchantment@@@Z": "0x00496fd0",
+    "?SetAlchemy@MagicSourceCombo@@QAEPAU1@PAVAlchemy@@@Z": "0x00496fe0",
+    "??0PlayerAnimationController@@QAE@XZ": "0x00542290",
+    "??0ActorAnimationController@@QAE@XZ": "0x0053da30",
+    "?AppendPoints@@YAXHPBVNiPoint3@@PAV?$list@VNiPoint3@@V?$allocator@VNiPoint3@@@std@@@std@@@Z": "0x00576b60",
+    "??Eiterator@?$list@VNiPoint3@@V?$allocator@VNiPoint3@@@std@@@std@@QAE?AV012@H@Z": "0x0050f480"
   }
 }

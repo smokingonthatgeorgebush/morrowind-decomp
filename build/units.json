@@ -117844,7 +117844,7 @@
         },
         {
           "address": "0x0054cbc0",
-          "name": "?SetSkillValues@MobileNPC@@QAEXPBH@Z"
+          "name": "?SetSkillValues@MobileNPC@@UAEXPBH@Z"
         },
         {
           "address": "0x0054cc10",
@@ -117888,7 +117888,7 @@
         },
         {
           "address": "0x0055a460",
-          "name": "?SetSkillValues@MobileCreature@@QAEXPBH@Z"
+          "name": "?SetSkillValues@MobileCreature@@UAEXPBH@Z"
         },
         {
           "address": "0x0055a880",
@@ -118593,6 +118593,50 @@
         {
           "address": "0x004e2fe0",
           "name": "?GetExteriorFogOfWarBits@Cell@@QAEPAIXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/action_data_loader.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00431210",
+          "name": "?Load@ActionDataLoader@@QAE_NPAVTES3File@@PAUActionData@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/cell_load_leveled_reference.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004de0a0",
+          "name": "?LoadLeveledReference@@YA_NPAVReference@@0PAVTES3File@@_N2PAVCell@@PAH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/pursuit_data.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00576910",
+          "name": "??1PursuitData@@QAE@XZ"
+        },
+        {
+          "address": "0x005769c0",
+          "name": "??0PursuitData@@QAE@PBUSavedPursuit@@PAVMobileActor@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/cell_load_reference.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004de380",
+          "name": "?LoadReference@Cell@@SA_NPAVReference@@PAVTES3File@@_N2PAV1@@Z"
         }
       ]
     },
