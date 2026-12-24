@@ -25,6 +25,54 @@ struct Moon {
     int m_iPhase;                          // +0x4C: 0-7
 };
 
+// The weathers' colours: an NiColor with the arithmetic the blends need. Not
+// derived from it, which makes the compiler copy it differently.
+struct WeatherColor {
+    WeatherColor() {}
+    WeatherColor(const WeatherColor& kColor) { r = kColor.r; g = kColor.g; b = kColor.b; }
+    WeatherColor(const NiColor& kColor) { r = kColor.r; g = kColor.g; b = kColor.b; }
+    WeatherColor& operator=(const WeatherColor& kColor) {
+        r = kColor.r;
+        g = kColor.g;
+        b = kColor.b;
+        return *this;
+    }
+    WeatherColor operator*(float fScale) const {
+        WeatherColor kResult(*this);
+        kResult.r *= fScale;
+        kResult.g *= fScale;
+        kResult.b *= fScale;
+        return kResult;
+    }
+    WeatherColor operator+(const WeatherColor& kOther) const {
+        WeatherColor kResult(*this);
+        kResult.r += kOther.r;
+        kResult.g += kOther.g;
+        kResult.b += kOther.b;
+        return kResult;
+    }
+
+    float r;
+    float g;
+    float b;
+};
+
+// A direction in the weathers' data (see the note on Point3 above).
+struct WeatherVector {
+    WeatherVector(float fX, float fY, float fZ) { x = fX; y = fY; z = fZ; }
+    WeatherVector(const WeatherVector& kVector) { x = kVector.x; y = kVector.y; z = kVector.z; }
+    WeatherVector& operator=(const WeatherVector& kVector) {
+        x = kVector.x;
+        y = kVector.y;
+        z = kVector.z;
+        return *this;
+    }
+    WeatherVector operator*(float fScale) const { return WeatherVector(x * fScale, y * fScale, z * fScale); }
+    float x;
+    float y;
+    float z;
+};
+
 class Weather {
 public:
     virtual ~Weather() {}                  // the vtable is at +0x00
@@ -32,10 +80,29 @@ public:
     float m_fTransitionDelta;              // +0x08
     float m_fGlareView;                    // +0x0C
     WeatherController* m_pController;      // +0x10
-    char m_pad14[0xD4 - 0x14];
-    float m_afColourD4[3];                 // +0xD4: a colour the controller blends (working name)
-    float m_fPrecipitationAmount;          // +0xE0: working name; used for rain, thunder and snow
-    char m_padE4[0x100 - 0xE4];
+    WeatherColor m_kSkySunrise;        // +0x14
+    WeatherColor m_kSkyDay;            // +0x20
+    WeatherColor m_kSkySunset;         // +0x2C
+    WeatherColor m_kSkyNight;          // +0x38
+    WeatherColor m_kFogSunrise;        // +0x44
+    WeatherColor m_kFogDay;            // +0x50
+    WeatherColor m_kFogSunset;         // +0x5C
+    WeatherColor m_kFogNight;          // +0x68
+    WeatherColor m_kAmbientSunrise;    // +0x74
+    WeatherColor m_kAmbientDay;        // +0x80
+    WeatherColor m_kAmbientSunset;     // +0x8C
+    WeatherColor m_kAmbientNight;      // +0x98
+    WeatherColor m_kSunSunrise;        // +0xA4
+    WeatherColor m_kSunDay;            // +0xB0
+    WeatherColor m_kSunSunset;         // +0xBC
+    WeatherColor m_kSunNight;          // +0xC8
+    WeatherColor m_kSunDiscSunset;         // +0xD4
+    float m_fPrecipitationTilt;            // +0xE0: the angle the wind turns falling rain and snow by
+    WeatherVector m_kPrecipitationTiltAxis;   // +0xE4
+    char m_padF0[0xF4 - 0xF0];
+    float m_fFogDepthDay;                  // +0xF4
+    float m_fFogDepthNight;                // +0xF8
+    char m_padFC[0x100 - 0xFC];
     float m_fUnknown100;                   // +0x100: blended across a change of weather
 };
 
@@ -88,14 +155,6 @@ public:
     IteratedList m_kList320;                             // +0x320: purpose unknown
 };
 
-// A colour passed by value: the original copies it a member at a time.
-struct WeatherColor {
-    WeatherColor(const NiColor& kColor) : r(kColor.r), g(kColor.g), b(kColor.b) {}
-    float r;
-    float g;
-    float b;
-};
-
 // The cloud fields of a Weather, further along than Weather declares.
 struct WeatherClouds {
     char m_pad00[0xF0];
@@ -112,8 +171,28 @@ public:
     Moon* GetMoonSecunda();                // 0x006b6e00 (folded): m_pMoonSecunda
     void SwitchWeather(int iWeather, float fTransition);   // 0x00441c40 (MWSE switchWeather)
     void UpdateClouds(float fDeltaTime);   // 0x0043ec20
-    // The current weather's colour at +0xD4, or the blend with the next weather's. Working name.
-    void GetBlendedColour(struct Vector3* pkOut);   // 0x00443290
+    // The colours at a time of day: blended between the current and the next
+    // weather, brightened by lightning (sun and fog) and tinted under water.
+    // Working names.
+    WeatherColor GetSkySunriseColor();         // 0x00442610
+    WeatherColor GetSkyDayColor();             // 0x00442750
+    WeatherColor GetSkySunsetColor();          // 0x00442890
+    WeatherColor GetSkyNightColor();           // 0x004429d0
+    WeatherColor GetSunSunriseColor();         // 0x00442b40
+    WeatherColor GetSunDayColor();             // 0x00442d10
+    WeatherColor GetSunSunsetColor();          // 0x00442ee0
+    WeatherColor GetSunNightColor();           // 0x004430c0
+    WeatherColor GetSunDiscSunsetColor();      // 0x00443290
+    WeatherColor GetAmbientSunriseColor();     // 0x00443350
+    WeatherColor GetAmbientDayColor();         // 0x00443490
+    WeatherColor GetAmbientSunsetColor();      // 0x004435f0
+    WeatherColor GetAmbientNightColor();       // 0x00443750
+    WeatherColor GetFogSunriseColor();         // 0x004438b0
+    WeatherColor GetFogDayColor();             // 0x00443a70
+    WeatherColor GetFogSunsetColor();          // 0x00443c30
+    WeatherColor GetFogNightColor();           // 0x00443df0
+    // How far one sees over land at an hour. Working name.
+    float GetFogDepth(float fGameHour);        // 0x00443fb0
     void UpdateCloudLayer(float fDeltaTime, void* pShape, void* pTexture, float fAlpha);   // 0x0043ed00: working name
     int GetCurrentWeatherIndex();          // 0x004424e0: -1 without a weather
     void SetBackgroundToFog(NiPointer<NiRenderer> spRenderer);   // 0x0043eb20
@@ -122,8 +201,9 @@ public:
     void DisableSky();                     // 0x00440870
     // Starts the next scheduled change once the hour has passed; false while it is not due. Working name.
     bool UpdateWeatherSchedule(float fHour);   // 0x00441990
-    // The precipitation amount, blended between the current and next weather. Working name.
-    float GetPrecipitationAmount();        // 0x00442460
+    // The tilt of falling rain and snow, blended between the current and next weather. Working names.
+    float GetPrecipitationTilt();                                    // 0x00442460
+    WeatherVector* GetPrecipitationTiltAxis(WeatherVector* pkResult);   // 0x00442350
     float GetBlendedUnknown100();          // 0x004422b0: working name
     // Gives every vertex of a sky mesh the one colour. Working name.
     void SetSkyShapeColor(class SkyShape* pShape, NiColor kColor);   // 0x0043ef10
@@ -133,7 +213,12 @@ public:
     void UpdateMoons(int iArg);            // 0x00440920: working name
     // Working names.
     float GetUnderwaterFogDensity(float fGameHour);        // 0x00444250
-    NiColor ApplyUnderwaterColor(WeatherColor kColor);     // 0x004532a0
+    WeatherColor ApplyUnderwaterColor(WeatherColor kColor);   // 0x004532a0
+
+    float GetTransitionScalar() const { return m_fTransitionScalar; }
+    float GetSunriseHour() const { return m_fSunriseHour; }
+    float GetSunsetHour() const { return m_fSunsetHour; }
+    float GetFogDepthChangeSpeed() const { return m_fFogDepthChangeSpeed; }
 
     NiNode* m_pSunVis;                     // +0x000
     NiNode* m_pSunBase;                    // +0x004
@@ -199,7 +284,7 @@ public:
     bool m_bTimescaleClouds;               // +0x19C
     char m_pad19D[3];
     float m_afUnderwaterFog[5];            // +0x1A0: sunrise, day, sunset, night, indoor
-    NiColor m_kUnderwaterColor;            // +0x1B4
+    WeatherColor m_kUnderwaterColor;       // +0x1B4
     float m_fUnderwaterColorWeight;        // +0x1C0
     NiColor m_kSunglareFaderColor;         // +0x1C4
     Region* m_pLastActiveRegion;           // +0x1D0
@@ -209,6 +294,8 @@ public:
     int m_iSunGlareRayTestLoadBalancer;    // +0x1E8
     int m_iUnknown1EC;                     // +0x1EC
 };
+MW_ASSERT_OFFSET(Weather, m_kSunDiscSunset, 0xD4);
+MW_ASSERT_OFFSET(Weather, m_fUnknown100, 0x100);
 MW_ASSERT_OFFSET(WeatherController, m_pCurrentWeather, 0x3C);
 MW_ASSERT_OFFSET(WeatherController, m_spSkyRoot, 0x4C);
 MW_ASSERT_OFFSET(WeatherController, m_kCurrentFogColor, 0x9C);
