@@ -1530,3 +1530,12 @@ one matches, and adding a right getter often makes the score worse (6 bytes
 without any, 1 byte too long with four), so a step by step search misses it.
 One getter can also decide whether an import's address is kept in a register
 (`calloc` in `Race::LoadObjectSpecific`, 0x004a7920).
+
+## Blends of floats
+
+`fld a; fmul b; fld t; fmul c; faddp` with `t` loaded before the other weather's
+value is a sum in two statements with `t` read through a getter:
+`r = (1.0f - m_f) * a; r += GetF() * b;` (`GetSkySunriseColor` and its 16
+siblings, 0x00442610). A field compared or subtracted *before* a parameter
+(`fld [this+x]; fsubr param`) is a getter too (`GetFogDepth`, 0x00443fb0). A sum
+computed after an unrelated comparison is not a local but written out twice.

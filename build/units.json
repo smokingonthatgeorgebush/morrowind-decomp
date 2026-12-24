@@ -7626,6 +7626,102 @@
       ]
     },
     {
+      "source": "src/game/weather_colors.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00442610",
+          "name": "?GetSkySunriseColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+        },
+        {
+          "address": "0x00442750",
+          "name": "?GetSkyDayColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+        },
+        {
+          "address": "0x00442890",
+          "name": "?GetSkySunsetColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+        },
+        {
+          "address": "0x004429d0",
+          "name": "?GetSkyNightColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+        },
+        {
+          "address": "0x00442b40",
+          "name": "?GetSunSunriseColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+        },
+        {
+          "address": "0x00442d10",
+          "name": "?GetSunDayColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+        },
+        {
+          "address": "0x00442ee0",
+          "name": "?GetSunSunsetColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+        },
+        {
+          "address": "0x004430c0",
+          "name": "?GetSunNightColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+        },
+        {
+          "address": "0x00443290",
+          "name": "?GetSunDiscSunsetColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+        },
+        {
+          "address": "0x00443350",
+          "name": "?GetAmbientSunriseColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+        },
+        {
+          "address": "0x00443490",
+          "name": "?GetAmbientDayColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+        },
+        {
+          "address": "0x004435f0",
+          "name": "?GetAmbientSunsetColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+        },
+        {
+          "address": "0x00443750",
+          "name": "?GetAmbientNightColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+        },
+        {
+          "address": "0x004438b0",
+          "name": "?GetFogSunriseColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+        },
+        {
+          "address": "0x00443a70",
+          "name": "?GetFogDayColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+        },
+        {
+          "address": "0x00443c30",
+          "name": "?GetFogSunsetColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+        },
+        {
+          "address": "0x00443df0",
+          "name": "?GetFogNightColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+        },
+        {
+          "address": "0x004532a0",
+          "name": "?ApplyUnderwaterColor@WeatherController@@QAE?AUWeatherColor@@U2@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_fog.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00442350",
+          "name": "?GetPrecipitationTiltAxis@WeatherController@@QAEPAUWeatherVector@@PAU2@@Z"
+        },
+        {
+          "address": "0x00443fb0",
+          "name": "?GetFogDepth@WeatherController@@QAEMM@Z"
+        },
+        {
+          "address": "0x00444250",
+          "name": "?GetUnderwaterFogDensity@WeatherController@@QAEMM@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/weather_schedule.cpp",
       "module": "game",
       "functions": [
@@ -7635,7 +7731,7 @@
         },
         {
           "address": "0x00442460",
-          "name": "?GetPrecipitationAmount@WeatherController@@QAEMXZ"
+          "name": "?GetPrecipitationTilt@WeatherController@@QAEMXZ"
         },
         {
           "address": "0x00442500",

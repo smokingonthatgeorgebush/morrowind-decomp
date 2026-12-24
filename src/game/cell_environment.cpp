@@ -7,6 +7,11 @@
 
 #define COLOR_SCALE (1.0f / 255.0f)
 
+// Copies the result as a WeatherColor, the type the original must have used
+// here: assigned as an NiColor it goes through other registers.
+#define TINT_UNDERWATER(pColor) \
+    *(WeatherColor*)pColor = g_pWorldController->m_pWeatherController->ApplyUnderwaterColor(*pColor)
+
 void Cell::GetAmbientColor(NiColor* pColor) {
     unsigned char ucFlags = (unsigned char)m_uiCellFlags;
     if ((ucFlags & 1) && !(ucFlags & 0x80)) {
@@ -19,7 +24,7 @@ void Cell::GetAmbientColor(NiColor* pColor) {
         pColor->b = 0.0f;
     }
     if (g_pWorldController->m_pWeatherController->m_bUnderwaterPitchbendState) {
-        *pColor = g_pWorldController->m_pWeatherController->ApplyUnderwaterColor(*pColor);
+        TINT_UNDERWATER(pColor);
     }
 }
 
@@ -35,7 +40,7 @@ void Cell::GetSunColor(NiColor* pColor) {
         pColor->b = 1.0f;
     }
     if (g_pWorldController->m_pWeatherController->m_bUnderwaterPitchbendState) {
-        *pColor = g_pWorldController->m_pWeatherController->ApplyUnderwaterColor(*pColor);
+        TINT_UNDERWATER(pColor);
     }
 }
 
@@ -51,7 +56,7 @@ void Cell::GetFogColor(NiColor* pColor) {
         pColor->b = 0.0f;
     }
     if (g_pWorldController->m_pWeatherController->m_bUnderwaterPitchbendState) {
-        *pColor = g_pWorldController->m_pWeatherController->ApplyUnderwaterColor(*pColor);
+        TINT_UNDERWATER(pColor);
     }
 }
 
