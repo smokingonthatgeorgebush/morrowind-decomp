@@ -104,7 +104,7 @@ void AIPlanner::ResetMovement() {
 }
 
 void AIPlanner::StopImpulse() {
-    if (m_pMobileActor) m_pMobileActor->SetImpulseVelocity(NiPoint3::ZERO);
+    if (m_pMobileActor) m_pMobileActor->SetConstantVelocity(NiPoint3::ZERO);
 }
 
 void AIPlanner::ResetCollisionGroup() {

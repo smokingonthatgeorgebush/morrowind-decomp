@@ -380,6 +380,8 @@ public:
     void AddMobilesToCell(Cell* pCell);                      // 0x00484e50
     void SetDynamicLightingForReference(Reference* pReference);   // 0x00485b00
     void UpdateLightingForReference(Reference* pReference);      // 0x00485e40
+    // Works out again what the light a mobile carries falls on. Working name.
+    void UpdateLightOfMobile(MobileObject* pMobile);             // 0x00485bc0
     // Finishes placing a reference in a loaded cell: culls it when disabled,
     // keeps the interior's lowest point and updates its scene. Working name.
     void SetupReferenceInCell(Reference* pReference);            // 0x00485fe0

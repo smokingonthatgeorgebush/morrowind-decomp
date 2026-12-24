@@ -524,7 +524,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         }
         }
         if (pMobile) {
-            pMobile->SetVelocity(&kVelocity);
+            pMobile->UpdateInstantVelocity(kVelocity);
             break;
         }
         if (IsPlainWorldReference(DAT_007cebec)) {

@@ -54,7 +54,7 @@ void ActorAnimationController::UpdateSounds() {
         bool bDisabled = (m_pMobileActor->m_pReference->m_uiObjectFlags >> 11) & 1;
         if (bDisabled) bActive = false;
     }
-    if (bActive) m_pMobileActor->FUN_005616a0();
+    if (bActive) m_pMobileActor->UpdateLighting();
 }
 
 void ActorAnimationController::SetApproachSpeed(float fDistance) {

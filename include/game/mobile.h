@@ -137,13 +137,17 @@ public:
     void SetCell(Cell* pCell);                                 // 0x0055ff20: working name
     void Initialize();                                         // 0x0055e690: working name
     void GetCellCoordinates(int* piX, int* piY);               // 0x00561660: working name
-    void SetImpulseVelocity(const NiPoint3& kVelocity);        // 0x0055e960: working name
+    // The names are those in the functions' own warnings.
+    void SetConstantVelocity(const NiPoint3& kVelocity);       // 0x0055e960
     void SetInstantVelocity(const NiPoint3& kVelocity);        // 0x0055eba0
     // Adds to the constant velocity, capped at the terminal fall speed. MWSE name.
     void UpdateConstantVelocity(const NiPoint3& kVelocity);    // 0x0055e7a0 (MWSE)
-    // Working name: the velocity Move and MoveWorld give an actor.
-    void SetVelocity(const NiPoint3* pVelocity);               // 0x0055ea90
+    // Adds to the instant velocity, as Move and MoveWorld do for an actor.
+    void UpdateInstantVelocity(const NiPoint3& kVelocity);     // 0x0055ea90
     void EnterLeaveSimulationByDistance();                     // 0x0055ffc0
+    // Lights the reference again once it has moved far enough, or for the first
+    // time. Working name.
+    void UpdateLighting();                                     // 0x005616a0
     NiPoint3* GetReferencePosition();                          // 0x0055fe60: folded getter
     NiPoint3* GetPosition();                                   // 0x00467360: a second copy of GetReferencePosition
 
@@ -498,9 +502,13 @@ public:
     // The moment a swing lands: rolls the hit and the damage.
     void ResolveSwing();                                       // 0x00556810: working name
     void DamageReadiedWeapon();                                // 0x005583d0: working name
-    void FUN_005616a0();                                       // 0x005616a0
     // False where the water is deeper than the actor can stand in.
     bool CanStandAt(const NiPoint3* pPoint);                   // 0x005287d0: working name
+    // Whether there is a floor to walk on close to a point. Working name.
+    bool HasFloorAt(const NiPoint3* pPoint);                   // 0x00528440
+    // Runs down the held breath under water and hurts the actor once it is out.
+    // Working name.
+    void UpdateHeldBreath(float fDeltaTime);                   // 0x005298e0
     void DriftWhileSwimming();                                 // 0x00528870: working name
     void DriftWhileFlying();                                   // 0x00528c10: working name
     bool CanFlyAt(const NiPoint3* pPoint);                     // 0x005289d0: working name
@@ -632,7 +640,6 @@ public:
     // A melee or projectile hit of pAttacker (may be 0) on pDefender. A
     // member that ignores this.
     void ApplyPhysicalHit(MobileActor* pAttacker, MobileActor* pDefender, float fDamage, float fSwing, MobileProjectile* pProjectile, bool bAlwaysPlayHitVoice);   // 0x005568f0
-    bool IsInWaterDeeperThan(float fDepth);                           // in its cell's water, deeper than fDepth
     float GetActionWeightFight(MobileActor* pTarget);          // 0x00530a20
     bool IsValidCombatTarget(MobileActor* pTarget, int iUnknown);     // 0x005588f0: working name
     void RetireMagic();                                        // 0x0052c990

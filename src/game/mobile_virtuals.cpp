@@ -114,7 +114,7 @@ void MobileObject::SetLevitating(bool bLevitating) {
     if (bLevitating && !bBlocked) {
         m_usMovementFlags |= 0x2000;
         if (GetFlagBit4()) ClearUseAirPhysicsFlag();
-        SetImpulseVelocity(NiPoint3::ZERO);
+        SetConstantVelocity(NiPoint3::ZERO);
         if (GetMovementBit(14)) JumpingFalling(false);
         if (GetMovementBit(12)) SetJumping(false);
     } else {
