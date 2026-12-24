@@ -10,13 +10,13 @@ extern UI_ID g_idMenuMulti_magic_icons_box;         // 0x007d4a34
 extern UI_ID g_idMenuMulti_magic_layout;            // 0x007d4a74
 extern UI_ID g_idMenuMap_panel;                     // 0x007d45ae
 
-void FUN_005f43a0(int iUnknown);                    // 0x005f43a0
+void UI_LayoutMultiMenu(int iUnknown);                    // 0x005f43a0
 
 // The multi menu, created first if it does not exist yet.
 static inline Element* GetMultiMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuMulti);
     if (!pMenu) {
-        FUN_005f43a0(1);
+        UI_LayoutMultiMenu(1);
         pMenu = UI_FindMenu(g_idMenuMulti);
     }
     pMenu->TimingUpdate();

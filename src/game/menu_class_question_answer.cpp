@@ -56,7 +56,7 @@ bool UI_AnswerClassQuestion(Element* pElement) {   // 0x00605240
         }
         NPC* pNPC = ((NPCInstance*)g_pWorldController->GetMobilePlayer()->m_pNPCInstance)->m_pNPC;
         pNPC->SetClassID(pcID);
-        char* pcBuffer = g_kThreadSafeStringBuffer.GetForThread();
+        char* pcBuffer = g_kThreadSafeStringBuffer.GetTertiary();
         sprintf(pcBuffer, "%s %s", ((QuizSettings*)g_pWorldController)->GetSettingText(0x268), pClass->GetObjectID());
         Element* pQuestion = UI_FindMenu(g_idMenuQuestionAnswer);
         if (pQuestion) {

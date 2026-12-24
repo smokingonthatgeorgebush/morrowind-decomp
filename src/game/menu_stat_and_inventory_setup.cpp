@@ -27,7 +27,7 @@ extern UI_ID g_idPartScrollBar_jump_x;              // 0x007d7ff8
 extern int g_iUnknown7D3B74;                        // 0x007d3b74
 
 void __cdecl FUN_005f3180(Element* pMenu);          // 0x005f3180
-void __cdecl FUN_005f4830();                        // 0x005f4830
+void __cdecl UI_SaveLastMenu();                        // 0x005f4830
 void __cdecl FUN_005f6b40();                        // 0x005f6b40
 void __cdecl FUN_005f6830();                        // 0x005f6830
 bool UI_StatMessageClick(int, int, int, int, Element*);// 0x00627390
@@ -63,7 +63,7 @@ Element* __cdecl WidgetScrollPane_GetContentPane(Element* pScrollPane);   // 0x0
 // controller as an argument, and a float setter taking the value by argument.
 void UI_SetUpStatBars(Element* pMenu) {
     FUN_005f3180(pMenu);
-    pMenu->SetProperty((Property)0xFFFF8047, (int)FUN_005f4830, 8);
+    pMenu->SetProperty((Property)0xFFFF8047, (int)UI_SaveLastMenu, 8);
     pMenu->SetProperty((Property)0xFFFF8040, (int)FUN_005f6b40, 0x20);
     pMenu->SetProperty((Property)0xFFFF8041, (int)FUN_005f6830, 0x20);
     STAT_BAR(pHealth, g_idMenuStat_health_fillbar, 0, m_kHealth)

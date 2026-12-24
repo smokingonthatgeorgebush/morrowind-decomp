@@ -430,7 +430,7 @@ bool __cdecl Cell::LoadReference(Reference* pReference, TES3File* pFile, bool bM
         case 'SPWP': {   // the path points
             MobileActor* pMobile = (MobileActor*)pReference->GetAttachedMobileObject();
             if (pMobile) {
-                char* pcPoints = g_kThreadSafeStringBuffer.GetForThread();
+                char* pcPoints = g_kThreadSafeStringBuffer.GetTertiary();
                 pFile->ReadChunkData(pcPoints, iPoints * sizeof(NiPoint3));
                 if (pMobile->m_pPursuit) {
                     AppendPoints(iPoints, (NiPoint3*)pcPoints, &pMobile->m_pPursuit->m_kPath);

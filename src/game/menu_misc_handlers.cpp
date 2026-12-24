@@ -50,14 +50,14 @@ bool UI_AskConfirm5F0C00() {
     return true;
 }
 
-void FUN_005f43a0(int iUnknown);
+void UI_LayoutMultiMenu(int iUnknown);
 
 // Sets the flag of one of the multiplayer-style menu's icons, opening the menu
 // first if it is not up.
 void UI_SetMultiMenuIconFlag(UI_ID idIcon, int iFlag) {
     Element* pMenu = UI_FindMenu(g_idMenuMulti);
     if (!pMenu) {
-        FUN_005f43a0(1);
+        UI_LayoutMultiMenu(1);
         pMenu = UI_FindMenu(g_idMenuMulti);
     }
     pMenu->TimingUpdate();

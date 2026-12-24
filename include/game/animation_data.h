@@ -14,7 +14,7 @@ class AnimationData {
 public:
     float GetLipsyncLevel();                 // 0x0050f560: m_fLipsyncLevel
     ~AnimationData();   // 0x0046b830
-    float FUN_00470a70(unsigned char ucGroup, int iUnknown);   // 0x00470a70
+    float GetActionTiming(unsigned char ucGroup, int iUnknown);   // 0x00470a70
     void UpdateTextKeys(int iUnknown);   // 0x0046e970: working name
     AnimationData();                         // 0x0046b7a0
     // -1 stops lip movement.

@@ -98,6 +98,8 @@ public:
     void AddMaster(const char* pcName);               // 0x004b5f50: working name
     bool GetFlag01();           // 0x004b6190: m_uiFlags bit 0
     unsigned char GetFlag08();  // 0x004b62b0: m_uiFlags bit 3
+    // The size of the subrecord being read.
+    unsigned int GetChunkSize() { return m_kCurrentChunkHeader.m_uiSize; }
     unsigned char GetFlag10();  // 0x004b61d0: m_uiFlags bit 4
     unsigned char GetFlag20();  // 0x004b6200: m_uiFlags bit 5
     unsigned char GetFlag40();  // 0x004b6240: m_uiFlags bit 6

@@ -9,7 +9,7 @@ extern UI_ID g_idPartDragMenu_on_end_resize;        // 0x007d7a2c
 extern UI_ID g_idPartHyperText_actor;               // 0x007d7c78
 
 bool UI_RestoreSavedLayout(Element* pElement, UI_ID idA, UI_ID idB, int iC, int iD);   // 0x00587970
-void __cdecl FUN_00635d00(Element* pMenu);          // 0x00635d00
+void __cdecl UI_BuildTopicMenu(Element* pMenu);          // 0x00635d00
 void __cdecl LoadMenuPosition(Element* pMenu, int iArg);   // 0x005972c0
 void __cdecl UI_ScrollSetCurrent(Element* pElement, int iValue);   // 0x00649da0
 void UI_TopicScroll();                              // 0x00649bb0: working name
@@ -26,7 +26,7 @@ void __cdecl UI_OpenTopicMenu(int iActor) {   // 0x00635fa0
         if (!pMenu) {
             pMenu = UI_CreateMenu(g_idMenuTopic);
             if (!UI_RestoreSavedLayout(pMenu, g_idMenuTopic, g_idMenuTopic_scroll_pane, (short)g_idMenuTopic_button_close, 0xFFFF80B4)) {
-                FUN_00635d00(pMenu);
+                UI_BuildTopicMenu(pMenu);
             }
             pMenu->SetProperty((Property)0xFFFF8036, (int)UI_TopicScroll, 0x20);
             pMenu->SetProperty((Property)0xFFFF8037, (int)UI_TopicScroll, 0x20);

@@ -63,10 +63,6 @@ bool Race::SaveRecordSpecific(TES3File* pFile) {
 }
 
 // The abilities are read as spell ids, to be resolved later.
-// NOT MATCHING YET (0x004a7920): the original keeps the address of calloc in
-// ebx across the loop; ours calls the import directly (358 bytes vs 359).
-// Tried: for, do-while, combined and assigning loop conditions, and an inline
-// helper for the spell id.
 bool Race::LoadObjectSpecific(TES3File* pFile) {
     if (pFile->GetFirstSubrecord() != 'ECAR') return false;
     m_uiObjectFlags = pFile->m_kCurrentFormHeader.m_uiFlags;
@@ -85,7 +81,7 @@ bool Race::LoadObjectSpecific(TES3File* pFile) {
                 m_uiDescriptionFileOffset = pFile->m_uiFileOffsetNextForm;
                 m_pcDescription = 0;
             } else {
-                m_pcDescription = (char*)calloc(1, pFile->m_kCurrentChunkHeader.m_uiSize + 1);
+                m_pcDescription = (char*)calloc(1, pFile->GetChunkSize() + 1);
                 pFile->ReadChunkData(m_pcDescription, 0);
             }
             break;

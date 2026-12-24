@@ -5,14 +5,14 @@
 extern UI_ID g_idMenuMulti;                         // 0x007d4ab0
 extern UI_ID g_idMenuMulti_main;                    // 0x007d4b02
 
-void FUN_005f43a0(int iUnknown);                    // 0x005f43a0
+void UI_LayoutMultiMenu(int iUnknown);                    // 0x005f43a0
 bool __cdecl UI_MainMenuPaneEvent(Element* pElement, int iEvent, int iA, int iB, Element* pSource);   // 0x005f58b0
 
 bool __cdecl UI_HudResized(Element* pSource) {   // 0x005f5c90
     Element* pMenu = pSource->GetTopLevelParent();
     Element* pHud = UI_FindMenu(g_idMenuMulti);
     if (!pHud) {
-        FUN_005f43a0(1);
+        UI_LayoutMultiMenu(1);
         pHud = UI_FindMenu(g_idMenuMulti);
     }
     bool bPending = pMenu->m_iUpdateReqTimestamp != 0;

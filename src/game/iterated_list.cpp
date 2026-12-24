@@ -34,21 +34,6 @@ inline IteratedList::Node* Find(IteratedList* pList, void* pData) {
     pList->m_pCursor = pOldCursor;
     return 0;
 }
-
-inline void LinkTail(IteratedList* pList, IteratedList::Node* pNode) {
-    if (pList->m_pHead) {
-        IteratedList::Node* pTail = pList->m_pTail;
-        pList->m_pTail = pNode;
-        pTail->m_pNext = pNode;
-        pNode->m_pPrev = pTail;
-        pNode->m_pNext = 0;
-    } else {
-        pList->m_pHead = pNode;
-        pList->m_pTail = pNode;
-        pNode->m_pPrev = 0;
-        pNode->m_pNext = 0;
-    }
-}
 }
 
 IteratedList::IteratedList() {
@@ -58,10 +43,23 @@ IteratedList::IteratedList() {
     m_pTail = 0;
 }
 
-// NOT MATCHING YET (0x0047e360): 79 vs 81 bytes; the original keeps a
-// second zero register for the new node's previous pointer.
+// NOT MATCHING YET (0x0047e360): one instruction; the original clears pLast
+// before the two stores of an empty list, ours after them. Wherever `pLast = 0`
+// is written, in about a thousand forms, it comes out in the same place.
 void IteratedList::AddTail(void* pData) {
-    LinkTail(this, new ListNode(pData));
+    Node* pNode = new ListNode(pData);
+    Node* pLast;
+    if (m_pHead) {
+        pLast = m_pTail;
+        m_pTail = pNode;
+        pLast->m_pNext = pNode;
+    } else {
+        pLast = 0;
+        m_pHead = pNode;
+        m_pTail = pNode;
+    }
+    pNode->m_pPrev = pLast;
+    pNode->m_pNext = 0;
     m_uiCount++;
 }
 

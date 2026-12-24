@@ -33,6 +33,11 @@ public:
     bool RemoveEntry(BaseObject* pCreature, unsigned short usLevel);   // 0x004cfc40
     bool InsertEntry(BaseObject* pCreature, unsigned short usLevel);   // 0x004cfcc0
 
+    IteratedList* GetItemList() { return m_pItemList; }
+    int GetItemCount() { return m_iItemCount; }
+    unsigned int GetListFlags() { return m_uiFlags; }
+    signed char GetChanceForNothing() { return m_cChanceForNothing; }
+
     IteratedList* m_pItemList;       // +0x34: LeveledListNode*
     int m_iItemCount;                // +0x38
     unsigned int m_uiFlags;          // +0x3C
@@ -53,6 +58,11 @@ public:
     BaseObject* PickItem();                                             // 0x004d0bd0
     bool RemoveEntry(BaseObject* pItem, unsigned short usLevel);       // 0x004d0e60
     bool InsertEntry(BaseObject* pItem, unsigned short usLevel);       // 0x004d0ee0
+
+    IteratedList* GetItemList() { return m_pItemList; }
+    int GetItemCount() { return m_iItemCount; }
+    unsigned int GetListFlags() { return m_uiFlags; }
+    signed char GetChanceForNothing() { return m_cChanceForNothing; }
 
     IteratedList* m_pItemList;       // +0x30: LeveledListNode*
     int m_iItemCount;                // +0x34
