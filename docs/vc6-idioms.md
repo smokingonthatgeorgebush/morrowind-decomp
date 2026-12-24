@@ -1488,3 +1488,25 @@ A callee that pops its own arguments and never reads `ecx` can still be a
 method. If its callers load `ecx` with their `this` before each call, declare it
 as one instead of `__stdcall`: the extra uses also decide whether the caller
 keeps `this` in a register (`Cell::FindReferenceBySourceID`, 0x004dba60).
+
+## The order of the operands of a float sum
+
+`a + b` loads `a` or `b` first depending on how each is reached, not on the
+source order. The first element of an array behind a pointer has no offset, so
+it sorts differently from the other two:
+
+    kTotal.x = pfFirst[0] + pfSecond[0];   // fld [second]    fadd [first]
+    kTotal.y = pfFirst[1] + pfSecond[1];   // fld [first+4]   fadd [second+4]
+
+When only the x of three sums is the other way round, pass the vectors to an
+inline helper as pointers (`MobileObject::SetInstantVelocity`, 0x0055eba0), or
+take a pointer to one and read the other as a member
+(`UpdateConstantVelocity`, 0x0055e7a0).
+
+## A getter that matches alone but not where it is inlined
+
+`return Other();` and `p = Other(); return p;` can give the same function but
+different inlined copies: only the second keeps the result in the variable's
+register. If a caller of an inlined getter is a few instructions off, try the
+getter's other forms that still match by themselves (`MobileActor::GetCell`,
+0x00521630, held back two callers).

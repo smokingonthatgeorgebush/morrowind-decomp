@@ -35,7 +35,7 @@ Cell* MobileActor::GetCell() {
     ReferenceList* pList = m_pReference->GetOwningCollection();
     Cell* pCell = 0;
     if (pList) pCell = pList->m_pCell;
-    if (!pCell && this == g_pWorldController->GetMobilePlayer()) return g_pDataHandler->GetCurrentCell();
+    if (!pCell && this == g_pWorldController->GetMobilePlayer()) pCell = g_pDataHandler->GetCurrentCell();
     return pCell;
 }
 
@@ -182,15 +182,33 @@ float MobileActor::GetFacingOffsetByDegrees(float fValue) {
 
 bool MobileActor::IsWeaponAnimNotCreatureAttack() { return DAT_0078b0a8[GetReadiedWeaponAnimationGroup()] != 2 ? true : false; }
 
-// NOT MATCHING YET (0x00529540): the first, inlined GetCell is only tested,
-// without keeping the cell in a register as ours does.
-// Retried with an inline bool helper around the first test (144 bytes).
 bool MobileActor::GetBasePositionIsUnderwater() {
     if (GetCell()) {
         Cell* pCell = GetCell();
-        if ((pCell->m_uiCellFlags & 2) && GetCurrentWaterLevel() > m_pReference->m_kPosition.z) return true;
+        if (pCell->m_uiCellFlags & 2) {
+            Reference* pReference = m_pReference;
+            if (GetCurrentWaterLevel() > pReference->m_kPosition.z) return true;
+        }
     }
     return false;
+}
+
+// Whether the water stands above the actor's swimming height. All but those that
+// only swim count as under water fDepth sooner. An actor without a cell crashes
+// here, as in the original; the player falls back on the current one.
+bool MobileActor::IsUnderwater(float fDepth) {
+    Cell* pCell = GetCell();
+    if (!(pCell->m_uiCellFlags & 2)) return false;
+    float fWaterLevel = GetCurrentWaterLevel();
+    float fSwimHeight = m_pReference->m_kPosition.z;
+    if (fSwimHeight >= fWaterLevel) return false;
+    fSwimHeight += g_pWorldController->GetFloatGameSetting(GMST_fSwimHeightScale) * (m_usHeightRescaled * 0.03125f);
+    if ((!((Actor*)m_pReference->m_pBaseObject)->CanSwim() || ((Actor*)m_pReference->m_pBaseObject)->CanWalk()
+        || ((Actor*)m_pReference->m_pBaseObject)->CanFly()) && GetBasePositionIsUnderwater()) {
+        fWaterLevel += fDepth;
+    }
+    if (fSwimHeight >= fWaterLevel) return false;
+    return true;
 }
 
 // The combo's own type is ignored: it is worked out from the object.

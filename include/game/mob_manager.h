@@ -74,6 +74,7 @@ MW_ASSERT_OFFSET(ProcessManager, m_kCriticalSection, 0x1C);
 class MobManager {
 public:
     MobilePlayer* GetMobilePlayer();      // 0x00563cc0
+    void UpdatePlayerCamera();            // 0x00563ce0: working name
     ProcessManager* GetProcessManager();  // 0x0050f920: m_pProcessManager
     void AddPlayerAsCollider();           // 0x00563640
     // Working name: queues a moved reference for its collision update.

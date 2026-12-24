@@ -2591,6 +2591,14 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x005293b0",
+          "name": "?IsUnderwater@MobileActor@@QAE_NM@Z"
+        },
+        {
+          "address": "0x00529540",
+          "name": "?GetBasePositionIsUnderwater@MobileActor@@QAE_NXZ"
+        },
+        {
           "address": "0x0050f5f0",
           "name": "?IsActive@MobileActor@@QAE_NXZ"
         },
@@ -2733,9 +2741,69 @@
       ]
     },
     {
+      "source": "src/game/mobile_actor_can_walk.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00528630",
+          "name": "?CanWalkAt@MobileActor@@QAE_NPBVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_drowning.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005298e0",
+          "name": "?UpdateHeldBreath@MobileActor@@QAEXM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_object_lighting.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005616a0",
+          "name": "?UpdateLighting@MobileObject@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_object_water.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005620d0",
+          "name": "?WaterImpact@MobileObject@@UAEX_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_object.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x0055fd20",
+          "name": "?SetPosition@MobileObject@@UAEXPAM@Z"
+        },
+        {
+          "address": "0x0055e7a0",
+          "name": "?UpdateConstantVelocity@MobileObject@@QAEXABVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x0055e960",
+          "name": "?SetConstantVelocity@MobileObject@@QAEXABVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x0055ea90",
+          "name": "?UpdateInstantVelocity@MobileObject@@QAEXABVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x0055eba0",
+          "name": "?SetInstantVelocity@MobileObject@@QAEXABVNiPoint3@@@Z"
+        },
         {
           "address": "0x00521620",
           "name": "?GetItemStacks@MobileObject@@QAEPAVIteratedList@@XZ"

@@ -6,6 +6,7 @@
 #include <game/game.h>
 #include <math.h>
 #include <game/ai_planner.h>
+#include <game/ai_position.h>
 #include <game/mob_manager.h>
 #include <game/mobile.h>
 #include <game/reference.h>
@@ -54,6 +55,19 @@ void MobileObject::SetFootPoint(const NiPoint3& kPoint) {
         return;
     }
     m_pReference->m_kPosition = kPoint;
+}
+
+void MobileObject::SetPosition(float* pPosition) {
+    const NiPoint3* pFrom = &m_pReference->m_kPosition;
+    if (IsBadPosition(pFrom, (const NiPoint3*)pPosition) && IsActor()) {
+        bool bSuppress = g_bSuppressWarningDialog;
+        g_bSuppressWarningDialog = true;
+        ReportWarning("SetPos tried to move '%s' too far.", m_pReference->m_pBaseObject->GetObjectID());
+        g_bSuppressWarningDialog = bSuppress;
+        if (pPosition[0] == FLT_MAX || pPosition[1] == FLT_MAX || pPosition[0] == -FLT_MAX || pPosition[1] == -FLT_MAX) return;
+    }
+    SetFootPoint(*(const NiPoint3*)pPosition);
+    UpdateVisuals();
 }
 
 // Takes the magic light out of the scene and deletes it.
@@ -139,16 +153,55 @@ inline bool IsZeroPoint(const NiPoint3& kPoint) {
 
 // The node's velocity, or zero when it has none.
 inline const NiPoint3& GetWorldVelocity(NiAVObject* pNode) {
-    const NiPoint3* pVelocity = (const NiPoint3*)pNode->m_pkVelocities;
-    if (!pVelocity) return NiPoint3::ZERO;
-    return *pVelocity;
+    return pNode->m_pkVelocities ? *(const NiPoint3*)pNode->m_pkVelocities : NiPoint3::ZERO;
 }
 
-// NOT MATCHING YET (0x0055eba0): 6 bytes. Each sum loads the impulse
-// velocity first and adds the velocity (fld [+0x48]; fadd [+0x3C]); ours
-// loads the velocity first, whichever way round the sum is written. Tried:
-// both operand orders, a three-float constructor, an add helper, NiPoint3
-// references, and NiPoint3-typed velocity fields.
+// What the node moves by: the constant (falling, floating) and the instant
+// (walking, being pushed) velocity together.
+static inline void SumVelocities(NiPoint3& kTotal, const float* pfConstant, const float* pfInstant) {
+    kTotal.x = pfConstant[0] + pfInstant[0];
+    kTotal.y = pfConstant[1] + pfInstant[1];
+    kTotal.z = pfConstant[2] + pfInstant[2];
+}
+
+static inline void CopyVelocity(float* pfVelocity, const NiPoint3& kVelocity) {
+    pfVelocity[0] = kVelocity.x;
+    pfVelocity[1] = kVelocity.y;
+    pfVelocity[2] = kVelocity.z;
+}
+
+static inline void AddToVelocity(float* pfVelocity, const NiPoint3& kAdded) {
+    pfVelocity[0] += kAdded.x;
+    pfVelocity[1] += kAdded.y;
+    pfVelocity[2] += kAdded.z;
+}
+
+void MobileObject::SetConstantVelocity(const NiPoint3& kVelocity) {
+    if (GetActorBit(9)) return;
+    if (_isnan(kVelocity.x)) ReportWarning("MobileObject SetConstantVelocity Velocity qnan %s", m_pReference->GetObjectID());
+    if (!_finite(kVelocity.x)) ReportWarning("MobileObject SetConstantVelocity finite %s", m_pReference->GetObjectID());
+    NiAVObject* pNode = m_pReference->m_spSceneNode;
+    if (!pNode) return;
+    CopyVelocity(m_afVelocity, kVelocity);
+    MobManager* pMobManager = g_pWorldController->m_pMobManager;
+    if (m_afVelocity[2] < pMobManager->m_afTerminalVelocity[2]) m_afVelocity[2] = pMobManager->m_afTerminalVelocity[2];
+    NiPoint3 kTotal;
+    SumVelocities(kTotal, m_afVelocity, m_afImpulseVelocity);
+    pNode->SetVelocity(kTotal);
+    SetActorFlag8(!IsZeroPoint(GetWorldVelocity(pNode)));
+}
+
+void MobileObject::UpdateInstantVelocity(const NiPoint3& kVelocity) {
+    NiAVObject* pNode = m_pReference->m_spSceneNode;
+    if (_isnan(kVelocity.x)) ReportWarning("UpdateInstantVelocity qnan %s", m_pReference->GetObjectID());
+    if (!_finite(kVelocity.x)) ReportWarning("UpdateInstantVelocity  finite %s", m_pReference->GetObjectID());
+    AddToVelocity(m_afImpulseVelocity, kVelocity);
+    NiPoint3 kTotal;
+    SumVelocities(kTotal, m_afVelocity, m_afImpulseVelocity);
+    pNode->SetVelocity(kTotal);
+    SetActorFlag8(!IsZeroPoint(GetWorldVelocity(pNode)));
+}
+
 void MobileObject::SetInstantVelocity(const NiPoint3& kVelocity) {
     NiAVObject* pNode = m_pReference->m_spSceneNode;
     if (!pNode) return;
@@ -156,9 +209,7 @@ void MobileObject::SetInstantVelocity(const NiPoint3& kVelocity) {
     if (!_finite(kVelocity.x)) ReportWarning("SetInstantVelocity  finite %s", m_pReference->GetObjectID());
     *(NiPoint3*)m_afImpulseVelocity = kVelocity;
     NiPoint3 kTotal;
-    kTotal.x = m_afVelocity[0] + m_afImpulseVelocity[0];
-    kTotal.y = m_afImpulseVelocity[1] + m_afVelocity[1];
-    kTotal.z = m_afImpulseVelocity[2] + m_afVelocity[2];
+    SumVelocities(kTotal, m_afVelocity, m_afImpulseVelocity);
     pNode->SetVelocity(kTotal);
     SetActorFlag8(!IsZeroPoint(GetWorldVelocity(pNode)));
 }
@@ -166,24 +217,16 @@ void MobileObject::SetInstantVelocity(const NiPoint3& kVelocity) {
 // The reference's height.
 static inline float GetPositionZ(Reference* pReference) { return pReference->m_kPosition.z; }
 
-// NOT MATCHING YET (0x0055e7a0): same size; only the fld/fadd operand order
-// of the velocity sums differs (the original loads the velocity first in all
-// but the first sum; ours loads the impulse velocity first, whichever way
-// round the source is written). The same split as SetInstantVelocity.
-// Tried: one shared NiPoint3 temporary (fixed the frame), the flag as a bool
-// local (fixed the shr/test), the add through a float pointer (fixed the
-// reload), a float getter for the height (fixed the fld/fstp copy), both
-// operand orders, and a three-float constructor.
 void MobileObject::UpdateConstantVelocity(const NiPoint3& kVelocity) {
-    NiAVObject* pNode = m_pReference->m_spSceneNode;
+    NiAVObject* pNode = m_pReference->GetSceneNode();
     NiPoint3 kTotal;
-    bool bFlag9 = (m_uiActorFlags >> 9) & 1;
-    if (bFlag9) {
+    if (GetActorBit(9)) {
         m_uiActorFlags &= ~0x200;
         if (m_afVelocity[2] < 0.0f) {
-            kTotal.x = m_afImpulseVelocity[0] + m_afVelocity[0];
-            kTotal.y = m_afImpulseVelocity[1] + m_afVelocity[1];
-            kTotal.z = m_afImpulseVelocity[2] + m_afVelocity[2];
+            const float* pfConstant = m_afVelocity;
+            kTotal.x = pfConstant[0] + m_afImpulseVelocity[0];
+            kTotal.y = pfConstant[1] + m_afImpulseVelocity[1];
+            kTotal.z = pfConstant[2] + m_afImpulseVelocity[2];
             pNode->SetVelocity(kTotal);
             return;
         }
@@ -193,15 +236,10 @@ void MobileObject::UpdateConstantVelocity(const NiPoint3& kVelocity) {
     if (m_afVelocity[2] > 0.0f && kVelocity.z + m_afVelocity[2] < 0.0f && IsActor()) {
         ((MobileActor*)this)->m_fLastGroundZ = GetPositionZ(m_pReference);
     }
-    float* pVelocity = m_afVelocity;
-    pVelocity[0] += kVelocity.x;
-    pVelocity[1] += kVelocity.y;
-    pVelocity[2] += kVelocity.z;
+    AddToVelocity(m_afVelocity, kVelocity);
     MobManager* pMobManager = g_pWorldController->m_pMobManager;
     if (m_afVelocity[2] < pMobManager->m_afTerminalVelocity[2]) m_afVelocity[2] = pMobManager->m_afTerminalVelocity[2];
-    kTotal.x = m_afVelocity[0] + m_afImpulseVelocity[0];
-    kTotal.y = m_afVelocity[1] + m_afImpulseVelocity[1];
-    kTotal.z = m_afVelocity[2] + m_afImpulseVelocity[2];
+    SumVelocities(kTotal, m_afVelocity, m_afImpulseVelocity);
     pNode->SetVelocity(kTotal);
     SetActorFlag8(!IsZeroPoint(GetWorldVelocity(pNode)));
 }

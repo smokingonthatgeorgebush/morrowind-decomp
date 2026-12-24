@@ -258,7 +258,7 @@ SPELL_EFFECT(SpellEffectParalyze) {
                     pMobile->m_kActionData.m_cAIBehaviorState = 15;
                     pMobile->JumpingFalling(true);
                 } else {
-                    pMobile->SetImpulseVelocity(NiPoint3::ZERO);
+                    pMobile->SetConstantVelocity(NiPoint3::ZERO);
                     pMobile->m_kActionData.m_cAIBehaviorState = -1;
                     pMobile->ClearUseAirPhysicsFlag();
                 }
@@ -272,7 +272,7 @@ SPELL_EFFECT(SpellEffectParalyze) {
         }
         if (!pMobile->GetMovementBit(14)) {
             pMobile->ClearMovementFlags();
-            pMobile->SetImpulseVelocity(NiPoint3::ZERO);
+            pMobile->SetConstantVelocity(NiPoint3::ZERO);
         }
     }
 }

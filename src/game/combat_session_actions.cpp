@@ -62,7 +62,7 @@ void CombatSession::RecheckAction() {
         break;
     case 5: {
         MobileActor* pTarget = m_pActor->m_kActionData.m_pTarget;
-        if (pTarget && pTarget->IsInWaterDeeperThan(64.0f)) m_iSelectedAction = 0;
+        if (pTarget && pTarget->IsUnderwater(64.0f)) m_iSelectedAction = 0;
     }
     case 6:
         if (m_pActor->m_kActiveMagicEffects.m_uiCount) {

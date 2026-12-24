@@ -94,7 +94,9 @@ enum GameSettingID {
     GMST_fMiscSkillBonus = 0x48C,
     GMST_fWereWolfSilverWeaponDamageMult = 0x4D6,
     GMST_sMagicTargetResistsWeapons = 0x5AC,
+    GMST_fSwimHeightScale = 0x3CB,
     GMST_fHoldBreathTime = 0x3CC,
+    GMST_fSuffocationDamage = 0x3CE,
     // Working names: a creature's weapon damage per point of combat skill.
     GMST_fCreatureWeaponDamageMinMult = 0x403,
     GMST_fCreatureWeaponDamageMaxMult = 0x404,

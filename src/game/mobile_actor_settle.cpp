@@ -37,7 +37,7 @@ void MobileActor::UpdateSettling() {   // 0x005239c0
             HandleMovementCollision(true);
             if (!GetActorBit(21) && m_iUnknown230 <= 3 && !IsMovementBit(m_usMovementFlags, 15)) {
                 SetInstantVelocity(NiPoint3::ZERO);
-                SetImpulseVelocity(NiPoint3::ZERO);
+                SetConstantVelocity(NiPoint3::ZERO);
                 ++m_iUnknown230;
                 return;
             }
