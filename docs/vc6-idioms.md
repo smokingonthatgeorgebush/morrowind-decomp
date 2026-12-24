@@ -1519,3 +1519,14 @@ and write the plain C++. `s[i]` on a string that is not `const` calls `_Freeze`,
 so such a parameter is `std::string&`. How far `s = "text"` is inlined depends on
 the functions before it: `PlayerBounty::SetBountyValue` (0x0055bd90) only
 matches after `ModBountyValue`, its neighbour in the original.
+
+## Getters on every field
+
+When only scratch registers differ, read *all* the fields taken from another
+object through inline getters, not one at a time. `LeveledItem::Copy`
+(0x004d0920) and `LeveledCreature::Copy` (0x004cf5c0) needed five at once
+(flags, chance, count, node data, item list). Of the 32 combinations only that
+one matches, and adding a right getter often makes the score worse (6 bytes
+without any, 1 byte too long with four), so a step by step search misses it.
+One getter can also decide whether an import's address is kept in a register
+(`calloc` in `Race::LoadObjectSpecific`, 0x004a7920).

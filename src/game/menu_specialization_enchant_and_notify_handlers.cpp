@@ -86,7 +86,7 @@ struct CallSink {
     void Push(DeferredCall kCall);              // 0x0058e560
     void Remove(DeferredCall kCall);            // 0x0058e7d0
 };
-void __cdecl FUN_005f56d0();                    // 0x005f56d0
+void __cdecl UI_MapNoticeTimer();                    // 0x005f56d0
 
 void UI_ShowMapName(const char* pcName) {       // 0x005f5280
     Element* pMenu = UI_FindMenu(g_idMenuMulti);
@@ -98,7 +98,7 @@ void UI_ShowMapName(const char* pcName) {       // 0x005f5280
             pText->SetText(pcName);
             DeferredCall kCall;
             kCall.m_pElement = pMenu;
-            kCall.m_pfnHandler = FUN_005f56d0;
+            kCall.m_pfnHandler = UI_MapNoticeTimer;
             ((CallSink*)g_pWorldController->m_pMenuController->m_pMenuInputController)->Remove(kCall);
             ((CallSink*)g_pWorldController->m_pMenuController->m_pMenuInputController)->Push(kCall);
             PropertyValue kSeconds;

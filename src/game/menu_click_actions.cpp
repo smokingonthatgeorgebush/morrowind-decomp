@@ -32,7 +32,7 @@ Element* __cdecl CreateSkillsMenu(UI_ID id);        // 0x00595400
 bool UI_RestoreSavedLayout(Element* pMenu, UI_ID idMenu, UI_ID idHourText, int iScrollbar, int iRestButton,
     int iWaitButton, int iCancelButton, int iProperty);   // 0x00587970
 void __cdecl FUN_0060fc40(Element* pMenu);          // 0x0060fc40
-void __cdecl FUN_00610290(int iMode);               // 0x00610290
+void __cdecl UI_RefreshRestMenu(int iMode);               // 0x00610290
 bool __cdecl ReturnTrueHandler(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00727b50
 void __cdecl UI_ShowQuestionBox(const char* pcText, const char* pcFirst, ...);   // 0x005f1aa0
 void UI_OnDeleteSpellAnswer();                      // 0x005e6170: working name
@@ -110,7 +110,7 @@ void __cdecl UI_OpenRestMenu(int iMode) {   // 0x00610170
                 FUN_0060fc40(pMenu);
         }
         UI_RequestMenuModeOn(g_idMenuRestWait);
-        FUN_00610290(iMode);
+        UI_RefreshRestMenu(iMode);
         pMenu->TimingUpdate();
         PropertyValue kOne;
         kOne.m_iInteger = 1;

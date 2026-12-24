@@ -867,7 +867,7 @@ void Reference::AttachWeaponNodes() {
             int iType = ((Weapon*)pMobile->m_pReadiedWeapon->m_pObject)->m_cWeaponType;
             Attachment* pAnimation = GetAttachment(ATTACHMENT_ANIMATION);
             if (pAnimation && g_aiWeaponTypeSkills[iType] == 23) {   // Marksman
-                float fTiming = ((AnimationData*)pAnimation->m_pData)->FUN_00470a70(g_aucWeaponTypeAnimationGroups[iType], 0);
+                float fTiming = ((AnimationData*)pAnimation->m_pData)->GetActionTiming(g_aucWeaponTypeAnimationGroups[iType], 0);
                 FUN_004735c0(((CreatureInstance*)m_pBaseObject)->m_sp74, fTiming);
             }
         }

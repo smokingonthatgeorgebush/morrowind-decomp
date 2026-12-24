@@ -148,25 +148,22 @@ bool LeveledCreature::LoadObjectSpecific(TES3File* pFile) {
 }
 
 // A resolved list is copied entry by entry; an unresolved one as its raw array.
-// NOT MATCHING YET (0x004cf5c0): 6 bytes, scratch registers only (ours uses cl and
-// edx where the original reuses eax). Tried: early return, other casts of
-// pFrom, an id local, and helper forms of the cleanup and the copy loop.
 void LeveledCreature::Copy(BaseObject* pFrom, int iUnused) {
     if (pFrom) {
         LeveledCreature* pList = (LeveledCreature*)pFrom;
-        m_uiFlags = pList->m_uiFlags;
-        m_cChanceForNothing = pList->m_cChanceForNothing;
+        m_uiFlags = pList->GetListFlags();
+        m_cChanceForNothing = pList->GetChanceForNothing();
         SceneObject::SetID(pFrom->GetObjectID());
-        m_iItemCount = pList->m_iItemCount;
+        m_iItemCount = pList->GetItemCount();
         if (GetSharedStrings()) {
             if (m_pItemList->m_uiCount) {
                 for (IteratedList::Node* pNode = m_pItemList->GetFirst(); pNode; pNode = m_pItemList->GetNext()) {
-                    operator delete(pNode->m_pData);
+                    operator delete(pNode->GetData());
                     m_pItemList->RemoveNode(pNode);
                 }
             }
         } else {
-            free(m_pItemList);
+            free(GetItemList());
             m_pItemList = 0;
         }
         delete m_pItemList;

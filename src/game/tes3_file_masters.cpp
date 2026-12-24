@@ -11,6 +11,8 @@
 // for, while, do-while and goto loops, node and name locals at several scopes,
 // and split declarations. An inline search helper moves the node to ebp but
 // merges the two stores the original keeps apart (291 bytes).
+// Reading the node's name through an inline getter gives the right size with
+// 26 bytes of swapped registers left.
 bool TES3File::CollectActiveMods2(StlList* pFiles, bool bReport) {
     StlList::Node* pFileNode = pFiles->GetHead();
     StlList::Node* pNode = m_pMasterNames->GetHead();

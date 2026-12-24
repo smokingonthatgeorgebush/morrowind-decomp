@@ -15,3 +15,10 @@ char* ThreadSafeStringBuffer::GetSecondary() {
     DWORD dwID = pDataHandler->m_iBackgroundThreadID;
     return GetCurrentThreadId() != dwID ? m_acMain + 0x200 : m_acLoading + 0x200;
 }
+
+char* ThreadSafeStringBuffer::GetTertiary() {
+    DataHandler* pDataHandler = g_pDataHandler;
+    if (!pDataHandler) return m_acMain + 0x400;
+    DWORD dwID = pDataHandler->m_iBackgroundThreadID;
+    return GetCurrentThreadId() != dwID ? m_acMain + 0x400 : m_acLoading + 0x400;
+}

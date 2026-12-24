@@ -19,7 +19,7 @@ struct CallSink {
 };
 
 bool UI_RestoreSavedLayout(Element* pElement, UI_ID idA, UI_ID idB, int iC, int iD);   // 0x00587970
-void __cdecl FUN_005e8de0(Element* pMenu);          // 0x005e8de0
+void __cdecl UI_BuildMapMenu(Element* pMenu);          // 0x005e8de0
 void __cdecl LoadMenuPosition(Element* pMenu, int iArg);   // 0x005972c0
 void __cdecl UI_MapHoverWorld(Element* pElement, int iProperty, int iData0, int iData1, Element* pSource);   // 0x005ed310
 void __cdecl UI_MapHoverLocal(Element*, int, int, int, Element*);   // 0x005ed850
@@ -34,7 +34,7 @@ bool UI_MapFrameUpdate();                           // 0x005eb760: MWSE's TES3_u
 
 static inline void SetUpNewMap(Element* pMenu) {
     if (!UI_RestoreSavedLayout(pMenu, g_idMenuMap, g_idMenuMap_panel, (short)g_idMenuMap_pane, 0xFFFF80B4)) {
-        FUN_005e8de0(pMenu);
+        UI_BuildMapMenu(pMenu);
     }
     pMenu->SetProperty((Property)0xFFFF8047, (int)UI_OnMapDestroy, 8);
     pMenu->SetProperty((Property)0xFFFF8044, (int)UI_MapMenuToggleEvent, 0x20);

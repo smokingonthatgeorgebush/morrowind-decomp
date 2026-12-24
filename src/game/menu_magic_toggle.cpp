@@ -4,7 +4,7 @@
 
 extern UI_ID g_idMenuMagic;                     // 0x007d431e
 
-void FUN_005dfea0(Element* pMenu);              // 0x005dfea0
+void UI_BuildMagicMenu(Element* pMenu);              // 0x005dfea0
 void UpdateActiveMagicEffectIcons();                            // 0x005e2480
 void LoadMenuPosition(Element* pMenu, int iArg);    // 0x005972c0
 
@@ -14,7 +14,7 @@ void UI_ToggleMagicMenu() {
         pMenu = UI_FindMenu(g_idMenuMagic);
         if (!pMenu) {
             pMenu = UI_CreateMenu(g_idMenuMagic);
-            FUN_005dfea0(pMenu);
+            UI_BuildMagicMenu(pMenu);
             UpdateActiveMagicEffectIcons();
         }
         pMenu->TimingUpdate();

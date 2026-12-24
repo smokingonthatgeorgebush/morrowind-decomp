@@ -22,26 +22,8 @@ __declspec(dllimport) int __stdcall ImageList_Destroy(void* hImageList);
 
 struct ScratchBuffers {
     char* Get();                                // 0x004d51b0
-    char* GetForThread();                       // 0x004d5220
-    char m_pad00[0x400];
-    char m_acShared[0x1400];                    // +0x400
-    char m_acMain[1];                           // +0x1800
 };
 extern ScratchBuffers g_kScratchBuffers;        // 0x007cb478
-
-struct ThreadInfo {
-    char m_pad00[0xB4FC];
-    unsigned long m_uiThreadId;                 // +0xB4FC
-};
-extern ThreadInfo* g_pDataHandler;              // 0x007c67e0
-
-// NOT MATCHING YET (0x004d5220): tried an && condition, a ternary, a local
-// pointer and two early returns; all are 46 to 56 bytes against 52.
-char* ScratchBuffers::GetForThread() {
-    if (!g_pDataHandler) return m_acShared;
-    if (GetCurrentThreadId() != g_pDataHandler->m_uiThreadId) return m_acShared;
-    return m_acMain;
-}
 
 struct MessageLog {
     MessageLog();                               // 0x00414f60

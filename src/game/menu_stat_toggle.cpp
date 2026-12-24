@@ -4,8 +4,8 @@
 
 extern UI_ID g_idMenuStat;                      // 0x007d6b9c
 
-void FUN_006241c0(Element* pMenu);              // 0x006241c0
-void FUN_00628de0();                            // 0x00628de0
+void UI_BuildStatMenu(Element* pMenu);              // 0x006241c0
+void UI_LayoutStatMenu();                            // 0x00628de0
 void LoadMenuPosition(Element* pMenu, int iArg);    // 0x005972c0
 void UI_ScrollPane_UpdateScrollBars(Element* pElement);   // 0x00649e40
 
@@ -15,11 +15,11 @@ void UI_ToggleStatMenu() {
         pMenu = UI_FindMenu(g_idMenuStat);
         if (!pMenu) {
             pMenu = UI_CreateMenu(g_idMenuStat);
-            FUN_006241c0(pMenu);
+            UI_BuildStatMenu(pMenu);
         }
         pMenu->TimingUpdate();
         pMenu->PerformLayout(1);
-        FUN_00628de0();
+        UI_LayoutStatMenu();
         LoadMenuPosition(pMenu, 0);
         UI_ScrollPane_UpdateScrollBars(pMenu);
     } else {

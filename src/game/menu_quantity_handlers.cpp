@@ -38,12 +38,12 @@ void UI_CloseQuestionAnswerMenu() {
     UI_RequestMenuModeOn(g_idMenuQuestionAnswer);
 }
 
-void FUN_006037c0(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);
+void UI_QuantityMenuOk(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);
 
 // Runs the amount update when the third argument is 0x20, then refreshes input.
 bool UI_QuantityEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource) {
     if (iData0 == 0x20) {
-        FUN_006037c0(pOwner, iEvent, 0x20, iData1, pSource);
+        UI_QuantityMenuOk(pOwner, iEvent, 0x20, iData1, pSource);
         g_pWorldController->m_pMenuController->m_pMenuInputController->FlushBufferedTextEvents();
     }
     return true;

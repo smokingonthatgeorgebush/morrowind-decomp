@@ -7,7 +7,7 @@ extern bool g_bUnknown7D5DD4;                   // 0x007d5dd4
 
 void UI_BuildSaveMenu(Element* pMenu);          // 0x00611350
 void FUN_00611d50();                            // 0x00611d50
-void FUN_00611950(int iA, int iB, int iC, int iD, int iE);   // 0x00611950
+void UI_AddNewSaveEntry(int iA, int iB, int iC, int iD, int iE);   // 0x00611950
 
 void UI_OpenSaveMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuSave);
@@ -24,6 +24,6 @@ void UI_OpenSaveMenu() {
     }
     pMenu->TimingUpdate();
     FUN_00611d50();
-    FUN_00611950(0, 0, 0, 0, 0);
+    UI_AddNewSaveEntry(0, 0, 0, 0, 0);
     pMenu->PerformLayout(1);
 }

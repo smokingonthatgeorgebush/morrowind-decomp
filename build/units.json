@@ -2173,6 +2173,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004cf5c0",
+          "name": "?Copy@LeveledCreature@@UAEXPAVBaseObject@@H@Z"
+        },
+        {
           "address": "0x004cf1a0",
           "name": "??0LeveledCreature@@QAE@XZ"
         },
@@ -2210,6 +2214,10 @@
       "source": "src/game/leveled_item.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x004d0920",
+          "name": "?Copy@LeveledItem@@UAEXPAVBaseObject@@H@Z"
+        },
         {
           "address": "0x004d0500",
           "name": "??0LeveledItem@@QAE@XZ"
@@ -3804,6 +3812,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004a7920",
+          "name": "?LoadObjectSpecific@Race@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004a7770",
           "name": "?ClearBodyParts@Race@@QAEXXZ"
         },
@@ -4712,6 +4724,10 @@
         {
           "address": "0x004d51e0",
           "name": "?GetSecondary@ThreadSafeStringBuffer@@QAEPADXZ"
+        },
+        {
+          "address": "0x004d5220",
+          "name": "?GetTertiary@ThreadSafeStringBuffer@@QAEPADXZ"
         }
       ]
     },
