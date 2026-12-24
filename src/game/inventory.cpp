@@ -75,14 +75,11 @@ int FindItemDataIndex(ItemDataArray* pArray, ItemData* pItemData) {
     return -1;
 }
 
-// NOT MATCHING YET (0x004997a0): ours reloads the data array through the
-// stack, 3 bytes longer. Tried: a local pointer to the stack list, the result
-// declared later, no array local, and returning from inside the loop.
 ItemData* Inventory::GetItemData(BaseObject* pObject, int iIndex) {
     ItemData* pResult = 0;
     for (IteratedList::Node* p = m_kItemStacks.GetFirst(); p; p = m_kItemStacks.GetNext()) {
-        if (((ItemStack*)p->m_pData)->m_pObject == pObject) {
-            ItemStack* pStack = (ItemStack*)p->m_pData;
+        ItemStack* pStack = (ItemStack*)p->m_pData;
+        if (pStack->m_pObject == pObject) {
             ItemDataArray* pArray = pStack->m_pVariables;
             if (pArray) pResult = pArray->m_pData[iIndex];
             break;

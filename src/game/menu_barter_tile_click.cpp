@@ -22,9 +22,6 @@ struct UI_KeyState {
     unsigned int m_uiModifiers;                     // +0x9C
 };
 
-// NOT MATCHING YET (0x005a4180): the original keeps the menu in ebx and the tile's element
-// in edi, ours swaps them; container value locals, declaration order, early returns and
-// count locals did not change it.
 bool __cdecl UI_BarterClickTile(Element* pElement, int iEvent, int iData0, int iData1, Element* pSource) {   // 0x005a4180
     if (pSource) {
         Element* pMenu = UI_FindMenu(g_idMenuBarter);
@@ -49,7 +46,8 @@ bool __cdecl UI_BarterClickTile(Element* pElement, int iEvent, int iData0, int i
                             return true;
                         }
                         if (pTile->m_iCount != 1 && !(uiKeys & 2)) {
-                            UI_ShowCountMenu(pTile->m_pItem->GetName(), (float)pTile->m_iCount, pTile, pTileElement, 1, 0);
+                            int iCount = pTile->m_iCount;
+                            UI_ShowCountMenu(pTile->m_pItem->GetName(), (float)iCount, pTile, pTileElement, 1, 0);
                             return true;
                         }
                         UI_MoveBarterTile(pTile, 1, pTileElement);

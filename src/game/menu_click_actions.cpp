@@ -29,7 +29,7 @@ extern UI_ID g_idMenuMessage_on_result;             // 0x007d4964
 extern int g_iUnknown7D5BB8;                        // 0x007d5bb8
 
 Element* __cdecl CreateSkillsMenu(UI_ID id);        // 0x00595400
-bool FUN_00587970(Element* pMenu, UI_ID idMenu, UI_ID idHourText, int iScrollbar, int iRestButton,
+bool UI_RestoreSavedLayout(Element* pMenu, UI_ID idMenu, UI_ID idHourText, int iScrollbar, int iRestButton,
     int iWaitButton, int iCancelButton, int iProperty);   // 0x00587970
 void __cdecl FUN_0060fc40(Element* pMenu);          // 0x0060fc40
 void __cdecl FUN_00610290(int iMode);               // 0x00610290
@@ -104,7 +104,7 @@ void __cdecl UI_OpenRestMenu(int iMode) {   // 0x00610170
         Element* pMenu = UI_FindMenu(g_idMenuRestWait);
         if (!pMenu) {
             pMenu = CreateSkillsMenu(g_idMenuRestWait);
-            if (!FUN_00587970(pMenu, g_idMenuRestWait, g_idMenuRestWait_hour_text, g_idMenuRestWait_scrollbar,
+            if (!UI_RestoreSavedLayout(pMenu, g_idMenuRestWait, g_idMenuRestWait_hour_text, g_idMenuRestWait_scrollbar,
                     g_idMenuRestWait_rest_button, g_idMenuRestWait_wait_button, g_idMenuRestWait_cancel_button,
                     0xFFFF80B4))
                 FUN_0060fc40(pMenu);

@@ -191,6 +191,10 @@
         {
           "address": "0x004abb70",
           "name": "??1Alchemy@@UAE@XZ"
+        },
+        {
+          "address": "0x004abc10",
+          "name": "?SaveRecordSpecific@Alchemy@@UAE_NPAVTES3File@@@Z"
         }
       ]
     },
@@ -1197,6 +1201,10 @@
           "name": "??0ContainerInstance@@QAE@XZ"
         },
         {
+          "address": "0x004a51a0",
+          "name": "?SaveRecordSpecific@ContainerInstance@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004a5250",
           "name": "?Copy@ContainerInstance@@UAEXPAVBaseObject@@H@Z"
         }
@@ -1987,6 +1995,10 @@
           "name": "?FindItemDataIndex@@YAHPAUItemDataArray@@PAVItemData@@@Z"
         },
         {
+          "address": "0x004997a0",
+          "name": "?GetItemData@Inventory@@QAEPAVItemData@@PAVBaseObject@@H@Z"
+        },
+        {
           "address": "0x0049a000",
           "name": "?CopyFrom@Inventory@@QAEXPBV1@@Z"
         },
@@ -2039,6 +2051,10 @@
         {
           "address": "0x00632270",
           "name": "?ClearIcons@InventoryData@@QAEXH@Z"
+        },
+        {
+          "address": "0x00633d90",
+          "name": "?FindTileForItem@InventoryData@@QAEPAVInventoryTile@@PAVBaseObject@@PAVItemData@@H@Z"
         },
         {
           "address": "0x00633e40",
@@ -4574,6 +4590,10 @@
         {
           "address": "0x004b5f50",
           "name": "?AddMaster@TES3File@@QAEXPBD@Z"
+        },
+        {
+          "address": "0x004b6040",
+          "name": "?HasAlteredMasters@TES3File@@QAE_NXZ"
         },
         {
           "address": "0x004b6190",
@@ -118157,6 +118177,10 @@
           "name": "?UpdateCollisionGroupsForActiveCells@DataHandler@@QAEX_N@Z"
         },
         {
+          "address": "0x0048ef40",
+          "name": "?FindMarkerNearPlayer@DataHandler@@QAEPAVReference@@PAVStatic@@@Z"
+        },
+        {
           "address": "0x00487070",
           "name": "?UnloadCells@DataHandler@@QAEX_N@Z"
         },
@@ -120977,6 +121001,10 @@
           "name": "??0OwnedWindow@@QAE@HPAX@Z"
         },
         {
+          "address": "0x004edcd0",
+          "name": "?Destroy@PartSet@@QAEXXZ"
+        },
+        {
           "address": "0x00473100",
           "name": "?RemoveHairAndNotify@BodyPartManager@@QAEXXZ"
         },
@@ -122079,6 +122107,10 @@
           "name": "??1LandTexture@@UAE@XZ"
         },
         {
+          "address": "0x004c96c0",
+          "name": "?CopyFrom@LandTexture@@QAEXPAV1@H@Z"
+        },
+        {
           "address": "0x004c97c0",
           "name": "?LoadObjectSpecific@LandTexture@@UAE_NPAVTES3File@@@Z"
         },
@@ -122637,6 +122669,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00464fb0",
+          "name": "?BeginCommand@@YAXPAVMagicSourceInstance@@PAUMagicEffectInstance@@@Z"
+        },
+        {
           "address": "0x00465670",
           "name": "?RemoveCreatedItem@@YAXPAUMagicEffectInstance@@H@Z"
         },
@@ -123049,6 +123085,16 @@
         {
           "address": "0x00541a90",
           "name": "?StartCastAnimation@ActorAnimationController@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_barter_tile_click.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a4180",
+          "name": "?UI_BarterClickTile@@YA_NPAVElement@@HHH0@Z"
         }
       ]
     }

@@ -463,43 +463,36 @@ void TES3File::AddMaster(const char* pcName) {
 }
 
 // True when a master on disk no longer has the size recorded for it.
-// NOT MATCHING YET (0x004b6040): the original calls GetCount on the name list
-// first, holding that list in eax and the size list in edi (324 bytes); ours
-// call the other first or swap registers (322-325). Tried: swapped comparison,
-// cached counts, nested and early-return conditions, list pointer locals,
-// assignment in the condition, and an inline same-count helper. Retried with
-// helpers fixing the parameter and call order (322 or 327); writing the test as
-// a difference against 0 leaves one byte (sub for cmp), so the order of the
-// calls is right-hand first.
 bool TES3File::HasAlteredMasters() {
-    if (m_pMasterNames && m_pMasterFileSizes && m_pMasterNames->GetCount() == m_pMasterFileSizes->GetCount()) {
-    StlList::Node* pName = m_pMasterNames->GetHead();
-    StlList::Node* pSize = m_pMasterFileSizes->GetHead();
-    bool bAltered = false;
-    while (pName) {
-        char* pcBuffer = g_kThreadSafeStringBuffer.Get();
-        sprintf(pcBuffer, "Data Files\\%s", pName->m_pData);
-        unsigned int* pRecorded = (unsigned int*)pSize->m_pData;
-        WIN32_FIND_DATAA kFindData;
-        HANDLE hFind = FindFirstFileA(pcBuffer, &kFindData);
-        if (hFind != INVALID_HANDLE_VALUE) {
-            FindClose(hFind);
-            if (kFindData.nFileSizeLow != pRecorded[0] || kFindData.nFileSizeHigh != pRecorded[1]) {
-                if (m_uiFlags & 0x20) {
-                    bool bOldSuppress = g_bSuppressWarningDialog;
-                    g_bSuppressWarningDialog = true;
-                    ReportWarning("Required file '%s' has been altered since this file was saved.", pName->m_pData);
-                    g_bSuppressWarningDialog = bOldSuppress;
+    WIN32_FIND_DATAA kFindData;
+    if (m_pMasterNames && m_pMasterFileSizes && m_pMasterFileSizes->GetCount() == m_pMasterNames->GetCount()) {
+        StlList::Node* pName = m_pMasterNames->GetHead();
+        StlList::Node* pSize = m_pMasterFileSizes->GetHead();
+        bool bAltered = false;
+        while (pName) {
+            char* pcBuffer = g_kThreadSafeStringBuffer.Get();
+            const char* pcName = (const char*)pName->m_pData;
+            sprintf(pcBuffer, "Data Files\\%s", pcName);
+            unsigned int* pRecorded = (unsigned int*)pSize->m_pData;
+            HANDLE hFind = FindFirstFileA(pcBuffer, &kFindData);
+            if (hFind != INVALID_HANDLE_VALUE) {
+                FindClose(hFind);
+                if (kFindData.nFileSizeLow != pRecorded[0] || kFindData.nFileSizeHigh != pRecorded[1]) {
+                    if (m_uiFlags & 0x20) {
+                        bool bOldSuppress = g_bSuppressWarningDialog;
+                        g_bSuppressWarningDialog = true;
+                        ReportWarning("Required file '%s' has been altered since this file was saved.", pName->m_pData);
+                        g_bSuppressWarningDialog = bOldSuppress;
+                    }
+                    bAltered = true;
                 }
+            } else if (pRecorded[0] || pRecorded[1]) {
                 bAltered = true;
             }
-        } else if (pRecorded[0] || pRecorded[1]) {
-            bAltered = true;
+            pName = m_pMasterNames->GetNextNode(pName);
+            pSize = m_pMasterFileSizes->GetNextNode(pSize);
         }
-        pName = m_pMasterNames->GetNextNode(pName);
-        pSize = m_pMasterFileSizes->GetNextNode(pSize);
-    }
-    return bAltered;
+        return bAltered;
     }
     return false;
 }

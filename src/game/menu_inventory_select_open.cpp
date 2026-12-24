@@ -17,7 +17,7 @@ extern UI_ID g_idMenuInventorySelect_object_refr;        // 0x007d3c96
 Element* __cdecl CreateSkillsMenu(UI_ID id);             // 0x00595400
 // Variadic: callers pass five or eight arguments, and a short among the
 // extras is sign-extended.
-bool FUN_00587970(Element* pMenu, UI_ID idMenu, UI_ID idPrompt, ...);   // 0x00587970
+bool UI_RestoreSavedLayout(Element* pMenu, UI_ID idMenu, UI_ID idPrompt, ...);   // 0x00587970
 void UI_BuildInventorySelectMenu(Element* pMenu);        // 0x005d3390: working name
 bool UI_ScrollStepEvent(Element* pElement, int iEvent, int iA, int iB);   // 0x00649bb0
 void __cdecl UI_IsConsoleEvent();                        // 0x0058f790
@@ -31,7 +31,7 @@ void UI_SaveMenuPosition(Element* pMenu, int iUnknown);  // 0x00596fa0
 // (add esp,4) while loading the next call's arguments, ours merges it into
 // that call's add esp,0x18. UI_OpenRestMenu (0x00610170) has the same
 // difference. Tried: the creator through an inline wrapper, its result in a
-// second local, the creator and FUN_00587970 declared variadic, and the scroll
+// second local, the creator and UI_RestoreSavedLayout declared variadic, and the scroll
 // pane id in a local, and the setup call through an inline wrapper or in its
 // own block. TES3_ShowScrollMenu (0x006138a0) pops the same way.
 // Opens the menu on pObject's inventory; pfnPicked runs when an item is
@@ -40,7 +40,7 @@ void __cdecl TES3_UI_showInventorySelectMenu(void* pObject, void (*pfnPicked)(),
     Element* pMenu = UI_FindMenu(g_idMenuInventorySelect);
     if (!pMenu) {
         pMenu = CreateSkillsMenu(g_idMenuInventorySelect);
-        if (!FUN_00587970(pMenu, g_idMenuInventorySelect, g_idMenuInventorySelect_prompt,
+        if (!UI_RestoreSavedLayout(pMenu, g_idMenuInventorySelect, g_idMenuInventorySelect_prompt,
                           g_idMenuInventorySelect_scrollpane, 0xFFFF80B4))
             UI_BuildInventorySelectMenu(pMenu);
         pMenu->SetProperty((Property)0xFFFF8036, (int)UI_ScrollStepEvent, 0x20);

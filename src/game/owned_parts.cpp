@@ -14,13 +14,10 @@ public:
     PartChain* m_pChain;                        // +0x10
 };
 
-// NOT MATCHING YET (0x004edcd0): 2 bytes short; the original loop ends with
-// `test ebx,ebx; ja` where ours ends with `jne`.
 void PartSet::Destroy() {
     operator delete(m_pcName);
-    for (unsigned int i = 3; i > 0; i--) {
-        delete m_apParts[i - 1];
-    }
+    unsigned int i = 3;
+    while (i-- > 0) delete m_apParts[i];
     DeleteChain(m_pChain);
 }
 

@@ -1385,3 +1385,17 @@ although no other store is visible, is cleared and tested on the way:
 `if (!p) bResult = false; if (!bResult) { ...; return false; }`, with another
 exit that clears it and uses `break`. VC6 removes those stores but no longer
 treats the variable as a constant (`AddMasterFiles`).
+
+## A countdown that ends with `test; ja`
+
+`while (i-- > 0) delete p[i];` with an unsigned counter decrements first and
+then tests the old value (`test ebx,ebx; ja`). `for (i = 3; i > 0; i--)` with
+`p[i - 1]` ends with a plain `jne` (`PartSet::Destroy`).
+
+## A copied field that goes through a temporary
+
+`int iIndex = pFrom->m_iIndex; m_iIndex = iIndex;` can give the original's
+register order where the direct assignment does not (`LandTexture::CopyFrom`).
+The reverse also happens: a local for a member that is read twice can cost a
+reload (`ContainerInstance::SaveRecordSpecific`). Try both when only scratch
+registers differ.
