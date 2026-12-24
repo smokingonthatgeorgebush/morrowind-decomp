@@ -85,7 +85,7 @@ Reference* Cell::GetFirstReference() {
 // The first reference of pList whose target ID matches; with bSkipDeleted a
 // match flagged deleted (bit 5) is passed over. The same body is inlined once
 // per list in GetReferenceBySourceID.
-Reference* __stdcall FindReferenceByTargetID(unsigned int uiTargetID, bool bSkipDeleted, ReferenceList* pList) {
+Reference* Cell::FindReferenceByTargetID(unsigned int uiTargetID, bool bSkipDeleted, ReferenceList* pList) {
     if (!pList) return 0;
     Reference* pReference = pList->GetHead();
     while (pReference) {
@@ -99,7 +99,7 @@ Reference* __stdcall FindReferenceByTargetID(unsigned int uiTargetID, bool bSkip
     return 0;
 }
 
-Reference* __stdcall FindReferenceBySourceID(unsigned int uiSourceID, bool bSkipDeleted, ReferenceList* pList) {
+Reference* Cell::FindReferenceBySourceID(unsigned int uiSourceID, bool bSkipDeleted, ReferenceList* pList) {
     if (!pList) return 0;
     Reference* pReference = pList->GetHead();
     while (pReference) {
@@ -342,8 +342,9 @@ void Cell::AddMovedReference(Reference* pReference) {
     }
 }
 
-// NOT MATCHING YET (0x004dc0a0): the same code with the reference and the
-// moved-reference entry in each other's registers, 4 bytes longer.
+// Moves a reference into this cell. The cell it came from keeps an entry for it
+// if it is from a master file; coming back drops the entry. The last part is
+// InsertReference without the test for a missing object.
 void Cell::AddReference(Reference* pReference) {
     if (!pReference) return;
     if (pReference->GetFromMaster() || pReference->GetLeveledBaseReference()) {
@@ -364,7 +365,17 @@ void Cell::AddReference(Reference* pReference) {
         }
     }
     if (pReference->GetOwningCollection()) pReference->GetOwningCollection()->Remove(pReference);
-    InsertReference(pReference);
+    switch (pReference->m_pBaseObject->m_kObjectType.Get()) {
+    case 'AERC':
+    case 'CERC':
+    case 'CCPN':
+    case '_CPN':
+        m_kActors.PushBack(pReference);
+        break;
+    default:
+        m_kPersistentRefs.PushBack(pReference);
+        break;
+    }
 }
 
 void Cell::AddMapNote(const float* pfPosition, int iUnknown08, const char* pcText) {

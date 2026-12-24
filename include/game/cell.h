@@ -284,8 +284,14 @@ public:
     // Searches the actor, persistent and temporary lists; with bSkipDeleted
     // a match flagged deleted is passed over.
     Reference* GetReferenceBySourceID(unsigned int uiSourceID, bool bSkipDeleted);   // 0x004dbab0
+    // The same in one of the cell's lists. Working names.
+    Reference* FindReferenceByTargetID(unsigned int uiTargetID, bool bSkipDeleted, ReferenceList* pList);   // 0x004dba10
+    Reference* FindReferenceBySourceID(unsigned int uiSourceID, bool bSkipDeleted, ReferenceList* pList);   // 0x004dba60
     // Working names.
     Reference* FindReferenceOfObject(BaseObject* pObject, bool bSkipDeleted);   // 0x004dbd60
+    Reference* FindReferenceOfID(const char* pcID, bool bSkipDeleted);          // 0x004dbbc0: working name
+    // iType is 'NPC_', 'CREA' or another object type (MWSE getFirstObjectOfType).
+    Reference* GetFirstReferenceOfType(int iType, bool bSkipDeleted);           // 0x004dbef0
     virtual void SetName(const char* pcName);                 // 0x10C (override): 0x004e25e0
     // Working name: the region of an exterior cell (and of an interior cell
     // flagged to behave like one).
@@ -350,8 +356,5 @@ MW_ASSERT_SIZE(Cell, 0x94);
 // *piNextTag is then the subrecord it stopped at. Working names.
 bool LoadLeveledReference(Reference* pReference, Reference* pLeveled, TES3File* pFile, bool bMustBeInMaster,
     bool bAddToCell, Cell* pCell, int* piNextTag);   // 0x004de0a0
-
-// Like FindReferenceByTargetID, on the source ID. Working name.
-Reference* __stdcall FindReferenceBySourceID(unsigned int uiSourceID, bool bSkipDeleted, ReferenceList* pList);   // 0x004dba60
 
 #endif // GAME_CELL_H
