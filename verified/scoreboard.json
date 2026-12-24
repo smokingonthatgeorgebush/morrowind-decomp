@@ -1,0 +1,35 @@
+[
+  {
+    "name": "smokingonthatgeorgebush",
+    "login": "smokingonthatgeorgebush",
+    "avatar": "https://avatars.githubusercontent.com/u/360541823?s=56",
+    "functions": 23497,
+    "bytes": 983302,
+    "with": [
+      {
+        "name": "Claude Opus 5.5",
+        "bytes": 507685
+      },
+      {
+        "name": "Claude Sonnet 5.5",
+        "bytes": 251959
+      },
+      {
+        "name": "Claude Code",
+        "bytes": 135105
+      },
+      {
+        "name": "DeepSeek Flash",
+        "bytes": 23501
+      },
+      {
+        "name": "Claude Opus 5",
+        "bytes": 2752
+      },
+      {
+        "name": "DeepSeek V4 Pro",
+        "bytes": 350
+      }
+    ]
+  }
+]
