@@ -12,16 +12,16 @@ void WeatherController::UpdateMoons(int iArg) {
     m_pMoonMasser->FUN_00444e20(iArg);
 }
 
-void WeatherWithThunder::StopAmbientSound() {
+void WeatherRain::StopAmbientSound() {
     m_bSoundPlaying = false;
-    m_bThunderPlaying = false;
+    m_bRainSoundPlaying = false;
     if (m_pSound) {
         m_pSound->Stop();
         m_pSound->Release(0);
     }
-    if (m_pThunderSound) {
-        m_pThunderSound->Stop();
-        m_pThunderSound->Release(0);
+    if (m_pRainSound) {
+        m_pRainSound->Stop();
+        m_pRainSound->Release(0);
     }
 }
 
