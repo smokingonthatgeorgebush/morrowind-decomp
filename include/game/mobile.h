@@ -751,7 +751,8 @@ public:
     EquipmentStack* m_pReadiedAmmo;        // +0x38C
     EquipmentStack* m_pReadiedShield;      // +0x390
     EquipmentStack* m_pTorchSlot;          // +0x394
-    char m_pad398[0x3A0 - 0x398];          // not declared by MWSE either
+    char m_pad398[0x39C - 0x398];          // not declared by MWSE either
+    NiNode* m_pArrowBone;                  // +0x39C: where readied ammunition hangs, found by ResolveArrowBone
     void* m_pList3A0;                      // +0x3A0: an owned std::list
     char m_pad3A4[0x3B0 - 0x3A4];
 };

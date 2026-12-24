@@ -11,9 +11,8 @@ static inline Inventory* GetMenuInventory(Element* pMenu, const UI_ID& idPropert
     return (Inventory*)pMenu->GetProperty(kKey, 8, 0, 0).m_pPointer;
 }
 
-// NOT MATCHING YET (0x00632330): right size; ours keeps the iterator in edi and
-// the inventory in ebx, the reverse of the original. Declaration order, an
-// iterator outside the loop and an inline lookup did not change it.
+// Without bRemoveItems only the tile goes. With it, the items of an equipped
+// inventory tile leave the player's inventory too.
 void InventoryData::RemoveTile(InventoryTile* pTile, bool bRemoveItems) {
     for (std::vector<InventoryTile*>::iterator it = m_vecTiles.begin(); it != m_vecTiles.end(); it++) {
         InventoryTile* pCurrent = *it;
@@ -43,8 +42,8 @@ void InventoryData::RemoveTile(InventoryTile* pTile, bool bRemoveItems) {
                 }
                 }
                 if (pInventory && (pTile->m_uiFlags & 8) && pTile->m_iTileType == 2) {
-                    pInventory->RemoveItemCount(g_pWorldController->GetMobilePlayer(), pTile->m_pItem,
-                                                pTile->m_pItemData, pTile->m_iCount, false);
+                    pInventory->RemoveItemCount(g_pWorldController->GetMobilePlayer(), pTile->GetItem(),
+                                                pTile->GetItemData(), pTile->GetCount(), false);
                 }
             }
             m_vecTiles.erase(it);

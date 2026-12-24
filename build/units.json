@@ -2067,6 +2067,10 @@
         {
           "address": "0x00633ec0",
           "name": "?SetItemTileCount@InventoryData@@QAEXPAVBaseObject@@H@Z"
+        },
+        {
+          "address": "0x00633d10",
+          "name": "?RemoveEquippedTiles@InventoryData@@QAEHPAVActor@@H@Z"
         }
       ]
     },
@@ -2381,6 +2385,36 @@
       ]
     },
     {
+      "source": "src/game/menu_inventory_tile_count.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d0fc0",
+          "name": "?SetInventoryTileCount@@YAXPAVInventoryTile@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_load_ammo.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005280f0",
+          "name": "?LoadReadiedAmmo@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/inventory_remove_tile.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00632330",
+          "name": "?RemoveTile@InventoryData@@QAEXPAVInventoryTile@@_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_inventory.cpp",
       "module": "game",
       "functions": [
@@ -2391,6 +2425,14 @@
         {
           "address": "0x005ce130",
           "name": "?UI_EquipInventoryTileToPlayer@@YA_NPAVInventoryTile@@H@Z"
+        },
+        {
+          "address": "0x004cf0b0",
+          "name": "?SetAtGrow@ItemDataArray@@QAEIIABQAVItemData@@@Z"
+        },
+        {
+          "address": "0x004975d0",
+          "name": "?SetAt@ItemDataArray@@QAEXIABQAVItemData@@@Z"
         }
       ]
     },
@@ -118849,10 +118891,6 @@
         {
           "address": "0x004974a0",
           "name": "??_GItemDataArray@@UAEPAXI@Z"
-        },
-        {
-          "address": "0x004975d0",
-          "name": "?SetAt@ItemDataArray@@QAEXIABQAVItemData@@@Z"
         }
       ]
     },
@@ -118923,6 +118961,10 @@
         {
           "address": "0x00631680",
           "name": "?SetFromReference@InventoryTile@@QAEXPAVReference@@HIH@Z"
+        },
+        {
+          "address": "0x00632fc0",
+          "name": "?AddTile@InventoryData@@QAEPAVInventoryTile@@PAV2@@Z"
         }
       ]
     },

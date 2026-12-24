@@ -53,14 +53,12 @@ void InventoryData::SetItemTileCount(BaseObject* pItem, int iCount) {
     }
 }
 
-// NOT MATCHING YET (0x00633d10): ours keeps the tile type in ebp and reloads
-// the actor; the original does the reverse (2 bytes shorter).
 int InventoryData::RemoveEquippedTiles(Actor* pActor, int iTileType) {
     int iRemoved = 0;
     for (std::vector<InventoryTile*>::iterator it = m_vecTiles.begin(); it != m_vecTiles.end(); it++) {
         InventoryTile* pTile = *it;
-        if (iTileType == pTile->m_iTileType && pActor->GetEquippedItemExact(pTile->m_pItem, pTile->m_pItemData)) {
-            if (pTile->m_iCount >= 2 && pTile->m_pItem->m_kObjectType.Get() == 'TOLC') {
+        if (pTile->m_iTileType == iTileType && pActor->GetEquippedItemExact(pTile->GetItem(), pTile->GetItemData())) {
+            if (pTile->m_iCount >= 2 && pTile->GetItem()->m_kObjectType.Get() == 'TOLC') {
                 pTile->m_iCount--;
             } else {
                 RemoveTile(pTile, false);

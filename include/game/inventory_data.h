@@ -120,9 +120,10 @@ public:
     int AddStackTiles(ItemStack* pStack, int iTileType, Inventory* pInventory, int iUnused, InventoryTile* pSource);   // 0x00633400
     void SortTiles(int iTileType);   // 0x00631ea0: working name
     // Working names. SplitTile takes iCount items off a tile and returns the
-    // new tile that holds them; AddTile puts a tile (back) in the list.
+    // new tile that holds them. AddTile merges a tile with an equal one that is
+    // already listed, and returns the tile that is left.
     InventoryTile* SplitTile(InventoryTile** ppTile, int iCount);   // 0x00632ae0
-    void AddTile(InventoryTile* pTile);                             // 0x00632fc0
+    InventoryTile* AddTile(InventoryTile* pTile);                   // 0x00632fc0
     void AddInventoryItems(Inventory* pInventory, int iTileType);   // 0x00633510
 
     std::vector<InventoryTile*> m_vecTiles;  // +0x00

@@ -72,9 +72,10 @@ struct ItemDataArray {
         operator delete(ppOld);
     }
 
-    void SetAtGrow(unsigned int uiIndex, ItemData* const& rpItemData) {   // 0x004cf0b0
+    unsigned int SetAtGrow(unsigned int uiIndex, ItemData* const& rpItemData) {   // 0x004cf0b0
         if (uiIndex >= m_uiMaxSize) SetSize(uiIndex + m_uiGrowBy);
         SetAt(uiIndex, rpItemData);
+        return uiIndex;
     }
 
     // NiTArray::AddFirstEmpty, for an element that may be null.
@@ -126,7 +127,21 @@ struct ItemDataArray {
         return pItemData;
     }
 
-    void SetAt(unsigned int uiIndex, ItemData* const& rpItemData);   // 0x004975d0
+    void SetAt(unsigned int uiIndex, ItemData* const& rpItemData) {   // 0x004975d0
+        if (uiIndex < m_uiMaxSize) {
+            if (uiIndex >= m_uiSize) {
+                m_uiSize = uiIndex + 1;
+                if (rpItemData) m_uiFilled++;
+            } else {
+                if (rpItemData) {
+                    if (!m_pData[uiIndex]) m_uiFilled++;
+                } else {
+                    if (m_pData[uiIndex]) m_uiFilled--;
+                }
+            }
+            m_pData[uiIndex] = rpItemData;
+        }
+    }
 
     // NiTArray::RemoveAt, without shrinking.
     void RemoveAt(unsigned int uiIndex) {
