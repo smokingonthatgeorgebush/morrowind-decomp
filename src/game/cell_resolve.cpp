@@ -34,14 +34,24 @@ void Cell::ResolveReferences(NonDynamicData* pData) {
     }
 }
 
-static inline Reference* FindReferenceOf(ReferenceList* pList, BaseObject* pObject) {
+static inline Reference* FindReferenceOf(ReferenceList* pList, BaseObject* pObject, bool bSkipDeleted) {
     if (pList && pObject) {
         for (Reference* pReference = pList->GetHead(); pReference; pReference = pList->GetNext(pReference)) {
             PhysicalObject* pBase = pReference->m_pBaseObject;
-            if (pBase && !pReference->GetDeleted()) {
+            if (pBase && (!bSkipDeleted || !pReference->GetDeleted())) {
                 if (pBase == pObject) return pReference;
                 if (pBase->IsActorInstance() && ((Actor*)pBase)->GetBaseActor() == pObject) return pReference;
             }
+        }
+    }
+    return 0;
+}
+
+static inline Reference* FindReferenceOfType(ReferenceList* pList, int iType, bool bSkipDeleted) {
+    if (!pList) return 0;
+    for (Reference* pReference = pList->GetHead(); pReference; pReference = pList->GetNext(pReference)) {
+        if (pReference->m_pBaseObject->m_kObjectType.Get() == iType && (!bSkipDeleted || !pReference->GetDeleted())) {
+            return pReference;
         }
     }
     return 0;
@@ -52,10 +62,10 @@ Reference* Cell::GetNorthMarker() {
         Reference* pReference = 0;
         switch (i) {
         case 0:
-            pReference = FindReferenceOf(&m_kPersistentRefs, g_pNorthMarker);
+            pReference = FindReferenceOf(&m_kPersistentRefs, g_pNorthMarker, true);
             break;
         case 1:
-            pReference = FindReferenceOf(&m_kTemporaryRefs, g_pNorthMarker);
+            pReference = FindReferenceOf(&m_kTemporaryRefs, g_pNorthMarker, true);
             break;
         }
         if (pReference) return pReference;
@@ -63,7 +73,43 @@ Reference* Cell::GetNorthMarker() {
     return 0;
 }
 
-// NOT MATCHING YET (0x004dbd60): Cell::FindReferenceOfObject searches the
-// actor list for actors, else the persistent then temporary lists, with
-// FindReferenceOf and a skip-deleted argument. The loops match; the switch's
-// exits are laid out 2 to 8 bytes longer than the original in every shape tried.
+// The first reference to an object, or to an instance of it: among the actors
+// for an actor, else among the persistent and then the temporary references.
+Reference* Cell::FindReferenceOfObject(BaseObject* pObject, bool bSkipDeleted) {
+    Reference* pReference = 0;
+    if (pObject) {
+        switch (pObject->m_kObjectType.Get()) {
+        case 'AERC':
+        case 'CERC':
+        case 'CCPN':
+        case '_CPN':
+            return FindReferenceOf(&m_kActors, pObject, bSkipDeleted);
+        default:
+            pReference = FindReferenceOf(&m_kPersistentRefs, pObject, bSkipDeleted);
+            if (!pReference) return FindReferenceOf(&m_kTemporaryRefs, pObject, bSkipDeleted);
+            break;
+        }
+    }
+    return pReference;
+}
+
+Reference* Cell::FindReferenceOfID(const char* pcID, bool bSkipDeleted) {
+    BaseObject* pObject = g_pDataHandler->GetNonDynamicData()->ResolveObject(pcID);
+    if (!pObject) return 0;
+    return FindReferenceOfObject(pObject, bSkipDeleted);
+}
+
+// Only NPCs and creatures are looked for among the actors.
+Reference* Cell::GetFirstReferenceOfType(int iType, bool bSkipDeleted) {
+    Reference* pReference;
+    if (iType == '_CPN' || iType == 'AERC') {
+        pReference = FindReferenceOfType(&m_kActors, iType, bSkipDeleted);
+        if (pReference) return pReference;
+    } else {
+        pReference = FindReferenceOfType(&m_kPersistentRefs, iType, bSkipDeleted);
+        if (pReference) return pReference;
+        pReference = FindReferenceOfType(&m_kTemporaryRefs, iType, bSkipDeleted);
+        if (pReference) return pReference;
+    }
+    return pReference;
+}

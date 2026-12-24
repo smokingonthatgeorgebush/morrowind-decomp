@@ -1469,3 +1469,22 @@ the headers declare. Three unrelated additions to three headers moved 7 bytes of
 `UI_EquipInventoryTileToPlayer`; leaving out any one of them put it right. After
 changing a shared header run the full build, and try moving a declaration that
 only one file needs into that file.
+
+## A search that returns what it found
+
+`if (list) for (...) if (match) return p; return 0;` as an inline helper leaves
+the caller's return paths to tell how each result was passed on. All three give
+the same instructions for the loop itself:
+
+- `p = Find(a); if (p) return p; ... return p;` tests the result again and ends
+  in the shared epilogue (`Cell::GetFirstReferenceOfType`, 0x004dbef0).
+- `if (!p) return Find(b);` returns from inside the second loop
+  (`Cell::FindReferenceOfObject`, 0x004dbd60).
+- `p = Find(a); if (!p) p = Find(b);` stores each result before testing it.
+
+## `mov ecx,this` before a call that ignores it
+
+A callee that pops its own arguments and never reads `ecx` can still be a
+method. If its callers load `ecx` with their `this` before each call, declare it
+as one instead of `__stdcall`: the extra uses also decide whether the caller
+keeps `this` in a register (`Cell::FindReferenceBySourceID`, 0x004dba60).

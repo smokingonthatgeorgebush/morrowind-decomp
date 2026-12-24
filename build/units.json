@@ -919,6 +919,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004dc0a0",
+          "name": "?AddReference@Cell@@QAEXPAVReference@@@Z"
+        },
+        {
           "address": "0x004db4d0",
           "name": "??1CellMovedReference@@QAE@XZ"
         },
@@ -944,11 +948,11 @@
         },
         {
           "address": "0x004dba10",
-          "name": "?FindReferenceByTargetID@@YGPAVReference@@I_NPAVReferenceList@@@Z"
+          "name": "?FindReferenceByTargetID@Cell@@QAEPAVReference@@I_NPAVReferenceList@@@Z"
         },
         {
           "address": "0x004dba60",
-          "name": "?FindReferenceBySourceID@@YGPAVReference@@I_NPAVReferenceList@@@Z"
+          "name": "?FindReferenceBySourceID@Cell@@QAEPAVReference@@I_NPAVReferenceList@@@Z"
         },
         {
           "address": "0x004dbab0",
@@ -118683,9 +118687,31 @@
       ]
     },
     {
+      "source": "src/game/cell_store_temporary.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ddde0",
+          "name": "?StoreTemporaryRefs@Cell@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/cell_resolve.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x004dbef0",
+          "name": "?GetFirstReferenceOfType@Cell@@QAEPAVReference@@H_N@Z"
+        },
+        {
+          "address": "0x004dbbc0",
+          "name": "?FindReferenceOfID@Cell@@QAEPAVReference@@PBD_N@Z"
+        },
+        {
+          "address": "0x004dbd60",
+          "name": "?FindReferenceOfObject@Cell@@QAEPAVReference@@PAVBaseObject@@_N@Z"
+        },
         {
           "address": "0x004db8c0",
           "name": "?ResolveReferences@Cell@@QAEXPAVNonDynamicData@@@Z"
