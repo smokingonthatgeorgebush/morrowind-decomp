@@ -9,6 +9,10 @@ public:
     void OnPlayerWakeUp();   // called when the player wakes up
     // Moves the water to the central grid cell. Working name; the linker folded it with 0x0048a540.
     void SetCentralGrid(int iX, int iY);   // 0x0051ba20
+    float GetUnderwaterFrequency() { return m_fUnderwaterFrequency; }
+
+    char m_pad00[0x60];
+    float m_fUnderwaterFrequency;          // +0x60: what sounds are slowed to under water; working name
 };
 
 float GetCurrentWaterLevel();                      // 0x0051d760: working name; the water level

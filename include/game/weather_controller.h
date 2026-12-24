@@ -95,7 +95,7 @@ public:
           m_kSunSunset(0.0f, 0.0f, 0.0f), m_kSunNight(0.0f, 0.0f, 0.0f),
           m_kSunDiscSunset(0.0f, 0.0f, 0.0f) {
         m_iIndex = -1;
-        m_bUnknown20D = false;
+        m_bWasUnderwater = false;
         m_fTransitionDelta = 0.1f;
         m_fCloudsMaxPercent = 1.0f;
         m_fGlareView = 1.0f;
@@ -105,7 +105,11 @@ public:
         m_fCloudSpeed = 0.0f;
     }
     virtual ~Weather() {}                  // the vtable is at +0x00
-    void StopAmbientSound();               // 0x00451350
+    // Moves what falls and blows, and starts and stops the sounds. fStrength
+    // is how much of this weather there is, from 0 to 1. Working name.
+    virtual void Update(float fStrength, float fDeltaTime) = 0;
+    virtual void StopAmbientSound();       // 0x00451350
+    virtual void UpdateSoundVolume();      // 0x00446170: working name
 
     int m_iIndex;                      // +0x04: in the controller's m_apWeathers
     float m_fTransitionDelta;          // +0x08
@@ -138,7 +142,7 @@ public:
     char m_acCloudTexture[260];        // +0x104: path
     int m_iUnknown208;                 // +0x208: 0 to 4 by weather; never read
     bool m_bSoundPlaying;              // +0x20C
-    bool m_bUnknown20D;                // +0x20D
+    bool m_bWasUnderwater;             // +0x20D: when the sound was last updated
     char m_acAmbientSoundID[260];      // +0x20E
     Sound* m_pSound;                   // +0x314: the ambient loop
 };
@@ -150,32 +154,38 @@ class WeatherClear : public Weather {
 public:
     WeatherClear(WeatherController* pController);   // 0x00446320
     virtual ~WeatherClear();                     // 0x00446d60
+    virtual void Update(float fStrength, float fDeltaTime);   // 0x00446de0
 };
 
 class WeatherCloudy : public Weather {
 public:
     WeatherCloudy(WeatherController* pController);   // 0x004470e0
     virtual ~WeatherCloudy();                    // 0x00447b00
+    virtual void Update(float fStrength, float fDeltaTime);   // 0x00447b80
 };
 
 class WeatherFoggy : public Weather {
 public:
     WeatherFoggy(WeatherController* pController);   // 0x00447f30
     virtual ~WeatherFoggy();                     // 0x00448910
+    virtual void Update(float fStrength, float fDeltaTime);   // 0x00448990
 };
 
 class WeatherOvercast : public Weather {
 public:
     WeatherOvercast(WeatherController* pController);   // 0x00448d40
     virtual ~WeatherOvercast();                  // 0x004497d0
+    virtual void Update(float fStrength, float fDeltaTime);   // 0x00449850
 };
 
 class WeatherRain : public Weather {
 public:
     WeatherRain(WeatherController* pController);   // 0x00449be0
     virtual ~WeatherRain();                      // 0x0044a740
+    virtual void Update(float fStrength, float fDeltaTime);   // 0x0044ab50
+    virtual void StopAmbientSound();       // 0x0044a7f0
+    virtual void UpdateSoundVolume();      // 0x0044a840
 
-    void StopAmbientSound();               // 0x0044a7f0
 
     char m_acRainSoundID[260];         // +0x318
     float m_fPrecipitationRadius;      // +0x41C around the player
@@ -193,6 +203,9 @@ class WeatherThunderstorm : public Weather {
 public:
     WeatherThunderstorm(WeatherController* pController);   // 0x0044b4c0
     virtual ~WeatherThunderstorm();              // 0x0044c1c0
+    virtual void Update(float fStrength, float fDeltaTime);   // 0x0044c760
+    virtual void StopAmbientSound();       // 0x0044c2c0
+    virtual void UpdateSoundVolume();      // 0x0044c360
 
     char m_aacThunderSoundIDs[4][260]; // +0x318
     char m_acRainSoundID[260];         // +0x728
@@ -216,6 +229,7 @@ class WeatherAshstorm : public Weather {
 public:
     WeatherAshstorm(WeatherController* pController);   // 0x0044d2b0
     virtual ~WeatherAshstorm();                  // 0x0044dd10
+    virtual void Update(float fStrength, float fDeltaTime);   // 0x0044ddb0
 
     float m_fStormOriginX;             // +0x318: the storm blows away from here
     float m_fStormOriginY;             // +0x31C
@@ -226,12 +240,13 @@ class WeatherBlight : public Weather {
 public:
     WeatherBlight(WeatherController* pController);   // 0x0044e470
     virtual ~WeatherBlight();                    // 0x0044ef20
+    virtual void Update(float fStrength, float fDeltaTime);   // 0x0044efb0
 
     float m_fStormOriginX;             // +0x318: as in WeatherAshstorm
     float m_fStormOriginY;             // +0x31C
-    IteratedList m_kList320;           // +0x320: purpose unknown
+    IteratedList m_kDiseases;          // +0x320: Spell*
     float m_fDiseaseChance;            // +0x334
-    float m_fDiseaseThreshold;         // +0x338: of the transition, before anyone falls ill
+    float m_fDiseaseMaxStrength;       // +0x338: 1; nobody falls ill above this strength
     float m_fStormThreshold;           // +0x33C
 };
 
@@ -239,6 +254,7 @@ class WeatherSnow : public Weather {
 public:
     WeatherSnow(WeatherController* pController);   // 0x0044f710
     virtual ~WeatherSnow();                      // 0x00450220
+    virtual void Update(float fStrength, float fDeltaTime);   // 0x004502a0
 
     float m_fPrecipitationRadius;      // +0x318 around the player
     float m_fPrecipitationHeightMin;   // +0x31C
@@ -252,6 +268,7 @@ class WeatherBlizzard : public Weather {
 public:
     WeatherBlizzard(WeatherController* pController);   // 0x004508c0
     virtual ~WeatherBlizzard();                  // 0x004512d0
+    virtual void Update(float fStrength, float fDeltaTime);   // 0x00451380
 
     float m_fStormThreshold;           // +0x318
 };
