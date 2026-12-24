@@ -2387,6 +2387,10 @@
         {
           "address": "0x005ce080",
           "name": "?UI_UpdateInventoryWindowTitle@@YAXXZ"
+        },
+        {
+          "address": "0x005ce130",
+          "name": "?UI_EquipInventoryTileToPlayer@@YA_NPAVInventoryTile@@H@Z"
         }
       ]
     },

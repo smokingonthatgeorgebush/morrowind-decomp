@@ -629,6 +629,8 @@ public:
     bool PickNewTarget();                                      // 0x00558b40
     // Working names. True with a thrown weapon, or ammunition that fits.
     bool HasUsableAmmo();                                      // 0x00528070
+    // Puts the readied ammunition on the readied weapon. Working name.
+    void LoadReadiedAmmo();                                    // 0x005280f0
     void ResetFriendlyActors();                                // 0x00521c80: leaves only itself
     void RestoreStatistics();                                  // 0x0052b970: unless dying or dead
     // Working names for those below.

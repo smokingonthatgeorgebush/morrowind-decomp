@@ -24,8 +24,31 @@ struct InventoryTileSource {
 };
 MW_ASSERT_SIZE(InventoryTileSource, 0x14);
 
+// Which tiles these are (m_iTileType). The other values have no known name.
+enum InventoryTileType {
+    TILE_TYPE_INVENTORY = 2,
+    TILE_TYPE_BARTER = 8,
+    TILE_TYPE_UNKNOWN_10 = 0x10    // also found and equipped by the inventory menu
+};
+
+// Values of m_uiFlags seen in the inventory menu. Working names.
+enum InventoryTileFlags {
+    TILE_FLAGS_BARTERED = 5,       // offered in a trade: can not be equipped
+    TILE_FLAGS_EQUIPPED = 8
+};
+
 class InventoryTile {
 public:
+    // GetItem and GetCount copy the field to a local on purpose: see the
+    // accessors in menu_inventory.cpp.
+    BaseObject* GetItem() { BaseObject* pItem = m_pItem; return pItem; }
+    ItemData* GetItemData() { return m_pItemData; }
+    void SetItemData(ItemData* pItemData) { m_pItemData = pItemData; }
+    int GetCount() { int iCount = m_iCount; return iCount; }
+    void SetElement(Element* pElement) { m_pElement = pElement; }
+    unsigned int GetFlags() { return m_uiFlags; }
+    void SetFlags(unsigned int uiFlags) { m_uiFlags = uiFlags; }
+
     // Fill the tile from a stack in an inventory, or from a placed reference.
     // Working names.
     void SetFromStack(BaseObject* pItem, ItemData* pItemData, int iTileType, Inventory* pInventory, int iCount,
@@ -96,6 +119,10 @@ public:
     // One tile for each item with data and one for the rest; returns how many.
     int AddStackTiles(ItemStack* pStack, int iTileType, Inventory* pInventory, int iUnused, InventoryTile* pSource);   // 0x00633400
     void SortTiles(int iTileType);   // 0x00631ea0: working name
+    // Working names. SplitTile takes iCount items off a tile and returns the
+    // new tile that holds them; AddTile puts a tile (back) in the list.
+    InventoryTile* SplitTile(InventoryTile** ppTile, int iCount);   // 0x00632ae0
+    void AddTile(InventoryTile* pTile);                             // 0x00632fc0
     void AddInventoryItems(Inventory* pInventory, int iTileType);   // 0x00633510
 
     std::vector<InventoryTile*> m_vecTiles;  // +0x00

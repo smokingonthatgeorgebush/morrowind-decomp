@@ -6,6 +6,24 @@
 #include <game/iterated_list.h>
 
 // A weapon's record data from the weight on, as a getter returns it.
+// MWSE's WeaponType.
+enum WeaponType {
+    WEAPON_TYPE_SHORT_BLADE_ONE_HAND = 0,
+    WEAPON_TYPE_LONG_BLADE_ONE_HAND = 1,
+    WEAPON_TYPE_LONG_BLADE_TWO_CLOSE = 2,
+    WEAPON_TYPE_BLUNT_ONE_HAND = 3,
+    WEAPON_TYPE_BLUNT_TWO_CLOSE = 4,
+    WEAPON_TYPE_BLUNT_TWO_WIDE = 5,
+    WEAPON_TYPE_SPEAR_TWO_WIDE = 6,
+    WEAPON_TYPE_AXE_ONE_HAND = 7,
+    WEAPON_TYPE_AXE_TWO_HAND = 8,
+    WEAPON_TYPE_BOW = 9,
+    WEAPON_TYPE_CROSSBOW = 10,
+    WEAPON_TYPE_THROWN = 11,
+    WEAPON_TYPE_ARROW = 12,
+    WEAPON_TYPE_BOLT = 13
+};
+
 struct WeaponData {
     float m_fWeight;                     // +0x00
     int m_iValue;                        // +0x04
