@@ -29,12 +29,19 @@ struct Moon {
 // derived from it, which makes the compiler copy it differently.
 struct WeatherColor {
     WeatherColor() {}
+    WeatherColor(float fR, float fG, float fB) { r = fR; g = fG; b = fB; }   // 0x004057e0 out of line
     WeatherColor(const WeatherColor& kColor) { r = kColor.r; g = kColor.g; b = kColor.b; }
     WeatherColor(const NiColor& kColor) { r = kColor.r; g = kColor.g; b = kColor.b; }
     WeatherColor& operator=(const WeatherColor& kColor) {
         r = kColor.r;
         g = kColor.g;
         b = kColor.b;
+        return *this;
+    }
+    WeatherColor& operator*=(float fScale) {
+        r *= fScale;
+        g *= fScale;
+        b *= fScale;
         return *this;
     }
     WeatherColor operator*(float fScale) const {
@@ -59,6 +66,7 @@ struct WeatherColor {
 
 // A direction in the weathers' data (see the note on Point3 above).
 struct WeatherVector {
+    WeatherVector() {}
     WeatherVector(float fX, float fY, float fZ) { x = fX; y = fY; z = fZ; }
     WeatherVector(const WeatherVector& kVector) { x = kVector.x; y = kVector.y; z = kVector.z; }
     WeatherVector& operator=(const WeatherVector& kVector) {
@@ -73,94 +81,179 @@ struct WeatherVector {
     float z;
 };
 
+// A type of weather. Its settings come from its section of Morrowind.ini.
 class Weather {
 public:
+    Weather()
+        : m_kAmbientSunrise(0.0f, 0.0f, 0.0f), m_kAmbientDay(0.0f, 0.0f, 0.0f),
+          m_kAmbientSunset(0.0f, 0.0f, 0.0f), m_kAmbientNight(0.0f, 0.0f, 0.0f),
+          m_kFogSunrise(0.0f, 0.0f, 0.0f), m_kFogDay(0.0f, 0.0f, 0.0f),
+          m_kFogSunset(0.0f, 0.0f, 0.0f), m_kFogNight(0.0f, 0.0f, 0.0f),
+          m_kSkySunrise(0.0f, 0.0f, 0.0f), m_kSkyDay(0.0f, 0.0f, 0.0f),
+          m_kSkySunset(0.0f, 0.0f, 0.0f), m_kSkyNight(0.0f, 0.0f, 0.0f),
+          m_kSunSunrise(0.0f, 0.0f, 0.0f), m_kSunDay(0.0f, 0.0f, 0.0f),
+          m_kSunSunset(0.0f, 0.0f, 0.0f), m_kSunNight(0.0f, 0.0f, 0.0f),
+          m_kSunDiscSunset(0.0f, 0.0f, 0.0f) {
+        m_iIndex = -1;
+        m_bUnknown20D = false;
+        m_fTransitionDelta = 0.1f;
+        m_fCloudsMaxPercent = 1.0f;
+        m_fGlareView = 1.0f;
+        m_fFogDepthNight = 1.0f;
+        m_fFogDepthDay = 1.0f;
+        m_fWindSpeed = 0.0f;
+        m_fCloudSpeed = 0.0f;
+    }
     virtual ~Weather() {}                  // the vtable is at +0x00
-    int m_iIndex;                          // +0x04
-    float m_fTransitionDelta;              // +0x08
-    float m_fGlareView;                    // +0x0C
-    WeatherController* m_pController;      // +0x10
-    WeatherColor m_kSkySunrise;        // +0x14
-    WeatherColor m_kSkyDay;            // +0x20
-    WeatherColor m_kSkySunset;         // +0x2C
-    WeatherColor m_kSkyNight;          // +0x38
+    void StopAmbientSound();               // 0x00451350
+
+    int m_iIndex;                      // +0x04: in the controller's m_apWeathers
+    float m_fTransitionDelta;          // +0x08
+    float m_fGlareView;                // +0x0C
+    WeatherController* m_pController;  // +0x10
+    WeatherColor m_kAmbientSunrise;    // +0x14
+    WeatherColor m_kAmbientDay;        // +0x20
+    WeatherColor m_kAmbientSunset;     // +0x2C
+    WeatherColor m_kAmbientNight;      // +0x38
     WeatherColor m_kFogSunrise;        // +0x44
     WeatherColor m_kFogDay;            // +0x50
     WeatherColor m_kFogSunset;         // +0x5C
     WeatherColor m_kFogNight;          // +0x68
-    WeatherColor m_kAmbientSunrise;    // +0x74
-    WeatherColor m_kAmbientDay;        // +0x80
-    WeatherColor m_kAmbientSunset;     // +0x8C
-    WeatherColor m_kAmbientNight;      // +0x98
+    WeatherColor m_kSkySunrise;        // +0x74
+    WeatherColor m_kSkyDay;            // +0x80
+    WeatherColor m_kSkySunset;         // +0x8C
+    WeatherColor m_kSkyNight;          // +0x98
     WeatherColor m_kSunSunrise;        // +0xA4
     WeatherColor m_kSunDay;            // +0xB0
     WeatherColor m_kSunSunset;         // +0xBC
     WeatherColor m_kSunNight;          // +0xC8
-    WeatherColor m_kSunDiscSunset;         // +0xD4
-    float m_fPrecipitationTilt;            // +0xE0: the angle the wind turns falling rain and snow by
+    WeatherColor m_kSunDiscSunset;     // +0xD4
+    float m_fPrecipitationTilt;        // +0xE0: the angle the wind turns falling rain and snow by
     WeatherVector m_kPrecipitationTiltAxis;   // +0xE4
-    char m_padF0[0xF4 - 0xF0];
-    float m_fFogDepthDay;                  // +0xF4
-    float m_fFogDepthNight;                // +0xF8
-    char m_padFC[0x100 - 0xFC];
-    float m_fUnknown100;                   // +0x100: blended across a change of weather
+    float m_fCloudsMaxPercent;         // +0xF0: how much of a transition the clouds take
+    float m_fFogDepthDay;              // +0xF4
+    float m_fFogDepthNight;            // +0xF8
+    float m_fCloudSpeed;               // +0xFC
+    float m_fWindSpeed;                // +0x100
+    char m_acCloudTexture[260];        // +0x104: path
+    int m_iUnknown208;                 // +0x208: 0 to 4 by weather; never read
+    bool m_bSoundPlaying;              // +0x20C
+    bool m_bUnknown20D;                // +0x20D
+    char m_acAmbientSoundID[260];      // +0x20E
+    Sound* m_pSound;                   // +0x314: the ambient loop
+};
+MW_ASSERT_SIZE(Weather, 0x318);
+
+// The ten weathers (MWSE names). Each destructor stops the looping sounds the
+// weather started.
+class WeatherClear : public Weather {
+public:
+    WeatherClear(WeatherController* pController);   // 0x00446320
+    virtual ~WeatherClear();                     // 0x00446d60
 };
 
-// A weather with a looping sound. Working names.
-class WeatherWithSound : public Weather {
+class WeatherCloudy : public Weather {
 public:
-    void StopAmbientSound();               // 0x00451350
-
-    char m_pad104[0x20C - 0x104];
-    bool m_bSoundPlaying;                  // +0x20C
-    char m_pad20D[0x314 - 0x20D];
-    Sound* m_pSound;                       // +0x314
+    WeatherCloudy(WeatherController* pController);   // 0x004470e0
+    virtual ~WeatherCloudy();                    // 0x00447b00
 };
 
-// The weathers that also play thunder. Working name.
-class WeatherWithThunder : public WeatherWithSound {
+class WeatherFoggy : public Weather {
 public:
+    WeatherFoggy(WeatherController* pController);   // 0x00447f30
+    virtual ~WeatherFoggy();                     // 0x00448910
+};
+
+class WeatherOvercast : public Weather {
+public:
+    WeatherOvercast(WeatherController* pController);   // 0x00448d40
+    virtual ~WeatherOvercast();                  // 0x004497d0
+};
+
+class WeatherRain : public Weather {
+public:
+    WeatherRain(WeatherController* pController);   // 0x00449be0
+    virtual ~WeatherRain();                      // 0x0044a740
+
     void StopAmbientSound();               // 0x0044a7f0
-    char m_pad318[0x434 - 0x318];
-    Sound* m_pThunderSound;                // +0x434
-    bool m_bThunderPlaying;                // +0x438
+
+    char m_acRainSoundID[260];         // +0x318
+    float m_fPrecipitationRadius;      // +0x41C around the player
+    float m_fPrecipitationHeightMin;   // +0x420
+    float m_fPrecipitationHeightMax;   // +0x424
+    float m_fPrecipitationThreshold;   // +0x428: of the transition, before any falls
+    float m_fPrecipitationEntranceSpeed; // +0x42C
+    float m_fMaxParticles;             // +0x430
+    Sound* m_pRainSound;               // +0x434
+    bool m_bRainSoundPlaying;          // +0x438
 };
+MW_ASSERT_OFFSET(WeatherRain, m_pRainSound, 0x434);
 
-// The ten weathers (MWSE names). Only their destructors are declared so far;
-// each stops the looping sounds it started.
-class WeatherClear : public WeatherWithSound { public: virtual ~WeatherClear(); };         // 0x00446d60
-class WeatherCloudy : public WeatherWithSound { public: virtual ~WeatherCloudy(); };       // 0x00447b00
-class WeatherFoggy : public WeatherWithSound { public: virtual ~WeatherFoggy(); };         // 0x00448910
-class WeatherOvercast : public WeatherWithSound { public: virtual ~WeatherOvercast(); };   // 0x004497d0
-class WeatherRain : public WeatherWithThunder { public: virtual ~WeatherRain(); };         // 0x0044a740
-class WeatherAshstorm : public WeatherWithSound { public: virtual ~WeatherAshstorm(); };   // 0x0044dd10
-class WeatherSnow : public WeatherWithSound { public: virtual ~WeatherSnow(); };           // 0x00450220
-class WeatherBlizzard : public WeatherWithSound { public: virtual ~WeatherBlizzard(); };   // 0x004512d0
-
-class WeatherThunderstorm : public WeatherWithSound {
+class WeatherThunderstorm : public Weather {
 public:
-    virtual ~WeatherThunderstorm();                      // 0x0044c1c0
+    WeatherThunderstorm(WeatherController* pController);   // 0x0044b4c0
+    virtual ~WeatherThunderstorm();              // 0x0044c1c0
 
-    char m_pad318[0x82C - 0x318];
-    Sound* m_apThunderSounds[4];                         // +0x82C
-    char m_pad83C[0x840 - 0x83C];
-    Sound* m_pRainSound;                                 // +0x840: working name
+    char m_aacThunderSoundIDs[4][260]; // +0x318
+    char m_acRainSoundID[260];         // +0x728
+    Sound* m_apThunderSounds[4];       // +0x82C
+    int m_iThunderSounds;              // +0x83C: how many are loaded
+    Sound* m_pRainSound;               // +0x840
+    float m_fThunderFrequency;         // +0x844
+    float m_fThunderThreshold;         // +0x848
+    float m_fPrecipitationRadius;      // +0x84C around the player
+    float m_fPrecipitationHeightMin;   // +0x850
+    float m_fPrecipitationHeightMax;   // +0x854
+    float m_fPrecipitationThreshold;   // +0x858: of the transition, before any falls
+    float m_fPrecipitationEntranceSpeed; // +0x85C
+    float m_fMaxParticles;             // +0x860
+    float m_fFlashDecrement;           // +0x864
+    bool m_bRainSoundPlaying;          // +0x868
 };
+MW_ASSERT_OFFSET(WeatherThunderstorm, m_pRainSound, 0x840);
 
-class WeatherBlight : public WeatherWithSound {
+class WeatherAshstorm : public Weather {
 public:
-    virtual ~WeatherBlight();                            // 0x0044ef20
+    WeatherAshstorm(WeatherController* pController);   // 0x0044d2b0
+    virtual ~WeatherAshstorm();                  // 0x0044dd10
 
-    char m_pad318[0x320 - 0x318];
-    IteratedList m_kList320;                             // +0x320: purpose unknown
+    float m_fStormOriginX;             // +0x318: the storm blows away from here
+    float m_fStormOriginY;             // +0x31C
+    float m_fStormThreshold;           // +0x320
 };
 
-// The cloud fields of a Weather, further along than Weather declares.
-struct WeatherClouds {
-    char m_pad00[0xF0];
-    float m_fCloudsMaxPercent;             // +0xF0
-    char m_padF4[0xFC - 0xF4];
-    void* m_pCloudTexture;                 // +0xFC
+class WeatherBlight : public Weather {
+public:
+    WeatherBlight(WeatherController* pController);   // 0x0044e470
+    virtual ~WeatherBlight();                    // 0x0044ef20
+
+    float m_fStormOriginX;             // +0x318: as in WeatherAshstorm
+    float m_fStormOriginY;             // +0x31C
+    IteratedList m_kList320;           // +0x320: purpose unknown
+    float m_fDiseaseChance;            // +0x334
+    float m_fDiseaseThreshold;         // +0x338: of the transition, before anyone falls ill
+    float m_fStormThreshold;           // +0x33C
+};
+
+class WeatherSnow : public Weather {
+public:
+    WeatherSnow(WeatherController* pController);   // 0x0044f710
+    virtual ~WeatherSnow();                      // 0x00450220
+
+    float m_fPrecipitationRadius;      // +0x318 around the player
+    float m_fPrecipitationHeightMin;   // +0x31C
+    float m_fPrecipitationHeightMax;   // +0x320
+    float m_fPrecipitationThreshold;   // +0x324: of the transition, before any falls
+    float m_fPrecipitationEntranceSpeed; // +0x328
+    float m_fMaxParticles;             // +0x32C
+};
+
+class WeatherBlizzard : public Weather {
+public:
+    WeatherBlizzard(WeatherController* pController);   // 0x004508c0
+    virtual ~WeatherBlizzard();                  // 0x004512d0
+
+    float m_fStormThreshold;           // +0x318
 };
 
 class WeatherController {
@@ -174,26 +267,26 @@ public:
     // The colours at a time of day: blended between the current and the next
     // weather, brightened by lightning (sun and fog) and tinted under water.
     // Working names.
-    WeatherColor GetSkySunriseColor();         // 0x00442610
-    WeatherColor GetSkyDayColor();             // 0x00442750
-    WeatherColor GetSkySunsetColor();          // 0x00442890
-    WeatherColor GetSkyNightColor();           // 0x004429d0
+    WeatherColor GetAmbientSunriseColor();         // 0x00442610
+    WeatherColor GetAmbientDayColor();             // 0x00442750
+    WeatherColor GetAmbientSunsetColor();          // 0x00442890
+    WeatherColor GetAmbientNightColor();           // 0x004429d0
     WeatherColor GetSunSunriseColor();         // 0x00442b40
     WeatherColor GetSunDayColor();             // 0x00442d10
     WeatherColor GetSunSunsetColor();          // 0x00442ee0
     WeatherColor GetSunNightColor();           // 0x004430c0
     WeatherColor GetSunDiscSunsetColor();      // 0x00443290
-    WeatherColor GetAmbientSunriseColor();     // 0x00443350
-    WeatherColor GetAmbientDayColor();         // 0x00443490
-    WeatherColor GetAmbientSunsetColor();      // 0x004435f0
-    WeatherColor GetAmbientNightColor();       // 0x00443750
+    WeatherColor GetSkySunriseColor();     // 0x00443350
+    WeatherColor GetSkyDayColor();         // 0x00443490
+    WeatherColor GetSkySunsetColor();      // 0x004435f0
+    WeatherColor GetSkyNightColor();       // 0x00443750
     WeatherColor GetFogSunriseColor();         // 0x004438b0
     WeatherColor GetFogDayColor();             // 0x00443a70
     WeatherColor GetFogSunsetColor();          // 0x00443c30
     WeatherColor GetFogNightColor();           // 0x00443df0
     // How far one sees over land at an hour. Working name.
     float GetFogDepth(float fGameHour);        // 0x00443fb0
-    void UpdateCloudLayer(float fDeltaTime, void* pShape, void* pTexture, float fAlpha);   // 0x0043ed00: working name
+    void UpdateCloudLayer(float fDeltaTime, void* pShape, float fCloudSpeed, float fAlpha);   // 0x0043ed00: working name
     int GetCurrentWeatherIndex();          // 0x004424e0: -1 without a weather
     void SetBackgroundToFog(NiPointer<NiRenderer> spRenderer);   // 0x0043eb20
     void SetFogColour(NiPointer<NiFogProperty> spFog);           // 0x0043eb80
@@ -204,7 +297,7 @@ public:
     // The tilt of falling rain and snow, blended between the current and next weather. Working names.
     float GetPrecipitationTilt();                                    // 0x00442460
     WeatherVector* GetPrecipitationTiltAxis(WeatherVector* pkResult);   // 0x00442350
-    float GetBlendedUnknown100();          // 0x004422b0: working name
+    float GetBlendedWindSpeed();           // 0x004422b0: working name
     // Gives every vertex of a sky mesh the one colour. Working name.
     void SetSkyShapeColor(class SkyShape* pShape, NiColor kColor);   // 0x0043ef10
     // 0 to 4 for the phase step of a moon (0 and 1 both read Secunda's), -1 otherwise. Working name.
@@ -295,7 +388,7 @@ public:
     int m_iUnknown1EC;                     // +0x1EC
 };
 MW_ASSERT_OFFSET(Weather, m_kSunDiscSunset, 0xD4);
-MW_ASSERT_OFFSET(Weather, m_fUnknown100, 0x100);
+MW_ASSERT_OFFSET(Weather, m_fWindSpeed, 0x100);
 MW_ASSERT_OFFSET(WeatherController, m_pCurrentWeather, 0x3C);
 MW_ASSERT_OFFSET(WeatherController, m_spSkyRoot, 0x4C);
 MW_ASSERT_OFFSET(WeatherController, m_kCurrentFogColor, 0x9C);

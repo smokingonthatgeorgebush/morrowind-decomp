@@ -37,10 +37,10 @@ WeatherOvercast::~WeatherOvercast() {
 }
 
 WeatherRain::~WeatherRain() {
-    if (m_pThunderSound) {
-        g_pDataHandler->RemoveSound(m_pThunderSound, g_pWorldController->GetMobilePlayer()->m_pReference);
+    if (m_pRainSound) {
+        g_pDataHandler->RemoveSound(m_pRainSound, g_pWorldController->GetMobilePlayer()->m_pReference);
     }
-    m_pThunderSound = 0;
+    m_pRainSound = 0;
     if (m_pSound) {
         g_pDataHandler->RemoveSound(m_pSound, g_pWorldController->GetMobilePlayer()->m_pReference);
         m_pSound = 0;

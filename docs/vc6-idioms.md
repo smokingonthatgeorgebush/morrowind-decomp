@@ -1535,7 +1535,16 @@ One getter can also decide whether an import's address is kept in a register
 
 `fld a; fmul b; fld t; fmul c; faddp` with `t` loaded before the other weather's
 value is a sum in two statements with `t` read through a getter:
-`r = (1.0f - m_f) * a; r += GetF() * b;` (`GetSkySunriseColor` and its 16
+`r = (1.0f - m_f) * a; r += GetF() * b;` (`GetAmbientSunriseColor` and its 16
 siblings, 0x00442610). A field compared or subtracted *before* a parameter
 (`fld [this+x]; fsubr param`) is a getter too (`GetFogDepth`, 0x00443fb0). A sum
 computed after an unrelated comparison is not a local but written out twice.
+
+## Constructors with many member constructors
+
+The first few members are built inline and the rest by calls (three colours of
+17 in each weather, 0x00446320): the inlining budget again. The number depends on
+the small inline functions used *later* in the body. Here it came out right with
+the colours scaled by an inline `operator*=`, and `WeatherSnow` (0x0044f710)
+needed one more. `fmul` delayed behind the next call's pushes after `atof` is a
+local: `float f = atof(pc); m_f = f * 0.5f;`.

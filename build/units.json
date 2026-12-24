@@ -7631,19 +7631,19 @@
       "functions": [
         {
           "address": "0x00442610",
-          "name": "?GetSkySunriseColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+          "name": "?GetAmbientSunriseColor@WeatherController@@QAE?AUWeatherColor@@XZ"
         },
         {
           "address": "0x00442750",
-          "name": "?GetSkyDayColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+          "name": "?GetAmbientDayColor@WeatherController@@QAE?AUWeatherColor@@XZ"
         },
         {
           "address": "0x00442890",
-          "name": "?GetSkySunsetColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+          "name": "?GetAmbientSunsetColor@WeatherController@@QAE?AUWeatherColor@@XZ"
         },
         {
           "address": "0x004429d0",
-          "name": "?GetSkyNightColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+          "name": "?GetAmbientNightColor@WeatherController@@QAE?AUWeatherColor@@XZ"
         },
         {
           "address": "0x00442b40",
@@ -7667,19 +7667,19 @@
         },
         {
           "address": "0x00443350",
-          "name": "?GetAmbientSunriseColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+          "name": "?GetSkySunriseColor@WeatherController@@QAE?AUWeatherColor@@XZ"
         },
         {
           "address": "0x00443490",
-          "name": "?GetAmbientDayColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+          "name": "?GetSkyDayColor@WeatherController@@QAE?AUWeatherColor@@XZ"
         },
         {
           "address": "0x004435f0",
-          "name": "?GetAmbientSunsetColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+          "name": "?GetSkySunsetColor@WeatherController@@QAE?AUWeatherColor@@XZ"
         },
         {
           "address": "0x00443750",
-          "name": "?GetAmbientNightColor@WeatherController@@QAE?AUWeatherColor@@XZ"
+          "name": "?GetSkyNightColor@WeatherController@@QAE?AUWeatherColor@@XZ"
         },
         {
           "address": "0x004438b0",
@@ -7753,7 +7753,7 @@
         },
         {
           "address": "0x0044a7f0",
-          "name": "?StopAmbientSound@WeatherWithThunder@@QAEXXZ"
+          "name": "?StopAmbientSound@WeatherRain@@QAEXXZ"
         }
       ]
     },
@@ -118804,7 +118804,7 @@
       "functions": [
         {
           "address": "0x00451350",
-          "name": "?StopAmbientSound@WeatherWithSound@@QAEXXZ"
+          "name": "?StopAmbientSound@Weather@@QAEXXZ"
         }
       ]
     },
@@ -122284,7 +122284,7 @@
       "functions": [
         {
           "address": "0x004422b0",
-          "name": "?GetBlendedUnknown100@WeatherController@@QAEMXZ"
+          "name": "?GetBlendedWindSpeed@WeatherController@@QAEMXZ"
         }
       ]
     },
@@ -122307,6 +122307,52 @@
         {
           "address": "0x00452250",
           "name": "??1WeatherSnowParticle@@UAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_constructors.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00446320",
+          "name": "??0WeatherClear@@QAE@PAVWeatherController@@@Z"
+        },
+        {
+          "address": "0x004470e0",
+          "name": "??0WeatherCloudy@@QAE@PAVWeatherController@@@Z"
+        },
+        {
+          "address": "0x00447f30",
+          "name": "??0WeatherFoggy@@QAE@PAVWeatherController@@@Z"
+        },
+        {
+          "address": "0x00448d40",
+          "name": "??0WeatherOvercast@@QAE@PAVWeatherController@@@Z"
+        },
+        {
+          "address": "0x00449be0",
+          "name": "??0WeatherRain@@QAE@PAVWeatherController@@@Z"
+        },
+        {
+          "address": "0x0044b4c0",
+          "name": "??0WeatherThunderstorm@@QAE@PAVWeatherController@@@Z"
+        },
+        {
+          "address": "0x0044d2b0",
+          "name": "??0WeatherAshstorm@@QAE@PAVWeatherController@@@Z"
+        },
+        {
+          "address": "0x0044e470",
+          "name": "??0WeatherBlight@@QAE@PAVWeatherController@@@Z"
+        },
+        {
+          "address": "0x0044f710",
+          "name": "??0WeatherSnow@@QAE@PAVWeatherController@@@Z"
+        },
+        {
+          "address": "0x004508c0",
+          "name": "??0WeatherBlizzard@@QAE@PAVWeatherController@@@Z"
         }
       ]
     },

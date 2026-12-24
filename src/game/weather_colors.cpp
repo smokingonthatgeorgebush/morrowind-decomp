@@ -49,10 +49,10 @@
         return kColor;                                    \
     }
 
-WEATHER_COLOR(GetSkySunriseColor, m_kSkySunrise)   // 0x00442610
-WEATHER_COLOR(GetSkyDayColor, m_kSkyDay)   // 0x00442750
-WEATHER_COLOR(GetSkySunsetColor, m_kSkySunset)   // 0x00442890
-WEATHER_COLOR(GetSkyNightColor, m_kSkyNight)   // 0x004429d0
+WEATHER_COLOR(GetAmbientSunriseColor, m_kAmbientSunrise)   // 0x00442610
+WEATHER_COLOR(GetAmbientDayColor, m_kAmbientDay)   // 0x00442750
+WEATHER_COLOR(GetAmbientSunsetColor, m_kAmbientSunset)   // 0x00442890
+WEATHER_COLOR(GetAmbientNightColor, m_kAmbientNight)   // 0x004429d0
 
 WEATHER_COLOR_WITH_LIGHTNING(GetSunSunriseColor, m_kSunSunrise)   // 0x00442b40
 WEATHER_COLOR_WITH_LIGHTNING(GetSunDayColor, m_kSunDay)   // 0x00442d10
@@ -66,10 +66,10 @@ WeatherColor WeatherController::GetSunDiscSunsetColor() {   // 0x00443290
     return kColor;
 }
 
-WEATHER_COLOR(GetAmbientSunriseColor, m_kAmbientSunrise)   // 0x00443350
-WEATHER_COLOR(GetAmbientDayColor, m_kAmbientDay)   // 0x00443490
-WEATHER_COLOR(GetAmbientSunsetColor, m_kAmbientSunset)   // 0x004435f0
-WEATHER_COLOR(GetAmbientNightColor, m_kAmbientNight)   // 0x00443750
+WEATHER_COLOR(GetSkySunriseColor, m_kSkySunrise)   // 0x00443350
+WEATHER_COLOR(GetSkyDayColor, m_kSkyDay)   // 0x00443490
+WEATHER_COLOR(GetSkySunsetColor, m_kSkySunset)   // 0x004435f0
+WEATHER_COLOR(GetSkyNightColor, m_kSkyNight)   // 0x00443750
 
 WEATHER_COLOR_WITH_LIGHTNING(GetFogSunriseColor, m_kFogSunrise)   // 0x004438b0
 WEATHER_COLOR_WITH_LIGHTNING(GetFogDayColor, m_kFogDay)   // 0x00443a70
