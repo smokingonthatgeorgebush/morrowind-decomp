@@ -60,6 +60,7 @@ int InputReader::ReadKey(unsigned long* puiOffset) {
 }
 
 struct NamedEntry {
+    const char* GetName() { return m_pcName; }
     char m_pad00[0x10];
     const char* m_pcName;                       // +0x10
 };
@@ -69,11 +70,10 @@ public:
     NamedEntry* FindByName(const char* pcName);   // 0x00432300
 };
 
-// NOT MATCHING YET (0x00432300): registers only; `this` and the
-// imported _stricmp pointer are allocated the other way round.
 NamedEntry* NamedList::FindByName(const char* pcName) {
     for (Node* p = GetFirst(); p; p = GetNext()) {
-        if (!_stricmp(pcName, ((NamedEntry*)p->m_pData)->m_pcName)) return (NamedEntry*)p->m_pData;
+        NamedEntry* pEntry = (NamedEntry*)p->GetData();
+        if (!_stricmp(pcName, pEntry->GetName())) return pEntry;
     }
     return 0;
 }

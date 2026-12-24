@@ -7,7 +7,6 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuServiceRepair;                 // 0x007d6100
 extern UI_ID g_idMenuServiceRepair_ServiceList;     // 0x007d6054
 extern UI_ID g_idMenuServiceRepair_Okbutton;        // 0x007d6008
 extern UI_ID g_idMenuServiceSpells;                 // 0x007d6208
@@ -25,7 +24,6 @@ void __cdecl UI_CreatePartNonDragMenu();                        // 0x00642550
 extern "C" void UI_CreatePartHorizontalScrollPane();                     // 0x00648fd0
 extern "C" void UI_CreatePartButton();                     // 0x00639420
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
-bool UI_CloseRepairServiceMenu();                   // 0x00615520
 bool __cdecl UI_CloseSpellsServiceMenu();   // 0x00616630
 bool __cdecl UI_CloseTrainingServiceMenu();   // 0x00618130
 bool __cdecl UI_CloseTravelServiceMenu();   // 0x00619590

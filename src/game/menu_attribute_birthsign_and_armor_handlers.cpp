@@ -9,7 +9,6 @@
 
 extern "C" __declspec(dllimport) int __cdecl sprintf(char* pcBuffer, const char* pcFormat, ...);
 
-extern UI_ID g_idMenuInventory;                 // 0x007d3988
 extern UI_ID g_idMenuInventory_ArmorRating;     // 0x007d3b1c
 
 void UI_UpdateArmorRating() {                   // 0x005cdc30
@@ -42,11 +41,8 @@ extern UI_ID g_idMenuAttributesList_ListNumber;    // 0x007d2504
 extern "C" void UI_CreatePartNonDragMenu();                 // 0x00642550
 extern "C" void UI_CreatePartVerticalScrollPane();                 // 0x006486a0
 extern "C" void UI_CreatePartTextSelect();                 // 0x0064c180
-bool ReturnTrueHandler(Element* pSource, int iA, int iB, int iC, Element* pLast);   // 0x00727b50
 void __cdecl UI_IsConsoleEvent();                    // 0x0058f790
-Element* WidgetScrollPane_GetContentPane(Element* pScrollPane);   // 0x00649ca0
 Element* UI_ScrollGetHorLayout(Element* pScroll);   // 0x00649d40
-bool UI_ScrollStepEvent(Element* pSource, int iA, int iB, int iC);   // 0x00649bb0
 bool UI_PickListedAttribute(Element* pSource);  // 0x005a0610
 Element* __cdecl CreateSkillsMenu(UI_ID id);    // 0x00595400
 struct TooltipElement {
@@ -122,10 +118,7 @@ extern UI_ID g_idMenuBirthSign_BirthSignScroll; // 0x007d28a4
 extern UI_ID g_idMenuBirthSign_Okbutton;        // 0x007d2940
 void __cdecl FUN_005a8b10(Element* pMenu);      // 0x005a8b10
 void UI_ScrollSetCurrent(Element* pScroll, int iCurrent);   // 0x00649da0
-void UI_ScrollPane_UpdateScrollBars(Element* pElement);     // 0x00649e40
 void __cdecl FUN_00649360(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00649360
-bool UI_WrappedPickerEvent(int iA, int iB, int iC, int iD, int iE);   // 0x005a9300
-bool UI_RequestMenuModeOn(UI_ID id);            // 0x00595230
 
 void UI_OpenBirthSignMenu() {                   // 0x005aaa20
     Element* pMenu = UI_FindMenu(g_idMenuBirthSign);

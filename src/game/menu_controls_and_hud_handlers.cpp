@@ -8,7 +8,6 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuMulti;                     // 0x007d4ab0
 extern UI_ID g_idMenuMulti_npc_health_bar;      // 0x007d4b20
 extern UI_ID g_idPartFillbar_alpha;             // 0x007d7b30
 extern float g_fFillShowSeconds;                // 0x007b8a34
@@ -52,10 +51,6 @@ void UI_FadeHealthBar() {                       // 0x005f74c0
 extern UI_ID g_idMenuCtrls;                     // 0x007d33e8
 int __cdecl UI_GetMessageBoxButton();                     // 0x005f2160
 Element* __cdecl CreateSkillsMenu(short sID);   // 0x00595400: creates a menu; working name
-void __cdecl UI_BuildControlsMenu(Element* pMenu);   // 0x005bb9f0
-void __cdecl UI_SetOptionsPage(int iPage);      // 0x005ff260
-bool UI_ScrollStepEvent(Element* pElement, int iEvent, int iA, int iB);   // 0x00649bb0
-bool __cdecl ReturnTrueHandler(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00727b50
 struct JoystickInput {
     void SelectDevice(int iDevice);             // 0x004073b0
 };
@@ -88,7 +83,6 @@ bool UI_ShowControlsMenu() {                    // 0x005bc620
     return true;
 }
 
-extern UI_ID g_idMenuContents;                  // 0x007d3098
 extern UI_ID g_idMenuContents_ObjectRefr;       // 0x007d3048
 void __cdecl FUN_005b7040(int iA, int iB, int iC, int iD, int iE);   // 0x005b7040
 struct ShadowState {

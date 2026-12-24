@@ -82,7 +82,6 @@ bool UI_ShowSpellmakingHelp(Element* pElement, int iA, int iB, int iC, Element* 
     return true;
 }
 
-extern UI_ID g_idMenuMulti;                     // 0x007d4ab0
 extern UI_ID g_idMenuMulti_help_box;            // 0x007d4a60
 extern UI_ID g_idPartHelpMenu_main;             // 0x007d7b60
 

@@ -4,11 +4,7 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuOptions;               // 0x007d4f10
-extern UI_ID g_idMenuMessage;               // 0x007d492c
-extern UI_ID g_idMenuMessage_on_result;     // 0x007d4964
 extern UI_ID g_idMenuPersuasion;            // 0x007d5050
-extern UI_ID g_idMenuDialog;                // 0x007d3442
 extern int g_i7D5000;                       // 0x007d5000: the options page last shown
 
 void UI_DetachOptionsBackground(Element* pMenu);

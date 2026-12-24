@@ -1,11 +1,9 @@
 // Enchantment menu: an event that forwards the picked values.
 #include <game/ui.h>
 
-extern UI_ID g_idMenuEnchantment;               // 0x007d36bc
 extern UI_ID g_idUnknown7D36BA;                 // 0x007d36ba
 extern UI_ID g_idUnknown7D3602;                 // 0x007d3602
 extern UI_ID g_idUnknown7D36B8;                 // 0x007d36b8
-
 
 bool UI_EnchantmentForward(Element* pElement) {
     if (pElement && UI_FindMenu(g_idMenuEnchantment)) {

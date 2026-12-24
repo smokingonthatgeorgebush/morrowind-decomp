@@ -4,7 +4,6 @@
 
 bool UI_RaiseAndSelect(Element* pElement, int iA, int iB, int iC, int iD);   // 0x00642820
 extern UI_ID g_idMenuInput_text_input;          // 0x007d3724
-extern UI_ID g_idMenuOptions;                   // 0x007d4f10
 extern UI_ID g_idMenuOptions_savegame;          // 0x007d4e9c
 extern UI_ID g_idMenuOptions_file;              // 0x007d4f54
 

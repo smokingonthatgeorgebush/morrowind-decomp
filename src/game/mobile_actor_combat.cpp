@@ -17,8 +17,6 @@
 #include <game/weapon.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuStat;
-
 // Dead (0x13) or dying (0x12).
 static inline bool IsDeadOrDying(MobileActor* pMobile) {
     return pMobile->m_kActionData.m_ucAnimStateAttack == 0x13 || pMobile->m_kActionData.m_ucAnimStateAttack == 0x12;

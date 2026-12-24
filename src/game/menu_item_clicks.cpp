@@ -3,15 +3,10 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuEnchantment;                   // 0x007d36bc
 extern UI_ID g_idMenuEnchantment_SoulGem;           // 0x007d35a6
 extern UI_ID g_idMenuSave;                          // 0x007d5c20
 extern UI_ID g_idMenuSave_savegame;                 // 0x007d5d94
 extern UI_ID g_idMenuSave_file;                     // 0x007d5bd2
-extern UI_ID g_idMenuStat;                          // 0x007d6b9c
-extern UI_ID g_idMenuInventory;                     // 0x007d3988
-extern UI_ID g_idMenuMagic;                         // 0x007d431e
-extern UI_ID g_idMenuMap;                           // 0x007d45f2
 extern bool g_bUnknown7D5DD4;                       // 0x007d5dd4
 extern void (*g_pfnSelectFilter)();                 // 0x007d3ca0
 

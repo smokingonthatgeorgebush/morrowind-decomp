@@ -349,8 +349,6 @@ unsigned int TES3File::GetFirstSubrecord() {
     return m_kCurrentFormHeader.m_uiTag;
 }
 
-extern bool g_bSuppressWarningDialog;
-
 // Resolves the masters with warnings suppressed, then reports every master
 // that is missing or not set to load.
 bool TES3File::CheckActiveMasters(StlList* pFiles) {

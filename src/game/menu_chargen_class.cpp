@@ -6,7 +6,6 @@ extern UI_ID g_idMenuClassChoice;           // 0x007d2ce0
 extern UI_ID g_idMenuChooseClass_Special;   // 0x007d2bd0
 extern UI_ID g_idMenuChooseClass_Favorite;  // 0x007d2b48
 
-void UI_RefreshRaceSexMenu();
 void __cdecl UI_OpenChooseClassMenu();   // 0x005afa00
 void UI_OpenCreateClassMenu();
 void BuildSkillTooltip(int iValue);

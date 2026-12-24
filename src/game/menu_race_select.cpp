@@ -19,7 +19,6 @@ void __cdecl UI_SetPartSelectState4(Element*, bool);   // 0x0064cb20
 void __cdecl TES3_ui_updateTextSelectColorForState(Element* pElement, int iProperty, int iA, int iB, Element* pSource);   // 0x0064cb60
 void __cdecl UI_ShowRaceDetails(UI_RaceRecord* pRace);        // 0x0060c510: working name
 void RefreshSwitches();                                       // 0x0060aeb0
-void UI_ScrollPane_UpdateScrollBars(Element* pElement);       // 0x00649e40
 bool __cdecl UI_RaceSexRefresh(Element* pElement, int iEvent, int iData0, int iData1, Element* pSource);   // 0x0060c900: working name
 
 // NOT MATCHING YET (0x0060bb60): the original keeps the race in ebx and the

@@ -11,8 +11,6 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuOptions;                   // 0x007d4f10
-
 void FUN_00594d80();                            // 0x00594d80
 int UI_GetMessageBoxButton();                             // 0x005f2160
 bool __stdcall LoadGameInGame(const char* pcPath);          // 0x004c4800

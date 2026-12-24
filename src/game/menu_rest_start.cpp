@@ -13,12 +13,10 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetPrivateProfileString
 
 extern UI_ID g_idMenuRestWait;                      // 0x007d5b90
 extern UI_ID g_idMenuRestWait_hours;                // 0x007d5a5c
-extern UI_ID g_idMenuMessage;                       // 0x007d492c
 extern char g_acAutoSaveName[0x64];                 // 0x007d5aa4: working name
 extern bool g_bAutoSaveNameRead;                    // 0x007d5bbc: working name
 extern char g_acUnknown7D5C44[];                    // 0x007d5c44
 void DebugTrace(...);                               // 0x006e9a00
-void UI_ShowQuestionBox(const char* pcText, const char* pcYes, ...);   // 0x005f1aa0
 void __cdecl FUN_00634b90(int bSleep);              // 0x00634b90
 
 int __cdecl UI_HoursUntilHealed();                  // 0x0060f900: working name

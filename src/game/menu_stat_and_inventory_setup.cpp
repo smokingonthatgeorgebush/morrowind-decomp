@@ -6,12 +6,7 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuStat_health_fillbar;           // 0x007d6d74
-extern UI_ID g_idMenuStat_magic_fillbar;            // 0x007d6d44
-extern UI_ID g_idMenuStat_fatigue_fillbar;          // 0x007d6bf6
 extern UI_ID g_idMenuStat_message;                  // 0x007d6b82
-extern UI_ID g_idPartFillbar_current;               // 0x007d7ad8
-extern UI_ID g_idPartFillbar_max;                   // 0x007d7ad6
 extern UI_ID g_idMenuMulti_always_show_small_help;  // 0x007d4ae4
 extern UI_ID g_idMenuInventory_bucket;              // 0x007d3908
 extern UI_ID g_idMenuInventory_worn_filter;         // 0x007d3a9e
@@ -33,15 +28,11 @@ void __cdecl FUN_005f6830();                        // 0x005f6830
 bool UI_StatMessageClick(int, int, int, int, Element*);// 0x00627390
 void __cdecl FUN_005c9f90(Element* pMenu);          // 0x005c9f90
 void UI_TraceInventoryMenu(Element*);           // 0x005cab10
-bool __cdecl MenuInventory_OnUpdate(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x005cadd0
 bool __cdecl UI_InventoryFilterClick(Element* pElement, int iEvent, int iData0, int iData1, Element* pSource);   // 0x005cc4c0
 bool UI_HudResized(Element*);                   // 0x005f5c90
-bool UI_ScrollStepEvent(Element* pSource, int iA, int iB, int iC);   // 0x00649bb0
-bool __cdecl ReturnTrueHandler(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00727b50
 void __cdecl UI_SetButtonState4(Element* pElement);   // 0x00639e40
 bool __cdecl UI_WidgetButton_UpdateStateColor(Element* pElement, int iProperty, int iA, int iB, Element* pSource);   // 0x00639e60
 Element* __cdecl FUN_00649cc0(Element* pMenu);      // 0x00649cc0
-Element* __cdecl WidgetScrollPane_GetContentPane(Element* pScrollPane);   // 0x00649ca0
 
 #define STAT_BAR(bar, id, iNumber, stat) \
     Element* bar = pMenu->Get58(id); \

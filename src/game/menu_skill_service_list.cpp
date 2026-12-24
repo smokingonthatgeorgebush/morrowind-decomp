@@ -8,7 +8,6 @@ extern UI_ID g_idMenuSkillsList_ServiceList;    // 0x007d6704
 void __cdecl UI_CreatePartNonDragMenu();                    // 0x00642550
 extern "C" void UI_CreatePartVerticalScrollPane();                 // 0x006486a0
 void __cdecl UI_IsConsoleEvent();                    // 0x0058f790
-Element* __cdecl WidgetScrollPane_GetContentPane(Element* pScrollPane);   // 0x00649ca0
 Element* __cdecl UI_ScrollGetHorLayout(Element*);   // 0x00649d40
 
 struct OwnedElement {

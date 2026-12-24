@@ -29,16 +29,11 @@ extern "C" float g_g007d2ee0;                   // 0x007d2ee0
 extern "C" void __cdecl FUN_0063b5e0(Element* pElement);   // 0x0063b5e0
 Element* FUN_0063cc30(Element* pElement);       // 0x0063cc30
 extern "C" void UI_CreatePartHorizontalScrollPane();                 // 0x00648fd0
-bool UI_RestoreSavedLayout(Element* pElement, UI_ID idMenu, UI_ID idPane, int iC);   // 0x00587970: working name; false when nothing was saved
-void UI_SaveMenuPositionIfAny(Element* pMenu);  // 0x005b2370
 void __cdecl FUN_005b29b0();                    // 0x005b29b0
 void __cdecl FUN_005b25f0();                    // 0x005b25f0
 bool UI_ConsoleTextInputEvent(Element* pSource, int iA, int iB, int iC, int iD);   // 0x005b23e0
 bool UI_DispatchMenuEvent(Element* pSource, int iA, int iB, int iC, Element* pLast);   // 0x005b24d0
-bool UI_RefreshConsoleMenu();                   // 0x005b2390
-bool UI_ScrollStepEvent(Element* pSource, int iA, int iB, int iC);   // 0x00649bb0
 bool UI_ConsoleFlagRows(Element* pSource, int iA, int iB, int iC, int iD);   // 0x005b2560
-bool UI_IsElementOnTop(Element* pElement);      // 0x00595310
 short UI_RegisterID(const char* pcName);        // 0x0058df10
 void UI_ScrollSetCurrent(Element* pScroll, int iCurrent);   // 0x00649da0
 
@@ -288,8 +283,6 @@ extern UI_ID g_idMenuAttributesList_Brick;      // 0x007d2510
 extern UI_ID g_idMenuAttributesList_ListNumber;   // 0x007d2504
 extern UI_ID g_idMenuSpellmaking_Value;         // 0x007d694c
 extern UI_ID g_idMenuSpellmaking_Start;         // 0x007d6894
-extern UI_ID g_idMenuSpellmaking_Effect;        // 0x007d698e
-extern UI_ID g_idMenuEnchantment_Effect;        // 0x007d36ba
 
 bool UI_PickListedAttribute(Element* pSource) {   // 0x005a0610
     Element* pMenu = UI_FindMenu(g_idMenuAttributesList);
@@ -320,12 +313,9 @@ bool UI_PickListedAttribute(Element* pSource) {   // 0x005a0610
     return true;
 }
 
-extern UI_ID g_idMenuContents;                  // 0x007d3098
 extern UI_ID g_idMenuContents_Actor;            // 0x007d3024
 extern UI_ID g_idMenuContents_EncumbranceBar;   // 0x007d304a
 extern UI_ID g_idMenuContents_CompanionValue;   // 0x007d30c0
-extern UI_ID g_idPartFillbar_current;           // 0x007d7ad8
-extern UI_ID g_idPartFillbar_max;               // 0x007d7ad6
 extern bool g_bCompanionShare;                  // 0x007d318c
 extern float g_fCompanionValue;                 // 0x007d3188
 

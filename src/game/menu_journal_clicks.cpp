@@ -13,7 +13,6 @@ extern UI_ID g_idMenuBook_buttons_left;             // 0x007d2a00
 extern UI_ID g_idMenuBook_buttons_right;            // 0x007d2acc
 extern UI_ID g_idPartScrollPane_vert_scrollbar;     // 0x007d81cc
 extern UI_ID g_idPartScrollBar_current;             // 0x007d8078
-extern UI_ID g_idPartHyperText_dialog;              // 0x007d7c80
 extern UI_ID g_idMenuJournal_page;                  // 0x007d7ce0: working name
 extern int g_iUnknown7D3E18;                        // 0x007d3e18
 extern UI_ID g_idMenuJournal_selecttopics;          // 0x007d3dc8

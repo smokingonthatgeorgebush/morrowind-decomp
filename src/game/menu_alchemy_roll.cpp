@@ -2,7 +2,6 @@
 #include <game/object.h>
 #include <game/ui.h>
 
-extern UI_ID g_idMenuAlchemy;                       // 0x007d225c
 extern UI_ID g_idMenuAlchemy_mortar_layout;         // 0x007d221c: working name
 extern UI_ID g_idMenuAlchemy_object;                // 0x007d2344: working name
 

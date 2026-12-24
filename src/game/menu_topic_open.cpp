@@ -1,14 +1,11 @@
 // Opening the topic menu for an actor. Function names are working names.
 #include <game/ui.h>
 
-extern UI_ID g_idMenuTopic;                         // 0x007d75c4
 extern UI_ID g_idMenuTopic_scroll_pane;             // 0x007d75d0
 extern UI_ID g_idMenuTopic_button_close;            // 0x007d75b0
 extern UI_ID g_idPartDragMenu_on_end_drag;          // 0x007d7946
 extern UI_ID g_idPartDragMenu_on_end_resize;        // 0x007d7a2c
-extern UI_ID g_idPartHyperText_actor;               // 0x007d7c78
 
-bool UI_RestoreSavedLayout(Element* pElement, UI_ID idA, UI_ID idB, int iC, int iD);   // 0x00587970
 void __cdecl UI_BuildTopicMenu(Element* pMenu);          // 0x00635d00
 void __cdecl LoadMenuPosition(Element* pMenu, int iArg);   // 0x005972c0
 void __cdecl UI_ScrollSetCurrent(Element* pElement, int iValue);   // 0x00649da0

@@ -3,13 +3,9 @@
 #include <game/iterated_list.h>
 #include <game/ui.h>
 
-extern UI_ID g_idMenuStat;                      // 0x007d6b9c
 extern UI_ID g_idMenuSpecialization;            // 0x007d6878
 extern UI_ID g_idMenuInput;                     // 0x007d37e0
-extern UI_ID g_idMenuMagic;                     // 0x007d431e
-extern UI_ID g_idMenuInventory;                 // 0x007d3988
 extern IteratedList DAT_007d3b30;               // 0x007d3b30
-extern UI_ID g_idMenuQuick;                     // 0x007d55cc
 
 void UI_BuildStatMenu(Element* pMenu);              // 0x006241c0
 void UI_LayoutStatMenu();                            // 0x00628de0

@@ -42,7 +42,6 @@ extern UI_ID g_idMenuBarter_Filter4;            // 0x007d26ac
 extern UI_ID g_idMenuBarter_Filter5;            // 0x007d2850
 void __cdecl FUN_005a2f00(Element* pMenu);      // 0x005a2f00
 void __cdecl FUN_005a7780();                    // 0x005a7780
-bool UI_ScrollStepEvent(Element* pSource, int iA, int iB, int iC);   // 0x00649bb0
 void __cdecl UI_SetButtonState4(Element* pElement);   // 0x00639e40
 bool __cdecl UI_WidgetButton_UpdateStateColor(Element* pElement, int iProperty, int iA, int iB, Element* pSource);   // 0x00639e60
 

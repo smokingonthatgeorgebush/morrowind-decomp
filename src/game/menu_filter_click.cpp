@@ -2,7 +2,6 @@
 // goes on and the others off. Function names are working names.
 #include <game/ui.h>
 
-extern UI_ID g_idMenuBarter;                        // 0x007d2704
 extern UI_ID g_idMenuBarter_MagicFilter;            // 0x007d26ac
 extern UI_ID g_idMenuBarter_WeaponFilter;           // 0x007d26c0
 extern UI_ID g_idMenuBarter_FilterOnOff;            // 0x007d274c
@@ -10,7 +9,6 @@ extern UI_ID g_idMenuBarter_Wornfilter;             // 0x007d2780
 extern UI_ID g_idMenuBarter_MiscFilter;             // 0x007d2850
 extern UI_ID g_idMenuBarter_ApparelFilter;          // 0x007d2852
 extern bool g_bUnknown7D2898;                       // 0x007d2898
-extern UI_ID g_idMenuInventory;                     // 0x007d3988
 extern UI_ID g_idMenuInventory_worn_filter;         // 0x007d3a9e
 extern UI_ID g_idMenuInventory_FilterOnOff;         // 0x007d3a58
 extern UI_ID g_idMenuInventory_weapon_filter;       // 0x007d394c

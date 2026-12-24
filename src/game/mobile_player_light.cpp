@@ -4,8 +4,6 @@
 #include <ni/NiNode.h>
 #include <ni/NiPointLight.h>
 
-void DetachAffectedNodes(NiLight* pLight);   // 0x004d3360
-
 // NOT WRITTEN (0x0056b920, CreateSceneLight): it builds a NiPointLight, whose
 // inline constructor would have to be declared in include/ni/.
 

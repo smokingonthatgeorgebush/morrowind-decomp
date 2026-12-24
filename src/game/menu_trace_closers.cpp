@@ -2,12 +2,6 @@
 #include <game/debug.h>
 #include <game/ui.h>
 
-extern UI_ID g_idMenuStat;                      // 0x007d6b9c
-extern UI_ID g_idMenuMagic;                     // 0x007d431e
-extern UI_ID g_idMenuQuick;                     // 0x007d55cc
-extern UI_ID g_idMenuStatReview;                // 0x007d6f1e
-
-void UI_OpenBirthSignMenu();                            // 0x005aaa20
 void UI_ClearBirthSignLists(Element* pMenu);              // 0x005e1400
 
 bool UI_CloseStatReviewThenNext() {

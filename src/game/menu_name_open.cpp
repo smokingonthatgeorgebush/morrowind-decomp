@@ -9,7 +9,6 @@ extern UI_ID g_idMenuName_OkNextbutton;             // 0x007d4ba8
 
 Element* __cdecl CreateSkillsMenu(UI_ID id);        // 0x00595400
 void UI_BuildNameMenu(Element* pMenu);              // 0x005f7e00
-bool UI_RequestMenuModeOn(UI_ID id);                // 0x00595230
 void UI_NameMenuAccept();                           // 0x005f8260: working name
 
 void __cdecl UI_OpenNameMenu() {   // 0x005f8490

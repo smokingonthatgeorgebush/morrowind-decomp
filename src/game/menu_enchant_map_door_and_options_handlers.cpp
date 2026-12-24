@@ -16,10 +16,8 @@ extern int g_iUnknown7D3664;                    // 0x007d3664
 extern int g_iUnknown7D35F4;                    // 0x007d35f4
 extern Enchantment* g_pUnknown7D363C;           // 0x007d363c: the enchantment being made
 void __cdecl FUN_005c19b0(Element* pMenu);      // 0x005c19b0
-bool UI_ScrollStepEvent(Element*, int, int, int);// 0x00649bb0
 void __cdecl FUN_005c2a30();                    // 0x005c2a30
 bool UI_IsNotEnchantmentOrIsInventory(Element*, int, int, int, Element*);// 0x005c6240
-bool __cdecl UI_EnchantmentFocusSpellName();   // 0x005c72a0
 
 void UI_InitEnchantmentMenu(Element* pMenu) {   // 0x005c18d0
     g_iUnknown7D3620 = 0;
@@ -69,12 +67,10 @@ void UI_UncoverMapDoor(Element* pElement) {     // 0x005eddd0
     }
 }
 
-extern UI_ID g_idMenuOptions;                   // 0x007d4f10
 int __cdecl UI_GetMessageBoxButton();                     // 0x005f2160
 void __cdecl FUN_005fe7b0(int iA, int iB, int iC, int iD, int iE);   // 0x005fe7b0
 void __cdecl FUN_005fe0d0(int iA, int iB, int iC, int iD, int iE);   // 0x005fe0d0
 void __cdecl UI_DetachOptionsBackground(Element* pMenu);      // 0x005fcb30
-void __cdecl UI_OpenNameMenu();                    // 0x005f8490
 
 bool UI_DispatchOptionsKey(int iA, int iB, int iC, int iD, int iE) {   // 0x005fe6a0
     Element* pMenu;

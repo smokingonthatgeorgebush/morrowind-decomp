@@ -3,7 +3,6 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuOptions;                   // 0x007d4f10
 extern UI_ID g_idMenuOptions_Newidlebutton;     // 0x007d4fe6
 extern UI_ID g_idMenuOptions_Newoverbutton;     // 0x007d4f28
 extern UI_ID g_idMenuOptions_Newpressedbutton;  // 0x007d4f5c

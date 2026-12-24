@@ -2,10 +2,7 @@
 // they pass unless the answer block is shown without the flag set.
 #include <game/ui.h>
 
-extern UI_ID g_idMenuDialog;                    // 0x007d3442
 extern UI_ID g_idMenuDialog_answer_block;       // 0x007d3430
-extern UI_ID g_idMenuBarter;                    // 0x007d2704
-extern UI_ID g_idMenuInventory;                 // 0x007d3988
 extern UI_ID g_idMenuSave;                      // 0x007d5c20
 extern UI_ID g_idMenuInputSave;                 // 0x007d381c
 extern UI_ID g_idMenuPersuasion;                // 0x007d5050

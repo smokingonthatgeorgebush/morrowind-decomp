@@ -5,8 +5,6 @@
 #include <game/data_handler.h>
 #include <game/debug.h>
 
-extern int g_iBackgroundThreadPriority;   // 0x007c9b30
-
 // True when an exterior grid position is buffered or in the current 3x3.
 static inline bool IsGridInMemory(DataHandler* pHandler, int iX, int iY) {
     if (pHandler->IsExteriorCellBuffered(iX, iY)) return true;

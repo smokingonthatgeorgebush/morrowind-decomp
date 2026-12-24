@@ -2,7 +2,6 @@
 #include <game/ui.h>
 
 extern UI_ID g_idMenuMagicSelect_spell;         // 0x007d44f8
-extern UI_ID g_idMenuMagicSelect;               // 0x007d4570
 
 bool UI_MagicSelectPick(Element* pElement) {
     if (pElement) {

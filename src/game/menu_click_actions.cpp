@@ -11,8 +11,6 @@ extern UI_ID g_idMenuSkillsList_Brick;              // 0x007d6706
 extern UI_ID g_idMenuSkillsList_ListNumber;         // 0x007d66a8
 extern UI_ID g_idMenuSpellmaking_Value;             // 0x007d694c
 extern UI_ID g_idMenuSpellmaking_Start;             // 0x007d6894
-extern UI_ID g_idMenuSpellmaking_Effect;            // 0x007d698e
-extern UI_ID g_idMenuEnchantment_Effect;            // 0x007d36ba
 extern UI_ID g_idMenuRestWait;                      // 0x007d5b90
 extern UI_ID g_idMenuRestWait_cancel_button;        // 0x007d5b08
 extern UI_ID g_idMenuRestWait_wait_button;          // 0x007d5b20
@@ -20,21 +18,13 @@ extern UI_ID g_idMenuRestWait_scrollbar;            // 0x007d5a40
 extern UI_ID g_idMenuRestWait_rest_button;          // 0x007d5a54
 extern UI_ID g_idMenuRestWait_hour_text;            // 0x007d5a64
 extern UI_ID g_idMenuRestWait_hours;                // 0x007d5a5c
-extern UI_ID g_idMenuMagic;                         // 0x007d431e
 extern UI_ID g_idMenuMagic_DeleteIndex;             // 0x007d433e
 extern UI_ID g_idMenuMagic_Spell;                   // 0x007d431c
-extern UI_ID g_idMagicSelectedProperty;             // 0x007d4448
-extern UI_ID g_idMenuMessage;                       // 0x007d492c
-extern UI_ID g_idMenuMessage_on_result;             // 0x007d4964
 extern int g_iUnknown7D5BB8;                        // 0x007d5bb8
 
 Element* __cdecl CreateSkillsMenu(UI_ID id);        // 0x00595400
-bool UI_RestoreSavedLayout(Element* pMenu, UI_ID idMenu, UI_ID idHourText, int iScrollbar, int iRestButton,
-    int iWaitButton, int iCancelButton, int iProperty);   // 0x00587970
 void __cdecl FUN_0060fc40(Element* pMenu);          // 0x0060fc40
 void __cdecl UI_RefreshRestMenu(int iMode);               // 0x00610290
-bool __cdecl ReturnTrueHandler(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00727b50
-void __cdecl UI_ShowQuestionBox(const char* pcText, const char* pcFirst, ...);   // 0x005f1aa0
 void UI_OnDeleteSpellAnswer();                      // 0x005e6170: working name
 
 bool __cdecl UI_SpellmakingPickSkill(Element* pSource) {   // 0x0061eb20

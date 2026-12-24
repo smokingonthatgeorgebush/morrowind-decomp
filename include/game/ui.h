@@ -560,10 +560,15 @@ Element* UI_FindMenu(UI_ID id);                // 0x00595370
 // with its skill or attribute. Working name.
 void UI_ShowSetValuesMenu(void* pEffect, Element* pBrick, int iSkill, int iAttribute, int iFlag);   // 0x0061a9c0
 Element* UI_CreateMenu(UI_ID id);
+// Matches children of a menu by name to the listed ids; the list ends with
+// 0xFFFF80B4. False when one of them is missing. Working name. The ids after
+// idFirst are pushed sign-extended, as (short).
+bool UI_RestoreSavedLayout(Element* pMenu, UI_ID idMenu, UI_ID idFirst, ...);   // 0x00587970
 // The audio menu and its handlers (working names, in address order).
 void UI_SetOptionsPage(int iPage);             // 0x005ff260: 0 prefs, 1 video, 2 controls, 3 audio
 // Opens the yes/no message box; the answer goes to the handler set on MenuMessage.
-void UI_ShowQuestionBox(const char* pcText, const char* pcYes, const char* pcNo, int iUnknown);   // 0x005f1aa0
+// The buttons' texts end with 0.
+void UI_ShowQuestionBox(const char* pcText, const char* pcFirst, ...);   // 0x005f1aa0
 // Character generation: class choice (working names).
 bool UI_ClassChoiceCloseA(Element* pSource);   // 0x005b0770
 bool UI_ClassChoiceCloseB(Element* pSource);   // 0x005b07b0

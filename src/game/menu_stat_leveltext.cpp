@@ -3,7 +3,6 @@
 #include <game/ui.h>
 #include <game/string_buffer.h>
 
-extern UI_ID g_idMenuStat;                      // 0x007d6b9c
 extern UI_ID g_idMenuStat_leveltext;            // 0x007d6ed0
 extern char g_szFormatFloat775D84[];            // 0x00775d84
 

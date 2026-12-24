@@ -8,9 +8,6 @@
 
 #pragma intrinsic(abs, memset)
 
-Element* __cdecl UI_FindMenu(UI_ID id);         // 0x00595370
-void __cdecl UI_SaveMenuPosition(Element* pMenu, int iFlag);   // 0x00596fa0
-
 static inline int WidthOf(Element* p) {
     if (p->m_pParent && p->m_iWidth == -0x7F33) return p->m_pParent->GetInheritedWidth();
     return abs(p->m_iWidth);
@@ -76,7 +73,6 @@ void UI_ListUnusedSkills() {                    // 0x0062cdf0
     }
 }
 
-extern UI_ID g_idMenuMulti;                     // 0x007d4ab0
 extern UI_ID g_idPartParagraphInput_scroll_pane;               // 0x007d7f98
 extern UI_ID g_idPartParagraphInput_text_input;            // 0x007d7f60
 bool __cdecl FUN_00649360(Element* pElement, int iProperty, int iFirst, int iSecond, Element* pSource);   // 0x00649360
@@ -119,7 +115,6 @@ extern UI_ID g_idMenuServiceWindow;             // 0x007d6f1e
 extern UI_ID g_idMenuClassMessage;                  // 0x007d2dcc
 void __cdecl LeaveServiceMode(int id);            // 0x00595270
 void __cdecl FUN_005a9150(int iA, int iB, int iC, int iD, int iE);   // 0x005a9150
-void __cdecl UI_OpenBirthSignMenu();                    // 0x005aaa20
 void __cdecl UI_CloseStatReview();                    // 0x0062cda0
 void __cdecl UI_OpenStatReviewMenu();                    // 0x0062cd30
 struct ServiceState {
@@ -197,9 +192,6 @@ bool UI_BookNextPage() {                        // 0x005ac970
     return true;
 }
 
-extern UI_ID g_idMenuMessage;                   // 0x007d492c
-extern UI_ID g_idMenuMessage_on_result;         // 0x007d4964
-void __cdecl UI_ShowQuestionBox(const char* pcText, const char* pcFirst, ...);   // 0x005f1aa0
 void QuestionAnswered();                        // 0x005fe6a0
 struct AskingGame {
     char m_pad00[0xE6];
@@ -215,7 +207,6 @@ bool UI_AskBeforeLeaving() {                    // 0x005fe070
     return true;
 }
 
-extern UI_ID g_idMenuInventory;          // 0x007d3988
 extern UI_ID g_idMenuScroll;                // 0x007d5e38
 extern int g_iUnknown7D5EF4;                       // 0x007d5ef4
 extern bool g_bUnknown7D5EF0;                    // 0x007d5ef0
@@ -239,8 +230,6 @@ bool UI_CloseScroll() {                     // 0x00613a60
 }
 
 extern UI_ID g_idMenuSetValues;                   // 0x007d6474
-extern UI_ID g_idMenuSpellmaking;           // 0x007d698c
-extern UI_ID g_idMenuEnchantment;                 // 0x007d36bc
 extern UI_ID g_idMenuSetValues_effectBrick;              // 0x007d64ec
 void __cdecl TES3_UI_UpdateSpellmakingMenu();                    // 0x00622020
 void __cdecl TES3_UI_UpdateEnchantingMenu();                    // 0x005c3840
@@ -274,10 +263,8 @@ struct OpenReference {
     char m_pad00[0x28];
     char* m_pRecord;                            // +0x28
 };
-extern UI_ID g_idMenuContents;                  // 0x007d3098
 extern UI_ID g_idMenuContents_ObjectRefr;       // 0x007d3048
 extern void* g_pContentsUnknown;                // 0x007d317c
-const char* __cdecl UI_GetIDName(UI_ID id);     // 0x0057b220
 void __cdecl DebugTrace(...);                   // 0x006e9a00: compiled to a bare ret
 void __cdecl FUN_005b7c50();                    // 0x005b7c50
 struct ContainerRecordView {
@@ -333,7 +320,6 @@ void UI_CloseContentsMenu() {                   // 0x005b46b0
     }
 }
 
-extern UI_ID g_idPartHyperText_dialog;          // 0x007d7c80
 extern int g_iTargetOwner;                      // 0x007d356c
 void __cdecl UI_SelectDialogueLink(int iOwner, void* pTarget);   // 0x005c0960
 

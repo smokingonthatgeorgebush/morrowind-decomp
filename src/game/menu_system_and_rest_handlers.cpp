@@ -10,8 +10,6 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-Element* __cdecl UI_FindMenu(UI_ID id);         // 0x00595370
-
 extern UI_ID g_idMenuSave;                      // 0x007d5c20
 extern UI_ID g_idMenuSave_SaveScroll;           // 0x007d5c0c
 extern UI_ID g_idMenuSave_file;                 // 0x007d5bd2
@@ -24,7 +22,6 @@ struct ElementRange {
     Element** m_ppLast;                         // +0x20
 };
 ElementRange* __cdecl UI_GetScrollEntries(Element* pScroll);   // 0x00649ca0
-void __cdecl UI_OpenGameMenu(int iUnknown);     // 0x005fc540
 
 bool UI_CancelSaveMenu() {                      // 0x00611c70
     if (g_pWorldController->m_pGvarCharGenState->m_fValue != 0.0f) {
@@ -47,9 +44,6 @@ bool UI_CancelSaveMenu() {                      // 0x00611c70
 }
 
 extern bool g_bUnknown7D4194;                   // 0x007d4194
-extern UI_ID g_idMenuOptions;                   // 0x007d4f10
-extern UI_ID g_idMenuDialog;                      // 0x007d3442
-void __cdecl UI_ShowQuestionBox(const char* pcText, const char* pcFirst, ...);   // 0x005f1aa0
 void __cdecl UI_ShowLoadGameMenu();             // 0x00611540
 void __cdecl UI_DetachOptionsBackground(Element* pMenu);      // 0x005fcb30
 
@@ -98,10 +92,7 @@ bool UI_OptionsNewButton() {                    // 0x005fdcd0
     return true;
 }
 
-extern UI_ID g_idMenuMulti;                     // 0x007d4ab0
 extern UI_ID g_idMenuMulti_npc_health_bar;         // 0x007d4b20
-extern UI_ID g_idPartFillbar_max;               // 0x007d7ad6
-extern UI_ID g_idPartFillbar_current;           // 0x007d7ad8
 extern UI_ID g_idPartFillbar_alpha;             // 0x007d7b30
 extern float g_fFillShowSeconds;                // 0x007b8a34
 struct HealthStatistic {
@@ -177,7 +168,6 @@ bool UI_ApplyElementColour(Element* pSource, int iA, int iB, int iC, Element* pT
 
 extern UI_ID g_idMenuSwimFillBar;              // 0x007d71d0
 extern UI_ID g_idMenuSwimFillBar_fillbar;             // 0x007d718c
-Element* __cdecl UI_FindHelpLayerMenu(UI_ID id);        // 0x00595a10
 void __cdecl UI_UpdateSwimFillBar();   // 0x00630190
 
 void UI_UpdateSwimFill(float fCurrent) {                   // 0x006300e0
@@ -200,10 +190,6 @@ void UI_UpdateSwimFill(float fCurrent) {                   // 0x006300e0
     }
 }
 
-extern UI_ID g_idMenuQuick;                  // 0x007d55cc
-extern UI_ID g_idMenuQuick_selectedquickkey;            // 0x007d55fa
-extern UI_ID g_idMenuMessage;                   // 0x007d492c
-extern UI_ID g_idMenuMessage_on_result;         // 0x007d4964
 void QuickKeyQuestionAnswered();                // 0x00607540
 
 bool UI_AskAssignQuickKey(int iA, int iB, int iC, int iD, int iValue) {   // 0x006076c0

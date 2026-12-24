@@ -4,7 +4,6 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuMulti;                         // 0x007d4ab0
 extern UI_ID g_idMenuMulti_help_box;                // 0x007d4a60
 extern UI_ID g_idPartHelpMenu_main;                 // 0x007d7b60
 

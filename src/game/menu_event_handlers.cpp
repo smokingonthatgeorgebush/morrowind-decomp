@@ -21,20 +21,15 @@ extern UI_ID g_idPartScrollBar_flow;                // 0x007d7ff0
 extern UI_ID g_idPartScrollBar_align;               // 0x007d8008
 extern UI_ID g_idPartScrollBar_last_current;        // 0x007d7ffc
 extern UI_ID g_idPartScrollBar_changed;             // 0x007d8054
-extern UI_ID g_idMenuDialog;                        // 0x007d3442
 extern UI_ID g_idMenuDialog_answer_block;           // 0x007d3430
 extern UI_ID g_idMenuPersuasion;                    // 0x007d5050
-extern UI_ID g_idPartHyperText_actor;               // 0x007d7c78
-extern UI_ID g_idMenuMessage;                       // 0x007d492c
 extern UI_ID g_idMenuMessage_button_num;            // 0x007d48d4
-extern UI_ID g_idMenuMessage_on_result;             // 0x007d4964
 extern UI_ID g_idMenuMulti_last_menu;               // 0x007d4a72
 extern bool g_bUnknown7D3568;                       // 0x007d3568
 extern bool g_bMessageKeepMenuMode;                 // 0x007d49e8
 extern DialogueTarget* g_iTargetOwner;              // 0x007d356c
 extern int g_g007b88c0;                             // 0x007b88c0
 
-void UI_ClosePersuasionMenu();                      // 0x00600180
 void __cdecl UI_SetDialogueActor(void* pActor);     // 0x005ffcf0: working name
 void __cdecl TES3_UI_showContentsMenu(void* pActor, void* pReference, void* pOwner, int iMode);   // 0x005b4220
 

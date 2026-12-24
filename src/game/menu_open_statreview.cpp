@@ -1,9 +1,6 @@
 // Opens the stat review menu.
 #include <game/ui.h>
 
-extern UI_ID g_idMenuStatReview;                // 0x007d6f1e
-
-void UI_BuildStatReviewMenu(Element* pMenu);
 void UpdateScrollPaneScrollBars(Element* pMenu);
 
 void UI_OpenStatReviewMenu() {

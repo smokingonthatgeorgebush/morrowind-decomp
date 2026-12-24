@@ -19,7 +19,6 @@ struct SaveListFile {
 };
 
 bool __cdecl UI_SortWordsLess(const UI_SortWords& kA, const UI_SortWords& kB);   // 0x005ddd40
-Element* __cdecl WidgetScrollPane_GetContentPane(Element* pScrollPane);          // 0x00649ca0
 
 static inline SaveListFile* UI_GetListFile(Element* pRow, PropertyKey kKey) {
     return (SaveListFile*)pRow->GetProperty(kKey, 8, 0, 0).m_pPointer;

@@ -22,10 +22,7 @@ bool UI_ChooseClassUsed(Element* pElement) {
     return true;
 }
 
-extern UI_ID g_idMenuStatReview;             // 0x007d6f1e
 void UI_CloseStatReview();   // 0x0062cda0
-bool UI_WrappedPickerEvent(int iA, int iB, int iC, int iD, int iE);   // 0x005a9300
-void UI_OpenBirthSignMenu();                            // 0x005aaa20
 
 bool UI_ChooseClassUsedAndForward(Element* pElement, int iB, int iC, int iD, int iE) {
     if (pElement) {

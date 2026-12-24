@@ -9,11 +9,7 @@ int Element::GetIntegerProperty(int iProperty, int iUnknown1) {
 
 extern UI_ID g_idMenuNotify1;               // 0x007d4d2c
 extern UI_ID g_idMenuNotify2;               // 0x007d4cc8
-extern UI_ID g_idMenuNotify3;               // 0x007d4d10
-extern UI_ID g_idMenuMulti;                 // 0x007d4ab0
 extern UI_ID g_idMenuMulti_sneak_icon;      // 0x007d4a0c
-extern UI_ID g_idMenuMessage;               // 0x007d492c
-extern UI_ID g_idMenuMessage_on_result;     // 0x007d4964
 
 // How many of the three notification menus are open.
 int UI_CountNotifyMenus() {
@@ -38,7 +34,6 @@ void UI_SetMultiSneakIcon(const char* pcText) {
     }
 }
 
-void UI_ShowQuestionBox(const char* pcText, const char* pcYes, const char* pcNo, int iUnknown);
 bool UI_ConfirmEvent5F0C60(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // 0x005f0c60
 
 bool UI_AskConfirm5F0C00() {

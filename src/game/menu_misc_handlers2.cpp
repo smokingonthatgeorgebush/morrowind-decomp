@@ -5,8 +5,6 @@
 
 extern UI_ID g_idMenuChooseClass;           // 0x007d2b58
 
-extern UI_ID g_idMenuDialog;                // 0x007d3442
-
 bool UI_CloseChooseClassMenu(Element* pSource) {
     if (pSource) {
         UI_ShowClassChoiceMenu();

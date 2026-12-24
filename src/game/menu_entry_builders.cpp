@@ -28,7 +28,6 @@ void __cdecl MenuInputSave_OnAccept();     // 0x005c8d70: working name; enter or
 bool __cdecl UI_CloseInputSaveMenu();   // 0x005c9070
 bool UI_AttributesPick(int, int, int, int, Element*);// 0x0059faa0
 void __cdecl FUN_0059f730();                        // 0x0059f730
-bool UI_CloseAttributesMenu(Element*);          // 0x0059f6f0
 
 void UI_BuildNameMenu(Element* pMenu) {   // 0x005f7e00
     pMenu->TimingUpdate();

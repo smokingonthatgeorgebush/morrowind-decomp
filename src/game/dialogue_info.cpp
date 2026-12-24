@@ -440,11 +440,6 @@ static inline bool IsInsideHyperlink(int iPos) {
     return false;
 }
 
-// NOT MATCHING YET (0x004b1fc0): same size; only the register choice
-// differs (the original keeps the index in ebx, the topic length in ebp and
-// the text length in edi; ours permutes them). Tried: all six declaration
-// orders, an iEnd temporary (fixed the size), indexing instead of a pointer
-// local, and inline helpers for the character classes.
 void DialogueInfo::MarkTopicHyperlinks(const char* pcTopic) {
     if (!pcTopic || !g_pcHyperlinkText || !strlen(pcTopic)) return;
     int iTopicLength = strlen(pcTopic);
@@ -464,8 +459,8 @@ void DialogueInfo::MarkTopicHyperlinks(const char* pcTopic) {
         if (IsInsideHyperlink(i)) continue;
         int iEnd = i + iTopicLength;
         MarkHyperlink(i, iEnd);
-        iTextLength = strlen(g_pcHyperlinkText);
         i = iEnd;
+        iTextLength = strlen(g_pcHyperlinkText);
     }
 }
 

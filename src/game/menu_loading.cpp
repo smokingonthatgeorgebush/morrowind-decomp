@@ -2,7 +2,6 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuLoading;
 extern bool DAT_007d4294;   // the loading menu is up
 
 void UI_DestroyLoadingMenu() {

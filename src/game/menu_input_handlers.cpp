@@ -26,11 +26,9 @@ struct WeatherSound {
 };
 
 extern UI_ID g_idMenuAudio;                         // 0x007d265c
-extern UI_ID g_idMenuMulti;                         // 0x007d4ab0
 extern UI_ID g_idMenuMap_which_map;                 // 0x007d46e4
 extern UI_ID g_idMenuMap_world;                     // 0x007d476c
 extern UI_ID g_idMenuAudio_EffectsSlider;           // 0x007d2666
-extern UI_ID g_idMenuMap;                           // 0x007d45f2
 extern UI_ID g_idMenuPrefs;                         // 0x007d522c
 extern UI_ID g_idMenuPrefs_DifficultySlider;        // 0x007d51c0
 extern UI_ID g_idMenuPrefs_DifficultyValue;         // 0x007d51a0

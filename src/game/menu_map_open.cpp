@@ -3,7 +3,6 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuMap;                           // 0x007d45f2
 extern UI_ID g_idMenuMap_panel;                     // 0x007d45ae
 extern UI_ID g_idMenuMap_pane;                      // 0x007d4750
 extern UI_ID g_idMenuMap_world_map_created;         // 0x007d4664
@@ -18,7 +17,6 @@ struct CallSink {
     void Push(DeferredCall kCall);                  // 0x0058e560
 };
 
-bool UI_RestoreSavedLayout(Element* pElement, UI_ID idA, UI_ID idB, int iC, int iD);   // 0x00587970
 void __cdecl UI_BuildMapMenu(Element* pMenu);          // 0x005e8de0
 void __cdecl LoadMenuPosition(Element* pMenu, int iArg);   // 0x005972c0
 void __cdecl UI_MapHoverWorld(Element* pElement, int iProperty, int iData0, int iData1, Element* pSource);   // 0x005ed310

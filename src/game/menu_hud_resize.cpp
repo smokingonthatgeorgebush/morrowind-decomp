@@ -2,7 +2,6 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuMulti;                         // 0x007d4ab0
 extern UI_ID g_idMenuMulti_main;                    // 0x007d4b02
 
 void UI_LayoutMultiMenu(int iUnknown);                    // 0x005f43a0

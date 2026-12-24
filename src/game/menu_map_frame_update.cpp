@@ -4,8 +4,6 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuMap;                           // 0x007d46b0
-extern UI_ID g_idMenuMulti;                         // 0x007d4ab0
 extern UI_ID g_idMenuMap_local_player;              // 0x007d4642
 
 bool __cdecl UI_MapUpdateCells(Element* pMenu);     // 0x005ec250: working name

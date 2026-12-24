@@ -7,12 +7,8 @@
 extern UI_ID g_idMenuSwimFillBar_pulse;   // 0x007d715c
 extern UI_ID g_idMenuSwimFillBar_fillbar;   // 0x007d718c
 extern UI_ID g_idMenuSwimFillBar;   // 0x007d71d0
-extern UI_ID g_idPartFillbar_blue;   // 0x007d7a6c
 extern UI_ID g_idPartFillbar_colorbar_ptr;   // 0x007d7a80
-extern UI_ID g_idPartFillbar_green;   // 0x007d7ad4
-extern UI_ID g_idPartFillbar_current;   // 0x007d7ad8
 extern UI_ID g_idPartFillbar_alpha;   // 0x007d7b30
-extern UI_ID g_idPartFillbar_red;   // 0x007d7b44
 
 static inline void UI_SetBarValue(Element* pElement, Property eProperty, float fValue) {
     float fCopy = fValue;

@@ -2,7 +2,6 @@
 // names.
 #include <game/ui.h>
 
-extern UI_ID g_idMenuMap;                           // 0x007d45f2
 extern UI_ID g_idMenuMap_world;                     // 0x007d476c
 extern UI_ID g_idMenuMap_local;                     // 0x007d4640
 extern UI_ID g_idMenuMap_map_pane;                  // 0x007d45f0

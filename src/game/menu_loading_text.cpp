@@ -3,9 +3,6 @@
 #include <game/ui.h>
 #include <game/game.h>
 
-extern UI_ID g_idMenuLoading;                   // 0x007d4238
-extern UI_ID g_idMenuLoading_label;             // 0x007d4204
-
 void UI_SetLoadingText(const char* pcText) {
     if (g_pGame->m_pLoadScreenManager->IsBusy()) return;
     Element* pMenu = UI_FindMenu(g_idMenuLoading);

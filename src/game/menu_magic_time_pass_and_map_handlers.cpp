@@ -31,12 +31,10 @@ struct ShadowState {
 
 extern UI_ID g_idMenuTimePass;                  // 0x007d7448
 extern UI_ID g_idMenuTimePass_scrollbar;        // 0x007d74a4
-extern UI_ID g_idPartFillbar_current;           // 0x007d7ad8
 extern int g_iUnknown7D7534;                    // 0x007d7534: the hours left
 extern bool g_bMessageKeepMenuMode;             // 0x007d49e8
 extern int g_iUnknown7BC068;                    // 0x007bc068
 void __cdecl FUN_00634d40();                    // 0x00634d40
-bool UI_RequestMenuModeOff(UI_ID id);           // 0x00595270
 
 void UI_EndTimePass() {                         // 0x00634fa0
     Element* pMenu = UI_FindMenu(g_idMenuTimePass);
@@ -61,7 +59,6 @@ void UI_EndTimePass() {                         // 0x00634fa0
     }
 }
 
-extern UI_ID g_idMenuMap;                       // 0x007d45f2
 extern UI_ID g_idMenuMap_last_door;             // 0x007d472c
 void __cdecl UI_MapDragStep();   // 0x005eefe0
 
@@ -84,9 +81,7 @@ bool UI_ClearMapDoor(Element* pElement, int iA, int iB, int iC, Element* pSource
     return true;
 }
 
-extern UI_ID g_idMenuEnchantment;               // 0x007d36bc
 extern UI_ID g_idMenuEnchantment_EnchantmentCost;   // 0x007d3628
-extern UI_ID g_idMenuEnchantment_Effect;        // 0x007d36ba
 
 void UI_UpdateEnchantmentCost(int iCost) {      // 0x005c6510
     if (iCost) {
@@ -140,7 +135,6 @@ bool UI_BeginRebind(Element* pElement, int iA, int iB, int iC, Element* pSource)
     return true;
 }
 
-extern UI_ID g_idMenuMagic;                     // 0x007d431e
 extern UI_ID g_idMenuMagic_spell_names;         // 0x007d43f4
 extern UI_ID g_idMenuMagic_spell_costs;         // 0x007d43d0
 extern UI_ID g_idMenuMagic_spell_percents;      // 0x007d4354

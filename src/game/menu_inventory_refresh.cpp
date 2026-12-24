@@ -1,7 +1,6 @@
 // Inventory menu update: refreshes it if it is closed, otherwise re-lays it out.
 #include <game/ui.h>
 
-extern UI_ID g_idMenuInventory;                 // 0x007d3988
 extern bool g_bUnknown7D3B6C;                   // 0x007d3b6c
 
 void UpdateInventoryCharacterImage(int iArg);                    // 0x005cd2a0

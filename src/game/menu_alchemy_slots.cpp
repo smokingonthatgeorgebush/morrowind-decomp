@@ -6,7 +6,6 @@
 void UI_SelectInventoryTile(InventoryTile* pTile, int iA, Element* pElement);   // 0x005cbae0
 void UI_AlchemyPlaceItem(int iA, int iB, int iC, Element* pSlot);            // 0x0059ac20
 
-extern UI_ID g_idMenuAlchemy;                   // 0x007d225c
 extern UI_ID g_idMenuAlchemy_calcinator_slot;   // 0x007d2298
 extern UI_ID g_idMenuAlchemy_mortar_slot;       // 0x007d221c
 extern UI_ID g_idMenuAlchemy_retort_slot;       // 0x007d2314
@@ -59,7 +58,6 @@ bool UI_AlchemyAlembicSlot() {
     }
     return true;
 }
-
 
 bool UI_AlchemyIngredientOneSlot() {
     BaseObject* pObject = (BaseObject*)UI_GetInventorySelectObject();

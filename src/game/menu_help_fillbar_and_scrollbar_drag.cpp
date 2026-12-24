@@ -9,8 +9,6 @@
 #include <game/world_controller.h>
 
 extern UI_ID g_idPartHelpMenu_fillbar;          // 0x007d7c52
-extern UI_ID g_idPartFillbar_current;           // 0x007d7ad8
-Element* __cdecl UI_FindHelpLayerMenu(UI_ID id);   // 0x00595a10
 
 // NOT MATCHING YET (0x00592e10): 150 bytes for 165; the original pushes ebx after
 // the early test and copies the charge through the FPU. Tried: a ternary, split

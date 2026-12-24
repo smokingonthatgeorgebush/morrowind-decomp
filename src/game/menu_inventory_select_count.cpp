@@ -5,7 +5,6 @@
 #include <game/string_buffer.h>
 #include <game/ui.h>
 
-extern UI_ID g_idMenuEnchantment;                   // 0x007d36bc
 extern UI_ID g_idMenuInventorySelect_icon_brick;    // 0x007d3bc0
 extern UI_ID g_idMenuInventorySelect_count_brick;   // 0x007d3bcc
 extern UI_ID g_idMenuInventorySelect_count;         // 0x007d3bce

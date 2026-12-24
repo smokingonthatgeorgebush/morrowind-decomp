@@ -2,13 +2,7 @@
 // menu's answer getter.
 #include <game/ui.h>
 
-extern UI_ID g_idMenuDialog;                // 0x007d3442
 extern UI_ID g_idMenuDialog_answer;         // 0x007d3420
-extern UI_ID g_idMenuInventory;             // 0x007d3988
-extern UI_ID g_idMenuMap;                   // 0x007d45f2
-
-void UI_RefreshMapMenu();
-void UI_SaveMenuPosition(Element* pMenu, int iUnknown);
 
 // The answer picked in the dialog menu, or -1 when there is none.
 int UI_GetDialogAnswer() {
@@ -52,7 +46,6 @@ void UI_RefreshMapMenuIfOpen() {
     pMenu->PerformLayout(1);
     UI_SaveMenuPosition(pMenu, 0);
 }
-
 
 bool UI_MapMenuToggleEvent(Element* pMenu) {
     PropertyValue kOff;

@@ -9,7 +9,6 @@
 
 bool UI_SetLoadingFill(float fPercent);   // 0x005def50
 void UI_DestroyLoadingMenu();             // 0x005deea0
-extern int g_iBackgroundThreadPriority;   // 0x007c9b30
 
 // The edge flag of a border position of the background grid.
 static inline int GetBorderEdge(int iX, int iY) {

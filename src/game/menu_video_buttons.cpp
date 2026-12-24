@@ -6,7 +6,6 @@
 
 extern UI_ID g_idMenuVideo;                 // 0x007d7718
 
-
 void UI_OpenVideoMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuVideo);
     if (!pMenu) {
@@ -73,8 +72,6 @@ bool UI_VideoGammaSlider(Element* pSlider) {
     return true;
 }
 
-extern UI_ID g_idMenuMessage;                   // 0x007d492c
-extern UI_ID g_idMenuMessage_on_result;         // 0x007d4964
 extern UI_ID g_idMenuVideo_savelistselection;   // 0x007d76b6
 
 bool UI_VideoConfirmEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // 0x006383e0

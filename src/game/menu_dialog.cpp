@@ -5,7 +5,6 @@
 
 extern UI_ID g_idMenuDialog_perm_disposition;
 extern UI_ID g_idMenuDialog_temp_disposition;
-void UI_UpdateDialogDisposition();   // 0x005c0780
 
 void CloseDialogueMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuDialog);

@@ -2,7 +2,6 @@
 // working names.
 #include <game/ui.h>
 
-extern UI_ID g_idMenuMagic;                         // 0x007d4330
 extern UI_ID g_idMenuMagic_spell_names;             // 0x007d4358
 extern UI_ID g_idMenuMagic_spell_costs;             // 0x007d4360
 extern UI_ID g_idMenuMagic_spell_percents;          // 0x007d4362

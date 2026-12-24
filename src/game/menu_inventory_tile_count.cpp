@@ -9,9 +9,7 @@
 #include <game/world_controller.h>
 
 extern "C" __declspec(dllimport) int sprintf(char* pcBuffer, const char* pcFormat, ...);
-extern UI_ID g_idMenuInventory;                     // 0x007d3988
 extern UI_ID g_idMenuInventory_count;               // 0x007d3966
-bool __cdecl MenuInventory_OnUpdate(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x005cadd0
 
 // Takes iCount items off a tile, removing it when none are left, and redraws
 // the inventory menu. In the original the shortened count of a tile with more

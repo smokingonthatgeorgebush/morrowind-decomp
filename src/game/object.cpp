@@ -99,19 +99,18 @@ PhysicalObject::PhysicalObject() {
     TES3_SetStringSlot(&m_pcObjectID, 0);
 }
 
-// NOT MATCHING YET (0x004f1030): 2 bytes. The original makes the two string
-// results in 8-bit registers (neg; sbb al,al; inc al) where ours uses the full
-// register. Tried: == 0, !, ? true : false (both ways), a bool local, an inline
-// helper returning bool, and an unsigned char cast.
 bool BaseObject::IsEditorMarker() {
     if (!this) return false;
     switch (m_kObjectType.m_iType) {
     case 'ITCA':
-        return _stricmp(GetModelPath(), "EditorMarker.NIF") == 0;
+        if (!_stricmp(GetModelPath(), "EditorMarker.NIF")) return true;
+        return false;
     case 'HGIL':
-        return strlen(GetModelPath()) == 0;
+        if (strlen(GetModelPath()) == 0) return true;
+        return false;
     case 'ROOD':
-        return (BaseObject*)g_pPrisonMarker == this;
+        if ((BaseObject*)g_pPrisonMarker == this) return true;
+        return false;
     case 'TATS':
         if ((BaseObject*)g_pDoorMarker == this || (BaseObject*)g_pTravelMarkerObject == this || (BaseObject*)g_pTempleMarker == this
             || (BaseObject*)g_pDivineMarker == this || (BaseObject*)g_pNorthMarker == this) {

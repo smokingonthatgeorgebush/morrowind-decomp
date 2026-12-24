@@ -2,7 +2,6 @@
 // menu's press handlers.
 #include <game/ui.h>
 
-extern UI_ID g_idMenuBarter;                    // 0x007d2704
 extern UI_ID g_idMenuBarter_pressed;            // 0x007d26aa
 extern int g_dwUnknown7D2874;                   // 0x007d2874
 extern char g_szOne[];                          // 0x007b6114

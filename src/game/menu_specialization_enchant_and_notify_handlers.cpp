@@ -49,9 +49,7 @@ bool UI_PickSpecialization(Element* pTarget, int iA, int iB, int iC, Element* pS
 }
 
 extern bool g_bUnknown7D36F0;                   // 0x007d36f0
-extern UI_ID g_idMenuEnchantment;               // 0x007d36bc
 extern UI_ID g_idMenuEnchantment_casttype;      // 0x007d35e4
-int TES3_Rand(unsigned int uiSeed);         // 0x0047b3b0
 struct FatigueHolder {
     float GetFatigueTerm();                     // 0x00527610: working name
 };
@@ -74,7 +72,6 @@ bool UI_RollEnchantSuccess(float fCost) {       // 0x005c6280
     return false;
 }
 
-extern UI_ID g_idMenuMulti;                     // 0x007d4ab0
 extern UI_ID g_idMenuMulti_map_notify;          // 0x007d4abc
 extern UI_ID g_idMenuMulti_map_timer;           // 0x007d4ae6
 struct DeferredCall {
@@ -136,9 +133,6 @@ void UI_ShowSkillIncrease(int iSkill, char* pcMessage) {   // 0x00629fc0
         UI_ShowMessageBox(pcMessage, 0, true);
     }
 }
-
-extern UI_ID g_idMenuMagic;                     // 0x007d431e
-
 
 static inline unsigned char IsAlwaysSucceeds(const Spell* pSpell) {
     return (pSpell->m_usSpellFlags >> 2) & 1;

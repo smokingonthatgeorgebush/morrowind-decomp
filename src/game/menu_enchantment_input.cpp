@@ -4,11 +4,8 @@
 #include <game/world_controller.h>
 #include <game/item_data.h>
 
-extern UI_ID g_idMenuEnchantment;               // 0x007d36bc
 extern UI_ID g_idMenuEnchantment_SpellName;     // 0x007d36a0
 extern UI_ID g_idMenuInput_text_input;          // 0x007d3724
-extern UI_ID g_idMenuMap;                       // 0x007d45f2
-extern UI_ID g_idMenuMulti;                     // 0x007d4ab0
 
 bool UI_ActivateOption(Element* pInput, int iB, int iC, int iD, Element* pSource);
 void FUN_005ecac0(int iArg, Element* pMenu);
@@ -60,8 +57,6 @@ void UI_RefreshLevelUpMenu() {
     }
     UI_RequestMenuModeOn(g_idMenuLevelUp);
 }
-
-extern UI_ID g_idMenuInventory;                 // 0x007d3988
 
 bool UI_IsNotEnchantmentOrIsInventory(Element* pSource, int iB, int iC, int iD, Element* pTarget) {
     if (pSource) {

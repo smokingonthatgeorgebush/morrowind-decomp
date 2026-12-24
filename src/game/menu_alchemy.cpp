@@ -2,7 +2,6 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuAlchemy;
 void UI_ClearAlchemySelection();   // clears the alchemy selection
 void UI_UpdateInventoryMenu(int iUnknown1, UI_ID id, int iUnknown2, int iUnknown3, int iUnknown4);
 
