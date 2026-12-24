@@ -15,13 +15,20 @@ class Region;
 class Sound;
 class WeatherController;
 
-// What the controller keeps per moon (working name; only the phase is known).
+// What the controller keeps per moon (working name).
 struct Moon {
     void FUN_00444e20(int iArg);           // 0x00444e20
     // The TurnMoonRed and TurnMoonWhite script functions. Working names.
     void TurnRed();                        // 0x00445760
     void TurnWhite();                      // 0x00445770
-    char m_pad00[0x4C];
+    // From 0 at its rise to 1 at its set; 0 while it is down. Working name.
+    float GetPathPosition(unsigned int uiDay, float fGameHour);   // 0x00446050
+    char m_pad00[0x14];
+    WeatherController* m_pController;      // +0x14
+    char m_pad18[0x3C - 0x18];
+    float m_fDailyIncrement;               // +0x3C: hours it rises later each day
+    float m_fSpeed;                        // +0x40
+    char m_pad44[0x4C - 0x44];
     int m_iPhase;                          // +0x4C: 0-7
 };
 
@@ -309,6 +316,8 @@ public:
     void SetFogColour(NiPointer<NiFogProperty> spFog);           // 0x0043eb80
     void EnableSky();                      // 0x00440820
     void DisableSky();                     // 0x00440870
+    // Whether an ash storm, blight storm or blizzard blows. Working name.
+    bool IsStormBlowing();                 // 0x00452dc0
     // Starts the next scheduled change once the hour has passed; false while it is not due. Working name.
     bool UpdateWeatherSchedule(float fHour);   // 0x00441990
     // The tilt of falling rain and snow, blended between the current and next weather. Working names.

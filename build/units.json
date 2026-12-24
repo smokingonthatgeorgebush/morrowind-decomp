@@ -7734,6 +7734,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00452dc0",
+          "name": "?IsStormBlowing@WeatherController@@QAE_NXZ"
+        },
+        {
           "address": "0x00441990",
           "name": "?UpdateWeatherSchedule@WeatherController@@QAE_NM@Z"
         },
@@ -118865,6 +118869,34 @@
         {
           "address": "0x00451380",
           "name": "?Update@WeatherBlizzard@@UAEXMM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_moon.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00446050",
+          "name": "?GetPathPosition@Moon@@QAEMIM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_precipitation.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0044ab50",
+          "name": "?Update@WeatherRain@@UAEXMM@Z"
+        },
+        {
+          "address": "0x0044c760",
+          "name": "?Update@WeatherThunderstorm@@UAEXMM@Z"
+        },
+        {
+          "address": "0x004502a0",
+          "name": "?Update@WeatherSnow@@UAEXMM@Z"
         }
       ]
     },

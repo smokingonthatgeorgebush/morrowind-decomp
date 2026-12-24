@@ -7,6 +7,14 @@
 #include <ni/NiRefObject.h>
 
 
+class WeatherController;
+
+// What WeatherParticle::GetType returns.
+enum WeatherParticleType {
+    WEATHER_PARTICLE_RAIN = 1,
+    WEATHER_PARTICLE_SNOW = 5
+};
+
 class WeatherParticle {
 public:
     WeatherParticle();                             // 0x00453340
@@ -14,8 +22,11 @@ public:
         m_spUnknown20 = 0;
         m_spNode = 0;
     }
-    virtual void VirtualSlot04() = 0;
-    virtual void VirtualSlot08() = 0;
+    // WEATHER_PARTICLE_RAIN or WEATHER_PARTICLE_SNOW.
+    virtual int GetType() = 0;
+    // Puts the particle at a random place around the player: within the radius
+    // and between the two heights.
+    virtual bool Start(WeatherController* pController, float fRadius, float fHeightMin, float fHeightMax) = 0;
     virtual void VirtualSlot0C() = 0;
 
     NiPoint3 m_kPosition;                          // +0x04: working name

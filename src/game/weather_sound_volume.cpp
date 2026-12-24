@@ -40,20 +40,6 @@ void Weather::UpdateSoundVolume() {   // 0x00446170
     m_bWasUnderwater = m_pController->m_bUnderwaterPitchbendState;
 }
 
-static inline int GetIndex(Weather* pWeather) { return pWeather ? pWeather->m_iIndex : -1; }
-
-// Rain and thunderstorm.
-#define HAS_RAIN(pWeather) (GetIndex(pWeather) == 4 || GetIndex(pWeather) == 5)
-
-// Whether the rain neither starts nor stops now.
-static inline bool IsRainSteady(WeatherController* pController) {
-    if (pController->m_fTransitionScalar > 0.0f && pController->m_fTransitionScalar < 1.0f &&
-        !(HAS_RAIN(pController->m_pCurrentWeather) && HAS_RAIN(pController->m_pNextWeather))) {
-        return false;
-    }
-    return true;
-}
-
 // Declares fRainStrength: the rain starts only at its threshold.
 #define GET_RAIN_STRENGTH                                                                                   \
     float fRainStrength;                                                                                    \
