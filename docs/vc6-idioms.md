@@ -1371,3 +1371,17 @@ everything else matches and one `jne` goes to the wrong copy, change the
 through a common exit, then check the other merged blocks again. The block that
 holds the shared exit always stays in place. In `compileFunction` three commands
 share one `fail` label.
+
+## Step to the parent before the recursive call
+
+`mov edi,[edi+18h]; push edi` before a recursive call, with `edi` unused after
+it, is an assignment: `pNode = pNode->m_pParent; r = F(pNode);`. Passing
+`pNode->m_pParent` directly loads a scratch register (`GetNodeReference`).
+
+## A constant result that is still kept in memory
+
+A `bool bResult = true` that is stored on the stack and reloaded at the end,
+although no other store is visible, is cleared and tested on the way:
+`if (!p) bResult = false; if (!bResult) { ...; return false; }`, with another
+exit that clears it and uses `break`. VC6 removes those stores but no longer
+treats the variable as a constant (`AddMasterFiles`).

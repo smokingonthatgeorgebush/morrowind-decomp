@@ -48,7 +48,7 @@ public:
     virtual void Copy(BaseObject* pFrom, int iUnused);     // 0x24
     virtual void SetID(const char* pcID);                  // 0x28
     virtual NiNode* GetSceneGraphNode();                   // 0x2C
-    virtual void VirtualSlot30();
+    virtual bool IsBoundObject();                          // 0x30: working name; can be placed as a reference
     virtual void VirtualSlot34();
     virtual const char* GetName();                         // 0x38
     virtual const char* GetIconPath();                     // 0x3C

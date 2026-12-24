@@ -20,6 +20,7 @@ class Faction;
 class GameSetting;
 class GlobalVariable;
 class MagicEffect;
+class NiPoint3;
 class NiProperty;
 class NiWireframeProperty;
 class NiSourceTexture;
@@ -46,6 +47,9 @@ public:
 class MeshData {
 public:
     NiNode* LoadMesh(const char* pcPath);   // 0x004ee0a0
+    // Working names: give back what was loaded.
+    void ReleaseMesh(NiNode* pNode);        // 0x004ee5b0
+    void ReleaseAnimation(void* pAnimation);   // 0x004ee720
 };
 
 // MWSE ObjectMapContainer: a NetImmerse hash map from id to object.
@@ -148,6 +152,18 @@ public:
     bool SaveMapImage(TES3File* pFile);                        // 0x004c7f10
     void CreateMapTexture();                                   // 0x004c8070
     void SetMapPixel(int iX, int iY, float fRed, float fGreen, float fBlue);   // 0x004c8a80
+    // Working names for those below.
+    // The first exterior cell the doors of pCell lead to, through other
+    // interiors when needed, and the position of the way out.
+    Cell* FindExteriorExit(Cell* pCell, NiPoint3* pPosition);  // 0x004b9200
+    // Forgets a base animation skeleton, or a base animation and its groups.
+    void ClearBaseSkeleton(NiNode* pSkeleton);                 // 0x004c2e30
+    void ClearBaseAnimation(void* pAnimation);                 // 0x004c2fa0
+    // Makes nothing belong to the save game that is being loaded or saved.
+    void DetachSaveGame();                                     // 0x004c7be0
+    // Warns about objects whose model is missing or has its textures inside.
+    void CheckModels();                                        // 0x004c3d00
+    void CheckEmbeddedTextures(const char* pcPath);            // 0x004c3f00
     // Working names for the four below.
     // Unloads a cell's models, path grid nodes and map image; false for a
     // deleted cell.

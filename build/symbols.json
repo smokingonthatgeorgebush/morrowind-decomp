@@ -3489,6 +3489,12 @@
     "?GetSoundGenCreature@Creature@@QAEPAV1@XZ": "0x0049d190",
     "?CreateMapTexture@NonDynamicData@@QAEXXZ": "0x004c8070",
     "?g_apcAnimationGroupNames@@3PAPBDA": "0x0078a970",
-    "?g_pRunningScript@@3PAVScript@@A": "0x007cec14"
+    "?g_pRunningScript@@3PAVScript@@A": "0x007cec14",
+    "?GetMasterCount@TES3File@@QAEIXZ": "0x004b5dc0",
+    "?ReleaseMesh@MeshData@@QAEXPAVNiNode@@@Z": "0x004ee5b0",
+    "?ReleaseAnimation@MeshData@@QAEXPAX@Z": "0x004ee720",
+    "?GetFirstExtraData@ReferenceSceneNode@@QAEPAVReferenceExtraData@@XZ": "0x004eee40",
+    "?GetName@ReferenceSceneNode@@QAEPBDXZ": "0x006ea1b0",
+    "?g_kReferenceExtraDataRTTI@@3URTTIView@@B": "0x007ce280"
   }
 }
