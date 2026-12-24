@@ -89,5 +89,5 @@ void MobilePlayer::WakeUp() {
     m_bSleeping = false;
     m_bWaiting = false;
     m_cUnknown5BA = 0;
-    g_pDataHandler->m_pWaterController->OnPlayerWakeUp();
+    g_pDataHandler->m_pWaterController->MarkDirty();
 }

@@ -49,3 +49,22 @@ int WeatherController::GetMoonPhaseStep(int iMoon) {
     }
     return iStep;
 }
+
+// A storm blows while its weather is on, and during a change while there is more
+// of it than its threshold.
+#define RETURN_IF_STORM(Storm, iWeather)                                                                        \
+    if ((m_pCurrentWeather ? m_pCurrentWeather->m_iIndex : -1) == iWeather) {                                   \
+        if (m_fTransitionScalar <= 0.0f || m_fTransitionScalar >= 1.0f) return true;                            \
+        if (1.0f - m_fTransitionScalar > ((Storm*)m_pCurrentWeather)->m_fStormThreshold) return true;           \
+    }                                                                                                           \
+    if (m_pNextWeather && m_pNextWeather->m_iIndex == iWeather &&                                               \
+        ((Storm*)m_pNextWeather)->m_fStormThreshold < m_fTransitionScalar) {                                    \
+        return true;                                                                                            \
+    }
+
+bool WeatherController::IsStormBlowing() {   // 0x00452dc0
+    RETURN_IF_STORM(WeatherAshstorm, 6)
+    RETURN_IF_STORM(WeatherBlight, 7)
+    RETURN_IF_STORM(WeatherBlizzard, 9)
+    return false;
+}

@@ -1578,3 +1578,17 @@ original's copy, where `NiPoint3 k = p;` came out 8 bytes longer.
 `return a == b;` of the function was `if (a == b) return true; return false;`.
 Change all of them together; with only some changed the size is wrong
 (`BaseObject::IsEditorMarker`, 0x004f1030).
+
+## A loop counter used after its loop
+
+A register loaded with the loop's end value before the loop, and read much later
+on a path that never sets it, is the loop's own counter: `int i;` at the top of
+the function, used by every loop and by the code between them
+(`WeatherThunderstorm::Update`, 0x0044c760, picks the thunder sound with it).
+
+## Integers divided or scaled as floats
+
+* `fild a; fidiv b` is `(float)a / (float)b`; `fild a; fild b; fdivp` has the
+  divisor in a local first: `float fB = b; ... a / fB`.
+* The stack cleanup after a call comes *after* the `fstp` of its scaled result
+  when the scaling is a second statement: `double f = Rand(0); f /= 32767.0;`.
