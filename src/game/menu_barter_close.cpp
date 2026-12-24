@@ -3,10 +3,8 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuBarter;                    // 0x007d2704
 extern UI_ID g_idMenuBarter_Actor;              // 0x007d27ec
 extern void* g_pUnknown7D2894;                  // 0x007d2894
-
 
 void UI_CloseBarterMenuHandler() {
     Element* pMenu = UI_FindMenu(g_idMenuBarter);

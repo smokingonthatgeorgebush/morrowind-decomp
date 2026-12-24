@@ -2,7 +2,6 @@
 // and a small handler that forwards a click to the element property setter.
 #include <game/ui.h>
 
-extern UI_ID g_idMenuBarter;                    // 0x007d2704
 extern UI_ID g_idMenuBarter_stolenobject;       // 0x007d274e
 extern UI_ID g_idMenuBarter_npcstolenfrom;      // 0x007d26ae
 

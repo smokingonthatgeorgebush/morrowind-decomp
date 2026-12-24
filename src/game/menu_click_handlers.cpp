@@ -18,8 +18,6 @@ extern UI_ID g_idMenuMap_note_marker_y;             // 0x007d46d0
 extern UI_ID g_idPartHelpMenu_brick;                // 0x007d7c60
 extern UI_ID g_idPartHelpMenu_object;               // 0x007d7c50
 extern UI_ID g_idPartHelpMenu_main;                 // 0x007d7b60
-extern Element* g_pUIMainRoot;                      // 0x007d1c28
-extern Element* g_pUIHelpRoot;                      // 0x007d1c74
 
 Element* __cdecl CreateTooltipMenu(UI_ID id);            // 0x00595a40
 void __cdecl UI_AddTravelMarkerHelp(Cell* pCell, Element* pMain);   // 0x005f0da0: working name

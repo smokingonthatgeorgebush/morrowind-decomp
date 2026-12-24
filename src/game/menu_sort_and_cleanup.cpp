@@ -173,7 +173,6 @@ bool UI_UpdateSwitches(Element* pSource) {      // 0x0060b9b0
     return true;
 }
 
-extern UI_ID g_idMenuSpellmaking_Effect;               // 0x007d698e
 extern UI_ID g_idMenuSpellmaking_Skill;               // 0x007d6984
 extern UI_ID g_idMenuSpellmaking_Attribute;               // 0x007d68fc
 
@@ -280,8 +279,6 @@ void __cdecl SortColumnByName(IteratedList* pList) {   // 0x005dfbd0
     }
 }
 
-extern UI_ID g_idMenuMap;                       // 0x007d45f2
-Element* __cdecl UI_FindMenu(UI_ID id);         // 0x00595370
 extern bool g_bUnknown7D5DD4;                   // 0x007d5dd4
 extern UI_ID g_idMenuSave_savegame;                // 0x007d5d94
 extern UI_ID g_idMenuSave;                     // 0x007d5c20

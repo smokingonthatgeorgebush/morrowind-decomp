@@ -4,7 +4,6 @@
 #include <game/object.h>
 #include <game/ui.h>
 
-extern UI_ID g_idMenuInventory;                     // 0x007d3988
 extern UI_ID g_idMenuInventory_worn_filter;         // 0x007d3a9e
 extern UI_ID g_idMenuInventory_FilterOnOff;         // 0x007d3a58
 extern UI_ID g_idMenuInventory_magic_filter;        // 0x007d3978

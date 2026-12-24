@@ -15,16 +15,10 @@ extern UI_ID g_idMenuInventorySelect_container;          // 0x007d3c32
 extern UI_ID g_idMenuInventorySelect_object_refr;        // 0x007d3c96
 
 Element* __cdecl CreateSkillsMenu(UI_ID id);             // 0x00595400
-// Variadic: callers pass five or eight arguments, and a short among the
-// extras is sign-extended.
-bool UI_RestoreSavedLayout(Element* pMenu, UI_ID idMenu, UI_ID idPrompt, ...);   // 0x00587970
 void UI_BuildInventorySelectMenu(Element* pMenu);        // 0x005d3390: working name
-bool UI_ScrollStepEvent(Element* pElement, int iEvent, int iA, int iB);   // 0x00649bb0
 void __cdecl UI_IsConsoleEvent();                        // 0x0058f790
-bool __cdecl ReturnTrueHandler(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00727b50
 // Fills the menu with the items to choose from; returns how many there are.
 int UI_FillInventorySelectMenu();                        // 0x005d3e70: working name
-void UI_SaveMenuPosition(Element* pMenu, int iUnknown);  // 0x00596fa0
 
 // NOT MATCHING YET (0x005d35b0): 579 bytes against 582; only the menu
 // creation's argument is popped differently: the original pops it on its own

@@ -16,9 +16,6 @@ extern UI_ID g_idMenuCtrls_key;                     // 0x007d3378
 
 Element* __cdecl CreateSkillsMenu(UI_ID id);        // 0x00595400
 void UI_BuildSkillServiceList(Element* pMenu);      // 0x0061e890
-Element* __cdecl WidgetScrollPane_GetContentPane(Element* pScrollPane);   // 0x00649ca0
-bool UI_ScrollStepEvent(Element* pSource, int iA, int iB, int iC);   // 0x00649bb0
-bool __cdecl ReturnTrueHandler(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00727b50
 extern "C" void UI_CreatePartTextSelect();                     // 0x0064c180
 bool UI_SpellmakingPickSkill(Element*);         // 0x0061eb20
 bool UI_BeginRebind(Element*, int, int, int, Element*);// 0x005bc800

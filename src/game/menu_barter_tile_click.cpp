@@ -4,8 +4,6 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuBarter;                        // 0x007d2704
-extern UI_ID g_idMenuBarter_Container;              // 0x007d2822
 extern UI_ID g_idMenuBarter_Thing;                  // 0x007d284c
 
 void UI_MoveBarterTile(InventoryTile* pTile, int iCount, Element* pElement);        // 0x005a4310: working name

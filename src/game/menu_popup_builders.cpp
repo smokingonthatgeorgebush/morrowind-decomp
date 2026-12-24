@@ -8,15 +8,11 @@ struct OwnedElement {
     void SetOwner(Element* pOwner);                 // 0x0057b850: working name
 };
 
-extern UI_ID g_idMenuMessage;                       // 0x007d492c
 extern UI_ID g_idMenuMessage_imageframe;            // 0x007d48c0
 extern UI_ID g_idMenuMessage_image;                 // 0x007d496c
 extern UI_ID g_idMenuMessage_message;               // 0x007d48d0
 extern UI_ID g_idMenuMessage_brick_frame;           // 0x007d48e4
 extern UI_ID g_idMenuMessage_button_layout;         // 0x007d4994
-extern UI_ID g_idMenuLoading;                       // 0x007d4238
-extern UI_ID g_idMenuLoading_label;                 // 0x007d4204
-extern UI_ID g_idMenuLoading_fill;                  // 0x007d41ea
 extern UI_ID g_idMenuRepair;                        // 0x007d596c
 extern UI_ID g_idMenuRepair_object_layout;          // 0x007d59ae
 extern UI_ID g_idMenuRepair_title;                  // 0x007d59e4
@@ -27,17 +23,11 @@ extern UI_ID g_idMenuMapNoteEdit_text_input;        // 0x007d4878
 extern UI_ID g_idMenuMapNoteEdit_button_delete;     // 0x007d4814
 extern UI_ID g_idMenuMapNoteEdit_button_cancel;     // 0x007d47bc
 extern UI_ID g_idMenuMapNoteEdit_button_ok;         // 0x007d48a4
-extern UI_ID g_idMenuTopic;                         // 0x007d75c4
 extern UI_ID g_idMenuTopic_scroll_pane;             // 0x007d75d0
 extern UI_ID g_idMenuTopic_button_close;            // 0x007d75b0
 extern UI_ID g_idMenuTopic_bucket;                  // 0x007d7568
 extern UI_ID g_idPartScrollPane_hide_if_unneeded;   // 0x007d81a4
 extern UI_ID g_idPartScrollPane_pane;               // 0x007d821c
-extern UI_ID g_idPartFillbar_current;               // 0x007d7ad8
-extern UI_ID g_idPartFillbar_max;                   // 0x007d7ad6
-extern UI_ID g_idPartFillbar_red;                   // 0x007d7b44
-extern UI_ID g_idPartFillbar_green;                 // 0x007d7ad4
-extern UI_ID g_idPartFillbar_blue;                  // 0x007d7a6c
 extern UI_ID g_idPartFillbar_show_text;             // 0x007d7af4
 extern int g_iUnknown7B88C0;                        // 0x007b88c0
 extern bool g_bUnknown7B2CB4;                       // 0x007b2cb4
@@ -50,12 +40,8 @@ extern "C" void UI_CreatePartFillbar(void* pValue);         // 0x0063e640
 extern "C" void UI_CreatePartParagraphInput(void* pValue);         // 0x00643130
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
 Element* __cdecl FUN_00642850(Element* pMenu);      // 0x00642850
-Element* __cdecl WidgetScrollPane_GetContentPane(Element* pScrollPane);   // 0x00649ca0
-bool UI_ScrollStepEvent(Element* pSource, int iA, int iB, int iC);   // 0x00649bb0
 bool __cdecl UI_RepairClearEvent();   // 0x0060efa0
 bool __cdecl UI_RepairSelectItem();   // 0x0060e110
-bool __cdecl UI_AskConfirm5F0C00();   // 0x005f0c00
-bool __cdecl UI_CloseMapNoteEditMenu();   // 0x005f0d40
 bool __cdecl UI_SaveMapNote();   // 0x005f0ab0
 void __cdecl FUN_0063b5e0();                        // 0x0063b5e0
 void __cdecl FUN_00636210();                        // 0x00636210

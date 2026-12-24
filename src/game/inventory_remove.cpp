@@ -10,7 +10,6 @@
 // The stacks the player has picked out (not identified yet).
 extern IteratedList DAT_007d3b30;
 
-void UI_UpdateContainerContents(int iUnknown);   // 0x005e3070: working name
 
 // The alchemy menu must not keep apparatus that is gone.
 static inline void ForgetApparatus(BaseObject* pObject) {

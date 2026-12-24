@@ -52,7 +52,6 @@ extern "C" NiAVObject* g_g007d580c;             // 0x007d580c
 extern float g_fRaceSexRotation;                // 0x007d57f4
 void __cdecl FUN_0060a4a0();                    // 0x0060a4a0
 void __cdecl UI_RaceSexSelectRace(Element* pSelected, int iA, int iB, int iC, Element* pSource);   // 0x0060bb60
-bool UI_RequestMenuModeOn(UI_ID id);            // 0x00595230
 bool UI_StatReviewEvent(Element* pSource, int iA, int iB, int iC, int iD);   // 0x0060b940
 
 void UI_RefreshRaceSexMenu() {                  // 0x0060bcb0

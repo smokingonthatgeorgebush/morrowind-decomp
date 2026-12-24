@@ -49,11 +49,9 @@ extern bool g_bUpdateInventoryImage;            // 0x007b6d04: cleared while an 
                                                 // UpdateInventoryCharacterImage(0) does nothing. Working name.
 extern bool g_bDeletingPendingEffect;           // 0x007d5764: set by DeletePendingEffect; keeps equipping silent
 extern InventoryTile* g_pEnchantTile;           // 0x007d3b68
-extern unsigned char g_aucWeaponTypeAnimationGroups[];   // 0x007a8c44: by WeaponType
 
 bool __cdecl UI_InventoryOnUpdateDrag(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x005cb530
 void UI_InventoryAddTile(int iUnknown, InventoryTile* pTile);   // 0x005cbcc0 (MWSE)
-void UI_UpdateInventoryTiles();                 // 0x005cc910 (MWSE)
 void UpdateInventoryCharacterImage(int iForce); // 0x005cd2a0
 void UI_UpdateArmorRating();                    // 0x005cdc30
 void UI_ReadyFirstAmmo();                       // 0x005d13b0

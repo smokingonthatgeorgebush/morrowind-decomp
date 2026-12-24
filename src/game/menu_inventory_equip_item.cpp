@@ -6,8 +6,6 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuInventory;                     // 0x007d3988
-bool __cdecl MenuInventory_OnUpdate(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x005cadd0
 bool UI_EquipInventoryTileToPlayer(InventoryTile* pTile, int iUnknown);   // 0x005ce130 (MWSE)
 void UI_InventoryAddTile(int iUnknown, InventoryTile* pTile);              // 0x005cbcc0 (MWSE)
 

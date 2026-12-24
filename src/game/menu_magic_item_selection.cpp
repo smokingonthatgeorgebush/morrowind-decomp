@@ -6,7 +6,6 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuMagic;                     // 0x007d431e
 extern UI_ID g_idMenuMagic_item_names;          // 0x007d43dc
 extern UI_ID g_idMenuMagic_item_costs;          // 0x007d4300
 extern UI_ID g_idMenuMagic_item_percents;       // 0x007d4394

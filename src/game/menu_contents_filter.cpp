@@ -2,8 +2,6 @@
 // inventory menu.
 #include <game/ui.h>
 
-extern UI_ID g_idMenuContents;                  // 0x007d3098
-extern UI_ID g_idMenuInventory;                 // 0x007d3988
 extern float g_fUnknown7D3184;                  // 0x007d3184
 
 bool UI_ContentsEventFilter(Element* pElement, int iEvent, int iA, int iB, Element* pSource) {

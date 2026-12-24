@@ -12,7 +12,6 @@ extern UI_ID g_idMenuNote_x;                        // 0x007d47f4
 extern UI_ID g_idMenuNote_y;                        // 0x007d47b0
 extern UI_ID g_idMenuNote_text;                     // 0x007d4878
 extern UI_ID g_idMenuNote_cell;                     // 0x007d47da
-extern UI_ID g_idMenuMulti;                         // 0x007d4ab0
 extern UI_ID g_idMenuMulti_main;                    // 0x007d4b02
 
 std::string __cdecl UI_GetInputText(Element* pElement);   // 0x006435b0: working name

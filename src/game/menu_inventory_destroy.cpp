@@ -4,7 +4,6 @@
 #include <game/debug.h>
 #include <game/iterated_list.h>
 
-extern UI_ID g_idMenuInventory;                 // 0x007d3988
 extern IteratedList DAT_007d3b30;               // 0x007d3b30
 
 void UI_DestroyInventoryMenu() {

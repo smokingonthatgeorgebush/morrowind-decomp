@@ -5,22 +5,17 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuBarter;                        // 0x007d2704
 extern UI_ID g_idMenuBarter_ObjectContainer;        // 0x007d2710
 extern UI_ID g_idMenuBarter_Actor;                  // 0x007d27ec
-extern UI_ID g_idMenuBarter_Container;              // 0x007d2822
 extern int g_iUnknown7D2878;                        // 0x007d2878
 extern int g_iBarterPrice;                          // 0x007d287c
 extern void* g_pUnknown7D2894;                      // 0x007d2894
 
 Element* __cdecl CreateSkillsMenu(UI_ID id);        // 0x00595400: creates a menu; working name
 void UI_SetupBarterMenu(Element* pMenu);            // 0x005a2de0
-bool UI_RequestMenuModeOn(UI_ID id);                // 0x00595230
 void __cdecl LoadMenuPosition(Element* pMenu, int iArg);   // 0x005972c0
 bool __cdecl UI_BarterUseDefaultKeys(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00727b50: working name
 void UI_UpdateBarterTotals();                       // 0x005a5620: working name
-void UI_RefreshInventoryMenu();                     // 0x005ca900
-void UI_UpdateEncumbrance();                        // 0x005cd1b0
 
 class UI_CloneHolder {
 public:

@@ -3,13 +3,8 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuMessage;               // 0x007d492c
 extern UI_ID g_idMenuMessage_brick_frame;   // 0x007d48e4
 extern UI_ID g_idMenuMapNoteEdit;           // 0x007d4800
-extern UI_ID g_idMenuStat;                  // 0x007d6b9c
-extern UI_ID g_idMenuInventory;             // 0x007d3988
-extern UI_ID g_idMenuMagic;                 // 0x007d431e
-extern UI_ID g_idMenuMap;                   // 0x007d45f2
 extern bool g_bMessageKeepMenuMode;         // 0x007d49e8
 
 Element* UI_GetMessageBrickFrame() {
@@ -53,8 +48,6 @@ int UI_GetMainMenuIndex(UI_ID idMenu) {
     if (idMenu == g_idMenuMagic) return 2;
     return idMenu == g_idMenuMap ? 3 : -1;
 }
-
-extern UI_ID g_idMenuMulti_magic_icon;        // 0x007d4b54
 
 void FUN_005e45c0(Element* pOwner, int iEvent, int iData0, int iData1, Element* pChild);
 

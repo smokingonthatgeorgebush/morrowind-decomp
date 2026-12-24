@@ -8,8 +8,6 @@
 
 extern "C" __declspec(dllimport) int __cdecl sprintf(char* pcBuffer, const char* pcFormat, ...);
 
-Element* __cdecl UI_FindMenu(UI_ID id);         // 0x00595370
-
 struct ScratchBuffers {
     char* Get();                                // 0x004d51b0
     char* GetSecond();                          // 0x004d51e0
@@ -25,7 +23,6 @@ struct PriceElement {
     void ClearText();                           // 0x00578820
     void SetText(short sProperty, const char* pcText, int iFirst, int iSecond);   // 0x00588be0
 };
-extern UI_ID g_idMenuBarter;                    // 0x007d2704
 extern UI_ID g_idMenuBarter_Price;              // 0x007d2724
 extern UI_ID g_idMenuBarter_pressed;            // 0x007d26aa
 extern int g_iBarterPrice;                      // 0x007d287c
@@ -240,7 +237,6 @@ void UI_ShowBarterOffer() {                     // 0x005a5e00
     }
 }
 
-extern UI_ID g_idMenuEnchantment;               // 0x007d36bc
 extern UI_ID g_idMenuEnchantment_Item;          // 0x007d358c
 extern UI_ID g_idMenuEnchantment_SoulGem;       // 0x007d35a6
 extern void (*g_pfnSelectFilter)();             // 0x007d3ca0
@@ -278,9 +274,6 @@ bool UI_ClickEnchantItem(int iA, int iB, int iC, int iD) {   // 0x005c3080
     return true;
 }
 
-extern UI_ID g_idPartFillbar_current;                // 0x007d7ad8
-extern UI_ID g_idPartFillbar_max;           // 0x007d7ad6
-extern UI_ID g_idMenuInventory;                 // 0x007d3988
 extern UI_ID g_idMenuInventory_Weightbar;         // 0x007d3a64
 struct FatigueStatistic {
     virtual float GetCurrent();                 // 0x00

@@ -2,12 +2,9 @@
 // one is built (UI_OpenStatMenu, inlined here by the original).
 #include <game/ui.h>
 
-extern UI_ID g_idMenuStat;                      // 0x007d6b9c
-
 void UI_BuildStatMenu(Element* pMenu);              // 0x006241c0
 void UI_LayoutStatMenu();                            // 0x00628de0
 void LoadMenuPosition(Element* pMenu, int iArg);    // 0x005972c0
-void UI_ScrollPane_UpdateScrollBars(Element* pElement);   // 0x00649e40
 
 void UI_ToggleStatMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuStat);

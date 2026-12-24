@@ -2,8 +2,6 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuSpellmaking;                    // 0x007d698c
-
 void UI_BuildSpellmakingMenu(Element* pMenu);      // 0x00620b30
 void LoadMenuPosition(Element* pMenu, int iArg);    // 0x005972c0
 void UI_IsConsoleEvent();                            // 0x0058f790: event handler

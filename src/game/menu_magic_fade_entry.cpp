@@ -6,7 +6,6 @@
 #include <game/world_controller.h>
 
 extern IteratedList g_kBirthSignList;               // 0x007d4398
-extern UI_ID g_idMenuMagic;                         // 0x007d431e
 
 // One entry of the list the magic menu keeps. Working names.
 struct UI_MagicRow {

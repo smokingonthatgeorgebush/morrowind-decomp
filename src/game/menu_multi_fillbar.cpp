@@ -2,13 +2,7 @@
 // values, then the colour channels of the 0xFFFF80FD/0xFFFF80FE colours.
 #include <game/ui.h>
 
-extern UI_ID g_idMenuMulti;                     // 0x007d4ab0
 extern UI_ID g_idMenuMulti_weapon_fill;         // 0x007d4a36
-extern UI_ID g_idPartFillbar_max;               // 0x007d7ad6
-extern UI_ID g_idPartFillbar_current;           // 0x007d7ad8
-extern UI_ID g_idPartFillbar_red;               // 0x007d7b44
-extern UI_ID g_idPartFillbar_green;             // 0x007d7ad4
-extern UI_ID g_idPartFillbar_blue;              // 0x007d7a6c
 
 static inline void SetFloatProperty(Element* pElement, const UI_ID& idProperty, float fValue) {
     PropertyValue kValue;

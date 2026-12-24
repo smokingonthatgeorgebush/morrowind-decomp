@@ -69,8 +69,6 @@ extern int g_aiScriptParamValues[10];        // 0x007ce9a4: working name
 extern const char* g_apcScriptMessageButtons[10];   // 0x007ce9f0: working name
 extern int DAT_007cebc8;                     // 0x007cebc8
 extern char DAT_007cebdc;                    // 0x007cebdc: running from the console
-extern WorldController* g_pWorldController;  // 0x007c67dc
-extern DataHandler* g_pDataHandler;          // 0x007c67e0
 // The first dword of DAT_007ce6f8 when the operand is an object: the
 // Sound, Reference or record named in the script.
 extern void* g_pScriptParamObject;           // 0x007ce6f8: working name
@@ -89,10 +87,7 @@ extern int DAT_007cebbc;                     // 0x007cebbc: grid y operand
 extern unsigned char DAT_007a91c0;           // 0x007a91c0
 extern int DAT_007cebe0;                     // 0x007cebe0
 extern int DAT_007cebd8;                     // 0x007cebd8
-extern Reference* DAT_007cebf0;              // 0x007cebf0
-extern void* DAT_007cec18;                   // 0x007cec18: the item data being run
 
-void __cdecl UI_ShowQuestionBox(const char* pcText, const char* pcFirst, ...);   // 0x005f1aa0
 // The scene node of the running reference, as the script functions use
 // it (NiAVObject layout).
 class ScriptNode {
@@ -110,12 +105,10 @@ public:
     NiPoint3 m_kTranslate;             // +0x30
 };
 
-
 // The rotation Move and Rotate work on.
 extern NiMatrix3 g_kScriptRotation;          // 0x007ce970: working name
 // The speed or angle operand of Move, Rotate and their kin.
 extern float DAT_007cebac;                   // 0x007cebac
-extern char DAT_007cebdd;                    // 0x007cebdd
 
 // IsPlainWorldReference (0x004f7210; that out-of-line copy is matched from
 // src/game/object_type_checks.cpp). Inline: Move expands it, and the budget
@@ -133,7 +126,6 @@ inline bool IsPlainWorldReference(Reference* pReference) {
     return false;
 }
 
-bool CanSee(const NiPoint3* pFrom, float fFromHeight, const NiPoint3* pTo, float fToHeight);   // 0x0053b200
 // A spell's magic source; its constructor (out of line) sets the spell type.
 struct SpellSourceCombo : MagicSourceCombo {
     SpellSourceCombo(Spell* pSpell);                       // 0x00496fc0
@@ -166,7 +158,6 @@ void UpdateHealthFillBar(float fCurrent, float fBase);    // 0x0050fbb0
 void UpdateMagickaFillBar(float fCurrent, float fBase);   // 0x0050fbd0
 void UpdateFatigueFillBar(float fCurrent, float fBase);   // 0x0050fbf0
 MobileActor* UI_GetServiceActor();   // 0x005bfea0
-extern UI_ID g_idMenuDialog;                       // 0x007d3442
 extern UI_ID g_idMenuDialog_start_disposition;     // 0x007d3486
 int UI_GetMessageBoxButton();       // 0x005f2160
 void ResetUnknown7B88C0();          // 0x005f2170
@@ -182,7 +173,6 @@ static inline void ScaleInPlace(NiPoint3& kPt, float f) {
     kPt.y *= f;
     kPt.z *= f;
 }
-
 
 // The reference a sound command plays on: the script's own reference, or
 // the one a global script is targeted at. Working name.
@@ -206,7 +196,6 @@ static inline bool IsMobileActive(MobileActor* pMobile) {
 inline int AudioController::GetEffectsVolume(unsigned char ucRaw) {
     return ucRaw == 1 ? m_ucVolumeEffects : m_ucVolumeEffects * m_ucVolumeMaster / 250;
 }
-
 
 // The type character of the current command's i-th parameter.
 static inline int GetParamType(int i) { return g_acScriptParamTypes[i]; }

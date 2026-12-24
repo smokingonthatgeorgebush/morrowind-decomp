@@ -4,8 +4,6 @@
 
 extern UI_ID g_idMenuSetValues;                     // 0x007d6474
 extern UI_ID g_idMenuSetValues_effectBrick;         // 0x007d64ec
-extern UI_ID g_idMenuSpellmaking;                   // 0x007d698c
-extern UI_ID g_idMenuEnchantment;                   // 0x007d36bc
 extern bool g_bUnknown7BA890;                       // 0x007ba890: starts set
 
 void __cdecl TES3_UI_UpdateSpellmakingMenu();                        // 0x00622020

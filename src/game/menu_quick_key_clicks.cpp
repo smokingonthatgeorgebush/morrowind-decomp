@@ -3,9 +3,6 @@
 #include <game/string_buffer.h>
 #include <game/ui.h>
 
-extern UI_ID g_idMenuQuick;                         // 0x007d55cc
-extern UI_ID g_idMenuQuick_selectedquickkey;        // 0x007d55fa
-extern UI_ID g_idMenuQuick_quickobject;             // 0x007d55ec
 extern void (*g_pfnSelectFilter)();                 // 0x007d3ca0
 
 struct SelectPlayer {

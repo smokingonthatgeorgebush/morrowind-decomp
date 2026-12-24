@@ -5,9 +5,6 @@
 #include <game/global_variable.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuMessage;                   // 0x007d492c
-extern UI_ID g_idMenuMessage_on_result;         // 0x007d4964
-
 bool UI_OptionsNewButtonReset();                // 0x005fcda0
 void NewGame();                            // 0x005faea0
 

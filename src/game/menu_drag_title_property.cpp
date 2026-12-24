@@ -11,7 +11,6 @@ extern UI_ID g_idPartDragMenu_left_title_block;   // 0x007d7a00
 extern UI_ID g_idPartDragMenu_title_red;   // 0x007d7a0c
 extern UI_ID g_idPartDragMenu_title_tint;   // 0x007d7a14
 
-const char* __cdecl UI_GetIDName(UI_ID id);        // 0x0057b220
 
 bool __cdecl UI_DragMenuTitleProperty(Element* pElement, UI_ID idProperty, PropertyValue kValue, unsigned char ucType) {   // 0x0063ca20
     bool bResult = true;

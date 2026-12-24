@@ -33,11 +33,6 @@ struct SaveGameData {
 };
 
 int __cdecl UI_GetMessageBoxButton();               // 0x005f2160
-Element* WidgetScrollPane_GetContentPane(Element* pScrollPane);   // 0x00649ca0
-void __cdecl UI_ShowQuestionBox(const char* pcText, const char* pcFirst, ...);   // 0x005f1aa0
-void UI_CloseOptionsMenu();                         // 0x005fcaf0
-void UI_HideOptionsMenu();                          // 0x005feb10
-bool UI_RequestMenuModeOff(UI_ID idMenu);           // 0x00595270
 
 bool UI_LoadChosenSave() {   // 0x005dd4f0
     if (!UI_GetMessageBoxButton()) {

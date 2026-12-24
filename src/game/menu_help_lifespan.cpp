@@ -2,9 +2,6 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idPartHelpMenu_lifespan;         // 0x007d7b8c
-
-
 void UI_ExtendHelpLifespan() {
     Element* pHelp = UI_FindHelpLayerMenu(0xFFFF8105);
     if (pHelp) {

@@ -6,7 +6,6 @@
 
 extern UI_ID g_idMenuCtrls;                 // 0x007d33e8
 
-
 void UI_OpenControlsMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuCtrls);
     if (!pMenu) {
@@ -83,9 +82,6 @@ bool UI_CtrlsHorzSensitivitySlider(Element* pOwner, int iEvent, int iData0, int 
         g_pWorldController->m_fHorzSensitivity = 0.001f;
     return true;
 }
-
-extern UI_ID g_idMenuMessage;               // 0x007d492c
-extern UI_ID g_idMenuMessage_on_result;     // 0x007d4964
 
 bool UI_CtrlsConfirmEvent(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // 0x005bc620
 

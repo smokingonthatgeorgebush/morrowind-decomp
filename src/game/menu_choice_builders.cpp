@@ -21,7 +21,6 @@ void __cdecl UI_CreatePartNonDragMenu();                        // 0x00642550
 extern "C" void UI_CreatePartButton();                     // 0x00639420
 extern "C" void UI_CreatePartTextSelect();                     // 0x0064c180
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
-bool __cdecl ReturnTrueHandler(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00727b50
 void __cdecl FUN_0061c0d0();                        // 0x0061c0d0
 bool __cdecl UI_CloseSetValues();   // 0x0061c830
 bool __cdecl TES3_UI_closeMenuSetValues(Element* pSource);   // 0x0061b870

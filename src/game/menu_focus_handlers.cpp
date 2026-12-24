@@ -5,7 +5,6 @@
 #include <game/audio_controller.h>
 #include <game/sound.h>
 
-extern UI_ID g_idMenuSpellmaking;               // 0x007d698c
 extern UI_ID g_idMenuSpellmaking_SpellName;     // 0x007d68b8
 extern UI_ID g_idPartFillbar_current_screen;    // 0x007d7b20
 extern UI_ID g_idPartFillbar_colorbar_ptr;      // 0x007d7a80
@@ -25,8 +24,6 @@ bool UI_ResetInputControllerEvents() {
     g_pWorldController->m_pMenuController->m_pMenuInputController->FUN_0058e9e0(1);
     return true;
 }
-
-
 
 bool UI_FillbarScreenEvent(Element* pElement, UI_ID idProperty, int iC, unsigned char ucType) {
     if (ucType == 2 && idProperty == g_idPartFillbar_current_screen) {

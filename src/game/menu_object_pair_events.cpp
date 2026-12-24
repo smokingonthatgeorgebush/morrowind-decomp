@@ -5,8 +5,6 @@
 
 void UI_SelectDialogueLink(void* pFirst, void* pSecond);   // 0x005c0960
 
-extern UI_ID g_idPartHyperText_actor;           // 0x007d7c78
-extern UI_ID g_idPartHyperText_dialog;          // 0x007d7c80
 extern UI_ID g_idMenuEnchantment_Item;          // 0x007d358c
 extern UI_ID g_idMenuEnchantment_SoulGem;       // 0x007d35a6
 extern UI_ID g_idMenuRepair_Object;             // 0x007d5980

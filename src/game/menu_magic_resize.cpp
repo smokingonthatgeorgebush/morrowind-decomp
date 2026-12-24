@@ -4,8 +4,6 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuMagic;                         // 0x007d431e
-
 struct DeferredCall {
     Element* m_pElement;
     bool (*m_pfnHandler)();

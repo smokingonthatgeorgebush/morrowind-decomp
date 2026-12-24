@@ -128,9 +128,7 @@ struct ActorRoot {
     ActorRecords* m_pRecords;
 };
 extern ActorRoot* g_pActorRoot;                 // 0x007c67e0
-const char* __cdecl UI_GetIDName(UI_ID id);     // 0x0057b220
 void __cdecl DebugTrace(...);                   // 0x006e9a00: compiled to a bare ret
-void __cdecl UI_SaveMenuPosition(Element* pMenu, int iUnknown);   // 0x00596fa0
 void __cdecl LeaveServiceMode(int iUnknown);    // 0x00595270
 
 bool UI_CloseServiceMenu() {                    // 0x0062eb40
@@ -181,9 +179,7 @@ bool UI_DispatchMenuEvent(Element* pMenu, int iSecond, int iThird, int iFourth, 
     return DispatchToTop(iSecond, iThird, iFourth, pSource);
 }
 
-extern UI_ID g_idMenuMessage;                   // 0x007d492c
 extern UI_ID g_idMenuMessage_button_num;        // 0x007d48d4
-extern UI_ID g_idMenuMessage_on_result;         // 0x007d4964
 extern bool g_bMessageKeepMenuMode;             // 0x007d49e8
 extern int g_iUnknown7B88C0;                    // 0x007b88c0
 

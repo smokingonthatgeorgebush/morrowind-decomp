@@ -9,8 +9,6 @@
 #include <game/string_buffer.h>
 #include <game/tes3_file.h>
 
-extern ThreadSafeStringBuffer g_kThreadSafeStringBuffer;   // 0x007cb478
-
 bool LoadLeveledReference(Reference* pReference, Reference* pLeveled, TES3File* pFile, bool bMustBeInMaster,
     bool bAddToCell, Cell* pCell, int* piNextTag) {
     bool bLoaded = false;

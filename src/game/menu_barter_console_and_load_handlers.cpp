@@ -17,8 +17,6 @@ extern Reference* g_pBookReference;             // 0x007d2b24
 extern bool g_bBookKeepMenuMode;                // 0x007d2b28
 void __cdecl UI_ClearMagicLists();              // 0x005ad630
 bool CancelDeferredCall(int iA, int iB, int iC, int iD, int iE);   // 0x005d25b0
-bool UI_RequestMenuModeOff(UI_ID id);           // 0x00595270
-bool UI_RequestMenuModeOn(UI_ID id);            // 0x00595230
 
 bool UI_CloseBook() {                           // 0x005ac7f0
     Element* pMenu = UI_FindMenu(g_idMenuBook);
@@ -71,9 +69,6 @@ extern UI_ID g_idMenuLoad_file;                 // 0x007d4090
 struct SaveFileEntry {
     ~SaveFileEntry();                           // 0x004b4140
 };
-Element* WidgetScrollPane_GetContentPane(Element* pScrollPane);   // 0x00649ca0
-void __cdecl UI_OpenGameMenu(int iUnknown);     // 0x005fc540
-void __cdecl UI_ShowQuestionBox(const char* pcText, const char* pcFirst, ...);   // 0x005f1aa0
 
 bool UI_CancelLoadMenu() {                      // 0x005dd6b0
     if (!g_bUnknown7D4194) {
@@ -96,13 +91,9 @@ bool UI_CancelLoadMenu() {                      // 0x005dd6b0
     return true;
 }
 
-extern UI_ID g_idMenuBarter;                    // 0x007d2704
 extern UI_ID g_idMenuBarter_Actor;              // 0x007d27ec
 extern void* g_pUnknown7D2894;                  // 0x007d2894
-Element* __cdecl UI_FindHelpLayerMenu(UI_ID id);        // 0x00595a10
-void UI_ReenableMenuDialog();                   // 0x005c0b60
 void UI_UpdateWeightBar();                      // 0x005cd1b0
-void UI_UpdateInventoryTiles();                 // 0x005cc910
 
 bool UI_AcceptBarter() {                        // 0x005a6e80
     if (UI_FindHelpLayerMenu((UI_ID)0xFFFF8106)) {

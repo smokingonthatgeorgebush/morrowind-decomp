@@ -3,8 +3,6 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuEnchantment;               // 0x007d36bc
-
 void UI_BuildEnchantmentMenu(Element* pMenu);   // 0x005c18d0
 void LoadMenuPosition(Element* pMenu, int iUnknown);
 void UI_SelectInventoryTile(InventoryTile* pTile, int iA, Element* pElement);   // 0x005cbae0

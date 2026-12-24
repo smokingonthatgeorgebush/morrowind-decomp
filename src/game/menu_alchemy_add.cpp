@@ -2,7 +2,6 @@
 // names are working names.
 #include <game/ui.h>
 
-extern UI_ID g_idMenuAlchemy;                       // 0x007d225c
 extern UI_ID g_idMenuAlchemy_ingredient_one;        // 0x007d22f0: working names
 extern UI_ID g_idMenuAlchemy_ingredient_two;        // 0x007d22f2
 extern UI_ID g_idMenuAlchemy_ingredient_three;      // 0x007d22c0

@@ -2,7 +2,6 @@
 #include <game/ui.h>
 
 extern UI_ID g_idMenuInput;                     // 0x007d37e0
-extern UI_ID g_idMenuQuick;                     // 0x007d55cc
 
 void FUN_005c7bf0(Element* pMenu);              // 0x005c7bf0
 void FUN_00606600(Element* pMenu);              // 0x00606600

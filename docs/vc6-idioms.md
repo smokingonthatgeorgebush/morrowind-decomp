@@ -1571,3 +1571,10 @@ Small vectors on overlapping stack slots come from inline helpers returning them
 by value, or from an inner block; vectors in one block get slots of their own.
 In `WeatherAshstorm::Update` (0x0044ddb0) `NiPoint3 k; k = p;` also gave the
 original's copy, where `NiPoint3 k = p;` came out 8 bytes longer.
+
+## Several bool results in one function
+
+`neg; sbb al,al; inc al` where yours works in the full register: every
+`return a == b;` of the function was `if (a == b) return true; return false;`.
+Change all of them together; with only some changed the size is wrong
+(`BaseObject::IsEditorMarker`, 0x004f1030).

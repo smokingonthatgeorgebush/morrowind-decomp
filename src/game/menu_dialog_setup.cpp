@@ -2,7 +2,6 @@
 // working names.
 #include <game/ui.h>
 
-extern UI_ID g_idMenuDialog;                        // 0x007d3442
 extern UI_ID g_idMenuDialog_button_topics;          // 0x007d3520
 extern UI_ID g_idMenuDialog_button_services;        // 0x007d34ec
 extern UI_ID g_idMenuDialog_button_persuasion;      // 0x007d3528
@@ -14,7 +13,6 @@ extern UI_ID g_idPartScrollPane_hide_if_unneeded;   // 0x007d81a4
 extern UI_ID g_idPartScrollPane_outer_frame;        // 0x007d81c0
 extern UI_ID g_idPartScrollPane_pane;               // 0x007d821c
 
-bool UI_RestoreSavedLayout(Element* pElement, UI_ID idMenu, UI_ID idA, int iB, int iC, int iD, int iE, int iF);   // 0x00587970
 void __cdecl FUN_005bdd90(Element* pMenu);          // 0x005bdd90
 void UI_DialogResize();                             // 0x005bfdf0
 void UI_DialogReflow();                             // 0x005bfcc0

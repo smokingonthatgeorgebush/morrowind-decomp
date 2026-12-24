@@ -5,7 +5,6 @@
 #include <game/mobile.h>
 #include <game/string_buffer.h>
 
-extern UI_ID g_idMenuStat;                      // 0x007d6b9c
 extern UI_ID g_idMenuStat_Bounty_layout;        // 0x007d6d52
 extern char g_szFormatInt775D8C[];              // 0x00775d8c
 

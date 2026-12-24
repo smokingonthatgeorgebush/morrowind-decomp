@@ -15,12 +15,10 @@
 #include <game/world_controller.h>
 
 extern UI_ID g_idMenuScroll;                    // 0x007d5e38
-extern UI_ID g_idMenuInventory;                 // 0x007d3988
 extern int g_iUnknown7D5EF4;                    // 0x007d5ef4: the scroll's reference
 extern bool g_bUnknown7D5EF0;                   // 0x007d5ef0
 void __cdecl UI_ClearMagicLists();              // 0x005ad630
 bool CancelDeferredCall(int iA, int iB, int iC, int iD, int iE);   // 0x005d25b0
-bool UI_RequestMenuModeOff(UI_ID id);           // 0x00595270
 
 bool UI_TakeScroll() {                          // 0x00613c90
     if (UI_FindMenu(g_idMenuScroll)) {
@@ -106,8 +104,6 @@ bool UI_AddNewSaveEntry() {                     // 0x00611950
 
 extern UI_ID g_idMenuNotify1;                   // 0x007d4d2c
 extern UI_ID g_idMenuNotify2;                   // 0x007d4cc8
-extern UI_ID g_idMenuNotify3;                   // 0x007d4d10
-Element* __cdecl UI_FindHelpLayerMenu(UI_ID id);   // 0x00595a10
 
 void UI_StackNotifications() {                  // 0x005f97d0
     Element* pFirst = UI_FindHelpLayerMenu(g_idMenuNotify1);
@@ -163,7 +159,6 @@ bool UI_DragMenuDoubleClick(Element* pElement, int iProperty, int iA, int iB, in
     return true;
 }
 
-extern UI_ID g_idMenuStat;                      // 0x007d6b9c
 extern UI_ID g_idMenuStat_attribute_strength;   // 0x007d6d60
 
 static inline bool IsRaised(MobilePlayer* pPlayer, const Statistic& kShown, int iAttribute) {

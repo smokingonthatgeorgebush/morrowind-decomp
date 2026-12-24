@@ -6,7 +6,6 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuDialog;                        // 0x007d3442
 extern UI_ID g_idMenuServiceSpells_Actor;           // 0x007d6194
 extern UI_ID g_idMenuServiceSpells_Spell;           // 0x007d61c0
 extern UI_ID g_idMenuServiceSpells;                 // 0x007d6208

@@ -1357,6 +1357,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004b1fc0",
+          "name": "?MarkTopicHyperlinks@DialogueInfo@@QAEXPBD@Z"
+        },
+        {
           "address": "0x004aea00",
           "name": "?FindCondition@DialogueInfo@@QAEPAUDialogueCondition@@H@Z"
         },
@@ -3625,6 +3629,10 @@
       "source": "src/game/object.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x004f1030",
+          "name": "?IsEditorMarker@BaseObject@@QAE_NXZ"
+        },
         {
           "address": "0x004eed40",
           "name": "?SetSharedStrings@BaseObject@@QAEX_N@Z"
@@ -121356,6 +121364,10 @@
       "source": "src/game/device_and_file_helpers.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00432300",
+          "name": "?FindByName@NamedList@@QAEPAUNamedEntry@@PBD@Z"
+        },
         {
           "address": "0x00406920",
           "name": "?Flush@InputReader@@QAEXXZ"

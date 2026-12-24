@@ -2,8 +2,6 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuSpellmaking;
-
 bool UI_CloseSpellmakingMenu(int bClose) {
     if (bClose) {
         Element* pMenu = UI_FindMenu(g_idMenuSpellmaking);

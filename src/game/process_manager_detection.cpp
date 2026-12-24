@@ -7,8 +7,6 @@
 #include <game/world_controller.h>
 
 float GetDistance(const NiPoint3* pFrom, const NiPoint3* pTo);   // 0x0053ad70: working name
-// Line of sight between two actors' eyes. Working name.
-bool CanSee(const NiPoint3* pFrom, float fFromHeight, const NiPoint3* pTo, float fToHeight);   // 0x0053b200
 
 static inline bool IsSimulated(MobileActor* pMobile) {
     bool bActive = (pMobile->m_uiActorFlags >> 2) & 1;

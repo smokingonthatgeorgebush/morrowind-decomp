@@ -1,10 +1,6 @@
 // Loading screen: moves the fill bar when the whole-number value changes.
 #include <game/ui.h>
 
-extern UI_ID g_idMenuLoading;                   // 0x007d4238
-extern UI_ID g_idMenuLoading_fill;              // 0x007d41ea
-extern UI_ID g_idPartFillbar_current;           // 0x007d7ad8
-
 bool UI_SetLoadingFill(float fValue) {
     Element* pMenu = UI_FindMenu(g_idMenuLoading);
     if (pMenu) {

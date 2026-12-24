@@ -38,11 +38,6 @@ extern UI_ID g_idMenuSwimFillBar;                   // 0x007d71d0
 extern UI_ID g_idMenuSwimFillBar_pulse;             // 0x007d715c
 extern UI_ID g_idMenuSwimFillBar_fillbar;           // 0x007d718c
 extern UI_ID g_idPartNonDragMenu_main;              // 0x007d7e50
-extern UI_ID g_idPartFillbar_current;               // 0x007d7ad8
-extern UI_ID g_idPartFillbar_max;                   // 0x007d7ad6
-extern UI_ID g_idPartFillbar_red;                   // 0x007d7b44
-extern UI_ID g_idPartFillbar_green;                 // 0x007d7ad4
-extern UI_ID g_idPartFillbar_blue;                  // 0x007d7a6c
 extern UI_ID g_idPartFillbar_alpha;                 // 0x007d7b30
 extern UI_ID g_idPartFillbar_show_text;             // 0x007d7af4
 
@@ -52,14 +47,6 @@ extern "C" void UI_CreatePartFillbar(void* pValue);         // 0x0063e640
 void __cdecl FUN_00634d40();                        // 0x00634d40
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
 Element* __cdecl FUN_00642850(Element* pMenu);      // 0x00642850
-float UI_GetColorRed(int iColor);                   // 0x0057f4f0
-float UI_GetColorGreen(int iColor);                 // 0x0057f530
-float UI_GetColorBlue(int iColor);                  // 0x0057f570
-bool UI_ClassChoiceCloseA(Element* pSource);        // 0x005b0770
-bool UI_ClassChoiceCloseB(Element* pSource);        // 0x005b07b0
-bool UI_ClassChoiceCloseC(Element* pSource);        // 0x005b07f0
-bool UI_ClassChoiceCloseD(Element* pSource);        // 0x005b0830
-bool UI_ClosePersuasionMenuEvent();                 // 0x006001d0
 
 #define CHOICE_BUTTON(button, id, path, handler, iName) \
     Element* button = pMenu->CreateWidget(id, (int)UI_CreatePartButton, 0); \

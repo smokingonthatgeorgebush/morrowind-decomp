@@ -3,8 +3,6 @@
 #include <game/inventory_data.h>
 #include <game/ui.h>
 
-extern UI_ID g_idMenuBarter;                        // 0x007d2704
-extern UI_ID g_idMenuInventory;                     // 0x007d3988
 extern UI_ID g_idMenuQuantity;                      // 0x007d5280
 extern UI_ID g_idMenuQuantity_brick;                // 0x007d52b4
 extern UI_ID g_idMenuQuantity_iamount;              // 0x007d52ec
@@ -13,7 +11,6 @@ extern UI_ID g_idMenuQuantity_object;               // 0x007d5318
 void UI_SelectInventoryTile(InventoryTile* pTile, int iCount, Element* pElement);   // 0x005cbae0
 void UI_MoveBarterTile(InventoryTile* pTile, int iCount, Element* pElement);        // 0x005a4310: working name
 void UI_MoveContentsTile(InventoryTile* pTile, int iCount, Element* pElement, int iUnknown);   // 0x005b4d70: working name
-bool __cdecl MenuInventory_OnUpdate(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x005cadd0
 bool __cdecl UI_BarterOnUpdateOffer(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x005a4180: working name
 bool __cdecl UI_BarterOnUpdate(Element* pElement, int iA, int iB, int iC, Element* pSource);        // 0x005a3e80: working name
 bool __cdecl UI_InventoryOnUpdateDrag(Element* pElement, int iA, int iB, int iC, Element* pSource); // 0x005cb530: working name

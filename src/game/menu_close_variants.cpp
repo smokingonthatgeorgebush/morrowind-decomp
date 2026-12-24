@@ -3,15 +3,12 @@
 
 extern UI_ID g_idMenuRaceSex;                   // 0x007d57c8
 extern UI_ID g_idMenuSkills;                    // 0x007d65bc
-extern UI_ID g_idMenuTopic;                     // 0x007d75c4
 extern UI_ID g_idMenuSpecialization;            // 0x007d6878
 extern UI_ID g_idMenuSpecialization_Special;    // 0x007d6844
 extern UI_ID g_idMenuRepair;                    // 0x007d596c
 extern UI_ID g_idPartButton_state;              // 0x007d78c2
 extern bool g_bUnknown7B62C8;                   // 0x007b62c8
 extern bool g_bUnknown7D3E16;                   // 0x007d3e16
-
-void UI_OpenNameMenu();   // 0x005f8490
 
 bool UI_CloseRaceSexMenu(Element* pSource) {
     if (pSource) {

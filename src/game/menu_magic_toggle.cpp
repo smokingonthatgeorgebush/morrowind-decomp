@@ -2,8 +2,6 @@
 // one is built (UI_OpenMagicMenu, inlined here by the original).
 #include <game/ui.h>
 
-extern UI_ID g_idMenuMagic;                     // 0x007d431e
-
 void UI_BuildMagicMenu(Element* pMenu);              // 0x005dfea0
 void UpdateActiveMagicEffectIcons();                            // 0x005e2480
 void LoadMenuPosition(Element* pMenu, int iArg);    // 0x005972c0

@@ -18,7 +18,6 @@ Element* __cdecl CreateSkillsMenu(UI_ID id);        // 0x00595400
 void __cdecl FUN_005d90a0(Element* pMenu);          // 0x005d90a0
 void FUN_005db2b0();                                // 0x005db2b0
 void FUN_005dbb00();                                // 0x005dbb00
-bool UI_RequestMenuModeOn(UI_ID id);                // 0x00595230
 void UI_LevelUpKey();                               // 0x00727b50: working name
 
 static inline float GetAttributeRatio(MobilePlayer* pPlayer, int i) {

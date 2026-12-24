@@ -3,8 +3,6 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idMenuContents;                      // 0x007d3098
-extern UI_ID g_idMenuContents_Container;            // 0x007d3072
 extern UI_ID g_idMenuContents_Thing;                // 0x007d308c
 extern float g_fUnknown7D3184;                      // 0x007d3184
 extern bool g_bUnknown7D3178;                       // 0x007d3178

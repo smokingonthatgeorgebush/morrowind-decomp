@@ -3,11 +3,9 @@
 #include <game/debug.h>
 #include <game/ui.h>
 
-extern UI_ID g_idMenuMulti;                         // 0x007d4ab0
 extern UI_ID g_idMenuMulti_fillbars_layout;         // 0x007d4b3e
 extern UI_ID g_idMenuMulti_weapon_layout;           // 0x007d49fc
 extern UI_ID g_idMenuMulti_magic_icons_box;         // 0x007d4a34
-extern UI_ID g_idMenuMulti_magic_layout;            // 0x007d4a74
 extern UI_ID g_idMenuMap_panel;                     // 0x007d45ae
 
 void UI_LayoutMultiMenu(int iUnknown);                    // 0x005f43a0
