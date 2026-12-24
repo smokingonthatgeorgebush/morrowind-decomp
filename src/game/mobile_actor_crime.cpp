@@ -1,5 +1,6 @@
 // MobileActor: answering the player's crimes.
 #include <game/mobile.h>
+#include <game/player_bounty.h>
 #include <game/world_controller.h>
 #include <game/iterated_list.h>
 

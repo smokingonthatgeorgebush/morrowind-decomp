@@ -12,6 +12,7 @@
 #include <stdio.h>
 #include <game/data_handler.h>
 #include <game/mobile.h>
+#include <game/player_bounty.h>
 #include <game/ui.h>
 #include <ni/NiPoint3.h>
 

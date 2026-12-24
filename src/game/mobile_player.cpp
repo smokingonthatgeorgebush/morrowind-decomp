@@ -7,6 +7,7 @@
 #include <game/skill.h>
 #include <game/class.h>
 #include <game/mobile.h>
+#include <game/player_bounty.h>
 #include <game/ui.h>
 #include <game/water_controller.h>
 

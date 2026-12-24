@@ -95,6 +95,14 @@ enum GameSettingID {
     GMST_fWereWolfSilverWeaponDamageMult = 0x4D6,
     GMST_sMagicTargetResistsWeapons = 0x5AC,
     GMST_fSwimHeightScale = 0x3CB,
+    // By the names of the crimes they are used for.
+    GMST_iCrimeKilling = 0x493,
+    GMST_iCrimeAttack = 0x494,
+    GMST_fCrimeStealing = 0x495,
+    GMST_iCrimePickPocket = 0x496,
+    GMST_iCrimeTresspass = 0x497,
+    GMST_iWereWolfBounty = 0x4D7,
+    GMST_sCrimeMessage = 0x2FE,
     GMST_fHoldBreathTime = 0x3CC,
     GMST_fSuffocationDamage = 0x3CE,
     // Working names: a creature's weapon damage per point of combat skill.
