@@ -1,6 +1,7 @@
 // The MobilePlayer destructor.
 #include <string.h>
 #include <game/mobile.h>
+#include <game/player_bounty.h>
 #include <game/ai_planner.h>
 #include <game/data_handler.h>
 #include <game/npc.h>

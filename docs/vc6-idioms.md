@@ -1510,3 +1510,12 @@ different inlined copies: only the second keeps the result in the variable's
 register. If a caller of an inlined getter is a few instructions off, try the
 getter's other forms that still match by themselves (`MobileActor::GetCell`,
 0x00521630, held back two callers).
+
+## std::string members
+
+Calls through 0x00746138 to 0x007461dc go to MSVCP60.dll, nearly always for its
+string class, and a member of 16 bytes that starts with an unused byte is a `std::string`; include `<string>`
+and write the plain C++. `s[i]` on a string that is not `const` calls `_Freeze`,
+so such a parameter is `std::string&`. How far `s = "text"` is inlined depends on
+the functions before it: `PlayerBounty::SetBountyValue` (0x0055bd90) only
+matches after `ModBountyValue`, its neighbour in the original.

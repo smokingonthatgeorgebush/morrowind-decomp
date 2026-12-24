@@ -864,14 +864,7 @@ public:
 MW_ASSERT_OFFSET(MobileNPC, m_pNPCInstance, 0x560);
 MW_ASSERT_SIZE(MobileNPC, 0x56C);
 
-// The player's bounty and other crime statistics.
-class PlayerBounty {
-public:
-    ~PlayerBounty();                             // 0x0055ba30
-    int GetValueByName(const char* pcName);      // a value by name
-    void ModBountyValue(int iDelta);             // changes the bounty
-    void SetBountyValue(int iValue);             // sets the bounty
-};
+class PlayerBounty;
 
 // Where Recall takes the player. Working names.
 struct MarkLocation {

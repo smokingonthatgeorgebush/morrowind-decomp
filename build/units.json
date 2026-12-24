@@ -2079,9 +2079,67 @@
       ]
     },
     {
+      "source": "src/game/bounty_data.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0055d170",
+          "name": "??0BountyData@@QAE@HH@Z"
+        },
+        {
+          "address": "0x0055d220",
+          "name": "?GetValue@BountyData@@QAEHAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+        },
+        {
+          "address": "0x0055d300",
+          "name": "?SetValue@BountyData@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z"
+        },
+        {
+          "address": "0x0055d520",
+          "name": "?Grow@BountyData@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/player_bounty.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0055ba50",
+          "name": "?RecordCrime@PlayerBounty@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HH@Z"
+        },
+        {
+          "address": "0x0055bbd0",
+          "name": "?ModBountyValue@PlayerBounty@@QAEXH@Z"
+        },
+        {
+          "address": "0x0055bd90",
+          "name": "?SetBountyValue@PlayerBounty@@QAEXH@Z"
+        },
+        {
+          "address": "0x0055be50",
+          "name": "?AddBountyForCrime@PlayerBounty@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/player_bounty_value.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00532df0",
+          "name": "?GetValueByName@PlayerBounty@@QAEHPBD@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/kill_counter.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x0055d820",
+          "name": "?RecordKill@KillCounter@@QAEXPAVMobileActor@@@Z"
+        },
         {
           "address": "0x0055d750",
           "name": "??0KillCounter@@QAE@XZ"
