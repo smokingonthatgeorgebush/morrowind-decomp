@@ -734,7 +734,7 @@ public:
     // Takes a placed item into the inventory, reporting the theft of an owned
     // one; hands the number of items back. Working name.
     void PickUpItem(Reference* pReference, int* piCount);      // 0x0052c010
-    bool IsValidCombatTarget(MobileActor* pTarget, int iUnknown);     // 0x005588f0: working name
+    bool IsValidCombatTarget(MobileActor* pTarget, bool bMustDetect);  // 0x005588f0: working name
     void RetireMagic();                                        // 0x0052c990
     bool StopCombat(bool bForce);                              // 0x00558720
     IteratedList* GetTargetActorList();                        // 0x00521b60: folded getter

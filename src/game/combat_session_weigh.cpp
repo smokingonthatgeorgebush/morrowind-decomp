@@ -15,12 +15,13 @@ static inline bool CanCast(SpellData* pData) {
 // in ebx and the effect id in bp, ours the other way round. Tried: iterator and
 // pointer locals, inline helpers for the tests, other cost expressions; and,
 // with the data block, seven ways to look for the effect and six loops.
+// Also with the list holding CombatSpell: copies, references and loop forms.
 float CombatSession::WeighSpellsWithEffect(short sEffectID) {
     if (!m_kSpells.size()) return 0.0f;
     float fMagicka = m_pActor->m_kMagicka.GetCurrent();
     if (fMagicka == 0.0f) return 0.0f;
-    for (std::list<Spell*>::iterator it = m_kSpells.begin(); it != m_kSpells.end(); ++it) {
-        Spell* pSpell = *it;
+    for (std::list<CombatSpell>::iterator it = m_kSpells.begin(); it != m_kSpells.end(); ++it) {
+        Spell* pSpell = (*it).m_pSpell;
         SpellData* pData = pSpell->GetData();
         if (CanCast(pData)) {
             m_cHasSpells = 1;
@@ -49,8 +50,8 @@ float CombatSession::WeighSpellsCuring(ActiveMagicEffect kEffect) {   // 0x00537
     if (!m_kSpells.size()) return 0.0f;
     float fMagicka = m_pActor->m_kMagicka.GetCurrent();
     if (fMagicka == 0.0f) return 0.0f;
-    for (std::list<Spell*>::iterator it = m_kSpells.begin(); it != m_kSpells.end(); ++it) {
-        Spell* pSpell = *it;
+    for (std::list<CombatSpell>::iterator it = m_kSpells.begin(); it != m_kSpells.end(); ++it) {
+        Spell* pSpell = (*it).m_pSpell;
         SpellData* pData = pSpell->GetData();
         if (pData && (pData->m_cCastType == SPELL_CAST_SPELL || pData->m_cCastType == SPELL_CAST_POWER)) {
             for (int i = 0; i < 8; ++i) {

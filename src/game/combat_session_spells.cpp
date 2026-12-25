@@ -3,34 +3,43 @@
 #include <game/actor.h>
 #include <game/iterated_list.h>
 #include <game/magic.h>
-#include <algorithm>
 
 CombatSession::~CombatSession() {
-    if (m_pUnknown10) {
+    if (m_pSelectedWeapon) {
         m_iUnknown14 = 0;
-        delete m_pUnknown10;
-        m_pUnknown10 = 0;
+        delete m_pSelectedWeapon;
+        m_pSelectedWeapon = 0;
     }
-    if (m_pUnknown18) {
-        delete m_pUnknown18;
-        m_pUnknown18 = 0;
+    if (m_pSelectedShield) {
+        delete m_pSelectedShield;
+        m_pSelectedShield = 0;
     }
-    if (m_pUnknown24) {
-        operator delete(m_pUnknown24);
-        m_pUnknown24 = 0;
+    if (m_pRecord) {
+        delete m_pRecord;
+        m_pRecord = 0;
     }
     m_kSpells.clear();
 }
 
-// NOT MATCHING YET (0x00538ae0): the original keeps the list in ebx and copies
-// the spell to the second argument's slot (160 bytes against 152). Tried:
-// std::find, hand-written searches, an inline helper, a reference local.
-void CombatSession::AddSpells(std::list<Spell*>& kSpells, IteratedList* pSpells) {
+static inline bool Contains(std::list<CombatSpell>& kSpells, Spell* pSpell) {
+    for (std::list<CombatSpell>::iterator it = kSpells.begin(); it != kSpells.end(); ++it) {
+        if ((*it).m_pSpell == pSpell) return true;
+    }
+    return false;
+}
+
+static inline void AddSpell(std::list<CombatSpell>& kSpells, Spell* pSpell) {
+    CombatSpell kSpell(pSpell);
+    if (!Contains(kSpells, pSpell)) kSpells.push_back(kSpell);
+}
+
+// Adds the spells that are not in the list yet.
+void CombatSession::AddSpells(std::list<CombatSpell>& kSpells, IteratedList* pSpells) {   // 0x00538ae0
     if (!pSpells) return;
     IteratedList::Node* pCursor = pSpells->m_pCursor;
     for (IteratedList::Node* p = pSpells->GetFirst(); p; p = pSpells->GetNext()) {
         Spell* pSpell = (Spell*)p->m_pData;
-        if (pSpell && std::find(kSpells.begin(), kSpells.end(), pSpell) == kSpells.end()) kSpells.push_back(pSpell);
+        if (pSpell) AddSpell(kSpells, pSpell);
     }
     pSpells->m_pCursor = pCursor;
 }

@@ -52,6 +52,8 @@ static inline float GetDistance(const NiPoint3& kFrom, const NiPoint3& kTo) {
 // where ours reuses edi, and GetModelDepth's point is 12 bytes lower on the
 // stack (6 bytes in all). Tried the reference as an argument, one variable for
 // both references, and the depths halved in a helper.
+// Round 208: GetBoundingBoxMin and Max return a NiPoint3 by value; declared so,
+// the point is right and only the register is left (4 bytes).
 // Between the two models, front to back; FLT_MAX when they are in different
 // interiors. Without bKeepHeight the height difference is taken off again.
 float GetDistanceToActorBounds(MobileActor* pActor, MobileActor* pTarget, bool bKeepHeight) {

@@ -119413,6 +119413,70 @@
       ]
     },
     {
+      "source": "src/game/combat_touch_detection.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00554c30",
+          "name": "?CombatTouchMagicHitDetection@@YAPAVMobileActor@@PAV1@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/actor_reach.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053b830",
+          "name": "?CanReachActor@@YA_NPAVMobileActor@@0M@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_combat_start.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00530470",
+          "name": "?StartCombat@MobileActor@@QAEXPAV1@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/combat_target_check.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005588f0",
+          "name": "?IsValidCombatTarget@MobileActor@@QAE_NPAV1@_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/combat_session_create.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00537120",
+          "name": "??0CombatSession@@QAE@PAVMobileActor@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/combat_rolls.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00555290",
+          "name": "?CombatHitRoll@@YA_NPAVMobileActor@@HPAI@Z"
+        },
+        {
+          "address": "0x005557f0",
+          "name": "?CombatBlockRoll@@YA_NPAVMobileActor@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
@@ -121248,11 +121312,15 @@
       "functions": [
         {
           "address": "0x005365c0",
-          "name": "?erase@?$list@PAVSpell@@V?$allocator@PAVSpell@@@std@@@std@@QAE?AViterator@12@V312@@Z"
+          "name": "?erase@?$list@UCombatSpell@@V?$allocator@UCombatSpell@@@std@@@std@@QAE?AViterator@12@V312@@Z"
         },
         {
           "address": "0x005372f0",
           "name": "??1CombatSession@@QAE@XZ"
+        },
+        {
+          "address": "0x00538ae0",
+          "name": "?AddSpells@CombatSession@@QAEXAAV?$list@UCombatSpell@@V?$allocator@UCombatSpell@@@std@@@std@@PAVIteratedList@@@Z"
         }
       ]
     },

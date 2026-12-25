@@ -311,6 +311,9 @@ public:
     void SetSoundsUnderwater(bool bUnderwater);               // 0x0048cdb0
     void AddSound(Sound* pSound, Reference* pReference, int iPlaybackFlags, unsigned char ucVolume, float fPitch, bool bIsVoiceover, int iUnknown);   // 0x0048bd40
     int KillSounds(int iLevel);              // stops sounds to free channels; 1 = least important
+    // Whether the land gets in the way between two points, and where. The line is
+    // tested in steps of that length. Working name.
+    bool IsLineBlockedByLand(const struct Vector3* pFrom, const struct Vector3* pTo, struct Vector3* pHit, float fStep);   // 0x0048e7a0
     GameSetting* GetGameSetting(int iID);    // 0x00488810: 0 before the data is loaded
     void SetActorCollisionBoxesDisplay(bool bShow, bool bWireframe);   // 0x0048dcc0
     void UpdateCollisionBoxes(NiNode* pRoot);        // shows or hides the collision boxes under a root

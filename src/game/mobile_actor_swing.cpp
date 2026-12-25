@@ -10,8 +10,6 @@
 #include <game/weapon.h>
 #include <game/world_controller.h>
 
-bool CombatHitRoll(MobileActor* pActor, int i1, int i2);          // 0x00555290
-bool CombatBlockRoll(MobileActor* pActor);                          // 0x005557f0
 void UI_SetMultiFillBar(int i1, int i2, float f1, float f2, float f3);   // 0x005f5410
 
 void MobileActor::StopAlliesFighting() {
@@ -42,7 +40,7 @@ void MobileActor::ResolveSwing() {
         if (pHit) {
             m_kActionData.SetTarget(pHit, 0);
             if (!m_pReadiedWeapon || ((Weapon*)m_pReadiedWeapon->m_pObject)->m_cWeaponType < 9) {
-                if (CombatHitRoll(this, 0, 0)) {
+                if (CombatHitRoll(this, false, 0)) {
                     CalculateWeaponDamage();
                     if (CombatBlockRoll(this)) {
                         if (pHit == (MobileActor*)g_pWorldController->GetMobilePlayer()) {
