@@ -15,9 +15,9 @@ struct LevelStatistic {
 };
 
 Element* __cdecl CreateSkillsMenu(UI_ID id);        // 0x00595400
-void __cdecl FUN_005d90a0(Element* pMenu);          // 0x005d90a0
-void FUN_005db2b0();                                // 0x005db2b0
-void FUN_005dbb00();                                // 0x005dbb00
+void __cdecl UI_BuildLevelUpMenu(Element* pMenu);          // 0x005d90a0
+void UI_UpdateLevelUpAttributes();                                // 0x005db2b0
+void UI_UpdateLevelUpPicture();                                // 0x005dbb00
 void UI_LevelUpKey();                               // 0x00727b50: working name
 
 static inline float GetAttributeRatio(MobilePlayer* pPlayer, int i) {
@@ -29,13 +29,13 @@ void UI_OpenLevelUpMenu() {   // 0x005da050
     Element* pMenu = UI_FindMenu(g_idMenuLevelUp);
     if (!pMenu) {
         pMenu = CreateSkillsMenu(g_idMenuLevelUp);
-        FUN_005d90a0(pMenu);
+        UI_BuildLevelUpMenu(pMenu);
         g_iLevelUpPicked = 0;
     }
     pMenu->TimingUpdate();
     pMenu->SetProperty(UI_PROPERTY_BECOME_FRONT, (int)UI_LevelUpKey, 0x20);
-    FUN_005db2b0();
-    FUN_005dbb00();
+    UI_UpdateLevelUpAttributes();
+    UI_UpdateLevelUpPicture();
     Element* pOne = pMenu->Get58(g_idMenuLevelUp_IconOne);
     Element* pTwo = pMenu->Get58(g_idMenuLevelUp_IconTwo);
     Element* pThree = pMenu->Get58(g_idMenuLevelUp_IconThree);

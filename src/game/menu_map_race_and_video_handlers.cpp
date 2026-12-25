@@ -4,6 +4,7 @@
 #include <game/game.h>
 #include <game/cell.h>
 #include <game/ni_matrix.h>
+#include <game/node_transform.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
 #include <ni/NiAVObject.h>
@@ -37,12 +38,6 @@ bool UI_DeleteMapNote() {                       // 0x005f0c60
     return true;
 }
 
-// The part of an NiAVObject the slider below turns.
-struct NodeTransform {
-    char m_pad00[0x2C];
-    NiMatrix3 m_kLocalRotation;                 // +0x2C
-};
-
 extern UI_ID g_idMenuRaceSex;                   // 0x007d57c8
 extern UI_ID g_idMenuRaceSex_Okbutton;          // 0x007d5822
 extern UI_ID g_idMenuRaceSex_SelectedText;      // 0x007d57bc
@@ -50,12 +45,12 @@ extern UI_ID g_idMenuRaceSex_Slider;            // 0x007d58a8
 extern UI_ID g_idPartScrollBar_current;         // 0x007d8078
 extern "C" NiAVObject* g_g007d580c;             // 0x007d580c
 extern float g_fRaceSexRotation;                // 0x007d57f4
-void __cdecl FUN_0060a4a0();                    // 0x0060a4a0
+void __cdecl UI_UpdateRaceSexPreview();                    // 0x0060a4a0
 void __cdecl UI_RaceSexSelectRace(Element* pSelected, int iA, int iB, int iC, Element* pSource);   // 0x0060bb60
 bool UI_StatReviewEvent(Element* pSource, int iA, int iB, int iC, int iD);   // 0x0060b940
 
 void UI_RefreshRaceSexMenu() {                  // 0x0060bcb0
-    FUN_0060a4a0();
+    UI_UpdateRaceSexPreview();
     Element* pMenu = UI_FindMenu(g_idMenuRaceSex);
     UI_RequestMenuModeOn(g_idMenuRaceSex);
     if (g_pWorldController->m_pMenuController->m_pMenuInputController->m_abUnknownA0[3] && pMenu) {
@@ -87,7 +82,7 @@ bool UI_RotateRaceSexHead() {                   // 0x0060c900
             g_fRaceSexRotation = iValue * -0.0628318548f;
             NiMatrix3 kRotation;
             kRotation.MakeZRotation(g_fRaceSexRotation);
-            ((NodeTransform*)g_g007d580c)->m_kLocalRotation.Assign(kRotation);
+            ((NodeTransform*)g_g007d580c)->SetLocalRotation(kRotation);
             g_g007d580c->Update(0.0f, false, true);
         }
     }

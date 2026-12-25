@@ -267,7 +267,7 @@ struct OpenReference {
 extern UI_ID g_idMenuContents_ObjectRefr;       // 0x007d3048
 extern void* g_pContentsUnknown;                // 0x007d317c
 void __cdecl DebugTrace(...);                   // 0x006e9a00: compiled to a bare ret
-void __cdecl FUN_005b7c50();                    // 0x005b7c50
+void __cdecl UI_ReportContentsTheft();                    // 0x005b7c50
 struct ContainerRecordView {
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
     virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
@@ -306,7 +306,7 @@ extern ContentsRoot* g_pContentsRoot;           // 0x007c67dc
 void UI_CloseContentsMenu() {                   // 0x005b46b0
     Element* pMenu = UI_FindMenu(g_idMenuContents);
     if (pMenu) {
-        if (g_pContentsUnknown) FUN_005b7c50();
+        if (g_pContentsUnknown) UI_ReportContentsTheft();
         Element* pOpen = UI_FindMenu(g_idMenuContents);
         UI_SaveMenuPosition(pOpen, 0);
         PropertyKey kKey = *(PropertyKey*)&g_idMenuContents_ObjectRefr;

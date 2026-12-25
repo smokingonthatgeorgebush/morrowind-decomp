@@ -21,12 +21,12 @@ extern UI_ID g_idPartScrollBar_step_x;              // 0x007d80a4
 extern UI_ID g_idPartScrollBar_jump_x;              // 0x007d7ff8
 extern int g_iUnknown7D3B74;                        // 0x007d3b74
 
-void __cdecl FUN_005f3180(Element* pMenu);          // 0x005f3180
+void __cdecl UI_BuildMultiMenu(Element* pMenu);          // 0x005f3180
 void __cdecl UI_SaveLastMenu();                        // 0x005f4830
-void __cdecl FUN_005f6b40();                        // 0x005f6b40
-void __cdecl FUN_005f6830();                        // 0x005f6830
+void __cdecl UI_MultiMenuLeaveMenuMode();                        // 0x005f6b40
+void __cdecl UI_MultiMenuEnterMenuMode();                        // 0x005f6830
 bool UI_StatMessageClick(int, int, int, int, Element*);// 0x00627390
-void __cdecl FUN_005c9f90(Element* pMenu);          // 0x005c9f90
+void __cdecl UI_BuildInventoryMenu(Element* pMenu);          // 0x005c9f90
 void UI_TraceInventoryMenu(Element*);           // 0x005cab10
 bool __cdecl UI_InventoryFilterClick(Element* pElement, int iEvent, int iData0, int iData1, Element* pSource);   // 0x005cc4c0
 bool UI_HudResized(Element*);                   // 0x005f5c90
@@ -53,10 +53,10 @@ Element* __cdecl FUN_00649cc0(Element* pMenu);      // 0x00649cc0
 // accessors and setter helpers, inline helpers taking the statistic or the world
 // controller as an argument, and a float setter taking the value by argument.
 void UI_SetUpStatBars(Element* pMenu) {
-    FUN_005f3180(pMenu);
+    UI_BuildMultiMenu(pMenu);
     pMenu->SetProperty(UI_PROPERTY_DESTROY, (int)UI_SaveLastMenu, 8);
-    pMenu->SetProperty(UI_PROPERTY_LEAVE_MENU_MODE, (int)FUN_005f6b40, 0x20);
-    pMenu->SetProperty(UI_PROPERTY_ENTER_MENU_MODE, (int)FUN_005f6830, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_LEAVE_MENU_MODE, (int)UI_MultiMenuLeaveMenuMode, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_ENTER_MENU_MODE, (int)UI_MultiMenuEnterMenuMode, 0x20);
     STAT_BAR(pHealth, g_idMenuStat_health_fillbar, 0, m_kHealth)
     STAT_BAR(pMagicka, g_idMenuStat_magic_fillbar, 1, m_kMagicka)
     STAT_BAR(pFatigue, g_idMenuStat_fatigue_fillbar, 2, m_kFatigue)
@@ -68,7 +68,7 @@ void UI_SetUpStatBars(Element* pMenu) {
     UI_WidgetButton_UpdateStateColor(button, UI_PROPERTY_IDLE, 0, 0, button);
 
 void UI_SetUpInventoryMenu(Element* pMenu) {   // 0x005c9ca0
-    FUN_005c9f90(pMenu);
+    UI_BuildInventoryMenu(pMenu);
     g_iUnknown7D3B74 = 0;
     pMenu->SetProperty(UI_PROPERTY_DESTROY, (int)UI_TraceInventoryMenu, 8);
     pMenu->SetProperty(UI_PROPERTY_UPDATE, (int)MenuInventory_OnUpdate, 0x20);

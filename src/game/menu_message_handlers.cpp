@@ -49,9 +49,9 @@ int UI_GetMainMenuIndex(UI_ID idMenu) {
     return idMenu == g_idMenuMap ? 3 : -1;
 }
 
-void FUN_005e45c0(Element* pOwner, int iEvent, int iData0, int iData1, Element* pChild);
+void UI_ShowMagicTooltip(Element* pOwner, int iEvent, int iData0, int iData1, Element* pChild);
 
 bool UI_MultiMagicIconEvent(Element* pOwner, int iEvent, int iData0, int iData1) {
-    FUN_005e45c0(pOwner, iEvent, iData0, iData1, pOwner->FindChild(g_idMenuMulti_magic_icon));
+    UI_ShowMagicTooltip(pOwner, iEvent, iData0, iData1, pOwner->FindChild(g_idMenuMulti_magic_icon));
     return true;
 }

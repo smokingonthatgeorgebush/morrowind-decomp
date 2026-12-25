@@ -33,7 +33,7 @@ static inline ReferenceList* UI_CellList(int i) {
     return 0;
 }
 
-void InventoryData::FUN_00633c50(void* pActor) {   // 0x00633c50
+void InventoryData::ClearCellOwnership(void* pActor) {   // 0x00633c50
     Reference* pReference = 0;
     for (int i = 0; i < 2; i++) {
         ReferenceList* pList = UI_CellList(i);

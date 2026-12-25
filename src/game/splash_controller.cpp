@@ -2,6 +2,7 @@
 #include <game/data_handler.h>
 #include <game/mob_manager.h>
 #include <game/node_properties.h>
+#include <game/node_transform.h>
 #include <game/projectile_manager.h>
 #include <game/splash_controller.h>
 #include <game/util.h>
@@ -15,8 +16,6 @@ struct SceneObjectView {
     void SetName(const char* pcName);  // 0x006ea1a0
     char m_pad00[0x18];
     NiNode* m_pParent;                 // +0x18
-    char m_pad1C[0x30 - 0x1C];
-    NiPoint3 m_kLocalTranslate;        // +0x30
 };
 
 static inline SceneObjectView* View(NiAVObject* pObject) { return (SceneObjectView*)pObject; }
@@ -62,7 +61,7 @@ void SplashController::Spawn(const NiPoint3* pPosition, int iTexture, int iUnuse
         }
     }
     g_pWorldController->m_pMobManager->m_pProjectileManager->m_pRootNode->AttachChild(pSplash->m_pNode, true);
-    View(pSplash->m_pNode)->m_kLocalTranslate = *pPosition;
+    NODE_TRANSFORM(pSplash->m_pNode)->m_kLocalPosition = *pPosition;
     pSplash->m_pNode->UpdateProperties();
     pSplash->m_pNode->UpdateEffects();
     pSplash->m_pNode->Update(0.0f, false, true);

@@ -44,7 +44,7 @@ bool __cdecl UI_RepairClearEvent();   // 0x0060efa0
 bool __cdecl UI_RepairSelectItem();   // 0x0060e110
 bool __cdecl UI_SaveMapNote();   // 0x005f0ab0
 void __cdecl UI_CreatePartDragMenu();                        // 0x0063b5e0
-void __cdecl FUN_00636210();                        // 0x00636210
+void __cdecl UI_TopicMenuUnfocus();                        // 0x00636210
 bool __cdecl UI_CloseTopicMenuReset();   // 0x00636160
 
 void UI_BuildMessageMenu(Element* pMenu) {   // 0x005f18c0
@@ -284,7 +284,7 @@ void UI_BuildTopicMenu(Element* pMenu) {
     PropertyValue kMaxHeight;
     kMaxHeight.m_fFloat = g_pWorldController->m_iViewHeight * 0.85f;
     pMenu->SetProperty(UI_PROPERTY_MAX_HEIGHT, kMaxHeight, 2);
-    pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)FUN_00636210, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)UI_TopicMenuUnfocus, 0x20);
     pMenu->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sTopics));
     PropertyValue kOn;
     kOn.m_iInteger = UI_PROPERTY_TRUE;

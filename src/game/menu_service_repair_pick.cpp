@@ -6,7 +6,7 @@
 extern UI_ID g_idMenuServiceRepair_Object;      // 0x007d6048
 extern UI_ID g_idMenuServiceRepair_ListNumber;  // 0x007d60d0
 
-void FUN_00596000();   // 0x00596000
+void UI_UpdateHelpMenu();   // 0x00596000
 
 struct RepairStackArray {
     int m_iUnknown00;
@@ -30,7 +30,7 @@ bool UI_ServiceRepairPickRow(Element* pElement, int iB, int iC, int iD, Element*
         if (pTile) {
             g_pWorldController->m_pMenuController->m_pMenuInputController->DisplayObjectTooltip(pTile->m_pItem, pTile->m_pItemData, pTile->m_iCount);
         }
-        FUN_00596000();
+        UI_UpdateHelpMenu();
     }
     return true;
 }

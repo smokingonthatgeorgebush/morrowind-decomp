@@ -13,8 +13,8 @@ struct ClassGame {
 extern ClassGame* g_pClassGame;                     // 0x007c67dc
 
 Element* __cdecl CreateSkillsMenu(UI_ID id);        // 0x00595400
-void __cdecl FUN_005ae740(Element* pMenu);          // 0x005ae740
-void __cdecl FUN_005aef40(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x005aef40
+void __cdecl UI_BuildChooseClassMenu(Element* pMenu);          // 0x005ae740
+void __cdecl UI_ChooseClassSelect(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x005aef40
 void __cdecl UI_SetPartSelectState4(Element*, bool);   // 0x0064cb20
 void UI_ChooseClassScroll();                        // 0x00649bb0: working name
 void UI_ChooseClassKey();                           // 0x00727b50: working name
@@ -24,7 +24,7 @@ void UI_OpenChooseClassMenu() {   // 0x005afa00
     Element* pMenu = UI_FindMenu(g_idMenuChooseClass);
     if (!pMenu) {
         pMenu = CreateSkillsMenu(g_idMenuChooseClass);
-        FUN_005ae740(pMenu);
+        UI_BuildChooseClassMenu(pMenu);
         pMenu->SetProperty(UI_PROPERTY_SCROLL_DOWN, (int)UI_ChooseClassScroll, 0x20);
         pMenu->SetEventHandler(UI_PROPERTY_SCROLL_UP, UI_ChooseClassScroll);
         pMenu->SetEventHandler(UI_PROPERTY_SCROLL_DOWN, UI_ChooseClassScroll);
@@ -38,7 +38,7 @@ void UI_OpenChooseClassMenu() {   // 0x005afa00
         pMenu->SetProperty((Property)(unsigned short)g_idMenuChooseClass_SelectedText, (int)g_pChooseClassFirstEntry, 8);
         pSelected = g_pChooseClassFirstEntry;
     }
-    FUN_005aef40(pSelected, 0, 0, 0, pSelected);
+    UI_ChooseClassSelect(pSelected, 0, 0, 0, pSelected);
     pMenu->PerformLayout(1);
     UI_ScrollPane_UpdateScrollBars(pMenu);
     pMenu = UI_FindMenu(g_idMenuChooseClass);

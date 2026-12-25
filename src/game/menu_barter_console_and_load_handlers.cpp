@@ -105,7 +105,7 @@ bool UI_AcceptBarter() {                        // 0x005a6e80
         PropertyKey kActor = *(PropertyKey*)&g_idMenuBarter_Actor;
         g_pUnknown7D2894 = 0;
         void* pActor = pMenu->GetProperty(kActor, 8, 0, 0).m_pPointer;
-        ((InventoryData*)g_pWorldController->m_pInventoryData)->FUN_00633c50(pActor);
+        ((InventoryData*)g_pWorldController->m_pInventoryData)->ClearCellOwnership(pActor);
         UI_SaveMenuPosition(pMenu, 0);
         delete pMenu;
     }
@@ -164,14 +164,14 @@ extern UI_ID g_idMenuCreateClass;               // 0x007d3288
 extern UI_ID g_idMenuCreateClass_Okbutton;      // 0x007d327e
 extern bool g_bUnknown7D32D4;                   // 0x007d32d4
 Element* __cdecl CreateSkillsMenu(UI_ID id);    // 0x00595400
-void __cdecl FUN_005b8d40(Element* pMenu);      // 0x005b8d40
-void __cdecl FUN_005ba260();                    // 0x005ba260
+void __cdecl UI_BuildCreateClassMenu(Element* pMenu);      // 0x005b8d40
+void __cdecl UI_CreateClassOk();                    // 0x005ba260
 
 void UI_OpenCreateClassMenu() {                 // 0x005ba6a0
     Element* pMenu = UI_FindMenu(g_idMenuCreateClass);
     if (!pMenu) {
         pMenu = CreateSkillsMenu(g_idMenuCreateClass);
-        FUN_005b8d40(pMenu);
+        UI_BuildCreateClassMenu(pMenu);
     }
     pMenu->TimingUpdate();
     pMenu->PerformLayout(1);
@@ -185,7 +185,7 @@ void UI_OpenCreateClassMenu() {                 // 0x005ba6a0
             kOk.m_id = g_idMenuCreateClass_Okbutton;
             Element* pOk = (Element*)pMenu->GetProperty(kOk, 8, 0, 0).m_pPointer;
             pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sNext));
-            pOk->SetProperty(UI_PROPERTY_CLICK, (int)FUN_005ba260, 0x20);
+            pOk->SetProperty(UI_PROPERTY_CLICK, (int)UI_CreateClassOk, 0x20);
             pMenu->PerformLayout(1);
         }
         g_pWorldController->m_pMenuController->m_pMenuInputController->FlushBufferedTextEvents();

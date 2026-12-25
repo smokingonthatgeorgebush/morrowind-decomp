@@ -27,7 +27,7 @@ void __cdecl MenuName_OnAccept();          // 0x005f8090: working name; enter or
 void __cdecl MenuInputSave_OnAccept();     // 0x005c8d70: working name; enter or OK
 bool __cdecl UI_CloseInputSaveMenu();   // 0x005c9070
 bool UI_AttributesPick(int, int, int, int, Element*);// 0x0059faa0
-void __cdecl FUN_0059f730();                        // 0x0059f730
+void __cdecl UI_AttributesChoose();                        // 0x0059f730
 
 void UI_BuildNameMenu(Element* pMenu) {   // 0x005f7e00
     pMenu->TimingUpdate();
@@ -187,7 +187,7 @@ void UI_BuildAttributesMenu(Element* pMenu) {   // 0x0059f3d0
         pChoice->SetProperty((Property)(unsigned short)g_idMenuAttributes_Attributes, i, 1);
         pChoice->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sAttributeStrength + i));
         pChoice->SetProperty(UI_PROPERTY_HELP, (int)UI_AttributesPick, 0x20);
-        pChoice->SetProperty(UI_PROPERTY_CLICK, (int)FUN_0059f730, 0x20);
+        pChoice->SetProperty(UI_PROPERTY_CLICK, (int)UI_AttributesChoose, 0x20);
     }
     Element* pFooter = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
     pFooter->m_fUnknown118 = 1.0f;

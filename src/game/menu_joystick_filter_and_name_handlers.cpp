@@ -40,16 +40,16 @@ extern UI_ID g_idMenuBarter_Filter2;            // 0x007d26c0
 extern UI_ID g_idMenuBarter_Filter3;            // 0x007d2852
 extern UI_ID g_idMenuBarter_Filter4;            // 0x007d26ac
 extern UI_ID g_idMenuBarter_Filter5;            // 0x007d2850
-void __cdecl FUN_005a2f00(Element* pMenu);      // 0x005a2f00
-void __cdecl FUN_005a7780();                    // 0x005a7780
+void __cdecl UI_BuildBarterMenu(Element* pMenu);      // 0x005a2f00
+void __cdecl UI_BarterMoveHome();                    // 0x005a7780
 void __cdecl UI_SetButtonState4(Element* pElement);   // 0x00639e40
 bool __cdecl UI_WidgetButton_UpdateStateColor(Element* pElement, int iProperty, int iA, int iB, Element* pSource);   // 0x00639e60
 
 void UI_SetupBarterMenu(Element* pMenu) {       // 0x005a2de0
-    FUN_005a2f00(pMenu);
+    UI_BuildBarterMenu(pMenu);
     pMenu->SetProperty(UI_PROPERTY_SCROLL_UP, (int)UI_ScrollStepEvent, 0x20);
     pMenu->SetProperty(UI_PROPERTY_SCROLL_DOWN, (int)UI_ScrollStepEvent, 0x20);
-    pMenu->SetProperty(UI_PROPERTY_MOVE_HOME, (int)FUN_005a7780, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_MOVE_HOME, (int)UI_BarterMoveHome, 0x20);
     Element* pFilter = pMenu->Get58(g_idMenuBarter_Wornfilter);
     PropertyValue kOn;
     kOn.m_iInteger = 1;

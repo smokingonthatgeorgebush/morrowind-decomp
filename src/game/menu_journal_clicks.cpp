@@ -42,10 +42,10 @@ extern bool g_bJournalShowingTopic;                 // 0x007d3e24: working name
 bool __cdecl UI_ScrollStepEvent(Element* pSource, int iA, int iB, int iC, Element* pLast);   // 0x00649bb0
 void __cdecl ShowBookPage(Element* pMenu, int iPage, int iUnknown);   // 0x005ad6f0
 int __cdecl GetGameLanguage();                      // 0x004678f0: working name
-void __cdecl FUN_005d67e0(const char* pcTopic);     // 0x005d67e0
-void __cdecl FUN_005d84d0(const char* pcQuest);     // 0x005d84d0
-void __cdecl FUN_005aca60(int iA, int iB);          // 0x005aca60
-void __cdecl FUN_005ad340(int iA);                  // 0x005ad340
+void __cdecl UI_BuildJournalTopicText(const char* pcTopic);     // 0x005d67e0
+void __cdecl UI_BuildJournalQuestText(const char* pcQuest);     // 0x005d84d0
+void __cdecl UI_LayOutBookText(int iA, int iB);          // 0x005aca60
+void __cdecl UI_SplitBookPages(int iA);                  // 0x005ad340
 void UI_ShowJournalTopicLetters();                                // 0x005d76e0
 void UI_ShowJournalTopics(int iA, int iB, int iC, int iD, int iE);   // 0x005d7cd0
 void __cdecl UI_JournalOpenQuest(const char* pcTopic);   // 0x005d8360: working name
@@ -159,9 +159,9 @@ void __cdecl UI_JournalOpenTopic(const char* pcTopic) {   // 0x005d6650
         pPressed->SetVisible(true);
         if (g_iJournalSavedPage == -1) g_iJournalSavedPage = g_iBookPage;
         g_iBookPage = 0;
-        FUN_005d67e0(pcTopic);
-        FUN_005aca60(g_iJournalTopicPage, 0);
-        FUN_005ad340(1);
+        UI_BuildJournalTopicText(pcTopic);
+        UI_LayOutBookText(g_iJournalTopicPage, 0);
+        UI_SplitBookPages(1);
         pMenu->TimingUpdate();
         ShowBookPage(pMenu, g_iBookPage, 1);
         ShowBookPage(pMenu, g_iBookPage + 1, 1);
@@ -251,9 +251,9 @@ void __cdecl UI_JournalOpenQuest(const char* pcQuest) {   // 0x005d8360
         pPressed->SetVisible(true);
         if (g_iJournalSavedPage == -1) g_iJournalSavedPage = g_iBookPage;
         g_iBookPage = 0;
-        FUN_005d84d0(pcQuest);
-        FUN_005aca60(g_iJournalTopicPage, 0);
-        FUN_005ad340(1);
+        UI_BuildJournalQuestText(pcQuest);
+        UI_LayOutBookText(g_iJournalTopicPage, 0);
+        UI_SplitBookPages(1);
         pMenu->TimingUpdate();
         ShowBookPage(pMenu, g_iBookPage, 1);
         ShowBookPage(pMenu, g_iBookPage + 1, 1);

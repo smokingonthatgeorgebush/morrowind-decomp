@@ -104,7 +104,7 @@ void UI_UpdateEnchantmentCost(int iCost) {      // 0x005c6510
 extern UI_ID g_idMenuCtrls_key;                 // 0x007d3378
 extern UI_ID g_idMenuCtrls_action_number;       // 0x007d33e0
 void __cdecl UI_MarkThreeElements();   // 0x005f96b0
-void __cdecl FUN_005bc900();                    // 0x005bc900
+void __cdecl UI_BindControlKey();                    // 0x005bc900
 
 static inline void DimElement(Element* pElement) {
     pElement->m_fAlpha = 0.5f;
@@ -130,7 +130,7 @@ bool UI_BeginRebind(Element* pElement, int iA, int iB, int iC, Element* pSource)
     pMenu->SetProperty((Property)(unsigned short)g_idMenuCtrls_key, kNone, 1);
     DeferredCall kCall;
     kCall.m_pElement = pMenu;
-    kCall.m_pfnHandler = FUN_005bc900;
+    kCall.m_pfnHandler = UI_BindControlKey;
     ((CallSink*)g_pWorldController->m_pMenuController->m_pMenuInputController)->Push(kCall);
     return true;
 }

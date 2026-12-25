@@ -15,7 +15,7 @@ public:
 };
 
 void UI_MoveContentsTile(InventoryTile* pTile, int iCount, Element* pElement, int iUnknown);   // 0x005b4d70
-void FUN_005b5d00(int iA, int iB);                  // 0x005b5d00
+void UI_PutItemInContents(int iA, int iB);                  // 0x005b5d00
 void UI_UpdateContentsEncumbrance();                // 0x005b7830
 
 // Moves the clicked tile's item (all of it with the modifier for a stack,
@@ -48,7 +48,7 @@ bool __cdecl UI_ContentsTileClicked(Element* pElement, int iA, int iB, int iC, E
             if (g_fUnknown7D3184 != 0.0f) UI_UpdateContentsEncumbrance();
         } else {
             UI_FindHelpLayerMenu(UI_ID_CURSOR_ICON);
-            FUN_005b5d00(1, 0);
+            UI_PutItemInContents(1, 0);
             UI_UpdateEncumbrance();
             if (g_fUnknown7D3184 != 0.0f) UI_UpdateContentsEncumbrance();
         }

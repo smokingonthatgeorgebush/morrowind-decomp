@@ -12,7 +12,7 @@ void UI_CloseBarterMenuHandler() {
         g_pUnknown7D2894 = 0;
         PropertyKey kKey = *(PropertyKey*)&g_idMenuBarter_Actor;
         void* pActor = pMenu->GetProperty(kKey, 8, 0, 0).m_pPointer;
-        g_pWorldController->m_pInventoryData->FUN_00633c50(pActor);
+        g_pWorldController->m_pInventoryData->ClearCellOwnership(pActor);
         UI_SaveMenuPosition(pMenu, 0);
         delete pMenu;
     }

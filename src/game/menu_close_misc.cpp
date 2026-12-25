@@ -8,7 +8,7 @@ extern bool g_bUnknown7D5DD4;                   // 0x007d5dd4
 extern bool g_bUnknown7D3E14;                   // 0x007d3e14
 
 void UI_CloseSaveMenu();   // 0x00611600
-void FUN_005feb30();   // 0x005feb30
+void UI_ShowOptionsMenu();   // 0x005feb30
 void __cdecl UI_JournalShowBookmarkButtons();   // 0x005d8130
 void UI_ShowJournalTopicLetters();   // 0x005d76e0
 
@@ -20,7 +20,7 @@ bool UI_CloseInputSaveMenu() {
     }
     g_bUnknown7D5DD4 = false;
     UI_CloseSaveMenu();
-    FUN_005feb30();
+    UI_ShowOptionsMenu();
     return true;
 }
 
