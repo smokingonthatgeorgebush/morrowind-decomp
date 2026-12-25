@@ -2095,3 +2095,25 @@ compares the value on the stack (`fcom`) (`AnimationData::SetHeadMorphPhase`).
 Copying a member `NiPoint3` with `=` first takes its address (`add ecx,8`) when
 it is not at the start; three assignments of `x`, `y` and `z` read it through
 the object's own offsets (`AnimationData::GetMovementDelta`).
+
+## Three floats that are really a point
+
+A position declared as `float[3]` is still copied as a point: `*(NiPoint3*)a =
+*(const NiPoint3*)b` against three assignments changes the registers, and what
+is inlined after it. When a constructor with three such assignments is off
+later on, for instance in a string's assignment, copy the point as a whole
+(both constructors of `CrimeEvent`).
+
+## Which `return 0` the others jump to
+
+When several branches end in `return 0` and the parameters have destructors, VC6
+sends them all to the copy that comes last in the source. If only the targets
+of such jumps differ, change the order of the returns; a `goto` to a shared exit
+at the end moves the target there (`LockRenderTarget`).
+
+## Assigning one smart pointer to another
+
+`mov esi,eax; test esi,esi; je; inc [esi+4]` after a pointer that was just
+tested is the assignment from another smart pointer, which reads the pointer
+from it each time. Assigning the plain pointer drops the second test
+(`LockRenderTarget`).

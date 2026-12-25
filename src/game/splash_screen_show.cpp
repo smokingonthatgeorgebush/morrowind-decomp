@@ -1,6 +1,7 @@
 // LoadScreenManager::ShowSplash: puts a picture over the whole screen.
 #include <windows.h>
 #include <game/data_handler.h>
+#include <game/debug.h>
 #include <game/load_screen_manager.h>
 #include <game/screen_polygon.h>
 #include <game/world_controller.h>

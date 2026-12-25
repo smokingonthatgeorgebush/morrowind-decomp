@@ -18,6 +18,18 @@ struct Direct3DSurface {
     virtual long __stdcall UnlockRect();                                                          // 0x28
 };
 
+struct D3DSurfaceDescription {
+    int Format;                      // +0x00: the rest is not used
+    int m_aiUnused04[7];
+};
+
+struct Direct3DTexture {
+    D3D_UNUSED(00) D3D_UNUSED(04) D3D_UNUSED(08) D3D_UNUSED(0C) D3D_UNUSED(10) D3D_UNUSED(14) D3D_UNUSED(18)
+    D3D_UNUSED(1C) D3D_UNUSED(20) D3D_UNUSED(24) D3D_UNUSED(28) D3D_UNUSED(2C) D3D_UNUSED(30) D3D_UNUSED(34)
+    virtual long __stdcall GetLevelDesc(unsigned int uiLevel, D3DSurfaceDescription* pDescription);   // 0x38
+    virtual long __stdcall GetSurfaceLevel(unsigned int uiLevel, Direct3DSurface** ppSurface);     // 0x3C
+};
+
 struct Direct3DDevice {
     D3D_UNUSED(00) D3D_UNUSED(04) D3D_UNUSED(08) D3D_UNUSED(0C) D3D_UNUSED(10) D3D_UNUSED(14) D3D_UNUSED(18)
     D3D_UNUSED(1C) D3D_UNUSED(20) D3D_UNUSED(24) D3D_UNUSED(28) D3D_UNUSED(2C) D3D_UNUSED(30) D3D_UNUSED(34)

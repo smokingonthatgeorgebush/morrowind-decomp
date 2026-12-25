@@ -5,7 +5,6 @@
 
 #include <mw/common.h>
 #include <ni/NiRefObject.h>
-#include <game/debug.h>
 #include <game/movie_player.h>
 
 class ScreenPolygon;
@@ -68,22 +67,8 @@ public:
     void CloseSplash();                      // 0x004596c0
 
     // The movie's critical section, entered once however often it is locked.
-    void LockMovie() {                       // 0x00458d70 out of line
-        if (m_uiLockDepth) {
-            m_uiLockDepth++;
-            return;
-        }
-        m_uiLockDepth = 1;
-        if (m_pMovie) m_pMovie->m_kCriticalSection.Enter("na");
-    }
-    void UnlockMovie() {                     // 0x00458da0 out of line
-        if (m_uiLockDepth <= 0) {
-            ReportWarning("Your MoviePlayer Critical Sections Are Screwed.");
-            return;
-        }
-        m_uiLockDepth--;
-        if (m_uiLockDepth == 0 && m_pMovie) m_pMovie->m_kCriticalSection.Leave();
-    }
+    void LockMovie();                        // 0x00458d70
+    void UnlockMovie();                      // 0x00458da0
 
     int m_iState;                            // +0x00: LOAD_SCREEN_*
     MoviePlayer* m_pMovie;                   // +0x04

@@ -1,16 +1,26 @@
-// TES3::CrimeEvent: construction.
+// TES3::CrimeEvent: construction and copying.
 #include <game/crime_event.h>
 #include <game/util.h>
 #include <ni/NiPoint3.h>
 
+// The copy has its own list of the same witnesses.
+CrimeEvent::CrimeEvent(const CrimeEvent& kOther) {   // 0x0051f3a0
+    *(NiPoint3*)m_afPosition = *(const NiPoint3*)kOther.m_afPosition;
+    m_iType = kOther.m_iType;
+    m_pCriminal = kOther.m_pCriminal;
+    m_pVictim = kOther.m_pVictim;
+    m_pVictimFaction = kOther.m_pVictimFaction;
+    m_fTimestamp = kOther.m_fTimestamp;
+    m_strBountyKey = kOther.m_strBountyKey;
+    m_iStolenValue = kOther.m_iStolenValue;
+    m_pStolenFrom = kOther.m_pStolenFrom;
+    m_pWitnesses = new IteratedList;
+    m_pWitnesses->AddList(kOther.m_pWitnesses);
+}
+
 // No crime yet: the timestamp is -1 and the position the origin.
-// NOT MATCHING YET (0x0051f250): all but the tail. Ours reuses ebp at the
-// end of the inlined string assignment and duplicates the epilogue after
-// the "new"; the original keeps ebp and joins both "new" outcomes first.
-CrimeEvent::CrimeEvent() {
-    m_afPosition[0] = NiPoint3::ZERO.x;
-    m_afPosition[1] = NiPoint3::ZERO.y;
-    m_afPosition[2] = NiPoint3::ZERO.z;
+CrimeEvent::CrimeEvent() {   // 0x0051f250
+    *(NiPoint3*)m_afPosition = NiPoint3::ZERO;
     m_iType = 0;
     m_pCriminal = 0;
     m_pVictim = 0;

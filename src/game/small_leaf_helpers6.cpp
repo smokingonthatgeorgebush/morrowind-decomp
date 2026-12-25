@@ -1,7 +1,5 @@
 // Small helpers that forward to named callees, on classes that are not identified yet; class and
 // member names are working names.
-#include <game/critical_section.h>
-#include <game/debug.h>
 #include <game/iterated_list.h>
 #include <game/load_screen_manager.h>
 #include <game/object.h>
@@ -56,36 +54,4 @@ struct MatrixHolder2C {
 
 void MatrixHolder2C::SetMatrix(const NiMatrix3& rMatrix) {
     m_kMatrix.Assign(rMatrix);
-}
-
-struct MovieLockOwner {
-    char m_pad00[4];
-    CriticalSection m_kCriticalSection;         // +0x04
-};
-
-struct MovieLock {
-    char m_pad00[4];
-    MovieLockOwner* m_pOwner;                   // +0x04
-    char m_pad08[4];
-    unsigned int m_uiDepth;                     // +0x0C
-    void Lock();                                // 0x00458d70
-    void Unlock();                              // 0x00458da0
-};
-
-void MovieLock::Lock() {
-    if (m_uiDepth) {
-        m_uiDepth++;
-        return;
-    }
-    m_uiDepth = 1;
-    if (m_pOwner) m_pOwner->m_kCriticalSection.Enter("na");
-}
-
-void MovieLock::Unlock() {
-    if (m_uiDepth <= 0) {
-        ReportWarning("Your MoviePlayer Critical Sections Are Screwed.");
-        return;
-    }
-    m_uiDepth--;
-    if (m_uiDepth == 0 && m_pOwner) m_pOwner->m_kCriticalSection.Leave();
 }
