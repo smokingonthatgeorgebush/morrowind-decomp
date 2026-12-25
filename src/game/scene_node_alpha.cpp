@@ -8,7 +8,7 @@
 void SetNodeAlpha(NiNode* pNode, float fAlpha) {
     if (!pNode) return;
     NodeChildren* pChildren = (NodeChildren*)pNode;
-    for (unsigned int i = 0; pChildren->m_uiSize > i; i++) {
+    for (unsigned int i = 0; pChildren->GetSize() > i; i++) {
         NiAVObject* pChild = pChildren->GetAt(i);
         if (!pChild) continue;
         NiMaterialProperty* pMaterial = (NiMaterialProperty*)(NiProperty*)pChild->GetProperty(NiProperty::MATERIAL);

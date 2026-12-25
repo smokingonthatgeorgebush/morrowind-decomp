@@ -2,6 +2,7 @@
 #ifndef GAME_BODY_PART_MANAGER_H
 #define GAME_BODY_PART_MANAGER_H
 
+#include <game/ni_matrix.h>
 #include <game/object.h>
 
 class BodyPart;
@@ -44,10 +45,18 @@ enum { ATTACH_NODE_FLAG_FOUND = 1 };   // the skeleton has the bone
 // this header does not pull in NiPoint3 (see CONTRIBUTING: its static ZERO
 // renumbers _$E initialisers).
 struct AttachNode {
+    void MarkFound() { m_uiFlags |= ATTACH_NODE_FLAG_FOUND; }
+    NiNode* GetNode() const { return m_pNode; }
+    void SetNode(NiNode* pNode) { m_pNode = pNode; }
+    const NiPoint3& GetTranslation() const { return *(const NiPoint3*)m_afTranslation; }
+    void SetTranslation(const NiPoint3& kTranslation) { *(NiPoint3*)m_afTranslation = kTranslation; }
+    const NiMatrix3& GetRotation() const { return *(const NiMatrix3*)m_afRotation; }
+    void SetRotation(const NiMatrix3& kRotation) { *(NiMatrix3*)m_afRotation = kRotation; }
+
     unsigned int m_uiFlags;        // +0x00: ATTACH_NODE_FLAG_*
     float m_afTranslation[3];      // +0x04: NiPoint3
     float m_afRotation[9];         // +0x10: NiMatrix3
-    NiNode* m_pNode;               // +0x34
+    NiNode* m_pNode;               // +0x34: the bone the part goes under
 };
 MW_ASSERT_SIZE(AttachNode, 0x38);
 
@@ -100,9 +109,13 @@ enum BodySide { BODY_SIDE_NONE = -1, BODY_SIDE_RIGHT, BODY_SIDE_LEFT };
 // The attach node of each BODY_PART_*, and the BODY_SIDE_* of each attach node.
 extern const int g_aiBodyPartAttachNodes[BODY_PART_COUNT];   // 0x00789664
 extern const int g_aiAttachNodeSides[ATTACH_NODE_COUNT];     // 0x007896d0
+extern const char* const g_apcAttachNodeNames[];             // 0x007894a0: "Head", "Neck", ...
+extern const char* const g_apcBodyPartNames[BODY_PART_COUNT];   // 0x007895f8: "Head", "Hair", ...
 
 class BodyPartManager {
 public:
+    NiNode* GetRootNode() const { return m_pRootNode; }
+    BodyPartManager(NiNode* pSkeleton, Reference* pReference);                    // 0x00472580
     ~BodyPartManager();                                                           // 0x00472b40
     void RemoveEquippedLayers();                                                  // 0x00472d70
     ActiveBodyPart* GetActiveBodyPartForItem(BaseObject* pItem);                  // 0x00472da0
@@ -115,11 +128,21 @@ public:
     // Replaces the base layer by the body of a race. Working name.
     void SetRaceBodyParts(Race* pRace, int iFemale, bool bFirstPerson);           // 0x00473080
     void RemoveThrownWeapon();                                                    // 0x00473100: working name
-    void FUN_00473170(BaseObject* pWeapon);                                       // 0x00473170: shows the readied weapon
+    // Working names for the next three. Each replaces what is in the hand; the
+    // weapon can also be a lockpick or a probe.
+    void ShowWeapon(BaseObject* pItem);                                           // 0x00473170
+    void ShowShield(BaseObject* pShield, BodyPart* pBodyPart);                    // 0x00473650
+    void ShowLight(BaseObject* pLight);                                           // 0x00473970
+    // Only notes the light, for UpdateForReference to show. Working name.
+    void SetCarriedLight(BaseObject* pLight);                                     // 0x00473930
+    // reference.cpp still calls them by these names.
+    void FUN_00473170(BaseObject* pWeapon);
+    void FUN_00473650(BaseObject* pShield, BodyPart* pPart);
+    void FUN_00473970(BaseObject* pLight);
+    // Makes the models of what the layers hold; the outermost layer shows.
+    void UpdateForReference(Reference* pReference);                               // 0x00473ea0
     // Where the weapon's own animation is: how far a bow is drawn. Working name.
     void SetWeaponPhase(float fPhase);                                            // 0x004734e0
-    void FUN_00473650(BaseObject* pShield, BodyPart* pPart);                      // 0x00473650: shows the readied shield
-    void FUN_00473970(BaseObject* pLight);                                        // 0x00473970: shows the carried light
     // pBodyPart 0 or BODY_PART_HIDDEN hides the part under the item instead.
     void SetBodyPartForItem(BaseObject* pItem, int iIndex, BodyPart* pBodyPart, bool bFirstPerson);   // 0x00473cb0
     void SetBodyPartByIdForItem(BaseObject* pItem, int iIndex, const char* pcBodyPartID, bool bFirstPerson);

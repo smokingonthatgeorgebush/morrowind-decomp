@@ -160,6 +160,21 @@ first as a direct `GetAttachment(...)` (judged against the full budget, not
 a share). Log the counts with the patched C2.DLL; the target count is
 usually exact to one site.
 
+The declared cost of a getter in a shared header matters as much as its use.
+`NiNode::GetAt` (0x0041ca30) is inlined in small functions and called in large
+ones, always with the node as `this`, so the node's own getter must be the dear
+one: `if (m_kChildren.GetSize() <= i) return 0; return m_kChildren.GetAt(i);`
+over an array of `NiPointer`s whose `GetAt` returns a reference. A flat
+`i < m_uiSize ? m_apChildren[i] : 0` stays below 40 and is always inlined. Check
+such a change against every user of the header at once. The `BodyPartManager`
+constructor then also needs its real accessors (`SetNode`, `SetRotation`,
+`GetLocalPosition`): each is one more site, and they bring the share down.
+
+A smart pointer that ends every path as null should lose its final release. If
+yours keeps it, look for a search loop written out in the function: moving the
+loop to a helper that returns the found link can let VC6 fold the release
+(`BodyPart::CreateNode`).
+
 ## Which variable is the base in `p[i]`
 
 When both the pointer and the index are register variables, VC6 makes the
@@ -176,6 +191,20 @@ the declaration order make no difference.
 `NiPointer<NiNode> spNode = pOther->m_spNode;` copies the pointer without
 taking a reference. If the original increments the count, construct from
 the raw pointer: `NiPointer<NiNode> spNode = (NiNode*)pOther->m_spNode;`.
+
+## Shapes that show an inlined helper
+
+- Blocks moved far away from the code that jumps to them often come from an
+  early `return` in an inlined helper, not from a `goto` or an `else`
+  (`ReplaceBone`, which warns and returns false).
+- `if (p && IsKindOf(p, A)) ... else if (p && IsKindOf(p, B))` leaves a second
+  null test only when the whole chain is in an inlined helper.
+- `int i = size; while (i--)` in a helper gives `mov eax,size; test; lea
+  esi,[eax-1]`. An unsigned counter does not.
+- A loop with a running pointer that also reads `m_akParts[i].m_pFemale` gets two
+  induction pointers (`Armor::SetupBodyParts`).
+- A type test that is not inlined shows its declaration: a member gives `mov
+  ecx,p; push rtti; call`, a static function pushes both.
 
 ## Stack frames and SEH
 

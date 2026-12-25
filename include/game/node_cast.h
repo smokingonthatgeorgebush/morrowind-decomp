@@ -18,9 +18,14 @@ template <class T> static inline bool IsKindOf(const T* pObject, const NiRTTI* p
     return false;
 }
 
-// NiObject::IsKindOf as the game calls it where it is not inlined.
-struct KindOfObject {
-    bool IsKindOf(const NiRTTI* pKind) const;   // 0x004113d0
+// The same as a member, which is what the game calls where it is not inlined.
+struct KindOfObject : public NiAVObject {
+    bool IsKindOf(const NiRTTI* pKind) const {   // 0x004113d0
+        for (const NiRTTI* pRTTI = GetRTTI(); pRTTI; pRTTI = ((const NodeCastRtti*)pRTTI)->m_pBase) {
+            if (pRTTI == pKind) return true;
+        }
+        return false;
+    }
 };
 
 static inline bool IsNode(NiAVObject* pObject) {
@@ -32,6 +37,11 @@ static inline bool IsNode(NiAVObject* pObject) {
 
 static inline NiNode* AsNode(NiAVObject* pObject) {
     if (pObject) return (NiNode*)(IsNode(pObject) ? pObject : 0);
+    return 0;
+}
+
+static inline NiAVObject* AsAVObject(NiAVObject* pObject) {
+    if (pObject) return IsKindOf(pObject, &NiAVObject::m_RTTI) ? pObject : 0;
     return 0;
 }
 

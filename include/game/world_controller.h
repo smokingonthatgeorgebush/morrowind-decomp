@@ -82,6 +82,8 @@ public:
     int GetGlobalScriptTarget(Script* pScript);    // 0x0040fa30: working name
     void ProcessGlobalScripts();                   // 0x0040fbe0
     MobilePlayer* GetMobilePlayer();               // 0x0040ff20
+    // Lights a model in the colour of the enchantment's first effect. Working name.
+    void AddEnchantmentGlow(NiNode* pNode, class Enchantment* pEnchantment);   // 0x00410b00
     float GetDeltaTime() { return m_fDeltaTime; }  // 0x0050f590 out of line
     bool GetMenuMode();                            // 0x0050f900: m_bFlagMenuMode
     bool GetShowSubtitles();                       // 0x0050f8f0: m_bShowSubtitles
@@ -196,7 +198,7 @@ public:
     int m_iMapImageHeight;                               // +0x270
     char m_aMapRenderTargetTail[0x84 - 0x48];            // +0x274
     WorldControllerRenderCamera m_kShadowCamera;         // +0x2B0
-    void* m_pShadowManager;                  // +0x2DC
+    class ShadowManager* m_pShadowManager;   // +0x2DC
     void* m_pMapController;                  // +0x2E0
     MenuController* m_pMenuController;       // +0x2E4
     InventoryData* m_pInventoryData;         // +0x2E8

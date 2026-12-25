@@ -428,8 +428,8 @@ bool UI_EquipInventoryTileToPlayer(InventoryTile* pTile, int iUnknown) {   // 0x
                 pTile->SetFlags(TILE_FLAGS_EQUIPPED);
                 PLAYER->SetTorchSlot(GetActor(PLAYER)->GetEquippedLight());
                 if (PLAYER->m_pReadiedWeapon || !PLAYER->GetFlagWeaponDrawn()) {
-                    ((BodyPartManager*)GetReference(PLAYER)->GetAttachedBodyPartManager())->FUN_00473970(pItem);
-                    ((BodyPartManager*)GetFirstPersonReference(PLAYER)->GetAttachedBodyPartManager())->FUN_00473970(pItem);
+                    ((BodyPartManager*)GetReference(PLAYER)->GetAttachedBodyPartManager())->ShowLight(pItem);
+                    ((BodyPartManager*)GetFirstPersonReference(PLAYER)->GetAttachedBodyPartManager())->ShowLight(pItem);
                 }
                 if (GetReference(PLAYER)->GetAttachedLightData()) {
                     GetReference(PLAYER)->GetAttachedAnimationData()->UpdateTextKeys(0);

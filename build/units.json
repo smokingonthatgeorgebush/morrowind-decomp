@@ -307,6 +307,10 @@
           "name": "?GetSlotName@Armor@@QAEPBDXZ"
         },
         {
+          "address": "0x004a1280",
+          "name": "?SetupBodyParts@Armor@@QAEXPAVBodyPartManager@@H_N@Z"
+        },
+        {
           "address": "0x004a12f0",
           "name": "?GetPartBodyPart@Armor@@QAEPAVBodyPart@@HH@Z"
         },
@@ -837,6 +841,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00472b40",
+          "name": "??1BodyPartManager@@QAE@XZ"
+        },
+        {
           "address": "0x00472d70",
           "name": "?RemoveEquippedLayers@BodyPartManager@@QAEXXZ"
         },
@@ -869,6 +877,14 @@
           "name": "?SetRaceBodyParts@BodyPartManager@@QAEXPAVRace@@H_N@Z"
         },
         {
+          "address": "0x00473100",
+          "name": "?RemoveThrownWeapon@BodyPartManager@@QAEXXZ"
+        },
+        {
+          "address": "0x00473170",
+          "name": "?ShowWeapon@BodyPartManager@@QAEXPAVBaseObject@@@Z"
+        },
+        {
           "address": "0x004734e0",
           "name": "?SetWeaponPhase@BodyPartManager@@QAEXM@Z"
         },
@@ -877,12 +893,28 @@
           "name": "?SetControllerPhase@@YAXPAVNiNode@@M@Z"
         },
         {
+          "address": "0x00473650",
+          "name": "?ShowShield@BodyPartManager@@QAEXPAVBaseObject@@PAVBodyPart@@@Z"
+        },
+        {
+          "address": "0x00473930",
+          "name": "?SetCarriedLight@BodyPartManager@@QAEXPAVBaseObject@@@Z"
+        },
+        {
+          "address": "0x00473970",
+          "name": "?ShowLight@BodyPartManager@@QAEXPAVBaseObject@@@Z"
+        },
+        {
           "address": "0x00473c80",
           "name": "?SetBodyPartByIdForItem@BodyPartManager@@QAEXPAVBaseObject@@HPBD_N@Z"
         },
         {
           "address": "0x00473cb0",
           "name": "?SetBodyPartForItem@BodyPartManager@@QAEXPAVBaseObject@@HPAVBodyPart@@_N@Z"
+        },
+        {
+          "address": "0x00473ea0",
+          "name": "?UpdateForReference@BodyPartManager@@QAEXPAVReference@@@Z"
         }
       ]
     },
@@ -119233,6 +119265,10 @@
           "name": "?FindShadowShape@@YAPAVNiAVObject@@PAV1@@Z"
         },
         {
+          "address": "0x00472580",
+          "name": "??0BodyPartManager@@QAE@PAVNiNode@@PAVReference@@@Z"
+        },
+        {
           "address": "0x00472b70",
           "name": "?DetachBoundingBox@@YAXPAVNiNode@@_N@Z"
         },
@@ -119259,6 +119295,26 @@
         {
           "address": "0x0049cf70",
           "name": "?CloneNewModelWithBodyParts@Creature@@UAEPAVNiNode@@PAVReference@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/clothing_body_parts.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004a38f0",
+          "name": "?SetupBodyParts@Clothing@@QAEXPAVBodyPartManager@@H_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/shadow_shapes.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004356b0",
+          "name": "?HideShadowShapes@ShadowManager@@QAE_NPAVNiNode@@@Z"
         }
       ]
     },
@@ -122859,10 +122915,6 @@
           "name": "?Destroy@PartSet@@QAEXXZ"
         },
         {
-          "address": "0x00473100",
-          "name": "?RemoveHairAndNotify@BodyPartManager@@QAEXXZ"
-        },
-        {
           "address": "0x005d2560",
           "name": "?QueueDeferredCall@@YA_NXZ"
         },
@@ -122949,10 +123001,6 @@
         {
           "address": "0x0040e8a0",
           "name": "?ResetValues@SliderBank@@QAEXXZ"
-        },
-        {
-          "address": "0x00472b40",
-          "name": "??1BodyPartManager@@QAE@XZ"
         }
       ]
     },
@@ -123071,10 +123119,6 @@
         {
           "address": "0x00576a50",
           "name": "?Save@SavedObject@@QAEXPAUSavedRecordFile@@@Z"
-        },
-        {
-          "address": "0x00473930",
-          "name": "?SetCarriedLight@BodyPartManager@@QAEXPAUEquippedItem@@@Z"
         },
         {
           "address": "0x0047c5a0",

@@ -108,7 +108,7 @@ void AnimationData::SetHeadNode(NiNode* pHead) {
     TextKeyData* pData = ((ExtraDataObject*)pHeadNode)->GetFirstExtraData();
     if (!pData || !IsKindOf(pData, &NiTextKeyExtraData::m_RTTI)) return;
 
-    for (unsigned int i = 0; i < ChildrenOf(pHeadBone)->m_uiSize; i++) {
+    for (unsigned int i = 0; i < ChildrenOf(pHeadBone)->GetSize(); i++) {
         NiAVObject* pChild = ChildrenOf(pHeadBone)->GetAt(i);
         if (pChild && IsKindOf(pChild, &NiGeometry::m_RTTI)) {
             m_pHeadGeometry = pChild;
