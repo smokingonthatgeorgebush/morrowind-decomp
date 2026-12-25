@@ -63,7 +63,7 @@ bool __cdecl UI_ReferenceMatchesDetect(Reference* pReference, int iFilter) {   /
         case '_CPN':
             bMatch = pReference->m_pBaseObject->m_kObjectType.Get() == iFilter;
             if (bMatch && UI_MobileActorOf(pReference)) {
-                if (UI_MobileActorOf(pReference)->m_kActionData.m_ucAnimStateAttack == 0x13) bMatch = false;
+                if (UI_MobileActorOf(pReference)->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DEAD) bMatch = false;
             }
             break;
         }

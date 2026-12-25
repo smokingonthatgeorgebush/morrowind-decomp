@@ -69,8 +69,8 @@ bool MobileActor::StopCombat(bool bForce) {
     bForce = false;
     if (m_cActorType != 2) bForce = true;
     if (!IsDyingOrDeadAnim() && bForce) {
-        if (GetFlagWeaponDrawn()) SetAnimStateAttack(m_kActionData, 9);
-        if (GetFlagSpellReadied()) SetAnimStateAttack(m_kActionData, 13);
+        if (GetFlagWeaponDrawn()) SetAnimStateAttack(m_kActionData, ATTACK_STATE_UNREADYING_WEAPON);
+        if (GetFlagSpellReadied()) SetAnimStateAttack(m_kActionData, ATTACK_STATE_UNREADYING_MAGIC);
     }
     m_kActionData.SetTarget(0, 0);
     m_kActionData.SetHitTarget(0, 0);
@@ -94,7 +94,7 @@ bool MobileActor::StopCombat(bool bForce) {
         m_cFriendlyFireHitCount = 0;
     }
     m_uiActorFlags &= ~0x10000;
-    if (m_kActionData.m_cAIBehaviorState != 14 && m_kActionData.m_cAIBehaviorState != 15) m_kActionData.m_cAIBehaviorState = -1;
+    if (m_kActionData.m_cAIBehaviorState != AI_BEHAVIOR_CORPSE_FLOATING_UP && m_kActionData.m_cAIBehaviorState != AI_BEHAVIOR_CORPSE_FALLING) m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
     if (!IsDyingOrDeadAnim() && !m_cUnknownC0) m_cUnknownC0 = 1;
     return true;
 }

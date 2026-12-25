@@ -12,7 +12,7 @@ bool UI_OptionsNewButton() {
     g_pWorldController->m_pMenuController->PlayMenuClick();
     if (!g_pWorldController->GetMobilePlayer()) g_pGame->InitPlayerAndStartScripts();
     if (g_pWorldController->m_pGvarCharGenState->m_fValue != 0.0f &&
-        g_pWorldController->GetMobilePlayer()->m_kActionData.m_ucAnimStateAttack != 0x13) {
+        g_pWorldController->GetMobilePlayer()->m_kActionData.m_ucAnimStateAttack != ATTACK_STATE_DEAD) {
         UI_ShowQuestionBox((const char*)g_pWorldController->GetGameSettingValue(0x233),
                      (const char*)g_pWorldController->GetGameSettingValue(0x44),
                      (const char*)g_pWorldController->GetGameSettingValue(0x45), 0);

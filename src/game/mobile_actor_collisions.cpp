@@ -11,7 +11,7 @@
 bool MobileActor::OnTerrainCollision(int iCollision) {
     int iKind = GetMovementKind(m_usMovementFlags);
     Collision* pCollision = &m_pCollisions[iCollision];
-    if (m_kActionData.m_cAIBehaviorState != 15) {
+    if (m_kActionData.m_cAIBehaviorState != AI_BEHAVIOR_CORPSE_FALLING) {
         switch (iKind) {
         case 0x1000: return HANDLER.Terrain1000(this, pCollision);
         case 0x800: return HANDLER.TerrainSwimming(this, pCollision);

@@ -13,14 +13,14 @@ void ActorAnimationController::CastAnimationStateMachine() {
     case 10:
         {
             float fDeltaTime = g_pWorldController->m_fDeltaTime;
-            if (fDeltaTime + fTiming >= m_fHitTiming) pActor->m_kActionData.m_ucAnimStateAttack = 11;
+            if (fDeltaTime + fTiming >= m_fHitTiming) pActor->m_kActionData.m_ucAnimStateAttack = ATTACK_STATE_CASTING_FOLLOW;
         }
         break;
     case 11:
         if (pData->m_acCurrentAnimGroup[1] != m_cAnimGroupUnknown) {
             m_cAnimGroupUnknown = -1;
             pActor->m_kActionData.m_fSwingTimer = 0.0f;
-            m_pMobileActor->m_kActionData.m_ucAnimStateAttack = 0;
+            m_pMobileActor->m_kActionData.m_ucAnimStateAttack = ATTACK_STATE_IDLE;
             m_pMobileActor->m_kActionData.m_ucPhysicalAttackType = 0;
         }
         break;

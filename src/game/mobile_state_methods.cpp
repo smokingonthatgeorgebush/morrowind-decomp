@@ -10,7 +10,7 @@
 #include <game/world_controller.h>
 
 void MobileActor::RestoreStatistics() {
-    if (m_kActionData.m_ucAnimStateAttack != 19 && m_kActionData.m_ucAnimStateAttack != 18) {
+    if (m_kActionData.m_ucAnimStateAttack != ATTACK_STATE_DEAD && m_kActionData.m_ucAnimStateAttack != ATTACK_STATE_DYING) {
         m_kHealth.SetCurrentCapped(m_kHealth.GetBase(), true);
         bool bUnknown = (m_uiActorFlags >> 18) & 1;
         if (!bUnknown) m_kMagicka.SetCurrentCapped(m_kMagicka.GetBase(), true);
@@ -34,7 +34,7 @@ void MobileObject::ClearMovementFlags() {
 }
 
 static inline bool IsDyingState(unsigned char ucState) {
-    return ucState == 19 || ucState == 18;
+    return ucState == ATTACK_STATE_DEAD || ucState == ATTACK_STATE_DYING;
 }
 
 AnimationData* MobilePlayer::GetActiveAnimationData() {

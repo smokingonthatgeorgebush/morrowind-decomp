@@ -66,7 +66,7 @@ void AIPackageTravel::Update() {
 void AIPackageActivate::Update() {
     if (IsRunning() && !m_bDone) {
         if (GetDistance(m_pOwningActor->GetReferencePosition(), &m_kTargetPosition) > 128.0f) {
-            m_pOwningActor->m_kActionData.m_cAIBehaviorState = 8;
+            m_pOwningActor->m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_WALK;
         } else {
             m_pTargetReference->Activate(m_pOwningActor->m_pReference, 1);
         }
@@ -90,7 +90,7 @@ bool AIPackageActivate::IsRunning() {
             }
         }
         m_pOwningActor->StopMoving();
-        m_pOwningActor->m_kActionData.m_cAIBehaviorState = -1;
+        m_pOwningActor->m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
         m_bDone = true;
         m_bStarted = true;
         return true;

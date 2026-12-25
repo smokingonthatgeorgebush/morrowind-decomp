@@ -8,7 +8,7 @@ void ActorAnimationController::ReleaseAttackSwing() {
     float fDeltaTime = g_pWorldController->m_fDeltaTime;
     m_pMobileActor->m_kActionData.m_fSwingTimer += fDeltaTime;
     m_fAttackFollowTiming = -1.0f;
-    m_pMobileActor->m_kActionData.m_ucAnimStateAttack = 3;
+    m_pMobileActor->m_kActionData.m_ucAnimStateAttack = ATTACK_STATE_SWING_DOWN;
     if (m_fStrikeWhenAttackSwingReaches != 0.0f)
         m_pMobileActor->m_kActionData.m_fAttackSwing = m_fStrikeWhenAttackSwingReaches;
     else if (m_fStartTime != 0.0f && m_fMaxAttackTiming != 0.0f && m_fStartTime != m_fMaxAttackTiming)

@@ -11,7 +11,7 @@ void MobileActor::SaveStateToCast(int iUnused) {
     }
     if (!m_cUnknownC0) {
         int iState = m_kActionData.m_cAIBehaviorState;
-        if (iState != 5 && iState != 3 && iState != 9 && iState != 6 && iState != 16) {
+        if (iState != AI_BEHAVIOR_5 && iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED && iState != AI_BEHAVIOR_FLEE && iState != AI_BEHAVIOR_FORCED_CAST) {
             m_kActionData.m_kLastPositionBeforeCombat = m_pReference->m_kPosition;
             m_kActionData.m_sRescaledFacingBeforeCombat = (short)(GetFacing() * 5119.0f);
             m_kActionBeforeCombat = m_kActionData;
@@ -20,13 +20,10 @@ void MobileActor::SaveStateToCast(int iUnused) {
     if (!GetActorBit(9)) SetInstantVelocity(NiPoint3::ZERO);
     ClearMovementFlags();
     GetAnimationController()->StopTurning();
-    m_kActionData.m_cAIBehaviorState = 12;
+    m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_GREET;
 }
 
-// NOT MATCHING YET (0x00530390): the original reads the actor flags again after
-// storing the behaviour state; ours reuses the register (208 to 212 bytes
-// against 213). Tried early returns, bool locals and swapping the branches.
-void MobileActor::ResumeAfterCast(int iType) {
+void MobileActor::ResumeAfterCast(int iType) {   // 0x00530390
     if (iType > 0 && iType <= 4 && !GetFlagInCombat() && !GetActorBit(20)) {
         m_kActionData.m_pTarget = 0;
         m_cUnknownC0 = 1;
@@ -38,14 +35,14 @@ void MobileActor::ResumeAfterCast(int iType) {
     MobileActor* pTarget = m_kActionData.m_pTarget;
     if (pTarget) {
         if (IsValidCombatTarget(pTarget, 1)) {
-            if (GetFlagInCombat()) m_kActionData.m_cAIBehaviorState = 3;
-            if (GetActorBit(20) && GetBaseSlot164()) m_kActionData.m_cAIBehaviorState = 9;
+            if (GetFlagInCombat()) m_kActionData.SetAIBehaviorState(AI_BEHAVIOR_ATTACK);
+            if (GetActorBit(20) && GetBaseSlot164()) m_kActionData.SetAIBehaviorState(AI_BEHAVIOR_ALARMED);
         } else if (!GetFlagInCombat()) {
             StartCombat(pTarget);
         } else {
-            m_kActionData.m_cAIBehaviorState = 3;
+            m_kActionData.SetAIBehaviorState(AI_BEHAVIOR_ATTACK);
         }
     } else {
-        m_kActionData.m_cAIBehaviorState = -1;
+        m_kActionData.SetAIBehaviorState(AI_BEHAVIOR_UNDECIDED);
     }
 }

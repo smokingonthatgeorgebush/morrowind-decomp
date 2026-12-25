@@ -1712,3 +1712,19 @@ can be an inline test that takes the struct by reference,
 If callers in one file inline a destructor and callers in others call it, it is
 an ordinary function defined at the top of the first file. In the header it
 would be inlined everywhere (`CrimeEvent`).
+
+## Setters, with the value as an argument
+
+Storing through an inline setter can compile differently from the plain
+assignment, just as getters do for loads. Signs of one:
+
+- a constant stored before a vtable or another field is loaded, where ours loads
+  first: `pPackage->SetDone(true); pPackage->Finalize();` (`RemovePackages`)
+- a field read again after a store to another field of the same object, where
+  ours reuses the register: `m_kActionData.SetAIBehaviorState(3);`
+  (`ResumeAfterCast`)
+- a run of resets that all come before the arguments of the next call, where
+  ours moves those loads up between the stores (`OnDeath`)
+
+One setter in the right place is usually enough to match, but use setters for all
+the fields of a run; that matches as well and reads naturally.

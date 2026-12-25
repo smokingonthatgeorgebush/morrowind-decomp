@@ -36,7 +36,7 @@ void MobileActor::StopAlliesFighting() {
 }
 
 void MobileActor::ResolveSwing() {
-    if (m_kActionData.m_ucAnimStateAttack != 0x13 && m_kActionData.m_ucAnimStateAttack != 0x12) {
+    if (m_kActionData.m_ucAnimStateAttack != ATTACK_STATE_DEAD && m_kActionData.m_ucAnimStateAttack != ATTACK_STATE_DYING) {
         CombatPhysicalHitDetection(this);
         MobileActor* pHit = m_kActionData.m_pHitTarget;
         if (pHit) {

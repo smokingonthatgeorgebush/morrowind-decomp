@@ -9,7 +9,7 @@
 
 int GetCorpseState(MobileActor* pActor, float fHoursPassed, bool bIncludeLeveled) {
     int iState = CORPSE_KEEP;
-    if (pActor && pActor->m_kActionData.m_ucAnimStateAttack == 0x13) {
+    if (pActor && pActor->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DEAD) {
         if (bIncludeLeveled || !pActor->m_pReference->GetLeveledBaseReference()) {
             Actor* pBase = pActor->GetActorBase();
             if (!pBase->GetPersistent()) {

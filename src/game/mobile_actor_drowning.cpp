@@ -1,6 +1,5 @@
 // MobileActor: breathing and drowning.
 #include <game/actor.h>
-#include <game/attack_state.h>
 #include <game/cell.h>
 #include <game/data_handler.h>
 #include <game/mobile.h>
@@ -16,8 +15,8 @@ void MobileActor::UpdateHeldBreath(float fDeltaTime) {
     // of IsKnockedDown and IsKnockedOut.
     unsigned char& ucState = m_kActionData.m_ucAnimStateAttack;
     unsigned char& ucGroup = m_kActionData.m_ucAnimGroupCurrentAction;
-    if ((m_kFatigue.GetCurrent() < 0.0f || ucState == 14 || (ucState == 1 && ucGroup == 0x22) || ucState == 15
-        || (ucState == 1 && ucGroup == 0x23)) && m_fHoldBreathTime > 0.0f) {
+    if ((m_kFatigue.GetCurrent() < 0.0f || ucState == ATTACK_STATE_KNOCKED_DOWN || (ucState == ATTACK_STATE_READY && ucGroup == 0x22) || ucState == ATTACK_STATE_KNOCKED_OUT
+        || (ucState == ATTACK_STATE_READY && ucGroup == 0x23)) && m_fHoldBreathTime > 0.0f) {
         m_fHoldBreathTime = -1.0f;
     }
     m_fHoldBreathTime -= fDeltaTime;

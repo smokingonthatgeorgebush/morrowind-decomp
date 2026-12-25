@@ -11,7 +11,7 @@ static inline void ReleaseActor(AIPackage* pPackage) {
     ActorAnimationController* pController = pPackage->m_pOwningActor->GetAnimationController();
     if (pController) pController->StopTurning();
     pPackage->m_pOwningActor->StopMoving();
-    pPackage->m_pOwningActor->m_kActionData.m_cAIBehaviorState = 1;
+    pPackage->m_pOwningActor->m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_WAIT;
 }
 
 // The actor is given the point to go back to, or kept where it is.

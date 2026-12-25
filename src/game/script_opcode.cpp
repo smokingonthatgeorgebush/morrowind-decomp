@@ -412,13 +412,13 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // Face
         if (!DAT_007cebec || !pMobile) break;
         if (!IsMobileActive(pMobile)) break;
-        pMobile->m_kActionData.SetAIBehaviorState(-1);
+        pMobile->m_kActionData.SetAIBehaviorState(AI_BEHAVIOR_UNDECIDED);
         if (!pMobile->GetActorBit(9)) {
             pMobile->SetInstantVelocity(NiPoint3::ZERO);
         }
         pMobile->StopMoving();
         pMobile->m_kActionData.m_kWalkDestination = g_kScriptParamPosition;
-        pMobile->m_kActionData.SetAIBehaviorState(11);
+        pMobile->m_kActionData.SetAIBehaviorState(AI_BEHAVIOR_11);
         break;
     }
     case 0x1004: {   // 0x005062b8
@@ -1188,7 +1188,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             ((ShadowManager*)g_pWorldController->m_pShadowManager)->FUN_004350a0();
             ((ShadowManager*)g_pWorldController->m_pShadowManager)->FUN_00435110();
             pMobile->Simulate();
-            pMobile->m_kActionData.SetAnimStateAttack(0x12);
+            pMobile->m_kActionData.SetAnimStateAttack(ATTACK_STATE_DYING);
             pMobile->GetHealthStatistic()->SetCurrentCapped(0.0f, true);
             pMobile->SetAIPackage(0);
             if (pMobile->IsActive()) pMobile->PlayVoiceover(4);
@@ -1212,7 +1212,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (!pMobile) break;
         pMobile->GetFatigueStatistic()->SetBaseAndCurrent(DAT_007cebac);
         if (pMobile->GetFatigueStatistic()->GetCurrent() <= 0.0f) {
-            pMobile->m_kActionData.SetAnimStateAttack(0x0F);
+            pMobile->m_kActionData.SetAnimStateAttack(ATTACK_STATE_KNOCKED_OUT);
             pMobile->GetReference()->SetActionFlag(ACTION_FLAG_ON_KNOCKOUT);
         }
         if (pMobile == (MobileActor*)g_pWorldController->GetMobilePlayer()) {
@@ -1294,8 +1294,8 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (pMobile->GetHealthStatistic()->GetCurrent() <= 1.0f) {
             if (pMobile->IsActive()) pMobile->GetAnimationController()->OnActorDeath();
             ActionData* pAction = &pMobile->m_kActionData;
-            pAction->SetAnimStateAttack(0x12);
-            pAction->SetAIBehaviorState(0x0F);
+            pAction->SetAnimStateAttack(ATTACK_STATE_DYING);
+            pAction->SetAIBehaviorState(AI_BEHAVIOR_CORPSE_FALLING);
             pMobile->GetHealthStatistic()->SetCurrentCapped(0.0f, true);
             pMobile->SetAIPackage(0);
             if (pMobile->IsActive()) pMobile->PlayVoiceover(4);
@@ -1319,7 +1319,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (!pMobile) break;
         ((SkillStatistic*)pMobile->GetFatigueStatistic())->ModSkillCapped(DAT_007cebac, false, false);
         if (pMobile->GetFatigueStatistic()->GetCurrent() <= 0.0f) {
-            pMobile->m_kActionData.SetAnimStateAttack(0x0F);
+            pMobile->m_kActionData.SetAnimStateAttack(ATTACK_STATE_KNOCKED_OUT);
             pMobile->GetReference()->SetActionFlag(ACTION_FLAG_ON_KNOCKOUT);
         }
         if (pMobile == (MobileActor*)g_pWorldController->GetMobilePlayer()) {
@@ -1334,8 +1334,8 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (pMobile->GetHealthStatistic()->GetCurrent() <= 1.0f) {
             if (pMobile->IsActive()) pMobile->GetAnimationController()->OnActorDeath();
             ActionData* pAction = &pMobile->m_kActionData;
-            pAction->SetAnimStateAttack(0x12);
-            pAction->SetAIBehaviorState(0x0F);
+            pAction->SetAnimStateAttack(ATTACK_STATE_DYING);
+            pAction->SetAIBehaviorState(AI_BEHAVIOR_CORPSE_FALLING);
             pMobile->GetHealthStatistic()->SetCurrentCapped(0.0f, true);
             pMobile->SetAIPackage(0);
             if (pMobile->IsActive()) pMobile->PlayVoiceover(4);
@@ -1359,7 +1359,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (!pMobile) break;
         pMobile->GetFatigueStatistic()->ModCurrentWithCaps(DAT_007cebac, false, true, false);
         if (pMobile->GetFatigueStatistic()->GetCurrent() <= 0.0f) {
-            pMobile->m_kActionData.SetAnimStateAttack(0x0F);
+            pMobile->m_kActionData.SetAnimStateAttack(ATTACK_STATE_KNOCKED_OUT);
             pMobile->GetReference()->SetActionFlag(ACTION_FLAG_ON_KNOCKOUT);
         }
         if (pMobile == (MobileActor*)g_pWorldController->GetMobilePlayer()) {
@@ -1892,7 +1892,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             CrimeEvent kCrime;
             kCrime.m_pCriminal = (MobileActor*)pPlayer;
             kCrime.m_fTimestamp = (float)timeGetTime();
-            kCrime.m_iType = 6;
+            kCrime.m_iType = CRIME_TYPE_TRESPASS;
             *(NiPoint3*)kCrime.m_afPosition = *pPlayer->GetReferencePosition();
             kCrime.m_strBountyKey = "trespass";
             kCrime.m_pVictim = (MobileActor*)pPlayer;

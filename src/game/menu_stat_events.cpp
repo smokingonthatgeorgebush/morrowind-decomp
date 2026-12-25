@@ -44,13 +44,13 @@ bool UI_RaceSexSkillsClick(int iA, int iB, int iC, int iD, Element* pElement) {
 extern bool g_bUnknown7D3E14;       // 0x007d3e14
 extern bool g_bUnknown7D3E15;       // 0x007d3e15
 extern int g_iUnknown7D3E18;        // 0x007d3e18
-void FUN_005d7cd0(int iA, int iB, int iC, int iD, int iE);
+void UI_ShowJournalTopics(int iA, int iB, int iC, int iD, int iE);
 
 bool UI_ToggleUnknown7D3E15(int iA, int iB, int iC, int iD, Element* pElement) {
     if (g_bUnknown7D3E14) {
         g_bUnknown7D3E15 = !g_bUnknown7D3E15;
         g_iUnknown7D3E18 = 0;
-        FUN_005d7cd0(0, 0, 0, 0, 0);
+        UI_ShowJournalTopics(0, 0, 0, 0, 0);
     }
     return true;
 }

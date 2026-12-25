@@ -19,7 +19,7 @@ static inline bool IsSimulated(MobileActor* pMobile) {
 
 static inline bool IsDead(MobileActor* pMobile) {
     unsigned char ucState = pMobile->m_kActionData.m_ucAnimStateAttack;
-    return ucState == 0x13 || ucState == 0x12;
+    return ucState == ATTACK_STATE_DEAD || ucState == ATTACK_STATE_DYING;
 }
 
 // NOT MATCHING YET (0x00570960): the inlined activity check spills its bool and

@@ -5,8 +5,8 @@
 #include <game/world_controller.h>
 
 void UI_SelectInventoryTile(InventoryTile* pTile, int iA, Element* pElement);   // 0x005cbae0
-void FUN_005c5490(int iA, int iB, int iC, int iD, int iE);            // 0x005c5490
-void FUN_005c6050(int iA, int iB, int iC, int iD, int iE);            // 0x005c6050
+void UI_EnchantItemClick(int iA, int iB, int iC, int iD, int iE);            // 0x005c5490
+void UI_EnchantCastTypeClick(int iA, int iB, int iC, int iD, int iE);            // 0x005c6050
 
 bool UI_InventoryPickApply(int iA, int iB, int iC, int iD, int iE) {
     BaseObject* pObject = (BaseObject*)UI_GetInventorySelectObject();
@@ -14,8 +14,8 @@ bool UI_InventoryPickApply(int iA, int iB, int iC, int iD, int iE) {
     InventoryTile* pTile = g_pWorldController->m_pInventoryData->FindTileForItem(pObject, pExtra, 2);
     if (pTile) {
         UI_SelectInventoryTile(pTile, 1, pTile->m_pElement);
-        FUN_005c5490(iA, iB, iC, iD, iE);
-        FUN_005c6050(iA, iB, iC, iD, iE);
+        UI_EnchantItemClick(iA, iB, iC, iD, iE);
+        UI_EnchantCastTypeClick(iA, iB, iC, iD, iE);
     }
     return true;
 }

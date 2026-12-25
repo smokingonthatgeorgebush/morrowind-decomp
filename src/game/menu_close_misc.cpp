@@ -10,7 +10,7 @@ extern bool g_bUnknown7D3E14;                   // 0x007d3e14
 void UI_CloseSaveMenu();   // 0x00611600
 void FUN_005feb30();   // 0x005feb30
 void __cdecl UI_JournalShowBookmarkButtons();   // 0x005d8130
-void FUN_005d76e0();   // 0x005d76e0
+void UI_ShowJournalTopicLetters();   // 0x005d76e0
 
 bool UI_CloseInputSaveMenu() {
     g_pWorldController->m_pMenuController->m_pMenuInputController->m_pTextInputFocus = 0;
@@ -30,7 +30,7 @@ bool UI_CloseJournalMenu() {
     pMenu->TimingUpdate();
     g_bUnknown7D3E14 = false;
     UI_JournalShowBookmarkButtons();
-    FUN_005d76e0();
+    UI_ShowJournalTopicLetters();
     if (!bHadRequest && pMenu->m_iUpdateReqTimestamp) pMenu->PerformLayout(1);
     return true;
 }

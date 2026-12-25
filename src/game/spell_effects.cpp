@@ -256,11 +256,11 @@ SPELL_EFFECT(SpellEffectParalyze) {
         if (pMobile->GetMovementBit(13)) {
             if (pMobile->IsActor()) {
                 if (!pMobile->IsUnderwater(64.0f)) {
-                    pMobile->m_kActionData.m_cAIBehaviorState = 15;
+                    pMobile->m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_CORPSE_FALLING;
                     pMobile->JumpingFalling(true);
                 } else {
                     pMobile->SetConstantVelocity(NiPoint3::ZERO);
-                    pMobile->m_kActionData.m_cAIBehaviorState = -1;
+                    pMobile->m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
                     pMobile->ClearUseAirPhysicsFlag();
                 }
             } else {
@@ -268,7 +268,7 @@ SPELL_EFFECT(SpellEffectParalyze) {
                 pMobile->JumpingFalling(true);
             }
         } else if (pMobile->GetMovementSwimming()) {
-            if (pMobile->IsActor()) pMobile->m_kActionData.m_cAIBehaviorState = 14;
+            if (pMobile->IsActor()) pMobile->m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_CORPSE_FLOATING_UP;
             else pMobile->ClearMovementFlags();
         }
         if (!pMobile->GetMovementBit(14)) {
@@ -1029,7 +1029,7 @@ void TriggerSpellSummonEvent(MagicSourceInstance* pSource, float fDeltaTime, Mag
         UnsummonCreature(pSource, pInstance, iEffectIndex);
     } else if (pInstance->m_apCreatedData[0] && pInstance->m_apCreatedData[0]->m_pObject) {
         MobileActor* pSummon = (MobileActor*)((Reference*)pInstance->m_apCreatedData[0]->m_pObject)->GetAttachedMobileObject();
-        if (pSummon && pSummon->m_kActionData.m_ucAnimStateAttack == 0x13) {
+        if (pSummon && pSummon->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DEAD) {
             pInstance->m_iState = MAGIC_EFFECT_STATE_ENDING;
         }
     }

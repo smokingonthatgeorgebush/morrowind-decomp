@@ -5,6 +5,8 @@
 
 #include <list>
 #include <mw/common.h>
+#include <game/ai_behavior.h>
+#include <game/attack_state.h>
 #include <game/actor.h>
 #include <game/actor_animation_controller.h>
 #include <game/iterated_list.h>
@@ -307,6 +309,14 @@ struct ActionData {
     ActionData& operator=(const ActionData& kOther);   // 0x0052f690 (memberwise)
     void SetAIBehaviorState(signed char cState) { m_cAIBehaviorState = cState; }   // 0x0050f640 out of line
     void SetAnimStateAttack(unsigned char ucState);        // 0x0050f650
+    void SetAttackSwing(float fSwing) { m_fAttackSwing = fSwing; }
+    void SetSwingTimer(float fTimer) { m_fSwingTimer = fTimer; }
+    void SetPhysicalDamage(float fDamage) { m_fPhysicalDamage = fDamage; }
+    void SetBlockingState(unsigned char ucState) { m_ucBlockingState = ucState; }
+    void SetAnimGroupStunEffect(unsigned char ucGroup) { m_ucAnimGroupStunEffect = ucGroup; }
+    void SetPhysicalAttackType(unsigned char ucType) { m_ucPhysicalAttackType = ucType; }
+    void SetAnimGroupBlocking(unsigned char ucGroup) { m_ucAnimGroupBlocking = ucGroup; }
+    void SetAnimSectionCurrentAction(unsigned char ucSection) { m_ucAnimSectionCurrentAction = ucSection; }
     MobileActor* GetTarget() { return m_pTarget; }         // 0x0050f630 out of line
     short m_sFightAttrCombatChange;          // +0x00
     short m_sDispositionCombatChange;        // +0x02
@@ -478,7 +488,7 @@ public:
     bool IsActiveInline();   // IsActive as inlined by some callers: game/mobile_active.h
     // Working name: playing, or past, the death animation.
     bool IsDyingOrDeadAnim() {
-        return m_kActionData.m_ucAnimStateAttack == 0x13 || m_kActionData.m_ucAnimStateAttack == 0x12;
+        return m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DEAD || m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DYING;
     }
     // Working names for the next five.
     void SetAnimationController(ActorAnimationController* pController);   // 0x00521670
@@ -495,7 +505,7 @@ public:
     void StepBack();                                           // 0x005231e0
     bool IsInDarkness();                                       // 0x00524d00
     void RecoverFatigue();                                     // 0x005272c0
-    void UpdateHelplessRising();                               // 0x0052e8b0
+    void UpdateCorpseFloatingUp();                               // 0x0052e8b0
     bool TurnToFacing(float fFacing);                          // 0x0052f540
     void UpdateForcedCast();                                   // 0x0052f830
     float GetFightBonusForBounty(MobileActor* pTarget);        // 0x00531870
@@ -595,7 +605,6 @@ public:
     // The signed angle in degrees from a facing to a point.
     float GetViewToPointWithFacing(float fFacing, NiPoint3* pPoint);   // 0x005264c0
     void ClearUnknown1B8();                                       // drops what +0x1B8 refers to
-    void ClearUnknown1BC(int iUnknown);                           // drops what +0x1BC refers to
     float CalculateSwimSpeed();                                // 0x005270b0
     float CalculateFlySpeed();                                 // 0x005271f0
     // Magicka, encumbrance and fatigue from the attributes; pChanged limits
@@ -698,7 +707,7 @@ public:
     void FUN_00521ce0();                                       // 0x00521ce0
     // A dead or paralysed actor sinks; a dead one is then dropped from the
     // simulation. Working name.
-    void UpdateHelplessSinking();                              // 0x0052e9c0
+    void UpdateCorpseFalling();                              // 0x0052e9c0
     void UpdateCrimeGoldGlobals();                                       // 0x0052d7a0
     void EndCombatWithPlayer();                                       // 0x00531b60
     void ProcessCommittedCrimes();                             // 0x00521eb0: working name

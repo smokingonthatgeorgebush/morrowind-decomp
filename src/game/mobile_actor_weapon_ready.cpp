@@ -14,7 +14,7 @@ void MobileActor::ResolveArrowBone() {   // 0x00527dc0
 // of the numbers is not known yet.
 #define IS_IN_ACTION(ucState, ucGroup)                                  \
     (m_kActionData.m_ucAnimStateAttack == ucState ||                    \
-     (m_kActionData.m_ucAnimStateAttack == 1 && m_kActionData.m_ucAnimGroupCurrentAction == ucGroup))
+     (m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_READY && m_kActionData.m_ucAnimGroupCurrentAction == ucGroup))
 
 void MobileActor::OnWeaponEquip() {   // 0x00527eb0
     if (IsDyingOrDeadAnim() || m_kFatigue.GetCurrent() < 0.0f) return;

@@ -15,7 +15,7 @@ void WorldController::UpdateScreenFaders() {   // 0x00411750
     }
     if (m_pHitFader) {
         if ((m_pMobManager && m_pMobManager->GetMobilePlayer() &&
-             (!m_pMobManager ? 0 : m_pMobManager->GetMobilePlayer())->m_kActionData.m_ucAnimStateAttack == 0x13) ||
+             (!m_pMobManager ? 0 : m_pMobManager->GetMobilePlayer())->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DEAD) ||
             (g_pDataHandler && g_pDataHandler->m_pNonDynamicData && g_pDataHandler->m_pNonDynamicData->m_bIsSavingOrLoading)) {
             m_pHitFader->FinishFade();
         }

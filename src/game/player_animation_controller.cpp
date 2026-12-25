@@ -34,10 +34,10 @@ void PlayerAnimationController::SetPlayerModelNode(NiNode* pNode) {
 // A paralyzed player who is still standing holds the current pose.
 void PlayerAnimationController::ProcessPlayerActions(float fDeltaTime) {
     if (m_pMobileActor && m_pMobileActor->m_aiEffectAttributes[EFFECT_ATTRIBUTE_PARALYZE] > 0
-        && m_pMobileActor->m_kActionData.m_ucAnimStateAttack != 19
-        && m_pMobileActor->m_kActionData.m_ucAnimStateAttack != 18
+        && m_pMobileActor->m_kActionData.m_ucAnimStateAttack != ATTACK_STATE_DEAD
+        && m_pMobileActor->m_kActionData.m_ucAnimStateAttack != ATTACK_STATE_DYING
         && m_pMobileActor->IsNotKnockedDownOrOut()
-        && m_pMobileActor->m_kActionData.m_ucAnimStateAttack != 14) {
+        && m_pMobileActor->m_kActionData.m_ucAnimStateAttack != ATTACK_STATE_KNOCKED_DOWN) {
         m_pAnimationData->m_fMovementSpeed = 0.0f;
         m_pAnimationData->m_fWeaponSpeed = 0.0f;
         return;

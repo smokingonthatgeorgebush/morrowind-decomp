@@ -60,6 +60,7 @@ public:
         m_pTargetActor = pActor;
     }
     void SetOwningActor(MobileActor* pActor);                   // 0x004f5380
+    void SetDone(bool bDone) { m_bDone = bDone; }
     void SetTargetActorAsFriend(MobileActor* pActor);           // 0x00534d70
     void SetTargetActorAsFriendIfActive(MobileActor* pActor);   // 0x00535730
 

@@ -117427,6 +117427,10 @@
         {
           "address": "0x00494be0",
           "name": "??1Actor@@UAE@XZ"
+        },
+        {
+          "address": "0x004965d0",
+          "name": "?RemoveOneItem@Actor@@QAEXPAVBaseObject@@@Z"
         }
       ]
     },
@@ -119601,6 +119605,10 @@
         {
           "address": "0x00564d60",
           "name": "?AddPackage@AIPlanner@@QAEXPAVAIPackage@@@Z"
+        },
+        {
+          "address": "0x00564b30",
+          "name": "?RemovePackages@AIPlanner@@QAEX_N@Z"
         }
       ]
     },
@@ -120457,6 +120465,10 @@
         {
           "address": "0x0052f930",
           "name": "?SaveStateToCast@MobileActor@@QAEXH@Z"
+        },
+        {
+          "address": "0x00530390",
+          "name": "?ResumeAfterCast@MobileActor@@QAEXH@Z"
         }
       ]
     },
@@ -120466,7 +120478,7 @@
       "functions": [
         {
           "address": "0x0052e9c0",
-          "name": "?UpdateHelplessSinking@MobileActor@@QAEXXZ"
+          "name": "?UpdateCorpseFalling@MobileActor@@QAEXXZ"
         }
       ]
     },
@@ -120524,7 +120536,7 @@
       "functions": [
         {
           "address": "0x0052e8b0",
-          "name": "?UpdateHelplessRising@MobileActor@@QAEXXZ"
+          "name": "?UpdateCorpseFloatingUp@MobileActor@@QAEXXZ"
         }
       ]
     },
@@ -123891,6 +123903,26 @@
         {
           "address": "0x0056b630",
           "name": "?GetBestAttackType@MobilePlayer@@QAEHXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/actor_add_item.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004957f0",
+          "name": "?AddToInventory@Actor@@QAEHPAVBaseObject@@HH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_death.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00523aa0",
+          "name": "?OnDeath@MobileActor@@UAEXXZ"
         }
       ]
     }

@@ -16,7 +16,7 @@ bool AIPackage::IsRunning() {
 // FLT_MAX in x means there is nowhere to go. Returns true once there.
 bool AIPackage::WalkToTarget() {
     if (*(int*)&m_kTargetPosition.x == 0x7F7FFFFF) {
-        m_pOwningActor->m_kActionData.m_cAIBehaviorState = -1;
+        m_pOwningActor->m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
         m_bMoving = false;
     } else {
         NiPoint3& kTarget = m_kTargetPosition;
@@ -27,10 +27,10 @@ bool AIPackage::WalkToTarget() {
         }
         if (m_pOwningActor->GetAnimationController()->TurnToward(m_pOwningActor->GetReferencePosition(), &kTarget, 0)) {
             m_bMoving = false;
-            m_pOwningActor->m_kActionData.m_cAIBehaviorState = -1;
+            m_pOwningActor->m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
         }
         if (m_bMoving) {
-            m_pOwningActor->m_kActionData.m_cAIBehaviorState = 8;
+            m_pOwningActor->m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_WALK;
             return false;
         }
     }
@@ -50,7 +50,7 @@ void AIPackageWander::Finalize() {
         ActorAnimationController* pController = m_pOwningActor->GetAnimationController();
         if (pController) pController->StopTurning();
         m_pOwningActor->StopMoving();
-        m_pOwningActor->m_kActionData.m_cAIBehaviorState = 1;
+        m_pOwningActor->m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_WAIT;
     }
     m_bDone = true;
     m_fStartGameHour = 0.0f;

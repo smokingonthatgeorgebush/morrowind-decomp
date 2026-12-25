@@ -46,11 +46,11 @@ bool UI_ClassPickerEvent(Element* pSource, int iB, int iC, int iD, int iE) {
 }
 
 void UI_CloseStatReview();   // 0x0062cda0
-void FUN_005a9150(int iA, int iB, int iC, int iD, int iE);
+void UI_FinishBirthSignMenu(int iA, int iB, int iC, int iD, int iE);
 
 bool UI_WrappedPickerEvent(int iA, int iB, int iC, int iD, int iE) {
     UI_CloseStatReview();
-    FUN_005a9150(iA, iB, iC, iD, iE);
+    UI_FinishBirthSignMenu(iA, iB, iC, iD, iE);
     UI_ShowStatReviewMenu();
     return true;
 }
