@@ -10,7 +10,7 @@
 
 struct TravelRecord {
     NiPoint3 m_kDestination;
-    unsigned char m_ucReset;
+    bool m_bReset;
 };
 
 #pragma pack(push, 1)
@@ -19,7 +19,7 @@ struct WanderRecord {
     short m_sDuration;
     unsigned char m_ucTimeOfDay;
     unsigned char m_aucIdles[8];
-    unsigned char m_ucReset;
+    bool m_bReset;
 };
 #pragma pack(pop)
 
@@ -27,12 +27,12 @@ struct FollowRecord {
     NiPoint3 m_kDestination;
     short m_sDuration;
     char m_acTargetID[32];
-    unsigned char m_ucReset;
+    bool m_bReset;
 };
 
 struct ActivateRecord {
     char m_acTargetID[32];
-    unsigned char m_ucReset;
+    bool m_bReset;
 };
 
 void SaveAIPackage(AIPackageConfig* pPackage, TES3File* pFile) {
@@ -42,7 +42,7 @@ void SaveAIPackage(AIPackageConfig* pPackage, TES3File* pFile) {
     case AI_CONFIG_TRAVEL: {
         TravelRecord kRecord;
         kRecord.m_kDestination = ((AITravelConfig*)pPackage)->m_kDestination;
-        kRecord.m_ucReset = ((AITravelConfig*)pPackage)->m_ucReset;
+        kRecord.m_bReset = ((AITravelConfig*)pPackage)->m_bReset;
         pFile->WriteChunkData('T_IA', &kRecord, sizeof(kRecord));
         break;
     }
@@ -52,7 +52,7 @@ void SaveAIPackage(AIPackageConfig* pPackage, TES3File* pFile) {
         kRecord.m_sDistance = pWander->m_sDistance;
         kRecord.m_sDuration = pWander->m_ucDuration;
         kRecord.m_ucTimeOfDay = pWander->m_ucTimeOfDay;
-        kRecord.m_ucReset = pWander->m_ucReset;
+        kRecord.m_bReset = pWander->m_bReset;
         memcpy(kRecord.m_aucIdles, pWander->m_aucIdles, sizeof(kRecord.m_aucIdles));
         pFile->WriteChunkData('W_IA', &kRecord, sizeof(kRecord));
         break;
@@ -68,7 +68,7 @@ void SaveAIPackage(AIPackageConfig* pPackage, TES3File* pFile) {
         } else {
             kRecord.m_kDestination = pFollow->m_kDestination;
         }
-        kRecord.m_ucReset = pFollow->m_ucReset;
+        kRecord.m_bReset = pFollow->m_bReset;
         sprintf(kRecord.m_acTargetID, "%s", pFollow->m_pTarget->GetObjectID());
         pFile->WriteChunkData('E_IA', &kRecord, sizeof(kRecord));
         if (pFollow->m_pCell && pFollow->m_pCell->IsInterior()) {
@@ -88,7 +88,7 @@ void SaveAIPackage(AIPackageConfig* pPackage, TES3File* pFile) {
         } else {
             kRecord.m_kDestination = pFollow->m_kDestination;
         }
-        kRecord.m_ucReset = pFollow->m_ucReset;
+        kRecord.m_bReset = pFollow->m_bReset;
         sprintf(kRecord.m_acTargetID, "%s", pFollow->m_pTarget->GetObjectID());
         pFile->WriteChunkData('F_IA', &kRecord, sizeof(kRecord));
         if (pFollow->m_pCell && pFollow->m_pCell->IsInterior()) {
@@ -99,7 +99,7 @@ void SaveAIPackage(AIPackageConfig* pPackage, TES3File* pFile) {
     }
     case AI_CONFIG_ACTIVATE: {
         ActivateRecord kRecord;
-        kRecord.m_ucReset = ((AIActivateConfig*)pPackage)->m_ucReset;
+        kRecord.m_bReset = ((AIActivateConfig*)pPackage)->m_bReset;
         sprintf(kRecord.m_acTargetID, "%s", ((AIActivateConfig*)pPackage)->m_pTarget->GetObjectID());
         pFile->WriteChunkData('A_IA', &kRecord, sizeof(kRecord));
         break;

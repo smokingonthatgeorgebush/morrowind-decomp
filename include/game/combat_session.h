@@ -127,7 +127,7 @@ public:
     // True for a thrown weapon, and for a launcher with ammunition in the
     // inventory; remembers that ammunition's damage.
     bool FindAmmoFor(const WeaponStats* pWeapon);                    // 0x005374d0
-    bool CanUseLauncher(const EquipmentStack* pStack);               // 0x005379a0
+    bool IsOffhandFree(const EquipmentStack* pStack);               // 0x005379a0
     // Selects the weapon that does the most damage and returns how much the
     // actor wants to fight with it. Working name.
     float SelectWeapon();                                            // 0x005375a0

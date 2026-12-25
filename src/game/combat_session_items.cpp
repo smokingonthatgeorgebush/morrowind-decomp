@@ -35,7 +35,7 @@ bool CombatSession::FindAmmoFor(const WeaponStats* pWeapon) {
     return bFound;
 }
 
-bool CombatSession::CanUseLauncher(const EquipmentStack* pStack) {
+bool CombatSession::IsOffhandFree(const EquipmentStack* pStack) {
     bool bResult = false;
     if (m_iSelectedAction == COMBAT_ACTION_MARKSMAN || (m_iSelectedAction > COMBAT_ACTION_HAND_TO_HAND && m_iSelectedAction <= COMBAT_ACTION_CAST_ON_TARGET)) return false;
     if (pStack) {

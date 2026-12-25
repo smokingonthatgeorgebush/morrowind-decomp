@@ -46,4 +46,6 @@ public:
 };
 MW_ASSERT_OFFSET(PeriodicTimers, m_kOneSecond, 0x24);
 
+extern PeriodicTimers g_kPeriodicTimers;   // 0x007cfb20: working name
+
 #endif // GAME_PERIODIC_TIMERS_H

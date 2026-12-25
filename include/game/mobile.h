@@ -519,6 +519,25 @@ extern MobileCollisionHandler g_kMobileCollisionHandler;   // 0x007cf5b8: workin
 // Whether one point at a height has a line of sight to another.
 bool CanSee(const NiPoint3* pFrom, float fFromHeight, const NiPoint3* pTo, float fToHeight);   // 0x0053b200
 
+// How far an actor is with going back to where it was before a fight, a step
+// at a time (MobileActor::ReturnFromCombat). Working names.
+enum CombatReturnStage {
+    COMBAT_RETURN_NONE = 0,
+    COMBAT_RETURN_START = 1,   // stop, and see whether an AI package takes over
+    COMBAT_RETURN_TURN = 2,    // turn towards the old position
+    COMBAT_RETURN_WALK = 3,    // walk there
+    COMBAT_RETURN_FACE = 4     // turn the way it was facing
+};
+
+// What MobileActor::RateTarget comes up with. Working names.
+enum TargetReaction {
+    TARGET_REACTION_NONE = 0,
+    TARGET_REACTION_GREET = 1,
+    TARGET_REACTION_FIGHT = 2,
+    TARGET_REACTION_CRIME = 3,   // has a bounty
+    TARGET_REACTION_AVOID = 4    // is in a fight nearby
+};
+
 class MobileActor : public MobileObject {
 public:
     // The attack range: hand-to-hand reach, a melee weapon's reach, or for
@@ -610,7 +629,8 @@ public:
     bool SurfaceForAir();                                      // 0x00527410
     void ClearFields();                                        // 0x0051fd20: working name
     void SetList3A0(void* pList);                              // 0x0052d3a0: working name
-    void SaveStateBeforeCombat(int iUnused);                   // 0x00531e70: working name
+    // Keeps away from a fight nearby. Working name.
+    void StartAvoiding(int iUnused);                           // 0x00531e70
     // Working names. The first is what ActionData's state AI_BEHAVIOR_AVOID
     // does, the second AI_BEHAVIOR_ALARMED.
     void UpdateAvoid();                                        // 0x00531f20
@@ -733,11 +753,23 @@ public:
     void AddFriendlyActor(MobileActor* pFriend);               // 0x00521b70
     // Drops out of combat. Working name.
     void ResetCombatState();                                   // 0x00531c30
-    // Around casting a spell: saves what the actor was doing, and picks it
-    // up again. Neither uses its argument. Working names.
-    void SaveStateToCast(int iUnused);                         // 0x0052f930
+    // Saves what the actor was doing and greets the target; and picks up what
+    // it was doing again. Neither uses its argument. Working names.
+    void StartGreeting(int iUnused);                           // 0x0052f930
     void ResumeAfterCast(int iType);                           // 0x00530390
     bool PlayVoiceover(int iVoiceover);                        // 0x00528f80
+    // Picks a target among the actors around it. Name from its lock label.
+    void ScanForTargets();                                     // 0x00558bc0
+    // What the actor feels like doing about another one (TargetReaction); it
+    // becomes the target if that is more pressing than what was found before.
+    int RateTarget(MobileActor* pActor);                       // 0x00530750: working name
+    // Working names. Takes a light out in the dark and puts it away again.
+    void UpdateCarriedLight();                                 // 0x00524e40
+    // Goes back to where it was before a fight and to what it was doing.
+    void ReturnFromCombat();                                   // 0x0052f010
+    // Turns towards a point once that is more than fMaxAngle degrees off, by up
+    // to 15 degrees a call; true when there is nothing to turn.
+    bool KeepFacing(NiPoint3* pPoint, float fMaxAngle);  // 0x005268f0
     // Hands the AI package to the actor (the callers pass 0 to clear it).
     void SetAIPackage(AIPackageConfig* pConfig);               // 0x0052d360
     // Takes the damage (scaled by the difficulty for the player and for the
@@ -836,7 +868,7 @@ public:
     float m_fScanInterval;                 // +0xAC
     float m_fGreetTimer;                   // +0xB0
     NiPoint3 m_kTurnTarget;                // +0xB4: the point StartCombat turns towards
-    char m_cUnknownC0;                     // +0xC0: set, forced casting doesn't save the combat state
+    char m_cReturnStage;                   // +0xC0: CombatReturnStage; working name
     char m_padC1[0xC4 - 0xC1];
     float m_fUnknownC4;                    // +0xC4: nothing is attacked while above zero
     AIPlanner* m_pAIPlanner;               // +0xC8

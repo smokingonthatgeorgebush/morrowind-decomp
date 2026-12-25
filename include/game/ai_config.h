@@ -27,7 +27,7 @@ struct AIPackageConfig {
 
 struct AITravelConfig : AIPackageConfig {
     NiPoint3 m_kDestination;           // +0x04
-    unsigned char m_ucReset;           // +0x10
+    bool m_bReset;                    // +0x10
 };
 MW_ASSERT_SIZE(AITravelConfig, 0x14);
 
@@ -36,7 +36,7 @@ struct AIWanderConfig : AIPackageConfig {
     unsigned char m_ucDuration;        // +0x06
     unsigned char m_ucTimeOfDay;       // +0x07
     unsigned char m_aucIdles[8];       // +0x08
-    unsigned char m_ucReset;           // +0x10
+    bool m_bReset;                    // +0x10
 };
 MW_ASSERT_SIZE(AIWanderConfig, 0x14);
 
@@ -52,7 +52,7 @@ struct AIFollowConfig : AIPackageConfig {
         char* m_pcCellName;
         Cell* m_pCell;
     };                                 // +0x18
-    unsigned char m_ucReset;           // +0x1C
+    bool m_bReset;                    // +0x1C
 };
 MW_ASSERT_SIZE(AIFollowConfig, 0x20);
 
@@ -61,7 +61,7 @@ struct AIActivateConfig : AIPackageConfig {
         char* m_pcTargetID;
         BaseObject* m_pTarget;
     };                                 // +0x04
-    unsigned char m_ucReset;           // +0x08
+    bool m_bReset;                    // +0x08
 };
 MW_ASSERT_SIZE(AIActivateConfig, 0x0C);
 

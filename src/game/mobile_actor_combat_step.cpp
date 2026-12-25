@@ -45,7 +45,7 @@ void MobileActor::UpdateCombat() {   // 0x00559120
         }
     }
     m_pCombatSession->RecheckAction();
-    if (!m_pCombatSession->m_iSelectedAction || g_pWorldController->m_pMobManager->m_pProcessManager->m_bUnknown19) {
+    if (!m_pCombatSession->m_iSelectedAction || g_pWorldController->m_pMobManager->m_pProcessManager->m_bThreeSecondsPassed) {
         m_pCombatSession->DetermineNextAction();
     }
     int iAction = m_pCombatSession->m_iSelectedAction;

@@ -60,3 +60,34 @@ void MobileActor::TurnToFace(NiPoint3* pPoint) {   // 0x00526db0
         }
     }
 }
+
+// NOT MATCHING YET (0x005268f0): 454 bytes against 451. Everything agrees but
+// the last IsDyingOrDeadAnim, which the original calls and ours has inlined.
+// Tried helpers of all sizes for the tests and the turns; they move the limit
+// too far, to IsActive.
+bool MobileActor::KeepFacing(NiPoint3* pPoint, float fMaxAngle) {
+    bool bFacing = true;
+    if (m_fUnknownC4 > 0.0f) return bFacing;
+    if (IsDyingOrDeadAnim()) return true;
+    float fDegrees = GetViewToPointWithFacing(GetFacing(), pPoint);
+    float fOff = ABS(fDegrees);
+    bool bTurn = false;
+    if (GetPrevMovementBit(5) || GetPrevMovementBit(4) || fOff >= fMaxAngle) bTurn = true;   // was turning already
+    if (fOff > 1.0f && bTurn) {
+        if (fDegrees > 15.0f) {
+            m_usMovementFlags |= MOVEMENT_TURN_RIGHT;
+            MobileActor::SetFacing(GetFacing() + 15.0f * DEG_TO_RAD);
+            bFacing = false;
+        } else if (fDegrees < -15.0f) {
+            m_usMovementFlags |= MOVEMENT_TURN_LEFT;
+            MobileActor::SetFacing(GetFacing() - 15.0f * DEG_TO_RAD);
+            bFacing = false;
+        } else {
+            MobileActor::SetFacing(fDegrees * DEG_TO_RAD + GetFacing());
+        }
+    }
+    if (bFacing && (m_usMovementFlags & (MOVEMENT_TURN_LEFT | MOVEMENT_TURN_RIGHT))) {
+        m_usMovementFlags &= ~(MOVEMENT_TURN_LEFT | MOVEMENT_TURN_RIGHT);
+    }
+    return bFacing;
+}

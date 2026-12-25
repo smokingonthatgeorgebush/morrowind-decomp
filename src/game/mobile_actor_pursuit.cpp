@@ -6,7 +6,7 @@
 // pursuing. Then it follows the target, or goes back to fighting if it can't:
 // the target is gone, invisible, or has a chameleon effect of 75 or more.
 void MobileActor::StartPursuit(MobileActor* pTarget, bool bFindPath) {   // 0x0052fa00
-    if (!m_cUnknownC0 && !IsDyingOrDeadAnim()) {
+    if (!m_cReturnStage && !IsDyingOrDeadAnim()) {
         int iState = m_kActionData.m_cAIBehaviorState;
         if (iState != AI_BEHAVIOR_5 && iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED
             && iState != AI_BEHAVIOR_FLEE && iState != AI_BEHAVIOR_FORCED_CAST) {

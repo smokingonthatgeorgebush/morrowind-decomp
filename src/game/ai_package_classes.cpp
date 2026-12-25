@@ -7,11 +7,11 @@
 AIPackage::~AIPackage() {
     m_bDone = true;
     Release();
-    m_iPackageType = -1;
+    m_iPackageType = AI_PACKAGE_NONE;
 }
 
 AIPackageWander::AIPackageWander() {
-    m_iPackageType = 0;
+    m_iPackageType = AI_PACKAGE_WANDER;
     m_bReset = true;
     m_kTargetPosition = NiPoint3::ZERO;
     m_bMoving = false;
@@ -36,7 +36,7 @@ AIPackageWander::AIPackageWander() {
 
 AIPackageTravel::AIPackageTravel(float x, float y, float z) {
     m_bReset = true;
-    m_iPackageType = 1;
+    m_iPackageType = AI_PACKAGE_TRAVEL;
     m_kTargetPosition = NiPoint3::ZERO;
     m_kTargetPosition.x = FLT_MAX;
     m_kUnknown4C = NiPoint3::ZERO;
@@ -64,7 +64,7 @@ AIPackageTravel::~AIPackageTravel() {
 }
 
 AIPackageEscort::AIPackageEscort() {
-    m_iPackageType = 2;
+    m_iPackageType = AI_PACKAGE_ESCORT;
     m_bReset = true;
     m_kTargetPosition = NiPoint3::ZERO;
     m_kTargetPosition.x = FLT_MAX;
@@ -83,7 +83,7 @@ AIPackageEscort::~AIPackageEscort() {
 }
 
 AIPackageFollow::AIPackageFollow() {
-    m_iPackageType = 3;
+    m_iPackageType = AI_PACKAGE_FOLLOW;
     m_kTargetPosition = NiPoint3::ZERO;
     m_kTargetPosition.x = FLT_MAX;
     m_bStarted = false;
@@ -99,11 +99,11 @@ AIPackageFollow::~AIPackageFollow() {
     Finalize();
     if (m_pStartPosition) operator delete(m_pStartPosition);
     m_pStartPosition = 0;
-    m_iPackageType = -1;
+    m_iPackageType = AI_PACKAGE_NONE;
 }
 
 AIPackageActivate::AIPackageActivate() {
-    m_iPackageType = 4;
+    m_iPackageType = AI_PACKAGE_ACTIVATE;
     m_bReset = true;
     m_bStarted = false;
     m_bDone = false;

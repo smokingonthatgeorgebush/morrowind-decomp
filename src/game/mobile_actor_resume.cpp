@@ -28,8 +28,8 @@ void MobileActor::ResumeCombat() {
 // the new state is set either way.
 static inline void SetBehaviorState(ActionData& kData, int iState) { kData.m_cAIBehaviorState = iState; }
 
-void MobileActor::SaveStateBeforeCombat(int iUnused) {
-    if (!m_cUnknownC0 && !IsDyingOrDeadAnim()) {
+void MobileActor::StartAvoiding(int iUnused) {
+    if (!m_cReturnStage && !IsDyingOrDeadAnim()) {
         int iState = m_kActionData.m_cAIBehaviorState;
         if (iState != AI_BEHAVIOR_5 && iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED && iState != AI_BEHAVIOR_FLEE && iState != AI_BEHAVIOR_FORCED_CAST) {
             m_kActionData.m_kLastPositionBeforeCombat = m_pReference->m_kPosition;

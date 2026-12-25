@@ -67,7 +67,7 @@ void MobileActor::DriftWhileFlying() {   // 0x00528c10
 
 void MobileActor::ChooseRandomDestination() {   // 0x00528d30
     AIPackage* pPackage = m_pAIPlanner->GetActivePackage();
-    if (pPackage && pPackage->m_iPackageType != -1) {
+    if (pPackage && pPackage->m_iPackageType != AI_PACKAGE_NONE) {
         pPackage->ChooseRandomTarget();
         return;
     }

@@ -156,7 +156,7 @@ void MobileActor::EnterLeaveSimulation(bool bEnter) {   // 0x00524960
             if (m_pAIPlanner) {
                 AIPackage* pPackage = m_pAIPlanner->GetActivePackage();
                 if (pPackage && !HasAIPackageConfig(this)) {
-                    if (pPackage->m_iPackageType != -1) pPackage->Finalize();
+                    if (pPackage->m_iPackageType != AI_PACKAGE_NONE) pPackage->Finalize();
                     m_pAIPlanner->RemovePackages(false);
                 }
             }

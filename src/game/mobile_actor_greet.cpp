@@ -18,14 +18,14 @@ bool CanReachActor(MobileActor* pActor, MobileActor* pTarget, float fDistance); 
 // with a hello rating of 0 never greets, nor one that follows, escorts or
 // activates.
 float MobileActor::GetGreetRating(MobileActor* pTarget) {   // 0x00530df0
-    if (m_cActorType && pTarget == g_pWorldController->GetMobilePlayer() && !m_cUnknownC0 && !pTarget->GetFlagInCombat()
+    if (m_cActorType && pTarget == g_pWorldController->GetMobilePlayer() && !m_cReturnStage && !pTarget->GetFlagInCombat()
         && pTarget->IsNotKnockedDownOrOut() && m_sGreetDuration == 0
         && !pTarget->m_aiEffectAttributes[EFFECT_ATTRIBUTE_INVISIBILITY]
         && pTarget->m_aiEffectAttributes[EFFECT_ATTRIBUTE_CHAMELEON] < 75) {
         float fHello = (float)m_iHello;
         if (fHello == 0.0f) return fHello;
         AIPackage* pPackage = m_pAIPlanner->GetActivePackage();
-        if (!pPackage || pPackage->m_iPackageType < 2 || pPackage->m_iPackageType > 4) {
+        if (!pPackage || pPackage->m_iPackageType < AI_PACKAGE_ESCORT || pPackage->m_iPackageType > AI_PACKAGE_ACTIVATE) {
             NiPoint3 kTarget = *pTarget->GetReferencePosition();
             NiPoint3 kPosition = *GetReferencePosition();
             float fDistance = GetDistance(&kPosition, &kTarget);
@@ -124,5 +124,5 @@ void MobileActor::UpdateAvoid() {   // 0x00531f20
     ClearMovementFlags();
     if (!GetActorBit(9)) SetInstantVelocity(NiPoint3::ZERO);
     m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
-    m_cUnknownC0 = 1;
+    m_cReturnStage = COMBAT_RETURN_START;
 }

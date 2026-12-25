@@ -2182,7 +2182,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         AIActivateConfig* pConfig = new AIActivateConfig;
         pConfig->m_iType = 5;
         pConfig->m_pTarget = pTarget;
-        pConfig->m_ucReset = DAT_007ceba8 != 0;
+        pConfig->m_bReset = DAT_007ceba8 != 0;
         Actor* pActor = (Actor*)DAT_007cebec->GetPlacement()->m_pBaseObject;
         int iType = pActor->m_kObjectType.Get();
         if (iType != OBJECT_TYPE_CREATURE && iType != OBJECT_TYPE_NPC) break;
@@ -2203,7 +2203,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         pConfig->m_kDestination = g_kScriptParamPosition;
         pConfig->m_ucDuration = (unsigned char)DAT_007cebb4;
         pConfig->m_pCell = 0;
-        pConfig->m_ucReset = DAT_007ceba8 != 0;
+        pConfig->m_bReset = DAT_007ceba8 != 0;
         if (pTarget->IsActorInstance()) {
             pConfig->m_pTarget = ((Actor*)pTarget)->GetBaseActor();
         } else {
@@ -2230,7 +2230,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         pConfig->m_kDestination = g_kScriptParamPosition;
         pConfig->m_ucDuration = (unsigned char)DAT_007cebb4;
         pConfig->m_pCell = pCell;
-        pConfig->m_ucReset = DAT_007ceba8 != 0;
+        pConfig->m_bReset = DAT_007ceba8 != 0;
         if (pTarget->IsActorInstance()) {
             pConfig->m_pTarget = ((Actor*)pTarget)->GetBaseActor();
         } else {
@@ -2256,7 +2256,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         pConfig->m_kDestination = g_kScriptParamPosition;
         pConfig->m_ucDuration = (unsigned char)DAT_007cebb4;
         pConfig->m_pCell = 0;
-        pConfig->m_ucReset = DAT_007ceba8 != 0;
+        pConfig->m_bReset = DAT_007ceba8 != 0;
         if (pTarget->IsActorInstance()) {
             pConfig->m_pTarget = ((Actor*)pTarget)->GetBaseActor();
         } else {
@@ -2284,7 +2284,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         pConfig->m_kDestination = g_kScriptParamPosition;
         pConfig->m_ucDuration = (unsigned char)DAT_007cebb4;
         pConfig->m_pCell = pCell;
-        pConfig->m_ucReset = DAT_007ceba8 != 0;
+        pConfig->m_bReset = DAT_007ceba8 != 0;
         if (pTarget->IsActorInstance()) {
             pConfig->m_pTarget = ((Actor*)pTarget)->GetBaseActor();
         } else {
@@ -2302,7 +2302,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         AITravelConfig* pConfig = new AITravelConfig();
         pConfig->m_iType = 1;
         pConfig->m_kDestination = g_kScriptParamPosition;
-        pConfig->m_ucReset = DAT_007ceba8 != 0;
+        pConfig->m_bReset = DAT_007ceba8 != 0;
         Actor* pActor = (Actor*)DAT_007cebec->GetPlacement()->m_pBaseObject;
         int iType = pActor->m_kObjectType.Get();
         if (iType != OBJECT_TYPE_CREATURE && iType != OBJECT_TYPE_NPC) break;
@@ -2316,7 +2316,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         pConfig->m_sDistance = (short)g_kScriptParamPosition.x;
         pConfig->m_ucDuration = (unsigned char)g_kScriptParamPosition.y;
         pConfig->m_ucTimeOfDay = (unsigned char)g_kScriptParamPosition.z;
-        pConfig->m_ucReset = DAT_007ceba8 != 0;
+        pConfig->m_bReset = DAT_007ceba8 != 0;
         memset(pConfig->m_aucIdles, 0, sizeof(pConfig->m_aucIdles));
         for (i = 0; i < DAT_007cebc8; i++) {
             pConfig->m_aucIdles[i] = (unsigned char)(int)g_apcScriptMessageButtons[i];
