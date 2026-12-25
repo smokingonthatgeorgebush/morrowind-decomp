@@ -11,9 +11,9 @@ int CombatSession::Approach(MobileActor* pActor) {
         fRange = GetDistanceToActorBounds(pActor, pTarget, 0);
         if (fRange > 0.0f) {
             pActor->m_usMovementFlags &= ~2;
-            if (fRange <= m_fUnknown00
-                && (!pActor->GetPrevMovementBit(9) || !(fRange < m_fUnknown00))) {
-                pActor->GetAnimationController()->SetApproachSpeed(fRange - m_fUnknown00);
+            if (fRange <= m_fCombatDistance
+                && (!pActor->GetPrevMovementBit(9) || !(fRange < m_fCombatDistance))) {
+                pActor->GetAnimationController()->SetApproachSpeed(fRange - m_fCombatDistance);
                 pActor->m_usMovementFlags = (pActor->m_usMovementFlags & ~0x200) | 0x101;
                 return 1;
             }
@@ -92,8 +92,8 @@ int CombatSession::PickNearestTarget(MobileActor* pActor) {
     for (; p; p = pList->GetNext()) {
         MobileActor* pOther = (MobileActor*)p->m_pData;
         float fDistance = GetPointDistance(&kPosition, pOther->GetReferencePosition());
-        if (pOther == pPlayer) fDistance -= m_fUnknown00;
-        if (fDistance <= fBest && pActor->IsValidCombatTarget(pOther, 1)) {
+        if (pOther == pPlayer) fDistance -= m_fCombatDistance;
+        if (fDistance <= fBest && pActor->IsValidCombatTarget(pOther, true)) {
             fBest = fDistance;
             pActor->m_kActionData.SetTarget(pOther, 0);
         }

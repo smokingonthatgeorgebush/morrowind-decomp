@@ -3,21 +3,14 @@
 #include <game/combat_session.h>
 #include <game/iterated_list.h>
 #include <game/mobile.h>
+#include <game/point_argument.h>
 #include <game/reference.h>
 
-// NOT MATCHING YET (0x00530470): 746 bytes against 727. The original calls
-// NiPoint3::operator= (0x0040a7e0) out of line for the saved position; ours
-// inlines it, and the registers in the closing CanSee block differ after it.
-// Tried: plain assignment, a Vector3 temporary, an out-of-line converting
-// constructor (gives a temporary plus a copy), a third operator= site, a
-// nested inline helper, and extra inline calls before and after (probes).
-// IsDyingOrDeadAnim, bit 15, height locals and the else branch fixed the
-// rest of the layout.
 // A dead or dying actor only forgets the target. Otherwise the actor saves
 // what it was doing (unless it was already fighting), adds the target to its
 // list and, unless it is the player outside combat, gets a combat session, a
 // battle cry and a turn towards the target it can see.
-void MobileActor::StartCombat(MobileActor* pTarget) {
+void MobileActor::StartCombat(MobileActor* pTarget) {   // 0x00530470
     if (IsDyingOrDeadAnim()) {
         if (m_kActionData.m_pTarget != pTarget) return;
         m_kActionData.m_pTarget = 0;
@@ -30,7 +23,7 @@ void MobileActor::StartCombat(MobileActor* pTarget) {
         if (!m_cUnknownC0) {
             int iState = m_kActionData.m_cAIBehaviorState;
             if (iState != AI_BEHAVIOR_5 && iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED && iState != AI_BEHAVIOR_FLEE && iState != AI_BEHAVIOR_FORCED_CAST) {
-                m_kActionData.m_kLastPositionBeforeCombat = m_pReference->m_kPosition;
+                CopyPoint(&m_kActionData.m_kLastPositionBeforeCombat, &m_pReference->m_kPosition);
                 m_kActionData.m_sRescaledFacingBeforeCombat = (short)(GetFacing() * 5119.0f);
                 m_kActionBeforeCombat = m_kActionData;
             }

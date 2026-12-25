@@ -54,7 +54,7 @@ void CombatSession::RecheckAction() {
     case 7:
         if (!m_pActor->m_iFlee) {
             MobileActor* pTarget = m_pActor->m_kActionData.m_pTarget;
-            if (pTarget && m_pActor->IsValidCombatTarget(pTarget, 1)) m_iSelectedAction = 0;
+            if (pTarget && m_pActor->IsValidCombatTarget(pTarget, true)) m_iSelectedAction = 0;
         }
         break;
     case 2:

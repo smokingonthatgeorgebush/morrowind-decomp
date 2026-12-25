@@ -2289,3 +2289,52 @@ its class, and keep the file's include order (`BodyPart::CreateNode`).
 When ours jumps from one case into the identical start of another and the
 original keeps them apart, read the shared global through a getter in every case
 (`GetSpellFailureSound`).
+
+## A list's element that is a class around a pointer
+
+`std::list<Spell*>::push_back` inlines `_Construct`. Where the original calls
+it with the address of a copy made before the search, the element is a small
+class with a copy constructor (`CombatSpell`), and the new element is built
+first: `CombatSpell kSpell(pSpell); if (!Contains(...)) push_back(kSpell);`
+(`CombatSession::AddSpells`). Users that only read the list do not change.
+
+## Points returned by value show when they are inlined
+
+`f(&kPoint)->y` twice with one `kPoint` compiles like two calls to a function
+that returns a `NiPoint3` by value: the temporaries share a stack slot. Inlined
+into another function, the two temporaries get a slot each. So a helper that
+matches on its own but uses one slot too few where it is inlined calls
+functions that return by value (`GetModelDepth`).
+
+## Which operand of a product is loaded first
+
+`fDot = a.x * b.x; fDot += a.y * b.y;` may load either factor first, whatever
+the order in the source. `fDot = a.x; fDot *= b.x;` fixes it: the first one
+assigned is loaded (`CombatBlockRoll`). In a product of three,
+`a * (b * c)` moves the last factor to an `fimul` at the end
+(`CombatHitRoll`).
+
+## A difference passed straight to the conversion
+
+`FloatToInt(fAttack - fDefence)` gives the difference its own temporary, and
+with it the order of all the stack slots; `fAttack -= fDefence;` first shares
+`fAttack`'s (`CombatHitRoll`).
+
+## Several branches that end in the same test
+
+Branches that each end in a call and a test merge only when every branch
+assigns one shared variable (`bCanSee = ...;`) and a single
+`if (bCanSee) ...` follows them (`CanReachActor`).
+
+## A length whose square is summed first
+
+`float fSum = x * x + y * y + z * z; float fLength = (float)sqrt(fSum);` keeps
+the original's x87 order where one expression does not. When the vector is
+built by its constructor with a constant 0 for z, VC6 folds the z term away, so
+code with two terms may still be a 3D vector (`CombatBlockRoll`).
+
+## A point copied through a function
+
+Some copies of a `NiPoint3` call a three-float `operator=` at 0x0040a7e0. Use
+`CopyPoint` in `game/point_argument.h`; its pointer parameter also settles the
+registers around it (`MobileActor::StartCombat`, `CanReachActor`).

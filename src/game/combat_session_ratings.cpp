@@ -83,8 +83,8 @@ float CombatSession::RateAttackSpells() {   // 0x00538b80
     m_pBestSpell = 0;
     float fTouchMult = g_pWorldController->GetFloatGameSetting(GMST_fAIMagicSpellMult);
     float fTargetMult = g_pWorldController->GetFloatGameSetting(GMST_fAIRangeMagicSpellMult);
-    for (std::list<Spell*>::iterator it = m_kSpells.begin(); it != m_kSpells.end(); ++it) {
-        Spell* pSpell = *it;
+    for (std::list<CombatSpell>::iterator it = m_kSpells.begin(); it != m_kSpells.end(); ++it) {
+        Spell* pSpell = (*it).m_pSpell;
         SpellData* pData = pSpell->GetData();
         if (pData && (pData->m_cCastType == SPELL_CAST_SPELL || pData->m_cCastType == SPELL_CAST_POWER)
             && HasEffectWithFlag(pSpell, EFFECT_FLAG_HARMFUL) && !HasEffectWithFlag(pSpell, EFFECT_FLAG_UNREFLECTABLE)
