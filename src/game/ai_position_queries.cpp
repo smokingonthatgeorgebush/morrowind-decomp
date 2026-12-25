@@ -2,6 +2,8 @@
 #include <float.h>
 #include <math.h>
 #include <game/ai_position.h>
+#include <game/cell.h>
+#include <game/combat_session.h>
 #include <game/data_handler.h>
 #include <game/mobile.h>
 #include <game/object.h>
@@ -22,6 +24,8 @@ float GetModelDepth(MobileObject* pMobile) {
 // (maintenance round) the single-expression sum in the original order, z
 // assigned after its declaration, the square in its own float, and a double sum.
 // The original keeps x and y on the x87 stack and reads z from memory twice.
+// Round 186: with fY a double and the sum built with +=, z is stored as in the
+// original (124 bytes); only the copies of y and the sum are still consumed early.
 // Not a number, infinite, or absurdly far from the first point.
 bool IsBadPosition(const NiPoint3* pFrom, const NiPoint3* pPoint) {
     if (_isnan(pPoint->x)) return true;
@@ -34,6 +38,36 @@ bool IsBadPosition(const NiPoint3* pFrom, const NiPoint3* pPoint) {
     fSum += fX * fX;
     if ((float)sqrt(fSum) > 232000000.0f) return true;
     return false;
+}
+
+static inline float GetDistance(const NiPoint3& kFrom, const NiPoint3& kTo) {
+    float fX = kFrom.x - kTo.x;
+    float fY = kFrom.y - kTo.y;
+    float fZ = kFrom.z - kTo.z;
+    float fDistance = (float)sqrt(fZ * fZ + fY * fY + fX * fX);
+    return fDistance;
+}
+
+// NOT MATCHING YET (0x0053add0): the original keeps pTarget's reference in esi
+// where ours reuses edi, and GetModelDepth's point is 12 bytes lower on the
+// stack (6 bytes in all). Tried the reference as an argument, one variable for
+// both references, and the depths halved in a helper.
+// Between the two models, front to back; FLT_MAX when they are in different
+// interiors. Without bKeepHeight the height difference is taken off again.
+float GetDistanceToActorBounds(MobileActor* pActor, MobileActor* pTarget, bool bKeepHeight) {
+    if (pActor && pTarget) {
+        if (!g_pDataHandler->GetCurrentCell()->IsInterior() || pActor->GetCell() == pTarget->GetCell()) {
+            NiPoint3 kFrom = *pActor->GetReferencePosition();
+            NiPoint3 kTo;
+            kTo = *pTarget->GetReferencePosition();
+            float fHeight = kFrom.z - kTo.z;
+            float fDistance = GetDistance(kFrom, kTo);
+            if (!bKeepHeight) fDistance -= (float)fabs(fHeight);
+            fDistance -= GetModelDepth(pActor) * 0.5f;
+            return fDistance - GetModelDepth(pTarget) * 0.5f;
+        }
+    }
+    return FLT_MAX;
 }
 
 Cell* GetExteriorCellAt(const NiPoint3* pPoint) {

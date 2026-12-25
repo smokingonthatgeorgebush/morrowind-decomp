@@ -170,6 +170,8 @@ struct MapNote {
 // A point of a path grid (MWSE PathGrid::Node; only its destructor declared).
 struct PathGridNode {
     ~PathGridNode();                                  // 0x004f30c0
+    // Relative to the cell. Working name.
+    class NiPoint3 GetPosition() const;               // 0x004f3120
 };
 
 class PathGrid : public BaseObject {

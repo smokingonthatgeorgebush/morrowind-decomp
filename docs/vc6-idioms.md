@@ -1778,3 +1778,23 @@ In loops over a record's effects, helpers that take the record itself
 (`HasEffectWithFlag(pSpell, uiFlag)`) and copy the effect's id to a local, or a
 reference to the effect, decided which register the record and the effects got.
 A getter for one argument (`GetActor(this)`) did the rest (`RateAttackSpells`).
+
+## A value reached through a list node's getter
+
+`mov eax,[eax+8]` followed by `mov ecx,eax` before a member call, where reading
+`pNode->m_pData` directly loads ecx at once, is a call of the inline
+`pNode->GetData()` (`FindClosestPathPoint`, `IsPathPoint`).
+
+## A point returned as another vector type
+
+A function that returns its local with `fld x; mov ecx,y; fstp [eax]; mov edx,z`
+(x through the x87 stack, y and z through registers) converts it: the local is
+an `NiPoint3` and the return type is `Vector3`, whose constructor copies the
+fields one by one. Returning an `NiPoint3` copies all three through registers
+(`FindClosestPathPoint`, `FindPathPointInCell`).
+
+## Two vectors added one axis at a time
+
+`fld [w]; fadd [l]` with the same operand first on every axis is
+`v.x = w.x; v.x += l.x;`. With `v.x = w.x + l.x`, VC6 picks the order for each
+axis itself (`CanTravelOn`).
