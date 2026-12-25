@@ -15,8 +15,8 @@ extern int g_iUnknown7D35CC;                    // 0x007d35cc
 extern int g_iUnknown7D3664;                    // 0x007d3664
 extern int g_iUnknown7D35F4;                    // 0x007d35f4
 extern Enchantment* g_pUnknown7D363C;           // 0x007d363c: the enchantment being made
-void __cdecl FUN_005c19b0(Element* pMenu);      // 0x005c19b0
-void __cdecl FUN_005c2a30();                    // 0x005c2a30
+void __cdecl UI_FillEnchantmentMenu(Element* pMenu);      // 0x005c19b0
+void __cdecl UI_EnchantmentMenuUpdate();                    // 0x005c2a30
 bool UI_IsNotEnchantmentOrIsInventory(Element*, int, int, int, Element*);// 0x005c6240
 
 void UI_InitEnchantmentMenu(Element* pMenu) {   // 0x005c18d0
@@ -25,10 +25,10 @@ void UI_InitEnchantmentMenu(Element* pMenu) {   // 0x005c18d0
     g_iUnknown7D3664 = 0;
     g_iUnknown7D35F4 = 0;
     g_pUnknown7D363C = new Enchantment;
-    FUN_005c19b0(pMenu);
+    UI_FillEnchantmentMenu(pMenu);
     pMenu->SetProperty(UI_PROPERTY_SCROLL_UP, (int)UI_ScrollStepEvent, 0x20);
     pMenu->SetProperty(UI_PROPERTY_SCROLL_DOWN, (int)UI_ScrollStepEvent, 0x20);
-    pMenu->SetProperty(UI_PROPERTY_UPDATE, (int)FUN_005c2a30, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_UPDATE, (int)UI_EnchantmentMenuUpdate, 0x20);
     pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)UI_IsNotEnchantmentOrIsInventory, 0x20);
     pMenu->SetProperty(UI_PROPERTY_BECOME_FRONT, (int)UI_EnchantmentFocusSpellName, 0x20);
 }
@@ -68,8 +68,8 @@ void UI_UncoverMapDoor(Element* pElement) {     // 0x005eddd0
 }
 
 int __cdecl UI_GetMessageBoxButton();                     // 0x005f2160
-void __cdecl FUN_005fe7b0(int iA, int iB, int iC, int iD, int iE);   // 0x005fe7b0
-void __cdecl FUN_005fe0d0(int iA, int iB, int iC, int iD, int iE);   // 0x005fe0d0
+void __cdecl UI_StartNewGame(int iA, int iB, int iC, int iD, int iE);   // 0x005fe7b0
+void __cdecl UI_StartNewGameRandomCharacter(int iA, int iB, int iC, int iD, int iE);   // 0x005fe0d0
 void __cdecl UI_DetachOptionsBackground(Element* pMenu);      // 0x005fcb30
 
 bool UI_DispatchOptionsKey(int iA, int iB, int iC, int iD, int iE) {   // 0x005fe6a0
@@ -81,7 +81,7 @@ bool UI_DispatchOptionsKey(int iA, int iB, int iC, int iD, int iE) {   // 0x005f
         g_pWorldController->m_pMenuController->m_pMenuInputController->m_abUnknownA0[1] = true;
         g_pWorldController->m_pMenuController->m_pMenuInputController->m_abUnknownA0[2] = true;
         g_pWorldController->m_pMenuController->m_pMenuInputController->m_abUnknownA0[0] = true;
-        FUN_005fe7b0(iA, iB, iC, iD, iE);
+        UI_StartNewGame(iA, iB, iC, iD, iE);
         pMenu = UI_FindMenu(g_idMenuOptions);
         if (pMenu) {
             pMenu->RemoveProperty((short)UI_PROPERTY_DESTROY);
@@ -92,7 +92,7 @@ bool UI_DispatchOptionsKey(int iA, int iB, int iC, int iD, int iE) {   // 0x005f
         return true;
     }
     if (iState == 1) {
-        FUN_005fe0d0(iA, iB, iC, iD, iE);
+        UI_StartNewGameRandomCharacter(iA, iB, iC, iD, iE);
     }
     return true;
 }

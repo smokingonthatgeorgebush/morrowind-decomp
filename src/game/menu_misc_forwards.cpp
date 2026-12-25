@@ -6,7 +6,7 @@
 extern UI_ID g_idMenuSwimFillBar;               // 0x007d71d0
 
 void UI_RefreshSkillsMenu();                            // 0x0061db40
-void FUN_005c7fc0(int iA, int iB, int iC, int iD, int iE);   // 0x005c7fc0
+void UI_ApplyClassInput(int iA, int iB, int iC, int iD, int iE);   // 0x005c7fc0
 void UI_UpdateEnchantmentMenu(int iA, int iB, int iC, int iD, int iE);   // 0x005c5bc0
 void UI_SelectInventoryTile(InventoryTile* pTile, int iA, Element* pElement);   // 0x005cbae0
 void UI_SetSkillsMenuContents(int iSkills, int iType);
@@ -31,8 +31,8 @@ void UI_CloseSwimFillBar() {
     if (pMenu) delete pMenu;
 }
 
-bool UI_ForwardToFUN005c7fc0(int iA, int iB, int iC, int iD, int iE) {
-    FUN_005c7fc0(iA, iB, iC, iD, iE);
+bool UI_ApplyClassInputEvent(int iA, int iB, int iC, int iD, int iE) {
+    UI_ApplyClassInput(iA, iB, iC, iD, iE);
     return true;
 }
 

@@ -7293,7 +7293,7 @@
         },
         {
           "address": "0x005c8130",
-          "name": "?UI_ForwardToFUN005c7fc0@@YA_NHHHHH@Z"
+          "name": "?UI_ApplyClassInputEvent@@YA_NHHHHH@Z"
         },
         {
           "address": "0x00608af0",
@@ -123604,7 +123604,7 @@
       "functions": [
         {
           "address": "0x00633c50",
-          "name": "?FUN_00633c50@InventoryData@@QAEXPAX@Z"
+          "name": "?ClearCellOwnership@InventoryData@@QAEXPAX@Z"
         }
       ]
     },

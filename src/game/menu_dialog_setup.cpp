@@ -13,7 +13,7 @@ extern UI_ID g_idPartScrollPane_hide_if_unneeded;   // 0x007d81a4
 extern UI_ID g_idPartScrollPane_outer_frame;        // 0x007d81c0
 extern UI_ID g_idPartScrollPane_pane;               // 0x007d821c
 
-void __cdecl FUN_005bdd90(Element* pMenu);          // 0x005bdd90
+void __cdecl UI_BuildDialogMenu(Element* pMenu);          // 0x005bdd90
 void UI_DialogResize();                             // 0x005bfdf0
 void UI_DialogReflow();                             // 0x005bfcc0
 void UI_DialogDestroy();                            // 0x005be610: working name
@@ -26,7 +26,7 @@ void __cdecl UI_SetupDialogMenu(Element* pMenu) {   // 0x005bdc20
     if (!UI_RestoreSavedLayout(pMenu, g_idMenuDialog, g_idMenuDialog_button_topics, (short)g_idMenuDialog_button_services,
                       (short)g_idMenuDialog_button_persuasion, (short)g_idMenuDialog_scroll_pane,
                       (short)g_idMenuDialog_button_bye, UI_PROPERTY_NULL)) {
-        FUN_005bdd90(pMenu);
+        UI_BuildDialogMenu(pMenu);
     }
     pMenu->SetProperty((Property)(unsigned short)g_idPartDragMenu_on_end_resize, (int)UI_DialogResize, 0x20);
     pMenu->SetProperty(UI_PROPERTY_UPDATE, (int)UI_DialogReflow, 0x20);

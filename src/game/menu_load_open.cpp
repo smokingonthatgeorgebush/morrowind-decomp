@@ -7,7 +7,7 @@ extern UI_ID g_idMenuLoad_Loadbutton;           // 0x007d40ca
 extern UI_ID g_idMenuLoad_mode;                 // 0x007d4154
 
 void UI_BuildLoadMenu(Element* pMenu);          // 0x005dce20
-void FUN_005dd7a0();                            // 0x005dd7a0
+void UI_ListSavedGames();                            // 0x005dd7a0
 
 void UI_OpenLoadMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuLoad);
@@ -23,7 +23,7 @@ void UI_OpenLoadMenu() {
         pMenu->SetProperty(UI_PROPERTY_ALPHA, kOne, 2);
     }
     pMenu->TimingUpdate();
-    FUN_005dd7a0();
+    UI_ListSavedGames();
     Element* pButton = pMenu->FindChild(g_idMenuLoad_Loadbutton);
     pMenu->SetProperty(g_idMenuLoad_mode, (int)pButton, 8);
     pMenu->PerformLayout(1);

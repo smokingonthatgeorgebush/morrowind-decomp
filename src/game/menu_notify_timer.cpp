@@ -2,7 +2,7 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-void FUN_005f9390(int iA, int iB);              // 0x005f9390
+void UI_ExpireNotifications(int iA, int iB);              // 0x005f9390
 extern UI_ID g_idMenuNotify_timestamp;          // 0x007d4ca4
 
 bool UI_NotifyCountdown(Element* pElement) {
@@ -12,7 +12,7 @@ bool UI_NotifyCountdown(Element* pElement) {
         PropertyValue kNone;
         kNone.m_iInteger = (short)0x80BE;
         pElement->SetProperty(g_idMenuNotify_timestamp, kNone, 0x10);
-        FUN_005f9390(0, 0);
+        UI_ExpireNotifications(0, 0);
         return true;
     }
     PropertyValue kValue;

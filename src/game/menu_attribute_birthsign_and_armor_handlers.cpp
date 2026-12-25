@@ -116,7 +116,7 @@ void UI_OpenAttributesList(Element* pBrick) {   // 0x005a04d0
 extern UI_ID g_idMenuBirthSign;                 // 0x007d2908
 extern UI_ID g_idMenuBirthSign_BirthSignScroll; // 0x007d28a4
 extern UI_ID g_idMenuBirthSign_Okbutton;        // 0x007d2940
-void __cdecl FUN_005a8b10(Element* pMenu);      // 0x005a8b10
+void __cdecl UI_BuildBirthSignMenu(Element* pMenu);      // 0x005a8b10
 void UI_ScrollSetCurrent(Element* pScroll, int iCurrent);   // 0x00649da0
 void __cdecl UI_ScrollPaneReflow(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00649360
 
@@ -124,7 +124,7 @@ void UI_OpenBirthSignMenu() {                   // 0x005aaa20
     Element* pMenu = UI_FindMenu(g_idMenuBirthSign);
     if (!pMenu) {
         pMenu = CreateSkillsMenu(g_idMenuBirthSign);
-        FUN_005a8b10(pMenu);
+        UI_BuildBirthSignMenu(pMenu);
         pMenu->SetProperty(UI_PROPERTY_BECOME_FRONT, (int)ReturnTrueHandler, 0x20);
     }
     pMenu->SetProperty(UI_PROPERTY_SCROLL_UP, (int)UI_ScrollStepEvent, 0x20);

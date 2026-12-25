@@ -127,11 +127,12 @@ public:
     Element* FindChildAfter(UI_ID id, Element** ppSkipUntil);   // 0x00582e60: working name
     Element* FindChildAfterTag58(UI_ID id, Element** ppSkipUntil);   // 0x00582cd0: working name
     Element* CreateWidget(UI_ID id, int iHandler, int iUnknown);   // 0x00588140
-    void FUN_0057b880();
-    void FUN_0057c3e0(int iUnknown);
-    void FUN_0057d170();
-    void FUN_0057dca0();
-    void FUN_005837e0(Element* pElement);
+    // One for each kind of content. Working names.
+    void UpdateModelContent();                       // 0x0057b880
+    void UpdateTextContent(int iUnknown);            // 0x0057c3e0
+    void UpdateRectContent();                        // 0x0057d170
+    void UpdateImageContent();                       // 0x0057dca0
+    void ReattachChildNodes(Element* pElement);      // 0x005837e0
     void SetMenuID(UI_ID id);                      // 0x00589680: working name; makes this a menu with the given id
     void ReattachToParent(Element* pParent);
     void ReleaseContents(int iUnknown);                // 0x005784d0

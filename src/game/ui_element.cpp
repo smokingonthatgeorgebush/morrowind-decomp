@@ -95,18 +95,18 @@ Element* Element::GetTopLevelParent() {
 
 void Element::UpdateLayoutContent() {
     int iType = m_iContentType;
-    if (iType == (short)0x80B5) {
-        FUN_0057b880();
-        FUN_005837e0(this);
-    } else if (iType == (short)0x80B6) {
-        FUN_0057c3e0(0);
-        FUN_005837e0(this);
-    } else if (iType == (short)0x80B8) {
-        FUN_0057dca0();
-        FUN_005837e0(this);
-    } else if (iType == (short)0x80B7) {
-        FUN_0057d170();
-        FUN_005837e0(this);
+    if (iType == UI_PROPERTY_MODEL) {
+        UpdateModelContent();
+        ReattachChildNodes(this);
+    } else if (iType == UI_PROPERTY_TEXT) {
+        UpdateTextContent(0);
+        ReattachChildNodes(this);
+    } else if (iType == UI_PROPERTY_IMAGE) {
+        UpdateImageContent();
+        ReattachChildNodes(this);
+    } else if (iType == UI_PROPERTY_RECT) {
+        UpdateRectContent();
+        ReattachChildNodes(this);
     }
     m_bFlagContentChanged = false;
 }

@@ -84,7 +84,7 @@ bool UI_ShowControlsMenu() {                    // 0x005bc620
 }
 
 extern UI_ID g_idMenuContents_ObjectRefr;       // 0x007d3048
-void __cdecl FUN_005b7040(int iA, int iB, int iC, int iD, int iE);   // 0x005b7040
+void __cdecl UI_TakeAllContents(int iA, int iB, int iC, int iD, int iE);   // 0x005b7040
 struct ShadowState {
     void Unmark();                              // 0x004350a0
 };
@@ -99,7 +99,7 @@ bool UI_OpenContentsReference(int iA, int iB, int iC, int iD, int iE) {   // 0x0
         if (((ShadowManager*)g_pWorldController->m_pShadowManager)->m_bUseRealtimeShadows) bShadows = true;
         PropertyKey kReference = *(PropertyKey*)&g_idMenuContents_ObjectRefr;
         ReferenceOpener* pReference = (ReferenceOpener*)pMenu->GetProperty(kReference, 8, 0, 0).m_pPointer;
-        FUN_005b7040(iA, iB, iC, iD, iE);
+        UI_TakeAllContents(iA, iB, iC, iD, iE);
         if (pReference) {
             if (bShadows) ((ShadowManager*)g_pWorldController->m_pShadowManager)->SetUseRealtimeShadows(false);
             if (!pReference->Open(true, true, true)) {

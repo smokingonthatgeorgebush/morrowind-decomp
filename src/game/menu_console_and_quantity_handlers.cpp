@@ -30,8 +30,8 @@ extern "C" float g_g007d2ee0;                   // 0x007d2ee0
 extern "C" void __cdecl UI_CreatePartDragMenu(Element* pElement);   // 0x0063b5e0
 Element* FUN_0063cc30(Element* pElement);       // 0x0063cc30
 extern "C" void UI_CreatePartHorizontalScrollPane();                 // 0x00648fd0
-void __cdecl FUN_005b29b0();                    // 0x005b29b0
-void __cdecl FUN_005b25f0();                    // 0x005b25f0
+void __cdecl UI_ConsoleEnter();                    // 0x005b29b0
+void __cdecl UI_ConsoleKey();                    // 0x005b25f0
 bool UI_ConsoleTextInputEvent(Element* pSource, int iA, int iB, int iC, int iD);   // 0x005b23e0
 bool UI_DispatchMenuEvent(Element* pSource, int iA, int iB, int iC, Element* pLast);   // 0x005b24d0
 bool UI_ConsoleFlagRows(Element* pSource, int iA, int iB, int iC, int iD);   // 0x005b2560
@@ -80,10 +80,10 @@ void UI_SetupConsoleMenu(Element* pElement) {   // 0x005b1f60
         UI_SetupConsoleLayout(pMenu);
     }
     pMenu->SetProperty(UI_PROPERTY_DESTROY, (int)UI_SaveMenuPositionIfAny, 8);
-    pMenu->SetProperty(UI_PROPERTY_ENTER, (int)FUN_005b29b0, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_ENTER, (int)UI_ConsoleEnter, 0x20);
     pMenu->SetProperty(UI_PROPERTY_FOCUS, (int)UI_ConsoleTextInputEvent, 0x20);
     pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)UI_DispatchMenuEvent, 0x20);
-    pMenu->SetProperty(UI_PROPERTY_KEY, (int)FUN_005b25f0, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_KEY, (int)UI_ConsoleKey, 0x20);
     pMenu->SetProperty(UI_PROPERTY_UPDATE, (int)UI_RefreshConsoleMenu, 0x20);
     pMenu->SetProperty(UI_PROPERTY_SCROLL_UP, (int)UI_ScrollStepEvent, 0x20);
     pMenu->SetProperty(UI_PROPERTY_SCROLL_DOWN, (int)UI_ScrollStepEvent, 0x20);

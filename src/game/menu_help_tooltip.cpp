@@ -9,7 +9,7 @@ extern UI_ID g_idMenuContents_extra;            // 0x007d2fc4
 extern UI_ID g_idMenuBarter_extra;                 // 0x007d2794
 
 Element* CreateTooltipMenu(UI_ID id);                // 0x00595a40
-void* FUN_005cdd70();                           // 0x005cdd70
+void* UI_GetCharacterImageItem();                           // 0x005cdd70
 
 bool UI_BarterItemHover(int iA, int iB, int iC, int iD, Element* pSource) {
     Element* pTile = pSource->FindPartRootOrComponent(UI_PROPERTY_NULL);
@@ -30,7 +30,7 @@ bool UI_ContentsItemHover(int iA, int iB, int iC, int iD, Element* pSource) {
     PropertyKey kExtra = *(PropertyKey*)&g_idMenuContents_extra;
     void* pExtra = pSource->GetProperty(kExtra, 8, 0, 0).m_pPointer;
     if (!pObject) {
-        pObject = FUN_005cdd70();
+        pObject = UI_GetCharacterImageItem();
         if (!pObject) return false;
     }
     g_pWorldController->m_pMenuController->m_pMenuInputController->DisplayObjectTooltip(pObject, pExtra, 0);
