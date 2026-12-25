@@ -9,7 +9,7 @@ static inline Actor* BaseActorOf(MobileActor* pMobile) {
 }
 
 bool CanTravelTo(MobileActor* pActor, const NiPoint3* pPoint) {
-    if (pActor->IsPureSwimmer() && pActor->CanStandAt(pPoint)) return true;
+    if (pActor->IsPureSwimmer() && pActor->CanSwimAt(pPoint)) return true;
     if ((pActor->IsPureFlyer() || pActor->GetMovementBit(13)) && pActor->CanFlyAt(pPoint)) return true;
     if (!pActor->IsPureSwimmer() && pActor->GetMovementBit(11) && BaseActorOf(pActor)->CanSwim()) return true;
     if (!pActor->IsPureFlyer() && pActor->GetMovementBit(13) && BaseActorOf(pActor)->CanFly()) return true;

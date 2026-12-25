@@ -120435,6 +120435,18 @@
         {
           "address": "0x00554700",
           "name": "?GetBaseObjectName@MobileActor@@QAEPBDXZ"
+        },
+        {
+          "address": "0x005287d0",
+          "name": "?CanSwimAt@MobileActor@@QAE_NPBVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x00528870",
+          "name": "?DriftWhileSwimming@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x00528c10",
+          "name": "?DriftWhileFlying@MobileActor@@QAEXXZ"
         }
       ]
     },
@@ -120581,6 +120593,78 @@
         {
           "address": "0x00531c30",
           "name": "?ResetCombatState@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/current_magic.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052b2a0",
+          "name": "?SetCurrentMagicFromEquipmentStack@MobileActor@@QAEXPAUEquipmentStack@@@Z"
+        },
+        {
+          "address": "0x0052ccb0",
+          "name": "?UseItem@MobileActor@@QAEXPAVBaseObject@@PAVItemData@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_torch.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00525100",
+          "name": "?BurnOutLight@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_abilities.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052c9b0",
+          "name": "?ActivateAbilities@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_floor.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052d420",
+          "name": "?FoundUsableFloor@MobileActor@@QAE_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_crime_gold.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052d7a0",
+          "name": "?UpdateCrimeGoldGlobals@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_greet.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00530df0",
+          "name": "?GetGreetRating@MobileActor@@QAEMPAV1@@Z"
+        },
+        {
+          "address": "0x00531a00",
+          "name": "?UpdateAlarmed@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x00531f20",
+          "name": "?UpdateAvoid@MobileActor@@QAEXXZ"
         }
       ]
     },

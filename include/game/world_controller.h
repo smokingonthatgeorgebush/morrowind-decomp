@@ -45,6 +45,9 @@ enum GameSettingID {
     GMST_fDispCrimeMod = 0x46D,
     GMST_sWerewolfRefusal = 0x24E,        // "You cannot do this as a werewolf."
     GMST_iCrimeThreshold = 0x498,
+    GMST_fCrimeGoldDiscountMult = 0x49A,
+    GMST_fCrimeGoldTurnInMult = 0x49B,
+    GMST_iGreetDistanceMultiplier = 0x4A7,
     GMST_fMagicSunBlockedMult = 0x5D7,
     GMST_fCorpseClearDelay = 0x435,
     GMST_fCorpseRespawnDelay = 0x436,

@@ -1728,3 +1728,30 @@ assignment, just as getters do for loads. Signs of one:
 
 One setter in the right place is usually enough to match, but use setters for all
 the fields of a run; that matches as well and reads naturally.
+
+## `p ? p->m_pX : 0` shows which way it was written
+
+`test ecx,ecx; jne L; xor ecx,ecx; jmp M; L: mov ecx,[ecx+28h]` is
+`if (!p) return 0; return p->m_pX;`. Tested the other way round, the load comes
+first. When the result stays in the same register, both compile to
+`je M; mov eax,[eax+28h]`, so look for the places where it does not
+(`GetActorBase`, inlined in `UseItem` and `BurnOutLight`).
+
+## A list walked to its end through a call
+
+A loop that calls the list's getter once more before `test esi,esi`, and
+ignores the result, compares with the end: `p != GetList(x)->GetEnd()`, where
+`GetEnd()` is an inline `return 0` (`ActivateAbilities`).
+
+## Zero passed in a register of its own
+
+`xor ecx,ecx; push 1; push ecx`, with the zero shared by the zero extension of
+the next argument, is a union or small struct passed by value:
+`PropertyValue k; k.m_iInteger = 0; SetProperty(id, k, 1);`
+(`SetCurrentMagicFromEquipmentStack`).
+
+## Copying a point: declaration or assignment
+
+`NiPoint3 k = p->m_kPoint;` goes through a pointer to the source (`lea` first);
+`NiPoint3 k; k = p->m_kPoint;` reads its fields directly (`StepBack`,
+`DriftWhileSwimming`).

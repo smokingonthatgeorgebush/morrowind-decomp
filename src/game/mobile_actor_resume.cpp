@@ -39,5 +39,5 @@ void MobileActor::SaveStateBeforeCombat(int iUnused) {
     }
     m_sGreetDuration = 0;
     SetBehaviorState(m_kActionData, 4);
-    FUN_00531f20();
+    UpdateAvoid();
 }
