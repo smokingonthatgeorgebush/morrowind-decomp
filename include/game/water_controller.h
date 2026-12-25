@@ -14,6 +14,12 @@ public:
 
     char m_pad00[0x60];
     float m_fUnderwaterFrequency;          // +0x60: what sounds are slowed to under water; working name
+    char m_pad64[0xB4 - 0x64];
+    // The water plane; only its height is known. Working name.
+    struct WaterPlane {
+        char m_pad00[0x6C];
+        float m_fHeight;                   // +0x6C
+    }* m_pPlane;                           // +0xB4
 };
 
 float GetCurrentWaterLevel();                      // 0x0051d760: working name; the water level
