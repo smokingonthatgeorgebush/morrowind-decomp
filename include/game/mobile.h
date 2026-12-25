@@ -641,8 +641,8 @@ public:
     virtual AnimationData* GetAnimationAttachment();           // 0xCC
     virtual SkillStatistic* GetSkillStatistic(int iSkill);     // 0xD0
     virtual float GetSkillValue(int iSkill);                   // 0xD4
-    virtual void GetVampire();                                 // 0xD8
-    virtual void SetVampire();                                 // 0xDC
+    virtual bool GetVampire();                                 // 0xD8
+    virtual void SetVampire(bool bVampire);                    // 0xDC
     virtual float ApplyArmorRating(float fDamage, float fSwing, bool bDamageEquipment);   // 0xE0
     virtual float CalculateArmorRating(int iUnknown);          // 0xE4
     virtual float GetReadiedWeaponCurrentSkill();              // 0xE8

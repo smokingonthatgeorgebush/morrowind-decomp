@@ -46,7 +46,7 @@ bool PickNearbyReferences(NiPick* pPick, Vector3 kOrigin, Vector3 kDirection, fl
                 float fRadius = GetBound(pRoot)->m_fRadius;
                 if (fDeltaY * fDeltaY + fDeltaX * fDeltaX - fRadius * fRadius <= fMaxSquared) {
                     pPick->m_spRoot = pRoot;
-                    if (pPick->PickObjects((NiPoint3&)kOrigin, (NiPoint3&)kDirection, true, false)) bResult = true;
+                    if (pPick->PickObjects((NiPoint3&)kOrigin, (NiPoint3&)kDirection, true, 0.0f)) bResult = true;
                 }
             }
         }

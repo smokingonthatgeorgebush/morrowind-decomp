@@ -1,10 +1,9 @@
-// A helper that passes the mobile player along.
+// Finding a place next to the player.
 #include <game/mobile.h>
+#include <game/mobile_place.h>
 #include <game/world_controller.h>
 
-void FUN_0045d490(void* pOut, MobilePlayer* pPlayer, int iA, int iB, int iC);   // 0x0045d490
-
-void* ForwardWithMobilePlayer(void* pOut, int iA, int iB, int iC) {
-    FUN_0045d490(pOut, g_pWorldController->GetMobilePlayer(), iA, iB, iC);
-    return pOut;
+NiPoint3* GetPlacePositionNearPlayer(NiPoint3* pResult, PhysicalObject* pObject, float fDistance, int iDirection) {   // 0x0045d460
+    GetPlacePositionNear(pResult, g_pWorldController->GetMobilePlayer(), pObject, fDistance, iDirection);
+    return pResult;
 }

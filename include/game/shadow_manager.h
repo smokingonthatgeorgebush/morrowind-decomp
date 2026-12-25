@@ -42,9 +42,12 @@ public:
     NiPointer<NiAVObject> m_spLightShadow;          // +0x5C
     char m_pad60[4];
     NiNode* m_pOverlayRoot;            // +0x64: working name
+    int m_iUnknown68;                  // +0x68
+    bool m_bRefresh;                   // +0x6C: look for casters at the next update; working name
 };
 MW_ASSERT_OFFSET(ShadowManager, m_bUseRealtimeShadows, 0x0C);
 MW_ASSERT_OFFSET(ShadowManager, m_spShieldShadow, 0x58);
 MW_ASSERT_OFFSET(ShadowManager, m_pOverlayRoot, 0x64);
+MW_ASSERT_OFFSET(ShadowManager, m_bRefresh, 0x6C);
 
 #endif // GAME_SHADOW_MANAGER_H

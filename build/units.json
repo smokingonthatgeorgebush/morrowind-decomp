@@ -7345,7 +7345,7 @@
       "functions": [
         {
           "address": "0x0045d460",
-          "name": "?ForwardWithMobilePlayer@@YAPAXPAXHHH@Z"
+          "name": "?GetPlacePositionNearPlayer@@YAPAVNiPoint3@@PAV1@PAVPhysicalObject@@MH@Z"
         }
       ]
     },
@@ -119319,6 +119319,60 @@
       ]
     },
     {
+      "source": "src/game/equipment_stack.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00465420",
+          "name": "?CanonicalCopy@EquipmentStack@@SAPAU1@PAU1@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/water_walking_end.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00466a60",
+          "name": "?CanEndWaterWalking@@YA_NPAVMobileActor@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/spell_effects_summon.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004664c0",
+          "name": "?SummonCreature@@YAXPAVMagicSourceInstance@@PAUMagicEffectInstance@@HPBD@Z"
+        },
+        {
+          "address": "0x00466760",
+          "name": "?UnsummonCreature@@YAXPAVMagicSourceInstance@@PAUMagicEffectInstance@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/spell_effect_vampirism.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00464280",
+          "name": "?SpellEffectVampirism@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/spell_effects_bound_armor.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00465de0",
+          "name": "?SwapBoundArmor@@YA_NPAUMagicEffectInstance@@PBD1@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
@@ -124635,6 +124689,10 @@
         {
           "address": "0x004650d0",
           "name": "?EndCommand@@YAXPAVMagicSourceInstance@@PAUMagicEffectInstance@@@Z"
+        },
+        {
+          "address": "0x00465f80",
+          "name": "?RemoveBoundArmor@@YAXPAUMagicEffectInstance@@@Z"
         }
       ]
     },

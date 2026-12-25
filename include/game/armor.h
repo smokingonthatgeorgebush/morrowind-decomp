@@ -10,6 +10,21 @@ class BodyPartManager;
 class MobileActor;
 class NPC;
 
+// The slots, as in g_apcArmorSlotNames.
+enum {
+    ARMOR_SLOT_HELMET = 0,
+    ARMOR_SLOT_CUIRASS = 1,
+    ARMOR_SLOT_LEFT_PAULDRON = 2,
+    ARMOR_SLOT_RIGHT_PAULDRON = 3,
+    ARMOR_SLOT_GREAVES = 4,
+    ARMOR_SLOT_BOOTS = 5,
+    ARMOR_SLOT_LEFT_GAUNTLET = 6,
+    ARMOR_SLOT_RIGHT_GAUNTLET = 7,
+    ARMOR_SLOT_SHIELD = 8,
+    ARMOR_SLOT_LEFT_BRACER = 9,
+    ARMOR_SLOT_RIGHT_BRACER = 10
+};
+
 // The weight GMST of each armour slot (iHelmWeight, iCuirassWeight, ...).
 extern int g_aiArmorSlotWeightGMSTs[];   // 0x007944cc
 
