@@ -132,7 +132,7 @@ bool UI_DifficultySlider() {   // 0x00602300
     Element* pSlider = pMenu->Get58(g_idMenuPrefs_DifficultySlider);
     Element* pValue = pMenu->Get58(g_idMenuPrefs_DifficultyValue);
     g_pWorldController->m_fDifficulty = GetDifficulty(pSlider);
-    sprintf(pcText, "%s (%d)", (const char*)g_pWorldController->GetGameSettingValue(0x370),
+    sprintf(pcText, "%s (%d)", (const char*)g_pWorldController->GetGameSettingValue(GMST_sDifficulty),
         (int)(g_pWorldController->m_fDifficulty * 100.0f));
     pValue->SetText(pcText);
     return true;

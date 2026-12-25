@@ -34,7 +34,7 @@ void UI_FadeHealthBar() {                       // 0x005f74c0
                 pBar->SetFlag57F2(0);
                 pMenu->PerformLayout(1);
             } else {
-                float fAlpha = (g_fFillShowSeconds / g_pWorldController->GetFloatGameSetting(0x4d3) + 1.0f) * 0.5f;
+                float fAlpha = (g_fFillShowSeconds / g_pWorldController->GetFloatGameSetting(GMST_fNPCHealthBarFade) + 1.0f) * 0.5f;
                 if (fAlpha < 1.0f) {
                     pMenu->TimingUpdate();
                     PropertyValue kAlpha;
@@ -103,7 +103,7 @@ bool UI_OpenContentsReference(int iA, int iB, int iC, int iD, int iE) {   // 0x0
         if (pReference) {
             if (bShadows) ((ShadowManager*)g_pWorldController->m_pShadowManager)->SetUseRealtimeShadows(false);
             if (!pReference->Open(true, true, true)) {
-                UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x355), 0, true);
+                UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sDisposeCorpseFail), 0, true);
             }
             if (bShadows) {
                 ((ShadowState*)g_pWorldController->m_pShadowManager)->Unmark();

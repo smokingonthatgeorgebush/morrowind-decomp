@@ -54,7 +54,7 @@ void __cdecl UI_ShowQuantityMenu(const char* pcName, int iUnused, void* pfnDone,
     kOn.m_iInteger = UI_PROPERTY_TRUE;
     pMenu->SetProperty((Property)(unsigned short)g_idMenuQuantity_is_new_inv, kOn, 0x10);
     if (iMax > 10) pScroll->SetProperty((Property)(unsigned short)g_idPartScrollBar_jump_x, iMax / (iMax / 2), 1);
-    pMessage->SetText(!acName[0] ? (const char*)g_pWorldController->GetGameSettingValue(0x2DE) : acName);
+    pMessage->SetText(!acName[0] ? (const char*)g_pWorldController->GetGameSettingValue(GMST_sNoName) : acName);
     sprintf(pcBuffer, "%i", iMax);
     pAmount->SetText(pcBuffer);
     iMax--;

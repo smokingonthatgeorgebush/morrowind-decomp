@@ -17,12 +17,12 @@ int __cdecl UI_CountSkillSlots(int);   // 0x005ba7b0
 
 bool UI_CheckChargenPicks() {
     if (g_pUnknown7D32D0->m_iBegin == g_pUnknown7D32D0->m_iEnd) {
-        UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x216), 0, true);
+        UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sNotifyMessage25), 0, true);
         return false;
     }
     for (int i = 0; i < 5; ++i) {
         if (UI_CountSkillSlots(g_pUnknown7D32D0->m_aPairs[i].m_iSecond) > 1 || UI_CountSkillSlots(g_pUnknown7D32D0->m_aPairs[i].m_iFirst) > 1) {
-            UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x215), 0, true);
+            UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sNotifyMessage24), 0, true);
             return false;
         }
     }

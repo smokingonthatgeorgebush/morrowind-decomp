@@ -34,7 +34,7 @@ extern UI_ID g_idMenuTimePass_scrollbar;        // 0x007d74a4
 extern int g_iUnknown7D7534;                    // 0x007d7534: the hours left
 extern bool g_bMessageKeepMenuMode;             // 0x007d49e8
 extern int g_iUnknown7BC068;                    // 0x007bc068
-void __cdecl FUN_00634d40();                    // 0x00634d40
+void __cdecl UI_UpdateTimePass();                    // 0x00634d40
 
 void UI_EndTimePass() {                         // 0x00634fa0
     Element* pMenu = UI_FindMenu(g_idMenuTimePass);
@@ -45,7 +45,7 @@ void UI_EndTimePass() {                         // 0x00634fa0
         g_iUnknown7D7534 = (int)pSlider->GetProperty(kCurrent, 2, 0, 0).m_fFloat;
         DeferredCall kCall;
         kCall.m_pElement = pMenu;
-        kCall.m_pfnHandler = FUN_00634d40;
+        kCall.m_pfnHandler = UI_UpdateTimePass;
         if (g_pWorldController->m_bShadows) {
             ((ShadowState*)g_pWorldController->m_pShadowManager)->Unmark();
             ((ShadowManager*)g_pWorldController->m_pShadowManager)->SetUseRealtimeShadows(true);
@@ -122,7 +122,7 @@ bool UI_BeginRebind(Element* pElement, int iA, int iB, int iC, Element* pSource)
     UI_MarkThreeElements();
     g_pWorldController->m_pInputController->FlushKeyboardInput();
     g_pWorldController->m_pMouseController->SetCursor(-1, 0);
-    UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x288), 0, true);
+    UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sControlsMenu3), 0, true);
     pMenu->PerformLayout(1);
     pMenu->SetProperty((Property)(unsigned short)g_idMenuCtrls_action_number, (int)pKey, 8);
     PropertyValue kNone;

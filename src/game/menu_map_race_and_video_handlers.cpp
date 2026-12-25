@@ -63,7 +63,7 @@ void UI_RefreshRaceSexMenu() {                  // 0x0060bcb0
         PropertyKey kOk;
         kOk.m_id = g_idMenuRaceSex_Okbutton;
         Element* pOk = (Element*)pMenu->GetProperty(kOk, 8, 0, 0).m_pPointer;
-        pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1D));
+        pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sNext));
         pOk->SetProperty(UI_PROPERTY_CLICK, (int)UI_StatReviewEvent, 0x20);
         pMenu->PerformLayout(1);
     }

@@ -17,7 +17,7 @@ struct UI_MagicRow {
 };
 
 void __cdecl UI_FadeMagicEntry(int iSource, int iIndex, float fCharge) {   // 0x005e5f60
-    float fMaximum = (float)floor(g_pWorldController->GetFloatGameSetting(0x5AF));
+    float fMaximum = (float)floor(g_pWorldController->GetFloatGameSetting(GMST_fMagicStartIconBlink));
     bool bFound = false;
     Element* pMenu = UI_FindMenu(g_idMenuMagic);
     for (IteratedList::Node* p = g_kBirthSignList.GetFirst(); p && !bFound; p = g_kBirthSignList.GetNext()) {

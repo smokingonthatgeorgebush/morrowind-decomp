@@ -1798,3 +1798,41 @@ fields one by one. Returning an `NiPoint3` copies all three through registers
 `fld [w]; fadd [l]` with the same operand first on every axis is
 `v.x = w.x; v.x += l.x;`. With `v.x = w.x + l.x`, VC6 picks the order for each
 axis itself (`CanTravelOn`).
+
+## Choosing one of two values: which form was it?
+
+`bool b = true; if (c) b = x;` puts 1 in a register before the test, and VC6
+then uses that register as the mask (`test bl,ah` for `test ah,1`). Where the
+original sets the register first but still tests with an immediate, the source
+was `if (!c) b = true; else b = x;` (`UpdateAttackSwing`). Try the initial
+value, both orders of if/else and `?:`; all four compile differently.
+
+## `a[i] += n` against `a[i] = a[i] + n`
+
+`+=` takes the element's address once (`lea ebx,[esi+ecx*4+58Ch]`). An index
+kept in a register, with the element read and written through
+`[esi+ebx*4+58Ch]`, is the sum written out, here with a getter for the index:
+`a[p->GetSpecialization()] = a[p->GetSpecialization()] + n;`
+(`ProgressSkillLevelIfRequirementsMet`).
+
+## A member read again on every use
+
+Where the original reloads `[edi+4]` in the loop test, the body and the call,
+there was no local for it. A cached pointer is the usual reason for code that is
+a few bytes short (`RemoveItemDataFromStack`).
+
+## Getters inside getters
+
+Functions that reach their data through several objects used a getter at each
+step: `g_pDataHandler->GetNonDynamicData()->GetGameFiles()`. One getter alone may
+change nothing, so try them together. Reading a record's text back from its
+source file (`LoadBookText`, `DialogueInfo::LoadId`, `DialogueInfo::GetText`)
+always goes this way. Two more details from there: a new object is kept in its
+own local until it is set up, and then assigned (`LoadId`); and a pointer loaded
+between two tests was declared in a block between them (`GetText`).
+
+## A float result compared by the caller
+
+When an inlined function's default result stays on the x87 stack
+(`fld zero; fst [d]`), it has one result variable and one return, and the caller
+keeps the result in a local before comparing it (`IsSwimmingDepthAt`).

@@ -73,22 +73,19 @@ void DestroyTextureGrid(TextureGrid* pGrid) {   // 0x0064f770
     }
 }
 
-struct DeletableObject {
-    virtual ~DeletableObject();
-};
+// The race menu's choices, and the preview of the current ones.
+extern IteratedList* g_pRaceSexFaceList;        // 0x007d57b4
+extern IteratedList* g_pRaceSexHairList;        // 0x007d57e0
+void UI_RaceSexReleaseHead();                   // 0x0060b5a0
+void UI_RaceSexReleaseHair();                   // 0x0060b670
 
-extern DeletableObject* g_pFirstWindow;         // 0x007d57b4
-extern DeletableObject* g_pSecondWindow;        // 0x007d57e0
-void ShutdownWindowsFirst();                    // 0x0060b5a0
-void ShutdownWindowsSecond();                   // 0x0060b670
-
-void DeleteWindows() {                          // 0x0060b130
-    delete g_pFirstWindow;
-    g_pFirstWindow = 0;
-    delete g_pSecondWindow;
-    g_pSecondWindow = 0;
-    ShutdownWindowsFirst();
-    ShutdownWindowsSecond();
+void UI_RaceSexFreeParts() {                    // 0x0060b130
+    delete g_pRaceSexFaceList;
+    g_pRaceSexFaceList = 0;
+    delete g_pRaceSexHairList;
+    g_pRaceSexHairList = 0;
+    UI_RaceSexReleaseHead();
+    UI_RaceSexReleaseHair();
 }
 
 struct ListOwnerObject {

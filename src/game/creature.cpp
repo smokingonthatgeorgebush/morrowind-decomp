@@ -78,9 +78,10 @@ bool Creature::IsFlyingNonBiped() {
     return false;
 }
 
-// NOT MATCHING YET (0x0049c3f0): 16 bytes short in the travel destinations:
-// the original reloads the marker for the orientation and keeps the cell in a
-// stack slot as well as a register.
+// NOT MATCHING YET (0x0049c3f0): 10 bytes short; all that is left is that the
+// original loads the marker again for the orientation and copies that through a
+// pointer. Copying it with memcpy or as a Vector3 gives the pointer but not the
+// second load; getters, a struct for the pair and constructors give neither.
 bool Creature::SaveRecordSpecific(TES3File* pFile) {
     WriteFileHeader(pFile);
     pFile->WriteChunkData('EMAN', PhysicalObject::GetObjectID(), lstrlenA(PhysicalObject::GetObjectID()) + 1);
@@ -114,8 +115,8 @@ bool Creature::SaveRecordSpecific(TES3File* pFile) {
                 akPlacement[1] = pDestination->m_pMarker->m_kOrientation;
                 pFile->WriteChunkData('TDOD', akPlacement, sizeof(akPlacement));
                 if (pDestination->m_pCell && pDestination->m_pCell->IsInterior()) {
-                    Cell* pCell = pDestination->m_pCell;
-                    pFile->WriteChunkData('MAND', pCell->GetObjectID(), strlen(pCell->GetObjectID()) + 1);
+                    pFile->WriteChunkData('MAND', pDestination->m_pCell->GetObjectID(),
+                        strlen(pDestination->m_pCell->GetObjectID()) + 1);
                 }
             }
         }

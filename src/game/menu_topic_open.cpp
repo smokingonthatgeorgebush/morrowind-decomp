@@ -17,6 +17,7 @@ void UI_TopicReflow();                              // 0x00636540
 
 // NOT MATCHING YET (0x00635fa0): 1 byte short; the original cleans up the stack
 // separately after creating the menu and after the content check, ours merges the two.
+// Creating the menu through inline helpers or in a block of its own changes nothing.
 void __cdecl UI_OpenTopicMenu(int iActor) {   // 0x00635fa0
     if (iActor) {
         Element* pMenu = UI_FindMenu(g_idMenuTopic);

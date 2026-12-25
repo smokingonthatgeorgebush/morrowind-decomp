@@ -28,7 +28,7 @@ void UI_EnchantCastTypeClick(int iA, int iB, int iC, int iD, int iE);   // 0x005
 void __cdecl UI_SetPartSelectState1(Element*, bool);   // 0x0064caa0
 void __cdecl UI_SetPartSelectState4(Element*, bool);   // 0x0064cb20
 void __cdecl TES3_ui_updateTextSelectColorForState(Element* pElement, int iProperty, int iA, int iB, Element* pSource);   // 0x0064cb60
-void __cdecl FUN_0064ce30(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x0064ce30
+void __cdecl UI_RefreshTextSelectColour(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x0064ce30
 void UI_RequestClearHelpMenu();                     // 0x00595e20
 void UI_OpenInputSaveMenu(Element* pEntry);         // 0x005c8c60
 
@@ -74,7 +74,7 @@ bool __cdecl UI_SaveOverClick(int iA, int iB, int iC, int iD, Element* pEntry) {
                     TES3_ui_updateTextSelectColorForState(pOld, UI_PROPERTY_IDLE, 0, 0, pOld);
                 }
                 UI_SetPartSelectState4(pEntry, 0);
-                FUN_0064ce30(pEntry, 0, 0, 0, pEntry);
+                UI_RefreshTextSelectColour(pEntry, 0, 0, 0, pEntry);
                 pList->SetProperty((Property)(unsigned short)g_idMenuSave_savegame, (int)pEntry, 8);
                 UI_RequestClearHelpMenu();
                 UI_OpenInputSaveMenu(pEntry);

@@ -8,8 +8,8 @@ int WeatherController::GetNextWeatherIndex() {
 }
 
 void WeatherController::UpdateMoons(int iArg) {
-    m_pMoonSecunda->FUN_00444e20(iArg);
-    m_pMoonMasser->FUN_00444e20(iArg);
+    m_pMoonSecunda->Update(iArg);
+    m_pMoonMasser->Update(iArg);
 }
 
 void WeatherRain::StopAmbientSound() {

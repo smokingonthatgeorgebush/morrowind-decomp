@@ -106,7 +106,7 @@ bool UI_OverwriteChosenSave() {   // 0x00611a60
         if (!pData->SaveGame(pcPath, pcName)) {
             char* pcMessage = g_kThreadSafeStringBuffer.Get();
             sprintf(pcMessage, g_acUnknown7D5C44);
-            UI_ShowQuestionBox(pcMessage, (const char*)g_pWorldController->GetGameSettingValue(0x1A), 0);
+            UI_ShowQuestionBox(pcMessage, (const char*)g_pWorldController->GetGameSettingValue(GMST_sOK), 0);
         } else {
             Element* pList = UI_FindMenu(g_idMenuSave);
             if (pList) {

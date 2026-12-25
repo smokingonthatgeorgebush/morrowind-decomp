@@ -81,7 +81,7 @@ void Faction::SetPlayerExpelled(bool bExpelled) {
     char* pcMessage = g_kThreadSafeStringBuffer.Get();
     if (bExpelled) {
         m_uiPlayerMembershipFlags |= 2;
-        sprintf(pcMessage, "%s%s", (const char*)g_pWorldController->GetGameSettingValue(75), GetObjectID());
+        sprintf(pcMessage, "%s%s", (const char*)g_pWorldController->GetGameSettingValue(GMST_sExpelledMessage), GetObjectID());
         UI_ShowMessageBox(pcMessage, 0, true);
     } else {
         m_uiPlayerMembershipFlags &= ~2;

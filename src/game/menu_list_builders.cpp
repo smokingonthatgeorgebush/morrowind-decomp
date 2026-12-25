@@ -45,7 +45,7 @@ void UI_ShowSkillServiceList(Element* pActorElement) {
         pRow->SetAutoWidth(true);
         pRow->SetAutoHeight(true);
         pRow = pRow->CreateWidget((UI_ID)UI_PROPERTY_NULL, (int)UI_CreatePartTextSelect, 0);
-        pRow->SetText((const char*)g_pWorldController->GetGameSettingValue(0x380 + i));
+        pRow->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sSkillBlock + i));
         pRow->SetProperty((Property)(unsigned short)g_idMenuSkillsList_ListNumber, i, 1);
         pRow->SetProperty(UI_PROPERTY_CLICK, (int)UI_SpellmakingPickSkill, 0x20);
     }
@@ -76,7 +76,7 @@ void UI_FillControlsList() {
                 pLine->SetProperty(UI_PROPERTY_ALIGN_X, kLeft, 2);
                 pLine->SetProperty(UI_PROPERTY_CLICK, (int)UI_BeginRebind, 0x20);
                 Element* pLabel = pLine->CreateLabel(UI_RegisterID("label"),
-                    (const char*)g_pWorldController->GetGameSettingValue(0x78 + i), 0, 0);
+                    (const char*)g_pWorldController->GetGameSettingValue(GMST_sForward + i), 0, 0);
                 pLabel->SetProperty(UI_PROPERTY_CLICK, kPass, 0x10);
                 pLabel->SetProperty((Property)(unsigned short)g_idMenuCtrls_action_number, i, 1);
                 Element* pHilite = pLine->CreateRect(UI_RegisterID("hilite"), 0, 0);

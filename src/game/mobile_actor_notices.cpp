@@ -53,13 +53,13 @@ void MobileActor::ApplyEquippedConstantEffectEnchantments() {
 }
 
 float MobileNPC::CalculateWalkSpeed() {             // 0x00526f70
-    float fSpeed = g_pWorldController->GetFloatGameSetting(0x3B9);
+    float fSpeed = g_pWorldController->GetFloatGameSetting(GMST_fMinWalkSpeed);
     Statistic* pSpeed = &m_akAttributes[4];
-    float fRange = g_pWorldController->GetFloatGameSetting(0x3BA) - g_pWorldController->GetFloatGameSetting(0x3B9);
+    float fRange = g_pWorldController->GetFloatGameSetting(GMST_fMaxWalkSpeed) - g_pWorldController->GetFloatGameSetting(GMST_fMinWalkSpeed);
     fSpeed += fRange * (pSpeed->GetCurrent() * 0.01f);
     float fEncumbrance = m_kEncumbrance.GetNormalized();
-    fSpeed *= 1.0f - g_pWorldController->GetFloatGameSetting(0x3BD) * fEncumbrance;
-    if (GetMovementBit(10)) fSpeed *= g_pWorldController->GetFloatGameSetting(0x4AF);
+    fSpeed *= 1.0f - g_pWorldController->GetFloatGameSetting(GMST_fEncumberedMoveEffect) * fEncumbrance;
+    if (GetMovementBit(10)) fSpeed *= g_pWorldController->GetFloatGameSetting(GMST_fSneakSpeedMultiplier);
     if (fSpeed < 0.0f) fSpeed = 0.0f;
     return fSpeed;
 }

@@ -26,25 +26,25 @@ bool UI_ShowEnchantCastTypeHelp(Element* pElement, int iA, int iB, int iC, Eleme
         int iTag = pSource->GetProperty(kTag, 1, 0, 0).m_iInteger;
         if (iTag) switch (iTag) {
         case 1: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
-                    (const char*)g_pWorldController->GetGameSettingValue(0x29A), 0, 0); break;
+                    (const char*)g_pWorldController->GetGameSettingValue(GMST_sEnchantmentHelp1), 0, 0); break;
         case 2: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
-                    (const char*)g_pWorldController->GetGameSettingValue(0x29B), 0, 0); break;
+                    (const char*)g_pWorldController->GetGameSettingValue(GMST_sEnchantmentHelp2), 0, 0); break;
         case 3: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
-                    (const char*)g_pWorldController->GetGameSettingValue(0x29C), 0, 0); break;
+                    (const char*)g_pWorldController->GetGameSettingValue(GMST_sEnchantmentHelp3), 0, 0); break;
         case 4: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
-                    (const char*)g_pWorldController->GetGameSettingValue(0x29D), 0, 0); break;
+                    (const char*)g_pWorldController->GetGameSettingValue(GMST_sEnchantmentHelp4), 0, 0); break;
         case 5: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
-                    (const char*)g_pWorldController->GetGameSettingValue(0x29E), 0, 0); break;
+                    (const char*)g_pWorldController->GetGameSettingValue(GMST_sEnchantmentHelp5), 0, 0); break;
         case 6: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
-                    (const char*)g_pWorldController->GetGameSettingValue(0x29F), 0, 0); break;
+                    (const char*)g_pWorldController->GetGameSettingValue(GMST_sEnchantmentHelp6), 0, 0); break;
         case 7: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
-                    (const char*)g_pWorldController->GetGameSettingValue(0x2A0), 0, 0); break;
+                    (const char*)g_pWorldController->GetGameSettingValue(GMST_sEnchantmentHelp7), 0, 0); break;
         case 8: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
-                    (const char*)g_pWorldController->GetGameSettingValue(0x2A1), 0, 0); break;
+                    (const char*)g_pWorldController->GetGameSettingValue(GMST_sEnchantmentHelp8), 0, 0); break;
         case 9: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
-                    (const char*)g_pWorldController->GetGameSettingValue(0x2A2), 0, 0); break;
+                    (const char*)g_pWorldController->GetGameSettingValue(GMST_sEnchantmentHelp9), 0, 0); break;
         case 10: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
-                    (const char*)g_pWorldController->GetGameSettingValue(0x2A3), 0, 0); break;
+                    (const char*)g_pWorldController->GetGameSettingValue(GMST_sEnchantmentHelp10), 0, 0); break;
         }
     }
     return true;
@@ -66,17 +66,17 @@ bool UI_ShowSpellmakingHelp(Element* pElement, int iA, int iB, int iC, Element* 
         int iTag = pSource->GetProperty(kTag, 1, 0, 0).m_iInteger;
         if (iTag) switch (iTag) {
         case 1: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
-                    (const char*)g_pWorldController->GetGameSettingValue(0x2F7), 0, 0); break;
+                    (const char*)g_pWorldController->GetGameSettingValue(GMST_sSpellmakingHelp1), 0, 0); break;
         case 2: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
-                    (const char*)g_pWorldController->GetGameSettingValue(0x2F8), 0, 0); break;
+                    (const char*)g_pWorldController->GetGameSettingValue(GMST_sSpellmakingHelp2), 0, 0); break;
         case 3: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
-                    (const char*)g_pWorldController->GetGameSettingValue(0x2F9), 0, 0); break;
+                    (const char*)g_pWorldController->GetGameSettingValue(GMST_sSpellmakingHelp3), 0, 0); break;
         case 4: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
-                    (const char*)g_pWorldController->GetGameSettingValue(0x2FA), 0, 0); break;
+                    (const char*)g_pWorldController->GetGameSettingValue(GMST_sSpellmakingHelp4), 0, 0); break;
         case 5: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
-                    (const char*)g_pWorldController->GetGameSettingValue(0x2FB), 0, 0); break;
+                    (const char*)g_pWorldController->GetGameSettingValue(GMST_sSpellmakingHelp5), 0, 0); break;
         case 6: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
-                    (const char*)g_pWorldController->GetGameSettingValue(0x2FC), 0, 0); break;
+                    (const char*)g_pWorldController->GetGameSettingValue(GMST_sSpellmakingHelp6), 0, 0); break;
         }
     }
     return true;

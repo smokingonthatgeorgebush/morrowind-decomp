@@ -10,7 +10,6 @@ extern UI_ID g_idMenuPrefs;                 // 0x007d522c
 extern UI_ID g_idMenuPrefs_Aislider;        // 0x007d512c
 extern UI_ID g_idPartScrollBar_current;     // 0x007d8078
 
-
 void UI_OpenPrefsMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuPrefs);
     if (!pMenu) {
@@ -69,10 +68,10 @@ bool UI_PrefsToggleQuickSaveWhenResting(Element* pButton) {
         Element* pTop = pButton->GetTopLevelParent();
         pTop->TimingUpdate();
         if (g_pWorldController->m_bQuickSaveWhenResting) {
-            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(0x47));
+            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOff));
             g_pWorldController->m_bQuickSaveWhenResting = false;
         } else {
-            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(0x46));
+            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOn));
             g_pWorldController->m_bQuickSaveWhenResting = true;
         }
         pTop->PerformLayout(1);
@@ -85,10 +84,10 @@ bool UI_PrefsToggleUseBestAttack(Element* pButton) {
         Element* pTop = pButton->GetTopLevelParent();
         pTop->TimingUpdate();
         if (g_pWorldController->m_bUseBestAttack) {
-            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(0x47));
+            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOff));
             g_pWorldController->m_bUseBestAttack = false;
         } else {
-            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(0x46));
+            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOn));
             g_pWorldController->m_bUseBestAttack = true;
         }
         pTop->PerformLayout(1);
@@ -102,10 +101,10 @@ bool UI_PrefsToggleCursorOff(Element* pButton) {
         Element* pTop = pButton->GetTopLevelParent();
         pTop->TimingUpdate();
         if (g_pWorldController->m_bCursorOff) {
-            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(0x46));
+            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOn));
             g_pWorldController->m_bCursorOff = false;
         } else {
-            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(0x47));
+            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOff));
             g_pWorldController->m_bCursorOff = true;
         }
         pTop->PerformLayout(1);
@@ -118,10 +117,10 @@ bool UI_PrefsToggleSubtitles(Element* pButton) {
         Element* pTop = pButton->GetTopLevelParent();
         pTop->TimingUpdate();
         if (g_pWorldController->m_bShowSubtitles) {
-            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(0x47));
+            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOff));
             g_pWorldController->SetShowSubtitles(false);
         } else {
-            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(0x46));
+            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOn));
             g_pWorldController->SetShowSubtitles(true);
         }
         pTop->PerformLayout(1);

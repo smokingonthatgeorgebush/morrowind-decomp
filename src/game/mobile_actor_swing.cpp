@@ -68,7 +68,7 @@ void MobileActor::ResolveSwing() {
 void MobileActor::DamageReadiedWeapon() {
     if (m_pReadiedWeapon && m_pReadiedWeapon->m_pItemData && GetActorBit(13)) {
         if (m_cActorType == 2 && (g_pWorldController->m_pMenuController->m_uiGameplayFlags & 4)) return;
-        int iDamage = (int)(m_kActionData.m_fPhysicalDamage * g_pWorldController->GetFloatGameSetting(0x455));
+        int iDamage = (int)(m_kActionData.m_fPhysicalDamage * g_pWorldController->GetFloatGameSetting(GMST_fWeaponDamageMult));
         if (iDamage <= 0) iDamage = 1;
         m_pReadiedWeapon->m_pItemData->m_iCondition -= iDamage;
         if (m_pReadiedWeapon->m_pItemData->m_iCondition <= 0) {

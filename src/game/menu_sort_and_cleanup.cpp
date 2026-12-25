@@ -284,7 +284,7 @@ void __cdecl UI_RequestClearHelpMenu();                    // 0x00595e20
 void __cdecl UI_SetPartSelectState1(Element* pElement, bool bForward);
 void __cdecl UpdateTextSelectColorForState(Element* pElement, short sProperty, int iFirst, int iSecond, Element* pItem);
 void __cdecl UI_SetPartSelectState4(Element* pElement, bool bForward);
-void __cdecl FUN_0064ce30(Element* pElement, int iFirst, int iSecond, int iThird, Element* pOther);
+void __cdecl UI_RefreshTextSelectColour(Element* pElement, int iFirst, int iSecond, int iThird, Element* pOther);
 void __cdecl UI_OpenInputSaveMenu(Element* pElement);
 
 bool UI_PickSaveGame(int iFirst, int iSecond, int iThird, int iFourth, Element* pElement) {   // 0x00611890
@@ -300,7 +300,7 @@ bool UI_PickSaveGame(int iFirst, int iSecond, int iThird, int iFourth, Element* 
             UpdateTextSelectColorForState((Element*)pItem, (short)0x8032, 0, 0, (Element*)pItem);
         }
         UI_SetPartSelectState4(pElement, false);
-        FUN_0064ce30(pElement, 0, 0, 0, pElement);
+        UI_RefreshTextSelectColour(pElement, 0, 0, 0, pElement);
         PropertyValue kValue;
         kValue.m_pPointer = pElement;
         pMenu->SetProperty((Property)(unsigned short)g_idMenuSave_savegame, kValue, 8);

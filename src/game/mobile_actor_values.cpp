@@ -10,7 +10,7 @@
 // is reset.
 bool MobileActor::IsCorpseExpired(float fHour) {
     float fAge = fHour - (unsigned short)m_sCorpseHourstamp;
-    if (fAge > g_pWorldController->GetFloatGameSetting(0x435)) return true;
+    if (fAge > g_pWorldController->GetFloatGameSetting(GMST_fCorpseClearDelay)) return true;
     if ((unsigned short)m_sCorpseHourstamp > fHour) m_sCorpseHourstamp = 0;
     return false;
 }

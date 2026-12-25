@@ -87,9 +87,9 @@ bool UI_CtrlsConfirmEvent(Element* pOwner, int iEvent, int iData0, int iData1, E
 
 // Opens a yes/no message box; the answer goes to UI_CtrlsConfirmEvent.
 bool UI_CtrlsAskConfirm() {
-    UI_ShowQuestionBox((const char*)g_pWorldController->GetGameSettingValue(0x23F),
-                 (const char*)g_pWorldController->GetGameSettingValue(0x44),
-                 (const char*)g_pWorldController->GetGameSettingValue(0x45), 0);
+    UI_ShowQuestionBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sNotifyMessage66),
+                 (const char*)g_pWorldController->GetGameSettingValue(GMST_sYes),
+                 (const char*)g_pWorldController->GetGameSettingValue(GMST_sNo), 0);
     Element* pMessage = UI_FindMenu(g_idMenuMessage);
     pMessage->SetProperty(g_idMenuMessage_on_result, (int)&UI_CtrlsConfirmEvent, 0x20);
     return true;

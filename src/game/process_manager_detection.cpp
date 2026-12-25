@@ -49,7 +49,7 @@ void ProcessManager::CheckAlarmRadius(MobileActor* pActor, IteratedList* pResult
             if (pPlanner) {
                 MobileActor* pMobile = pPlanner->m_pMobileActor;
                 if (pMobile && IsSimulated(pMobile) && pMobile->m_cActorType != 0 && pMobile != pActor) {
-                    float fRadius = g_pWorldController->GetFloatGameSetting(0x492);
+                    float fRadius = g_pWorldController->GetFloatGameSetting(GMST_fAlarmRadius);
                     if (!g_pDataHandler->m_pCurrentInteriorCell || pActor->GetCell() == pMobile->GetCell()) {
                         if (GetDistance(pActor->GetReferencePosition(), pMobile->GetReferencePosition()) <= fRadius) {
                             pResults->AddTail(pPlanner);

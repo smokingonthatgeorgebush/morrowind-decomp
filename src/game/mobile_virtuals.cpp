@@ -161,7 +161,7 @@ int MobileCreature::GetWeaponAttackMin() {
     case 3:
     case 4:
         if (m_pReadiedWeapon) return MobileActor::GetWeaponAttackMin();
-        return (int)(m_akSkillGroups[0].GetCurrent() * g_pWorldController->GetFloatGameSetting(GMST_fCreatureWeaponDamageMinMult));
+        return (int)(m_akSkillGroups[0].GetCurrent() * g_pWorldController->GetFloatGameSetting(GMST_fMinHandToHandMult));
     }
     return 0;
 }
@@ -179,7 +179,7 @@ int MobileCreature::GetWeaponAttackMax() {
     case 3:
     case 4:
         if (m_pReadiedWeapon) return MobileActor::GetWeaponAttackMax();
-        return (int)(m_akSkillGroups[0].GetCurrent() * g_pWorldController->GetFloatGameSetting(GMST_fCreatureWeaponDamageMaxMult));
+        return (int)(m_akSkillGroups[0].GetCurrent() * g_pWorldController->GetFloatGameSetting(GMST_fMaxHandToHandMult));
     }
     return 0;
 }

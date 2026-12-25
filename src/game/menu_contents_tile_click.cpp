@@ -37,7 +37,7 @@ bool __cdecl UI_ContentsTileClicked(Element* pElement, int iA, int iB, int iC, E
             if (!pTile) return true;
             Element* pTileElement = pTile->m_pElement;
             if (pTile->m_bIsBoundItem) {
-                UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x27C), 0, true);
+                UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sContentsMessage1), 0, true);
                 return true;
             }
             int iModifiers = g_pWorldController->m_pMenuController->m_pMenuInputController->m_iUnknown9C;

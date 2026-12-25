@@ -55,7 +55,7 @@ bool __cdecl UI_LevelUpUndoPick(Element* pElement, int iEvent, int iData0, int i
             PropertyKey kList = *(PropertyKey*)&g_idMenuLevelUp_ListNumber;
             int i = pAttribute->GetProperty(kList, 1, 0, 0).m_iInteger;
             int iValue = (int)((UI_Statistic*)&g_pWorldController->GetMobilePlayer()->m_akAttributes[i])->GetRatio();
-            sprintf(pcBuffer, "%s %d", g_pWorldController->GetGameSettingValue(0x378 + i), iValue);
+            sprintf(pcBuffer, "%s %d", g_pWorldController->GetGameSettingValue(GMST_sAttributeStrength + i), iValue);
             pAttribute->SetText(pcBuffer);
             pTop->PerformLayout(1);
         }

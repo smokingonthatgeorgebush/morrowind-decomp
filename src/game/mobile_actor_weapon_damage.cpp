@@ -75,7 +75,7 @@ float MobileActor::ApplyFatigueDamage(float fDamage, float fSwing, bool bAlwaysP
     if (fSwing > 0.0f && IsNotKnockedDownOrOut()) {
         if ((unsigned char)GetAnimationAttachment()->m_acCurrentAnimGroup[0] < 0x13
             || (unsigned char)GetAnimationAttachment()->m_acCurrentAnimGroup[0] > 0x1A) {
-            if (bAlwaysPlayHitVoice || TES3_Rand(0) % 100 < g_pWorldController->GetGameSettingValue(0x45E)) PlayVoiceover(4);
+            if (bAlwaysPlayHitVoice || TES3_Rand(0) % 100 < g_pWorldController->GetGameSettingValue(GMST_iVoiceHitOdds)) PlayVoiceover(4);
             if (m_cActorType == 0) {
                 switch (m_kActionData.m_ucAnimStateAttack) {
                 case 2: case 3: case 4: case 5: case 6: case 7: case 10: case 11: case 16:
@@ -100,7 +100,8 @@ static inline bool HasTargetEffect(Spell* pSpell) {
 // except the ammunition multiply: after fmul [ammo+0x60] the original leaves
 // a dead add eax,0x54 (the ammunition's &m_fWeight) and holds the ammunition
 // in eax (ours edx). Tried: reusing pWeapon, an EquipmentStack local, and
-// a Weapon local with the product reversed. Keeping fReach live on the x87
+// a Weapon local with the product reversed, and a WeaponStats pointer for
+// either or both weapons (tested for null it is 406 bytes). Keeping fReach live on the x87
 // stack (no early returns in the weapon branch) and the inline
 // HasTargetEffect fixed the rest.
 float MobileActor::GetAttackReach() {

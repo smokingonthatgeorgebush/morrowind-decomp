@@ -231,7 +231,7 @@ SPELL_EFFECT(SpellEffectLevitate) {
         pMobile->SetLevitating(*piLevitate > 0);
         if (!pMobile->GetMovementBit(13) && !pMobile->GetMovementSwimming()) pMobile->JumpingFalling(true);
     } else {
-        UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x242), 0, true);
+        UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sLevitateDisabled), 0, true);
         pInstance->m_iState = MAGIC_EFFECT_STATE_RETIRED;
         if (pInstance->m_pVisual) {
             g_pWorldController->m_pVFXManager->Remove(pInstance->m_pVisual);
@@ -506,7 +506,7 @@ SPELL_EFFECT(SpellEffectLock) {
     pLock->m_iLevel = iLevel;
     pInstance->m_pTarget->SetObjectModified(true);
     EFFECT_SOUND(pInstance->m_pTarget, "Open Lock")
-    UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x5AA), 0, true);
+    UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sMagicLockSuccess), 0, true);
     g_pGame->ClearTarget();
 }
 
@@ -531,7 +531,7 @@ SPELL_EFFECT(SpellEffectSoultrap) {
             if (pData->m_iSoul) return;
         }
         if (pCaster == g_pWorldController->GetMobilePlayer()) {
-            UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x5A9), 0, true);
+            UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sMagicInvalidTarget), 0, true);
         }
         pInstance->m_fCumulativeMagnitude = 0.0f;
         pInstance->m_iState = MAGIC_EFFECT_STATE_RETIRED;

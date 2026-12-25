@@ -50,7 +50,7 @@ bool NAME() { \
         } \
         if (!((SaveGameData*)g_pDataHandler->m_pNonDynamicData)->SaveGame(g_acAutoSaveName, g_acAutoSaveName) && \
             !UI_FindMenu(g_idMenuMessage)) { \
-            UI_ShowQuestionBox(g_acUnknown7D5C44, (const char*)g_pWorldController->GetGameSettingValue(0x1A), 0); \
+            UI_ShowQuestionBox(g_acUnknown7D5C44, (const char*)g_pWorldController->GetGameSettingValue(GMST_sOK), 0); \
         } \
     } \
     MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer(); \
@@ -78,7 +78,7 @@ bool UI_StartRestingUntilHealed() {   // 0x00610640
         }
         if (!((SaveGameData*)g_pDataHandler->m_pNonDynamicData)->SaveGame(g_acAutoSaveName, g_acAutoSaveName) &&
             !UI_FindMenu(g_idMenuMessage)) {
-            UI_ShowQuestionBox(g_acUnknown7D5C44, (const char*)g_pWorldController->GetGameSettingValue(0x1A), 0);
+            UI_ShowQuestionBox(g_acUnknown7D5C44, (const char*)g_pWorldController->GetGameSettingValue(GMST_sOK), 0);
         }
     }
     MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer();

@@ -41,7 +41,7 @@ void ActorAnimationController::StartCastAnimation() {
         iReleaseAction = 13;
         iStartAction = 12;
         if (m_pMobileActor->m_cActorType == 1 && m_pMobileActor->m_kActionData.m_pTarget->m_cActorType != 0) {
-            if (TES3_Rand(0) % 100 < g_pWorldController->GetGameSettingValue(0x45D)) m_pMobileActor->PlayVoiceover(5);
+            if (TES3_Rand(0) % 100 < g_pWorldController->GetGameSettingValue(GMST_iVoiceAttackOdds)) m_pMobileActor->PlayVoiceover(5);
         }
         break;
     }

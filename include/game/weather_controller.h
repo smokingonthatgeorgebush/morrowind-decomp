@@ -18,7 +18,7 @@ class WeatherController;
 
 // What the controller keeps per moon (working name).
 struct Moon {
-    void FUN_00444e20(int iArg);           // 0x00444e20
+    void Update(int iArg);                 // 0x00444e20: picks the texture for the phase
     // The TurnMoonRed and TurnMoonWhite script functions. Working names.
     void TurnRed();                        // 0x00445760
     void TurnWhite();                      // 0x00445770

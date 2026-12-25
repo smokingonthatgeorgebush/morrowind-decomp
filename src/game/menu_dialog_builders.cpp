@@ -44,7 +44,7 @@ extern UI_ID g_idPartFillbar_show_text;             // 0x007d7af4
 void __cdecl UI_CreatePartNonDragMenu();                        // 0x00642550
 extern "C" void UI_CreatePartButton();                     // 0x00639420
 extern "C" void UI_CreatePartFillbar(void* pValue);         // 0x0063e640
-void __cdecl FUN_00634d40();                        // 0x00634d40
+void __cdecl UI_UpdateTimePass();                        // 0x00634d40
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
 Element* __cdecl FUN_00642850(Element* pMenu);      // 0x00642850
 
@@ -85,7 +85,7 @@ void UI_BuildClassChoiceMenu(Element* pMenu) {   // 0x005b04c0
     pBack->SetProperty(UI_PROPERTY_ALIGN_Y, kBottom, 2);
     pBack->SetProperty(UI_PROPERTY_NAME, (int)"MenuClassChoice_Backbutton", 8);
     pBack->SetProperty(UI_PROPERTY_CLICK, (int)UI_ClassChoiceCloseA, 0x20);
-    pBack->SetText((const char*)g_pWorldController->GetGameSettingValue(0x79));
+    pBack->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sBack));
 }
 
 void UI_BuildPersuasionMenu(Element* pMenu) {   // 0x005ffaa0
@@ -106,7 +106,7 @@ void UI_BuildPersuasionMenu(Element* pMenu) {   // 0x005ffaa0
     PropertyValue kAlign;
     kAlign.m_fFloat = 0.5f;
     pHeader->SetProperty(UI_PROPERTY_ALIGN_X, kAlign, 2);
-    Element* pTitle = pHeader->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(0x2CC), 0, 0);
+    Element* pTitle = pHeader->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(GMST_sPersuasionMenuTitle), 0, 0);
     pTitle->SetPaletteColour((UI_ID)UI_PROPERTY_HEADER_COLOR);
     pTitle->m_iBorderBottom = 4;
     Element* pList = pMenu->CreateNif(g_idMenuPersuasion_ServiceList, "menu_thin_border.NIF", 0);
@@ -130,13 +130,13 @@ void UI_BuildPersuasionMenu(Element* pMenu) {   // 0x005ffaa0
     kRow.m_iInteger = UI_PROPERTY_LEFT_TO_RIGHT;
     pFooter->SetProperty(UI_PROPERTY_FLOW, kRow, 0x10);
     char* pcBuffer = g_kThreadSafeStringBuffer.Get();
-    sprintf(pcBuffer, "%s: %d", (const char*)g_pWorldController->GetGameSettingValue(0x3A),
+    sprintf(pcBuffer, "%s: %d", (const char*)g_pWorldController->GetGameSettingValue(GMST_sGold),
         g_pWorldController->GetMobilePlayer()->GetGoldHeld());
     Element* pGold = pFooter->CreateLabel((UI_ID)UI_PROPERTY_NULL, pcBuffer, 0, 0);
     pGold->m_iBorderAllSides = 4;
     Element* pOk = pFooter->CreateWidget(g_idMenuPersuasion_Okbutton, (int)UI_CreatePartButton, 0);
     pOk->SetProperty(UI_PROPERTY_CLICK, (int)UI_ClosePersuasionMenuEvent, 0x20);
-    pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34));
+    pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sCancel));
     pOk->m_iBorderAllSides = 4;
 }
 
@@ -185,7 +185,7 @@ void UI_BuildTimePassMenu(Element* pMenu) {   // 0x00634980
     pBar->SetProperty((Property)(unsigned short)g_idPartFillbar_blue, kBlue, 2);
     DeferredCall kCall;
     kCall.m_pElement = pMenu;
-    kCall.m_pfnHandler = FUN_00634d40;
+    kCall.m_pfnHandler = UI_UpdateTimePass;
     ((CallSink*)g_pWorldController->m_pMenuController->m_pMenuInputController)->Push(kCall);
 }
 
@@ -205,7 +205,7 @@ void UI_BuildSwimFillBarMenu(Element* pMenu) {   // 0x0062fdb0
     PropertyValue kCentre;
     kCentre.m_fFloat = 0.5f;
     pFrame->SetProperty(UI_PROPERTY_ALIGN_X, kCentre, 2);
-    pMenu->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(0x36F), 0, 0);
+    pMenu->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(GMST_sBreath), 0, 0);
     Element* pBar = pMenu->CreateWidget(g_idMenuSwimFillBar_fillbar, (int)UI_CreatePartFillbar, 0);
     PropertyValue kWidth;
     kWidth.m_iInteger = 0xC8;
@@ -235,7 +235,7 @@ void UI_BuildSwimFillBarMenu(Element* pMenu) {   // 0x0062fdb0
     kAlpha.m_fFloat = 0.8f;
     pBar->SetProperty((Property)(unsigned short)g_idPartFillbar_alpha, kAlpha, 2);
     PropertyValue kMax;
-    kMax.m_fFloat = g_pWorldController->GetFloatGameSetting(0x3CC);
+    kMax.m_fFloat = g_pWorldController->GetFloatGameSetting(GMST_fHoldBreathTime);
     pBar->SetProperty((Property)(unsigned short)g_idPartFillbar_max, kMax, 2);
     PropertyValue kCurrent;
     kCurrent.m_fFloat = g_pWorldController->GetMobilePlayer()->GetHoldBreathTime();

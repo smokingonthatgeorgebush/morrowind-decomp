@@ -65,7 +65,7 @@ bool UI_RollEnchantSuccess(float fCost) {       // 0x005c6280
     Element* pType = (Element*)pMenu->GetProperty(kType, 8, 0, 0).m_pPointer;
     PropertyKey kValue = *(PropertyKey*)&g_idMenuEnchantment_casttype;
     if (pType->GetProperty(kValue, 1, 0, 0).m_iInteger == 3) {
-        iChance = (int)(g_pWorldController->GetFloatGameSetting(0x454) * iChance);
+        iChance = (int)(g_pWorldController->GetFloatGameSetting(GMST_fEnchantmentConstantChanceMult) * iChance);
     }
     int iRoll = TES3_Rand(0) % 100;
     if (iRoll < iChance) return true;
@@ -124,8 +124,8 @@ void UI_ShowSkillIncrease(int iSkill, char* pcMessage) {   // 0x00629fc0
     int iValue = (int)g_pWorldController->GetMobilePlayer()->GetSkillValue(iSkill);
     if (!pcMessage) {
         pcMessage = g_kThreadSafeStringBuffer.Get();
-        sprintf(pcMessage, (const char*)g_pWorldController->GetGameSettingValue(0x224),
-            (const char*)g_pWorldController->GetGameSettingValue(iSkill + 0x380), iValue);
+        sprintf(pcMessage, (const char*)g_pWorldController->GetGameSettingValue(GMST_sNotifyMessage39),
+            (const char*)g_pWorldController->GetGameSettingValue(iSkill + GMST_sSkillBlock), iValue);
     }
     if (ResolveAssetPath(GetSkillIconPath(iSkill), 0)) {
         UI_ShowMessageBox(pcMessage, GetSkillIconPath(iSkill), true);

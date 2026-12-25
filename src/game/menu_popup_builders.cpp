@@ -43,7 +43,7 @@ Element* __cdecl FUN_00642850(Element* pMenu);      // 0x00642850
 bool __cdecl UI_RepairClearEvent();   // 0x0060efa0
 bool __cdecl UI_RepairSelectItem();   // 0x0060e110
 bool __cdecl UI_SaveMapNote();   // 0x005f0ab0
-void __cdecl FUN_0063b5e0();                        // 0x0063b5e0
+void __cdecl UI_CreatePartDragMenu();                        // 0x0063b5e0
 void __cdecl FUN_00636210();                        // 0x00636210
 bool __cdecl UI_CloseTopicMenuReset();   // 0x00636160
 
@@ -198,7 +198,7 @@ void UI_BuildRepairMenu(Element* pMenu) {   // 0x0060d330
     pOk->SetAutoHeight(true);   // original bug: the width is never set
     pOk->SetProperty(UI_PROPERTY_NAME, (int)"MenuRepair_Cancelbutton", 8);
     pOk->SetProperty(UI_PROPERTY_CLICK, (int)UI_RepairSelectItem, 0x20);
-    pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34));
+    pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sCancel));
 }
 
 void UI_BuildMapNoteEditMenu(Element* pMenu) {   // 0x005f06d0
@@ -213,7 +213,7 @@ void UI_BuildMapNoteEditMenu(Element* pMenu) {   // 0x005f06d0
     PropertyValue kOn;
     kOn.m_iInteger = UI_PROPERTY_TRUE;
     pMenu->SetProperty(UI_PROPERTY_REPEAT_KEYS, kOn, 0x10);
-    pMenu->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(0x336), 0, 0)
+    pMenu->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(GMST_sEditNote), 0, 0)
         ->m_iBorderAllSides = 4;
     Element* pBox = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
     pBox->SetAutoWidth(true);
@@ -239,13 +239,13 @@ void UI_BuildMapNoteEditMenu(Element* pMenu) {   // 0x005f06d0
     pFooter->m_iBorderAllSides = 4;
     Element* pDelete = pFooter->CreateWidget(g_idMenuMapNoteEdit_button_delete, (int)UI_CreatePartButton, 0);
     pDelete->SetProperty(UI_PROPERTY_CLICK, (int)UI_AskConfirm5F0C00, 0x20);
-    pDelete->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34B));
+    pDelete->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sDelete));
     Element* pCancel = pFooter->CreateWidget(g_idMenuMapNoteEdit_button_cancel, (int)UI_CreatePartButton, 0);
     pCancel->SetProperty(UI_PROPERTY_CLICK, (int)UI_CloseMapNoteEditMenu, 0x20);
-    pCancel->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34));
+    pCancel->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sCancel));
     Element* pOk = pFooter->CreateWidget(g_idMenuMapNoteEdit_button_ok, (int)UI_CreatePartButton, 0);
     pOk->SetProperty(UI_PROPERTY_CLICK, (int)UI_SaveMapNote, 0x20);
-    pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1A));
+    pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOK));
 }
 
 // NOT MATCHING YET (0x00635d00): 12 bytes differ, all in the order of the
@@ -259,7 +259,7 @@ void UI_BuildTopicMenu(Element* pMenu) {
     pMenu->Reinitialize();
     ((OwnedElement*)pMenu)->SetOwner(pParent);
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuTopic, (int)FUN_0063b5e0, 1);
+    pMenu->CreateWidget(g_idMenuTopic, (int)UI_CreatePartDragMenu, 1);
     PropertyValue kX;
     kX.m_iInteger = -140;
     pMenu->SetProperty(UI_PROPERTY_X_LOC, kX, 1);
@@ -285,7 +285,7 @@ void UI_BuildTopicMenu(Element* pMenu) {
     kMaxHeight.m_fFloat = g_pWorldController->m_iViewHeight * 0.85f;
     pMenu->SetProperty(UI_PROPERTY_MAX_HEIGHT, kMaxHeight, 2);
     pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)FUN_00636210, 0x20);
-    pMenu->SetText((const char*)g_pWorldController->GetGameSettingValue(0x3F));
+    pMenu->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sTopics));
     PropertyValue kOn;
     kOn.m_iInteger = UI_PROPERTY_TRUE;
     pMenu->SetProperty(UI_PROPERTY_SAVABLE_MENU, kOn, 0x10);
@@ -314,7 +314,7 @@ void UI_BuildTopicMenu(Element* pMenu) {
     kClosePadding.m_iInteger = 4;
     pClose->SetProperty(UI_PROPERTY_BORDER, kClosePadding, 1);
     pClose->SetProperty(UI_PROPERTY_CLICK, (int)UI_CloseTopicMenuReset, 0x20);
-    pClose->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1B));
+    pClose->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sClose));
     Element* pBucket = pMenu->CreateBlock(g_idMenuTopic_bucket, 0);
     pBucket->SetFlag57F2(0);
     g_bUnknown7B2CB4 = false;

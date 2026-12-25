@@ -54,9 +54,9 @@ void UI_BuildRepairServiceMenu(Element* pMenu) {   // 0x00614f20
     PropertyValue kAlign;
     kAlign.m_fFloat = 0.5f;
     pHeader->SetProperty(UI_PROPERTY_ALIGN_X, kAlign, 2);
-    Element* pTitle = pHeader->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(0x2ED), 0, 0);
+    Element* pTitle = pHeader->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(GMST_sServiceRepairTitle), 0, 0);
     pTitle->SetPaletteColour((UI_ID)UI_PROPERTY_HEADER_COLOR);
-    pMenu->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(0x30A), 0, 0);
+    pMenu->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(GMST_sRepairServiceTitle), 0, 0);
     Element* pList = pMenu->CreateWidget(g_idMenuServiceRepair_ServiceList, (int)UI_CreatePartHorizontalScrollPane, 0);
     pList->m_fUnknown118 = 1.0f;
     pList->m_fUnknown11C = 1.0f;
@@ -70,13 +70,13 @@ void UI_BuildRepairServiceMenu(Element* pMenu) {   // 0x00614f20
     kFlow.m_iInteger = UI_PROPERTY_LEFT_TO_RIGHT;
     pFooter->SetProperty(UI_PROPERTY_FLOW, kFlow, 0x10);
     char* pcBuffer = g_kThreadSafeStringBuffer.Get();
-    sprintf(pcBuffer, "%s: %d", (const char*)g_pWorldController->GetGameSettingValue(0x3A),
+    sprintf(pcBuffer, "%s: %d", (const char*)g_pWorldController->GetGameSettingValue(GMST_sGold),
         g_pWorldController->GetMobilePlayer()->GetGoldHeld());
     pFooter->CreateLabel((UI_ID)UI_PROPERTY_NULL, pcBuffer, 0, 0);
     pMenu->SetMenuAlpha(g_pWorldController->m_fMenuAlpha);
     Element* pOk = pFooter->CreateWidget(g_idMenuServiceRepair_Okbutton, (int)UI_CreatePartButton, 0);
     pOk->SetProperty(UI_PROPERTY_CLICK, (int)UI_CloseRepairServiceMenu, 0x20);
-    pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1A));
+    pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOK));
 }
 
 void UI_BuildSpellServiceMenu(Element* pMenu) {   // 0x00616120
@@ -102,9 +102,9 @@ void UI_BuildSpellServiceMenu(Element* pMenu) {   // 0x00616120
     PropertyValue kAlign;
     kAlign.m_fFloat = 0.5f;
     pHeader->SetProperty(UI_PROPERTY_ALIGN_X, kAlign, 2);
-    Element* pTitle = pHeader->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(0x2F1), 0, 0);
+    Element* pTitle = pHeader->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(GMST_sServiceSpellsTitle), 0, 0);
     pTitle->SetPaletteColour((UI_ID)UI_PROPERTY_HEADER_COLOR);
-    pMenu->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(0x309), 0, 0);
+    pMenu->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(GMST_sSpellServiceTitle), 0, 0);
     Element* pList = pMenu->CreateWidget(g_idMenuServiceSpells_ServiceList, (int)UI_CreatePartHorizontalScrollPane, 0);
     pList->m_fUnknown118 = 1.0f;
     pList->m_fUnknown11C = 1.0f;
@@ -118,12 +118,12 @@ void UI_BuildSpellServiceMenu(Element* pMenu) {   // 0x00616120
     kFlow.m_iInteger = UI_PROPERTY_LEFT_TO_RIGHT;
     pFooter->SetProperty(UI_PROPERTY_FLOW, kFlow, 0x10);
     char* pcBuffer = g_kThreadSafeStringBuffer.Get();
-    sprintf(pcBuffer, "%s: %d", (const char*)g_pWorldController->GetGameSettingValue(0x3A),
+    sprintf(pcBuffer, "%s: %d", (const char*)g_pWorldController->GetGameSettingValue(GMST_sGold),
         g_pWorldController->GetMobilePlayer()->GetGoldHeld());
     pFooter->CreateLabel((UI_ID)UI_PROPERTY_NULL, pcBuffer, 0, 0);
     Element* pOk = pFooter->CreateWidget(g_idMenuServiceSpells_Okbutton, (int)UI_CreatePartButton, 0);
     pOk->SetProperty(UI_PROPERTY_CLICK, (int)UI_CloseSpellsServiceMenu, 0x20);
-    pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1A));
+    pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOK));
 }
 
 void UI_BuildTrainingServiceMenu(Element* pMenu) {   // 0x006178e0
@@ -149,9 +149,9 @@ void UI_BuildTrainingServiceMenu(Element* pMenu) {   // 0x006178e0
     PropertyValue kAlign;
     kAlign.m_fFloat = 0.5f;
     pHeader->SetProperty(UI_PROPERTY_ALIGN_X, kAlign, 2);
-    Element* pTitle = pHeader->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(0x2EF), 0, 0);
+    Element* pTitle = pHeader->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(GMST_sServiceTrainingTitle), 0, 0);
     pTitle->SetPaletteColour((UI_ID)UI_PROPERTY_HEADER_COLOR);
-    pMenu->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(0x30B), 0, 0);
+    pMenu->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(GMST_sTrainingServiceTitle), 0, 0);
     Element* pList = pMenu->CreateWidget(g_idMenuServiceTraining_ServiceList, (int)UI_CreatePartHorizontalScrollPane, 0);
     pList->m_fUnknown118 = 1.0f;
     pList->m_fUnknown11C = 1.0f;
@@ -165,12 +165,12 @@ void UI_BuildTrainingServiceMenu(Element* pMenu) {   // 0x006178e0
     kFlow.m_iInteger = UI_PROPERTY_LEFT_TO_RIGHT;
     pFooter->SetProperty(UI_PROPERTY_FLOW, kFlow, 0x10);
     char* pcBuffer = g_kThreadSafeStringBuffer.Get();
-    sprintf(pcBuffer, "%s: %d", (const char*)g_pWorldController->GetGameSettingValue(0x3A),
+    sprintf(pcBuffer, "%s: %d", (const char*)g_pWorldController->GetGameSettingValue(GMST_sGold),
         g_pWorldController->GetMobilePlayer()->GetGoldHeld());
     pFooter->CreateLabel((UI_ID)UI_PROPERTY_NULL, pcBuffer, 0, 0);
     Element* pOk = pFooter->CreateWidget(g_idMenuServiceTraining_Okbutton, (int)UI_CreatePartButton, 0);
     pOk->SetProperty(UI_PROPERTY_CLICK, (int)UI_CloseTrainingServiceMenu, 0x20);
-    pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1A));
+    pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOK));
 }
 
 void UI_BuildTravelServiceMenu(Element* pMenu) {   // 0x00618f00
@@ -197,9 +197,9 @@ void UI_BuildTravelServiceMenu(Element* pMenu) {   // 0x00618f00
     PropertyValue kAlign;
     kAlign.m_fFloat = 0.5f;
     pHeader->SetProperty(UI_PROPERTY_ALIGN_X, kAlign, 2);
-    Element* pTitle = pHeader->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(0x2EE), 0, 0);
+    Element* pTitle = pHeader->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(GMST_sServiceTravelTitle), 0, 0);
     pTitle->SetPaletteColour((UI_ID)UI_PROPERTY_HEADER_COLOR);
-    pMenu->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(0x308), 0, 0);
+    pMenu->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(GMST_sTravelServiceTitle), 0, 0);
     PropertyValue kTitleAlign;
     kTitleAlign.m_fFloat = 0.5f;
     pTitle->SetProperty(UI_PROPERTY_ALIGN_X, kTitleAlign, 2);
@@ -216,7 +216,7 @@ void UI_BuildTravelServiceMenu(Element* pMenu) {   // 0x00618f00
     kFlow.m_iInteger = UI_PROPERTY_LEFT_TO_RIGHT;
     pFooter->SetProperty(UI_PROPERTY_FLOW, kFlow, 0x10);
     char* pcBuffer = g_kThreadSafeStringBuffer.Get();
-    sprintf(pcBuffer, "%s: %d", (const char*)g_pWorldController->GetGameSettingValue(0x3A),
+    sprintf(pcBuffer, "%s: %d", (const char*)g_pWorldController->GetGameSettingValue(GMST_sGold),
         g_pWorldController->GetMobilePlayer()->GetGoldHeld());
     pFooter->CreateLabel((UI_ID)UI_PROPERTY_NULL, pcBuffer, 0, 0);
     Element* pOk = pFooter->CreateWidget(g_idMenuServiceTravel_Okbutton, (int)UI_CreatePartButton, 0);
@@ -224,5 +224,5 @@ void UI_BuildTravelServiceMenu(Element* pMenu) {   // 0x00618f00
     pOk->SetAutoHeight(true);
     pOk->SetProperty(UI_PROPERTY_NAME, (int)"MenuServiceTravel_Cancelbutton", 8);
     pOk->SetProperty(UI_PROPERTY_CLICK, (int)UI_CloseTravelServiceMenu, 0x20);
-    pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34));
+    pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sCancel));
 }

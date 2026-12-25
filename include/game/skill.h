@@ -55,6 +55,8 @@ public:
     void ReadDescription();                    // 0x004a8a80: from the source file
     void FreeDescription();                    // 0x004a8c60
 
+    int GetSpecialization() { return m_iSpecialization; }
+
     int m_iSkill;                              // +0x10: SkillID
     int m_iGoverningAttribute;                 // +0x14
     int m_iSpecialization;                     // +0x18

@@ -85,7 +85,7 @@ bool UI_AddNewSaveEntry() {                     // 0x00611950
             Element* pScroll = pMenu->Get58(g_idMenuSave_SaveScroll);
             Element* pPane = pScroll->Get58(g_idPartScrollPane_pane);
             Element* pEntry = pPane->CreateWidget(g_idMenuSave_savegame, (int)UI_CreatePartTextSelect, 0);
-            pEntry->SetText((const char*)g_pWorldController->GetGameSettingValue(0x2EC));
+            pEntry->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sSaveMenu1));
             pMenu->SetProperty((Property)(unsigned short)g_idMenuSave_savegame, (int)pEntry, 8);
             PropertyValue kOne;
             kOne.m_iInteger = 1;

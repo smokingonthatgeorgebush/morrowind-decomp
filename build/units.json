@@ -881,6 +881,10 @@
         {
           "address": "0x004a24e0",
           "name": "?Copy@Book@@UAEXPAVBaseObject@@H@Z"
+        },
+        {
+          "address": "0x004a2a90",
+          "name": "?LoadBookText@Book@@QAEPADXZ"
         }
       ]
     },
@@ -2035,6 +2039,10 @@
         {
           "address": "0x0049b570",
           "name": "?FindBestAmmo@Inventory@@QAEPAUItemStack@@PAVWeapon@@@Z"
+        },
+        {
+          "address": "0x0049b7f0",
+          "name": "?RemoveItemDataFromStack@@YAXPAUItemStack@@PAVItemData@@_N@Z"
         }
       ]
     },
@@ -118253,6 +118261,30 @@
       ]
     },
     {
+      "source": "src/game/animation_attack_swing.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00541460",
+          "name": "?UpdateAttackSwing@ActorAnimationController@@QAEX_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/dialogue_info_id.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b1a10",
+          "name": "?LoadId@DialogueInfo@@QAE_NXZ"
+        },
+        {
+          "address": "0x004b1b80",
+          "name": "?GetText@DialogueInfo@@QAEPADXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
@@ -119745,6 +119777,10 @@
         {
           "address": "0x0056a120",
           "name": "?OnDeath@MobilePlayer@@UAEXXZ"
+        },
+        {
+          "address": "0x0056bbe0",
+          "name": "?ProgressSkillLevelIfRequirementsMet@MobilePlayer@@QAEXH@Z"
         }
       ]
     },
@@ -120475,6 +120511,10 @@
         {
           "address": "0x0053b500",
           "name": "?GetWaterDepthAt@@YAMPBVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x0053b580",
+          "name": "?IsSwimmingDepthAt@@YA_NPAVMobileActor@@PBVNiPoint3@@@Z"
         }
       ]
     },
@@ -121628,7 +121668,7 @@
         },
         {
           "address": "0x0060b130",
-          "name": "?DeleteWindows@@YAXXZ"
+          "name": "?UI_RaceSexFreeParts@@YAXXZ"
         },
         {
           "address": "0x004f30c0",

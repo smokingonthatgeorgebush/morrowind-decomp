@@ -34,7 +34,7 @@ bool __cdecl UI_BarterClickTile(Element* pElement, int iEvent, int iData0, int i
                     int iContainer = pMenu->GetProperty(kContainer, 8, 0, 0).m_iInteger;
                     pTileElement->SetProperty((Property)(unsigned short)g_idMenuBarter_Container, iContainer, 8);
                     if (pTile->m_bIsBoundItem) {
-                        UI_ShowNotice((const char*)g_pWorldController->GetGameSettingValue(0x274), 0, 1);
+                        UI_ShowNotice((const char*)g_pWorldController->GetGameSettingValue(GMST_sBarterDialog10), 0, 1);
                     } else {
                         unsigned int uiKeys =
                             ((UI_KeyState*)g_pWorldController->m_pMenuController->m_pMenuInputController)->m_uiModifiers;

@@ -25,7 +25,7 @@ static inline void SetRecordsToLoad(DataHandler* pHandler, unsigned int uiTotal)
         }
     }
     if (!pHandler->m_bBackgroundThreadRunning)
-        UI_ShowLoadingMenu((const char*)g_pWorldController->GetGameSettingValue(0x255), 0.0f);
+        UI_ShowLoadingMenu((const char*)g_pWorldController->GetGameSettingValue(GMST_sLoadingMessage3), 0.0f);
 }
 
 void DataHandler::CountRecordsToLoad(int iMode) {

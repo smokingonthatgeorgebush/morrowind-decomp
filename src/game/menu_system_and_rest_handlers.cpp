@@ -50,15 +50,15 @@ void __cdecl UI_DetachOptionsBackground(Element* pMenu);      // 0x005fcb30
 bool UI_OptionsLoadButton() {                   // 0x005fcf90
     g_pWorldController->m_pMenuController->PlayMenuClick();
     if (g_bUnknown7D4194) {
-        UI_ShowQuestionBox((const char*)g_pWorldController->GetGameSettingValue(0x33E),
-            (const char*)g_pWorldController->GetGameSettingValue(0x1A), 0);
+        UI_ShowQuestionBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sLoadFailedMessage),
+            (const char*)g_pWorldController->GetGameSettingValue(GMST_sOK), 0);
     } else if (g_pWorldController->m_pGvarCharGenState->m_fValue == -1.0f && !UI_FindMenu(g_idMenuDialog)
         && !(g_pWorldController->GetMobilePlayer() && g_pWorldController->GetMobilePlayer()->IsDyingOrDeadAnim())) {
         Element* pMenu = UI_FindMenu(g_idMenuOptions);
         if (pMenu) pMenu->HideWithEvent(true);
         UI_ShowLoadGameMenu();
     } else {
-        UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x59), 0, true);
+        UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sSaveGameDenied), 0, true);
     }
     return true;
 }
@@ -76,8 +76,8 @@ bool UI_OptionsNewButton() {                    // 0x005fdcd0
     }
     g_pWorldController->m_pMenuController->PlayMenuClick();
     if (g_bUnknown7D4194) {
-        UI_ShowQuestionBox((const char*)g_pWorldController->GetGameSettingValue(0x33E),
-            (const char*)g_pWorldController->GetGameSettingValue(0x1A), 0);
+        UI_ShowQuestionBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sLoadFailedMessage),
+            (const char*)g_pWorldController->GetGameSettingValue(GMST_sOK), 0);
         return true;
     }
     {
@@ -120,7 +120,7 @@ void UI_ShowNPCHealth(HealthStatistic* pHealth) {   // 0x005f73d0
             pBar->m_fAlpha = 1.0f;
             pBar->m_bFlagColourChanged = true;
             pBar->SetFlag57F2(1);
-            g_fFillShowSeconds = g_pWorldController->GetFloatGameSetting(0x4D2);
+            g_fFillShowSeconds = g_pWorldController->GetFloatGameSetting(GMST_fNPCHealthBarTime);
             pMenu->PerformLayout(1);
         }
     }
@@ -197,11 +197,11 @@ bool UI_AskAssignQuickKey(int iA, int iB, int iC, int iD, int iValue) {   // 0x0
     if (!pMenu) return true;
     pMenu->SetProperty((Property)(unsigned short)g_idMenuQuick_selectedquickkey, iValue, 8);
     g_pWorldController->m_pSoundMenuClick->Play(0, g_pWorldController->m_pAudioController->m_ucVolumeMaster, 1.0f, true);
-    UI_ShowQuestionBox((const char*)g_pWorldController->GetGameSettingValue(0x358),
-        (const char*)g_pWorldController->GetGameSettingValue(0x359),
-        (const char*)g_pWorldController->GetGameSettingValue(0x35A),
-        (const char*)g_pWorldController->GetGameSettingValue(0x35B),
-        (const char*)g_pWorldController->GetGameSettingValue(0x34), 0);
+    UI_ShowQuestionBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sQuickMenu1),
+        (const char*)g_pWorldController->GetGameSettingValue(GMST_sQuickMenu2),
+        (const char*)g_pWorldController->GetGameSettingValue(GMST_sQuickMenu3),
+        (const char*)g_pWorldController->GetGameSettingValue(GMST_sQuickMenu4),
+        (const char*)g_pWorldController->GetGameSettingValue(GMST_sCancel), 0);
     Element* pMessage = UI_FindMenu(g_idMenuMessage);
     pMessage->TimingUpdate();
     pMessage->SetProperty((Property)(unsigned short)g_idMenuMessage_on_result, (int)QuickKeyQuestionAnswered, 0x20);
