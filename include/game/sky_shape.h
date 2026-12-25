@@ -9,6 +9,17 @@ public:
     void SetRed(float fRed);                       // 0x006eced0: working name
     void SetGreen(float fGreen);                   // 0x006ecf20: working name
     void SetBlue(float fBlue);                     // 0x006ecf60: working name
+    void SetAlpha(float fAlpha);                   // 0x006ecfa0: working name
+    SkyVertexColor() {}
+    SkyVertexColor(unsigned int uiColor) { m_uiColor = uiColor; }
+    // As parts of 1. The locals keep callers from folding the scale into
+    // their own multiplications.
+    float GetRed() const { float f = (int)((m_uiColor >> 16) & 0xFF) * (1.0f / 255.0f); return f; }
+    float GetGreen() const { float f = (int)((m_uiColor >> 8) & 0xFF) * (1.0f / 255.0f); return f; }
+    float GetBlue() const { float f = (int)GetBlueByte() * (1.0f / 255.0f); return f; }
+    float GetAlpha() const { float f = (int)(m_uiColor >> 24) * (1.0f / 255.0f); return f; }
+    unsigned char GetBlueByte() const { return (unsigned char)m_uiColor; }
+
     unsigned int m_uiColor;                        // +0x00
 };
 

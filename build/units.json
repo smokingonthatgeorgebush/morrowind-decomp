@@ -123692,6 +123692,41 @@
           "name": "?GetSunGlareFade@WeatherController@@QAEMM@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/weather_sky_dome.cpp",
+      "functions": [
+        {
+          "address": "0x0043b8e0",
+          "name": "?SetSkyDomePosition@WeatherController@@QAEXVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_sky_alpha.cpp",
+      "functions": [
+        {
+          "address": "0x0043d5f0",
+          "name": "?SetNightSkyAlpha@WeatherController@@QAEXPAVSkyShape@@M@Z"
+        },
+        {
+          "address": "0x0043d400",
+          "name": "?SetCloudLayerAlpha@WeatherController@@QAEXPAVSkyShape@@M@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_sun.cpp",
+      "functions": [
+        {
+          "address": "0x00440630",
+          "name": "?CalcSunDamageScalar@WeatherController@@QAEMXZ"
+        },
+        {
+          "address": "0x0043ff80",
+          "name": "?UpdateSun@WeatherController@@QAEXM@Z"
+        }
+      ]
     }
   ]
 }

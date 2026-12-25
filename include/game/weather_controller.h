@@ -375,6 +375,17 @@ public:
     void LoadMoons();                      // 0x0043ce50
     // Whether the camera is under water: starts or stops the underwater sound.
     void UpdateUnderwater(float fCameraHeight, float fWaterLevel);   // 0x00440af0
+    // Working names for the next five. Moves the sky along with the camera,
+    // and the storm clouds with the player.
+    void SetSkyDomePosition(class NiPoint3 kCamera);   // 0x0043b8e0
+    void SetNightSkyAlpha(class SkyShape* pShape, float fAlpha);   // 0x0043d5f0
+    // Puts the sun where it (or, at night, the moonlight) is at an hour, and
+    // sets the screen's sun glare.
+    void UpdateSun(float fGameHour);                   // 0x0043ff80
+    // The angle between the view and the sun.
+    float GetSunViewAngle();                           // 0x00452f30
+    // Whether rain (1) or snow (5) falls.
+    bool IsPrecipitating(int iKind);                   // 0x00452ae0
     // Gives every vertex of a sky mesh the one colour. Working name.
     void SetSkyShapeColor(class SkyShape* pShape, NiColor kColor);   // 0x0043ef10
     // 0 to 4 for the phase step of a moon (0 and 1 both read Secunda's), -1 otherwise. Working name.
