@@ -566,6 +566,7 @@ public:
     // True once it is there, or cannot walk.
     bool WalkTo(NiPoint3* pPoint);                             // 0x00547e30
     void StartPathTo(struct Vector3 kPoint);                   // 0x00530040: plans a path; working name
+    void StartPathToActor(MobileActor* pTarget);               // 0x0052fc50: the same to another actor; working name
     void CreateAnimationController();                          // 0x005216b0: working name
     bool FoundUsableFloor();                                   // 0x0052d420
     void ActivateAbilities();                                  // 0x0052c9b0

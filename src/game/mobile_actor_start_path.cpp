@@ -92,11 +92,82 @@ void MobileActor::StartPathTo(Vector3 kPoint) {   // 0x00530040
             return;
         }
         if (!bSameCell) {
-            NiPoint3 kNext;
+            WorldPoint kNext;
             kNext = NiPoint3::ZERO;
             kNext.x = FLT_MAX;
             kNext = *(const NiPoint3*)&FindPathPointInCell(pFromCell, pToCell, (NiPoint3*)&kPoint);
             if (kNext.x != FLT_MAX) m_pPath->AddPoint(kNext);
+        }
+        m_kActionData.SetAIBehaviorState(AI_BEHAVIOR_FLEE);
+    } else {
+        ResumeAfterCast(2);
+    }
+}
+
+// Taking part in the simulation, and its reference not disabled.
+static inline bool IsInPlay(MobileActor* pActor) {
+    if (pActor->GetActorBit(2) && pActor->m_pReference && pActor->m_pReference->GetDisabled()) return false;
+    return pActor->GetActorBit(2);
+}
+
+static inline int GetEffect(MobileActor* pActor, int iAttribute) {
+    return pActor->m_aiEffectAttributes[iAttribute];
+}
+
+static inline void AddPoint(AIPath* pPath, const WorldPoint& kPoint) {
+    pPath->AddPoint(kPoint);
+}
+
+// The same for the way to another actor, unless that one is out of play, dying,
+// or cannot be seen. If the target's cell has no path point close enough, the
+// path ends at m_kTurnTarget; if it has one, that is added twice.
+// NOT MATCHING YET (0x0052fc50): the original calls the list's insert for the
+// last AddPoint, where ours inlines it. It matches once one more inlined call
+// follows (a wrapper around the last ResumeAfterCast does it), so the real
+// source has one there that is not known. Getters for the pursuit, the path
+// and the effects, one helper for all four ResumeAfterCast calls, and a setter
+// for the behaviour state were tried.
+void MobileActor::StartPathToActor(MobileActor* pTarget) {   // 0x0052fc50
+    if (m_pPursuit) ResumeCombat();
+    else SaveStateToResume(this);
+    if (!pTarget || !IsInPlay(pTarget) || pTarget->IsDyingOrDeadAnim() ||
+        pTarget->m_aiEffectAttributes[EFFECT_ATTRIBUTE_INVISIBILITY] || GetEffect(pTarget, EFFECT_ATTRIBUTE_CHAMELEON) >= 75) {
+        ResumeAfterCast(1);
+        return;
+    }
+    Cell* pCell = GetCell();
+    PathGrid* pGrid = pCell->GetPathGrid();
+    if (pGrid && pGrid->m_usNodeCount) {
+        if (m_pPath) m_pPath->EraseLists();
+        else m_pPath = new AIPath;
+        m_pPath->SetActor(this);
+        m_pPath->SetTarget(pTarget);
+        m_pPath->Start(pGrid, pCell);
+        Vector3 kFrom;
+        kFrom = *GetReferencePosition();
+        NiPoint3 kPoint = *pTarget->GetReferencePosition();
+        Cell* pToCell = pTarget->GetCell();
+        bool bSameCell = true;
+        if (!pCell->IsInterior() && !pToCell->IsInterior() && pCell != pToCell) {
+            bSameCell = false;
+            kPoint = *(const NiPoint3*)&FindClosestPathPoint(this, &kPoint);
+        }
+        if (!m_pPath->FindPath((int)kFrom.x, (int)kFrom.y, (int)kFrom.z, (int)kPoint.x, (int)kPoint.y, (int)kPoint.z)) {
+            ResumeAfterCast(3);
+            return;
+        }
+        if (!m_pPath->m_kPoints.size()) {
+            ResumeAfterCast(4);
+            return;
+        }
+        if (!bSameCell) {
+            WorldPoint kNext;
+            kNext = NiPoint3::ZERO;
+            kNext.x = FLT_MAX;
+            kNext = *(const NiPoint3*)&FindPathPointInCell(pCell, pToCell, &kPoint);
+            if (kNext.x != FLT_MAX) m_pPath->AddPoint(kNext);
+            else kNext = m_kTurnTarget;
+            AddPoint(m_pPath, kNext);
         }
         m_kActionData.SetAIBehaviorState(AI_BEHAVIOR_FLEE);
     } else {

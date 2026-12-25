@@ -60,7 +60,8 @@ void AIPackageFollow::Update() {
         if (!m_pTargetActor) {
             m_bDone = true;
         } else {
-            NiPoint3 kTarget = *m_pTargetActor->GetReferencePosition();
+            WorldPoint kTarget;
+            kTarget = *m_pTargetActor->GetReferencePosition();
             if (GetDistance(&m_kLastTargetPosition, &kTarget) > m_fDistance + 128.0f) {
                 m_kLastTargetPosition = kTarget;
                 m_kPoints.push_back(kTarget);

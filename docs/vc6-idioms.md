@@ -2117,3 +2117,32 @@ at the end moves the target there (`LockRenderTarget`).
 tested is the assignment from another smart pointer, which reads the pointer
 from it each time. Assigning the plain pointer drops the second test
 (`LockRenderTarget`).
+
+## A list's insert that calls _Construct
+
+`std::list::insert` inlines `_Construct` for an element that is copied field by
+field, and calls it when the element's class has a copy constructor of its own.
+So the call shows what the element is, even where the fields look the same: the
+points of a path are `WorldPoint`, not our `NiPoint3`
+(`std::list<WorldPoint>::insert`).
+
+## A returned object used as an argument
+
+In `f(g())` VC6 lets `g` build its result right in the argument's stack slot
+(`sub esp,0Ch; mov ecx,esp; push ecx`) only if the class has both a copy
+constructor and a destructor, which may be empty. Without the two it goes to a
+temporary first and is copied from there.
+
+## A field read again in a nested helper
+
+Where the original reads a field again that it just had in a register, the
+second read may be in an inline helper that calls an inline getter on its own
+parameter: VC6 does not share that read with the one outside. `StopActor(p)`,
+which tests `p->GetActorBit(9)` itself, matched where the same lines written
+out did not (`AIPath::WalkToNextPoint`).
+
+## Two points set to zero together
+
+`NiPoint3 kMin; NiPoint3 kMax; kMin = NiPoint3::ZERO; kMax = NiPoint3::ZERO;`,
+with both declared first, differs from initialising each where it is declared
+(`AIPath::SetBounds`).
