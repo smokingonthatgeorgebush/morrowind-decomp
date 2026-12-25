@@ -1974,3 +1974,24 @@ The conversion to a plain pointer and `operator->` are inline functions and use
 up budget; reading `m_pObject` does not. When the release of an old pointer is a
 call to `DecRefCount` in the original but inlined in ours, use the conversions
 (`ImageScene::CreateNode`).
+
+## An early return instead of a condition around the rest
+
+With a smart pointer parameter passed by value, `if (!sp) return; m_sp = sp...;`
+and `if (sp) m_sp = sp...;` release the parameter in a different order
+(`PropertyList::Set`).
+
+## A flag for a temporary with an empty destructor
+
+`mov dword ptr [esp+x],1` before a call's arguments, never read again, marks a
+temporary that has a destructor, made in a branch such as the `new T(...)` null
+check. The class needs an empty destructor even if it does nothing; when the
+temporary's address is taken with `lea` after the other arguments are loaded, its
+constructor is inline and calls another function
+(`WorldControllerRenderTarget::CopyToReadback`).
+
+## Copying a NiPointer
+
+`NiPointer` in `include/ni` has no copy constructor or assignment from another
+`NiPointer`, so the compiler copies the pointer without counting it. Pass and
+return `sp.m_pObject`, or cast to the plain pointer.

@@ -1,11 +1,11 @@
-// Fader::SetColor and CharacterRenderTarget::InitPicking. They share a file
+// Fader::SetColor and WorldControllerRenderTarget::InitPicking. They share a file
 // because of the order: once AlphaProperty's functions are compiled, as they
 // are by SetColor, the compiler knows that they throw nothing and leaves out
 // the exception states in InitPicking, as in the original.
-#include <game/character_render_target.h>
 #include <game/fader.h>
 #include <game/node_properties.h>
 #include <game/render_properties.h>
+#include <game/render_target.h>
 #include <game/vector3.h>
 
 // An additive fader brightens what is behind it, as the sun's glare does.
@@ -39,10 +39,10 @@ void Fader::SetColor(Vector3 kColor, bool bAdditive) {   // 0x0040a230
 }
 
 // Blends so that what is drawn replaces what was there, alpha included.
-void CharacterRenderTarget::InitPicking() {   // 0x0042ff50
+void WorldControllerRenderTarget::InitPicking() {   // 0x0042ff50
     if (!m_bPickingReady) {
         m_bPickingReady = true;
-        m_pcPickPixels = new char[m_iHeight * m_iWidth];
+        m_pucPickPixels = new unsigned char[m_iHeight * m_iWidth];
         m_pSavedMaterials = new IteratedList;
         m_pSavedAlphas = new IteratedList;
         m_spPickAlpha = new AlphaProperty;
