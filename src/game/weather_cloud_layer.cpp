@@ -10,8 +10,8 @@ void WeatherController::UpdateCloudLayer(float fDeltaTime, void* pLayer, float f
     SkyTextureCoords* pCoords = pShape->m_pData->m_pTextureCoords;
     float fDistance;
     if (m_bTimescaleClouds) {
-        // By game time: FUN_0040ff30 is how many game hours the frame took.
-        fDistance = g_pWorldController->FUN_0040ff30() * fDeltaTime * fCloudSpeed * 30.0f;
+        // By game time: GetGameHoursPassed is how many game hours the frame took.
+        fDistance = g_pWorldController->GetGameHoursPassed() * fDeltaTime * fCloudSpeed * 30.0f;
     } else {
         fDistance = GetDeltaTime(g_pWorldController) * fDeltaTime * fCloudSpeed * 0.5f;
     }

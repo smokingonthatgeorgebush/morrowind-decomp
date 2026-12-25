@@ -19,7 +19,7 @@ void MobileActor::NotifyActorDeadOrDestroyed(MobileActor* pActor) {
     if (m_kActionBeforeCombat.m_pTarget == pActor) m_kActionBeforeCombat.SetTarget(0, 0);
     if (m_kActionBeforeCombat.m_pHitTarget == pActor) m_kActionBeforeCombat.SetHitTarget(0, 0);
     if (m_pPursuit && m_pPursuit->m_pQuarry == pActor) ClearUnknown1B8();
-    if (m_pPath && m_pPath->m_pTarget == pActor) ResumeAfterCast(0);
+    if (m_pPath && m_pPath->m_pTarget == pActor) StopFleeing(PATH_FAILURE_NONE);
     m_kListTargetActors.RemoveData(pActor);
     m_kListFriendlyActors.RemoveData(pActor);
     if (m_pAIPlanner && m_pAIPlanner->GetActivePackage()) {

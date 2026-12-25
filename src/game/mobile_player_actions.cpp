@@ -12,17 +12,13 @@
 #include <stdio.h>
 #include <game/data_handler.h>
 #include <game/mobile.h>
+#include <game/point_argument.h>
 #include <game/player_bounty.h>
 #include <game/ui.h>
 #include <game/object_type.h>
 #include <ni/NiPoint3.h>
 
 // TES3::cellChange takes its two points by value.
-class PointArgument {
-public:
-    PointArgument(const NiPoint3& kPoint);   // 0x0040a7e0
-    float x, y, z;
-};
 void CellChange(PointArgument kPosition, PointArgument kOrientation, Cell* pCell, int iUnknown);   // 0x0045cef0
 
 void MobilePlayer::UpdateHealthState() {

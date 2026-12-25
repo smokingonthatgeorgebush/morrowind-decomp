@@ -18,9 +18,9 @@ static inline void ReleaseActor(AIPackage* pPackage) {
 static inline void SetReturnPoint(AIPackage* pPackage, const NiPoint3& kPoint) {
     if (*(const int*)&kPoint.x == 0x7F7FFFFF) {
         NiPoint3* pPosition = pPackage->m_pOwningActor->GetReferencePosition();
-        pPackage->m_pOwningActor->m_kActionData.m_kUnknown3C = *pPosition;
+        pPackage->m_pOwningActor->m_kActionData.m_kHomePosition = *pPosition;
     } else {
-        pPackage->m_pOwningActor->m_kActionData.m_kUnknown3C = kPoint;
+        pPackage->m_pOwningActor->m_kActionData.m_kHomePosition = kPoint;
     }
 }
 
@@ -73,10 +73,10 @@ void AIPackageActivate::Finalize() {
     if (m_pOwningActor) {
         ReleaseActor(this);
         if (m_pTargetReference) {
-            m_pOwningActor->m_kActionData.m_kUnknown3C = m_pTargetReference->m_kPosition;
+            m_pOwningActor->m_kActionData.m_kHomePosition = m_pTargetReference->m_kPosition;
         } else {
             NiPoint3* pPosition = m_pOwningActor->GetReferencePosition();
-            m_pOwningActor->m_kActionData.m_kUnknown3C = *pPosition;
+            m_pOwningActor->m_kActionData.m_kHomePosition = *pPosition;
         }
     }
     m_bDone = true;

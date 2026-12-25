@@ -64,7 +64,7 @@ int CombatSession::Flee(MobileActor* pActor) {   // 0x00549da0
             pActor->m_usMovementFlags |= 0x201;
         }
     } else if (pActor->m_kActionData.m_cAIBehaviorState == AI_BEHAVIOR_FLEE) {
-        pActor->ResumeAfterCast(0);
+        pActor->StopFleeing(PATH_FAILURE_NONE);
     } else {
         pActor->ClearMovementFlags();
     }

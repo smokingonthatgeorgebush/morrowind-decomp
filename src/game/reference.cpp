@@ -759,9 +759,9 @@ void Reference::UpdateEquippedModel() {
     switch (m_pBaseObject->m_kObjectType.Get()) {
     case OBJECT_TYPE_CREATURE:
         if (pMobile->m_pReadiedShield) {
-            ((CreatureInstance*)pBase)->FUN_0049eb30(this);
+            ((CreatureInstance*)pBase)->AttachShield(this);
         } else if (pMobile->m_pTorchSlot) {
-            ((CreatureInstance*)pBase)->FUN_0049ec70(this);
+            ((CreatureInstance*)pBase)->AttachLight(this);
             if (pMobile->GetReference()->GetAttachedLightData()) {
                 pMobile->GetReference()->GetAttachedAnimationData()->UpdateTextKeys(0);
                 g_pDataHandler->SetDynamicLightingForReference(pMobile->GetReference());
@@ -811,8 +811,8 @@ void Reference::UpdateShield() {
     switch (m_pBaseObject->m_kObjectType.Get()) {
     case OBJECT_TYPE_CREATURE:
         if (!((Actor*)m_pBaseObject)->GetCloneShared()) {
-            ((CreatureInstance*)m_pBaseObject)->DetachEffectNode(this);
-            ((CreatureInstance*)m_pBaseObject)->FUN_0049eed0(this);
+            ((CreatureInstance*)m_pBaseObject)->DetachShield(this);
+            ((CreatureInstance*)m_pBaseObject)->DetachLight(this);
         }
         break;
     case OBJECT_TYPE_NPC: {
@@ -845,7 +845,7 @@ void Reference::DetachWeaponNodes(bool bUpdateOffhand) {
     if (!pMobile) return;
     switch (m_pBaseObject->m_kObjectType.Get()) {
     case OBJECT_TYPE_CREATURE:
-        if (!((Actor*)m_pBaseObject)->GetCloneShared()) ((CreatureInstance*)m_pBaseObject)->DetachSoundNode(this);
+        if (!((Actor*)m_pBaseObject)->GetCloneShared()) ((CreatureInstance*)m_pBaseObject)->DetachWeapon(this);
         break;
     case OBJECT_TYPE_NPC: {
         Attachment* p = GetAttachment(ATTACHMENT_BODY_PART_MANAGER);
@@ -860,8 +860,8 @@ void Reference::DetachWeaponNodes(bool bUpdateOffhand) {
     if (g_pDataHandler && !g_pDataHandler->m_pNonDynamicData->m_bUnknownB379 && bUpdateOffhand && !GetDeleted()) pMobile->UpdateOffhand();
 }
 
-// Sets a creature's ranged-weapon node from the animation timing (working name).
-void FUN_004735c0(NiRefObject* pNode, float fTiming);   // 0x004735c0
+// Sets the phase of every controller below pNode. Working name.
+void SetControllerPhase(NiNode* pNode, float fPhase);   // 0x004735c0
 
 void Reference::AttachWeaponNodes() {
     MobileActor* pMobile = (MobileActor*)GetAttachedMobileObject();
@@ -869,13 +869,13 @@ void Reference::AttachWeaponNodes() {
     if (!pMobile) return;
     switch (m_pBaseObject->m_kObjectType.Get()) {
     case OBJECT_TYPE_CREATURE:
-        ((CreatureInstance*)m_pBaseObject)->FUN_0049ea60(this);
+        ((CreatureInstance*)m_pBaseObject)->AttachWeapon(this);
         if (pMobile->m_pReadiedWeapon && pMobile->m_pReadiedWeapon->m_pObject) {
             int iType = ((Weapon*)pMobile->m_pReadiedWeapon->m_pObject)->m_cWeaponType;
             Attachment* pAnimation = GetAttachment(ATTACHMENT_ANIMATION);
             if (pAnimation && g_aiWeaponTypeSkills[iType] == 23) {   // Marksman
                 float fTiming = ((AnimationData*)pAnimation->m_pData)->GetActionTiming(g_aucWeaponTypeAnimationGroups[iType], 0);
-                FUN_004735c0(((CreatureInstance*)m_pBaseObject)->m_sp74, fTiming);
+                SetControllerPhase(((CreatureInstance*)m_pBaseObject)->m_spWeaponNode, fTiming);
             }
         }
         break;

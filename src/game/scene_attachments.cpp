@@ -15,57 +15,6 @@ static inline NiNode* ParentOf(NiAVObject* pObject) {
     return ((ParentView*)pObject)->m_pParent;
 }
 
-struct AttachmentSource {
-    void Release(int iHandle, int iFirst, int iSecond);   // 0x004a1d80
-};
-
-class SoundSink {
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
-    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14();
-    virtual void V15(); virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23(); virtual void V24();
-    virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29();
-    virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33(); virtual void V34();
-    virtual void V35(); virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
-    virtual void V40(); virtual void V41(); virtual void V42(); virtual void V43(); virtual void V44();
-    virtual void V45(); virtual void V46(); virtual void V47(); virtual void V48(); virtual void V49();
-    virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54();
-    virtual void V55(); virtual void V56(); virtual void V57(); virtual void V58(); virtual void V59();
-    virtual void V60(); virtual void V61();
-    virtual void Remove(int iHandle);           // 0xF8
-};
-
-class ActorEffects {
-public:
-    void DetachSoundNode(int iHandle);          // 0x0049edd0
-    void DetachEffectNode(int iHandle);         // 0x0049ee50
-    char m_pad00[0x70];
-    SoundSink* m_pSink;                         // +0x70
-    NiPointer<NiAVObject> m_spSoundNode;        // +0x74
-    AttachmentSource* m_pSource;                // +0x78
-    NiPointer<NiAVObject> m_spEffectNode;       // +0x7C
-};
-
-void ActorEffects::DetachSoundNode(int iHandle) {
-    if (m_spSoundNode.m_pObject) {
-        if (ParentOf(m_spSoundNode.m_pObject)) ParentOf(m_spSoundNode.m_pObject)->DetachChild(m_spSoundNode.m_pObject);
-        m_pSink->Remove(iHandle);
-        m_pSink = 0;
-        m_spSoundNode = 0;
-    }
-}
-
-void ActorEffects::DetachEffectNode(int iHandle) {
-    if (m_spEffectNode.m_pObject) {
-        if (ParentOf(m_spEffectNode.m_pObject)) ParentOf(m_spEffectNode.m_pObject)->DetachChild(m_spEffectNode.m_pObject);
-        m_pSource->Release(iHandle, 0, 0);
-        m_pSource = 0;
-        m_spEffectNode = 0;
-    }
-}
-
 void SplashController::Remove(Splash* pSplash) {
     if (ParentOf(pSplash->m_pNode)) ParentOf(pSplash->m_pNode)->DetachChild(pSplash->m_pNode);
     m_pSplashes->RemoveData(pSplash);

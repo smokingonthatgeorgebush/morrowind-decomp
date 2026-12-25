@@ -46,7 +46,6 @@ extern "C" void UI_CreatePartButton();                     // 0x00639420
 extern "C" void UI_CreatePartFillbar(void* pValue);         // 0x0063e640
 void __cdecl UI_UpdateTimePass();                        // 0x00634d40
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
-Element* __cdecl FUN_00642850(Element* pMenu);      // 0x00642850
 
 #define CHOICE_BUTTON(button, id, path, handler, iName) \
     Element* button = pMenu->CreateWidget(id, (int)UI_CreatePartButton, 0); \
@@ -65,7 +64,7 @@ void UI_BuildClassChoiceMenu(Element* pMenu) {   // 0x005b04c0
     kHide.m_iInteger = UI_PROPERTY_TRUE;
     pMenu->SetProperty((Property)(unsigned short)g_idMenuMulti_hide_all_multimenu, kHide, 0x10);
     pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)UI_IsConsoleEvent, 0x20);
-    Element* pFrame = FUN_00642850(pMenu);
+    Element* pFrame = UI_GetNonDragMenuMain(pMenu);
     PropertyValue kCentre;
     kCentre.m_fFloat = 0.5f;
     pFrame->SetProperty(UI_PROPERTY_ALIGN_X, kCentre, 2);
@@ -201,7 +200,7 @@ void UI_BuildSwimFillBarMenu(Element* pMenu) {   // 0x0062fdb0
     PropertyValue kPulse;
     kPulse.m_fFloat = 0.0f;
     pMenu->SetProperty((Property)(unsigned short)g_idMenuSwimFillBar_pulse, kPulse, 2);
-    Element* pFrame = FUN_00642850(pMenu);
+    Element* pFrame = UI_GetNonDragMenuMain(pMenu);
     PropertyValue kCentre;
     kCentre.m_fFloat = 0.5f;
     pFrame->SetProperty(UI_PROPERTY_ALIGN_X, kCentre, 2);

@@ -30,7 +30,7 @@ bool MobileActor::CanWalkAt(const NiPoint3* pPoint) {
         if (GetMovementBit(14)) return true;
         if (m_kActionData.m_cAIBehaviorState == AI_BEHAVIOR_FLEE) return true;
         int iState = m_kActionData.m_cAIBehaviorState;
-        if (iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED && iState != AI_BEHAVIOR_5) {
+        if (iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED && iState != AI_BEHAVIOR_PURSUE) {
             AIPackage* pPackage = m_pAIPlanner->GetActivePackage();
             if (pPackage && !pPackage->m_bDone && pPackage->m_cUnknown04) return true;
         }

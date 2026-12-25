@@ -58,11 +58,11 @@ void AIPlanner::UpdatePackages() {   // 0x00565090
         case AI_BEHAVIOR_ALARMED:
             m_pMobileActor->ResetCombatState();
             break;
-        case AI_BEHAVIOR_5:
-            m_pMobileActor->ResumeCombat();
+        case AI_BEHAVIOR_PURSUE:
+            m_pMobileActor->StopPursuit();
             break;
         case AI_BEHAVIOR_FLEE:
-            m_pMobileActor->ResumeAfterCast(0);
+            m_pMobileActor->StopFleeing(PATH_FAILURE_NONE);
             break;
         case AI_BEHAVIOR_CORPSE_FLOATING_UP:
         case AI_BEHAVIOR_CORPSE_FALLING:
@@ -74,7 +74,7 @@ void AIPlanner::UpdatePackages() {   // 0x00565090
         switch (iBehavior) {
         case AI_BEHAVIOR_HELLO:
         case AI_BEHAVIOR_ATTACK:
-        case AI_BEHAVIOR_5:
+        case AI_BEHAVIOR_PURSUE:
         case AI_BEHAVIOR_FLEE:
         case AI_BEHAVIOR_ALARMED:
         case AI_BEHAVIOR_11:

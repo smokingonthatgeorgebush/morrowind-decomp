@@ -1931,7 +1931,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             PlacePosition kPosition;
             GetPlacePosition(&kPosition, DAT_007cebec, pObject, g_kScriptParamPosition.x, (short)g_kScriptParamPosition.y);
             g_pDataHandler->GetNonDynamicData()->PlaceReference(pObject, (NiPoint3*)&kPosition, (NiPoint3*)&kOrientation, bPlaced, pReference, pCell);
-            pReference->FUN_004e7050();
+            pReference->EnsureScriptDataIsInstanced();
             pCell->InsertReference(pReference);
             int iType = pReference->GetPlacement()->m_pBaseObject->m_kObjectType.Get();
             if (iType == OBJECT_TYPE_CREATURE || iType == OBJECT_TYPE_NPC) {
@@ -1956,7 +1956,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             PlacePosition kPosition;
             GetPlacePositionNearPlayer(&kPosition, pObject, g_kScriptParamPosition.x, (short)g_kScriptParamPosition.y);
             g_pDataHandler->GetNonDynamicData()->PlaceReference(pObject, (NiPoint3*)&kPosition, (NiPoint3*)&kOrientation, bPlaced, pReference, pCell);
-            pReference->FUN_004e7050();
+            pReference->EnsureScriptDataIsInstanced();
             pCell->InsertReference(pReference);
             int iType = pReference->GetPlacement()->m_pBaseObject->m_kObjectType.Get();
             if (iType == OBJECT_TYPE_CREATURE || iType == OBJECT_TYPE_NPC) {
@@ -1987,7 +1987,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
                                                                         (int)g_kScriptParamPosition.y >> 13);
         }
         RelocateReference(pReference, pCell, &g_kScriptParamPosition, DAT_007cebac);
-        pReference->FUN_004e7050();
+        pReference->EnsureScriptDataIsInstanced();
         if (pReference->GetSceneNode()) {
             pReference->GetSceneNode()->Update(0.0f, false, true);
             pReference->GetSceneNode()->UpdateProperties();
@@ -2015,7 +2015,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
                                                                         (int)g_kScriptParamPosition.y >> 13);
         }
         RelocateReference(pReference, pCell, &g_kScriptParamPosition, DAT_007cebac);
-        pReference->FUN_004e7050();
+        pReference->EnsureScriptDataIsInstanced();
         if (pReference->GetSceneNode()) {
             pReference->GetSceneNode()->Update(0.0f, false, true);
             pReference->GetSceneNode()->UpdateProperties();

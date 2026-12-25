@@ -32,7 +32,6 @@ bool __cdecl UI_InventoryFilterClick(Element* pElement, int iEvent, int iData0, 
 bool UI_HudResized(Element*);                   // 0x005f5c90
 void __cdecl UI_SetButtonState4(Element* pElement);   // 0x00639e40
 bool __cdecl UI_WidgetButton_UpdateStateColor(Element* pElement, int iProperty, int iA, int iB, Element* pSource);   // 0x00639e60
-Element* __cdecl FUN_00649cc0(Element* pMenu);      // 0x00649cc0
 
 #define STAT_BAR(bar, id, iNumber, stat) \
     Element* bar = pMenu->Get58(id); \
@@ -99,7 +98,7 @@ void UI_SetUpInventoryMenu(Element* pMenu) {   // 0x005c9ca0
     PropertyValue kY;
     kY.m_fFloat = 0.5f;
     pCharacter->SetProperty(UI_PROPERTY_ALIGN_Y, kY, 2);
-    Element* pPane = FUN_00649cc0(pMenu);
+    Element* pPane = UI_GetScrollPaneFrame(pMenu);
     PropertyValue kMinHeight;
     kMinHeight.m_iInteger = 0x2C;
     pPane->SetProperty(UI_PROPERTY_MIN_HEIGHT, kMinHeight, 1);

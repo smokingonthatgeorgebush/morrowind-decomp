@@ -59,5 +59,5 @@ void DataHandler::AttachReferenceToCellRoots(Reference* pReference, NiNode* pSta
     pNode->UpdateEffects();
     SetupReferenceInCell(pReference);
     if (iType == 'HGIL') ((Light*)pReference->m_pBaseObject)->Unknown402eb0(&pReference->m_kOrientation);
-    pReference->FUN_004e7050();
+    pReference->EnsureScriptDataIsInstanced();
 }

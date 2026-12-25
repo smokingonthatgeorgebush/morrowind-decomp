@@ -5,6 +5,7 @@
 #include <game/node_cast.h>
 
 extern const char* g_pcWeaponBoneName;   // 0x007894f8: "Weapon Bone"; working name
+extern const char* g_pcShieldBoneName;   // 0x007894fc: "Shield Bone"; working name
 
 // Thrown weapons, which are weapon and ammunition in one, hang from the weapon
 // bone; arrows and bolts from a bone of their own.

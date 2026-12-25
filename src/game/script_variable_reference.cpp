@@ -18,7 +18,7 @@ char ScriptCompiler::ParseVariableReference(int* pIndex, int bFlag) {
     if (m_pTargetReference) {
         ScriptVariables* pVariables = (ScriptVariables*)m_pTargetReference->GetItemDataScript();
         if (!pVariables) {
-            m_pTargetReference->FUN_004e7050();
+            m_pTargetReference->EnsureScriptDataIsInstanced();
             pVariables = (ScriptVariables*)m_pTargetReference->GetItemDataScript();
             if (!pVariables) {
                 if (bFlag) ReportScriptError(this, "Script %s\nCould not find a script on object \"%s\" on line %d.", m_kScriptHeader.m_szName, m_pTargetReference->m_pBaseObject->GetObjectID(), m_iCurrentLine);

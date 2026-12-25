@@ -10,6 +10,14 @@ class Reference;
 class Script;
 class SpellList;
 
+// Bits of Actor::m_uiActorFlags, from the construction set's creature dialog.
+enum CreatureFlag {
+    CREATURE_FLAG_BIPED = 0x1,
+    CREATURE_FLAG_WEAPON_AND_SHIELD = 0x4,   // can hold a weapon, shield or light
+    CREATURE_FLAG_SWIMS = 0x10,
+    CREATURE_FLAG_WALKS = 0x40
+};
+
 // The NPDT subrecord.
 struct CreatureData {
     int m_iType;                       // +0x00
@@ -72,23 +80,24 @@ public:
     virtual NiNode* CloneNewModelWithBodyParts(Reference* pReference);   // 0x13C (override): 0x0049f070
     virtual void ReevaluateEquipment();                                  // 0x110 (override): 0x0049ef60
     void SetAIData(void* pData, Reference* pReference);                  // 0x0049f090: working name
-    // Working name (matched as ActorEffects::DetachSoundNode in scene_attachments.cpp).
-    void DetachSoundNode(Reference* pReference);                         // 0x0049edd0
-    void FUN_0049ea60(Reference* pReference);                            // 0x0049ea60
-    // Working name (matched as ActorEffects::DetachEffectNode in scene_attachments.cpp).
-    void DetachEffectNode(Reference* pReference);                        // 0x0049ee50
-    void FUN_0049eed0(Reference* pReference);                            // 0x0049eed0: releases the node at +0x84
-    void FUN_0049eb30(Reference* pReference);                            // 0x0049eb30: shows the readied shield
-    void FUN_0049ec70(Reference* pReference);                            // 0x0049ec70: shows the carried light
+    // The model of what the creature holds, on a bone of its own model. Attach
+    // returns whether the creature is one that can hold things and has a
+    // reference, not whether it holds anything. Working names.
+    void DetachWeapon(Reference* pReference);                            // 0x0049edd0
+    bool AttachWeapon(Reference* pReference);                            // 0x0049ea60
+    void DetachShield(Reference* pReference);                            // 0x0049ee50
+    void DetachLight(Reference* pReference);                             // 0x0049eed0
+    bool AttachShield(Reference* pReference);                            // 0x0049eb30
+    bool AttachLight(Reference* pReference);                             // 0x0049ec70
     virtual void ResolveInternalIDs(NonDynamicData* pData);              // 0xE0 (override): 0x0049e9c0
 
     Creature* m_pCreature;             // +0x6C: the base record
-    int m_iUnknown70;                  // +0x70
-    NiPointer<NiRefObject> m_sp74;     // +0x74
-    int m_iUnknown78;                  // +0x78
-    NiPointer<NiRefObject> m_sp7C;     // +0x7C
-    int m_iUnknown80;                  // +0x80
-    NiPointer<NiRefObject> m_sp84;     // +0x84
+    BaseObject* m_pWeapon;             // +0x70: the shown weapon, probe or lockpick
+    NiPointer<NiNode> m_spWeaponNode;  // +0x74
+    BodyPart* m_pShieldBodyPart;       // +0x78
+    NiPointer<NiNode> m_spShieldNode;  // +0x7C
+    BaseObject* m_pLight;              // +0x80
+    NiPointer<NiNode> m_spLightNode;   // +0x84
     void* m_pAIData;                   // +0x88
 };
 MW_ASSERT_OFFSET(CreatureInstance, m_pAIData, 0x88);

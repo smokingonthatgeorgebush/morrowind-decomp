@@ -1751,7 +1751,7 @@ assignment, just as getters do for loads. Signs of one:
   first: `pPackage->SetDone(true); pPackage->Finalize();` (`RemovePackages`)
 - a field read again after a store to another field of the same object, where
   ours reuses the register: `m_kActionData.SetAIBehaviorState(3);`
-  (`ResumeAfterCast`)
+  (`StopFleeing`)
 - a run of resets that all come before the arguments of the next call, where
   ours moves those loads up between the stores (`OnDeath`)
 
@@ -2405,3 +2405,25 @@ slots of `CombatSession::HoldRange`.
   `0x00746470` is 1.0f. Read the bytes before calling a comparison "with zero".
 - **Only the length of one jump differs:** the jump goes somewhere else. In
   `MobileActor::ScanForTargets` that showed that a block belongs inside an `if`.
+
+## Lessons from maintenance round 211
+
+- **Guards that share one `return false` at the end** are nested
+  (`if (a && b) { ...; return true; } return false;`). Early returns give each
+  guard its own copy (`CreatureInstance::AttachWeapon`).
+- **`x & 4` and `(x >> 2) & 1` differ:** `test byte ptr [m], 4` is a plain mask,
+  `mov`/`shr`/`test al, 1` is a getter that returns the bit.
+- **`mov eax, [field]` between a flag test and its branch** loads a value that
+  both sides return: `if (flag) return p ? p : this; return p;`. Read what each
+  branch returns before trying other orders; the draft of
+  `Creature::GetSoundGenCreature` returned the wrong thing.
+- **A `break` that leads to the shared return**, then `return 0`, is what puts
+  the `return 0` ahead of the second half of a switch's comparisons
+  (`Object::GetUniqueReference`).
+- **Pushes come after the first branch** when the search loop leaves with a
+  found flag and `break`, not with a `return` of its own (`Faction::SetReaction`).
+- **VC6 always copies a returned class** when a wrapper returns what another call
+  returned. A 20-byte wrapper that hands its own result pointer on was written
+  with a pointer parameter (`Reference::GetBoundingBoxMin`).
+- **Keep a callee from being inlined** by defining it after its caller in the
+  same file (`CreatureInstance::DetachWeapon`).

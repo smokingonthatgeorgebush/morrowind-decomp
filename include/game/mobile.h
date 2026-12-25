@@ -63,6 +63,15 @@ struct Collision {
 };
 MW_ASSERT_SIZE(Collision, 0x40);
 
+// Why an actor could not set off along a path. Working names.
+enum PathFailure {
+    PATH_FAILURE_NONE = 0,
+    PATH_FAILURE_NO_TARGET = 1,    // it is dead, dying or can't be seen
+    PATH_FAILURE_NO_GRID = 2,      // the cell has no path grid
+    PATH_FAILURE_NO_WAY = 3,
+    PATH_FAILURE_EMPTY = 4         // a way without a single point
+};
+
 // A pursuit as a save game stores it. Working name.
 struct SavedPursuit {
     bool m_bHasDestination;          // +0x00
@@ -76,6 +85,7 @@ struct PursuitData {
     PursuitData(MobileActor* pActor, MobileActor* pQuarry, bool bMayUsePathGrid, float fSightRange);   // 0x00576650
     PursuitData(const SavedPursuit* pSaved, MobileActor* pActor);   // 0x005769c0
     ~PursuitData();                  // 0x00576910
+    void Save(TES3File* pFile);      // 0x00576a50
     void Update();                   // 0x00576be0
     void WalkToDestination();        // 0x00576de0
 
@@ -386,7 +396,7 @@ struct ActionData {
     MobileProjectile* m_pNockedProjectile;   // +0x34
     short m_sCountAIPackages;                // +0x38
     char m_pad3A[2];
-    NiPoint3 m_kUnknown3C;                   // +0x3C
+    NiPoint3 m_kHomePosition;                // +0x3C: where it goes back to when it has no other place; working name
     NiPoint3 m_kUnknown48;                   // +0x48
     NiPoint3 m_kLastPositionBeforeCombat;    // +0x54
     NiPoint3 m_kWalkDestination;             // +0x60
@@ -487,7 +497,7 @@ enum ActorCorner {
 // What a moving actor does about each thing it hits, by how it is moving (the
 // movement flag in the name). Several are the same code, which the linker
 // folded. Working names throughout.
-class MobileCollisionHandler {
+class CollisionResolver {
 public:
     bool TerrainGround(MobileObject* pMobile, Collision* pCollision);   // 0x0054ec30
     bool TerrainSwimming(MobileObject* pMobile, Collision* pCollision);   // 0x0054f560
@@ -512,9 +522,11 @@ public:
     bool ActorHitObject1000(MobileObject* pMobile, Collision* pCollision);   // 0x00551150 (folded with ActorHitObjectFalling)
     bool ActorHitObjectGround(MobileObject* pMobile, Collision* pCollision);   // 0x00550df0
     bool ActorHitObjectSwimming(MobileObject* pMobile, Collision* pCollision);   // 0x005511b0: forwards to ActorHitObjectGround
-    void FUN_00551af0(MobileObject* pMobile, Collision* pCollision);   // 0x00551af0
+    // Turns a door back that hits the mobile, and passes the velocity of any
+    // other object on to it.
+    void PropTransferVelocity(MobileObject* pMobile, Collision* pCollision);   // 0x00551af0
 };
-extern MobileCollisionHandler g_kMobileCollisionHandler;   // 0x007cf5b8: working name
+extern CollisionResolver g_kCollisionResolver;   // 0x007cf5b8: working name
 
 // Whether one point at a height has a line of sight to another.
 bool CanSee(const NiPoint3* pFrom, float fFromHeight, const NiPoint3* pTo, float fToHeight);   // 0x0053b200
@@ -617,7 +629,7 @@ public:
     bool CanWalkAt(const NiPoint3* pPoint);                    // 0x00528630: working name
     const char* GetBaseObjectName();                           // 0x00554700: working name
     void WitnessCrime(class CrimeEvent kEvent);              // 0x00521dc0: working name
-    void ResumeCombat();                                       // 0x0052fbb0
+    void StopPursuit();                                        // 0x0052fbb0: working name
     void SetReadiedWeapon(EquipmentStack* pStack);             // 0x0052cb70 (MWSE)
     void UseItem(BaseObject* pObject, ItemData* pItemData);    // 0x0052ccb0: working name
     // Working names. Moves a swimming or flying actor up or down; true once it
@@ -753,10 +765,11 @@ public:
     void AddFriendlyActor(MobileActor* pFriend);               // 0x00521b70
     // Drops out of combat. Working name.
     void ResetCombatState();                                   // 0x00531c30
-    // Saves what the actor was doing and greets the target; and picks up what
-    // it was doing again. Neither uses its argument. Working names.
+    // Saves what the actor was doing and greets the target. Working name.
     void StartGreeting(int iUnused);                           // 0x0052f930
-    void ResumeAfterCast(int iType);                           // 0x00530390
+    // Drops the path. After a failure an actor out of combat goes back to where
+    // it was, otherwise it returns to its target. Working name.
+    void StopFleeing(int iFailure);                            // 0x00530390: a PathFailure
     bool PlayVoiceover(int iVoiceover);                        // 0x00528f80
     // Picks a target among the actors around it. Name from its lock label.
     void ScanForTargets();                                     // 0x00558bc0

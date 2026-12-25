@@ -28,7 +28,6 @@ extern "C" float g_g007d2edc;                   // 0x007d2edc
 extern "C" float g_g007d2ee0;                   // 0x007d2ee0
 
 extern "C" void __cdecl UI_CreatePartDragMenu(Element* pElement);   // 0x0063b5e0
-Element* FUN_0063cc30(Element* pElement);       // 0x0063cc30
 extern "C" void UI_CreatePartHorizontalScrollPane();                 // 0x00648fd0
 void __cdecl UI_ConsoleEnter();                    // 0x005b29b0
 void __cdecl UI_ConsoleKey();                    // 0x005b25f0
@@ -62,7 +61,7 @@ void UI_SetupConsoleLayout(Element* pMenu) {    // 0x005b20e0
     SetIntProperty(pMenu, UI_PROPERTY_MAX_WIDTH, g_pWorldController->m_iViewWidth, 1);
     SetIntProperty(pMenu, UI_PROPERTY_MAX_HEIGHT, g_pWorldController->m_iViewHeight, 1);
     SetIntProperty(pMenu, UI_PROPERTY_SAVABLE_MENU, UI_PROPERTY_TRUE, 0x10);
-    Element* pMain = FUN_0063cc30(pMenu);
+    Element* pMain = UI_GetDragMenuMain(pMenu);
     SetIntProperty(pMain, UI_PROPERTY_FLOW, UI_PROPERTY_TOP_TO_BOTTOM, 0x10);
     Element* pPane = pMenu->CreateWidget(g_idMenuConsole_scroll_pane, (int)UI_CreatePartHorizontalScrollPane, 0);
     pPane->m_fUnknown118 = 1.0f;

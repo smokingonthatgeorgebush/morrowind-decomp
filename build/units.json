@@ -1631,6 +1631,10 @@
           "name": "?GetReaction@Faction@@QAEHPAV1@@Z"
         },
         {
+          "address": "0x004ad720",
+          "name": "?SetReaction@Faction@@QAEXPAV1@H@Z"
+        },
+        {
           "address": "0x004ad7c0",
           "name": "?ModReaction@Faction@@QAEXPAV1@H@Z"
         },
@@ -4327,7 +4331,7 @@
       "functions": [
         {
           "address": "0x004e7050",
-          "name": "?FUN_004e7050@Reference@@QAEXXZ"
+          "name": "?EnsureScriptDataIsInstanced@Reference@@QAEXXZ"
         }
       ]
     },
@@ -8245,7 +8249,7 @@
         },
         {
           "address": "0x0040ff30",
-          "name": "?FUN_0040ff30@WorldController@@QAEMXZ"
+          "name": "?GetGameHoursPassed@WorldController@@QAEMXZ"
         },
         {
           "address": "0x004106c0",
@@ -117477,6 +117481,14 @@
           "name": "?ResolveInternalIDs@Creature@@UAEXPAVNonDynamicData@@@Z"
         },
         {
+          "address": "0x0049d190",
+          "name": "?GetSoundGenCreature@Creature@@QAEPAV1@XZ"
+        },
+        {
+          "address": "0x0049d1b0",
+          "name": "?Copy@Creature@@UAEXPAVBaseObject@@H@Z"
+        },
+        {
           "address": "0x0049d410",
           "name": "??0CreatureInstance@@QAE@XZ"
         },
@@ -117639,6 +117651,10 @@
         {
           "address": "0x004f0e60",
           "name": "?GetScale@BaseObject@@UAEMXZ"
+        },
+        {
+          "address": "0x004f10d0",
+          "name": "?GetUniqueReference@Object@@QAEPAXXZ"
         }
       ]
     },
@@ -119659,6 +119675,36 @@
       ]
     },
     {
+      "source": "src/game/creature_equipment.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049ea60",
+          "name": "?AttachWeapon@CreatureInstance@@QAE_NPAVReference@@@Z"
+        },
+        {
+          "address": "0x0049eb30",
+          "name": "?AttachShield@CreatureInstance@@QAE_NPAVReference@@@Z"
+        },
+        {
+          "address": "0x0049ec70",
+          "name": "?AttachLight@CreatureInstance@@QAE_NPAVReference@@@Z"
+        },
+        {
+          "address": "0x0049edd0",
+          "name": "?DetachWeapon@CreatureInstance@@QAEXPAVReference@@@Z"
+        },
+        {
+          "address": "0x0049ee50",
+          "name": "?DetachShield@CreatureInstance@@QAEXPAVReference@@@Z"
+        },
+        {
+          "address": "0x0049eed0",
+          "name": "?DetachLight@CreatureInstance@@QAEXPAVReference@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
@@ -120459,6 +120505,10 @@
         {
           "address": "0x005769c0",
           "name": "??0PursuitData@@QAE@PBUSavedPursuit@@PAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x00576a50",
+          "name": "?Save@PursuitData@@QAEXPAVTES3File@@@Z"
         }
       ]
     },
@@ -121588,7 +121638,7 @@
       "functions": [
         {
           "address": "0x0052fbb0",
-          "name": "?ResumeCombat@MobileActor@@QAEXXZ"
+          "name": "?StopPursuit@MobileActor@@QAEXXZ"
         },
         {
           "address": "0x00531e70",
@@ -121834,11 +121884,11 @@
       "functions": [
         {
           "address": "0x00551150",
-          "name": "?ActorHitObjectFalling@MobileCollisionHandler@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
+          "name": "?ActorHitObjectFalling@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
         },
         {
           "address": "0x00551180",
-          "name": "?ActorHitObject2000@MobileCollisionHandler@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
+          "name": "?ActorHitObject2000@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
         }
       ]
     },
@@ -122050,7 +122100,7 @@
         },
         {
           "address": "0x00530390",
-          "name": "?ResumeAfterCast@MobileActor@@QAEXH@Z"
+          "name": "?StopFleeing@MobileActor@@QAEXH@Z"
         }
       ]
     },
@@ -123391,14 +123441,6 @@
       "module": "game",
       "functions": [
         {
-          "address": "0x0049edd0",
-          "name": "?DetachSoundNode@ActorEffects@@QAEXH@Z"
-        },
-        {
-          "address": "0x0049ee50",
-          "name": "?DetachEffectNode@ActorEffects@@QAEXH@Z"
-        },
-        {
           "address": "0x0054bc10",
           "name": "?Remove@SplashController@@QAEXPAUSplash@@@Z"
         },
@@ -123459,10 +123501,6 @@
         {
           "address": "0x00568700",
           "name": "?MoveTo@PlayerMover@@QAEXH@Z"
-        },
-        {
-          "address": "0x00576a50",
-          "name": "?Save@SavedObject@@QAEXPAUSavedRecordFile@@@Z"
         },
         {
           "address": "0x0047c5a0",

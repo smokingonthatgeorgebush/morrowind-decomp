@@ -26,7 +26,7 @@ void MobileActor::ScanForTargets() {   // 0x00558bc0
             if (GetActorBit(16)) return;
         } else if (iBehavior == AI_BEHAVIOR_ALARMED) {
             if (GetActorBit(20)) return;
-        } else if (iBehavior == AI_BEHAVIOR_FLEE || iBehavior == AI_BEHAVIOR_5 || iBehavior == AI_BEHAVIOR_FORCED_CAST) {
+        } else if (iBehavior == AI_BEHAVIOR_FLEE || iBehavior == AI_BEHAVIOR_PURSUE || iBehavior == AI_BEHAVIOR_FORCED_CAST) {
             return;
         }
     }
