@@ -1949,3 +1949,28 @@ call's result in an int local, tested in the next statement
 `fld [y]` kept on the x87 stack while x and z go through integer registers is an
 `NiPoint3` local returned from a function whose result is `Vector3`
 (`GetPointOrOrigin`).
+
+## Exception states depend on what was compiled earlier in the file
+
+`mov byte ptr [esp+x],n` after a base class constructor, inside `new T`, marks
+that the base would have to be destroyed if the rest of the constructor threw.
+VC6 leaves it out when the functions called there were already compiled in the
+same file, since it then knows that they throw nothing. So the state shows
+whether a function came first in its file: a state too many or too few is fixed
+by the order of the functions or by moving one to another file, not by changing
+it (`WaterController::CreateWaterNode`, `MouseController`'s constructor).
+
+## Finding the exact form of a shared inline function
+
+When a small inline function is called in some places and inlined in others, its
+form decides the inlining budget everywhere. Take every function that uses it
+and compare them all for each candidate form: only one fits all. `SetField` in
+`render_properties.h` was found from four functions, down to a redundant
+`& 0xFFFF`.
+
+## Smart pointers: `sp->` against `sp.m_pObject->`
+
+The conversion to a plain pointer and `operator->` are inline functions and use
+up budget; reading `m_pObject` does not. When the release of an old pointer is a
+call to `DecRefCount` in the original but inlined in ours, use the conversions
+(`ImageScene::CreateNode`).

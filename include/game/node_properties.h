@@ -21,8 +21,12 @@ struct PropertyList {
 // inline function, it adds an exception frame to the caller.
 struct NodeProperties {
     NiPointer<NiProperty> Detach(int iType);         // 0x006eae20: returns the property
+    void SetName(const char* pcName);                // 0x006ea1a0
+    void AttachProperty(NiProperty* pProperty) { m_kProperties.Add(pProperty); }   // 0x00411dd0 out of line
     char m_pad00[0x88];
     PropertyList m_kProperties;                      // +0x88
 };
+
+#define NODE_PROPERTIES(pNode) ((NodeProperties*)(NiAVObject*)(pNode))
 
 #endif // GAME_NODE_PROPERTIES_H

@@ -8,35 +8,110 @@
 #include <ni/NiAVObject.h>
 #include <ni/NiPoint3.h>
 
-// A property with a set of flags.
-class FlagProperty : public NiProperty {
+// NiProperty with its constructor.
+class PropertyBase : public NiProperty {
 public:
-    FlagProperty();                                        // 0x00405990
-    void SetFlag(bool bSet, unsigned char ucBit);          // 0x00405960
-    void SetField(int iValue, int iMask, int iShift);      // 0x00408a10
+    PropertyBase();                                        // 0x006e9ed0
+    void SetName(const char* pcName);                      // 0x006ea1a0
 
     char m_pad08[0x14 - 8];
+};
+
+// A property with a set of flags. All of it is inline; where the compiler ran
+// out of inlining budget it calls the copies noted here.
+class FlagProperty : public PropertyBase {
+public:
+    FlagProperty() { m_usFlags = 0; }                      // 0x00405990 out of line
+    void SetFlag(bool bSet, unsigned char ucBit) {         // 0x00405960 out of line
+        if (bSet) m_usFlags |= 1 << ucBit;
+        else m_usFlags &= ~(1 << ucBit);
+    }
+    // The masking of usShift is redundant, but shows in the inlining budget.
+    void SetField(int iValue, int iMask, unsigned short usShift) {   // 0x00408a10 out of line
+        m_usFlags = (m_usFlags & ~(iMask << (usShift & 0xFFFF))) | (iValue << (usShift & 0xFFFF));
+    }
+
     unsigned short m_usFlags;                              // +0x14
 };
 
 class AlphaProperty : public FlagProperty {
 public:
-    enum BlendMode { BLEND_SRC_ALPHA = 6, BLEND_INV_SRC_ALPHA = 7 };
+    enum BlendMode { BLEND_ONE = 0, BLEND_ZERO = 1, BLEND_SRC_ALPHA = 6, BLEND_INV_SRC_ALPHA = 7 };
+    enum TestMode { TEST_ALWAYS = 0, TEST_GREATER = 4 };
 
     AlphaProperty() {
         SetBlending(false);
-        SetField(BLEND_SRC_ALPHA, 0xF, 1);       // the source's factor
-        SetField(BLEND_INV_SRC_ALPHA, 0xF, 5);   // the destination's
+        SetSourceBlend(BLEND_SRC_ALPHA);
+        SetDestinationBlend(BLEND_INV_SRC_ALPHA);
         SetTesting(false);
-        SetField(0, 7, 10);                      // the test: always passes
+        SetTestMode(TEST_ALWAYS);
         m_ucTestReference = 0;
     }
     void SetBlending(bool b) { SetFlag(b, 0); }
+    void SetSourceBlend(BlendMode eMode) { SetField(eMode, 0xF, 1); }
+    void SetDestinationBlend(BlendMode eMode) { SetField(eMode, 0xF, 5); }
     void SetTesting(bool b) { SetFlag(b, 9); }
+    void SetTestMode(TestMode eMode) { SetField(eMode, 7, 10); }
+    void SetNoSorter(bool b) { SetFlag(b, 13); }
 
     unsigned char m_ucTestReference;                       // +0x18
 };
 MW_ASSERT_SIZE(AlphaProperty, 0x1C);
+
+class ZBufferProperty : public FlagProperty {
+public:
+    enum TestFunction { TEST_LESS_EQUAL = 3 };
+
+    ZBufferProperty() {
+        SetTesting(false);
+        SetWriting(false);
+        SetTestFunction(TEST_LESS_EQUAL);
+    }
+    void SetTesting(bool b) { SetFlag(b, 0); }
+    void SetWriting(bool b) { SetFlag(b, 1); }
+    void SetTestFunction(TestFunction eFunction) { m_eTestFunction = eFunction; }
+
+    TestFunction m_eTestFunction;                          // +0x18
+};
+MW_ASSERT_SIZE(ZBufferProperty, 0x1C);
+
+class DitherProperty : public FlagProperty {
+public:
+    DitherProperty() { SetDithering(true); }
+    void SetDithering(bool b) { SetFlag(b, 0); }
+};
+MW_ASSERT_SIZE(DitherProperty, 0x18);
+
+// How a surface uses the stencil buffer, and which of its sides are drawn.
+class StencilProperty : public FlagProperty {
+public:
+    enum TestFunction { TEST_GREATER = 4 };
+    enum Action { ACTION_KEEP = 0, ACTION_INCREMENT = 3 };
+    enum DrawMode { DRAW_COUNTER_CLOCKWISE_OR_BOTH, DRAW_COUNTER_CLOCKWISE, DRAW_CLOCKWISE, DRAW_BOTH };
+
+    StencilProperty() {
+        m_bEnabled = false;
+        m_eTestFunction = TEST_GREATER;
+        m_uiReference = 0;
+        m_uiMask = 0xFFFFFFFF;
+        m_eFailAction = ACTION_KEEP;
+        m_eZFailAction = ACTION_KEEP;
+        m_ePassAction = ACTION_INCREMENT;
+        m_eDrawMode = DRAW_COUNTER_CLOCKWISE_OR_BOTH;
+    }
+    void SetEnabled(bool b) { m_bEnabled = b; }
+    void SetDrawMode(DrawMode eMode) { m_eDrawMode = eMode; }
+
+    bool m_bEnabled;                                       // +0x18
+    TestFunction m_eTestFunction;                          // +0x1C
+    unsigned int m_uiReference;                            // +0x20
+    unsigned int m_uiMask;                                 // +0x24
+    Action m_eFailAction;                                  // +0x28
+    Action m_eZFailAction;                                 // +0x2C
+    Action m_ePassAction;                                  // +0x30
+    DrawMode m_eDrawMode;                                  // +0x34
+};
+MW_ASSERT_SIZE(StencilProperty, 0x38);
 
 class VertexColorProperty : public FlagProperty {
 public:
@@ -49,11 +124,20 @@ public:
     }
 
     void SetSourceMode(SourceMode eMode) { m_eSourceMode = eMode; }
+    void SetLightingMode(LightingMode eMode) { m_eLightingMode = eMode; }
 
     SourceMode m_eSourceMode;                              // +0x18
     LightingMode m_eLightingMode;                          // +0x1C
 };
 MW_ASSERT_SIZE(VertexColorProperty, 0x20);
+
+class TexturingProperty : public FlagProperty {
+public:
+    TexturingProperty();                                   // 0x006e16c0
+
+    char m_pad18[0x38 - 0x18];
+};
+MW_ASSERT_SIZE(TexturingProperty, 0x38);
 
 class MaterialProperty : public FlagProperty {
 public:
@@ -61,6 +145,7 @@ public:
 
     void SetAmbient(const NiPoint3& kColor) { m_kAmbient = kColor; SetFlag(true, 0); }
     void SetDiffuse(const NiPoint3& kColor) { m_kDiffuse = kColor; SetFlag(true, 0); }
+    void SetEmittance(const NiPoint3& kColor) { m_kEmittance = kColor; SetFlag(true, 0); }
 
     int m_iIndex;                                          // +0x18
     NiPoint3 m_kAmbient;                                   // +0x1C: the colours are red, green, blue
