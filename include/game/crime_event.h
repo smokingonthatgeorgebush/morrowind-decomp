@@ -10,6 +10,12 @@ class Actor;
 class Faction;
 class MobileActor;
 
+// Values of m_iType seen so far (MWSE CrimeType).
+enum CrimeType {
+    CRIME_TYPE_THEFT = 5,
+    CRIME_TYPE_TRESPASS = 6
+};
+
 class CrimeEvent {
 public:
     CrimeEvent();                      // 0x0051f250

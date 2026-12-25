@@ -65,6 +65,9 @@ public:
     // Starts a cast from a source held by an equipped item. Working name.
     void ActivateEquippedMagic(Reference* pCaster, EquipmentStack* pStack, MagicSourceCombo* pCombo);   // 0x00454a60
     unsigned int ActivateSpell(Reference* pCaster, EquipmentStack* pStack, MagicSourceCombo* pCombo);   // 0x00454a60: the same, with the serial it returns
+    // Casts a spell found by its id, with a set chance to succeed.
+    // Working name.
+    void CastSpellByID(Reference* pCaster, const char* pcSpellID, float fOverrideCastChance, Reference* pTarget);   // 0x00454930
     // Ends the reference's magic from spells of one cast type, each with
     // iChance percent. 0x004556c0 (MWSE: clearSpellEffect).
     void ClearSpellEffect(Reference* pReference, int iCastType, int iChance, bool bRemoveSpell);

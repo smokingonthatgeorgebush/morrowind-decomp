@@ -38,6 +38,9 @@ class NiNode;
 
 // Game setting (GMST) indices used by the decompiled code.
 enum GameSettingID {
+    GMST_sActorInCombat = 0x3D,           // "This character is in combat."
+    GMST_sKeyUsed = 0x1CE,                // "used to open lock."
+    GMST_sWerewolfRefusal = 0x24E,        // "You cannot do this as a werewolf."
     GMST_fCorpseClearDelay = 0x435,
     GMST_fCorpseRespawnDelay = 0x436,
     GMST_sNotifyMessage13 = 0x209,        // "Beast races can not wear full helmets."

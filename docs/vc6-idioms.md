@@ -1592,3 +1592,26 @@ the function, used by every loop and by the code between them
   divisor in a local first: `float fB = b; ... a / fB`.
 * The stack cleanup after a call comes *after* the `fstp` of its scaled result
   when the scaling is a second statement: `double f = Rand(0); f /= 32767.0;`.
+
+## The source order of switch cases hides in the inlining budget
+
+For a `switch` on scattered values the compiler lays the cases out by value,
+so swapping two cases in the source can give identical code. The order still
+matters: inlining decisions are taken in source order, and each call site gets
+a share of what is left of the budget. If one case still calls a helper that a
+case further down in the binary has inlined (or the other way round), try
+other orders. A string constructor inlined completely means that few call
+sites follow it. The order also decides which copy of a merged tail is kept.
+With the right order, `Reference::Activate` needed no mix of `break` and
+`return` to put its merged blocks where the original has them.
+
+A sign of being on the edge of the budget: unrelated edits all change the size
+to the same wrong value. Give the budget some room (fewer or lighter helpers)
+before rejecting those edits.
+
+## Arguments pushed before a virtual call may belong to the next call
+
+`push c; push 100.0f; call [vtable+0x20]; push eax; push this; call f` is
+`f(this, p->Virtual(), 100.0f, c)`, not a virtual with two arguments. Check
+the slot's known signature; the wrong reading differs only in which registers
+hold the vtable and the argument.
