@@ -14,18 +14,7 @@
 
 bool ShouldBodyFloat(MobileActor* pMobile);   // 0x0053b4c0
 
-// The AI states of an actor that died swimming or flying; the corpse keeps
-// moving with the water or falls.
-const signed char AI_STATE_DEAD_SWIMMING = 14;
-const signed char AI_STATE_DEAD_FLYING = 15;
-
-// NOT MATCHING YET (0x00523aa0): right size (758); only the scheduling at the
-// end differs. Ours loads m_pReference, 0xFF and the 0x10 argument for
-// SetActionFlag before the action-data resets; the original does it after
-// them. Tried: a local ActionData pointer (whole block, tail only), inline
-// reset helpers at three boundaries, the call target and the stores through
-// locals, GetReference(), integer zero stores and moving the target resets.
-void MobileActor::OnDeath() {
+void MobileActor::OnDeath() {   // 0x00523aa0
     ProcessCommittedCrimes();
     if (ShouldBodyFloat(this)) WaterImpact(true);
     if (!GetMovementSwimming() && !GetMovementBit(13)) g_pWorldController->m_pMobManager->RemoveMob(m_pReference);
@@ -33,12 +22,12 @@ void MobileActor::OnDeath() {
         m_pReference->SetActionFlag(ACTION_FLAG_ON_MURDER);
         m_cUnknown224 = -1;
     }
-    if (GetMovementSwimming() && m_kActionData.m_cAIBehaviorState != AI_STATE_DEAD_SWIMMING) {
-        m_kActionData.SetAIBehaviorState(AI_STATE_DEAD_SWIMMING);
+    if (GetMovementSwimming() && m_kActionData.m_cAIBehaviorState != AI_BEHAVIOR_CORPSE_FLOATING_UP) {
+        m_kActionData.SetAIBehaviorState(AI_BEHAVIOR_CORPSE_FLOATING_UP);
         m_sGreetDuration = (short)g_pWorldController->GetGameSettingValue(GMST_iGreetDuration);
         if (m_cActorType == 2) { MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer(); pPlayer->m_uiActorFlags |= 0x8000; }
-    } else if (GetMovementBit(13) && m_kActionData.m_cAIBehaviorState != AI_STATE_DEAD_FLYING) {
-        m_kActionData.SetAIBehaviorState(AI_STATE_DEAD_FLYING);
+    } else if (GetMovementBit(13) && m_kActionData.m_cAIBehaviorState != AI_BEHAVIOR_CORPSE_FALLING) {
+        m_kActionData.SetAIBehaviorState(AI_BEHAVIOR_CORPSE_FALLING);
         if (m_cActorType == 2) { MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer(); pPlayer->m_uiActorFlags |= 0x8000; }
     }
     for (unsigned short i = 0; i < m_kListTargetActors.m_uiCount; i++) {
@@ -62,8 +51,8 @@ void MobileActor::OnDeath() {
         if (iRandom & 1) pAnimData->SetHeadMorphPhase(0, fPhase);
         else pAnimData->SetHeadMorphPhase(1, fPhase);
     }
-    if (m_kActionData.m_cAIBehaviorState != AI_STATE_DEAD_SWIMMING
-        && m_kActionData.m_cAIBehaviorState != AI_STATE_DEAD_FLYING) m_kActionData.m_cAIBehaviorState = -1;
+    if (m_kActionData.m_cAIBehaviorState != AI_BEHAVIOR_CORPSE_FLOATING_UP
+        && m_kActionData.m_cAIBehaviorState != AI_BEHAVIOR_CORPSE_FALLING) m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
     m_kActionData.m_usLastBarterHoursPassed = (unsigned short)(g_pWorldController->m_pGvarDaysPassed->m_fValue * 24.0f
         + g_pWorldController->m_pGvarGameHour->m_fValue);
     m_kActionData.m_sFightAttrCombatChange = 0;
@@ -72,18 +61,18 @@ void MobileActor::OnDeath() {
     m_kActionData.m_kWalkDestination = NiPoint3::ZERO;
     m_kActionData.SetTarget(0, 0);
     m_kActionData.SetHitTarget(0, 0);
-    m_kActionData.m_fAttackSwing = 0.0f;
-    m_kActionData.m_fSwingTimer = 0.0f;
-    m_kActionData.m_fPhysicalDamage = 0.0f;
-    m_kActionData.m_ucBlockingState = 0;
-    m_kActionData.m_ucAnimGroupStunEffect = 0xFF;
-    m_kActionData.m_ucPhysicalAttackType = 0;
-    m_kActionData.m_ucAnimGroupBlocking = 0xFF;
-    m_kActionData.m_ucAnimSectionCurrentAction = 0;
+    m_kActionData.SetAttackSwing(0.0f);
+    m_kActionData.SetSwingTimer(0.0f);
+    m_kActionData.SetPhysicalDamage(0.0f);
+    m_kActionData.SetBlockingState(0);
+    m_kActionData.SetAnimGroupStunEffect(0xFF);
+    m_kActionData.SetPhysicalAttackType(0);
+    m_kActionData.SetAnimGroupBlocking(0xFF);
+    m_kActionData.SetAnimSectionCurrentAction(0);
     m_pReference->SetActionFlag(ACTION_FLAG_ON_DEATH);
     g_pWorldController->m_pVFXManager->RemoveForReference(m_pReference);
     g_pWorldController->m_pMagicInstanceController->RetireMagicCastedByActor(m_pReference);
     g_pWorldController->m_pPlayerKills->RecordKill(this);
-    if (m_kActionData.m_cAIBehaviorState != AI_STATE_DEAD_SWIMMING) ResetCollisionGroup();
+    if (m_kActionData.m_cAIBehaviorState != AI_BEHAVIOR_CORPSE_FLOATING_UP) ResetCollisionGroup();
     SetActorFlag40(false);
 }

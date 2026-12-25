@@ -110,7 +110,7 @@ void MobileObject::SetJumping(bool bJumping) {
 // An actor in behaviour state 15 cannot levitate.
 void MobileObject::SetLevitating(bool bLevitating) {
     bool bBlocked = false;
-    if (IsActor() && ((MobileActor*)this)->m_kActionData.m_cAIBehaviorState == 15) bBlocked = true;
+    if (IsActor() && ((MobileActor*)this)->m_kActionData.m_cAIBehaviorState == AI_BEHAVIOR_CORPSE_FALLING) bBlocked = true;
     if (bLevitating && !bBlocked) {
         m_usMovementFlags |= 0x2000;
         if (GetFlagBit4()) ClearUseAirPhysicsFlag();

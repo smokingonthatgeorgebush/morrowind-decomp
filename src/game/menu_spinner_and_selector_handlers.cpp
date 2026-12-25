@@ -252,7 +252,7 @@ struct SelectGame {
 };
 extern SelectGame* g_pSelectGame;               // 0x007c67dc
 void __cdecl TES3_UI_showInventorySelectMenu(void* pInventory, void (*pfnPicked)(), const char* pcTitle);   // 0x005d35b0
-void __cdecl FUN_005c5490(int iA, int iB, int iC, int iD, Element* pElement);   // 0x005c5490
+void __cdecl UI_EnchantItemClick(int iA, int iB, int iC, int iD, Element* pElement);   // 0x005c5490
 
 bool UI_ClickEnchantItem(int iA, int iB, int iC, int iD) {   // 0x005c3080
     Element* pMenu = UI_FindMenu(g_idMenuEnchantment);
@@ -263,7 +263,7 @@ bool UI_ClickEnchantItem(int iA, int iB, int iC, int iD) {   // 0x005c3080
             kKey.m_id = g_idMenuEnchantment_SoulGem;
             if (pItem->GetProperty(kKey, 8, 0, 0).m_pPointer) {
                 pMenu->Get58(g_idMenuEnchantment_Item);
-                FUN_005c5490(iA, iB, iC, iD, pMenu->Get58(g_idMenuEnchantment_Item));
+                UI_EnchantItemClick(iA, iB, iC, iD, pMenu->Get58(g_idMenuEnchantment_Item));
             } else {
                 g_pfnSelectFilter = EnchantItemFilter;
                 void* pInventory = g_pSelectGame->GetPlayer()->m_pInventory;

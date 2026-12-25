@@ -109,14 +109,14 @@ void MobileActor::CalcDerivedStats(Statistic* pChanged) {
 }
 
 bool MobileActor::IsKnockedDown() {
-    if (m_kActionData.m_ucAnimStateAttack == 14) return true;
-    if (m_kActionData.m_ucAnimStateAttack == 1 && m_kActionData.m_ucAnimGroupCurrentAction == 0x22) return true;
+    if (m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_KNOCKED_DOWN) return true;
+    if (m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_READY && m_kActionData.m_ucAnimGroupCurrentAction == 0x22) return true;
     return false;
 }
 
 bool MobileActor::IsKnockedOut() {
-    if (m_kActionData.m_ucAnimStateAttack == 15) return true;
-    if (m_kActionData.m_ucAnimStateAttack == 1 && m_kActionData.m_ucAnimGroupCurrentAction == 0x23) return true;
+    if (m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_KNOCKED_OUT) return true;
+    if (m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_READY && m_kActionData.m_ucAnimGroupCurrentAction == 0x23) return true;
     return false;
 }
 
@@ -323,8 +323,10 @@ float MobileActor::GetWeaponSpeed() {
 
 int MobileActor::IsAttackingOrCasting() {
     int iState = m_kActionData.m_ucAnimStateAttack;
-    if (iState == 2 || iState == 3 || iState == 4 || iState == 5 || iState == 6 || iState == 7 || iState == 10 ||
-        iState == 11 || iState == 16) return 1;
+    if (iState == ATTACK_STATE_SWING_UP || iState == ATTACK_STATE_SWING_DOWN || iState == ATTACK_STATE_SWING_HIT
+        || iState == ATTACK_STATE_SWING_FOLLOW_LIGHT || iState == ATTACK_STATE_SWING_FOLLOW_MEDIUM
+        || iState == ATTACK_STATE_SWING_FOLLOW_HEAVY || iState == ATTACK_STATE_CASTING
+        || iState == ATTACK_STATE_CASTING_FOLLOW || iState == ATTACK_STATE_PICKING_PROBING) return 1;
     return 0;
 }
 
@@ -363,16 +365,16 @@ ActionData& ActionData::operator=(const ActionData& kOther) {
 }
 
 void MobileActor::ForceSpellCast(MobileActor* pTarget) {
-    if (!m_cUnknownC0 && m_kActionData.m_ucAnimStateAttack != 0x13 && m_kActionData.m_ucAnimStateAttack != 0x12) {
+    if (!m_cUnknownC0 && m_kActionData.m_ucAnimStateAttack != ATTACK_STATE_DEAD && m_kActionData.m_ucAnimStateAttack != ATTACK_STATE_DYING) {
         int iState = m_kActionData.m_cAIBehaviorState;
-        if (iState != 5 && iState != 3 && iState != 9 && iState != 6 && iState != 0x10) {
+        if (iState != AI_BEHAVIOR_5 && iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED && iState != AI_BEHAVIOR_FLEE && iState != AI_BEHAVIOR_FORCED_CAST) {
             m_kActionData.m_kLastPositionBeforeCombat = m_pReference->m_kPosition;
             m_kActionData.m_sRescaledFacingBeforeCombat = (short)(GetFacing() * 5119.0f);
             m_kActionBeforeCombat = m_kActionData;
         }
     }
     if (pTarget) m_kActionData.m_pTarget = pTarget;
-    m_kActionData.m_cAIBehaviorState = 0x10;
+    m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_FORCED_CAST;
 }
 
 // The actor record behind a mobile's reference; null without a reference.
@@ -431,10 +433,10 @@ void MobileActor::SetReadiedWeapon(EquipmentStack* pStack) {
 void MobileActor::StartDialogue() {
     if (IsDyingOrDeadAnim()) return;
     if (m_kFatigue.GetCurrent() < 0.0f) return;
-    if (m_kActionData.m_ucAnimStateAttack == 14) return;
-    if (m_kActionData.m_ucAnimStateAttack == 1 && m_kActionData.m_ucAnimGroupCurrentAction == 34) return;
-    if (m_kActionData.m_ucAnimStateAttack == 15) return;
-    if (m_kActionData.m_ucAnimStateAttack == 1 && m_kActionData.m_ucAnimGroupCurrentAction == 35) return;
+    if (m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_KNOCKED_DOWN) return;
+    if (m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_READY && m_kActionData.m_ucAnimGroupCurrentAction == 34) return;
+    if (m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_KNOCKED_OUT) return;
+    if (m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_READY && m_kActionData.m_ucAnimGroupCurrentAction == 35) return;
     if (g_pDataHandler->m_pNonDynamicData->m_bIsSavingOrLoading) return;
     if (GetFlagWerewolf()) return;
     UpdateCrimeGoldGlobals();

@@ -2,19 +2,18 @@
 #include <game/actor.h>
 #include <game/reference.h>
 
-// NOT MATCHING YET (0x004957f0): ours loads the reference into ecx after the
-// arguments in the count branches, where the original loads it first (3 bytes
-// longer). A local for the reference and an inline getter did not match.
-int Actor::AddToInventory(BaseObject* pObject, int iCount, int iUnknown) {
+static inline Reference* GetReference(Actor* pActor) { return (Reference*)pActor->m_pReferenceToThis; }
+
+int Actor::AddToInventory(BaseObject* pObject, int iCount, int iUnknown) {   // 0x004957f0
     int iAdded = 0;
     if (IsActorInstance()) {
-        if (m_pReferenceToThis) {
+        if (GetReference(this)) {
             if (pObject->m_kObjectType.Get() == 'RFER') {
-                m_kInventory.AddItemByReference((MobileActor*)((Reference*)m_pReferenceToThis)->GetAttachedMobileObject(),
+                m_kInventory.AddItemByReference((MobileActor*)GetReference(this)->GetAttachedMobileObject(),
                                                 (Reference*)pObject, &iCount);
                 iAdded = iCount;
             } else {
-                iAdded = m_kInventory.AddItemCount((MobileActor*)((Reference*)m_pReferenceToThis)->GetAttachedMobileObject(),
+                iAdded = m_kInventory.AddItemCount((MobileActor*)GetReference(this)->GetAttachedMobileObject(),
                                                    pObject, iCount, iUnknown);
             }
         }

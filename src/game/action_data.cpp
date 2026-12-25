@@ -7,8 +7,8 @@
 // instructions. Tried: other positions for the state assignment, a member
 // initialiser and an inline setter.
 ActionData::ActionData() {
-    m_cAIBehaviorState = -1;
-    m_ucAnimStateAttack = 0;
+    m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
+    m_ucAnimStateAttack = ATTACK_STATE_IDLE;
     m_ucBlockingState = 0;
     m_ucPhysicalAttackType = 0;
     m_ucAnimSectionCurrentAction = 0;

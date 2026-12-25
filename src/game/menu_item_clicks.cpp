@@ -24,7 +24,7 @@ void SoulGemFilter();                               // 0x005c6b00: working name
 void SoulGemPicked();                               // 0x005c6c40: working name
 void __cdecl TES3_UI_showInventorySelectMenu(void* pInventory, void (*pfnPicked)(), const char* pcTitle);   // 0x005d35b0
 void UI_UpdateEnchantmentMenu(int iA, int iB, int iC, int iD, int iE);   // 0x005c5bc0
-void FUN_005c6050(int iA, int iB, int iC, int iD, int iE);   // 0x005c6050
+void UI_EnchantCastTypeClick(int iA, int iB, int iC, int iD, int iE);   // 0x005c6050
 void __cdecl UI_SetPartSelectState1(Element*, bool);   // 0x0064caa0
 void __cdecl UI_SetPartSelectState4(Element*, bool);   // 0x0064cb20
 void __cdecl TES3_ui_updateTextSelectColorForState(Element* pElement, int iProperty, int iA, int iB, Element* pSource);   // 0x0064cb60
@@ -49,7 +49,7 @@ bool __cdecl UI_EnchantSoulGemClick(int iA, int iB, int iC, int iD, int iE) {   
                 TES3_UI_showInventorySelectMenu(pInventory, SoulGemPicked, g_pSelectGame->GetSettingText(0x324));
             }
         }
-        FUN_005c6050(iA, iB, iC, iD, iE);
+        UI_EnchantCastTypeClick(iA, iB, iC, iD, iE);
     }
     return true;
 }

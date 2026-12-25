@@ -35,9 +35,9 @@ void ActorAnimationController::RefreshAnimationData() {
 }
 
 void ActorAnimationController::StopTurning() {
-    if (m_bTurning && m_pMobileActor && m_pMobileActor->m_kActionData.m_ucAnimStateAttack == 1
+    if (m_bTurning && m_pMobileActor && m_pMobileActor->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_READY
         && m_pMobileActor->m_kActionData.m_ucAnimGroupCurrentAction <= 8) {
-        m_pMobileActor->m_kActionData.m_ucAnimStateAttack = 0;
+        m_pMobileActor->m_kActionData.m_ucAnimStateAttack = ATTACK_STATE_IDLE;
         m_pMobileActor->m_kActionData.m_ucAnimGroupCurrentAction = 0xFF;
     }
     m_bTurning = false;

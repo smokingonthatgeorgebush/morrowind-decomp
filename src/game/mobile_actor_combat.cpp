@@ -19,7 +19,7 @@
 
 // Dead (0x13) or dying (0x12).
 static inline bool IsDeadOrDying(MobileActor* pMobile) {
-    return pMobile->m_kActionData.m_ucAnimStateAttack == 0x13 || pMobile->m_kActionData.m_ucAnimStateAttack == 0x12;
+    return pMobile->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DEAD || pMobile->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DYING;
 }
 
 // NOT MATCHING YET (0x005568f0, 1253 bytes; ours 1241): all sections line up
@@ -170,7 +170,7 @@ bool MobileActor::ApplyHealthDamage(float fDamage, bool bIsPlayerAttack, bool bS
         }
         if (ShouldBodyFloat(this)) WaterImpact(true);
         if (m_pActorAnimationController) m_pActorAnimationController->OnActorDeath();
-        m_kActionData.m_ucAnimStateAttack = 0x12;   // dying
+        m_kActionData.m_ucAnimStateAttack = ATTACK_STATE_DYING;   // dying
         m_kHealth.SetCurrentCapped(0.0f, true);
         SetAIPackage(0);
         PlayVoiceover(4);

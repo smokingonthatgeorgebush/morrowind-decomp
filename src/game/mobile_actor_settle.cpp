@@ -19,7 +19,7 @@ struct TranslatedNode {
 };
 
 void MobileActor::UpdateSettling() {   // 0x005239c0
-    if (m_kActionData.m_ucAnimStateAttack == 0x13) {
+    if (m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DEAD) {
         if (m_iUnknown230) {
             HandleMovementCollision(true);
             NiNode* pNode = m_pReference->m_spSceneNode;

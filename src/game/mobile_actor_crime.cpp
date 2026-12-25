@@ -12,7 +12,7 @@ void MobileActor::RespondToCrime(MobileActor* pCriminal, int iBountyLimit, bool 
             AlertAlliesAgainst(this, pCriminal);
         } else {
             pCriminal->GetTargetActorList()->AddUnique(this);
-            m_kActionData.m_cAIBehaviorState = 9;
+            m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_ALARMED;
         }
     } else {
         m_cUnknownC0 = 1;

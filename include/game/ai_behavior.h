@@ -1,0 +1,26 @@
+// Values of ActionData::m_cAIBehaviorState (names from MWSE's AIBehavior).
+#ifndef GAME_AI_BEHAVIOR_H
+#define GAME_AI_BEHAVIOR_H
+
+enum AIBehavior {
+    AI_BEHAVIOR_UNDECIDED = -1,
+    AI_BEHAVIOR_HELLO = 0,
+    AI_BEHAVIOR_WAIT = 1,
+    AI_BEHAVIOR_IDLE = 2,
+    AI_BEHAVIOR_ATTACK = 3,
+    AI_BEHAVIOR_AVOID = 4,
+    AI_BEHAVIOR_5 = 5,
+    AI_BEHAVIOR_FLEE = 6,
+    AI_BEHAVIOR_7 = 7,
+    AI_BEHAVIOR_WALK = 8,
+    AI_BEHAVIOR_ALARMED = 9,
+    AI_BEHAVIOR_10 = 10,
+    AI_BEHAVIOR_11 = 11,
+    AI_BEHAVIOR_GREET = 12,
+    AI_BEHAVIOR_13 = 13,
+    AI_BEHAVIOR_CORPSE_FLOATING_UP = 14,
+    AI_BEHAVIOR_CORPSE_FALLING = 15,
+    AI_BEHAVIOR_FORCED_CAST = 16   // working name; MWSE has none
+};
+
+#endif // GAME_AI_BEHAVIOR_H

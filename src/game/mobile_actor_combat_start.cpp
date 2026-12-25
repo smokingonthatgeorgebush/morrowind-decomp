@@ -29,7 +29,7 @@ void MobileActor::StartCombat(MobileActor* pTarget) {
     } else {
         if (!m_cUnknownC0) {
             int iState = m_kActionData.m_cAIBehaviorState;
-            if (iState != 5 && iState != 3 && iState != 9 && iState != 6 && iState != 16) {
+            if (iState != AI_BEHAVIOR_5 && iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED && iState != AI_BEHAVIOR_FLEE && iState != AI_BEHAVIOR_FORCED_CAST) {
                 m_kActionData.m_kLastPositionBeforeCombat = m_pReference->m_kPosition;
                 m_kActionData.m_sRescaledFacingBeforeCombat = (short)(GetFacing() * 5119.0f);
                 m_kActionBeforeCombat = m_kActionData;
@@ -43,13 +43,13 @@ void MobileActor::StartCombat(MobileActor* pTarget) {
         return;
     }
     if (GetAnimationController()) GetAnimationController()->StopTurning();
-    if (!bPlayerAtPeace && m_kActionData.m_cAIBehaviorState != 3) m_kActionData.m_cAIBehaviorState = 3;
+    if (!bPlayerAtPeace && m_kActionData.m_cAIBehaviorState != AI_BEHAVIOR_ATTACK) m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_ATTACK;
     if (GetTargetActorList()->Contains(pTarget) && GetFlagInCombat()) return;
     m_uiActorFlags |= 0x10000;
     GetTargetActorList()->AddUnique(pTarget);
     if (bPlayerAtPeace) return;
     if (GetAnimationController()) GetAnimationController()->StopTurning();
-    if (m_kActionData.m_ucAnimStateAttack == 0x11) m_kActionData.m_ucAnimStateAttack = 0;
+    if (m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_WAIT) m_kActionData.m_ucAnimStateAttack = ATTACK_STATE_IDLE;
     if (!m_pCombatSession) m_pCombatSession = new CombatSession(this);
     ApplyEquippedConstantEffectEnchantments();
     if (m_cActorType == 1) PlayVoiceover(5);
@@ -64,6 +64,6 @@ void MobileActor::StartCombat(MobileActor* pTarget) {
             TurnTowards(&m_kTurnTarget, 15.0f, false);
         }
     } else {
-        m_kActionData.m_cAIBehaviorState = -1;
+        m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
     }
 }

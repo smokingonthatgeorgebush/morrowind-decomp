@@ -28,9 +28,9 @@ bool MobileActor::CanWalkAt(const NiPoint3* pPoint) {
     // Bits 13 flying, 11 swimming, 14 falling.
     if (!GetMovementBit(13) && !GetMovementBit(11)) {
         if (GetMovementBit(14)) return true;
-        if (m_kActionData.m_cAIBehaviorState == 6) return true;
+        if (m_kActionData.m_cAIBehaviorState == AI_BEHAVIOR_FLEE) return true;
         int iState = m_kActionData.m_cAIBehaviorState;
-        if (iState != 3 && iState != 9 && iState != 5) {
+        if (iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED && iState != AI_BEHAVIOR_5) {
             AIPackage* pPackage = m_pAIPlanner->GetActivePackage();
             if (pPackage && !pPackage->m_bDone && pPackage->m_cUnknown04) return true;
         }

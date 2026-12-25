@@ -4,6 +4,9 @@
 
 // NOT MATCHING YET (0x0053a200): the original calls insert (0x0053a580) for the
 // third push_back; ours inlines it. The rest is the same.
+// One more inline call in the constructor gives the original code, for example a
+// setter for the first timer only; no natural form found. Tried setters for all
+// three, helpers for the assignments or the pushes, insert and clear.
 PeriodicTimers::PeriodicTimers() {
     m_kFiveSeconds = PeriodicTimer(5.0f);
     m_kThreeSeconds = PeriodicTimer(3.0f);

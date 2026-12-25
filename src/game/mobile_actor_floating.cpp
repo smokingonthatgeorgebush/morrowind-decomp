@@ -1,5 +1,4 @@
 // TES3::MobileActor: a helpless body rising to the surface.
-#include <game/attack_state.h>
 #include <game/mob_manager.h>
 #include <game/mobile.h>
 #include <game/reference.h>
@@ -10,7 +9,7 @@ static inline bool IsDead(const ActionData& kData) { return kData.m_ucAnimStateA
 
 // Moves up until something is in the way. A dead actor then leaves the
 // simulation; any other can act again.
-void MobileActor::UpdateHelplessRising() {   // 0x0052e8b0
+void MobileActor::UpdateCorpseFloatingUp() {   // 0x0052e8b0
     if (m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DEAD && !GetActorBit(9)) SetInstantVelocity(NiPoint3::ZERO);
     SetConstantVelocity(NiPoint3::ZERO);
     NiPoint3 kUp;
@@ -27,11 +26,11 @@ void MobileActor::UpdateHelplessRising() {   // 0x0052e8b0
             if (bWaited) {
                 g_pWorldController->m_pMobManager->RemoveMob(m_pReference);
                 ResetCollisionGroup();
-                m_kActionData.m_cAIBehaviorState = -1;
+                m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
             }
         } else {
             if (m_cActorType == 2) m_uiActorFlags &= ~MOBILE_FLAG_COMMANDED;
-            m_kActionData.m_cAIBehaviorState = -1;
+            m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
         }
     }
 }

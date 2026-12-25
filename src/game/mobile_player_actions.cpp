@@ -29,8 +29,8 @@ void MobilePlayer::UpdateHealthState() {
     bool bDead = (m_uiActorFlags >> 15) & 1;
     if (bDead) {
         FUN_00521ce0();
-    } else if (m_kActionData.m_cAIBehaviorState == 15) {
-        UpdateHelplessSinking();
+    } else if (m_kActionData.m_cAIBehaviorState == AI_BEHAVIOR_CORPSE_FALLING) {
+        UpdateCorpseFalling();
     }
 }
 

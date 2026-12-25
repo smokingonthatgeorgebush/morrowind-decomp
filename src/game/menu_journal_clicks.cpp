@@ -46,8 +46,8 @@ void __cdecl FUN_005d67e0(const char* pcTopic);     // 0x005d67e0
 void __cdecl FUN_005d84d0(const char* pcQuest);     // 0x005d84d0
 void __cdecl FUN_005aca60(int iA, int iB);          // 0x005aca60
 void __cdecl FUN_005ad340(int iA);                  // 0x005ad340
-void FUN_005d76e0();                                // 0x005d76e0
-void FUN_005d7cd0(int iA, int iB, int iC, int iD, int iE);   // 0x005d7cd0
+void UI_ShowJournalTopicLetters();                                // 0x005d76e0
+void UI_ShowJournalTopics(int iA, int iB, int iC, int iD, int iE);   // 0x005d7cd0
 void __cdecl UI_JournalOpenQuest(const char* pcTopic);   // 0x005d8360: working name
 
 inline void UI_PlayPageSound() {
@@ -97,8 +97,8 @@ bool UI_JournalBookmarkClick() {   // 0x005d6cc0
         pRight->SetVisible(true);
     } else {
         pBookmark->SetVisible(true);
-        if (g_bUnknown7D3E14) FUN_005d7cd0(0, 0, 0, 0, 0);
-        else FUN_005d76e0();
+        if (g_bUnknown7D3E14) UI_ShowJournalTopics(0, 0, 0, 0, 0);
+        else UI_ShowJournalTopicLetters();
         pBookmark->MoveToParent(pBookmark->m_pParent, 0);
         pLeft->SetVisible(false);
         pRight->SetVisible(false);

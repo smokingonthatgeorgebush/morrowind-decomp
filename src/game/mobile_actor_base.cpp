@@ -15,8 +15,8 @@ Actor* MobileActor::GetActorBase() {
 
 // Standing, no action, no current animation group.
 static inline void ResetActionStates(ActionData& kData) {
-    kData.m_ucAnimStateAttack = 0;
-    kData.m_cAIBehaviorState = 0;
+    kData.m_ucAnimStateAttack = ATTACK_STATE_IDLE;
+    kData.m_cAIBehaviorState = AI_BEHAVIOR_HELLO;
     kData.m_ucAnimGroupCurrentAction = 0xFF;
 }
 

@@ -54,6 +54,6 @@ void ActorAnimationController::StartCastAnimation() {
         m_fStartTime = fStart;
         if (iReleaseAction != -1) m_fHitTiming = m_pAnimationData->m_asApproxRootTravelDistances[0x83] + fStart;
     }
-    m_pMobileActor->m_kActionData.m_ucAnimStateAttack = 10;
+    m_pMobileActor->m_kActionData.m_ucAnimStateAttack = ATTACK_STATE_CASTING;
     m_pMobileActor->m_kActionData.m_fSwingTimer = 0.0f;
 }

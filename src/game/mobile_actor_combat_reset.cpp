@@ -23,7 +23,7 @@ void MobileActor::ResetCombatState() {   // 0x00531c30
         delete m_pUnknown1BC;
         m_pUnknown1BC = 0;
     }
-    m_kActionData.SetAIBehaviorState(-1);
+    m_kActionData.SetAIBehaviorState(AI_BEHAVIOR_UNDECIDED);
     ModFight(-m_kActionData.m_sFightAttrCombatChange);
     if (m_cActorType) ((MobileNPC*)this)->ModInstanceDisposition(abs(m_kActionData.m_sDispositionCombatChange));
     Element* pMenu = UI_FindMenu(g_idMenuDialog);

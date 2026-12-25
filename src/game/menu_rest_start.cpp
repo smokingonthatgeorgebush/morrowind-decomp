@@ -17,7 +17,7 @@ extern char g_acAutoSaveName[0x64];                 // 0x007d5aa4: working name
 extern bool g_bAutoSaveNameRead;                    // 0x007d5bbc: working name
 extern char g_acUnknown7D5C44[];                    // 0x007d5c44
 void DebugTrace(...);                               // 0x006e9a00
-void __cdecl FUN_00634b90(int bSleep);              // 0x00634b90
+void __cdecl UI_ShowTimePassMenu(int bSleep);              // 0x00634b90
 
 int __cdecl UI_HoursUntilHealed();                  // 0x0060f900: working name
 
@@ -61,7 +61,7 @@ bool NAME() { \
     g_pWorldController->GetMobilePlayer()->m_iRestHoursRemaining = iHours; \
     ((RestingPlayer*)g_pWorldController->GetMobilePlayer())->SetRestPosition( \
         *g_pWorldController->GetMobilePlayer()->GetReferencePosition()); \
-    FUN_00634b90(iSleep); \
+    UI_ShowTimePassMenu(iSleep); \
     return true; \
 }
 
@@ -89,7 +89,7 @@ bool UI_StartRestingUntilHealed() {   // 0x00610640
     g_pWorldController->GetMobilePlayer()->m_iRestHoursRemaining = iHours;
     ((RestingPlayer*)g_pWorldController->GetMobilePlayer())->SetRestPosition(
         *g_pWorldController->GetMobilePlayer()->GetReferencePosition());
-    FUN_00634b90(1);
+    UI_ShowTimePassMenu(1);
     Element* pMenu = UI_FindMenu(g_idMenuRestWait);
     if (pMenu) {
         DebugTrace(pMenu, UI_GetIDName(g_idMenuRestWait));
