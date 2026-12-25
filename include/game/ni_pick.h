@@ -4,6 +4,30 @@
 #define GAME_NI_PICK_H
 
 #include <mw/common.h>
+#include <ni/NiPoint3.h>
+
+struct NiPickRecord {
+    void* m_pObject;                // +0x00
+    void* m_pProxyParent;           // +0x04
+    NiPoint3 m_kIntersection;       // +0x08
+    float m_fDistance;              // +0x14
+    unsigned short m_usTriangle;    // +0x18
+    unsigned short m_ausVertices[3];   // +0x1A
+    float m_afTexture[2];           // +0x20
+    NiPoint3 m_kNormal;             // +0x28
+    unsigned int m_uiColor;         // +0x34
+};
+MW_ASSERT_OFFSET(NiPickRecord, m_kNormal, 0x28);
+
+// A NiTArray of what a pick found.
+struct NiPickResults {
+    void* m_pVTable;                // +0x00
+    NiPickRecord** m_ppBase;        // +0x04
+    unsigned int m_uiMaxSize;       // +0x08
+    unsigned int m_uiSize;          // +0x0C
+    unsigned int m_uiESize;         // +0x10
+    unsigned int m_uiGrowBy;        // +0x14
+};
 
 struct NiPick {
     enum PickType { FIND_ALL, FIND_FIRST };
@@ -19,7 +43,7 @@ struct NiPick {
     bool m_bObserveAppCullFlag;         // +0x11
     bool m_bUnknown12;                  // +0x12
     void* m_pRoot;                      // +0x14
-    char m_acResults[0x18];             // +0x18: an array of pick records
+    NiPickResults m_kResults;           // +0x18
     void* m_pLastAddedRecord;           // +0x30
     bool m_bReturnTexture;              // +0x34
     bool m_bReturnNormal;               // +0x35

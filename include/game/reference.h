@@ -47,6 +47,7 @@ struct Attachment {
 struct LightAttachmentData {
     ~LightAttachmentData();  // 0x0040a880
     NiPointer<NiLight> m_spLight;   // +0x00
+    float m_fFlickerPhase;          // +0x04 (MWSE)
 };
 
 // Working names: a light's radius, and lighting what is under a node.

@@ -523,8 +523,8 @@ public:
     // The moment a swing lands: rolls the hit and the damage.
     void ResolveSwing();                                       // 0x00556810: working name
     void DamageReadiedWeapon();                                // 0x005583d0: working name
-    // False where the water is deeper than the actor can stand in.
-    bool CanStandAt(const NiPoint3* pPoint);                   // 0x005287d0: working name
+    // Whether the water there is deep enough for the actor to swim in.
+    bool CanSwimAt(const NiPoint3* pPoint);                    // 0x005287d0: working name
     // Whether there is a floor to walk on close to a point. Working name.
     bool HasFloorAt(const NiPoint3* pPoint);                   // 0x00528440
     // Runs down the held breath under water and hurts the actor once it is out.
@@ -543,7 +543,18 @@ public:
     bool FUN_00526ac0(MobileActor* pOther);                    // 0x00526ac0
     void SetList3A0(void* pList);                              // 0x0052d3a0: working name
     void SaveStateBeforeCombat(int iUnused);                   // 0x00531e70: working name
-    void FUN_00531f20();                                       // 0x00531f20
+    // Working names. The first is what ActionData's state AI_BEHAVIOR_AVOID
+    // does, the second AI_BEHAVIOR_ALARMED.
+    void UpdateAvoid();                                        // 0x00531f20
+    void UpdateAlarmed();                                      // 0x00531a00
+    float GetGreetRating(MobileActor* pTarget);                // 0x00530df0
+    void StartPursuit(MobileActor* pTarget, int iUnknown);     // 0x0052fa00
+    // True once it is there, or cannot walk.
+    bool WalkTo(NiPoint3* pPoint);                             // 0x00547e30
+    bool FoundUsableFloor();                                   // 0x0052d420
+    void ActivateAbilities();                                  // 0x0052c9b0
+    void BurnOutLight();                                       // 0x00525100
+    Actor* GetActorBaseInline();   // GetActorBase as inlined by some callers: game/mobile_actor_base.h
     void StartCombat(MobileActor* pTarget);                   // 0x00530470 (MWSE: startCombat)
     // Turns towards a point by at most fMaxStep degrees. Working name.
     bool TurnTowards(const NiPoint3* pPoint, float fMaxStep, bool bFromReference);   // 0x005266d0
@@ -634,6 +645,7 @@ public:
     // The same function, for callers that push the pair as two constants.
     void SetCurrentMagicFromSourceCombo(void* pSource, int iType);   // 0x0052b220
     void SetCurrentMagicFromSpell(Spell* pSpell);              // 0x0052b390
+    void SetCurrentMagicFromObject(BaseObject* pSource);       // inline
     void SetCurrentMagicFromEquipmentStack(EquipmentStack* pStack);   // 0x0052b2a0
     IteratedList* GetCombatSpellList();                        // 0x0052b3c0
     SpellList* GetSpellList();                                 // 0x0052b3d0
