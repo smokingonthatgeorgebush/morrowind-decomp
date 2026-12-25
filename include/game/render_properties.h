@@ -5,6 +5,7 @@
 #define GAME_RENDER_PROPERTIES_H
 
 #include <mw/common.h>
+#include <game/texture.h>
 #include <ni/NiAVObject.h>
 #include <ni/NiPoint3.h>
 
@@ -15,6 +16,22 @@ public:
     void SetName(const char* pcName);                      // 0x006ea1a0
 
     char m_pad08[0x14 - 8];
+};
+
+// A property's virtual functions. Cast an NiProperty to this.
+class TypedProperty : public NiProperty {
+public:
+    virtual void VirtualSlot04();
+    virtual void VirtualSlot08();
+    virtual void VirtualSlot0C();
+    virtual void VirtualSlot10();
+    virtual void VirtualSlot14();
+    virtual void VirtualSlot18();
+    virtual void VirtualSlot1C();
+    virtual void VirtualSlot20();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot28();
+    virtual int Type() const;                              // 0x2C: an NiProperty::PropertyType
 };
 
 // A property with a set of flags. All of it is inline; where the compiler ran
@@ -131,11 +148,68 @@ public:
 };
 MW_ASSERT_SIZE(VertexColorProperty, 0x20);
 
+// A texture as a TexturingProperty uses it (NiTexturingProperty::Map).
+class TextureMap {
+public:
+    enum ClampMode { CLAMP_WRAP_S_WRAP_T = 3 };
+    enum FilterMode { FILTER_BILINEAR = 1 };
+
+    TextureMap() {                                         // 0x0042dcd0 out of line
+        m_spTexture = 0;
+        m_eClampMode = CLAMP_WRAP_S_WRAP_T;
+        m_eFilterMode = FILTER_BILINEAR;
+        m_uiTextureCoords = 0;
+        ms_sPS2L = 0;
+        ms_ucUnknown46A = 0;
+        ms_ucUnknown46B = 0;
+        ms_sPS2K = -75;
+        ms_iCount++;
+    }
+    virtual ~TextureMap();
+
+    NiPointer<Texture> m_spTexture;                        // +0x04
+    ClampMode m_eClampMode;                                // +0x08
+    FilterMode m_eFilterMode;                              // +0x0C
+    unsigned int m_uiTextureCoords;                        // +0x10: which set of the shape's
+
+    // The PlayStation 2 mipmap settings, which are saved with a map.
+    static short ms_sPS2L;                                 // 0x007de468
+    static unsigned char ms_ucUnknown46A;                  // 0x007de46a
+    static unsigned char ms_ucUnknown46B;                  // 0x007de46b
+    static int ms_iCount;                                  // 0x007de46c
+    static short ms_sPS2K;                                 // 0x007c4e3c
+};
+MW_ASSERT_SIZE(TextureMap, 0x14);
+
+struct TextureMapArray {
+    void SetAt(unsigned int uiIndex, TextureMap* const& rpMap);   // 0x004975d0 (folded)
+
+    void* m_pVTable;                                       // +0x00
+    TextureMap** m_ppMaps;                                 // +0x04
+    unsigned int m_uiMaxSize;                              // +0x08
+    unsigned int m_uiSize;                                 // +0x0C
+    unsigned int m_uiCount;                                // +0x10
+};
+
 class TexturingProperty : public FlagProperty {
 public:
+    enum MapType { MAP_BASE = 0 };
+
     TexturingProperty();                                   // 0x006e16c0
 
-    char m_pad18[0x38 - 0x18];
+    TextureMapArray& GetMaps() { return m_kMaps; }
+    void SetBaseTexture(Texture* pTexture) {
+        TextureMap* pMap = GetMaps().m_ppMaps[MAP_BASE];
+        if (!pMap) {
+            pMap = new TextureMap;
+            GetMaps().SetAt(MAP_BASE, pMap);
+        }
+        pMap->m_spTexture = pTexture;
+    }
+
+    int m_iUnknown18;                                      // +0x18
+    TextureMapArray m_kMaps;                               // +0x1C: by MapType
+    char m_pad30[0x38 - 0x30];
 };
 MW_ASSERT_SIZE(TexturingProperty, 0x38);
 

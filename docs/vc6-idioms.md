@@ -2043,3 +2043,34 @@ the argument. If the original does that, leave the call out of the helper
 `for (tag = GetNext(); tag; tag = HasNext() ? GetNext() : 0)` with `continue`
 for each chunk that is not usable gives one shared step at the end of the loop,
 with no `goto` (`VFXManager::Load`).
+
+## The first function in a file gets copied exits
+
+VC6 compiles the first function of a file differently: a `return` that jumps to
+the common exit gets its own copy of the exit code when that is short. In any
+later function the jump stays. So when the only difference is a `jmp` to a
+shared epilogue where ours has the epilogue twice, put another function before
+it; its contents do not matter. A helper that is only ever inlined does not
+count (`LoadScreenManager::Render`; `MobileActor::StartPathTo` matches this way
+too).
+
+## Exception states show the order of switch cases
+
+VC6 may place the cases of a small `switch` in reverse order, but it numbers the
+exception states of their temporaries in source order. Read the order of the
+cases from the state numbers, not from the addresses
+(`LoadScreenManager::Render`).
+
+## Stack slots of temporaries from a helper
+
+Temporaries made inside an inline helper can share a stack slot between calls;
+temporaries made in the arguments of the call each get their own. If the
+original has one slot per call, pass the temporary's value to the helper
+(`Click(camera.GetCamera())`) instead of making it there.
+
+## Out-of-line copies of inline constructors
+
+An inline constructor that the original also has as a function of its own comes
+out of any file where it is called and not inlined. It can be registered from
+that file, even when the calling function does not match yet
+(`TextureMap`, `PackedColor`).

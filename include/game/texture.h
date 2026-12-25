@@ -56,6 +56,8 @@ public:
     char m_pad08[0x34 - 8];
     PixelData* m_pPixelData;                  // +0x34
 };
+// Loads a texture file; null if there is none.
+SourceTexture* CreateSourceTexture(const char* pcPath, TextureFormatPreferences* pPreferences);   // 0x006de7f0
 SourceTexture* CreateSourceTexture(PixelData* pPixelData, TextureFormatPreferences* pPreferences);   // 0x006de940
 
 #endif // GAME_TEXTURE_H

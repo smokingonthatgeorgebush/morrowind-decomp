@@ -745,7 +745,7 @@ extern bool g_bLoadingMenuShown;                // 0x007d4294: working name
 // Advances the loading bar; redraws the screen. Working names.
 bool UI_UpdateLoadingMenu(int iProgress);       // 0x004c7d90
 bool UI_SetLoadingProgress(int iProgress);      // 0x005def50
-extern float g_fLoadingTipTimer;                // 0x007ca9b0: working name
+extern float g_fSplashTimer;                // 0x007ca9b0: working name
 extern UI_ID g_idMenuMulti_magic_layout;   // 0x007d4a74
 extern UI_ID g_idMenuMulti_weapon_icon;    // 0x007d4aa8
 extern UI_ID g_idMenuMulti_magic_icon;     // 0x007d4b54
