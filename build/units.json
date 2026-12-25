@@ -1215,16 +1215,6 @@
       ]
     },
     {
-      "source": "src/game/crime_event.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x0051f580",
-          "name": "??1CrimeEvent@@QAE@XZ"
-        }
-      ]
-    },
-    {
       "source": "src/game/data_handler.cpp",
       "module": "game",
       "functions": [
@@ -120477,6 +120467,108 @@
         {
           "address": "0x0052e9c0",
           "name": "?UpdateHelplessSinking@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_crime_queue.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0051f580",
+          "name": "??1CrimeEvent@@QAE@XZ"
+        },
+        {
+          "address": "0x00521dc0",
+          "name": "?WitnessCrime@MobileActor@@QAEXVCrimeEvent@@@Z"
+        },
+        {
+          "address": "0x00521eb0",
+          "name": "?ProcessCommittedCrimes@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_step_back.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005231e0",
+          "name": "?StepBack@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_darkness.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00524d00",
+          "name": "?IsInDarkness@MobileActor@@QAE_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_fatigue_return.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005272c0",
+          "name": "?RecoverFatigue@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_floating.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052e8b0",
+          "name": "?UpdateHelplessRising@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_turning.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052f540",
+          "name": "?TurnToFacing@MobileActor@@QAE_NM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_forced_cast.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052f830",
+          "name": "?UpdateForcedCast@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_fight_bonus.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00531870",
+          "name": "?GetFightBonusForBounty@MobileActor@@QAEMPAV1@@Z"
+        },
+        {
+          "address": "0x00531d70",
+          "name": "?GetFightBonusForNearbyFight@MobileActor@@QAEMPAV1@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_combat_reset.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00531c30",
+          "name": "?ResetCombatState@MobileActor@@QAEXXZ"
         }
       ]
     },

@@ -2327,7 +2327,6 @@
     "?UI_LookUpID@@YAFV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z": "0x0057b290",
     "?CanEndWaterWalking@@YA_NPAVMobileActor@@@Z": "0x00466a60",
     "?ProcessInstances@MagicInstanceController@@QAEXM@Z": "0x00455290",
-    "?ProcessCommittedCrimes@MobileActor@@QAEXXZ": "0x00521eb0",
     "?EnterLeaveSimulationByDistance@MobileObject@@QAEXXZ": "0x0055ffc0",
     "?GetTargetActorList@MobileActor@@QAEPAVIteratedList@@XZ": "0x00521b60",
     "?RemovePackages@AIPlanner@@QAEX_N@Z": "0x00564b30",
@@ -2423,9 +2422,7 @@
     "?FUN_00470400@AnimationData@@QAEPAVNiPoint3@@PAV2@HH@Z": "0x00470400",
     "?Multiply@NiMatrix3@@QBEPAV1@PAV1@ABV1@@Z": "0x006e80a0",
     "?GetExteriorCellByGrid@DataHandler@@QAEPAVCell@@HH@Z": "0x00485820",
-    "?ResetCombatState@MobileActor@@QAEXXZ": "0x00531c30",
     "?UpdateConstantVelocity@MobileActor@@QAEXABVNiPoint3@@@Z": "0x0055e7a0",
-    "?WitnessCrime@MobileActor@@QAEXVCrimeEvent@@@Z": "0x00521dc0",
     "?end@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAE?AViterator@12@XZ": "0x0050f430",
     "?begin@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAE?AViterator@12@XZ": "0x0058d240",
     "??0const_iterator@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAE@ABViterator@12@@Z": "0x00411b00",
@@ -3094,7 +3091,7 @@
     "?SquareRoot@@YAMM@Z": "0x0050dff0",
     "?AddFlags@AnimationData@@QAEXI@Z": "0x0046c850",
     "?FUN_00556de0@MobileActor@@QAEHXZ": "0x00556de0",
-    "?FUN_00556e50@MobileActor@@QAEX_N@Z": "0x00556e50",
+    "?SetFriendsState224@MobileActor@@QAEXH@Z": "0x00556e50",
     "?GetFlagInCombat@MobileObject@@QAE_NXZ": "0x0050f710",
     "?GetFloatValue@GlobalVariable@@QAEMXZ": "0x0050f570",
     "?PlayAnimationGroupForIndex@AnimationData@@QAEXHHHH@Z": "0x00470ae0",
@@ -3549,6 +3546,11 @@
     "?g_fPlayerEyeHeight@@3MA": "0x007d1558",
     "?UI_FindReadiedMagicEntry@@YAPAVElement@@_N@Z": "0x005e16a0",
     "?UI_MagicMenuItemClick@@YA_NPAVElement@@HHH0@Z": "0x005e2060",
-    "?UI_MagicMenuSpellClick@@YA_NPAVElement@@HHH0@Z": "0x005e1910"
+    "?UI_MagicMenuSpellClick@@YA_NPAVElement@@HHH0@Z": "0x005e1910",
+    "?g_akPlayerPositions@@3PAVNiPoint3@@A": "0x007cf3f0",
+    "?g_uiPlayerPositionCount@@3IA": "0x007cf638",
+    "?g_usPlayerStepBackCount@@3GA": "0x007cf63c",
+    "?SinglecastMessage@ProcessManager@@QAEXVCrimeEvent@@@Z": "0x0056fb20",
+    "?MulticastMessage@ProcessManager@@QAEXVCrimeEvent@@@Z": "0x0056fbf0"
   }
 }

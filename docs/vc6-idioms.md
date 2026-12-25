@@ -1687,3 +1687,28 @@ inline; then the callers and the separate copies matched from the same source.
 `p = Next(); if (!p) { p = other; kind = 2; } else kind = 1;` shares the code
 that follows; setting `kind = 1` before the test does not, and duplicates it
 (`ReadyNextMagic`).
+
+## One result variable and one return
+
+`xor bl,bl` followed by `mov al,bl`, with `mov al,1` elsewhere, is a `bool` that
+every branch sets and one `return bDone;` at the end. Returning in the branches
+lets VC6 drop the variable (`TurnToFacing`, `IsInDarkness`).
+
+## A sum computed before the test it follows
+
+When a long float sum is mixed with the comparison of the `if` around it, the
+sum was written out in both branches: VC6 moves the common part up and
+schedules it together with the comparison. Computing it into a variable first
+keeps the two apart (`IsInDarkness`).
+
+## A byte compared in memory although it is already loaded
+
+`cmp BYTE PTR [esi+0xdd],0x13` twice in a row, where ours loads the byte once,
+can be an inline test that takes the struct by reference,
+`IsDead(m_kActionData)`, in only one of the places (`UpdateHelplessRising`).
+
+## A destructor that is inlined in some files only
+
+If callers in one file inline a destructor and callers in others call it, it is
+an ordinary function defined at the top of the first file. In the header it
+would be inlined everywhere (`CrimeEvent`).

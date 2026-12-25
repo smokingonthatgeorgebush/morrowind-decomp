@@ -829,10 +829,10 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         MobileActor* pTarget = (MobileActor*)((Reference*)DAT_007cec04)->GetAttachedMobileObject();
         if (!pTarget) break;
         if (pMobile->GetFlagInCombat() && pMobile->GetTargetActorList()->Contains(pTarget)) break;
-        pMobile->FUN_00556e50(true);
+        pMobile->SetFriendsState224(true);
         int iState = pTarget->FUN_00556de0();
         if (iState == -1 || iState == 0) {
-            pTarget->FUN_00556e50(false);
+            pTarget->SetFriendsState224(false);
             pTarget->SetFlagAttacked(true);
         }
         pMobile->StartCombat(pTarget);

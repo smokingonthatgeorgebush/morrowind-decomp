@@ -1,4 +1,4 @@
-// TES3::CrimeEvent: construction and destruction.
+// TES3::CrimeEvent: construction.
 #include <game/crime_event.h>
 #include <game/util.h>
 #include <ni/NiPoint3.h>
@@ -20,12 +20,4 @@ CrimeEvent::CrimeEvent() {
     m_fTimestamp = -1.0f;
     m_strBountyKey = g_szEmptyString;
     m_pWitnesses = new IteratedList;
-}
-
-CrimeEvent::~CrimeEvent() {
-    if (m_pWitnesses) {
-        m_pWitnesses->RemoveAll();
-        delete m_pWitnesses;
-        m_pWitnesses = 0;
-    }
 }
