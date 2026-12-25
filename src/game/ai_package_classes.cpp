@@ -15,7 +15,7 @@ AIPackageWander::AIPackageWander() {
     m_bReset = true;
     m_kTargetPosition = NiPoint3::ZERO;
     m_bMoving = false;
-    m_cUnknown4E = 0;
+    m_bIdling = false;
     m_bStarted = false;
     m_bReset = true;
     m_bUnknown4F = false;

@@ -118203,6 +118203,70 @@
       ]
     },
     {
+      "source": "src/game/ai_package_walk_to.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00534740",
+          "name": "?WalkToTarget@AIPackageTravel@@UAE_NXZ"
+        },
+        {
+          "address": "0x00534b40",
+          "name": "?WalkToTarget@AIPackageEscort@@UAE_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ai_package_destinations.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00533be0",
+          "name": "?ChooseIdle@AIPackageWander@@QAEXXZ"
+        },
+        {
+          "address": "0x00533f10",
+          "name": "?ChooseDestination@AIPackageWander@@QAEXXZ"
+        },
+        {
+          "address": "0x00535a20",
+          "name": "?ChooseDestination@AIPackageFollow@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/combat_session_ratings.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00538940",
+          "name": "?RateEnchantedItems@CombatSession@@QAEMXZ"
+        },
+        {
+          "address": "0x00538b80",
+          "name": "?RateAttackSpells@CombatSession@@QAEMXZ"
+        },
+        {
+          "address": "0x00538d60",
+          "name": "?RateFleeing@CombatSession@@QAEMXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/combat_session_weigh.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00537e50",
+          "name": "?WeighSpellsCuring@CombatSession@@QAEMUActiveMagicEffect@@@Z"
+        },
+        {
+          "address": "0x00538400",
+          "name": "?WeighAlchemyCuring@CombatSession@@QAEMUActiveMagicEffect@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/player_animation_controller.cpp",
       "module": "game",
       "functions": [

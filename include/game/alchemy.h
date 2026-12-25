@@ -5,6 +5,14 @@
 #include <game/iterated_list.h>
 #include <game/magic.h>
 
+// What a potion is worth and does: Alchemy from +0x54 on. Working name.
+struct AlchemyStats {
+    float m_fWeight;                   // +0x00
+    unsigned short m_usValue;          // +0x04
+    char m_pad06[2];
+    Effect m_akEffects[8];             // +0x08
+};
+
 class Alchemy : public PhysicalObject {
 public:
     virtual bool SaveRecordSpecific(TES3File* pFile);        // 0x08 (override): 0x004abc10
@@ -16,6 +24,7 @@ public:
     Script* m_pScript;                 // +0x48
     char* m_pcModel;                   // +0x4C
     char* m_pcIcon;                    // +0x50
+    AlchemyStats* GetStats() { return (AlchemyStats*)&m_fWeight; }
     float m_fWeight;                   // +0x54
     unsigned short m_usValue;          // +0x58
     char m_pad5A[2];

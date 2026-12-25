@@ -48,6 +48,29 @@ void AIPackageEscort::Update() {
     }
 }
 
+// Remembers where the followed actor went, one point every time it got 128
+// units farther than the distance to keep.
+// NOT MATCHING YET (0x00536030): 6 bytes long. The original calls the copy
+// constructor of the new list node (0x00653de0), ours inlines it. Tried
+// push_back, insert at the end with and without a count, both in helpers, the
+// distance through a getter and other orders of the branches.
+void AIPackageFollow::Update() {
+    if (IsRunning() && !m_bDone) {
+        if (IsDurationOver() && m_bDone) return;
+        if (!m_pTargetActor) {
+            m_bDone = true;
+        } else {
+            NiPoint3 kTarget = *m_pTargetActor->GetReferencePosition();
+            if (GetDistance(&m_kLastTargetPosition, &kTarget) > m_fDistance + 128.0f) {
+                m_kLastTargetPosition = kTarget;
+                m_kPoints.push_back(kTarget);
+            }
+        }
+        ChooseDestination();
+        if (!m_bDone) WalkToTarget();
+    }
+}
+
 // NOT MATCHING YET (0x005349b0): the original calls list<NiPoint3>::erase
 // (0x005365c0); ours inlines it. pop_front, erase(begin()) and
 // inline_depth(1) all inline it.

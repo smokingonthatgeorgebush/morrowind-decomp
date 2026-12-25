@@ -646,6 +646,7 @@ public:
     void SetCurrentMagicFromSourceCombo(void* pSource, int iType);   // 0x0052b220
     void SetCurrentMagicFromSpell(Spell* pSpell);              // 0x0052b390
     void SetCurrentMagicFromObject(BaseObject* pSource);       // inline
+    Collision GetLastCollision();                              // 0x005370f0: a copy of m_kCollision1D4; working name
     void SetCurrentMagicFromEquipmentStack(EquipmentStack* pStack);   // 0x0052b2a0
     IteratedList* GetCombatSpellList();                        // 0x0052b3c0
     SpellList* GetSpellList();                                 // 0x0052b3d0

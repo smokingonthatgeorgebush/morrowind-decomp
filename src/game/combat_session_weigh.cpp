@@ -4,22 +4,30 @@
 #include <game/alchemy.h>
 #include <game/magic.h>
 
-// NOT MATCHING YET (0x00537d40): one byte long. The original keeps this in esi
-// and the iterator in ebx; ours uses edi and ebp. Tried: iterator and pointer
-// locals, inline helpers for the cast type test, other cost expressions.
+static inline MobileActor* GetActor(CombatSession* pSession) { return pSession->m_pActor; }
+
+// Spells and powers only.
+static inline bool CanCast(SpellData* pData) {
+    return pData && (pData->m_cCastType == SPELL_CAST_SPELL || pData->m_cCastType == SPELL_CAST_POWER);
+}
+
+// NOT MATCHING YET (0x00537d40): one byte long. The original keeps the iterator
+// in ebx and the effect id in bp, ours the other way round. Tried: iterator and
+// pointer locals, inline helpers for the tests, other cost expressions; and,
+// with the data block, seven ways to look for the effect and six loops.
 float CombatSession::WeighSpellsWithEffect(short sEffectID) {
     if (!m_kSpells.size()) return 0.0f;
     float fMagicka = m_pActor->m_kMagicka.GetCurrent();
     if (fMagicka == 0.0f) return 0.0f;
     for (std::list<Spell*>::iterator it = m_kSpells.begin(); it != m_kSpells.end(); ++it) {
         Spell* pSpell = *it;
-        // Spells and powers only.
-        if (&pSpell->m_cCastType && (pSpell->m_cCastType == 0 || pSpell->m_cCastType == 5)) {
+        SpellData* pData = pSpell->GetData();
+        if (CanCast(pData)) {
             m_cHasSpells = 1;
             for (unsigned short i = 0; i < 8; ++i) {
-                if (pSpell->m_akEffects[i].m_sEffectID == sEffectID) {
+                if (pData->m_akEffects[i].m_sEffectID == sEffectID) {
                     if (!m_pActor->IsAffectedBySpell(pSpell)) {
-                        float fChance = pSpell->CalculateCastChance(m_pActor, true, 0);
+                        float fChance = pSpell->CalculateCastChance(GetActor(this), true, 0);
                         float fCost = pSpell->m_usMagickaCost;
                         float fWeight = fCost * fChance;
                         if (fCost <= fMagicka && fWeight >= m_fBestSpellWeight) {
@@ -36,23 +44,24 @@ float CombatSession::WeighSpellsWithEffect(short sEffectID) {
     return m_fBestSpellWeight;
 }
 
-// NOT MATCHING YET (0x00537e50): one byte short, same register choice as above.
-float CombatSession::WeighSpellsCuring(ActiveMagicEffect kEffect) {
+// A cure counters the effect with at least the same magnitude.
+float CombatSession::WeighSpellsCuring(ActiveMagicEffect kEffect) {   // 0x00537e50
     if (!m_kSpells.size()) return 0.0f;
     float fMagicka = m_pActor->m_kMagicka.GetCurrent();
     if (fMagicka == 0.0f) return 0.0f;
     for (std::list<Spell*>::iterator it = m_kSpells.begin(); it != m_kSpells.end(); ++it) {
         Spell* pSpell = *it;
-        if (&pSpell->m_cCastType && (pSpell->m_cCastType == 0 || pSpell->m_cCastType == 5)) {
+        SpellData* pData = pSpell->GetData();
+        if (pData && (pData->m_cCastType == SPELL_CAST_SPELL || pData->m_cCastType == SPELL_CAST_POWER)) {
             for (int i = 0; i < 8; ++i) {
-                if (pSpell->m_akEffects[i].m_sEffectID != -1) {
+                Effect& kCure = pData->m_akEffects[i];
+                if (kCure.m_sEffectID != -1) {
                     for (int j = 0; j < 5; ++j) {
                         int iCounter = g_aiCounterEffects[kEffect.m_sMagicEffectID][j];
-                        if (iCounter != 143 && pSpell->m_akEffects[i].m_sEffectID == iCounter &&
-                            (!kEffect.m_usUnresistedMagnitude ||
-                             pSpell->m_akEffects[i].m_iMagnitudeMax >= kEffect.m_usUnresistedMagnitude) &&
-                            !m_pActor->IsAffectedBySpell(pSpell)) {
-                            float fChance = pSpell->CalculateCastChance(m_pActor, true, 0);
+                        if (iCounter != 143 && kCure.m_sEffectID == iCounter
+                            && (!kEffect.m_usUnresistedMagnitude || kCure.m_iMagnitudeMax >= kEffect.m_usUnresistedMagnitude)
+                            && !m_pActor->IsAffectedBySpell(pSpell)) {
+                            float fChance = pSpell->CalculateCastChance(GetActor(this), true, 0);
                             float fCost = pSpell->m_usMagickaCost;
                             float fWeight = fCost * fChance;
                             if (fCost <= fMagicka && fWeight >= m_fBestSpellWeight) {
@@ -68,23 +77,23 @@ float CombatSession::WeighSpellsCuring(ActiveMagicEffect kEffect) {
     return m_fBestSpellWeight;
 }
 
-// NOT MATCHING YET (0x00538400): 300 bytes against 309.
-float CombatSession::WeighAlchemyCuring(ActiveMagicEffect kEffect) {
+// The same for potions; the dearest wins.
+float CombatSession::WeighAlchemyCuring(ActiveMagicEffect kEffect) {   // 0x00538400
     IteratedList* pStacks = m_pActor->GetItemStacks();
     IteratedList::Node* pCursor = pStacks->m_pCursor;
     for (IteratedList::Node* p = pStacks->GetFirst(); p; p = pStacks->GetNext()) {
         ItemStack* pStack = (ItemStack*)p->m_pData;
         if (pStack && pStack->m_pObject->m_kObjectType.Get() == 'HCLA') {
-            Alchemy* pAlchemy = (Alchemy*)pStack->m_pObject;
+            AlchemyStats* pStats = ((Alchemy*)pStack->m_pObject)->GetStats();
             for (int i = 0; i < 8; ++i) {
-                if (pAlchemy->m_akEffects[i].m_sEffectID != -1) {
+                if (pStats->m_akEffects[i].m_sEffectID != -1) {
                     for (int j = 0; j < 5; ++j) {
                         int iCounter = g_aiCounterEffects[kEffect.m_sMagicEffectID][j];
-                        if (iCounter != 143 && pAlchemy->m_akEffects[i].m_sEffectID == iCounter &&
-                            (!kEffect.m_usUnresistedMagnitude ||
-                             pAlchemy->m_akEffects[i].m_iMagnitudeMax >= kEffect.m_usUnresistedMagnitude) &&
-                            !m_pActor->IsAffectedByAlchemy(pAlchemy)) {
-                            float fWeight = pAlchemy->m_usValue;
+                        if (iCounter != 143 && pStats->m_akEffects[i].m_sEffectID == iCounter
+                            && (!kEffect.m_usUnresistedMagnitude
+                                || pStats->m_akEffects[i].m_iMagnitudeMax >= kEffect.m_usUnresistedMagnitude)
+                            && !m_pActor->IsAffectedByAlchemy((Alchemy*)pStack->m_pObject)) {
+                            float fWeight = pStats->m_usValue;
                             if (fWeight > m_fBestPotionWeight) {
                                 m_fBestPotionWeight = fWeight;
                                 m_pBestPotion = pStack;

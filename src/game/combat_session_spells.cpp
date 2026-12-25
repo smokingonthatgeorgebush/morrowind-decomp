@@ -25,7 +25,7 @@ CombatSession::~CombatSession() {
 // NOT MATCHING YET (0x00538ae0): the original keeps the list in ebx and copies
 // the spell to the second argument's slot (160 bytes against 152). Tried:
 // std::find, hand-written searches, an inline helper, a reference local.
-void CombatSession::AddSpells(IteratedList* pSpells, std::list<Spell*>& kSpells) {
+void CombatSession::AddSpells(std::list<Spell*>& kSpells, IteratedList* pSpells) {
     if (!pSpells) return;
     IteratedList::Node* pCursor = pSpells->m_pCursor;
     for (IteratedList::Node* p = pSpells->GetFirst(); p; p = pSpells->GetNext()) {
