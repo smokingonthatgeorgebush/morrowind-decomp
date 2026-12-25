@@ -1,12 +1,10 @@
 // SplashController: advancing the splashes, and finding what to texture in one.
 #include <game/node_cast.h>
+#include <game/node_properties.h>
 #include <game/splash_controller.h>
 
 // How many textured objects FindTexturedObject still has to pass over.
 extern int g_iTexturedObjectsToSkip;   // 0x007d0670: working name
-
-// NiProperty::PropertyType in ni/NiAVObject.h stops at MATERIAL.
-const int PROPERTY_TEXTURING = 4;
 
 // The children of a node (NiNode.h does not declare them).
 struct NodeChildren {

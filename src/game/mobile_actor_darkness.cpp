@@ -3,6 +3,7 @@
 #include <game/data_handler.h>
 #include <game/global_variable.h>
 #include <game/mobile.h>
+#include <game/mobile_actor_inline.h>
 #include <game/reference.h>
 #include <game/weather_controller.h>
 #include <game/world_controller.h>
@@ -11,15 +12,6 @@
 struct LightLevel : public NiColor {
     LightLevel(float fRed, float fGreen, float fBlue) { r = fRed; g = fGreen; b = fBlue; }
 };
-
-// MobileActor::GetCell, which the original inlines here.
-static inline Cell* FindCell(MobileActor* pActor) {
-    ReferenceList* pList = pActor->m_pReference->GetOwningCollection();
-    Cell* pCell = 0;
-    if (pList) pCell = pList->m_pCell;
-    if (!pCell && pActor == g_pWorldController->GetMobilePlayer()) pCell = g_pDataHandler->GetCurrentCell();
-    return pCell;
-}
 
 // Adds up the ambient light's red, green and blue. The player's night eye makes
 // it darker for everyone. After eight in the evening it takes more light.

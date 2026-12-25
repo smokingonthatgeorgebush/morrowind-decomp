@@ -36,7 +36,7 @@ void MobileObject::JumpingFalling(bool bFalling) {
 void MobileSpellProjectile::SaveSpellProjectile(char* pcRecord) {
     if (pcRecord) {
         SaveProjectile(pcRecord);
-        SpellProjectileSaveData* pData = (SpellProjectileSaveData*)pcRecord;
+        ProjectileSaveData* pData = (ProjectileSaveData*)pcRecord;
         pData->m_uiSpellInstanceSerial = m_uiSpellInstanceSerial;
         pData->m_fRotationSpeed = m_fRotationSpeed;
     }

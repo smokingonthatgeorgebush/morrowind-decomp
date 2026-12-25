@@ -1842,7 +1842,10 @@ keeps the result in a local before comparing it (`IsSwimmingDepthAt`).
 `fld [dt]; fmul st,st(1)` and a later `fstp st(0)`, where ours multiplies the
 stacked value by memory (`fmul [dt]`), means the other operand had a local of its
 own: `float fDeltaTime = g_pWorldController->m_fDeltaTime; f(-(fDeltaTime * fCost));`
-(`ApplySwimFatigueCost`, as in `ApplyRunFatigueCost`).
+(`ApplySwimFatigueCost`, as in `ApplyRunFatigueCost`). In a comparison the sign is
+`fld [field]; fcomp st(1); fstp st(0)` where ours has `fcomp [field]`:
+`float fHalf = ...; float fLeft = m_fHoldBreathTime; if (fLeft < fHalf)`
+(`SurfaceForAir`).
 
 ## Starting values and `+=`
 
@@ -1861,3 +1864,29 @@ two comparisons with the limit. `fabs` or `f > 0 ? f : -f` has one
 `cmp ecx,[edi+2Ch]` followed by a second load of `[edi+2Ch]` after the release is
 an assignment from another smart pointer, by reference. Assigning a plain
 pointer loads it once (`Collision::operator=`).
+
+## A parameter's stack slot used for a local
+
+When a float local lives in the slot of a bool parameter, the parameter was kept
+in a register all through, so it is used at the end: `if (b) {...} else if (...)
+{...} f(b);` with one call after both branches. VC6 copies the call into the
+short branch itself; writing it there twice changes the registers
+(`MobileActor::JumpingFalling`).
+
+## Constants for part of a vector
+
+`mov ecx,[ZERO.x]; mov edx,[ZERO.y]; mov [z],const`, with ZERO.z never read, sets
+the three fields one by one. Copying ZERO and then setting z reads all three
+(`AdjustHeightTo`).
+
+## Calling a method on something an inline function returned
+
+If the arguments include a smart pointer by value, `Get(p)->Add(sp)` with an
+inline `Get` adds an exception frame, as the argument exists while `Get` runs.
+A plain cast there does not (`SetModelNode`).
+
+## The address of a member taken before it is used
+
+`lea ecx,[esi+254h]` well ahead of the virtual call on it is a pointer declared
+earlier: `Statistic* pStrength = &m_akAttributes[ATTRIBUTE_STRENGTH];` before the
+statements in between (`CalculateWeaponDamage`).

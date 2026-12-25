@@ -482,6 +482,7 @@ public:
     virtual void OnActorCollision(int iCollision);             // 0x80 (override): 0x005234a0
     virtual bool OnActivatorCollision(int iCollision);         // 0x90 (override): 0x00523590 (MWSE)
     virtual void SetReference(BaseObject* pObject);            // 0x4C (override): 0x005218f0
+    virtual void JumpingFalling(bool bFalling);                // 0x50 (override): 0x005295d0
     virtual void WaterImpact(bool bEntering);                  // 0x6C (override): 0x00529880
     virtual void SetActorFlag40(bool bSet);                    // 0x78 (override): 0x00525200
     virtual void SetFacing(float fFacing);                     // 0x44 (override): 0x00524c50
@@ -548,6 +549,10 @@ public:
     // is level with the point, or need not be.
     bool AdjustHeightTo(const NiPoint3* pPoint);               // 0x00526bb0
     bool AdjustHeightToActor(MobileActor* pTarget);            // 0x00526ac0
+    // Heads up when it is under water with less than half its breath left; true
+    // if it had to. Working name.
+    bool SurfaceForAir();                                      // 0x00527410
+    void ClearFields();                                        // 0x0051fd20: working name
     void SetList3A0(void* pList);                              // 0x0052d3a0: working name
     void SaveStateBeforeCombat(int iUnused);                   // 0x00531e70: working name
     // Working names. The first is what ActionData's state AI_BEHAVIOR_AVOID
@@ -1083,14 +1088,26 @@ public:
 MW_ASSERT_OFFSET(MobileProjectile, m_ucFlagExpire, 0x88);
 MW_ASSERT_OFFSET(MobileProjectile, m_fAnimTime, 0xA8);
 
-// A spell's projectile; it hands its hits to the cast's MagicSourceInstance.
-// What a spell projectile adds to a projectile's saved data.
-struct SpellProjectileSaveData {
-    char m_acProjectile[0x14];             // +0x00: written by SaveProjectile
+// A projectile as a save game stores it. Working name and members. The two spell
+// fields are only filled in for a MobileSpellProjectile.
+struct ProjectileSaveData {
+    float m_fAttackSwing;                  // +0x00
+    float m_fInitialSpeed;                 // +0x04
+    float m_fUnknown08;                    // +0x08
+    float m_fDamage;                       // +0x0C
+    float m_fAnimTime;                     // +0x10
     unsigned int m_uiSpellInstanceSerial;  // +0x14
     float m_fRotationSpeed;                // +0x18
+    NiPoint3 m_kVelocity;                  // +0x1C
+    NiPoint3 m_kPosition;                  // +0x28
+    NiMatrix3 m_kRotation;                 // +0x34
+    char m_szFiringActorID[32];            // +0x58
+    char m_szObjectID[32];                 // +0x78
+    char m_szFiringWeaponID[32];           // +0x98
 };
+MW_ASSERT_SIZE(ProjectileSaveData, 0xB8);
 
+// A spell's projectile; it hands its hits to the cast's MagicSourceInstance.
 class MobileSpellProjectile : public MobileProjectile {
 public:
     virtual bool OnObjectCollision(int iCollision, bool b);    // 0x84 (overrides): 0x00574eb0
