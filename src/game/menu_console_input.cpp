@@ -22,7 +22,7 @@ bool UI_ConsoleTextInputEvent(Element* pMenu, int iA, int iB, int iC, int iD) {
         pInput->SetProperty(g_idPartTextInput_no_limit, kUsed, 0x10);
         PropertyValue kOne;
         kOne.m_iInteger = 1;
-        pInput->SetProperty((Property)0xFFFF8016, kOne, kOne.m_iInteger);
+        pInput->SetProperty(UI_PROPERTY_FONT, kOne, kOne.m_iInteger);
         UI_ScrollSetCurrent(pScroll, 0x3FFFFFFF);
         pMenu->PerformLayout(1);
     }

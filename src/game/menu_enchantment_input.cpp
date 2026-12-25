@@ -51,7 +51,7 @@ void UI_RefreshLevelUpMenu() {
     if (pMenu) {
         PropertyValue kNone;
         kNone.m_iInteger = (short)0x80BD;
-        pMenu->SetProperty((Property)0xFFFF801C, kNone, 0x10);
+        pMenu->SetProperty(UI_PROPERTY_Y_VISIBLE, kNone, 0x10);
     } else {
         UI_OpenLevelUpMenu();
     }

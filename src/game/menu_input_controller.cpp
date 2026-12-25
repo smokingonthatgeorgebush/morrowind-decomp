@@ -35,7 +35,7 @@ bool MenuInputController::KeyboardInput() {
     if (m_pTextInputFocus) {
         if (!iPressed && m_iRepeatKeyCode) {
             Element* pMenu = m_pTextInputFocus->GetTopLevelParent();
-            if ((unsigned short)pMenu->GetProperty((Property)0xFFFF80B3, 0x10, 0, 0).m_iInteger == 0x80BD
+            if ((unsigned short)pMenu->GetProperty(UI_PROPERTY_REPEAT_KEYS, 0x10, 0, 0).m_iInteger == 0x80BD
                 && m_fRepeatKeyTimer > 0.85f) {
             QueueEvent(m_aiEvent, 0x10, m_iRepeatKeyCode, 0, (int)m_pTextInputFocus);
             m_fRepeatKeyTimer = 0.8f;

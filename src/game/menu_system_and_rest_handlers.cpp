@@ -35,7 +35,7 @@ bool UI_CancelSaveMenu() {                      // 0x00611c70
                 SaveFileEntry* pFile = (SaveFileEntry*)pEntry->GetProperty(kKey, 8, 0, 0).m_pPointer;
                 if (pFile) delete pFile;
             }
-            pMenu->RemoveProperty((Property)0xFFFF8047);
+            pMenu->RemoveProperty(UI_PROPERTY_DESTROY);
             delete pMenu;
         }
         UI_OpenGameMenu(0);
@@ -83,7 +83,7 @@ bool UI_OptionsNewButton() {                    // 0x005fdcd0
     {
         Element* pMenu = UI_FindMenu(g_idMenuOptions);
         if (pMenu) {
-            pMenu->RemoveProperty((Property)0xFFFF8047);
+            pMenu->RemoveProperty(UI_PROPERTY_DESTROY);
             UI_DetachOptionsBackground(pMenu);
             delete pMenu;
         }

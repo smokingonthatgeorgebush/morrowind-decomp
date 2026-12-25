@@ -61,7 +61,7 @@ bool UI_RepairClearEvent() {
     Element* pMenu = UI_FindMenu(g_idMenuRepair);
     PropertyValue kNone;
     kNone.m_iInteger = (short)0x80BD;
-    pMenu->SetProperty((Property)0xFFFF8046, kNone, 0x10);
+    pMenu->SetProperty(UI_PROPERTY_UPDATE_DISABLE, kNone, 0x10);
     return true;
 }
 

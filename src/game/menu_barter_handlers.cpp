@@ -51,7 +51,7 @@ bool UI_ClickForwardEvent(Element* pElement, int iB, int iC, int iD, int iE) {
     if (pElement) {
         UI_OpenSpecializationMenu();
         UI_SetSpecializationSpecial((void*)iE);
-        UpdateTextSelectColorForState(pElement, (Property)0xFFFF8032, 0, 0, pElement);
+        UpdateTextSelectColorForState(pElement, UI_PROPERTY_IDLE, 0, 0, pElement);
     }
     return true;
 }

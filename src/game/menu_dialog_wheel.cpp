@@ -23,11 +23,11 @@ public:
 bool __cdecl UI_ScrollStepForward(Element* pElement, int iEvent, int iA, int iB, Element* pSource);   // 0x00649bb0: working name
 
 static inline int UI_Width(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iWidth == (int)0xFFFF80CD) return pElement->m_pParent->GetInheritedWidth();
+    if (pElement->m_pParent && pElement->m_iWidth == (int)UI_PROPERTY_INHERIT) return pElement->m_pParent->GetInheritedWidth();
     return abs(pElement->m_iWidth);
 }
 static inline int UI_Height(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iHeight == (int)0xFFFF80CD) return pElement->m_pParent->GetInheritedHeight();
+    if (pElement->m_pParent && pElement->m_iHeight == (int)UI_PROPERTY_INHERIT) return pElement->m_pParent->GetInheritedHeight();
     return abs(pElement->m_iHeight);
 }
 

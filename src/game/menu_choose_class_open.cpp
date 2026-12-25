@@ -25,10 +25,10 @@ void UI_OpenChooseClassMenu() {   // 0x005afa00
     if (!pMenu) {
         pMenu = CreateSkillsMenu(g_idMenuChooseClass);
         FUN_005ae740(pMenu);
-        pMenu->SetProperty((Property)0xFFFF8037, (int)UI_ChooseClassScroll, 0x20);
-        pMenu->SetEventHandler(0xFFFF8036, UI_ChooseClassScroll);
-        pMenu->SetEventHandler(0xFFFF8037, UI_ChooseClassScroll);
-        pMenu->SetEventHandler(0xFFFF80AE, UI_ChooseClassKey);
+        pMenu->SetProperty(UI_PROPERTY_SCROLL_DOWN, (int)UI_ChooseClassScroll, 0x20);
+        pMenu->SetEventHandler(UI_PROPERTY_SCROLL_UP, UI_ChooseClassScroll);
+        pMenu->SetEventHandler(UI_PROPERTY_SCROLL_DOWN, UI_ChooseClassScroll);
+        pMenu->SetEventHandler(UI_PROPERTY_BECOME_FRONT, UI_ChooseClassKey);
     }
     pMenu->TimingUpdate();
     PropertyKey kSelected = *(PropertyKey*)&g_idMenuChooseClass_SelectedText;
@@ -48,7 +48,7 @@ void UI_OpenChooseClassMenu() {   // 0x005afa00
         kOk.m_id = g_idMenuChooseClass_Okbutton;
         Element* pOk = (Element*)pMenu->GetProperty(kOk, 8, 0, 0).m_pPointer;
         pOk->SetText(g_pClassGame->GetSettingText(0x1D));
-        pOk->SetProperty((Property)0xFFFF8035, (int)UI_ChooseClassOk, 0x20);
+        pOk->SetProperty(UI_PROPERTY_CLICK, (int)UI_ChooseClassOk, 0x20);
         pMenu->PerformLayout(1);
     }
     UI_RequestMenuModeOn(0);

@@ -26,13 +26,13 @@ bool __cdecl UI_QuantityMenuOk() {   // 0x006037c0
         Element* pBrick = (Element*)pMenu->GetProperty(kBrick, 8, 0, 0).m_pPointer;
         if (pTile->m_iTileType == 2) {
             UI_SelectInventoryTile(pTile, iCount, pBrick);
-            MenuInventory_OnUpdate(UI_FindMenu(g_idMenuInventory), 0xFFFF8044, 0, 0, 0);
+            MenuInventory_OnUpdate(UI_FindMenu(g_idMenuInventory), UI_PROPERTY_UPDATE, 0, 0, 0);
             if (UI_FindMenu(g_idMenuBarter)) UI_BarterOnUpdateOffer(pMenu, 0, 0, 0, pMenu);
         } else if (pTile->m_iTileType == 4) {
             UI_MoveContentsTile(pTile, iCount, pBrick, 0);
         } else {
             UI_MoveBarterTile(pTile, iCount, pBrick);
-            UI_BarterOnUpdate(UI_FindMenu(g_idMenuBarter), 0xFFFF8044, 0, 0, 0);
+            UI_BarterOnUpdate(UI_FindMenu(g_idMenuBarter), UI_PROPERTY_UPDATE, 0, 0, 0);
             UI_InventoryOnUpdateDrag(pMenu, 0, 0, 0, pMenu);
         }
         pMenu = UI_FindMenu(g_idMenuQuantity);

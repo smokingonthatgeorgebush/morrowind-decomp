@@ -27,7 +27,7 @@ void UI_ScaleBookMenu(int iMenu) {              // 0x005ac520
         float fScale = 640.0f / (g_pWorldController->m_iViewWidth * 0.9f);
         PropertyValue kScale;
         kScale.m_fFloat = fScale;
-        pMenu->SetProperty((Property)0xFFFF80B0, kScale, 2);
+        pMenu->SetProperty(UI_PROPERTY_CURSOR_SCALE, kScale, 2);
         kPosition.y = (fScale - 1.0f) * g_pWorldController->m_fProjectionDistance;
         pPlacement->m_kTranslate = kPosition;
         pNode->Update(0.0f, false, true);

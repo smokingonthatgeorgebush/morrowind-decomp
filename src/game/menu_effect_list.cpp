@@ -67,12 +67,12 @@ void Name() { \
                         } \
                     } \
                     if (bKnown) { \
-                        Element* pRow = pPane->CreateWidget((UI_ID)0xFFFF80B4, (int)&UI_ScrollEntryMouseOver, 0); \
+                        Element* pRow = pPane->CreateWidget((UI_ID)UI_PROPERTY_NULL, (int)&UI_ScrollEntryMouseOver, 0); \
                         pRow->SetText((const char*)g_pWorldController->GetGameSettingValue( \
                             g_aiMagicEffectNameSettings[pEffect->m_iID])); \
                         pRow->SetProperty((Property)(unsigned short)entry, (int)pEffect, 8); \
-                        pRow->SetProperty((Property)0xFFFF8063, (int)&Help, 0x20); \
-                        pRow->SetProperty((Property)0xFFFF8035, (int)&Click, 0x20); \
+                        pRow->SetProperty(UI_PROPERTY_HELP, (int)&Help, 0x20); \
+                        pRow->SetProperty(UI_PROPERTY_CLICK, (int)&Click, 0x20); \
                     } \
                 } \
             } \

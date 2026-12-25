@@ -10,19 +10,19 @@ void UI_SetPartSelectState1(Element* pElement, bool bForward) {
     PropertyValue kValue;
     kValue.m_iInteger = 1;
     pElement->SetProperty(g_idPartTextSelect_state, kValue, 1);
-    if (bForward) UpdateTextSelectColorForState(pElement, (Property)0xFFFF8032, 0, 0, pElement);
+    if (bForward) UpdateTextSelectColorForState(pElement, UI_PROPERTY_IDLE, 0, 0, pElement);
 }
 
 void UI_SetPartSelectState2(Element* pElement, bool bForward) {
     PropertyValue kValue;
     kValue.m_iInteger = 2;
     pElement->SetProperty(g_idPartTextSelect_state, kValue, 1);
-    if (bForward) UpdateTextSelectColorForState(pElement, (Property)0xFFFF8032, 0, 0, pElement);
+    if (bForward) UpdateTextSelectColorForState(pElement, UI_PROPERTY_IDLE, 0, 0, pElement);
 }
 
 void UI_SetPartSelectState4(Element* pElement, bool bForward) {
     PropertyValue kValue;
     kValue.m_iInteger = 4;
     pElement->SetProperty(g_idPartTextSelect_state, kValue, 1);
-    if (bForward) UpdateTextSelectColorForState(pElement, (Property)0xFFFF8032, 0, 0, pElement);
+    if (bForward) UpdateTextSelectColorForState(pElement, UI_PROPERTY_IDLE, 0, 0, pElement);
 }

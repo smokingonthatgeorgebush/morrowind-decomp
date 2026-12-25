@@ -71,11 +71,11 @@ bool UI_ClearMapDoor(Element* pElement, int iA, int iB, int iC, Element* pSource
     PropertyKey kDoor = *(PropertyKey*)&g_idMenuMap_last_door;
     Element* pDoor = (Element*)pMenu->GetProperty(kDoor, 8, 0, 0).m_pPointer;
     if (pDoor) {
-        pDoor->SetPaletteColour((UI_ID)0xFFFF80D1);
+        pDoor->SetPaletteColour((UI_ID)UI_PROPERTY_NORMAL_COLOR);
         pDoor->UpdateSceneColour();
         pDoor->UpdateSceneNodeIfShown(false);
         PropertyValue kOff;
-        kOff.m_iInteger = 0xFFFF80B4;
+        kOff.m_iInteger = UI_PROPERTY_NULL;
         pMenu->SetProperty((Property)(unsigned short)g_idMenuMap_last_door, kOff, 0x10);
     }
     return true;

@@ -96,7 +96,7 @@ void __cdecl UI_OpenRestMenu(int iMode) {   // 0x00610170
             pMenu = CreateSkillsMenu(g_idMenuRestWait);
             if (!UI_RestoreSavedLayout(pMenu, g_idMenuRestWait, g_idMenuRestWait_hour_text, g_idMenuRestWait_scrollbar,
                     g_idMenuRestWait_rest_button, g_idMenuRestWait_wait_button, g_idMenuRestWait_cancel_button,
-                    0xFFFF80B4))
+                    UI_PROPERTY_NULL))
                 FUN_0060fc40(pMenu);
         }
         UI_RequestMenuModeOn(g_idMenuRestWait);
@@ -105,7 +105,7 @@ void __cdecl UI_OpenRestMenu(int iMode) {   // 0x00610170
         PropertyValue kOne;
         kOne.m_iInteger = 1;
         pMenu->SetProperty((Property)(unsigned short)g_idMenuRestWait_hours, kOne, 1);
-        pMenu->SetProperty((Property)0xFFFF80AE, (int)ReturnTrueHandler, 0x20);
+        pMenu->SetProperty(UI_PROPERTY_BECOME_FRONT, (int)ReturnTrueHandler, 0x20);
         pMenu->PerformLayout(1);
         pMenu->TimingUpdate();
         pMenu->PerformLayout(1);

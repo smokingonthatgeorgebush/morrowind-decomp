@@ -21,7 +21,7 @@ bool __cdecl UI_DragWindow(Element* pSource, int iEvent, int iX, int iY) {   // 
     pMenu->MovePositionY(iNewY);
     if (iOldX != pMenu->m_iPositionX || iOldY != pMenu->m_iPositionY) pMenu->RequestRelayout();
     PropertyValue kChanged;
-    kChanged.m_iInteger = 0xFFFF80BD;
+    kChanged.m_iInteger = UI_PROPERTY_TRUE;
     pMenu->SetProperty((Property)(unsigned short)g_idPartDragMenu_has_changed, kChanged, 0x10);
     pMenu->SetProperty((Property)(unsigned short)g_idPartDragMenu_curr_x, iX, 1);
     g_bUnknown7B2CB5 = bWas;

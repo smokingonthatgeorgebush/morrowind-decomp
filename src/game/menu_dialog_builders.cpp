@@ -51,8 +51,8 @@ Element* __cdecl FUN_00642850(Element* pMenu);      // 0x00642850
 #define CHOICE_BUTTON(button, id, path, handler, iName) \
     Element* button = pMenu->CreateWidget(id, (int)UI_CreatePartButton, 0); \
     button->SetAutoHeight(true); \
-    button->SetProperty((Property)0xFFFF800A, (int)path, 8); \
-    button->SetProperty((Property)0xFFFF8035, (int)handler, 0x20); \
+    button->SetProperty(UI_PROPERTY_NAME, (int)path, 8); \
+    button->SetProperty(UI_PROPERTY_CLICK, (int)handler, 0x20); \
     button->m_iPaddingAllSides = 0xB; \
     button->m_iPaddingTop = 3; \
     button->m_iPaddingBottom = 6; \
@@ -62,16 +62,16 @@ void UI_BuildClassChoiceMenu(Element* pMenu) {   // 0x005b04c0
     pMenu->TimingUpdate();
     pMenu->CreateWidget(g_idMenuClassChoice, (int)UI_CreatePartNonDragMenu, 1);
     PropertyValue kHide;
-    kHide.m_iInteger = 0xFFFF80BD;
+    kHide.m_iInteger = UI_PROPERTY_TRUE;
     pMenu->SetProperty((Property)(unsigned short)g_idMenuMulti_hide_all_multimenu, kHide, 0x10);
-    pMenu->SetProperty((Property)0xFFFF8043, (int)UI_IsConsoleEvent, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)UI_IsConsoleEvent, 0x20);
     Element* pFrame = FUN_00642850(pMenu);
     PropertyValue kCentre;
     kCentre.m_fFloat = 0.5f;
-    pFrame->SetProperty((Property)0xFFFF8054, kCentre, 2);
+    pFrame->SetProperty(UI_PROPERTY_ALIGN_X, kCentre, 2);
     g_pWorldController->m_pMouseController->SetCursor(0, 0);
     PropertyValue kHelp;
-    kHelp.m_iInteger = 0xFFFF80BD;
+    kHelp.m_iInteger = UI_PROPERTY_TRUE;
     pMenu->SetProperty((Property)(unsigned short)g_idMenuMulti_uses_small_help, kHelp, 0x10);
     CHOICE_BUTTON(pQuestions, g_idMenuClassChoice_Questionbutton, "MenuClassChoice_Questionbutton", UI_ClassChoiceCloseB, 0x1F8)
     CHOICE_BUTTON(pPick, g_idMenuClassChoice_PickClassbutton, "MenuClassChoice_PickClassbutton", UI_ClassChoiceCloseC, 0x1F9)
@@ -79,12 +79,12 @@ void UI_BuildClassChoiceMenu(Element* pMenu) {   // 0x005b04c0
     Element* pBack = pMenu->CreateWidget(g_idMenuClassChoice_Backbutton, (int)UI_CreatePartButton, 0);
     PropertyValue kRight;
     kRight.m_fFloat = 1.0f;
-    pBack->SetProperty((Property)0xFFFF8054, kRight, 2);
+    pBack->SetProperty(UI_PROPERTY_ALIGN_X, kRight, 2);
     PropertyValue kBottom;
     kBottom.m_fFloat = 1.0f;
-    pBack->SetProperty((Property)0xFFFF8055, kBottom, 2);
-    pBack->SetProperty((Property)0xFFFF800A, (int)"MenuClassChoice_Backbutton", 8);
-    pBack->SetProperty((Property)0xFFFF8035, (int)UI_ClassChoiceCloseA, 0x20);
+    pBack->SetProperty(UI_PROPERTY_ALIGN_Y, kBottom, 2);
+    pBack->SetProperty(UI_PROPERTY_NAME, (int)"MenuClassChoice_Backbutton", 8);
+    pBack->SetProperty(UI_PROPERTY_CLICK, (int)UI_ClassChoiceCloseA, 0x20);
     pBack->SetText((const char*)g_pWorldController->GetGameSettingValue(0x79));
 }
 
@@ -99,15 +99,15 @@ void UI_BuildPersuasionMenu(Element* pMenu) {   // 0x005ffaa0
     pMenu->SetAutoHeight(true);
     pMenu->SetWidth(0xDC);
     pMenu->SetMenuAlpha(1.0f);
-    pMenu->SetProperty((Property)0xFFFF8043, (int)UI_IsConsoleEvent, 0x20);
-    Element* pHeader = pMenu->CreateBlock((UI_ID)0xFFFF80B4, 0);
+    pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)UI_IsConsoleEvent, 0x20);
+    Element* pHeader = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
     pHeader->m_fUnknown118 = 1.0f;
     pHeader->SetAutoHeight(true);
     PropertyValue kAlign;
     kAlign.m_fFloat = 0.5f;
-    pHeader->SetProperty((Property)0xFFFF8054, kAlign, 2);
-    Element* pTitle = pHeader->CreateLabel((UI_ID)0xFFFF80B4, (const char*)g_pWorldController->GetGameSettingValue(0x2CC), 0, 0);
-    pTitle->SetPaletteColour((UI_ID)0xFFFF80E9);
+    pHeader->SetProperty(UI_PROPERTY_ALIGN_X, kAlign, 2);
+    Element* pTitle = pHeader->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(0x2CC), 0, 0);
+    pTitle->SetPaletteColour((UI_ID)UI_PROPERTY_HEADER_COLOR);
     pTitle->m_iBorderBottom = 4;
     Element* pList = pMenu->CreateNif(g_idMenuPersuasion_ServiceList, "menu_thin_border.NIF", 0);
     pList->m_fUnknown118 = 1.0f;
@@ -115,27 +115,27 @@ void UI_BuildPersuasionMenu(Element* pMenu) {   // 0x005ffaa0
     pList->m_iPaddingAllSides = 4;
     pList->m_iBorderAllSides = 4;
     PropertyValue kFlow;
-    kFlow.m_iInteger = 0xFFFF80CC;
-    pList->SetProperty((Property)0xFFFF8059, kFlow, 0x10);
-    Element* pFooter = pMenu->CreateBlock((UI_ID)0xFFFF80B4, 0);
+    kFlow.m_iInteger = UI_PROPERTY_TOP_TO_BOTTOM;
+    pList->SetProperty(UI_PROPERTY_FLOW, kFlow, 0x10);
+    Element* pFooter = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
     pFooter->m_fUnknown118 = 1.0f;
     pFooter->SetAutoHeight(true);
     PropertyValue kRight;
     kRight.m_fFloat = -1.0f;
-    pFooter->SetProperty((Property)0xFFFF8054, kRight, 2);
+    pFooter->SetProperty(UI_PROPERTY_ALIGN_X, kRight, 2);
     PropertyValue kMiddle;
     kMiddle.m_fFloat = 0.5f;
-    pFooter->SetProperty((Property)0xFFFF8055, kMiddle, 2);
+    pFooter->SetProperty(UI_PROPERTY_ALIGN_Y, kMiddle, 2);
     PropertyValue kRow;
-    kRow.m_iInteger = 0xFFFF80CB;
-    pFooter->SetProperty((Property)0xFFFF8059, kRow, 0x10);
+    kRow.m_iInteger = UI_PROPERTY_LEFT_TO_RIGHT;
+    pFooter->SetProperty(UI_PROPERTY_FLOW, kRow, 0x10);
     char* pcBuffer = g_kThreadSafeStringBuffer.Get();
     sprintf(pcBuffer, "%s: %d", (const char*)g_pWorldController->GetGameSettingValue(0x3A),
         g_pWorldController->GetMobilePlayer()->GetGoldHeld());
-    Element* pGold = pFooter->CreateLabel((UI_ID)0xFFFF80B4, pcBuffer, 0, 0);
+    Element* pGold = pFooter->CreateLabel((UI_ID)UI_PROPERTY_NULL, pcBuffer, 0, 0);
     pGold->m_iBorderAllSides = 4;
     Element* pOk = pFooter->CreateWidget(g_idMenuPersuasion_Okbutton, (int)UI_CreatePartButton, 0);
-    pOk->SetProperty((Property)0xFFFF8035, (int)UI_ClosePersuasionMenuEvent, 0x20);
+    pOk->SetProperty(UI_PROPERTY_CLICK, (int)UI_ClosePersuasionMenuEvent, 0x20);
     pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34));
     pOk->m_iBorderAllSides = 4;
 }
@@ -148,23 +148,23 @@ void UI_BuildTimePassMenu(Element* pMenu) {   // 0x00634980
     pMenu->TimingUpdate();
     pMenu->CreateWidget(g_idMenuTimePass, (int)UI_CreatePartNonDragMenu, 1);
     PropertyValue kFlow;
-    kFlow.m_iInteger = 0xFFFF80CC;
-    pMenu->SetProperty((Property)0xFFFF8059, kFlow, 0x10);
-    pMenu->SetProperty((Property)0xFFFF8043, (int)UI_IsConsoleEvent, 0x20);
+    kFlow.m_iInteger = UI_PROPERTY_TOP_TO_BOTTOM;
+    pMenu->SetProperty(UI_PROPERTY_FLOW, kFlow, 0x10);
+    pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)UI_IsConsoleEvent, 0x20);
     ((ShadowManager*)g_pWorldController->m_pShadowManager)->SetUseRealtimeShadows(false);
     Element* pMain = pMenu->Get58(g_idPartNonDragMenu_main);
     PropertyValue kCentre;
     kCentre.m_fFloat = 0.5f;
-    pMain->SetProperty((Property)0xFFFF8054, kCentre, 2);
+    pMain->SetProperty(UI_PROPERTY_ALIGN_X, kCentre, 2);
     g_iUnknown7D752C = g_pWorldController->GetMobilePlayer()->m_iRestHoursRemaining;
-    Element* pBlock = pMenu->CreateBlock((UI_ID)0xFFFF80B4, 0);
+    Element* pBlock = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
     PropertyValue kWidth;
     kWidth.m_iInteger = 0xC8;
-    pBlock->SetProperty((Property)0xFFFF802B, kWidth, 1);
+    pBlock->SetProperty(UI_PROPERTY_WIDTH, kWidth, 1);
     pBlock->SetAutoHeight(true);
     PropertyValue kAlign;
     kAlign.m_fFloat = 0.5f;
-    pBlock->SetProperty((Property)0xFFFF8054, kAlign, 2);
+    pBlock->SetProperty(UI_PROPERTY_ALIGN_X, kAlign, 2);
     Element* pBar = pBlock->CreateWidget(g_idMenuTimePass_scrollbar, (int)UI_CreatePartFillbar, 0);
     PropertyValue kMax;
     kMax.m_fFloat = (float)g_iUnknown7D752C;
@@ -173,13 +173,13 @@ void UI_BuildTimePassMenu(Element* pMenu) {   // 0x00634980
     kCurrent.m_fFloat = 0.0f;
     pBar->SetProperty((Property)(unsigned short)g_idPartFillbar_current, kCurrent, 2);
     PropertyValue kRed;
-    kRed.m_fFloat = UI_GetColorRed(0xFFFF80FA);
+    kRed.m_fFloat = UI_GetColorRed(UI_PROPERTY_MAGIC_COLOR);
     pBar->SetProperty((Property)(unsigned short)g_idPartFillbar_red, kRed, 2);
-    float fGreen = UI_GetColorGreen(0xFFFF80FA);
+    float fGreen = UI_GetColorGreen(UI_PROPERTY_MAGIC_COLOR);
     PropertyValue kGreen;
     kGreen.m_fFloat = fGreen;
     pBar->SetProperty((Property)(unsigned short)g_idPartFillbar_green, kGreen, 2);
-    float fBlue = UI_GetColorBlue(0xFFFF80FA);
+    float fBlue = UI_GetColorBlue(UI_PROPERTY_MAGIC_COLOR);
     PropertyValue kBlue;
     kBlue.m_fFloat = fBlue;
     pBar->SetProperty((Property)(unsigned short)g_idPartFillbar_blue, kBlue, 2);
@@ -204,30 +204,30 @@ void UI_BuildSwimFillBarMenu(Element* pMenu) {   // 0x0062fdb0
     Element* pFrame = FUN_00642850(pMenu);
     PropertyValue kCentre;
     kCentre.m_fFloat = 0.5f;
-    pFrame->SetProperty((Property)0xFFFF8054, kCentre, 2);
-    pMenu->CreateLabel((UI_ID)0xFFFF80B4, (const char*)g_pWorldController->GetGameSettingValue(0x36F), 0, 0);
+    pFrame->SetProperty(UI_PROPERTY_ALIGN_X, kCentre, 2);
+    pMenu->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(0x36F), 0, 0);
     Element* pBar = pMenu->CreateWidget(g_idMenuSwimFillBar_fillbar, (int)UI_CreatePartFillbar, 0);
     PropertyValue kWidth;
     kWidth.m_iInteger = 0xC8;
-    pBar->SetProperty((Property)0xFFFF802B, kWidth, 1);
+    pBar->SetProperty(UI_PROPERTY_WIDTH, kWidth, 1);
     PropertyValue kHeight;
     kHeight.m_iInteger = 0xA;
-    pBar->SetProperty((Property)0xFFFF802C, kHeight, 1);
+    pBar->SetProperty(UI_PROPERTY_HEIGHT, kHeight, 1);
     PropertyValue kBorder;
     kBorder.m_iInteger = 5;
-    pBar->SetProperty((Property)0xFFFF800B, kBorder, 1);
+    pBar->SetProperty(UI_PROPERTY_BORDER, kBorder, 1);
     PropertyValue kPadding;
     kPadding.m_iInteger = 2;
-    pBar->SetProperty((Property)0xFFFF8010, kPadding, 1);
-    float fRed = UI_GetColorRed(0xFFFF80FC);
+    pBar->SetProperty(UI_PROPERTY_PADDING, kPadding, 1);
+    float fRed = UI_GetColorRed(UI_PROPERTY_MISC_COLOR);
     PropertyValue kRed;
     kRed.m_fFloat = fRed;
     pBar->SetProperty((Property)(unsigned short)g_idPartFillbar_red, kRed, 2);
-    float fGreen = UI_GetColorGreen(0xFFFF80FC);
+    float fGreen = UI_GetColorGreen(UI_PROPERTY_MISC_COLOR);
     PropertyValue kGreen;
     kGreen.m_fFloat = fGreen;
     pBar->SetProperty((Property)(unsigned short)g_idPartFillbar_green, kGreen, 2);
-    float fBlue = UI_GetColorBlue(0xFFFF80FC);
+    float fBlue = UI_GetColorBlue(UI_PROPERTY_MISC_COLOR);
     PropertyValue kBlue;
     kBlue.m_fFloat = fBlue;
     pBar->SetProperty((Property)(unsigned short)g_idPartFillbar_blue, kBlue, 2);
@@ -241,6 +241,6 @@ void UI_BuildSwimFillBarMenu(Element* pMenu) {   // 0x0062fdb0
     kCurrent.m_fFloat = g_pWorldController->GetMobilePlayer()->GetHoldBreathTime();
     pBar->SetProperty((Property)(unsigned short)g_idPartFillbar_current, kCurrent, 2);
     PropertyValue kShow;
-    kShow.m_iInteger = 0xFFFF80BE;
+    kShow.m_iInteger = UI_PROPERTY_FALSE;
     pBar->SetProperty((Property)(unsigned short)g_idPartFillbar_show_text, kShow, 0x10);
 }

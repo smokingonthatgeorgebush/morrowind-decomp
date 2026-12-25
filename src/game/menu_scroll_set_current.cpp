@@ -18,5 +18,5 @@ void UI_ScrollSetCurrent(Element* pElement, int iValue) {
     kNone.m_iInteger = -1;
     pBar->SetProperty(g_idPartScrollBar_current, kNone, 1);
     pBar->SetProperty(g_idPartScrollBar_current, iValue, 1);
-    UpdateStatsScrollPane(pElement, 0xFFFF80B4, 0, 0, pBar);
+    UpdateStatsScrollPane(pElement, UI_PROPERTY_NULL, 0, 0, pBar);
 }

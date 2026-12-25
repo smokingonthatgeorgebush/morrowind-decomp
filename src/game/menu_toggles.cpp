@@ -24,8 +24,8 @@ static inline Element* FindMenu(UI_ID id) {
 
 static inline void SetPinned(Element* pMenu) {
     PropertyValue kValue;
-    kValue.m_iInteger = 0xFFFF80BD;
-    pMenu->SetProperty((Property)0xFFFF8074, kValue, UI_PROPERTY_TYPE_PROPERTY);
+    kValue.m_iInteger = UI_PROPERTY_TRUE;
+    pMenu->SetProperty(UI_PROPERTY_MENU_IS_HOME, kValue, UI_PROPERTY_TYPE_PROPERTY);
 }
 
 #define MENU_TOGGLE(Name, member, id, create, refresh) \

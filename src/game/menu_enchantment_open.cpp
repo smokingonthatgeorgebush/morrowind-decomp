@@ -20,7 +20,7 @@ void UI_OpenEnchantmentMenu(InventoryTile* pTile) {
         UI_SelectInventoryTile(pTile, 1, pTile->m_pElement);
         UI_UpdateEnchantmentMenu((int)pMenu, 0, 0, 0, (int)pMenu);
     }
-    UI_ShowInventoryFor(0, 0xFFFF80C5, 0, 0, 0);
+    UI_ShowInventoryFor(0, UI_PROPERTY_VISIBILITY_HIDE, 0, 0, 0);
     pMenu->TimingUpdate();
     pMenu->PerformLayout(1);
 }

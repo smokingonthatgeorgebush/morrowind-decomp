@@ -34,5 +34,5 @@ void UI_OpenConsoleMenu() {
     Element* pPane = pMenu->FindChild(g_idMenuConsole_scroll_pane);
     UI_ScrollSetCurrent(pPane, 0x3FFFFFFF);
     pMenu->PerformLayout(1);
-    OnConsoleMenuFocus(pMenu, 0xFFFF80B4, 0, 0, pMenu);
+    OnConsoleMenuFocus(pMenu, UI_PROPERTY_NULL, 0, 0, pMenu);
 }

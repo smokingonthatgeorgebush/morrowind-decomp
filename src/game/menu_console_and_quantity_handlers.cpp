@@ -50,24 +50,24 @@ void UI_SetupConsoleLayout(Element* pMenu) {    // 0x005b20e0
     FUN_0063b5e0(pMenu);
     PropertyKey kID;
     kID.m_id = g_idMenuConsole;
-    pMenu->SetProperty((Property)0xFFFF800A, *(PropertyValue*)&kID, 0x10);
+    pMenu->SetProperty(UI_PROPERTY_NAME, *(PropertyValue*)&kID, 0x10);
     pMenu->SetText((const char*)g_pWorldController->GetGameSettingValue(0x280));
-    SetIntProperty(pMenu, 0xFFFF8018, 20, 1);
-    SetIntProperty(pMenu, 0xFFFF8019, 250, 1);
-    SetIntProperty(pMenu, 0xFFFF802B, 250, 1);
-    SetIntProperty(pMenu, 0xFFFF802C, 250, 1);
-    SetIntProperty(pMenu, 0xFFFF802D, 200, 1);
-    SetIntProperty(pMenu, 0xFFFF802E, 100, 1);
-    SetIntProperty(pMenu, 0xFFFF802F, g_pWorldController->m_iViewWidth, 1);
-    SetIntProperty(pMenu, 0xFFFF8030, g_pWorldController->m_iViewHeight, 1);
-    SetIntProperty(pMenu, 0xFFFF8072, 0xFFFF80BD, 0x10);
+    SetIntProperty(pMenu, UI_PROPERTY_X_LOC, 20, 1);
+    SetIntProperty(pMenu, UI_PROPERTY_Y_LOC, 250, 1);
+    SetIntProperty(pMenu, UI_PROPERTY_WIDTH, 250, 1);
+    SetIntProperty(pMenu, UI_PROPERTY_HEIGHT, 250, 1);
+    SetIntProperty(pMenu, UI_PROPERTY_MIN_WIDTH, 200, 1);
+    SetIntProperty(pMenu, UI_PROPERTY_MIN_HEIGHT, 100, 1);
+    SetIntProperty(pMenu, UI_PROPERTY_MAX_WIDTH, g_pWorldController->m_iViewWidth, 1);
+    SetIntProperty(pMenu, UI_PROPERTY_MAX_HEIGHT, g_pWorldController->m_iViewHeight, 1);
+    SetIntProperty(pMenu, UI_PROPERTY_SAVABLE_MENU, UI_PROPERTY_TRUE, 0x10);
     Element* pMain = FUN_0063cc30(pMenu);
-    SetIntProperty(pMain, 0xFFFF8059, 0xFFFF80CC, 0x10);
+    SetIntProperty(pMain, UI_PROPERTY_FLOW, UI_PROPERTY_TOP_TO_BOTTOM, 0x10);
     Element* pPane = pMenu->CreateWidget(g_idMenuConsole_scroll_pane, (int)UI_CreatePartHorizontalScrollPane, 0);
     pPane->m_fUnknown118 = 1.0f;
     pPane->m_fUnknown11C = 1.0f;
     PropertyValue kNo;
-    kNo.m_iInteger = 0xFFFF80BE;
+    kNo.m_iInteger = UI_PROPERTY_FALSE;
     pPane->SetProperty((Property)(unsigned short)g_idPartScrollPane_hide_if_unneeded, kNo, 0x10);
     g_bUnknown7B2CB4 = false;
     g_bUnknown7B2CB5 = false;
@@ -75,22 +75,22 @@ void UI_SetupConsoleLayout(Element* pMenu) {    // 0x005b20e0
 
 void UI_SetupConsoleMenu(Element* pElement) {   // 0x005b1f60
     Element* pMenu = pElement->GetTopLevelParent();
-    if (!UI_RestoreSavedLayout(pMenu, g_idMenuConsole, g_idMenuConsole_scroll_pane, 0xFFFF80B4)) {
+    if (!UI_RestoreSavedLayout(pMenu, g_idMenuConsole, g_idMenuConsole_scroll_pane, UI_PROPERTY_NULL)) {
         UI_SetupConsoleLayout(pMenu);
     }
-    pMenu->SetProperty((Property)0xFFFF8047, (int)UI_SaveMenuPositionIfAny, 8);
-    pMenu->SetProperty((Property)0xFFFF803F, (int)FUN_005b29b0, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8042, (int)UI_ConsoleTextInputEvent, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8043, (int)UI_DispatchMenuEvent, 0x20);
-    pMenu->SetProperty((Property)0xFFFF803E, (int)FUN_005b25f0, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8044, (int)UI_RefreshConsoleMenu, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8036, (int)UI_ScrollStepEvent, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8037, (int)UI_ScrollStepEvent, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_DESTROY, (int)UI_SaveMenuPositionIfAny, 8);
+    pMenu->SetProperty(UI_PROPERTY_ENTER, (int)FUN_005b29b0, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_FOCUS, (int)UI_ConsoleTextInputEvent, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)UI_DispatchMenuEvent, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_KEY, (int)FUN_005b25f0, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_UPDATE, (int)UI_RefreshConsoleMenu, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_SCROLL_UP, (int)UI_ScrollStepEvent, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_SCROLL_DOWN, (int)UI_ScrollStepEvent, 0x20);
     pMenu->SetProperty((Property)(unsigned short)g_idPartDragMenu_on_end_resize, (int)UI_ConsoleFlagRows, 0x20);
-    SetIntProperty(pMenu, 0xFFFF80B3, 0xFFFF80BD, 0x10);
+    SetIntProperty(pMenu, UI_PROPERTY_REPEAT_KEYS, UI_PROPERTY_TRUE, 0x10);
     Element* pScroll = pMenu->Get58(g_idMenuConsole_scroll_pane);
     Element* pPane = pScroll->Get58(g_idPartScrollPane_pane);
-    SetIntProperty(pPane, 0xFFFF8061, 0xFFFF80BD, 0x10);
+    SetIntProperty(pPane, UI_PROPERTY_WRAP_TEXT, UI_PROPERTY_TRUE, 0x10);
     g_pWorldController->m_pMenuController->m_pMenuInputController->FlushBufferedTextEvents();
     g_pWorldController->m_pMenuController->m_pMenuInputController->m_pTextInputFocus = pMenu;
     g_iConsoleBufferLines = GetPrivateProfileIntA("General", "ConsoleBuffer", 100, ".\\Morrowind.ini");
@@ -123,8 +123,8 @@ void UI_PrintConsoleLine(const char* pcText, bool bDefaultColour) {   // 0x005b2
             if (pOldest) delete pOldest;
         }
         Element* pLine = ((TooltipElement*)pPane)->SetText(UI_RegisterID("console_line"), pcText, 0, 0);
-        SetIntProperty(pLine, 0xFFFF8035, 0xFFFF80CD, 0x10);
-        SetIntProperty(pLine, 0xFFFF8016, 1, 1);
+        SetIntProperty(pLine, UI_PROPERTY_CLICK, UI_PROPERTY_INHERIT, 0x10);
+        SetIntProperty(pLine, UI_PROPERTY_FONT, 1, 1);
         if (bDefaultColour == true) {
             SetRed(pLine, g_g007d2ed8);
             SetGreen(pLine, g_g007d2edc);
@@ -132,7 +132,7 @@ void UI_PrintConsoleLine(const char* pcText, bool bDefaultColour) {   // 0x005b2
         }
         Element* pInput = pMenu->Get58(g_idMenuConsole_text_input);
         if (pInput) {
-            SetIntProperty(pInput, 0xFFFF80B4, 0xFFFF80B4, 0x10);
+            SetIntProperty(pInput, UI_PROPERTY_NULL, UI_PROPERTY_NULL, 0x10);
             delete pInput;
         }
         if (pMenu->m_bVisibleAtLastUpdate && UI_IsElementOnTop(pMenu)) {
@@ -260,7 +260,7 @@ bool UI_ConfirmItemQuantity() {                 // 0x005d3b60
     pMenu->SetProperty((Property)(unsigned short)g_idMenuInventorySelect_count, iCount, 1);
     ((SelectionWorld*)g_pWorldController)->Select(pObject, 1, 0);
     SelectCallback pCallback = (SelectCallback)pMenu->GetProperty((unsigned short)g_idMenuInventorySelect_func, 0x20, 0, 0).m_pPointer;
-    if (pCallback) pCallback(pMenu, 0xFFFF80B4, 0, 0, pMenu);
+    if (pCallback) pCallback(pMenu, UI_PROPERTY_NULL, 0, 0, pMenu);
     Element* pOpen = UI_FindMenu(g_idMenuInventorySelect);
     if (pOpen) {
         pMenu = UI_FindMenu(g_idMenuInventorySelect);

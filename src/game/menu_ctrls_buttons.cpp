@@ -11,9 +11,9 @@ void UI_OpenControlsMenu() {
     if (!pMenu) {
         pMenu = UI_CreateMenu(g_idMenuCtrls);
         UI_BuildControlsMenu(pMenu);
-        pMenu->SetProperty((Property)0xFFFF8036, (int)&UI_ScrollStepEvent, 0x20);
-        pMenu->SetProperty((Property)0xFFFF8037, (int)&UI_ScrollStepEvent, 0x20);
-        pMenu->SetProperty((Property)0xFFFF80AE, (int)&ReturnTrueHandler, 0x20);
+        pMenu->SetProperty(UI_PROPERTY_SCROLL_UP, (int)&UI_ScrollStepEvent, 0x20);
+        pMenu->SetProperty(UI_PROPERTY_SCROLL_DOWN, (int)&UI_ScrollStepEvent, 0x20);
+        pMenu->SetProperty(UI_PROPERTY_BECOME_FRONT, (int)&ReturnTrueHandler, 0x20);
     }
     pMenu->TimingUpdate();
     pMenu->PerformLayout(1);

@@ -15,15 +15,15 @@ bool __cdecl UI_SaveMenuGeometry(Element* pElement, int iA, int iB, int iC, Elem
 void __cdecl FUN_00641730(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00641730
 
 static inline int GetPaneWidth(Element* pPane) {
-    if (pPane->m_pParent && pPane->m_iWidth == 0xFFFF80CD) return pPane->m_pParent->GetInheritedWidth();
+    if (pPane->m_pParent && pPane->m_iWidth == UI_PROPERTY_INHERIT) return pPane->m_pParent->GetInheritedWidth();
     return abs(pPane->m_iWidth);
 }
 
 bool __cdecl UI_DialogReflow(Element* pSource, int iA, int iB, int iC, Element* pLast) {   // 0x005bfcc0
     Element* pMenu = pSource->GetTopLevelParent();
     PropertyValue kOff;
-    kOff.m_iInteger = 0xFFFF80BD;
-    pMenu->SetProperty((Property)0xFFFF8046, kOff, 0x10);
+    kOff.m_iInteger = UI_PROPERTY_TRUE;
+    pMenu->SetProperty(UI_PROPERTY_UPDATE_DISABLE, kOff, 0x10);
     Element* pScroll = pMenu->Get58(g_idMenuDialog_scroll_pane);
     Element* pPane = pScroll->Get58(g_idPartScrollPane_pane);
     bool bChanged = false;
@@ -48,8 +48,8 @@ bool __cdecl UI_DialogReflow(Element* pSource, int iA, int iB, int iC, Element* 
         pMenu->m_iUpdateReqTimestamp = 0;
     }
     PropertyValue kOn;
-    kOn.m_iInteger = 0xFFFF80BE;
-    pMenu->SetProperty((Property)0xFFFF8046, kOn, 0x10);
+    kOn.m_iInteger = UI_PROPERTY_FALSE;
+    pMenu->SetProperty(UI_PROPERTY_UPDATE_DISABLE, kOn, 0x10);
     return true;
 }
 
@@ -59,7 +59,7 @@ bool __cdecl UI_DialogResize(Element* pSource, int iA, int iB, int iC, Element* 
     pMenu->SetProperty((Property)(unsigned short)g_idMenuDialog_last_width, iWidth, 1);
     if (!pMenu->m_iUpdateReqTimestamp) {
         pMenu->TimingUpdate();
-        UI_DialogReflow(pMenu, 0xFFFF80B4, iB, iC, pMenu);
+        UI_DialogReflow(pMenu, UI_PROPERTY_NULL, iB, iC, pMenu);
         pMenu->PerformLayout(1);
     }
     UI_SaveMenuGeometry(pSource, iA, iB, iC, pLast);
@@ -69,8 +69,8 @@ bool __cdecl UI_DialogResize(Element* pSource, int iA, int iB, int iC, Element* 
 bool __cdecl UI_TopicListReflow(Element* pSource, int iEvent, int iB, int iC, Element* pLast) {   // 0x00636540
     Element* pMenu = pSource->GetTopLevelParent();
     PropertyValue kOff;
-    kOff.m_iInteger = 0xFFFF80BD;
-    pMenu->SetProperty((Property)0xFFFF8046, kOff, 0x10);
+    kOff.m_iInteger = UI_PROPERTY_TRUE;
+    pMenu->SetProperty(UI_PROPERTY_UPDATE_DISABLE, kOff, 0x10);
     Element* pScroll = pMenu->Get58(g_idMenuTopic_scroll_pane);
     Element* pPane = pScroll->Get58(g_idPartScrollPane_pane);
     int iWidth = GetPaneWidth(pPane);
@@ -80,13 +80,13 @@ bool __cdecl UI_TopicListReflow(Element* pSource, int iEvent, int iB, int iC, El
             FUN_00641730(*pp, iEvent, iB, iC, *pp);
         pPane->SetProperty((Property)(unsigned short)g_idMenuTopic_last_width, iWidth, 1);
     }
-    if ((short)iEvent == (short)0xFFFF8044) {
+    if ((short)iEvent == (short)UI_PROPERTY_UPDATE) {
         pMenu->TimingUpdate();
         pMenu->PerformLayout(1);
         UI_ScrollPane_UpdateScrollBars(pMenu);
     }
     PropertyValue kOn;
-    kOn.m_iInteger = 0xFFFF80BE;
-    pMenu->SetProperty((Property)0xFFFF8046, kOn, 0x10);
+    kOn.m_iInteger = UI_PROPERTY_FALSE;
+    pMenu->SetProperty(UI_PROPERTY_UPDATE_DISABLE, kOn, 0x10);
     return true;
 }

@@ -102,8 +102,8 @@ void UI_DestroyMapMenu() {   // 0x005e97a0
         kCall.m_pfnHandler = UI_MapDestroyed;
         GetCallSink()->Remove(kCall);
         PropertyValue kNone;
-        kNone.m_iInteger = 0xFFFF80B4;
-        pMenu->SetProperty((Property)0xFFFF8047, kNone, 0x10);
+        kNone.m_iInteger = UI_PROPERTY_NULL;
+        pMenu->SetProperty(UI_PROPERTY_DESTROY, kNone, 0x10);
         delete pMenu;
     }
 }
@@ -115,8 +115,8 @@ void __cdecl UI_OnMapDestroy(Element* pMenu) {   // 0x005e9830
     kCall.m_pfnHandler = UI_MapDestroyed;
     GetCallSink()->Remove(kCall);
     PropertyValue kNone;
-    kNone.m_iInteger = 0xFFFF80B4;
-    pMenu->SetProperty((Property)0xFFFF8047, kNone, 0x10);
+    kNone.m_iInteger = UI_PROPERTY_NULL;
+    pMenu->SetProperty(UI_PROPERTY_DESTROY, kNone, 0x10);
 }
 
 static inline float GetDifficulty(Element* pScrollBar) {
@@ -140,23 +140,23 @@ bool UI_DifficultySlider() {   // 0x00602300
 
 bool __cdecl UI_MapMouseOver(Element* pElement) {   // 0x005eb650
     PropertyValue kOver;
-    kOver.m_iInteger = 0xFFFF80BD;
-    pElement->SetProperty((Property)0xFFFF8046, kOver, 0x10);
+    kOver.m_iInteger = UI_PROPERTY_TRUE;
+    pElement->SetProperty(UI_PROPERTY_UPDATE_DISABLE, kOver, 0x10);
     if (pElement != UI_FindMenu(g_idMenuMulti) && pElement->m_bVisibleAtLastUpdate
         && pElement->m_pSceneNode && ((SceneNodeHover*)pElement->m_pSceneNode)->IsUnderCursor()) {
         PropertyKey kWhich = *(PropertyKey*)&g_idMenuMap_which_map;
         short sWhich = (short)pElement->GetProperty(kWhich, 0x10, 0, 0).m_eProperty;
         if (sWhich == g_idMenuMap_world) {
-            UI_MapHoverWorld(pElement, 0xFFFF8044, 0, 0, pElement);
+            UI_MapHoverWorld(pElement, UI_PROPERTY_UPDATE, 0, 0, pElement);
             pElement->PerformLayout(1);
             pElement->TimingUpdate();
         } else {
-            UI_MapHoverLocal(pElement, 0xFFFF8044, 0, 0, pElement);
+            UI_MapHoverLocal(pElement, UI_PROPERTY_UPDATE, 0, 0, pElement);
         }
         pElement->TimingUpdate();
     }
     PropertyValue kOut;
-    kOut.m_iInteger = 0xFFFF80BE;
-    pElement->SetProperty((Property)0xFFFF8046, kOut, 0x10);
+    kOut.m_iInteger = UI_PROPERTY_FALSE;
+    pElement->SetProperty(UI_PROPERTY_UPDATE_DISABLE, kOut, 0x10);
     return true;
 }

@@ -10,10 +10,10 @@ void UI_ReplaceTreeHandlers(Element* pParent) {
     Element** pp = pParent->m_vChildren.begin();
     if (pp == pParent->m_vChildren.end()) return;
     do {
-        void* pHandler = (*pp)->GetProperty((Property)0xFFFF8035, 0x20, (int)*pp, 0).m_pPointer;
+        void* pHandler = (*pp)->GetProperty(UI_PROPERTY_CLICK, 0x20, (int)*pp, 0).m_pPointer;
         UI_ReplaceTreeHandlers(*pp);
         if (pHandler == (void*)&UI_HyperTextActorEvent || pHandler == (void*)&UI_HyperTextPick) {
-            (*pp)->SetProperty((Property)0xFFFF8035, (int)&UI_JournalLinkClick, 0x20);
+            (*pp)->SetProperty(UI_PROPERTY_CLICK, (int)&UI_JournalLinkClick, 0x20);
         }
         ++pp;
     } while (pp != pParent->m_vChildren.end());

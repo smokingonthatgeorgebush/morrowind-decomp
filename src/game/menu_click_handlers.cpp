@@ -26,7 +26,7 @@ void __cdecl UI_ApplyTransparency(Element* pElement);   // 0x00602200: working n
 // Applies the menu transparency to a root element and its children.
 inline void UI_SetRootTransparency(Element* pRoot) {
     if (pRoot) {
-        if ((short)pRoot->GetProperty((int)0xFFFF8051, 0x10, 0, 0).m_eProperty == (short)0x80BD) {
+        if ((short)pRoot->GetProperty((int)UI_PROPERTY_USE_GLOBAL_ALPHA, 0x10, 0, 0).m_eProperty == (short)0x80BD) {
             pRoot->SetMenuAlpha(g_pWorldController->m_fMenuAlpha);
             pRoot->UpdateSceneColour();
             pRoot->UpdateSceneNodeIfShown(true);
@@ -64,23 +64,23 @@ bool __cdecl UI_ShowMapNoteHelp(int iA, int iB, int iC, int iD, Element* pSource
         MapNote* pNote = pCell->FindMapNote(afPosition);
         if (pNote) {
             Element* pBrick = 0;
-            Element* pOld = UI_FindHelpLayerMenu((UI_ID)0xFFFF8105);
+            Element* pOld = UI_FindHelpLayerMenu((UI_ID)UI_ID_HELP_MENU);
             if (pOld) {
                 PropertyKey kBrick;
                 kBrick.m_id = g_idPartHelpMenu_brick;
                 pBrick = (Element*)pOld->GetProperty(kBrick, 8, 0, 0).m_pPointer;
             }
             if (pBrick != pSource) {
-                Element* pHelp = CreateTooltipMenu((UI_ID)0xFFFF8105);
+                Element* pHelp = CreateTooltipMenu((UI_ID)UI_ID_HELP_MENU);
                 pHelp->SetProperty((Property)(unsigned short)g_idPartHelpMenu_brick, (int)pSource, 8);
                 PropertyValue kObject;
-                kObject.m_iInteger = 0xFFFF80B4;
+                kObject.m_iInteger = UI_PROPERTY_NULL;
                 pHelp->SetProperty((Property)(unsigned short)g_idPartHelpMenu_object, kObject, 0x10);
                 Element* pMain = pHelp->Get58(g_idPartHelpMenu_main);
                 PropertyValue kWidth;
                 kWidth.m_iInteger = 500;
-                pMain->SetProperty((Property)0xFFFF802F, kWidth, 1);
-                pMain->CreateLabel((UI_ID)0xFFFF80B4, pNote->m_pcText, 0, 0);
+                pMain->SetProperty(UI_PROPERTY_MAX_WIDTH, kWidth, 1);
+                pMain->CreateLabel((UI_ID)UI_PROPERTY_NULL, pNote->m_pcText, 0, 0);
                 pMain->SetVisible(true);
                 UI_ExpireHelpMenu();
             }
@@ -98,20 +98,20 @@ bool __cdecl UI_ShowMapObjectHelp(int iA, int iB, int iC, int iD, Element* pSour
     }
     if (pReference) {
         Element* pBrick = 0;
-        Element* pOld = UI_FindHelpLayerMenu((UI_ID)0xFFFF8105);
+        Element* pOld = UI_FindHelpLayerMenu((UI_ID)UI_ID_HELP_MENU);
         if (pOld) {
             PropertyKey kBrick;
             kBrick.m_id = g_idPartHelpMenu_brick;
             pBrick = (Element*)pOld->GetProperty(kBrick, 8, 0, 0).m_pPointer;
         }
         if (pBrick != pSource) {
-            Element* pMain = CreateTooltipMenu((UI_ID)0xFFFF8105);
+            Element* pMain = CreateTooltipMenu((UI_ID)UI_ID_HELP_MENU);
             pMain->SetProperty((Property)(unsigned short)g_idPartHelpMenu_brick, (int)pSource, 8);
             pMain->SetProperty((Property)(unsigned short)g_idPartHelpMenu_object, (int)pReference, 8);
             pMain = pMain->Get58(g_idPartHelpMenu_main);
             if (pReference->GetAttachedTravelDestination()) {
                 Cell* pCell = ((TravelDestination*)pReference->GetAttachedTravelDestination())->m_pCell;
-                pMain->CreateLabel((UI_ID)0xFFFF80B4, pCell->GetObjectID(), 0, 0);
+                pMain->CreateLabel((UI_ID)UI_PROPERTY_NULL, pCell->GetObjectID(), 0, 0);
                 UI_AddTravelMarkerHelp(((TravelDestination*)pReference->GetAttachedTravelDestination())->m_pCell, pMain);
             }
             pMain->SetVisible(true);

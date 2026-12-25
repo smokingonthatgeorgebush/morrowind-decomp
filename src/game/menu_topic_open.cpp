@@ -22,18 +22,18 @@ void __cdecl UI_OpenTopicMenu(int iActor) {   // 0x00635fa0
         Element* pMenu = UI_FindMenu(g_idMenuTopic);
         if (!pMenu) {
             pMenu = UI_CreateMenu(g_idMenuTopic);
-            if (!UI_RestoreSavedLayout(pMenu, g_idMenuTopic, g_idMenuTopic_scroll_pane, (short)g_idMenuTopic_button_close, 0xFFFF80B4)) {
+            if (!UI_RestoreSavedLayout(pMenu, g_idMenuTopic, g_idMenuTopic_scroll_pane, (short)g_idMenuTopic_button_close, UI_PROPERTY_NULL)) {
                 UI_BuildTopicMenu(pMenu);
             }
-            pMenu->SetProperty((Property)0xFFFF8036, (int)UI_TopicScroll, 0x20);
-            pMenu->SetProperty((Property)0xFFFF8037, (int)UI_TopicScroll, 0x20);
+            pMenu->SetProperty(UI_PROPERTY_SCROLL_UP, (int)UI_TopicScroll, 0x20);
+            pMenu->SetProperty(UI_PROPERTY_SCROLL_DOWN, (int)UI_TopicScroll, 0x20);
             pMenu->SetProperty((Property)(unsigned short)g_idPartDragMenu_on_end_drag, (int)UI_TopicGeometry, 0x20);
             pMenu->SetProperty((Property)(unsigned short)g_idPartDragMenu_on_end_resize, (int)UI_TopicGeometry, 0x20);
-            pMenu->SetProperty((Property)0xFFFF8076, (int)UI_TopicHidden, 0x20);
+            pMenu->SetProperty(UI_PROPERTY_MOVE_HOME, (int)UI_TopicHidden, 0x20);
             Element* pClose = pMenu->Get58(g_idMenuTopic_button_close);
-            pClose->SetProperty((Property)0xFFFF8035, (int)UI_TopicClose, 0x20);
+            pClose->SetProperty(UI_PROPERTY_CLICK, (int)UI_TopicClose, 0x20);
             pClose->m_iBorderBottom = 0;
-            pMenu->SetProperty((Property)0xFFFF8044, (int)UI_TopicReflow, 0x20);
+            pMenu->SetProperty(UI_PROPERTY_UPDATE, (int)UI_TopicReflow, 0x20);
         }
         pMenu->TimingUpdate();
         LoadMenuPosition(pMenu, 0);

@@ -13,11 +13,11 @@ void UI_OpenSpellmakingMenu() {
     if (!pMenu) {
         pMenu = UI_CreateMenu(g_idMenuSpellmaking);
         UI_BuildSpellmakingMenu(pMenu);
-        pMenu->SetProperty((Property)0xFFFF8043, (int)&UI_IsConsoleEvent, 0x20);
-        pMenu->SetProperty((Property)0xFFFF8036, (int)&UI_ScrollStepEvent, 0x20);
-        pMenu->SetProperty((Property)0xFFFF8037, (int)&UI_ScrollStepEvent, 0x20);
-        pMenu->SetProperty((Property)0xFFFF8044, (int)&FUN_00621520, 0x20);
-        pMenu->SetProperty((Property)0xFFFF80AE, (int)&UI_FocusSpellmakingName, 0x20);
+        pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)&UI_IsConsoleEvent, 0x20);
+        pMenu->SetProperty(UI_PROPERTY_SCROLL_UP, (int)&UI_ScrollStepEvent, 0x20);
+        pMenu->SetProperty(UI_PROPERTY_SCROLL_DOWN, (int)&UI_ScrollStepEvent, 0x20);
+        pMenu->SetProperty(UI_PROPERTY_UPDATE, (int)&FUN_00621520, 0x20);
+        pMenu->SetProperty(UI_PROPERTY_BECOME_FRONT, (int)&UI_FocusSpellmakingName, 0x20);
     }
     LoadMenuPosition(pMenu, 0);
     g_pWorldController->m_pMenuController->m_pMenuInputController->FlushBufferedTextEvents();

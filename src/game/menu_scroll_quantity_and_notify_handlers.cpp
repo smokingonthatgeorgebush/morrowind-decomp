@@ -64,7 +64,7 @@ bool UI_ConfirmQuantity() {                     // 0x006039b0
     }
     pMenu->SetProperty((Property)(unsigned short)g_idMenuQuantity_iamount, iAmount, 1);
     QuantityCallback pCallback = (QuantityCallback)pMenu->GetProperty((unsigned short)g_idMenuQuantity_func, 0x20, 0, 0).m_pPointer;
-    if (pCallback) pCallback(pMenu, 0xFFFF80B4, 0, 0, pMenu);
+    if (pCallback) pCallback(pMenu, UI_PROPERTY_NULL, 0, 0, pMenu);
     Element* pOpen = UI_FindMenu(g_idMenuQuantity);
     if (pOpen) delete pOpen;
     return true;
@@ -90,7 +90,7 @@ bool UI_AddNewSaveEntry() {                     // 0x00611950
             PropertyValue kOne;
             kOne.m_iInteger = 1;
             pEntry->SetProperty((Property)(unsigned short)g_idMenuSave_savegame, kOne, 1);
-            pEntry->SetProperty((Property)0xFFFF8035, (int)UI_PickSaveGame, 0x20);
+            pEntry->SetProperty(UI_PROPERTY_CLICK, (int)UI_PickSaveGame, 0x20);
             if (pPane) {
                 for (int i = pPane->m_vChildren.size() - 1; i > 0; i--) {
                     pEntry->MoveTowardsFront(1);
@@ -112,46 +112,46 @@ void UI_StackNotifications() {                  // 0x005f97d0
     int iY = 0x30 - g_pWorldController->m_iViewHeight / 2;
     if (pThird) {
         pThird->TimingUpdate();
-        iY += pThird->GetProperty((int)0xFFFF802C, 1, 0, 0).m_iInteger;
-        pThird->SetProperty((Property)0xFFFF8019, iY, 1);
+        iY += pThird->GetProperty((int)UI_PROPERTY_HEIGHT, 1, 0, 0).m_iInteger;
+        pThird->SetProperty(UI_PROPERTY_Y_LOC, iY, 1);
         iY += 4;
         pThird->PerformLayout(1);
     }
     if (pSecond) {
         pSecond->TimingUpdate();
-        iY += pSecond->GetProperty((int)0xFFFF802C, 1, 0, 0).m_iInteger;
-        pSecond->SetProperty((Property)0xFFFF8019, iY, 1);
+        iY += pSecond->GetProperty((int)UI_PROPERTY_HEIGHT, 1, 0, 0).m_iInteger;
+        pSecond->SetProperty(UI_PROPERTY_Y_LOC, iY, 1);
         iY += 4;
         pSecond->PerformLayout(1);
     }
     if (pFirst) {
         pFirst->TimingUpdate();
-        int iHeight = pFirst->GetProperty((int)0xFFFF802C, 1, 0, 0).m_iInteger;
-        pFirst->SetProperty((Property)0xFFFF8019, iY + iHeight, 1);
+        int iHeight = pFirst->GetProperty((int)UI_PROPERTY_HEIGHT, 1, 0, 0).m_iInteger;
+        pFirst->SetProperty(UI_PROPERTY_Y_LOC, iY + iHeight, 1);
         pFirst->PerformLayout(1);
     }
 }
 
 bool UI_DragMenuDoubleClick(Element* pElement, int iProperty, int iA, int iB, int iC) {   // 0x0063d640
     Element* pMenu = pElement->GetTopLevelParent();
-    QuantityCallback pCallback = (QuantityCallback)pMenu->GetProperty((int)0xFFFF8038, 0x20, 0, 0).m_pPointer;
+    QuantityCallback pCallback = (QuantityCallback)pMenu->GetProperty((int)UI_PROPERTY_DOUBLE_CLICK, 0x20, 0, 0).m_pPointer;
     if (pCallback) {
-        pCallback(pMenu, 0xFFFF8038, iA, iB, pMenu);
+        pCallback(pMenu, UI_PROPERTY_DOUBLE_CLICK, iA, iB, pMenu);
         return true;
     }
     if (g_pWorldController->m_pMenuController->m_pMenuInputController->m_iUnknown9C & 4) {
-        if ((unsigned short)pMenu->GetProperty((int)0xFFFF8074, 0x10, 0, 0).m_iInteger == 0x80BD) {
+        if ((unsigned short)pMenu->GetProperty((int)UI_PROPERTY_MENU_IS_HOME, 0x10, 0, 0).m_iInteger == 0x80BD) {
             PropertyValue kNo;
-            kNo.m_iInteger = 0xFFFF80BE;
-            pMenu->SetProperty((Property)0xFFFF8074, kNo, 0x10);
-            QuantityCallback pOff = (QuantityCallback)pMenu->GetProperty((int)0xFFFF8077, 0x20, 0, 0).m_pPointer;
-            if (pOff) pOff(pMenu, 0xFFFF8077, 0, 0, pMenu);
+            kNo.m_iInteger = UI_PROPERTY_FALSE;
+            pMenu->SetProperty(UI_PROPERTY_MENU_IS_HOME, kNo, 0x10);
+            QuantityCallback pOff = (QuantityCallback)pMenu->GetProperty((int)UI_PROPERTY_MOVE_ABROAD, 0x20, 0, 0).m_pPointer;
+            if (pOff) pOff(pMenu, UI_PROPERTY_MOVE_ABROAD, 0, 0, pMenu);
         } else {
             PropertyValue kYes;
-            kYes.m_iInteger = 0xFFFF80BD;
-            pMenu->SetProperty((Property)0xFFFF8074, kYes, 0x10);
-            QuantityCallback pOn = (QuantityCallback)pMenu->GetProperty((int)0xFFFF8076, 0x20, 0, 0).m_pPointer;
-            if (pOn) pOn(pMenu, 0xFFFF8076, 0, 0, pMenu);
+            kYes.m_iInteger = UI_PROPERTY_TRUE;
+            pMenu->SetProperty(UI_PROPERTY_MENU_IS_HOME, kYes, 0x10);
+            QuantityCallback pOn = (QuantityCallback)pMenu->GetProperty((int)UI_PROPERTY_MOVE_HOME, 0x20, 0, 0).m_pPointer;
+            if (pOn) pOn(pMenu, UI_PROPERTY_MOVE_HOME, 0, 0, pMenu);
         }
         UI_SaveMenuPosition(pMenu, 0);
         pMenu->SetFlag57F2(1);
@@ -179,12 +179,12 @@ void UI_UpdateStatAttribute(float fValue, int iAttribute) {   // 0x00626410
             pRow->SetText(pcBuffer);
             if (IsRaised(g_pWorldController->GetMobilePlayer(),
                     g_pWorldController->GetMobilePlayer()->m_akAttributes[iAttribute], iAttribute)) {
-                pRow->SetPaletteColour((UI_ID)0xFFFF80FF);
+                pRow->SetPaletteColour((UI_ID)UI_PROPERTY_POSITIVE_COLOR);
             } else if (IsLowered(g_pWorldController->GetMobilePlayer(),
                     g_pWorldController->GetMobilePlayer()->m_akAttributes[iAttribute], iAttribute)) {
-                pRow->SetPaletteColour((UI_ID)0xFFFF8100);
+                pRow->SetPaletteColour((UI_ID)UI_PROPERTY_NEGATIVE_COLOR);
             } else {
-                pRow->SetPaletteColour((UI_ID)0xFFFF80D1);
+                pRow->SetPaletteColour((UI_ID)UI_PROPERTY_NORMAL_COLOR);
             }
             pMenu->PerformLayout(1);
         }

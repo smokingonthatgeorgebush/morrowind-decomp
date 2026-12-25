@@ -35,12 +35,12 @@ void __cdecl TES3_UI_showInventorySelectMenu(void* pObject, void (*pfnPicked)(),
     if (!pMenu) {
         pMenu = CreateSkillsMenu(g_idMenuInventorySelect);
         if (!UI_RestoreSavedLayout(pMenu, g_idMenuInventorySelect, g_idMenuInventorySelect_prompt,
-                          g_idMenuInventorySelect_scrollpane, 0xFFFF80B4))
+                          g_idMenuInventorySelect_scrollpane, UI_PROPERTY_NULL))
             UI_BuildInventorySelectMenu(pMenu);
-        pMenu->SetProperty((Property)0xFFFF8036, (int)UI_ScrollStepEvent, 0x20);
-        pMenu->SetProperty((Property)0xFFFF8037, (int)UI_ScrollStepEvent, 0x20);
-        pMenu->SetEventHandler(0xFFFF8043, UI_IsConsoleEvent);
-        pMenu->SetEventHandler(0xFFFF80AE, ReturnTrueHandler);
+        pMenu->SetProperty(UI_PROPERTY_SCROLL_UP, (int)UI_ScrollStepEvent, 0x20);
+        pMenu->SetProperty(UI_PROPERTY_SCROLL_DOWN, (int)UI_ScrollStepEvent, 0x20);
+        pMenu->SetEventHandler(UI_PROPERTY_UNFOCUS, UI_IsConsoleEvent);
+        pMenu->SetEventHandler(UI_PROPERTY_BECOME_FRONT, ReturnTrueHandler);
         pMenu->m_fAlpha = 1.0f;
         pMenu->m_bFlagColourChanged = true;
     }

@@ -177,7 +177,7 @@ bool __cdecl UI_JournalLinkClick(Element* pSource, int iA, int iX, int iY, Eleme
     if (!pSource) return false;
     float fScale = 1.0f;
     Element* pMenu = pWidget->GetTopLevelParent();
-    if (pMenu->GetPropertyType((int)0xFFFF80B0)) fScale = pMenu->GetProperty((int)0xFFFF80B0, 2, 0, 0).m_fFloat;
+    if (pMenu->GetPropertyType((int)UI_PROPERTY_CURSOR_SCALE)) fScale = pMenu->GetProperty((int)UI_PROPERTY_CURSOR_SCALE, 2, 0, 0).m_fFloat;
     Element* pPage = pSource->Get58(g_idMenuJournal_page);
     Element* pLink;
     if (pPage) pLink = pPage->FindLinkAt((int)(iX * fScale), (int)(iY * fScale));

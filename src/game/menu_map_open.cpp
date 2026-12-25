@@ -31,15 +31,15 @@ void UI_MapKey();                                   // 0x00727b50: working name
 bool UI_MapFrameUpdate();                           // 0x005eb760: MWSE's TES3_ui_MenuMap_updateLocalPlayer
 
 static inline void SetUpNewMap(Element* pMenu) {
-    if (!UI_RestoreSavedLayout(pMenu, g_idMenuMap, g_idMenuMap_panel, (short)g_idMenuMap_pane, 0xFFFF80B4)) {
+    if (!UI_RestoreSavedLayout(pMenu, g_idMenuMap, g_idMenuMap_panel, (short)g_idMenuMap_pane, UI_PROPERTY_NULL)) {
         UI_BuildMapMenu(pMenu);
     }
-    pMenu->SetProperty((Property)0xFFFF8047, (int)UI_OnMapDestroy, 8);
-    pMenu->SetProperty((Property)0xFFFF8044, (int)UI_MapMenuToggleEvent, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8045, (int)UI_MapMouseOver, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8038, (int)UI_HudResized, 0x20);
-    pMenu->SetEventHandler(0xFFFF80AE, (void*)UI_MapKey);
-    pMenu->SetEventHandler(0xFFFF8040, (void*)UI_MapResized);
+    pMenu->SetProperty(UI_PROPERTY_DESTROY, (int)UI_OnMapDestroy, 8);
+    pMenu->SetProperty(UI_PROPERTY_UPDATE, (int)UI_MapMenuToggleEvent, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_PRE_UPDATE, (int)UI_MapMouseOver, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_DOUBLE_CLICK, (int)UI_HudResized, 0x20);
+    pMenu->SetEventHandler(UI_PROPERTY_BECOME_FRONT, (void*)UI_MapKey);
+    pMenu->SetEventHandler(UI_PROPERTY_LEAVE_MENU_MODE, (void*)UI_MapResized);
     pMenu->SetEventHandler((unsigned short)g_idPartDragMenu_on_resizing, (void*)UI_MapMenuUpdateEvent);
 }
 
@@ -55,19 +55,19 @@ void UI_OpenMapMenu() {   // 0x005e95a0
     pMenu->PerformLayout(1);
     pMenu->TimingUpdate();
     PropertyValue kOn;
-    kOn.m_iInteger = 0xFFFF80BE;
+    kOn.m_iInteger = UI_PROPERTY_FALSE;
     pMenu->SetProperty((Property)(unsigned short)g_idMenuMap_world_map_created, kOn, 0x10);
     LoadMenuPosition(pMenu, 0);
     bool bVisible = pMenu->m_bVisibleAtLastUpdate;
     pMenu->SetVisible(true);
     pMenu->PerformLayout(1);
     pMenu->TimingUpdate();
-    UI_MapHoverWorld(pMenu, 0xFFFF80B4, 0, 0, pMenu);
+    UI_MapHoverWorld(pMenu, UI_PROPERTY_NULL, 0, 0, pMenu);
     UI_UpdateMapMarkers(0, 0);
     UI_MapUpdateCells(pMenu);
     pMenu->PerformLayout(1);
     pMenu->TimingUpdate();
-    UI_MapHoverLocal(pMenu, 0xFFFF80B4, 0, 0, pMenu);
+    UI_MapHoverLocal(pMenu, UI_PROPERTY_NULL, 0, 0, pMenu);
     UI_UpdateMapMarkers(0, 0);
     UI_MapUpdateCells(pMenu);
     pMenu->PerformLayout(1);

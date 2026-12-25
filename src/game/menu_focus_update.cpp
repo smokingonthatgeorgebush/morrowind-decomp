@@ -43,12 +43,12 @@ void UpdateMenuFocus() {   // 0x005958e0
                 pInput->SetPendingEvent(7, 0, 0, (int)pInput->m_pPointerMoveEventSource);
                 ((UI_EventQueue*)pInput)->ProcessPendingEvent();
             }
-            UI_SendMenuEvent(pFront, (Property)0xFFFF80AD);
+            UI_SendMenuEvent(pFront, UI_PROPERTY_LEAVE_FRONT);
         }
     }
     if (pTop) {
         UI_ClearHelpMenu();
-        UI_SendMenuEvent(pTop, (Property)0xFFFF80AE);
+        UI_SendMenuEvent(pTop, UI_PROPERTY_BECOME_FRONT);
         g_pWorldController->m_pMenuController->m_pMenuAtFront = pTop;
     } else {
         g_pWorldController->m_pMenuController->m_pMenuAtFront = 0;

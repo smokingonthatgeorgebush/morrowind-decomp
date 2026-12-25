@@ -31,9 +31,9 @@ void __cdecl UI_OpenNameMenu() {   // 0x005f8490
             pMenu->TimingUpdate();
             Element* pOk = pMenu->Get58(g_idMenuName_OkNextbutton);
             pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1D));
-            pOk->SetProperty((Property)0xFFFF8035, (int)UI_NameMenuAccept, 0x20);
+            pOk->SetProperty(UI_PROPERTY_CLICK, (int)UI_NameMenuAccept, 0x20);
             pMenu->Get58(g_idMenuName_NameSpace);
-            pMenu->SetProperty((Property)0xFFFF803F, (int)UI_NameMenuAccept, 0x20);
+            pMenu->SetProperty(UI_PROPERTY_ENTER, (int)UI_NameMenuAccept, 0x20);
             pMenu->PerformLayout(1);
             pMenu->Get58(g_idMenuName_NameSpace);
         }

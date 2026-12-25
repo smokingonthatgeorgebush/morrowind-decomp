@@ -70,21 +70,21 @@ void UI_SetupAttributesList(Element* pMenu) {   // 0x005a0350
     pMenu->CreateWidget(g_idMenuAttributesList, (int)UI_CreatePartNonDragMenu, 1);
     pMenu->SetAutoWidth(false);
     pMenu->SetAutoHeight(false);
-    SetIntProperty(pMenu, 0xFFFF802B, 200, 1);
-    SetIntProperty(pMenu, 0xFFFF802C, 250, 1);
-    pMenu->SetProperty((Property)0xFFFF8043, (int)UI_IsConsoleEvent, 0x20);
-    SetFloatProperty(pMenu, 0xFFFF8050, 1.0f);
-    Element* pTitle = ((TooltipElement*)pMenu)->SetText((short)0xFFFF80B4,
+    SetIntProperty(pMenu, UI_PROPERTY_WIDTH, 200, 1);
+    SetIntProperty(pMenu, UI_PROPERTY_HEIGHT, 250, 1);
+    pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)UI_IsConsoleEvent, 0x20);
+    SetFloatProperty(pMenu, UI_PROPERTY_ALPHA, 1.0f);
+    Element* pTitle = ((TooltipElement*)pMenu)->SetText((short)UI_PROPERTY_NULL,
         (const char*)g_pWorldController->GetGameSettingValue(0x27F), 0, 0);
-    SetFloatProperty(pTitle, 0xFFFF8054, 0.5f);
+    SetFloatProperty(pTitle, UI_PROPERTY_ALIGN_X, 0.5f);
     Element* pList = pMenu->CreateWidget(g_idMenuAttributesList_ServiceList, (int)UI_CreatePartVerticalScrollPane, 0);
-    SetIntProperty(pList, 0xFFFF802B, 200, 1);
-    SetIntProperty(pList, 0xFFFF802C, 100, 1);
+    SetIntProperty(pList, UI_PROPERTY_WIDTH, 200, 1);
+    SetIntProperty(pList, UI_PROPERTY_HEIGHT, 100, 1);
     Element* pContent = WidgetScrollPane_GetContentPane(pList);
-    SetIntProperty(pContent, 0xFFFF8059, 0xFFFF80CC, 0x10);
+    SetIntProperty(pContent, UI_PROPERTY_FLOW, UI_PROPERTY_TOP_TO_BOTTOM, 0x10);
     pContent->SetAutoWidth(true);
     pContent->SetAutoHeight(true);
-    SetIntProperty(UI_ScrollGetHorLayout(pList), 0xFFFF801C, 0xFFFF80BE, 0x10);
+    SetIntProperty(UI_ScrollGetHorLayout(pList), UI_PROPERTY_Y_VISIBLE, UI_PROPERTY_FALSE, 0x10);
 }
 
 void UI_OpenAttributesList(Element* pBrick) {   // 0x005a04d0
@@ -92,8 +92,8 @@ void UI_OpenAttributesList(Element* pBrick) {   // 0x005a04d0
     if (!pMenu) {
         pMenu = CreateSkillsMenu(g_idMenuAttributesList);
         UI_SetupAttributesList(pMenu);
-        pMenu->SetProperty((Property)0xFFFF8036, (int)UI_ScrollStepEvent, 0x20);
-        pMenu->SetProperty((Property)0xFFFF8037, (int)UI_ScrollStepEvent, 0x20);
+        pMenu->SetProperty(UI_PROPERTY_SCROLL_UP, (int)UI_ScrollStepEvent, 0x20);
+        pMenu->SetProperty(UI_PROPERTY_SCROLL_DOWN, (int)UI_ScrollStepEvent, 0x20);
     }
     pMenu->TimingUpdate();
     pMenu->SetProperty((Property)(unsigned short)g_idMenuAttributesList_Brick, (int)pBrick, 8);
@@ -101,15 +101,15 @@ void UI_OpenAttributesList(Element* pBrick) {   // 0x005a04d0
     Element* pList = (Element*)pMenu->GetProperty(kList, 8, 0, 0).m_pPointer;
     Element* pContent = WidgetScrollPane_GetContentPane(pList);
     for (int i = 0; i < 8; i++) {
-        Element* pRow = pContent->CreateBlock((UI_ID)0xFFFF80B4, 0);
+        Element* pRow = pContent->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
         pRow->SetAutoWidth(true);
         pRow->SetAutoHeight(true);
-        Element* pText = pRow->CreateWidget((UI_ID)0xFFFF80B4, (int)UI_CreatePartTextSelect, 0);
+        Element* pText = pRow->CreateWidget((UI_ID)UI_PROPERTY_NULL, (int)UI_CreatePartTextSelect, 0);
         pText->SetText((const char*)g_pWorldController->GetGameSettingValue(0x378 + i));
         pText->SetProperty((Property)(unsigned short)g_idMenuAttributesList_ListNumber, i, 1);
-        pText->SetProperty((Property)0xFFFF8035, (int)UI_PickListedAttribute, 0x20);
+        pText->SetProperty(UI_PROPERTY_CLICK, (int)UI_PickListedAttribute, 0x20);
     }
-    pMenu->SetProperty((Property)0xFFFF80AE, (int)ReturnTrueHandler, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_BECOME_FRONT, (int)ReturnTrueHandler, 0x20);
     pMenu->PerformLayout(1);
 }
 
@@ -125,10 +125,10 @@ void UI_OpenBirthSignMenu() {                   // 0x005aaa20
     if (!pMenu) {
         pMenu = CreateSkillsMenu(g_idMenuBirthSign);
         FUN_005a8b10(pMenu);
-        pMenu->SetProperty((Property)0xFFFF80AE, (int)ReturnTrueHandler, 0x20);
+        pMenu->SetProperty(UI_PROPERTY_BECOME_FRONT, (int)ReturnTrueHandler, 0x20);
     }
-    pMenu->SetProperty((Property)0xFFFF8036, (int)UI_ScrollStepEvent, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8037, (int)UI_ScrollStepEvent, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_SCROLL_UP, (int)UI_ScrollStepEvent, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_SCROLL_DOWN, (int)UI_ScrollStepEvent, 0x20);
     Element* pScroll = pMenu->Get58(g_idMenuBirthSign_BirthSignScroll);
     UI_ScrollSetCurrent(pScroll, 0);
     UI_ScrollPane_UpdateScrollBars(pMenu);
@@ -141,7 +141,7 @@ void UI_OpenBirthSignMenu() {                   // 0x005aaa20
         Element* pOk = (Element*)pMenu->GetProperty(kOk, 8, 0, 0).m_pPointer;
         if (pOk) {
             pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1D));
-            pOk->SetProperty((Property)0xFFFF8035, (int)UI_WrappedPickerEvent, 0x20);
+            pOk->SetProperty(UI_PROPERTY_CLICK, (int)UI_WrappedPickerEvent, 0x20);
         }
         pMenu->PerformLayout(1);
     }

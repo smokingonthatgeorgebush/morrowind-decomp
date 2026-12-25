@@ -31,9 +31,9 @@ void __cdecl UI_RefreshRestMenu(bool bRest) {   // 0x00610290
     Element* pWait = (Element*)pMenu->GetProperty(kKey, 8, 0, 0).m_pPointer;
     kKey = *(PropertyKey*)&g_idMenuRestWait_label_text;
     Element* pLabel = (Element*)pMenu->GetProperty(kKey, 8, 0, 0).m_pPointer;
-    pHealed->SetProperty((Property)0xFFFF801C, bRest && UI_HoursUntilHealed() >= 1 ? (int)0xFFFF80BD : (int)0xFFFF80BE, 0x10);
-    pRest->SetProperty((Property)0xFFFF801C, bRest ? (int)0xFFFF80BD : (int)0xFFFF80BE, 0x10);
-    pWait->SetProperty((Property)0xFFFF801C, bRest ? (int)0xFFFF80BE : (int)0xFFFF80BD, 0x10);
+    pHealed->SetProperty(UI_PROPERTY_Y_VISIBLE, bRest && UI_HoursUntilHealed() >= 1 ? (int)UI_PROPERTY_TRUE : (int)UI_PROPERTY_FALSE, 0x10);
+    pRest->SetProperty(UI_PROPERTY_Y_VISIBLE, bRest ? (int)UI_PROPERTY_TRUE : (int)UI_PROPERTY_FALSE, 0x10);
+    pWait->SetProperty(UI_PROPERTY_Y_VISIBLE, bRest ? (int)UI_PROPERTY_FALSE : (int)UI_PROPERTY_TRUE, 0x10);
     pLabel->SetText((const char*)g_pWorldController->GetGameSettingValue(bRest ? 0x2E9 : 0x39));
     if (g_pWorldController->GetMobilePlayer()->m_uiActorFlags >> 10 & 1) {
         pLabel->SetText((const char*)g_pWorldController->GetGameSettingValue(0x250));

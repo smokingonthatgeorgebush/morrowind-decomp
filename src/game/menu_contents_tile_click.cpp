@@ -26,7 +26,7 @@ bool __cdecl UI_ContentsTileClicked(Element* pElement, int iA, int iB, int iC, E
     if (!pSource || !((UI_MenuState*)g_pWorldController->m_pMenuController)->IsInventoryMenuUsable()) return true;
     Element* pMenu = UI_FindMenu(g_idMenuContents);
     if (pMenu) {
-        if (!UI_FindHelpLayerMenu(0xFFFF8106)) {
+        if (!UI_FindHelpLayerMenu(UI_ID_CURSOR_ICON)) {
             PropertyKey kContainer;
             kContainer.m_id = g_idMenuContents_Container;
             void* pContainer = pMenu->GetProperty(kContainer, 8, 0, 0).m_pPointer;
@@ -47,7 +47,7 @@ bool __cdecl UI_ContentsTileClicked(Element* pElement, int iA, int iB, int iC, E
             UI_UpdateEncumbrance();
             if (g_fUnknown7D3184 != 0.0f) UI_UpdateContentsEncumbrance();
         } else {
-            UI_FindHelpLayerMenu(0xFFFF8106);
+            UI_FindHelpLayerMenu(UI_ID_CURSOR_ICON);
             FUN_005b5d00(1, 0);
             UI_UpdateEncumbrance();
             if (g_fUnknown7D3184 != 0.0f) UI_UpdateContentsEncumbrance();
