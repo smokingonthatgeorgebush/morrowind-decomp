@@ -1890,3 +1890,29 @@ A plain cast there does not (`SetModelNode`).
 `lea ecx,[esi+254h]` well ahead of the virtual call on it is a pointer declared
 earlier: `Statistic* pStrength = &m_akAttributes[ATTRIBUTE_STRENGTH];` before the
 statements in between (`CalculateWeaponDamage`).
+
+## An assignment inside the condition
+
+`fld st(0); fcomp [zero]`, a copy pushed and popped where ours has
+`fcom [zero]`, is a float assigned in the condition that tests it:
+`if ((fDistance = GetHitDistance(...)) != 0.0f && fDistance < *pfClosest)`
+(`ConsiderWeaponHit`, `IsCloserTouchHit`).
+
+## An extra stack copy of an object pointer
+
+`mov ecx,[m]; mov edi,ecx; mov [esp+x],ecx` before nested calls means the member
+is written out twice, with no local:
+`m_pNPCInstance->GetRace()->GetHeight(m_pNPCInstance->IsFemale())`
+(`SetupCameras`).
+
+## A game setting chosen by a condition
+
+Two separate pushes of the setting's number are two calls in an `if` and `else`.
+`f(c ? A : B)` computes the number without a branch when the two are close
+(`CombatSession::Cast`).
+
+## Vector members changed through a reference
+
+`lea edi,[esi+50h]` kept for a run of loads and stores to a vector member is an
+inline helper that takes it by reference: `Scale(kVelocity, fSpeed)`
+(`MobileProjectile::InitPhysics`).

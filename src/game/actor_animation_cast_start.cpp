@@ -13,9 +13,9 @@ void ActorAnimationController::StartCastAnimation() {
     m_fMinHitTiming = 0.0f;
     m_fHitTiming = 0.0f;
     m_fStrikeWhenAttackSwingReaches = 0.0f;
-    m_cAnimGroupUnknown = (signed char)0x80;
+    m_ucAttackAnimGroup = 0x80;
     if (!m_pAnimationData->HasAnimGroupLayer(0x80)) {
-        m_cAnimGroupUnknown = (signed char)0x83;
+        m_ucAttackAnimGroup = 0x83;
         if (!m_pAnimationData->HasAnimGroupLayer(0x83)) return;
     }
     MobileActor* pMobile = m_pMobileActor;
@@ -46,11 +46,11 @@ void ActorAnimationController::StartCastAnimation() {
         break;
     }
     m_pAnimationData->m_fWeaponSpeed = 1.0f;
-    if (m_cAnimGroupUnknown == (signed char)0x80) {
+    if (m_ucAttackAnimGroup == 0x80) {
         m_fStartTime = m_pAnimationData->GetActionTiming(0x80, iStartAction);
-        if (iReleaseAction != -1) m_fHitTiming = m_pAnimationData->GetActionTiming(m_cAnimGroupUnknown, iReleaseAction);
+        if (iReleaseAction != -1) m_fHitTiming = m_pAnimationData->GetActionTiming(m_ucAttackAnimGroup, iReleaseAction);
     } else {
-        float fStart = m_pAnimationData->GetActionTiming(m_cAnimGroupUnknown, 0);
+        float fStart = m_pAnimationData->GetActionTiming(m_ucAttackAnimGroup, 0);
         m_fStartTime = fStart;
         if (iReleaseAction != -1) m_fHitTiming = m_pAnimationData->m_asApproxRootTravelDistances[0x83] + fStart;
     }

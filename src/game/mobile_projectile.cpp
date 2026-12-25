@@ -9,7 +9,7 @@
 
 bool MobileProjectile::OnWaterCollision(int iCollision) {
     Collision* pCollision = &m_pCollisions[iCollision];
-    MoveToCollision(pCollision);
+    CastAreaEnchantment(pCollision);
     g_pDataHandler->m_pWaterController->CreateRipple(pCollision->m_afObjectPosition[0], pCollision->m_afObjectPosition[1], 1.0f, 1.0f, false);
     EnterLeaveSimulation(false);
     m_ucFlagExpire = true;
@@ -17,7 +17,7 @@ bool MobileProjectile::OnWaterCollision(int iCollision) {
 }
 
 bool MobileProjectile::OnTerrainCollision(int iCollision) {
-    MoveToCollision(&m_pCollisions[iCollision]);
+    CastAreaEnchantment(&m_pCollisions[iCollision]);
     EnterLeaveSimulation(false);
     m_ucFlagExpire = true;
     return true;
@@ -25,7 +25,7 @@ bool MobileProjectile::OnTerrainCollision(int iCollision) {
 
 bool MobileProjectile::OnObjectCollision(int iCollision, bool bUnknown) {
     if (bUnknown) return false;
-    MoveToCollision(&m_pCollisions[iCollision]);
+    CastAreaEnchantment(&m_pCollisions[iCollision]);
     EnterLeaveSimulation(false);
     m_ucFlagExpire = true;
     return true;

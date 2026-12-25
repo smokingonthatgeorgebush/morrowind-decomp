@@ -118471,6 +118471,80 @@
       ]
     },
     {
+      "source": "src/game/combat_session_attack_steps.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00549da0",
+          "name": "?Flee@CombatSession@@QAEHPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x0054a290",
+          "name": "?Attack@CombatSession@@QAEHPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x0054a500",
+          "name": "?CastWithinReach@CombatSession@@QAEHPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x0054a670",
+          "name": "?Cast@CombatSession@@QAEHPAVMobileActor@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/actor_animation_attack_start.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005411c0",
+          "name": "?StartAttackAnimation@ActorAnimationController@@QAEXM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/combat_hit_candidates.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00554870",
+          "name": "?ConsiderWeaponHit@@YAXPAVMobileActor@@PAVNiNode@@0PAMM@Z"
+        },
+        {
+          "address": "0x00554ba0",
+          "name": "?IsCloserTouchHit@@YA_NPAVMobileActor@@PAVNiNode@@0PAMM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_projectile_launch.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005733e0",
+          "name": "?InitPhysics@MobileProjectile@@UAEXMM@Z"
+        },
+        {
+          "address": "0x00573670",
+          "name": "?CastAreaEnchantment@MobileProjectile@@QAEXPAUCollision@@@Z"
+        },
+        {
+          "address": "0x00573fd0",
+          "name": "?CreateSceneLight@MobileProjectile@@UAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_player_cameras.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00566500",
+          "name": "?SetupCameras@MobilePlayer@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [

@@ -25,4 +25,8 @@ enum {
     ANIM_GROUP_SWIM_DEATH_KNOCK_OUT = 0x28
 };
 
+// What kind of attack each group is. Working names.
+enum { ATTACK_KIND_CREATURE = 2, ATTACK_KIND_PROJECTILE = 3, ATTACK_KIND_MELEE = 7 };
+extern int g_aiAnimGroupAttackKind[];   // 0x0078b0a8
+
 #endif // GAME_ANIM_GROUP_H

@@ -63,7 +63,8 @@ public:
     void RetireMagicCastByReference(Reference* pReference);   // 0x00454f90: working name; retires the magic a reference cast
     MagicSourceInstance* GetInstanceFromSerial(unsigned int uiSerial);   // 0x004553b0
     // Starts a cast from a source held by an equipped item. Working name.
-    void ActivateEquippedMagic(Reference* pCaster, EquipmentStack* pStack, MagicSourceCombo* pCombo);   // 0x00454a60
+    // Returns the new instance's serial.
+    unsigned int ActivateEquippedMagic(Reference* pCaster, EquipmentStack* pStack, MagicSourceCombo* pCombo);   // 0x00454a60
     unsigned int ActivateSpell(Reference* pCaster, EquipmentStack* pStack, MagicSourceCombo* pCombo);   // 0x00454a60: the same, with the serial it returns
     // Casts a spell found by its id, with a set chance to succeed.
     // Working name.

@@ -1,4 +1,5 @@
 // DataHandler updates over the references of the loaded cells.
+#include <game/affected_light.h>
 #include <game/cell.h>
 #include <game/data_handler.h>
 #include <game/reference.h>
@@ -20,12 +21,6 @@ public:
     char m_pad00[0xA8];
     EffectListItem m_kEffects;                      // +0xA8
 };
-// NiDynamicEffect::AttachAffectedNode, on a light.
-class AffectedLight {
-public:
-    void AttachAffectedNode(NiNode* pNode);         // 0x006f3790
-};
-
 static inline ReferenceList* GetReferenceList(Cell* pCell, int iList) {
     switch (iList) {
     case 0: return &pCell->m_kPersistentRefs;

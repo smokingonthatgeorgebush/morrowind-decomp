@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <game/actor.h>
+#include <game/anim_group.h>
 #include <game/cell.h>
 #include <game/data_handler.h>
 #include <game/dialogue.h>
@@ -19,7 +20,6 @@
 #include <game/util.h>
 #include <game/object_type.h>
 
-extern int DAT_0078b0a8[];         // per animation group: 2 = a creature attack
 
 // Active in the simulation, and its reference not disabled.
 bool MobileActor::IsActive() {
@@ -181,7 +181,7 @@ float MobileActor::GetFacingOffsetByDegrees(float fValue) {
     return GetFacing() + fValue * 0.017453292f;
 }
 
-bool MobileActor::IsWeaponAnimNotCreatureAttack() { return DAT_0078b0a8[GetReadiedWeaponAnimationGroup()] != 2 ? true : false; }
+bool MobileActor::IsWeaponAnimNotCreatureAttack() { return g_aiAnimGroupAttackKind[GetReadiedWeaponAnimationGroup()] != ATTACK_KIND_CREATURE ? true : false; }
 
 bool MobileActor::GetBasePositionIsUnderwater() {
     if (GetCell()) {

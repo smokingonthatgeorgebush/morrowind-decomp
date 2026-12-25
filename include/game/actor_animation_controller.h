@@ -26,6 +26,7 @@ public:
     virtual void VirtualSlot0C();
     void SetUnknown70(NiMatrix3 kMatrix);         // 0x0045e9b0: copies into m_kUnknown70
 
+    void StartAttackAnimation(float fSwing);     // 0x005411c0 (MWSE name)
     void StartCastAnimation();                   // 0x00541a90 (MWSE name)
     void CastAnimationStateMachine();            // 0x00541c30
     float GetOpacity();                          // 0x00542130
@@ -63,7 +64,7 @@ public:
 
     unsigned char m_ucUseAnimationDelta;         // +0x04
     char m_pad05[3];
-    signed char m_cAnimGroupUnknown;             // +0x08
+    unsigned char m_ucAttackAnimGroup;           // +0x08: of the attack or cast; 0xFF for none
     char m_pad09[3];
     int m_iPlaybackType;                         // +0x0C
     float m_fAttackFollowTiming;                 // +0x10
