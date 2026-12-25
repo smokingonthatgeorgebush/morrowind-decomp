@@ -1,6 +1,6 @@
 // Small call-free helpers on classes that are not identified yet; the class and member
 // names are working names taken from what the code does.
-#include <game/entry20_table.h>
+#include <game/animation_group.h>
 
 struct FlagWord14 {
     char m_pad00[0x14];
@@ -12,9 +12,9 @@ void FlagWord14::SetMode(int iMode) {
     m_usFlags = (unsigned short)((m_usFlags & 0xFFF9) | (iMode << 1));
 }
 
-void Entry20Table::SetEntryFirst(unsigned int uiIndex, int iValue) {
-    if (uiIndex < m_uiCount && m_pEntries) {
-        m_pEntries[uiIndex].m_iFirst = iValue;
+void AnimationGroup::SetSoundFrame(unsigned int uiKey, int iFrame) {
+    if (uiKey < m_uiSoundGenCount && m_pSoundGenKeys) {
+        m_pSoundGenKeys[uiKey].m_iFrame = iFrame;
     }
 }
 

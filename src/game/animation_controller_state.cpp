@@ -79,12 +79,12 @@ void ActorAnimationController::SetApproachSpeed(float fDistance) {
     }
 }
 
-NiPoint3* ActorAnimationController::GetMovementDelta(NiPoint3* pResult) {
+void ActorAnimationController::GetMovementDelta(NiPoint3* pResult) {
     if (!m_ucUseAnimationDelta) {
         *pResult = NiPoint3::ZERO;
-        return pResult;
+        return;
     }
-    return m_pAnimationData->FUN_00470400(pResult, 1, 1);
+    m_pAnimationData->GetMovementDelta(pResult, true, true);
 }
 
 void ActorAnimationController::FaceActor(MobileActor* pTarget, bool bAway) {

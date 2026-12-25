@@ -1,6 +1,6 @@
 // More small call-free helpers on classes that are not identified yet; the class and member
 // names are working names taken from what the code does.
-#include <game/entry20_table.h>
+#include <game/animation_group.h>
 
 struct IntHolder {
     int m_iValue;                               // +0x00
@@ -105,7 +105,7 @@ void __stdcall SetPairStore(PairStore* pOut, int iFirst, int iSecond) {   // 0x0
     pOut->m_iSecond = iSecond;
 }
 
-int* Entry20Table::GetEntry(unsigned int uiIndex) {
-    if (uiIndex < m_uiCount) return &m_pEntries[uiIndex].m_iFirst;
+AnimationGroup::SoundGenKey* AnimationGroup::GetSoundGenKey(unsigned int uiKey) {
+    if (uiKey < m_uiSoundGenCount) return &m_pSoundGenKeys[uiKey];
     return 0;
 }

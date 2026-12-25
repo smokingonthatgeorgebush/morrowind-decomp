@@ -40,7 +40,7 @@ public:
     void SetApproachSpeed(float fDistance);                  // 0x0053ec70
     void Reset();                                            // 0x0053ddc0
     void RefreshAnimationData();                             // 0x0053deb0
-    NiPoint3* GetMovementDelta(NiPoint3* pResult);           // 0x0053eed0
+    void GetMovementDelta(NiPoint3* pResult);                // 0x0053eed0
     // Holds the attack, striking when the swing is let go or is long enough.
     void UpdateAttackSwing(bool bReleased);                  // 0x00541460
     void ReleaseAttackSwing();                               // 0x00541530

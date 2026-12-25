@@ -1,6 +1,6 @@
 // Third batch of small call-free helpers on classes that are not identified yet; the class
 // and member names are working names taken from what the code does.
-#include <game/entry20_table.h>
+#include <game/animation_group.h>
 
 struct TripleStore5D8 {
     char m_pad00[0x5D8];
@@ -69,15 +69,15 @@ ThreeShorts::ThreeShorts(const ThreeShorts& rOther) {
     m_sC = rOther.m_sC;
 }
 
-void Entry20Table::SetEntryInt(unsigned int uiIndex, int iValue) {
-    if (uiIndex < m_uiCount && m_pEntries) {
-        m_pEntries[uiIndex].m_iValue = iValue;
+void AnimationGroup::SetSound(unsigned int uiKey, Sound* pSound) {
+    if (uiKey < m_uiSoundGenCount && m_pSoundGenKeys) {
+        m_pSoundGenKeys[uiKey].m_pSound = pSound;
     }
 }
 
-void Entry20Table::SetEntryFloat(unsigned int uiIndex, float fValue) {
-    if (uiIndex < m_uiCount && m_pEntries) {
-        m_pEntries[uiIndex].m_fValue = fValue;
+void AnimationGroup::SetSoundPitch(unsigned int uiKey, float fPitch) {
+    if (uiKey < m_uiSoundGenCount && m_pSoundGenKeys) {
+        m_pSoundGenKeys[uiKey].m_fPitch = fPitch;
     }
 }
 

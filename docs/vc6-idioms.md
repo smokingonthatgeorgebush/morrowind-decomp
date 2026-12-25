@@ -2074,3 +2074,24 @@ An inline constructor that the original also has as a function of its own comes
 out of any file where it is called and not inlined. It can be registered from
 that file, even when the calling function does not match yet
 (`TextureMap`, `PackedColor`).
+
+## A -1 in a register that is compared with a byte
+
+`or ecx,-1; cmp dl,cl; ... mov [x],ecx` means a `signed char` compared with -1
+and an `int` set to -1 share the constant. With `unsigned char` and `0xFF` the
+compiler uses two constants, `cmp byte ptr [..],0xFF` and `mov [x],0xFFFFFFFF`.
+So the form shows whether a byte array is signed
+(`AnimationData::m_acAnimGroupLayers`).
+
+## Clamping into a new variable
+
+`float fClamped = f; if (f > 1.0f) fClamped = 1.0f; else if (f < 0.0f) ...`
+keeps `f` on the x87 stack and reads it again from memory for each comparison
+(`fld f; fld f; fcomp`). Changing `f` itself, or an inline clamp function,
+compares the value on the stack (`fcom`) (`AnimationData::SetHeadMorphPhase`).
+
+## A point copied field by field
+
+Copying a member `NiPoint3` with `=` first takes its address (`add ecx,8`) when
+it is not at the start; three assignments of `x`, `y` and `z` read it through
+the object's own offsets (`AnimationData::GetMovementDelta`).
