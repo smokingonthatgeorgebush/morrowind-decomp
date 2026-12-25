@@ -44,6 +44,9 @@ int CombatSession::ChooseAttackDirection() {
 // NOT MATCHING YET (0x00539410): the original calls CopyFrom out of line
 // (0x00539ce0) and so keeps the whole effect; ours inlines it. Moving the copy
 // and test into an inline helper changes nothing (292 bytes against 372).
+// With CopyFrom only declared the size is right, and what is left is esi and
+// edi swapped (this and pWeapon) all through; getters for the fields, the order
+// of the cases and other forms of the loop do not change that.
 void CombatSession::RecheckAction() {
     if (!m_iSelectedAction) return;
     EquipmentStack* pWeapon = m_pActor->m_pReadiedWeapon;

@@ -120479,6 +120479,38 @@
       ]
     },
     {
+      "source": "src/game/ai_path_points.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053bc20",
+          "name": "?FindClosestPathPointInCell@@YA?AUVector3@@PAVMobileActor@@PBVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x0053be60",
+          "name": "?FindClosestPathPoint@@YA?AUVector3@@PAVMobileActor@@PBVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x0053bfe0",
+          "name": "?FindPathPointInCell@@YA?AUVector3@@PAVCell@@0PBVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x0053c140",
+          "name": "?IsPathPoint@@YA_NPAVMobileActor@@PBVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ai_travel_on.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053b700",
+          "name": "?CanTravelOn@@YA_NPAVMobileActor@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ai_position_queries.cpp",
       "module": "game",
       "functions": [
