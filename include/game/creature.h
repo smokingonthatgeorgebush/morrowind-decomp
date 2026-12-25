@@ -46,6 +46,7 @@ public:
     virtual bool SaveRecordSpecific(TES3File* pFile);         // 0x08 (override): 0x0049c3f0
     virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x0049d1b0: a nonzero byte shares the AI packages
     virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x0049d030
+    virtual NiNode* CloneNewModelWithBodyParts(Reference* pReference);   // 0x13C (override): 0x0049cf70
     // Working names. A copy of a record shares its original's sound generator.
     Creature* GetSoundGenCreature();                          // 0x0049d190
 

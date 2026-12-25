@@ -67,13 +67,6 @@ enum {
     ANIM_GROUP_WEAPON_ONE_HAND = 0x8D
 };
 
-// Body parts of armor and clothing (WearablePart::m_cPart).
-enum {
-    BODY_PART_HEAD = 0,
-    BODY_PART_RIGHT_FOOT = 15,
-    BODY_PART_LEFT_FOOT = 16
-};
-
 const int ARMOR_SLOT_SHIELD = 8;
 
 // ItemData::m_iSoul when it is not a soul but an unset charge (-1.0f).

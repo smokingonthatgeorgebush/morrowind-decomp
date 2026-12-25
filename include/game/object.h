@@ -227,7 +227,7 @@ MW_ASSERT_SIZE(SceneObject, 0x34);
 extern int g_aiObjectTypeTags[24];                  // 0x007925fc
 extern const char* g_apcObjectTypeNames[];          // 0x0079253c
 
-void DetachBoundingBox(NiNode* pNode, int i);   // 0x00472b70: working name
+void DetachBoundingBox(NiNode* pNode, bool bAllShapes);   // 0x00472b70: working name (body_part_nodes.h)
 bool IsGold(PhysicalObject* pObject);               // a gold pile, or a reference to one
 
 

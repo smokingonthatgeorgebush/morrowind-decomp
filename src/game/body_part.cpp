@@ -3,8 +3,10 @@
 #include <game/tes3_file.h>
 #include <string.h>
 #include <game/body_part.h>
+#include <game/body_part_manager.h>
 #include <game/util.h>
 #include <game/debug.h>
+#include <game/node_transform.h>
 #include <game/object_type.h>
 #include <ni/NiNode.h>
 
@@ -86,4 +88,15 @@ bool BodyPart::LoadObjectSpecific(TES3File* pFile) {
         iTag = pFile->GetNextSubrecord();
     }
     return true;
+}
+
+// The left side shows a mirrored copy, which stays unless the model is skinned.
+void BodyPart::ReleaseNode(Reference* pReference, int iSide, int iSkinned) {   // 0x004a1d80
+    if (iSide != BODY_SIDE_NONE && iSide != BODY_SIDE_RIGHT && !iSkinned) return;
+    BaseObject::ReleaseClone((int)pReference);
+    if (m_spMirroredNode) {
+        NiNode* pParent = NODE_TRANSFORM(m_spMirroredNode)->m_pParent;
+        if (pParent) pParent->DetachChild(m_spMirroredNode);
+        m_spMirroredNode = 0;
+    }
 }

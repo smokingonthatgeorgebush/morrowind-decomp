@@ -4,6 +4,7 @@
 
 #include <ni/NiPoint3.h>
 #include <ni/NiRefObject.h>
+#include <game/body_part_manager.h>
 #include <game/object.h>
 
 class ItemData;
@@ -143,19 +144,6 @@ struct LockData {
     Object* m_pKey;          // +0x04
     Object* m_pTrap;         // +0x08
     int m_iLocked;           // +0x0C
-};
-
-class BodyPart;
-
-class BodyPartManager {
-public:
-    NiNode* GetActiveBodyPartNode(int iLayer, int iIndex);   // 0x00473060 (see body_part_manager.h)
-    void RemoveThrownWeapon();   // 0x00473100: working name
-    void FUN_00473170(BaseObject* pWeapon);   // 0x00473170: shows the readied weapon
-    void RemoveActiveBodyPart(int iLayer, int iIndex, bool bSetOverride, int iOverrideData);   // 0x00472ea0 (see body_part_manager.h)
-    void FUN_00473650(BaseObject* pShield, BodyPart* pPart);   // 0x00473650: shows the readied shield
-    void FUN_00473970(BaseObject* pLight);   // 0x00473970: shows the carried light
-    ~BodyPartManager();      // 0x00472b40
 };
 
 struct LeveledBaseAttachment : public Attachment {

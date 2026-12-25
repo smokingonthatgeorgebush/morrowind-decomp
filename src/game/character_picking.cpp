@@ -6,12 +6,10 @@
 #include <game/reference.h>
 #include <game/render_target.h>
 
-enum { BODY_PART_COUNT = 27, LAYER_CLOTHING = 1, LAYER_ARMOR = 2 };
-
 // The part shown in the armour layer, or else the clothing layer.
 static inline NiNode* GetShownPart(BodyPartManager* pParts, int iPart) {
-    NiNode* pNode = AsNode(pParts->GetActiveBodyPartNode(LAYER_ARMOR, iPart));
-    if (!pNode) pNode = AsNode(pParts->GetActiveBodyPartNode(LAYER_CLOTHING, iPart));
+    NiNode* pNode = AsNode(pParts->GetActiveBodyPartNode(BODY_LAYER_ARMOR, iPart));
+    if (!pNode) pNode = AsNode(pParts->GetActiveBodyPartNode(BODY_LAYER_CLOTHING, iPart));
     return pNode;
 }
 

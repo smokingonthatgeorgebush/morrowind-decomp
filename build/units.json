@@ -825,6 +825,10 @@
         {
           "address": "0x004a1710",
           "name": "?Copy@BodyPart@@UAEXPAVBaseObject@@H@Z"
+        },
+        {
+          "address": "0x004a1d80",
+          "name": "?ReleaseNode@BodyPart@@QAEXPAVReference@@HH@Z"
         }
       ]
     },
@@ -845,6 +849,10 @@
           "name": "?GetItemForNode@BodyPartManager@@QAEPAVBaseObject@@PAVNiNode@@@Z"
         },
         {
+          "address": "0x00472ea0",
+          "name": "?RemoveActiveBodyPart@BodyPartManager@@QAEXHH_NH@Z"
+        },
+        {
           "address": "0x00473010",
           "name": "?GetAttachNode@BodyPartManager@@QAEPAVNiNode@@H@Z"
         },
@@ -857,8 +865,24 @@
           "name": "?GetActiveBodyPartNode@BodyPartManager@@QAEPAVNiNode@@HH@Z"
         },
         {
+          "address": "0x00473080",
+          "name": "?SetRaceBodyParts@BodyPartManager@@QAEXPAVRace@@H_N@Z"
+        },
+        {
+          "address": "0x004734e0",
+          "name": "?SetWeaponPhase@BodyPartManager@@QAEXM@Z"
+        },
+        {
+          "address": "0x004735c0",
+          "name": "?SetControllerPhase@@YAXPAVNiNode@@M@Z"
+        },
+        {
           "address": "0x00473c80",
           "name": "?SetBodyPartByIdForItem@BodyPartManager@@QAEXPAVBaseObject@@HPBD_N@Z"
+        },
+        {
+          "address": "0x00473cb0",
+          "name": "?SetBodyPartForItem@BodyPartManager@@QAEXPAVBaseObject@@HPAVBodyPart@@_N@Z"
         }
       ]
     },
@@ -119197,6 +119221,44 @@
         {
           "address": "0x00570960",
           "name": "?DetectByActor@ProcessManager@@QAE_NPAVMobileActor@@0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/body_part_nodes.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004724f0",
+          "name": "?FindShadowShape@@YAPAVNiAVObject@@PAV1@@Z"
+        },
+        {
+          "address": "0x00472b70",
+          "name": "?DetachBoundingBox@@YAXPAVNiNode@@_N@Z"
+        },
+        {
+          "address": "0x00472c00",
+          "name": "?DetachHelperShapes@@YAXPAVNiNode@@_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/find_shape.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f18a0",
+          "name": "?FindShape@@YAPAVNiAVObject@@PAV1@PBD@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/creature_model.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049cf70",
+          "name": "?CloneNewModelWithBodyParts@Creature@@UAEPAVNiNode@@PAVReference@@@Z"
         }
       ]
     },

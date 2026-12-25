@@ -14,6 +14,8 @@ struct ShadowEntry {
 
 class ShadowManager {
 public:
+    // Makes the shadows of a scene node again after its shapes changed. Working name.
+    void UpdateCaster(NiNode* pCaster);      // 0x00434fe0
     void FUN_004350a0();                     // 0x004350a0
     void FUN_00435110();                     // 0x00435110
     void SetUseRealtimeShadows(bool bUse);   // 0x004360f0

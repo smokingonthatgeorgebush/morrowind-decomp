@@ -2199,3 +2199,18 @@ for `IsActiveInline()` and the test after it. This needs the object in a local
 (`MobileActor* pMobile = pPlanner->m_pMobileActor;`) and the second test behind a
 getter; with the object read through its owner each time, the flag is spilled and
 the field loaded again (`ProcessManager::IsFighting`).
+
+## Which side of a two-way test jumps back
+
+For `flag ? a : b` as a condition, `je back; jmp body` on the first half and
+`jne back` on the second is the negated form: `if (!((flag && x) || (!flag && y)))`.
+Written as `(flag && !x) || (!flag && !y)` the first half becomes `jne body; jmp back`,
+one byte shorter; `?:` and an inline helper store the result first
+(`DetachHelperShapes`).
+
+## A point argument stored coordinate by coordinate
+
+`mov ecx,esp; mov [ecx],edx; mov edx,[eax+4]; mov [ecx+4],edx; ...` is a parameter
+with a converting constructor, built from another type (`Vector3` from `NiPoint3`).
+A plain copy of the same type loads ahead of the stores
+(`Creature::CloneNewModelWithBodyParts`).
