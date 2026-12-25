@@ -10,10 +10,15 @@ class Actor;
 class Faction;
 class MobileActor;
 
-// Values of m_iType seen so far (MWSE CrimeType).
+// Values of m_iType (MWSE CrimeType).
 enum CrimeType {
+    CRIME_TYPE_ATTACK = 1,
+    CRIME_TYPE_KILLING = 2,
+    CRIME_TYPE_WITNESS_REACTION = 3,   // how the victim itself reacts
+    CRIME_TYPE_PICKPOCKET = 4,
     CRIME_TYPE_THEFT = 5,
-    CRIME_TYPE_TRESPASS = 6
+    CRIME_TYPE_TRESPASS = 6,
+    CRIME_TYPE_WEREWOLF = 7
 };
 
 class CrimeEvent {
@@ -38,5 +43,9 @@ public:
     Actor* m_pStolenFrom;              // +0x38
 };
 MW_ASSERT_OFFSET(CrimeEvent, m_pWitnesses, 0x34);
+
+// MobileActor's lists of crimes, which mobile.h declares without <list>.
+class CrimeEventList;
+inline std::list<CrimeEvent>& AsStdList(CrimeEventList& rkList) { return (std::list<CrimeEvent>&)rkList; }
 
 #endif // GAME_CRIME_EVENT_H

@@ -40,8 +40,11 @@ class NiNode;
 enum GameSettingID {
     GMST_sActorInCombat = 0x3D,           // "This character is in combat."
     GMST_sKeyUsed = 0x1CE,                // "used to open lock."
+    GMST_fFatigueReturnBase = 0x3F0,
+    GMST_fFatigueReturnMult = 0x3F1,
     GMST_fDispCrimeMod = 0x46D,
     GMST_sWerewolfRefusal = 0x24E,        // "You cannot do this as a werewolf."
+    GMST_iCrimeThreshold = 0x498,
     GMST_fMagicSunBlockedMult = 0x5D7,
     GMST_fCorpseClearDelay = 0x435,
     GMST_fCorpseRespawnDelay = 0x436,

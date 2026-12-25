@@ -488,8 +488,19 @@ public:
     EquipmentStack* AddAndEquipItem(BaseObject* pObject, ItemData* pItemData, int iCount);   // 0x0052d070
     // Ends the fights among this actor's friends, and its target's.
     void StopAlliesFighting();                                 // 0x005564f0: working name
-    // Working placeholders: both walk the actor's target list (0x00521b50).
-    void FUN_00556e50(bool bUnknown);                          // 0x00556e50
+    // Sets +0x224 of the friends in the simulation, except where it is 3.
+    // Working name.
+    void SetFriendsState224(int iState);                       // 0x00556e50
+    // Working names. Back to the last good position.
+    void StepBack();                                           // 0x005231e0
+    bool IsInDarkness();                                       // 0x00524d00
+    void RecoverFatigue();                                     // 0x005272c0
+    void UpdateHelplessRising();                               // 0x0052e8b0
+    bool TurnToFacing(float fFacing);                          // 0x0052f540
+    void UpdateForcedCast();                                   // 0x0052f830
+    float GetFightBonusForBounty(MobileActor* pTarget);        // 0x00531870
+    float GetFightBonusForNearbyFight(MobileActor* pTarget);   // 0x00531d70
+    // Working placeholder.
     // Statistic getters where the original calls them out of line.
     Statistic* GetAttribute(int iAttribute);                   // 0x0050f720: &m_akAttributes[i]
     int GetActorType();                                        // 0x0050f700: m_cActorType
@@ -509,6 +520,7 @@ public:
     // Runs down the held breath under water and hurts the actor once it is out.
     // Working name.
     void UpdateHeldBreath(float fDeltaTime);                   // 0x005298e0
+    bool CanBreathe();                                         // 0x005299f0: working name
     void DriftWhileSwimming();                                 // 0x00528870: working name
     void DriftWhileFlying();                                   // 0x00528c10: working name
     bool CanFlyAt(const NiPoint3* pPoint);                     // 0x005289d0: working name
@@ -751,7 +763,7 @@ public:
         ActorAnimationController* m_pActorAnimationController;
         PlayerAnimationController* m_pPlayerAnimationController;
     };                                     // +0x244
-    char m_aWitnessedCrimes[0xC];          // +0x248: a list of CrimeEvent
+    CrimeEventList m_kWitnessedCrimes;     // +0x248
     Statistic m_akAttributes[8];           // +0x254
     Statistic m_kHealth;                   // +0x2B4
     Statistic m_kMagicka;                  // +0x2C0
@@ -782,7 +794,7 @@ public:
     char m_pad398[0x39C - 0x398];          // not declared by MWSE either
     NiNode* m_pArrowBone;                  // +0x39C: where readied ammunition hangs, found by ResolveArrowBone
     void* m_pList3A0;                      // +0x3A0: an owned std::list
-    char m_pad3A4[0x3B0 - 0x3A4];
+    NiPoint3 m_kLastGoodPosition;          // +0x3A4: working name
 };
 MW_ASSERT_OFFSET(MobileActor, m_kListTargetActors, 0x80);
 MW_ASSERT_OFFSET(MobileActor, m_pAIPlanner, 0xC8);
