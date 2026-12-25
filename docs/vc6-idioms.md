@@ -1916,3 +1916,36 @@ Two separate pushes of the setting's number are two calls in an `if` and `else`.
 `lea edi,[esi+50h]` kept for a run of loads and stores to a vector member is an
 inline helper that takes it by reference: `Scale(kVelocity, fSpeed)`
 (`MobileProjectile::InitPhysics`).
+
+## `list.clear()` against an erase loop
+
+A loop over a `std::list` that keeps the end in a register and calls
+`erase(iterator)` out of line is `clear()`, inlined two levels deep. Writing the
+loop by hand inlines the `erase` as well (`AIPath::EraseLists`).
+
+## Setters use up the inline budget
+
+When point copies and list functions are called in the original but inlined in
+ours, the function used more inline setters than the draft. Turning plain
+assignments to members into setters moved `StartPathTo` from 767 differing bytes
+to its last 19. A setter on a freshly created object also changes the next scratch
+register (`ActorAnimationController`'s constructor).
+
+## A shared reset function in constructors and destructors
+
+A constructor and destructor that both store the same fields in the same order
+inline a member function that also exists by itself. Take the order of its
+statements from them: by itself it may compile the same in several orders
+(`ActorAnimationController::Reset`).
+
+## An int kept before it becomes a bool
+
+`cmp eax,ebx; setne al` with a zero in ebx, where ours has `test eax,eax`, is a
+call's result in an int local, tested in the next statement
+(`PlayerAnimationController`'s constructor).
+
+## A point returned through another type
+
+`fld [y]` kept on the x87 stack while x and z go through integer registers is an
+`NiPoint3` local returned from a function whose result is `Vector3`
+(`GetPointOrOrigin`).

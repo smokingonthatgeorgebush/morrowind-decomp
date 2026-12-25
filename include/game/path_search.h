@@ -5,8 +5,11 @@
 
 #include <list>
 #include <mw/common.h>
+#include <ni/NiPoint3.h>
 
-class NiPoint3;
+class Cell;
+class MobileActor;
+class PathGrid;
 
 struct PathGridPoint {
     int x;
@@ -32,7 +35,7 @@ struct PathGridPoint {
 
 class PathSearchNode {
 public:
-    PathSearchNode() : m_pChildren(0) {}
+    PathSearchNode();                                         // 0x005446f0
     PathSearchNode(const PathSearchNode& kOther);             // 0x00544780
     void Assign(const PathSearchNode& kOther);                // 0x00546db0: working name
     ~PathSearchNode() {                                       // 0x00544870
@@ -55,28 +58,50 @@ public:
     int m_iUnknown28;                            // +0x28
 };
 
-// The search over the path grid around a cell. Working names; the lists and
-// the origin are what its methods use.
-class PathSearch {
+// The way an actor is going: a search over a cell's path grid, and the points it
+// found. Working names; MWSE has none.
+class AIPath {
 public:
+    AIPath() {}
+    ~AIPath();                                                               // 0x005449f0
+    void SetActor(MobileActor* pActor) { m_pActor = pActor; }
+    void SetTarget(MobileActor* pTarget) { m_pTarget = pTarget; }
+    void AddPoint(const NiPoint3& kPoint) { m_kPoints.push_back(kPoint); }
+    // Forgets any path and gets ready to search the grid of a cell.
+    void Start(PathGrid* pGrid, Cell* pCell);                                // 0x00544920
+    void SetBounds(Cell* pCell);                                             // 0x00544c70
+    // Fills m_kPoints; whether there is a way.
+    bool FindPath(int iFromX, int iFromY, int iFromZ, int iToX, int iToY, int iToZ);   // 0x00545100
     void ToGridPoint(float fX, float fY, float fZ, PathGridPoint* pPoint);   // 0x00544e80
     void ToWorld(NiPoint3* pResult, const PathGridPoint* pPoint);            // 0x00544eb0
     void EraseLists();                                                       // 0x00544f10
-    void AddNodeIfMissing(const PathSearchNode* pNode);                      // 0x00545080: working name
+    void AddNodeIfMissing(const PathSearchNode* pNode);                      // 0x00545080
 
-    std::list<PathGridPoint> m_kPoints;          // +0x00
+    std::list<NiPoint3> m_kPoints;               // +0x00: still to walk to
     std::list<PathSearchNode> m_kNodesA;         // +0x0C
     std::list<PathSearchNode> m_kNodesB;         // +0x18
     std::list<PathSearchNode> m_kNodesC;         // +0x24
-    char m_pad30[0xBC - 0x30];
+    PathSearchNode m_kUnknown30;                 // +0x30
+    PathSearchNode m_kUnknown5C;                 // +0x5C
+    PathSearchNode m_kUnknown88;                 // +0x88
+    MobileActor* m_pActor;                       // +0xB4: the one walking
+    MobileActor* m_pTarget;                      // +0xB8: whom to walk to; 0 for a place
     int m_iOriginX;                              // +0xBC
     int m_iOriginY;                              // +0xC0
     int m_iExtentX;                              // +0xC4
     int m_iExtentY;                              // +0xC8
-    int m_iUnknownCC;                            // +0xCC
+    PathGrid* m_pPathGrid;                       // +0xCC
     unsigned char m_ucInterior;                  // +0xD0
+    char m_padD1[3];
+    int m_iUnknownD4;                            // +0xD4
+    int m_iUnknownD8;                            // +0xD8
+    char m_padDC[0xF1 - 0xDC];
+    bool m_bUnknownF1;                           // +0xF1
+    bool m_bUnknownF2;                           // +0xF2
 };
-MW_ASSERT_OFFSET(PathSearch, m_ucInterior, 0xD0);
+MW_ASSERT_OFFSET(AIPath, m_pActor, 0xB4);
+MW_ASSERT_OFFSET(AIPath, m_ucInterior, 0xD0);
+MW_ASSERT_SIZE(AIPath, 0xF4);
 
 // The node in the list at the same point as pNode, else a copy of pNode. Working name.
 PathSearchNode __stdcall FindNodeAtPoint(std::list<PathSearchNode>* pList, const PathSearchNode* pNode);   // 0x00545010

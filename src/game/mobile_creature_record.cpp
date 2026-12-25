@@ -4,7 +4,7 @@
 #include <game/tes3_file.h>
 
 MobileCreature::MobileCreature(Reference* pReference) : MobileActor(pReference) {
-    m_iObjectType = 'RCAM';
+    m_kObjectType.m_iType = 'RCAM';
     m_pCreatureInstance = 0;
     SetReference((BaseObject*)pReference);
 }

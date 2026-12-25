@@ -5,19 +5,12 @@
 #include <list>
 #include <mw/common.h>
 #include <new>
+#include <game/path_search.h>
 #include <ni/NiPoint3.h>
 
 class Cell;
 class Reference;
 class PhysicalObject;
-
-// The points a package still has to walk to. 0x005449f0 destroys it.
-class AIPath {
-public:
-    ~AIPath();                          // 0x005449f0
-
-    std::list<NiPoint3> m_kPoints;
-};
 
 // The list's first point: one past its end, as the list goes round.
 inline NiPoint3& GetFirstPoint(std::list<NiPoint3>& rkPoints) {

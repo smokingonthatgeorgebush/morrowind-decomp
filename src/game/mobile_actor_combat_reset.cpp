@@ -19,9 +19,9 @@ void MobileActor::ResetCombatState() {   // 0x00531c30
         delete m_pPursuit;
         m_pPursuit = 0;
     }
-    if (m_pUnknown1BC) {
-        delete m_pUnknown1BC;
-        m_pUnknown1BC = 0;
+    if (m_pPath) {
+        delete m_pPath;
+        m_pPath = 0;
     }
     m_kActionData.SetAIBehaviorState(AI_BEHAVIOR_UNDECIDED);
     ModFight(-m_kActionData.m_sFightAttrCombatChange);

@@ -2,13 +2,13 @@
 #include <game/path_search.h>
 #include <ni/NiPoint3.h>
 
-void PathSearch::ToGridPoint(float fX, float fY, float fZ, PathGridPoint* pPoint) {
+void AIPath::ToGridPoint(float fX, float fY, float fZ, PathGridPoint* pPoint) {
     pPoint->x = (int)fX;
     pPoint->y = (int)fY;
     pPoint->z = (int)fZ;
 }
 
-void PathSearch::ToWorld(NiPoint3* pResult, const PathGridPoint* pPoint) {
+void AIPath::ToWorld(NiPoint3* pResult, const PathGridPoint* pPoint) {
     NiPoint3 kResult;
     if (!m_ucInterior) {
         kResult.x = (float)(pPoint->x + m_iOriginX);
@@ -21,15 +21,21 @@ void PathSearch::ToWorld(NiPoint3* pResult, const PathGridPoint* pPoint) {
     *pResult = kResult;
 }
 
-// NOT MATCHING YET (0x00544f10): 287 bytes against 186. The original calls
-// list<PathSearchNode>::erase(iterator) out of line in each loop where ours
-// inlines it. Tried the loops in the file that instantiates the list, and
-// the iterator advanced before and after the erase.
-void PathSearch::EraseLists() {
-    { for (std::list<PathSearchNode>::iterator it = m_kNodesA.begin(); it != m_kNodesA.end();) m_kNodesA.erase(it++); }
-    { for (std::list<PathSearchNode>::iterator it = m_kNodesB.begin(); it != m_kNodesB.end();) m_kNodesB.erase(it++); }
-    { for (std::list<PathSearchNode>::iterator it = m_kNodesC.begin(); it != m_kNodesC.end();) m_kNodesC.erase(it++); }
-    { for (std::list<PathGridPoint>::iterator it = m_kPoints.begin(); it != m_kPoints.end();) m_kPoints.erase(it++); }
+void AIPath::EraseLists() {
+    m_kNodesA.clear();
+    m_kNodesB.clear();
+    m_kNodesC.clear();
+    m_kPoints.clear();
+}
+
+void AIPath::Start(PathGrid* pGrid, Cell* pCell) {   // 0x00544920
+    m_pPathGrid = pGrid;
+    SetBounds(pCell);
+    m_iUnknownD4 = 0;
+    m_iUnknownD8 = 0;
+    EraseLists();
+    m_bUnknownF1 = false;
+    m_bUnknownF2 = false;
 }
 
 PathSearchNode __stdcall FindNodeAtPoint(std::list<PathSearchNode>* pList, const PathSearchNode* pNode) {
@@ -39,7 +45,7 @@ PathSearchNode __stdcall FindNodeAtPoint(std::list<PathSearchNode>* pList, const
     return *pNode;
 }
 
-void PathSearch::AddNodeIfMissing(const PathSearchNode* pNode) {
+void AIPath::AddNodeIfMissing(const PathSearchNode* pNode) {
     for (std::list<PathSearchNode>::iterator it = m_kNodesA.begin(); it != m_kNodesA.end(); ++it) {
         if (it->m_kPoint == pNode->m_kPoint) return;
     }

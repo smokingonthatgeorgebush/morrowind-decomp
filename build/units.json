@@ -118078,7 +118078,7 @@
         },
         {
           "address": "0x00461340",
-          "name": "_$E35"
+          "name": "_$E36"
         },
         {
           "address": "0x00464c90",
@@ -118545,6 +118545,44 @@
       ]
     },
     {
+      "source": "src/game/mobile_object_create.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0055e3e0",
+          "name": "??0MobileObject@@QAE@PAVReference@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_animation_create.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005216b0",
+          "name": "?CreateAnimationController@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ai_position_checks.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053ad30",
+          "name": "?InitFloorPick@@YAXXZ"
+        },
+        {
+          "address": "0x0053af40",
+          "name": "?GetPointOrOrigin@@YA?AUVector3@@PBVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x0053b620",
+          "name": "?CanTravelTo@@YA_NPAVMobileActor@@PBVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
@@ -118562,6 +118600,14 @@
       "source": "src/game/player_animation_controller.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00542290",
+          "name": "??0PlayerAnimationController@@QAE@XZ"
+        },
+        {
+          "address": "0x005423f0",
+          "name": "??1PlayerAnimationController@@UAE@XZ"
+        },
         {
           "address": "0x005424c0",
           "name": "?ResetCamera@PlayerAnimationController@@QAEXXZ"
@@ -120697,6 +120743,14 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0053da30",
+          "name": "??0ActorAnimationController@@QAE@XZ"
+        },
+        {
+          "address": "0x0053dcb0",
+          "name": "??1ActorAnimationController@@UAE@XZ"
+        },
+        {
           "address": "0x0053ddc0",
           "name": "?Reset@ActorAnimationController@@QAEXXZ"
         },
@@ -121185,6 +121239,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x005446f0",
+          "name": "??0PathSearchNode@@QAE@XZ"
+        },
+        {
           "address": "0x00544780",
           "name": "??0PathSearchNode@@QAE@ABV0@@Z"
         },
@@ -121353,12 +121411,20 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00544920",
+          "name": "?Start@AIPath@@QAEXPAVPathGrid@@PAVCell@@@Z"
+        },
+        {
           "address": "0x00544e80",
-          "name": "?ToGridPoint@PathSearch@@QAEXMMMPAUPathGridPoint@@@Z"
+          "name": "?ToGridPoint@AIPath@@QAEXMMMPAUPathGridPoint@@@Z"
         },
         {
           "address": "0x00544eb0",
-          "name": "?ToWorld@PathSearch@@QAEXPAVNiPoint3@@PBUPathGridPoint@@@Z"
+          "name": "?ToWorld@AIPath@@QAEXPAVNiPoint3@@PBUPathGridPoint@@@Z"
+        },
+        {
+          "address": "0x00544f10",
+          "name": "?EraseLists@AIPath@@QAEXXZ"
         },
         {
           "address": "0x00545010",
@@ -121366,7 +121432,7 @@
         },
         {
           "address": "0x00545080",
-          "name": "?AddNodeIfMissing@PathSearch@@QAEXPBVPathSearchNode@@@Z"
+          "name": "?AddNodeIfMissing@AIPath@@QAEXPBVPathSearchNode@@@Z"
         }
       ]
     },

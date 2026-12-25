@@ -81,9 +81,9 @@ bool MobileActor::StopCombat(bool bForce) {
         delete m_pPursuit;
         m_pPursuit = 0;
     }
-    if (m_pUnknown1BC) {
-        delete m_pUnknown1BC;
-        m_pUnknown1BC = 0;
+    if (m_pPath) {
+        delete m_pPath;
+        m_pPath = 0;
     }
     if (m_pCombatSession) {
         delete (CombatSession*)m_pCombatSession;

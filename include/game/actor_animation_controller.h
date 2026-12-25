@@ -4,6 +4,8 @@
 #define GAME_ACTOR_ANIMATION_CONTROLLER_H
 
 #include <game/ni_matrix.h>
+#include <ni/NiAVObject.h>
+#include <ni/NiMaterialProperty.h>
 #include <ni/NiPoint3.h>
 #include <mw/common.h>
 #include <game/animation_data.h>
@@ -11,7 +13,6 @@
 class MobileActor;
 class NiNode;
 class NiPoint3;
-class NiMaterialProperty;
 
 // Applies an alpha to a scene graph. Working name.
 void SetNodeAlpha(NiNode* pNode, float fAlpha);      // 0x00467790
@@ -19,11 +20,13 @@ void SetNodeAlpha(NiNode* pNode, float fAlpha);      // 0x00467790
 class ActorAnimationController {
 public:
     ActorAnimationController();                  // 0x0053da30
-    virtual ~ActorAnimationController();
+    virtual ~ActorAnimationController();         // 0x0053dcb0
     // Working names.
     virtual void VirtualSlot04();
     virtual void VirtualSlot08();
     virtual void VirtualSlot0C();
+    virtual void AttachModel(NiNode* pNode);     // 0x10: SetModelNode, or the player's
+    void SetMobileActor(MobileActor* pActor);    // 0x0053de70: with its reference and animation
     void SetUnknown70(NiMatrix3 kMatrix);         // 0x0045e9b0: copies into m_kUnknown70
 
     void StartAttackAnimation(float fSwing);     // 0x005411c0 (MWSE name)
@@ -62,6 +65,9 @@ public:
     void UpdateRotation();                       // 0x0053eeb0
     NiMatrix3 GetRotation();                     // 0x0053f100
 
+    // include/ni does not declare NiMaterialProperty as an NiProperty yet.
+    NiMaterialProperty* GetMaterial() { return (NiMaterialProperty*)m_spMaterialProperty.m_pObject; }
+
     unsigned char m_ucUseAnimationDelta;         // +0x04
     char m_pad05[3];
     unsigned char m_ucAttackAnimGroup;           // +0x08: of the attack or cast; 0xFF for none
@@ -79,9 +85,9 @@ public:
     float m_fSpeedMultiplier;                    // +0x34
     MobileActor* m_pMobileActor;                 // +0x38
     AnimationData* m_pAnimationData;             // +0x3C
-    void* m_pAlphaProperty;                      // +0x40 (an NiPointer)
-    NiMaterialProperty* m_pMaterialProperty;     // +0x44 (an NiPointer)
-    void* m_pVertexColorProperty;                // +0x48 (an NiPointer)
+    NiPointer<NiProperty> m_spAlphaProperty;     // +0x40
+    NiPointer<NiProperty> m_spMaterialProperty;  // +0x44: an NiMaterialProperty
+    NiPointer<NiProperty> m_spVertexColorProperty;   // +0x48
     NiMatrix3 m_kRotation;                       // +0x4C
     NiMatrix3 m_kUnknown70;                      // +0x70
     char m_pad94[0x98 - 0x94];
@@ -94,12 +100,13 @@ public:
     char m_padA4[0xD4 - 0xA4];
 };
 MW_ASSERT_OFFSET(ActorAnimationController, m_pMobileActor, 0x38);
-MW_ASSERT_OFFSET(ActorAnimationController, m_pMaterialProperty, 0x44);
+MW_ASSERT_OFFSET(ActorAnimationController, m_spMaterialProperty, 0x44);
 MW_ASSERT_SIZE(ActorAnimationController, 0xD4);
 
 class PlayerAnimationController : public ActorAnimationController {
 public:
     PlayerAnimationController();                 // 0x00542290
+    virtual ~PlayerAnimationController();        // 0x005423f0
     bool GetIs3rdPerson();                       // 0x0050fc50: m_bIs3rdPerson
     void SetSwitchPOVMode(unsigned char ucMode); // 0x0050fc60: m_ucSwitchPOVMode
     void SetVanityCameraState(int iState);               // 0x00542530
@@ -117,7 +124,7 @@ public:
 
     void* m_pFirstPersonHeadCameraNode;          // +0xD4
     float m_afCameraOffset[3];                   // +0xD8
-    void* m_pPickData;                           // +0xE4
+    struct NiPick* m_pPickData;                  // +0xE4
     bool m_bIs3rdPerson;                         // +0xE8
     unsigned char m_ucSwitchPOVMode;             // +0xE9
     bool m_bAllowVerticalAirControl;             // +0xEA

@@ -28,7 +28,7 @@ void MobileActor::ClearFields() {   // 0x0051fd20
     m_cFriendlyFireHitCount = 0;
     m_iBarterGold = 0;
     m_pPursuit = 0;
-    m_pUnknown1BC = 0;
+    m_pPath = 0;
     m_cUnknown226 = 0;
     m_pCombatSession = 0;
     // The effect attributes and the four AI values after them.

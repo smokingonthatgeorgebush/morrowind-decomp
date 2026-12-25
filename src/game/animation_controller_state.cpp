@@ -2,13 +2,23 @@
 #include <game/actor_animation_controller.h>
 #include <game/mobile.h>
 #include <game/reference.h>
+#include <game/render_properties.h>
 #include <ni/NiRefObject.h>
 
-static inline void Release(void*& pObject) {
-    if (pObject) {
-        ((NiRefObject*)pObject)->DecRefCount();
-        pObject = 0;
-    }
+ActorAnimationController::ActorAnimationController() {   // 0x0053da30
+    Reset();
+    m_fSpeedMultiplier = 1.0f;
+    m_spAlphaProperty = new AlphaProperty;
+    ((AlphaProperty*)m_spAlphaProperty.m_pObject)->SetTesting(false);
+    m_spVertexColorProperty = new VertexColorProperty;
+    ((VertexColorProperty*)m_spVertexColorProperty.m_pObject)->SetSourceMode(VertexColorProperty::SOURCE_AMBIENT_DIFFUSE);
+    m_spMaterialProperty = new MaterialProperty;
+    ((MaterialProperty*)m_spMaterialProperty.m_pObject)->SetDiffuse(NiPoint3(1.0f, 1.0f, 1.0f));
+    ((MaterialProperty*)m_spMaterialProperty.m_pObject)->SetAmbient(NiPoint3(1.0f, 1.0f, 1.0f));
+}
+
+ActorAnimationController::~ActorAnimationController() {   // 0x0053dcb0
+    Reset();
 }
 
 void ActorAnimationController::Reset() {
@@ -16,18 +26,18 @@ void ActorAnimationController::Reset() {
     m_kRotation = g_kIdentityMatrix;
     m_kUnknown70 = g_kIdentityMatrix;
     m_ucUseAnimationDelta = 1;
-    Release(m_pVertexColorProperty);
-    Release(m_pAlphaProperty);
-    Release(*(void**)&m_pMaterialProperty);
+    m_spVertexColorProperty = 0;
+    m_spAlphaProperty = 0;
+    m_spMaterialProperty = 0;
     m_iUnknownA0 = 0;
-    m_iPlaybackType = 0;
-    m_fAttachTiming = 0.0f;
-    m_bTurning = false;
-    m_iUnknown9C = 0;
     m_ucUnknown98 = 0xFF;
     m_ucUnknown99 = 0xFF;
     m_ucAttackAnimGroup = 0xFF;
+    m_iPlaybackType = 0;
     m_fAttackFollowTiming = -1.0f;
+    m_fAttachTiming = 0.0f;
+    m_bTurning = false;
+    m_iUnknown9C = 0;
 }
 
 void ActorAnimationController::RefreshAnimationData() {
