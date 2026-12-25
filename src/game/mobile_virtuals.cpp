@@ -1,4 +1,5 @@
 // Small virtual functions of the mobile classes.
+#include <game/anim_group.h>
 #include <game/actor.h>
 #include <game/creature.h>
 #include <game/data_handler.h>
@@ -68,7 +69,7 @@ float MobileNPC::GetSkillValue(int iSkill) {
 unsigned char MobileNPC::GetReadiedWeaponAnimationGroup() {
     if (m_pReadiedWeapon) {
         int iType = m_pReadiedWeapon->m_pObject->m_kObjectType.Get();
-        if (iType == 'BORP' || iType == 'KCOL') return 0x91;
+        if (iType == 'BORP' || iType == 'KCOL') return ANIM_GROUP_PICK_PROBE;
         return g_aucWeaponTypeAnimationGroups[((Weapon*)m_pReadiedWeapon->m_pObject)->m_cWeaponType];
     }
     return 0x89;

@@ -125,7 +125,6 @@ bool UI_AcceptBarter() {                        // 0x005a6e80
 extern UI_ID g_idMenuConsole;                   // 0x007d2ecc
 extern UI_ID g_idMenuConsole_was_in_menu_mode;  // 0x007d2ef0
 void UI_OpenConsoleMenu();                      // 0x005b2270
-void FUN_00595350(Element* pElement);           // 0x00595350
 
 bool UI_ToggleConsole() {                       // 0x005b2d90
     Element* pMenu = UI_FindMenu(g_idMenuConsole);
@@ -148,7 +147,7 @@ bool UI_ToggleConsole() {                       // 0x005b2d90
             kTrue.m_iInteger = UI_PROPERTY_TRUE;
             pMenu->SetProperty((Property)(unsigned short)g_idMenuConsole_was_in_menu_mode, kTrue, 0x10);
         }
-        FUN_00595350(pMenu);
+        UI_BringMenuToFront(pMenu);
     } else {
         pMenu->HideWithEvent(true);
         PropertyKey kKey = *(PropertyKey*)&g_idMenuConsole_was_in_menu_mode;

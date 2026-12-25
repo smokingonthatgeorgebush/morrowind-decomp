@@ -2264,3 +2264,28 @@ branches before the test that follows (`CanEndWaterWalking`).
 `cmp [esi+28h],ebx; ...; mov ecx,[esi+28h]` where ours loads the field once and keeps
 it: the second read goes through an inline getter, for example an indexed one over the
 same fields (`GetStack(3)` in `RemoveBoundArmor`).
+
+## Registers saved only after the null check
+
+When the original tests an argument and returns before it pushes the registers the
+rest of the function uses, the rest is an inline helper: `if (!p) return 0.0f;
+return Helper(p);`. Written out in one function, VC6 pushes them all first
+(`GetCurrentMoveSpeed`).
+
+## `lea` for a sum that is only passed on
+
+`lea eax,[edi+ebp]; push eax` where ours adds into one of the registers: the operand
+is one variable shared by several branches, not a new local in each
+(`NPC::ModDisposition`).
+
+## A function that needs the rest of its file
+
+The shape of loops and endings can depend on what was declared and compiled before.
+Before trying padding, put the function where it belongs, after the other functions of
+its class, and keep the file's include order (`BodyPart::CreateNode`).
+
+## Switch cases that VC6 merges
+
+When ours jumps from one case into the identical start of another and the
+original keeps them apart, read the shared global through a getter in every case
+(`GetSpellFailureSound`).

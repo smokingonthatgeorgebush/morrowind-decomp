@@ -20,25 +20,28 @@ bool NPC::IsGuard() {
     return GetClass() == g_pGuardClass ? true : false;
 }
 
-// NOT MATCHING YET (0x004d5d20): 4 bytes short: the original reloads the
-// vtable between the two disposition calls and keeps the delta in ebx. Tried:
-// early returns, a result variable, both orders of the adjustment.
-int NPC::ModDisposition(int iDelta) {
+// Returns the change that took effect: the disposition the player sees stays
+// from 0 to 100, and the stored one is moved back by whatever goes beyond.
+int NPC::ModDisposition(int iDelta) {   // 0x004d5d20
     if ((CalculateDisposition(false) >= 100 && iDelta > 1) || (CalculateDisposition(false) <= 0 && iDelta < 1)) return 0;
-    CalculateDisposition(false);
-    SetDispositionRaw(GetDispositionRaw() + iDelta);
+    CalculateDisposition(false);   // the result is not used
+    int iRaw = GetDispositionRaw();
+    SetDispositionRaw(iRaw + iDelta);
+    int iChange;
     if (CalculateDisposition(false) > 100) {
-        int iRaw = GetDispositionRaw();
-        int iOver = CalculateDisposition(false) - 100;
-        SetDispositionRaw(iRaw - iOver);
-        iDelta -= iOver;
+        iRaw = GetDispositionRaw();
+        iChange = CalculateDisposition(false) - 100;
+        SetDispositionRaw(iRaw - iChange);
+        iChange = iDelta - iChange;
     } else if (CalculateDisposition(false) < 0) {
-        int iRaw = GetDispositionRaw();
-        int iUnder = abs(CalculateDisposition(false));
-        SetDispositionRaw(iRaw + iUnder);
-        iDelta += iUnder;
+        iRaw = GetDispositionRaw();
+        iChange = abs(CalculateDisposition(false));
+        SetDispositionRaw(iRaw + iChange);
+        iChange += iDelta;
+    } else {
+        iChange = iDelta;
     }
-    return iDelta;
+    return iChange;
 }
 
 static inline bool GetWerewolf(MobilePlayer* pPlayer) { return (pPlayer->m_uiActorFlags >> 10) & 1; }

@@ -831,6 +831,10 @@
           "name": "?Copy@BodyPart@@UAEXPAVBaseObject@@H@Z"
         },
         {
+          "address": "0x004a1760",
+          "name": "?CreateNode@BodyPart@@QAEPAVNiNode@@PAVReference@@PAHHPAV2@@Z"
+        },
+        {
           "address": "0x004a1d80",
           "name": "?ReleaseNode@BodyPart@@QAEXPAVReference@@HH@Z"
         }
@@ -2461,6 +2465,10 @@
         {
           "address": "0x004a9ea0",
           "name": "?GetAreaSoundID@MagicEffect@@QAEPBDXZ"
+        },
+        {
+          "address": "0x004a9f00",
+          "name": "?GetSpellFailureSound@MagicEffect@@QAEPAVSound@@XZ"
         }
       ]
     },
@@ -3666,6 +3674,10 @@
           "name": "?GetFactionID@NPC@@UAEPBDXZ"
         },
         {
+          "address": "0x004d5d20",
+          "name": "?ModDisposition@NPC@@UAEHH@Z"
+        },
+        {
           "address": "0x004d5df0",
           "name": "?GetModelPath@NPC@@UAEPBDXZ"
         },
@@ -4052,6 +4064,10 @@
           "name": "??0AnimationStateAttachment@@QAE@PAVAnimationData@@@Z"
         },
         {
+          "address": "0x004e4da0",
+          "name": "?UpdateAnimationStateAttachment@Reference@@QAEXXZ"
+        },
+        {
           "address": "0x004e4fb0",
           "name": "?SetAttachedBodyPartManager@Reference@@QAEPAUAttachment@@PAVBodyPartManager@@@Z"
         },
@@ -4142,6 +4158,10 @@
         {
           "address": "0x004e5750",
           "name": "?GetAttachedMobileObject@Reference@@QAEPAVMobileObject@@XZ"
+        },
+        {
+          "address": "0x004e5770",
+          "name": "?SetMobile@Reference@@QAEPAVMobileObject@@PAV2@@Z"
         },
         {
           "address": "0x004e5850",
@@ -8031,7 +8051,7 @@
         },
         {
           "address": "0x00595350",
-          "name": "?FUN_00595350@@YAXPAVElement@@@Z"
+          "name": "?UI_BringMenuToFront@@YAXPAVElement@@@Z"
         },
         {
           "address": "0x00595370",
@@ -8063,15 +8083,15 @@
         },
         {
           "address": "0x0063cc30",
-          "name": "?FUN_0063cc30@@YAPAVElement@@PAV1@@Z"
+          "name": "?UI_GetDragMenuMain@@YAPAVElement@@PAV1@@Z"
         },
         {
           "address": "0x00642850",
-          "name": "?FUN_00642850@@YAXPAVElement@@@Z"
+          "name": "?UI_GetNonDragMenuMain@@YAPAVElement@@PAV1@@Z"
         },
         {
           "address": "0x00649cc0",
-          "name": "?FUN_00649cc0@@YAXPAVElement@@@Z"
+          "name": "?UI_GetScrollPaneFrame@@YAPAVElement@@PAV1@@Z"
         }
       ]
     },
@@ -105242,10 +105262,6 @@
           "name": "_F_0051f240"
         },
         {
-          "address": "0x00528620",
-          "name": "_F_00528620"
-        },
-        {
           "address": "0x0052e170",
           "name": "?Set@S_0052e170@@QAEX_N@Z"
         },
@@ -119373,6 +119389,30 @@
       ]
     },
     {
+      "source": "src/game/mobile_actor_has_floor.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00528440",
+          "name": "?HasFloorAt@MobileActor@@QAE_NPBVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x00528620",
+          "name": "_$E9"
+        }
+      ]
+    },
+    {
+      "source": "src/game/combat_move_speed.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00548d20",
+          "name": "?GetCurrentMoveSpeed@@YAMPAVMobileActor@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
@@ -123609,7 +123649,7 @@
       ]
     },
     {
-      "source": "src/game/menu_tooltip_resize_and_lockpick_handlers.cpp",
+      "source": "src/game/menu_tooltip_resize_and_recharge_handlers.cpp",
       "module": "game",
       "functions": [
         {
@@ -123626,7 +123666,7 @@
         },
         {
           "address": "0x0060ee80",
-          "name": "?UI_RollLockpick@@YAMXZ"
+          "name": "?UI_RollSoulGemRecharge@@YAMXZ"
         }
       ]
     },

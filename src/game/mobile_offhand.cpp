@@ -1,5 +1,6 @@
 // MobileActor::UpdateOffhand.
 #include <float.h>
+#include <game/anim_group.h>
 #include <game/actor.h>
 #include <game/mobile.h>
 #include <game/reference.h>
@@ -29,7 +30,7 @@ static inline bool HasFlag(unsigned int uiFlags, int iBit) {
 
 static inline bool TakesShield(EquipmentStack* pWeapon) {
     unsigned char ucGroup = g_aucWeaponTypeAnimationGroups[((Weapon*)pWeapon->m_pObject)->m_cWeaponType];
-    return ucGroup >= 0x8C && ucGroup <= 0x8D;
+    return ucGroup >= ANIM_GROUP_THROW_WEAPON && ucGroup <= ANIM_GROUP_WEAPON_ONE_HAND;
 }
 
 // NOT MATCHING YET (0x0052d5b0): the original keeps the block that clears the

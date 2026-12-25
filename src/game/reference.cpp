@@ -249,10 +249,6 @@ Attachment* Reference::SetMobileActorAttachment(MobileObject* pMobile) {
     return p;
 }
 
-// NOT MATCHING YET (0x004e5770): identical body except the inlined
-// RemoveAttachment; the original pushes esi at the inline and loads the
-// attachment type before the search's null test, ours pushes esi in the
-// prologue. Fixing RemoveAttachment's register shape may fix this too.
 // Sets (or, with a null mobile, removes) the actor data attachment. Only
 // actor-like base objects may carry one; the others report a warning.
 MobileObject* Reference::SetMobile(MobileObject* pMobile) {
@@ -425,13 +421,6 @@ AnimationStateAttachment* Reference::AddAnimationStateAttachment() {
 // The animation data an animation attachment holds.
 static inline AnimationData* GetAnimationData(Attachment* pAnimation) { return (AnimationData*)pAnimation->m_pData; }
 
-// NOT MATCHING YET (0x004e4da0): only the inlined IsActiveInline differs. The
-// original keeps the active flag in cl and tests it again after the disabled
-// check; VC6 here jumps straight to the return and spills the flag (the
-// early-return "is active" spill family). The inlining already matches: the
-// first lookup is a direct GetAttachment, and the four GetAnimationData sites
-// leave the second lookup's GetAttachment a call. Tried: a bool local, one
-// combined condition, nested ifs with a goto.
 void Reference::UpdateAnimationStateAttachment() {
     Attachment* pAnimation = GetAttachment(ATTACHMENT_ANIMATION);
     if (!pAnimation) return;
@@ -784,9 +773,9 @@ void Reference::UpdateEquippedModel() {
         if (pBodyParts) {
             EquipmentStack* pShield = pMobile->m_pReadiedShield;
             if (pShield) {
-                ((BodyPartManager*)pBodyParts->m_pData)->FUN_00473650(pShield->m_pObject, ((Armor*)pShield->m_pObject)->GetPartBodyPart(pBase->IsFemale(), 0));
+                ((BodyPartManager*)pBodyParts->m_pData)->ShowShield(pShield->m_pObject, ((Armor*)pShield->m_pObject)->GetPartBodyPart(pBase->IsFemale(), 0));
             } else if (pMobile->m_pTorchSlot) {
-                ((BodyPartManager*)pBodyParts->m_pData)->FUN_00473970(pMobile->m_pTorchSlot->m_pObject);
+                ((BodyPartManager*)pBodyParts->m_pData)->ShowLight(pMobile->m_pTorchSlot->m_pObject);
                 if (pMobile->GetReference()->GetAttachedLightData()) {
                     pMobile->GetReference()->GetAttachedAnimationData()->UpdateTextKeys(0);
                     g_pDataHandler->SetDynamicLightingForReference(pMobile->GetReference());
@@ -892,7 +881,7 @@ void Reference::AttachWeaponNodes() {
         break;
     case OBJECT_TYPE_NPC:
         if (pMobile->m_cActorType == 2 && this == pMobile->m_pReference) ((MobilePlayer*)pMobile)->m_pFirstPersonReference->AttachWeaponNodes();
-        if (pBodyParts && pMobile->m_pReadiedWeapon && pMobile->GetFlagWeaponDrawn()) ((BodyPartManager*)pBodyParts->m_pData)->FUN_00473170(pMobile->m_pReadiedWeapon->m_pObject);
+        if (pBodyParts && pMobile->m_pReadiedWeapon && pMobile->GetFlagWeaponDrawn()) ((BodyPartManager*)pBodyParts->m_pData)->ShowWeapon(pMobile->m_pReadiedWeapon->m_pObject);
         break;
     }
     pMobile->ResolveArrowBone();
@@ -1325,7 +1314,7 @@ void Reference::Activate(Reference* pActivator, bool bUse) {
                 UI_ShowContentsMenu(m_pBaseObject, this, pMobile, 0);
                 return;
             }
-            if (pMobile->m_kActionData.m_cAIBehaviorState == 3 && !pMobile->IsKnockedOut()) {
+            if (pMobile->m_kActionData.m_cAIBehaviorState == AI_BEHAVIOR_ATTACK && !pMobile->IsKnockedOut()) {
                 UI_ShowMessageBox(GAME_SETTING_STRING(GMST_sActorInCombat), 0, true);
                 return;
             }
@@ -1356,7 +1345,7 @@ void Reference::Activate(Reference* pActivator, bool bUse) {
                 UI_ShowContentsMenu(m_pBaseObject, this, pMobile, 0);
                 return;
             }
-            if (pMobile->m_kActionData.m_cAIBehaviorState == 3) {
+            if (pMobile->m_kActionData.m_cAIBehaviorState == AI_BEHAVIOR_ATTACK) {
                 UI_ShowMessageBox(GAME_SETTING_STRING(GMST_sActorInCombat), 0, true);
                 return;
             }

@@ -686,6 +686,12 @@ void UI_UpdateContainerContents(int iUnknown);   // 0x005e3070
 void UI_ShowRestMenu(bool bResting);             // 0x00610170 (MWSE ShowRestMenu)
 void UI_OpenNameMenu();                          // 0x005f8490
 void UI_RefreshRaceSexMenu();                    // 0x0060bcb0
+// Working names. The part of a menu that holds its contents, by kind of menu,
+// and the frame around a scroll pane.
+Element* UI_GetDragMenuMain(Element* pElement);      // 0x0063cc30
+Element* UI_GetNonDragMenuMain(Element* pElement);   // 0x00642850
+Element* UI_GetScrollPaneFrame(Element* pElement);   // 0x00649cc0
+void UI_BringMenuToFront(Element* pElement);         // 0x00595350
 void UI_OpenBirthSignMenu();                     // 0x005aaa20
 // The message for gold gained or lost. Working name.
 void UI_ShowItemRemovedMessage(BaseObject* pItem, class ItemData* pItemData, int iCount);   // 0x005d2150
