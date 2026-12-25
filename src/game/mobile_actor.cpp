@@ -165,7 +165,7 @@ void MobileActor::ApplyJumpFatigueCost() {
     float fJumpBase = g_pWorldController->GetFloatGameSetting(GMST_fFatigueJumpBase);
     float fEncumbrance = m_kEncumbrance.GetNormalized();
     float fCost = fJumpBase + g_pWorldController->GetFloatGameSetting(GMST_fFatigueJumpMult) * fEncumbrance;
-    ModFatigue(-fCost, 1);
+    ModFatigue(-fCost, true);
 }
 
 void MobileActor::UnreadyWeapon() {

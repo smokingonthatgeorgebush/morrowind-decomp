@@ -71,7 +71,7 @@ float MobileActor::ApplyFatigueDamage(float fDamage, float fSwing, bool bAlwaysP
         g_pDataHandler->AddSound(pController->m_pSoundHandToHandHit2, m_pReference, 0,
             (int)((unsigned char)(pAudio->m_ucVolumeEffects * pAudio->m_ucVolumeMaster / 250) * fSwing), 1.0f, false, 0);
     }
-    ModFatigue(-fSwing, 0);
+    ModFatigue(-fSwing, false);
     if (fSwing > 0.0f && IsNotKnockedDownOrOut()) {
         if ((unsigned char)GetAnimationAttachment()->m_acCurrentAnimGroup[0] < 0x13
             || (unsigned char)GetAnimationAttachment()->m_acCurrentAnimGroup[0] > 0x1A) {

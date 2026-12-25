@@ -90,7 +90,32 @@ void MobileActor::ApplyRunFatigueCost() {
     float fEncumbrance = m_kEncumbrance.GetNormalized();
     fCost += g_pWorldController->GetFloatGameSetting(GMST_fFatigueRunMult) * fEncumbrance;
     float fDeltaTime = g_pWorldController->m_fDeltaTime;
-    ModFatigue(-(fDeltaTime * fCost), 1);
+    ModFatigue(-(fDeltaTime * fCost), true);
+}
+
+// A dead or dying actor loses all its fatigue in the water. For the others this
+// does nothing: it is only called for an actor that is swimming (bit 11), and
+// the test for that here is the wrong way round. So are the settings, where
+// running costs what the ones for walking say.
+void MobileActor::ApplySwimFatigueCost() {   // 0x00527870
+    if (IsDyingOrDeadAnim()) {
+        ModFatigue(-m_kFatigue.GetCurrent(), true);
+        return;
+    }
+    if (!GetMovementBit(11) && m_usMovementFlags >= 0x200) {
+        float fCost;
+        if (GetMovementBit(9)) {
+            fCost = g_pWorldController->GetFloatGameSetting(GMST_fFatigueSwimWalkBase);
+            float fEncumbrance = m_kEncumbrance.GetNormalized();
+            fCost += g_pWorldController->GetFloatGameSetting(GMST_fFatigueSwimWalkMult) * fEncumbrance;
+        } else {
+            fCost = g_pWorldController->GetFloatGameSetting(GMST_fFatigueSwimRunBase);
+            float fEncumbrance = m_kEncumbrance.GetNormalized();
+            fCost += g_pWorldController->GetFloatGameSetting(GMST_fFatigueSwimRunMult) * fEncumbrance;
+        }
+        float fDeltaTime = g_pWorldController->m_fDeltaTime;
+        ModFatigue(-(fDeltaTime * fCost), true);
+    }
 }
 
 void MobileActor::ApplyAttackFatigueCost() {
@@ -99,7 +124,7 @@ void MobileActor::ApplyAttackFatigueCost() {
     fCost += g_pWorldController->GetFloatGameSetting(GMST_fFatigueAttackMult) * fEncumbrance;
     float fWeaponMult = g_pWorldController->GetFloatGameSetting(GMST_fWeaponFatigueMult);
     float fTotal = fCost + GetWeaponSwingWeightProduct() * fWeaponMult;
-    ModFatigue(-fTotal, 1);
+    ModFatigue(-fTotal, true);
 }
 
 void MobileActor::ApplyBlockFatigueCost(float fWeaponWeight) {
@@ -107,5 +132,5 @@ void MobileActor::ApplyBlockFatigueCost(float fWeaponWeight) {
     float fEncumbrance = m_kEncumbrance.GetNormalized();
     fCost += g_pWorldController->GetFloatGameSetting(GMST_fFatigueBlockMult) * fEncumbrance;
     float fWeaponMult = g_pWorldController->GetFloatGameSetting(GMST_fWeaponFatigueBlockMult);
-    ModFatigue(-(fCost + fWeaponWeight * fWeaponMult), 1);
+    ModFatigue(-(fCost + fWeaponWeight * fWeaponMult), true);
 }
