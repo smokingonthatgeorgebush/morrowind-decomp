@@ -1,6 +1,8 @@
 // TES3::MobileActor: whether it could swim somewhere, and drifting up and down
 // in water and air.
 #include <game/actor.h>
+#include <game/ai_package.h>
+#include <game/ai_planner.h>
 #include <game/ai_position.h>
 #include <game/data_handler.h>
 #include <game/mobile.h>
@@ -26,16 +28,20 @@ bool MobileActor::CanSwimAt(const NiPoint3* pPoint) {   // 0x005287d0
 
 // Half the time, moves the destination of a creature that only swims up to 63
 // units, mostly down.
-void MobileActor::DriftWhileSwimming() {   // 0x00528870
-    if (((Actor*)m_pReference->m_pBaseObject)->CanSwim() && !((Actor*)m_pReference->m_pBaseObject)->CanWalk()
-        && !((Actor*)m_pReference->m_pBaseObject)->CanFly() && TES3_Rand(0) % 100 <= 50) {
+static inline void DriftInWater(MobileActor* pActor) {
+    if (((Actor*)pActor->m_pReference->m_pBaseObject)->CanSwim() && !((Actor*)pActor->m_pReference->m_pBaseObject)->CanWalk()
+        && !((Actor*)pActor->m_pReference->m_pBaseObject)->CanFly() && TES3_Rand(0) % 100 <= 50) {
         float fDrift = (float)(TES3_Rand(0) % 64);
         if (TES3_Rand(0) % 100 > 25) fDrift = -fDrift;
         NiPoint3 kPoint;
-        kPoint = m_kActionData.m_kWalkDestination;
+        kPoint = pActor->m_kActionData.m_kWalkDestination;
         kPoint.z += fDrift;
-        if (CanSwimAt(&kPoint)) m_kActionData.m_kWalkDestination.z += fDrift;
+        if (pActor->CanSwimAt(&kPoint)) pActor->m_kActionData.m_kWalkDestination.z += fDrift;
     }
+}
+
+void MobileActor::DriftWhileSwimming() {   // 0x00528870
+    DriftInWater(this);
 }
 
 // The same for one that flies: down when it is more than 512 units (and a bit)
@@ -57,6 +63,29 @@ void MobileActor::DriftWhileFlying() {   // 0x00528c10
         kPoint.z += fDrift;
         if (CanFlyAt(&kPoint)) m_kActionData.m_kWalkDestination.z += fDrift;
     }
+}
+
+void MobileActor::ChooseRandomDestination() {   // 0x00528d30
+    AIPackage* pPackage = m_pAIPlanner->GetActivePackage();
+    if (pPackage && pPackage->m_iPackageType != -1) {
+        pPackage->ChooseRandomTarget();
+        return;
+    }
+    int iOffsetX = TES3_Rand(0) % 512;
+    int iOffsetY = TES3_Rand(0) % 512;
+    int iRoll = TES3_Rand(0) % 100;
+    if (iRoll < 25) {
+        iOffsetX = -iOffsetX;
+    } else if (iRoll < 50) {
+        iOffsetY = -iOffsetY;
+    } else if (iRoll < 75) {
+        iOffsetX = -iOffsetX;
+        iOffsetY = -iOffsetY;
+    }
+    m_kActionData.m_kWalkDestination.x += iOffsetX;
+    m_kActionData.m_kWalkDestination.y += iOffsetY;
+    DriftInWater(this);
+    DriftWhileFlying();
 }
 
 const char* MobileActor::GetBaseObjectName() {

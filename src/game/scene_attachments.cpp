@@ -2,6 +2,7 @@
 // Class and member names are working names unless a header already has the
 // class.
 #include <game/iterated_list.h>
+#include <game/splash_controller.h>
 #include <ni/NiNode.h>
 
 // include/ni/NiAVObject.h does not declare the parent pointer yet.
@@ -65,21 +66,10 @@ void ActorEffects::DetachEffectNode(int iHandle) {
     }
 }
 
-struct NodeEntry {
-    NiAVObject* m_pNode;                        // +0x00
-};
-
-class NodeEntryList {
-public:
-    void Remove(NodeEntry* pEntry);             // 0x0054bc10
-    char m_pad00[0x70];
-    IteratedList* m_pEntries;                   // +0x70
-};
-
-void NodeEntryList::Remove(NodeEntry* pEntry) {
-    if (ParentOf(pEntry->m_pNode)) ParentOf(pEntry->m_pNode)->DetachChild(pEntry->m_pNode);
-    m_pEntries->RemoveData(pEntry);
-    delete pEntry;
+void SplashController::Remove(Splash* pSplash) {
+    if (ParentOf(pSplash->m_pNode)) ParentOf(pSplash->m_pNode)->DetachChild(pSplash->m_pNode);
+    m_pSplashes->RemoveData(pSplash);
+    delete pSplash;
 }
 
 class MarkerHolder {

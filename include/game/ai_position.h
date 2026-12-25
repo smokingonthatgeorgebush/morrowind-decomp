@@ -21,8 +21,10 @@ bool IsBadPosition(const NiPoint3* pFrom, const NiPoint3* pPoint);   // 0x0053ba
 Cell* GetExteriorCellAt(const NiPoint3* pPoint);                     // 0x0053c2a0
 // Whether the actor could still travel to where its velocity takes it.
 bool CanTravelOn(MobileActor* pActor);                               // 0x0053b700
-// Looking for path grid points; FLT_MAX in x for none.
 struct Vector3;
+// Casts a ray at the references around a point; whether it hit any. Working name.
+bool PickNearbyReferences(struct NiPick* pPick, Vector3 kOrigin, Vector3 kDirection, float fDistance);   // 0x0053baa0
+// Looking for path grid points; FLT_MAX in x for none.
 Vector3 FindClosestPathPoint(MobileActor* pActor, const NiPoint3* pPoint);         // 0x0053be60
 Vector3 FindClosestPathPointInCell(MobileActor* pActor, const NiPoint3* pPoint);   // 0x0053bc20
 Vector3 FindPathPointInCell(Cell* pFrom, Cell* pCell, const NiPoint3* pPoint);     // 0x0053bfe0

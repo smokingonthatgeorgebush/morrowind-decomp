@@ -57,6 +57,7 @@ struct Collision {
 
     Collision();                                               // 0x00405350
     ~Collision();                                              // 0x00405550
+    Collision& operator=(const Collision& kOther);             // 0x00554710
     // Working name.
     void SetNormal(const class NiPoint3& kNormal);             // 0x00562d60
 };
@@ -533,6 +534,9 @@ public:
     bool CanBreathe();                                         // 0x005299f0: working name
     void DriftWhileSwimming();                                 // 0x00528870: working name
     void DriftWhileFlying();                                   // 0x00528c10: working name
+    // Working name. Up to 511 units away along each axis, or by the active
+    // package.
+    void ChooseRandomDestination();                            // 0x00528d30
     bool CanFlyAt(const NiPoint3* pPoint);                     // 0x005289d0: working name
     bool CanWalkAt(const NiPoint3* pPoint);                    // 0x00528630: working name
     const char* GetBaseObjectName();                           // 0x00554700: working name
@@ -540,7 +544,10 @@ public:
     void ResumeCombat();                                       // 0x0052fbb0
     void SetReadiedWeapon(EquipmentStack* pStack);             // 0x0052cb70 (MWSE)
     void UseItem(BaseObject* pObject, ItemData* pItemData);    // 0x0052ccb0: working name
-    bool FUN_00526ac0(MobileActor* pOther);                    // 0x00526ac0
+    // Working names. Moves a swimming or flying actor up or down; true once it
+    // is level with the point, or need not be.
+    bool AdjustHeightTo(const NiPoint3* pPoint);               // 0x00526bb0
+    bool AdjustHeightToActor(MobileActor* pTarget);            // 0x00526ac0
     void SetList3A0(void* pList);                              // 0x0052d3a0: working name
     void SaveStateBeforeCombat(int iUnused);                   // 0x00531e70: working name
     // Working names. The first is what ActionData's state AI_BEHAVIOR_AVOID
@@ -632,7 +639,7 @@ public:
     // Whether this actor catches pThief taking an item worth iValue. MWSE
     // name; true means the theft is noticed.
     bool Pickpocket(int iValue, MobileActor* pThief);          // 0x0052afd0
-    void ModFatigue(float fDelta, int iUnknown);             // changes the fatigue
+    void ModFatigue(float fDelta, bool bCapped);             // changes the fatigue
     // A hand-to-hand hit: plays the hit sound, takes the fatigue (scaled by
     // the swing) and maybe a hit voice and stagger; returns the fatigue taken.
     float ApplyFatigueDamage(float fDamage, float fSwing, bool bAlwaysPlayHitVoice);   // 0x005581b0 (MWSE)
@@ -663,7 +670,7 @@ public:
     // up again. Neither uses its argument. Working names.
     void SaveStateToCast(int iUnused);                         // 0x0052f930
     void ResumeAfterCast(int iType);                           // 0x00530390
-    void PlayVoiceover(int iVoiceover);                        // 0x00528f80
+    bool PlayVoiceover(int iVoiceover);                        // 0x00528f80
     // Hands the AI package to the actor (the callers pass 0 to clear it).
     void SetAIPackage(AIPackageConfig* pConfig);               // 0x0052d360
     // Takes the damage (scaled by the difficulty for the player and for the
@@ -740,6 +747,7 @@ public:
     void SetActorFlags(unsigned int uiFlags, bool bSet);       // 0x0052e140
     void ResetScanTimer();                                     // 0x0052ea80
     void ApplyRunFatigueCost();                                // 0x00527800
+    void ApplySwimFatigueCost();                               // 0x00527870: working name
     void ApplyAttackFatigueCost();                             // 0x00527960
     void ApplyBlockFatigueCost(float fWeaponWeight);           // 0x005279e0
     void RemoveEquippedConstantEffectEnchs();                  // 0x0052d010

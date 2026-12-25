@@ -1836,3 +1836,28 @@ between two tests was declared in a block between them (`GetText`).
 When an inlined function's default result stays on the x87 stack
 (`fld zero; fst [d]`), it has one result variable and one return, and the caller
 keeps the result in a local before comparing it (`IsSwimmingDepthAt`).
+
+## A value held in a local before it is combined
+
+`fld [dt]; fmul st,st(1)` and a later `fstp st(0)`, where ours multiplies the
+stacked value by memory (`fmul [dt]`), means the other operand had a local of its
+own: `float fDeltaTime = g_pWorldController->m_fDeltaTime; f(-(fDeltaTime * fCost));`
+(`ApplySwimFatigueCost`, as in `ApplyRunFatigueCost`).
+
+## Starting values and `+=`
+
+A cost built as `f = base; f += factor * x;` keeps `base` in the variable's own
+stack slot. `f = base + factor * x` with `base` in a local swaps the two slots
+(`ApplySwimFatigueCost`).
+
+## One condition for both signs
+
+`if (f > 0) { if (f < limit) return; } else if (-f < limit) return;` compiles to
+two comparisons with the limit. `fabs` or `f > 0 ? f : -f` has one
+(`ModFatigue`).
+
+## Smart pointers assigned from each other
+
+`cmp ecx,[edi+2Ch]` followed by a second load of `[edi+2Ch]` after the release is
+an assignment from another smart pointer, by reference. Assigning a plain
+pointer loads it once (`Collision::operator=`).

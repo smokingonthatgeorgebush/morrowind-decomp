@@ -62,6 +62,13 @@ struct CellMovedReference {
 };
 
 // The land under an exterior cell; it also draws the cell's border lines.
+// The lowest and highest point of some land. Working name.
+struct HeightRange {
+    HeightRange() {}
+    float m_fMin;   // +0x00
+    float m_fMax;   // +0x04
+};
+
 class Landscape : public BaseObject {
 public:
     Landscape();                                              // 0x004c9ff0
@@ -76,13 +83,16 @@ public:
     bool GetNormalAtPosition(const NiPoint3* pPoint, NiPoint3* pNormal);   // 0x004ccc30
     // The land mesh under a point of this cell. Working name.
     NiTriShape* GetShapeAtPosition(const NiPoint3* pPoint);   // 0x004cd000
+    // A vertex of one of the 4x4 squares, 17x17 each. Working name.
+    void GetVertex(int iSquare, int iVertex, NiPoint3* pVertex);   // 0x004ca9e0
+    HeightRange GetHeightRange();                             // 0x004cd220: working name
 
     NiNode* m_pSceneNode;              // +0x10 (MWSE sceneNode)
     unsigned int m_uiDataFlags;        // +0x14: which parts the record held (bits 0-2 the land itself)
     char m_pad18[0x218];
     int m_iGridX;                      // +0x230
     int m_iGridY;                      // +0x234
-    char m_pad238[8];
+    HeightRange m_kHeightRange;        // +0x238: FLT_MAX, -FLT_MAX until asked for
 };
 MW_ASSERT_OFFSET(Landscape, m_iGridX, 0x230);
 MW_ASSERT_SIZE(Landscape, 0x240);

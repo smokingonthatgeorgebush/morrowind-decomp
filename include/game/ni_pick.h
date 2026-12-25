@@ -4,6 +4,7 @@
 #define GAME_NI_PICK_H
 
 #include <mw/common.h>
+#include <ni/NiAVObject.h>
 #include <ni/NiPoint3.h>
 
 struct NiPickRecord {
@@ -35,6 +36,9 @@ struct NiPick {
     enum IntersectType { BOUND_INTERSECT, TRIANGLE_INTERSECT };
     enum CoordinateType { MODEL_COORDINATES, WORLD_COORDINATES };
 
+    void ClearResults();                                      // 0x006f2f80: working name
+    bool PickObjects(const NiPoint3& kOrigin, const NiPoint3& kDirection, bool bAppend, bool bUnknown);   // 0x006f3050
+
     PickType m_ePickType;               // +0x00
     SortType m_eSortType;               // +0x04
     IntersectType m_eIntersectType;     // +0x08
@@ -42,7 +46,7 @@ struct NiPick {
     bool m_bFrontOnly;                  // +0x10
     bool m_bObserveAppCullFlag;         // +0x11
     bool m_bUnknown12;                  // +0x12
-    void* m_pRoot;                      // +0x14
+    NiPointer<NiAVObject> m_spRoot;     // +0x14
     NiPickResults m_kResults;           // +0x18
     void* m_pLastAddedRecord;           // +0x30
     bool m_bReturnTexture;              // +0x34

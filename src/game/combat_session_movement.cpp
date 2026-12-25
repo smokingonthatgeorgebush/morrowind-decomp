@@ -73,7 +73,7 @@ int CombatSession::CheckVerticalReach(MobileActor* pActor) {
         if (!IsInStrikingRange(pActor, pTarget, &fRange, 0) && !pActor->m_cUnknown226) {
             if (pActor->m_fUnknownC4 <= 0.0f) {
                 float fHeight = GetHeightDifference(pActor->GetReferencePosition(), pTarget->GetReferencePosition());
-                if (pActor->FUN_00526ac0(pTarget) || !(fRange - fHeight < fHeight)) return 1;
+                if (pActor->AdjustHeightToActor(pTarget) || !(fRange - fHeight < fHeight)) return 1;
             }
             return 0;
         }

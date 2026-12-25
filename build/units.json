@@ -118285,6 +118285,80 @@
       ]
     },
     {
+      "source": "src/game/mobile_actor_set_reference.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005218f0",
+          "name": "?SetReference@MobileActor@@UAEXPAVBaseObject@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_voiceover.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00528f80",
+          "name": "?PlayVoiceover@MobileActor@@QAE_NH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_mod_fatigue.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00527680",
+          "name": "?ModFatigue@MobileActor@@QAEXM_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_height.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00526ac0",
+          "name": "?AdjustHeightToActor@MobileActor@@QAE_NPAV1@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/collision_copy.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00554710",
+          "name": "??4Collision@@QAEAAU0@ABU0@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/landscape_height_range.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004cd220",
+          "name": "?GetHeightRange@Landscape@@QAE?AUHeightRange@@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/splash_controller_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0054bc70",
+          "name": "?Update@SplashController@@QAEXM@Z"
+        },
+        {
+          "address": "0x0054bcd0",
+          "name": "?FindTexturedObject@SplashController@@QAEPAVNiAVObject@@PAV2@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
@@ -119537,6 +119611,10 @@
           "name": "?ApplyRunFatigueCost@MobileActor@@QAEXXZ"
         },
         {
+          "address": "0x00527870",
+          "name": "?ApplySwimFatigueCost@MobileActor@@QAEXXZ"
+        },
+        {
           "address": "0x00527960",
           "name": "?ApplyAttackFatigueCost@MobileActor@@QAEXXZ"
         },
@@ -120568,6 +120646,10 @@
       "source": "src/game/mobile_actor_standing.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00528d30",
+          "name": "?ChooseRandomDestination@MobileActor@@QAEXXZ"
+        },
         {
           "address": "0x00554700",
           "name": "?GetBaseObjectName@MobileActor@@QAEPBDXZ"
@@ -121960,7 +122042,7 @@
         },
         {
           "address": "0x0054bc10",
-          "name": "?Remove@NodeEntryList@@QAEXPAUNodeEntry@@@Z"
+          "name": "?Remove@SplashController@@QAEXPAUSplash@@@Z"
         },
         {
           "address": "0x004a1e10",

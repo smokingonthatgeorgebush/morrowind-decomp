@@ -39,9 +39,6 @@ bool DialogueInfo::LoadId() {
     return false;
 }
 
-// Bit 13 of the flags: the response continues past its NAME. Working name.
-static inline bool GetFlag2000(BaseObject* pObject) { return (pObject->m_uiObjectFlags >> 13) & 1; }
-
 char* DialogueInfo::GetText() {
     if (g_pcHyperlinkText) delete g_pcHyperlinkText;
     g_pcHyperlinkText = 0;
@@ -86,7 +83,7 @@ char* DialogueInfo::GetText() {
                         }
                     }
                 }
-                if (!GetFlag2000(this)) goto done;
+                if (!HasResultScript()) goto done;
                 break;
             }
             }
