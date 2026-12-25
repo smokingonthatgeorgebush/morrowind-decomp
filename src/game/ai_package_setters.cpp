@@ -1,18 +1,8 @@
 // TES3::AIPackage: setting up a package.
 #include <float.h>
 #include <game/ai_package.h>
-#include <game/mobile.h>
+#include <game/mobile_active.h>
 #include <game/reference.h>
-
-// MobileActor::IsActive, inlined here by the original.
-static inline bool IsActorActive(MobileActor* pMobile) {
-    bool bActive = (pMobile->m_uiActorFlags >> 2) & 1;
-    if (bActive && pMobile->m_pReference) {
-        bool bDisabled = (pMobile->m_pReference->m_uiObjectFlags >> 11) & 1;
-        if (bDisabled) bActive = false;
-    }
-    return bActive;
-}
 
 void AIPackage::SetStartPosition(NiPoint3* pPosition) {
     if (!m_pStartPosition) m_pStartPosition = new NiPoint3;
@@ -40,12 +30,9 @@ void AIPackageEscort::SetTargetFromObject(PhysicalObject* pObject) {
     }
 }
 
-// NOT MATCHING YET (0x005356e0): the inlined active test. The original keeps
-// the flag in cl and tests it again after the reference check; ours spills it
-// and branches early (as in AIPackage::SetTargetActorAsFriendIfActive).
 void AIPackageFollow::SetTargetFromObjectIfActive(PhysicalObject* pObject) {
     m_pTargetActor = (MobileActor*)pObject->GetMobile();
-    if (m_pTargetActor && IsActorActive(m_pTargetActor)) {
+    if (m_pTargetActor && m_pTargetActor->IsActiveInline()) {
         m_pTargetActor->AddFriendlyActor(m_pOwningActor);
     } else {
         m_bDone = true;

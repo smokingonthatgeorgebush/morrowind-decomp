@@ -1,6 +1,6 @@
 // ActorAnimationController: resetting, facing and playback speed.
 #include <game/actor_animation_controller.h>
-#include <game/mobile.h>
+#include <game/mobile_active.h>
 #include <game/reference.h>
 #include <game/render_properties.h>
 #include <ni/NiRefObject.h>
@@ -54,17 +54,9 @@ void ActorAnimationController::StopTurning() {
     m_ucUnknown99 = -1;
 }
 
-// NOT MATCHING YET (0x0053e160): the inlined active-actor test keeps its bool
-// in al; ours spills it to the stack. Helper functions with early returns and
-// a conditional expression were tried (54 to 57 bytes against 55).
-void ActorAnimationController::UpdateSounds() {
+void ActorAnimationController::UpdateSounds() {   // 0x0053e160
     m_pAnimationData->UpdateTextKeys(0);
-    bool bActive = m_pMobileActor->GetActorBit(2);
-    if (bActive && m_pMobileActor->m_pReference) {
-        bool bDisabled = (m_pMobileActor->m_pReference->m_uiObjectFlags >> 11) & 1;
-        if (bDisabled) bActive = false;
-    }
-    if (bActive) m_pMobileActor->UpdateLighting();
+    if (m_pMobileActor->IsActiveInline()) m_pMobileActor->UpdateLighting();
 }
 
 void ActorAnimationController::SetApproachSpeed(float fDistance) {

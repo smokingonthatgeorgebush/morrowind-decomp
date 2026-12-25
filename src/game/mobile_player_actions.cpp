@@ -28,7 +28,7 @@ void CellChange(PointArgument kPosition, PointArgument kOrientation, Cell* pCell
 void MobilePlayer::UpdateHealthState() {
     bool bDead = (m_uiActorFlags >> 15) & 1;
     if (bDead) {
-        FUN_00521ce0();
+        UpdateBehavior();
     } else if (m_kActionData.m_cAIBehaviorState == AI_BEHAVIOR_CORPSE_FALLING) {
         UpdateCorpseFalling();
     }

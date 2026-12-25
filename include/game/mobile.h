@@ -185,8 +185,6 @@ public:
     bool GetFlagAttacked() { return (m_uiActorFlags >> 17) & 1; }   // 0x0050f660 out of line
     void SetFlagBit28(bool bSet);                              // 0x0050f840: flag 0x10000000
     bool GetFlagBit28() { return (m_uiActorFlags >> 28) & 1; }
-    bool GetFlagBit4() { return (m_uiActorFlags >> 4) & 1; }
-    bool GetFlagBit6() { return (m_uiActorFlags >> 6) & 1; }
     bool GetFlagUnderwater() { return (m_uiActorFlags >> 11) & 1; }
     // A bit of m_uiActorFlags. Working name.
     bool GetActorBit(int iBit) { return (m_uiActorFlags >> iBit) & 1; }
@@ -502,8 +500,9 @@ public:
     EquipmentStack* AddAndEquipItem(BaseObject* pObject, ItemData* pItemData, int iCount);   // 0x0052d070
     // Ends the fights among this actor's friends, and its target's.
     void StopAlliesFighting();                                 // 0x005564f0: working name
-    // Sets +0x224 of the friends in the simulation, except where it is 3.
-    // Working name.
+    // m_cUnknown224 of the actor's friends that are in play: the first one's
+    // (-1 for no friend), and all of them, except where it is 3. Working names.
+    int GetFriendsState224();                                  // 0x00556de0
     void SetFriendsState224(int iState);                       // 0x00556e50
     // Working names. Back to the last good position.
     void StepBack();                                           // 0x005231e0
@@ -523,7 +522,6 @@ public:
     Statistic* GetFatigueStatistic();                          // 0x0050f760: &m_kFatigue
     int GetEffectAttribute(int iEffect);                       // 0x0050f7b0: m_aiEffectAttributes[i]
     void SetEffectAttribute(int iEffect, int iValue);          // 0x0050f7c0
-    int FUN_00556de0();                                        // 0x00556de0: -1 or 0 when it has none
     // The moment a swing lands: rolls the hit and the damage.
     void ResolveSwing();                                       // 0x00556810: working name
     void DamageReadiedWeapon();                                // 0x005583d0: working name
@@ -632,6 +630,7 @@ public:
     void ApplyEquippedConstantEffectEnchantments();            // 0x0052cf40
     // The signed angle in degrees from a facing to a point.
     float GetViewToPointWithFacing(float fFacing, NiPoint3* pPoint);   // 0x005264c0
+    void TurnToPoint(NiPoint3* pPoint);                        // 0x005265a0: working name
     void ClearUnknown1B8();                                       // drops what +0x1B8 refers to
     float CalculateSwimSpeed();                                // 0x005270b0
     float CalculateFlySpeed();                                 // 0x005271f0
@@ -734,7 +733,10 @@ public:
     void DropItem(BaseObject* pItem, ItemData* pItemData, int iCount, bool bMatchExact);   // 0x0052c460
     void WearItem(BaseObject* pItem, ItemData* pItemData, bool bAddItem, bool bUpdateGUI);   // 0x0052c770
     void ModFlee(int iDelta);                                  // 0x0054dce0
-    void FUN_00521ce0();                                       // 0x00521ce0
+    // Does what the actor is up to, while it can act. Working names.
+    void UpdateBehavior();                                     // 0x00521ce0
+    void PerformBehavior();                                    // 0x0052eaa0: by m_cAIBehaviorState
+    void ProcessCrimes();                                      // 0x00522040 (MWSE)
     // A dead or paralysed actor sinks; a dead one is then dropped from the
     // simulation. Working name.
     void UpdateCorpseFalling();                              // 0x0052e9c0

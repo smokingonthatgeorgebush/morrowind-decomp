@@ -5,13 +5,15 @@
 #include <game/mobile.h>
 #include <game/reference.h>
 
+static inline bool IsInSimulation(const MobileActor* pActor) {
+    return (pActor->m_uiActorFlags >> 2) & 1;
+}
+
+// Reads the flag twice, through a getter each time: that is what the original
+// code shows wherever this is inlined (docs/vc6-idioms.md).
 inline bool MobileActor::IsActiveInline() {
-    bool bActive = (m_uiActorFlags >> 2) & 1;
-    if (bActive && m_pReference) {
-        bool bDisabled = (m_pReference->m_uiObjectFlags >> 11) & 1;
-        if (bDisabled) bActive = false;
-    }
-    return bActive;
+    if (IsInSimulation(this) && m_pReference && m_pReference->GetDisabled()) return false;
+    return IsInSimulation(this);
 }
 
 #endif // GAME_MOBILE_ACTIVE_H
