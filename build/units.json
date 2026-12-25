@@ -151,6 +151,10 @@
         {
           "address": "0x00534d70",
           "name": "?SetTargetActorAsFriend@AIPackage@@QAEXPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x00535730",
+          "name": "?SetTargetActorAsFriendIfActive@AIPackage@@QAEXPAVMobileActor@@@Z"
         }
       ]
     },
@@ -169,6 +173,10 @@
         {
           "address": "0x00564e40",
           "name": "?AssignMobileActor@AIPlanner@@QAEXPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x00564fa0",
+          "name": "?AllowRestingNear@AIPlanner@@QAE_NXZ"
         },
         {
           "address": "0x00565350",
@@ -119017,6 +119025,54 @@
       ]
     },
     {
+      "source": "src/game/mobile_actor_orientation.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00524c50",
+          "name": "?SetFacing@MobileActor@@UAEXM@Z"
+        },
+        {
+          "address": "0x005265a0",
+          "name": "?TurnToPoint@MobileActor@@QAEXPAVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_behavior.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00521ce0",
+          "name": "?UpdateBehavior@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_friends_state.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00556de0",
+          "name": "?GetFriendsState224@MobileActor@@QAEHXZ"
+        },
+        {
+          "address": "0x00556e50",
+          "name": "?SetFriendsState224@MobileActor@@QAEXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/striking_range.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00554e50",
+          "name": "?IsInStrikingRange@@YA_NPAVMobileActor@@0PAMH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
@@ -120703,6 +120759,10 @@
           "name": "?SetTargetFromObject@AIPackageEscort@@QAEXPAVPhysicalObject@@@Z"
         },
         {
+          "address": "0x005356e0",
+          "name": "?SetTargetFromObjectIfActive@AIPackageFollow@@QAEXPAVPhysicalObject@@@Z"
+        },
+        {
           "address": "0x00535790",
           "name": "?SetStayPoint@AIPackageFollow@@QAEXPBVNiPoint3@@@Z"
         },
@@ -120727,6 +120787,10 @@
         {
           "address": "0x00535330",
           "name": "?Update@AIPackageEscort@@UAEXXZ"
+        },
+        {
+          "address": "0x005362b0",
+          "name": "?IsRunning@AIPackageActivate@@UAE_NXZ"
         },
         {
           "address": "0x00536480",
@@ -121199,6 +121263,10 @@
         {
           "address": "0x0053e020",
           "name": "?StopTurning@ActorAnimationController@@QAEXXZ"
+        },
+        {
+          "address": "0x0053e160",
+          "name": "?UpdateSounds@ActorAnimationController@@QAEXXZ"
         },
         {
           "address": "0x0053ec70",

@@ -2146,3 +2146,19 @@ out did not (`AIPath::WalkToNextPoint`).
 `NiPoint3 kMin; NiPoint3 kMax; kMin = NiPoint3::ZERO; kMax = NiPoint3::ZERO;`,
 with both declared first, differs from initialising each where it is declared
 (`AIPath::SetBounds`).
+
+## A flag tested twice around another test
+
+`shr eax,2; and al,1; je; ...; test dl,1; jne out; test al,al; je out` is a
+helper that returns the same flag twice, through an inline getter:
+`if (GetFlag() && pOther && pOther->GetDisabled()) return false; return GetFlag();`.
+VC6 keeps the getter's result in al and tests it again. With a `bool` local set
+in one place and cleared in another it spills the bool to the stack, or leaves
+early, whatever else changes. This is `MobileActor::IsActive` where it is
+inlined (`IsActiveInline`).
+
+## A loop that ends in je and jmp
+
+`call GetNext; test eax,eax; je end; jmp top`, where a `for` ends in a single
+`jne top`, is `if (p) do { ... } while (p);` with a `return` inside
+(`GetFriendsState224`).

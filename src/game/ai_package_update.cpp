@@ -2,21 +2,11 @@
 #include <game/actor_animation_controller.h>
 #include <game/ai_package.h>
 #include <game/global_variable.h>
-#include <game/mobile.h>
+#include <game/mobile_active.h>
 #include <game/reference.h>
 #include <game/world_controller.h>
 
 float __cdecl GetDistance(const NiPoint3* pFrom, const NiPoint3* pTo);   // 0x0053ad70
-
-// MobileActor::IsActive, inlined here by the original.
-static inline bool IsActorActive(MobileActor* pMobile) {
-    bool bActive = (pMobile->m_uiActorFlags >> 2) & 1;
-    if (bActive && pMobile->m_pReference) {
-        bool bDisabled = (pMobile->m_pReference->m_uiObjectFlags >> 11) & 1;
-        if (bDisabled) bActive = false;
-    }
-    return bActive;
-}
 
 // A negative duration is already over; zero never runs out.
 bool AIPackage::IsDurationOver() {
@@ -97,16 +87,15 @@ void AIPackageActivate::Update() {
     }
 }
 
-// NOT MATCHING YET (0x005362b0): the inlined active test, which ours spills
-// to a stack slot.
 bool AIPackageActivate::IsRunning() {
     if (m_bStarted || m_bDone) return true;
     m_bFinalized = false;
-    if (m_pOwningActor && IsActorActive(m_pOwningActor)) {
+    if (m_pOwningActor && m_pOwningActor->IsActiveInline()) {
         m_pOwningActor->GetAnimationController()->StopTurning();
         if (m_pTargetReference) {
             Cell* pCell = m_pTargetReference->GetCell();
-            if (!pCell || m_pOwningActor->GetCell() == pCell) {
+            MobileActor* pActor = m_pOwningActor;
+            if (!pCell || pActor->GetCell() == pCell) {
                 m_kTargetPosition = m_pTargetReference->m_kPosition;
                 m_pOwningActor->m_kActionData.m_kWalkDestination = m_kTargetPosition;
                 m_bStarted = true;

@@ -25,10 +25,10 @@ void MobileObject::SetReference(BaseObject* pObject) {
 void MobileObject::JumpingFalling(bool bFalling) {
     if (bFalling) {
         m_usMovementFlags |= 0x4000;
-        if (!GetFlagBit4()) SetUseAirPhysicsFlag();
+        if (!GetActorBit(4)) SetUseAirPhysicsFlag();
     } else {
         m_usMovementFlags &= ~0x4000;
-        if (GetFlagBit4() && !GetMovementBit(15)) ClearUseAirPhysicsFlag();
+        if (GetActorBit(4) && !GetMovementBit(15)) ClearUseAirPhysicsFlag();
         *(NiPoint3*)m_afVelocity = NiPoint3::ZERO;
     }
 }

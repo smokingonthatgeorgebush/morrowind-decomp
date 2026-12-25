@@ -90,10 +90,10 @@ int MobileNPC::GetDispositionRaw() {
 void MobileObject::SetSlopeSliding(bool bSliding) {
     if (bSliding) {
         m_usMovementFlags |= 0x8000;
-        if (!GetFlagBit4()) SetUseAirPhysicsFlag();
+        if (!GetActorBit(4)) SetUseAirPhysicsFlag();
     } else {
         m_usMovementFlags &= ~0x8000;
-        if (GetFlagBit4() && !GetMovementBit(14)) ClearUseAirPhysicsFlag();
+        if (GetActorBit(4) && !GetMovementBit(14)) ClearUseAirPhysicsFlag();
     }
 }
 
@@ -113,7 +113,7 @@ void MobileObject::SetLevitating(bool bLevitating) {
     if (IsActor() && ((MobileActor*)this)->m_kActionData.m_cAIBehaviorState == AI_BEHAVIOR_CORPSE_FALLING) bBlocked = true;
     if (bLevitating && !bBlocked) {
         m_usMovementFlags |= 0x2000;
-        if (GetFlagBit4()) ClearUseAirPhysicsFlag();
+        if (GetActorBit(4)) ClearUseAirPhysicsFlag();
         SetConstantVelocity(NiPoint3::ZERO);
         if (GetMovementBit(14)) JumpingFalling(false);
         if (GetMovementBit(12)) SetJumping(false);
@@ -137,7 +137,7 @@ void MobileActor::WaterImpact(bool bEntering) {
 
 void MobileActor::SetActorFlag40(bool bSet) {
     MobileObject::SetActorFlag40(bSet);
-    if (GetFlagBit6()) {
+    if (GetActorBit(6)) {
         m_uiActorFlags &= ~0x200000;
         m_pCollidingReference = 0;
     }
