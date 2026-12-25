@@ -22,7 +22,7 @@ void ProcessManager::ResetActor(MobileActor* pActor) {   // 0x00570f40
     pOriginal->m_uiTargetID = pReference->m_uiTargetID;
     Cell* pCell = pReference->GetCell();
     unsigned int uiReferenceID = pReference->m_uiTargetID;
-    if (!pCell->ReadOriginalReference(pReference->GetSourceMod(), pOriginal, uiReferenceID)) kPosition = NiPoint3::ZERO;
+    if (!pCell->ReloadReference(pReference->GetSourceMod(), pOriginal, uiReferenceID)) kPosition = NiPoint3::ZERO;
     else kPosition = pOriginal->m_kPosition;
     if (!IsSamePoint(kPosition, NiPoint3::ZERO) && kPosition.x != FLT_MAX) {
         pActor->GetAnimationController()->StopTurning();

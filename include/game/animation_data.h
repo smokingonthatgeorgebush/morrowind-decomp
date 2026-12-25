@@ -71,6 +71,8 @@ public:
     void PoseLowerBody(unsigned char ucGroup, int iBodyPart, int iStartFlag);   // 0x00470d40
     void Update(class Reference* pReference, float fDeltaTime, float fTiming, int iUnknown1, int iUnknown2);   // 0x0046c860
     void UpdateTextKeys(int iUnknown);       // 0x0046e970: working name
+    // Turns the head of pReference, whose animation this is, to pTarget (MWSE).
+    void HeadTracking(Reference* pReference, Reference* pTarget);   // 0x0046f910
     bool HasAnimGroupLayer(unsigned char ucGroup);   // 0x00470a50: working name
 
     // Adds how far the root bone moved from *pPosition, unless

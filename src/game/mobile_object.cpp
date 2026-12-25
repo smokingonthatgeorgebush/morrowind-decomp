@@ -10,6 +10,7 @@
 #include <game/mob_manager.h>
 #include <game/mobile_active.h>
 #include <game/reference.h>
+#include <game/vector3.h>
 #include <game/world_controller.h>
 #include <ni/NiCollisionGroup.h>
 #include <ni/NiNode.h>
@@ -244,12 +245,9 @@ void MobileObject::UpdateConstantVelocity(const NiPoint3& kVelocity) {
     SetActorFlag8(!IsZeroPoint(GetWorldVelocity(pNode)));
 }
 
-// NOT MATCHING YET (0x0055ffc0): 384 bytes against 388. Only the distance
-// differs: the original keeps z and y on the x87 stack across the square root
-// (fld st(0); fmul st,st(1)), ours multiplies them from memory. Tried: locals,
-// arrays, structs and by-value parameters for the difference, every order of
-// the sum, a running sum, and inline length and dot product helpers.
-void MobileObject::EnterLeaveSimulationByDistance() {
+// Takes the object out of the simulation when it is too far from the player or
+// in another interior, and back in otherwise.
+void MobileObject::EnterLeaveSimulationByDistance() {   // 0x0055ffc0
     if (!g_pWorldController->GetMobilePlayer()) {
         EnterLeaveSimulation(false);
         return;
@@ -266,12 +264,10 @@ void MobileObject::EnterLeaveSimulationByDistance() {
     Reference* pPlayer = g_pWorldController->GetMobilePlayer()->m_pReference;
     const NiPoint3* pTo = &pPlayer->m_kPosition;
     const NiPoint3* pFrom = &m_pReference->m_kPosition;
-    NiPoint3 kDiff;
-    kDiff.x = pTo->x - pFrom->x;
-    kDiff.y = pTo->y - pFrom->y;
-    kDiff.z = pTo->z - pFrom->z;
+    Vector3 kToPlayer;
+    kToPlayer.Set(pTo->x - pFrom->x, pTo->y - pFrom->y, pTo->z - pFrom->z);
     float fLimit = g_pGame->m_fRenderDistance;
-    float fDistance = sqrt(kDiff.y * kDiff.y + kDiff.z * kDiff.z + kDiff.x * kDiff.x);
+    float fDistance = kToPlayer.GetLength();
     m_fSimulationDistance = fDistance;
     if (fLimit < 4912.0f) fLimit = 4912.0f;
     if (fDistance > fLimit) {

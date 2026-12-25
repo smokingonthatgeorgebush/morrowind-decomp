@@ -115,9 +115,10 @@ public:
     char* m_pBuffer;                       // +0x214: working name
     unsigned int m_uiBufferSize;           // +0x218
     int m_i21C;                            // +0x21C
-    int m_i220;                            // +0x220
-    Cell* m_pCell224;                      // +0x224
-    int m_i228;                            // +0x228
+    // Where a cell was last read from this file. Working names.
+    unsigned int m_uiCellRecordOffset;     // +0x220
+    Cell* m_pCellOfRecord;                 // +0x224
+    unsigned int m_uiCellSearchOffset;     // +0x228: where to go on looking for a reference, or 0
     RecordHeader m_kCurrentFormHeader;     // +0x22C
     SubrecordHeader m_kCurrentChunkHeader; // +0x23C
     unsigned int m_uiFileSize;             // +0x244: upper bound checked by SetFilePointer

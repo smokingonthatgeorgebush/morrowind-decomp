@@ -4,6 +4,7 @@
 // does too.
 #include <windows.h>
 #include <game/tes3_file.h>
+#include <stdio.h>
 #include <string.h>
 #include <game/body_part.h>
 #include <game/body_part_manager.h>
@@ -12,7 +13,6 @@
 #include <game/node_transform.h>
 #include <game/object_type.h>
 #include <ni/NiNode.h>
-#include <stdio.h>
 #include <game/body_part_nodes.h>
 #include <game/data_handler.h>
 #include <game/empty_node.h>

@@ -3013,6 +3013,10 @@
           "name": "?GetFacing@MobileObject@@QAEMXZ"
         },
         {
+          "address": "0x0055ffc0",
+          "name": "?EnterLeaveSimulationByDistance@MobileObject@@QAEXXZ"
+        },
+        {
           "address": "0x005615a0",
           "name": "?OnActorCollision@MobileObject@@UAEXH@Z"
         },
@@ -119701,6 +119705,100 @@
         {
           "address": "0x0049eed0",
           "name": "?DetachLight@CreatureInstance@@QAEXPAVReference@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/process_manager_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0056f4d0",
+          "name": "?Update@ProcessManager@@QAEXXZ"
+        },
+        {
+          "address": "0x0056f8b0",
+          "name": "?IsPlayerNoticed@ProcessManager@@QAE_NPAH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_alert_allies.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00556320",
+          "name": "?AlertAlliesAgainst@MobileActor@@QAEXPAV1@0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/cell_reload_reference.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004e0ab0",
+          "name": "?ReloadReference@Cell@@QAE_NPAVTES3File@@PAVReference@@I@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/place_position.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0045d490",
+          "name": "?GetPlacePositionNear@@YAPAVNiPoint3@@PAV1@PAVMobileObject@@PAVPhysicalObject@@MH@Z"
+        },
+        {
+          "address": "0x0045d960",
+          "name": "?GetPlacePosition@@YAPAVNiPoint3@@PAV1@PAVReference@@PAVPhysicalObject@@MH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/collision_prop_velocity.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00551af0",
+          "name": "?PropTransferVelocity@CollisionResolver@@QAEXPAVMobileObject@@PAUCollision@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_projectile_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005731c0",
+          "name": "?UpdateVisuals@MobileProjectile@@UAEXXZ"
+        },
+        {
+          "address": "0x005735e0",
+          "name": "?GatherCollisions@MobileProjectile@@UAEXM@Z"
+        },
+        {
+          "address": "0x00574180",
+          "name": "?InitPhysics@MobileSpellProjectile@@UAEXMM@Z"
+        },
+        {
+          "address": "0x00574ba0",
+          "name": "?UpdateVisuals@MobileSpellProjectile@@UAEXXZ"
+        },
+        {
+          "address": "0x00574c20",
+          "name": "?OnActorCollision@MobileSpellProjectile@@UAEXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_object_orientation.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00561920",
+          "name": "?GetOrientation@MobileObject@@UAE?AVNiMatrix3@@XZ"
         }
       ]
     },
