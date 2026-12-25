@@ -30,7 +30,7 @@ void MobileActor::OnDeath() {
     if (ShouldBodyFloat(this)) WaterImpact(true);
     if (!GetMovementSwimming() && !GetMovementBit(13)) g_pWorldController->m_pMobManager->RemoveMob(m_pReference);
     if (m_cUnknown224 == 3) {
-        m_pReference->SetActionFlag(0x40);
+        m_pReference->SetActionFlag(ACTION_FLAG_ON_MURDER);
         m_cUnknown224 = -1;
     }
     if (GetMovementSwimming() && m_kActionData.m_cAIBehaviorState != AI_STATE_DEAD_SWIMMING) {
@@ -80,7 +80,7 @@ void MobileActor::OnDeath() {
     m_kActionData.m_ucPhysicalAttackType = 0;
     m_kActionData.m_ucAnimGroupBlocking = 0xFF;
     m_kActionData.m_ucAnimSectionCurrentAction = 0;
-    m_pReference->SetActionFlag(0x10);
+    m_pReference->SetActionFlag(ACTION_FLAG_ON_DEATH);
     g_pWorldController->m_pVFXManager->RemoveForReference(m_pReference);
     g_pWorldController->m_pMagicInstanceController->RetireMagicCastedByActor(m_pReference);
     g_pWorldController->m_pPlayerKills->RecordKill(this);

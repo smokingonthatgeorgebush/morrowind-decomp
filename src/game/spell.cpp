@@ -13,6 +13,7 @@
 #include <stdlib.h>
 #include <game/magic_effect.h>
 #include <game/string_buffer.h>
+#include <game/object_type.h>
 
 Spell::Spell() {
     m_pcName = 0;
@@ -24,7 +25,7 @@ Spell::Spell() {
     memset(&m_cCastType, 0, 0xC8);   // everything after the name
     m_usSpellFlags |= 1;
     for (int i = 0; i < 8; i++) m_akEffects[i].m_sEffectID = -1;
-    m_kObjectType.m_iType = 0x4C455053;   // SPEL
+    m_kObjectType.m_iType = OBJECT_TYPE_SPELL;
 }
 
 Spell::~Spell() {

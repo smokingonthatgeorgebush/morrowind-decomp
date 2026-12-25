@@ -5,6 +5,7 @@
 #include <string.h>
 #include <game/iterated_list.h>
 #include <game/ui.h>
+#include <game/object_type.h>
 
 #pragma intrinsic(abs, memset)
 
@@ -208,7 +209,7 @@ bool UI_AskBeforeLeaving() {                    // 0x005fe070
 }
 
 extern UI_ID g_idMenuScroll;                // 0x007d5e38
-extern int g_iUnknown7D5EF4;                       // 0x007d5ef4
+extern class Reference* g_pScrollReference;           // 0x007d5ef4: the scroll being read
 extern bool g_bUnknown7D5EF0;                    // 0x007d5ef0
 bool __cdecl CancelDeferredCall(int iA, int iB, int iC, int iD, int iE);   // 0x005d25b0
 void UI_ClearMagicLists();                      // 0x005ad630
@@ -216,14 +217,14 @@ void UI_ClearMagicLists();                      // 0x005ad630
 bool UI_CloseScroll() {                     // 0x00613a60
     UI_FindMenu(g_idMenuInventory);
     CancelDeferredCall(0, 0, 0, 0, 0);
-    if (g_iUnknown7D5EF4 || g_bUnknown7D5EF0) {
+    if (g_pScrollReference || g_bUnknown7D5EF0) {
         LeaveServiceMode((unsigned short)g_idMenuScroll);
     }
-    g_iUnknown7D5EF4 = 0;
+    g_pScrollReference = 0;
     g_bUnknown7D5EF0 = false;
     Element* pMenu = UI_FindMenu(g_idMenuScroll);
     if (pMenu) delete pMenu;
-    g_iUnknown7D5EF4 = 0;
+    g_pScrollReference = 0;
     UI_ClearMagicLists();
     PlayPageSound("Scroll");
     return true;
@@ -310,7 +311,7 @@ void UI_CloseContentsMenu() {                   // 0x005b46b0
         UI_SaveMenuPosition(pOpen, 0);
         PropertyKey kKey = *(PropertyKey*)&g_idMenuContents_ObjectRefr;
         OpenReference* pReference = (OpenReference*)pOpen->GetProperty(kKey, 8, 0, 0).m_pPointer;
-        if (((TaggedRecord*)pReference->m_pRecord)->m_kTag.GetTag() == 0x544E4F43) {
+        if (((TaggedRecord*)pReference->m_pRecord)->m_kTag.GetTag() == OBJECT_TYPE_CONTAINER) {
             ((ContainerRecordView*)pReference->m_pRecord)->OnClose(pReference, 0);
         }
         g_pContentsRoot->m_pSink->Play(4);

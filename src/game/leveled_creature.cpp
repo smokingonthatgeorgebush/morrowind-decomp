@@ -12,10 +12,11 @@
 #include <game/ui.h>
 #include <game/util.h>
 #include <game/world_controller.h>
+#include <game/object_type.h>
 
 LeveledCreature::LeveledCreature() {
     PhysicalObject::SetID(0);
-    m_kObjectType.m_iType = 0x4356454C;   // LEVC
+    m_kObjectType.m_iType = OBJECT_TYPE_LEVELED_CREATURE;
     m_pItemList = new IteratedList;
     m_iItemCount = 0;
     m_uiFlags = 0;

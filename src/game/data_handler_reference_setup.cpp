@@ -3,6 +3,7 @@
 #include <game/data_handler.h>
 #include <game/mobile.h>
 #include <game/reference.h>
+#include <game/object_type.h>
 #include <ni/NiAVObject.h>
 #include <ni/NiPoint3.h>
 
@@ -15,11 +16,11 @@ void DataHandler::SetupReferenceInCell(Reference* pReference) {
     int iType = pReference->m_pBaseObject->m_kObjectType.Get();
     if (pReference->GetDisabled()) {
         pReference->m_spSceneNode->SetAppCulled(true);
-        if (pReference->GetAttachedMobileObject() && (iType == 0x5F43504E || iType == 0x41455243)) {   // NPC_, CREA
+        if (pReference->GetAttachedMobileObject() && (iType == OBJECT_TYPE_NPC || iType == OBJECT_TYPE_CREATURE)) {
             pReference->GetAttachedMobileObject()->EnterLeaveSimulation(false);
         }
     }
-    if (iType != 0x4356454C && m_pCurrentInteriorCell) {   // LEVC
+    if (iType != OBJECT_TYPE_LEVELED_CREATURE && m_pCurrentInteriorCell) {
         NiPoint3 kMin;
         NiPoint3* pMin = pReference->GetBoundingBoxMin(&kMin);
         if (pMin->x != NiPoint3::ZERO.x || pMin->y != NiPoint3::ZERO.y || pMin->z != NiPoint3::ZERO.z) {

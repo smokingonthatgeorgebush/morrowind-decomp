@@ -202,10 +202,10 @@ public:
     static Element* AllocateChild();               // 0x0057b390: working name; allocates and constructs an element
     void AttachChild(Element* pChild, int iUnknown);   // adds a child
     short RemoveChild(Element* pChild);             // 0x0057b4a0 (working name): 0x8002/0x8003 on failure
-    void CallHandler5D(UI_ID idEvent, int iA, unsigned char ucType);   // 0x00582980: working name; calls the pointer in UI_PROPERTY_POST_PROCESS_SET
+    void CallPostSetHandler(UI_ID idEvent, int iA, unsigned char ucType);   // 0x00582980: working name; calls the pointer in UI_PROPERTY_POST_PROCESS_SET
     // Asks the handler in UI_PROPERTY_PRE_PROCESS_SET whether a property may change;
     // it may rewrite the type. Working name.
-    bool CallHandler5C(UI_ID id, int iValue, unsigned char* pucType);   // 0x00582010
+    bool CallPreSetHandler(UI_ID id, int iValue, unsigned char* pucType);   // 0x00582010
     // Stores a property value without the handlers. Working name.
     void SetPropertyRaw(UI_ID id, int iValue, unsigned char ucType);   // 0x005829c0
     void ReaddToParent();                          // 0x00583400: working name; takes itself out of its parent and adds itself back

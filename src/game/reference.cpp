@@ -53,7 +53,7 @@
 Reference::Reference() {
     memset(&m_pBaseObject, 0, 0x1C);   // base object, orientation, position
     m_pAttachments = 0;
-    m_kObjectType.m_iType = 0x52464552;   // REFR
+    m_kObjectType.m_iType = OBJECT_TYPE_REFERENCE;
     m_uiSourceID = 0;
     m_uiTargetID = 0;
     m_spSceneCollisionRoot = 0;
@@ -225,10 +225,10 @@ MobileObject* Reference::GetAttachedMobileObject() {
 Attachment* Reference::SetMobileActorAttachment(MobileObject* pMobile) {
     if (m_pBaseObject && pMobile) {
         switch (m_pBaseObject->m_kObjectType.Get()) {
-        case 0x50414557:  // WEAP
-        case 0x41455243:  // CREA
-        case 0x4f4d4d41:  // AMMO
-        case 0x5f43504e:  // NPC_
+        case OBJECT_TYPE_WEAPON:
+        case OBJECT_TYPE_CREATURE:
+        case OBJECT_TYPE_AMMO:
+        case OBJECT_TYPE_NPC:
             break;
         default:
             ReportWarning(DAT_007a874c, m_pBaseObject->GetObjectID());
@@ -258,10 +258,10 @@ Attachment* Reference::SetMobileActorAttachment(MobileObject* pMobile) {
 MobileObject* Reference::SetMobile(MobileObject* pMobile) {
     if (m_pBaseObject && pMobile) {
         switch (m_pBaseObject->m_kObjectType.Get()) {
-        case 0x50414557:  // WEAP
-        case 0x41455243:  // CREA
-        case 0x4f4d4d41:  // AMMO
-        case 0x5f43504e:  // NPC_
+        case OBJECT_TYPE_WEAPON:
+        case OBJECT_TYPE_CREATURE:
+        case OBJECT_TYPE_AMMO:
+        case OBJECT_TYPE_NPC:
             break;
         default:
             ReportWarning(DAT_007a874c, m_pBaseObject->GetObjectID());
@@ -367,7 +367,7 @@ ScriptVariables* Reference::GetScriptVariables() {
 Reference* Reference::GetLeveledBaseReference() {
     Attachment* p = GetAttachment(ATTACHMENT_LEVELED_BASE);
     int iType = m_pBaseObject->m_kObjectType.Get();
-    if ((iType == 0x41455243 /* CREA */ || iType == 0x4356454C /* LEVC */ || iType == 0x5F43504E /* NPC_ */) && p) {
+    if ((iType == OBJECT_TYPE_CREATURE || iType == OBJECT_TYPE_LEVELED_CREATURE || iType == OBJECT_TYPE_NPC) && p) {
         return (Reference*)p->m_pData;
     }
     return 0;
@@ -436,8 +436,8 @@ void Reference::UpdateAnimationStateAttachment() {
     Attachment* pAnimation = GetAttachment(ATTACHMENT_ANIMATION);
     if (!pAnimation) return;
     switch (m_pBaseObject->m_kObjectType.Get()) {
-    case 0x41455243:   // CREA
-    case 0x5F43504E:   // NPC_
+    case OBJECT_TYPE_CREATURE:
+    case OBJECT_TYPE_NPC:
         {
             Attachment* pActorData = GetAttachment(ATTACHMENT_ACTOR_DATA);
             if (!pActorData || !pActorData->m_pData) return;
@@ -448,7 +448,7 @@ void Reference::UpdateAnimationStateAttachment() {
             if (!(unsigned char)((MobileActor*)GetAttachedMobileObject())->IsAttackingOrCasting()) return;
         }
         break;
-    case 0x49544341:   // ACTI
+    case OBJECT_TYPE_ACTIVATOR:
         break;
     default:
         return;
@@ -731,7 +731,7 @@ inline void Reference::RemoveLeveledBaseAttachment() {
     Attachment* p = GetAttachment(ATTACHMENT_LEVELED_BASE);
     if (p) {
         if (p->m_pData) {
-            if (m_pBaseObject->m_kObjectType.Get() == 0x4356454C /* LEVC */) ((Reference*)p->m_pData)->SetLeveledBaseReference(0, true);
+            if (m_pBaseObject->m_kObjectType.Get() == OBJECT_TYPE_LEVELED_CREATURE) ((Reference*)p->m_pData)->SetLeveledBaseReference(0, true);
             else ((Reference*)p->m_pData)->SetLeveledBaseReference(0, false);
         }
         RemoveAttachment(p);
@@ -768,7 +768,7 @@ void Reference::UpdateEquippedModel() {
     PhysicalObject* pBase = GetBaseObject();
     if (pMobile == g_pWorldController->GetMobilePlayer()) pBase = ((MobileNPC*)g_pWorldController->GetMobilePlayer())->m_pNPCInstance;
     switch (m_pBaseObject->m_kObjectType.Get()) {
-    case 0x41455243:   // CREA
+    case OBJECT_TYPE_CREATURE:
         if (pMobile->m_pReadiedShield) {
             ((CreatureInstance*)pBase)->FUN_0049eb30(this);
         } else if (pMobile->m_pTorchSlot) {
@@ -779,7 +779,7 @@ void Reference::UpdateEquippedModel() {
             }
         }
         break;
-    case 0x5F43504E:   // NPC_
+    case OBJECT_TYPE_NPC:
         if (pMobile->m_cActorType == 2 && this == pMobile->GetReference()) ((MobilePlayer*)pMobile)->m_pFirstPersonReference->UpdateEquippedModel();
         if (pBodyParts) {
             EquipmentStack* pShield = pMobile->m_pReadiedShield;
@@ -820,13 +820,13 @@ void Reference::UpdateShield() {
         pMobile->SetTorchSlot(0);
     }
     switch (m_pBaseObject->m_kObjectType.Get()) {
-    case 0x41455243:   // CREA
+    case OBJECT_TYPE_CREATURE:
         if (!((Actor*)m_pBaseObject)->GetCloneShared()) {
             ((CreatureInstance*)m_pBaseObject)->DetachEffectNode(this);
             ((CreatureInstance*)m_pBaseObject)->FUN_0049eed0(this);
         }
         break;
-    case 0x5F43504E: { // NPC_
+    case OBJECT_TYPE_NPC: {
         Attachment* p = GetAttachment(ATTACHMENT_BODY_PART_MANAGER);
         if (p) ((BodyPartManager*)p->m_pData)->RemoveActiveBodyPart(2, 10, true, 0);
         if (pMobile && pMobile->m_cActorType == 2 && this == pMobile->m_pReference) ((MobilePlayer*)pMobile)->m_pFirstPersonReference->UpdateShield();
@@ -855,10 +855,10 @@ void Reference::DetachWeaponNodes(bool bUpdateOffhand) {
     MobileActor* pMobile = (MobileActor*)GetAttachedMobileObject();
     if (!pMobile) return;
     switch (m_pBaseObject->m_kObjectType.Get()) {
-    case 0x41455243:   // CREA
+    case OBJECT_TYPE_CREATURE:
         if (!((Actor*)m_pBaseObject)->GetCloneShared()) ((CreatureInstance*)m_pBaseObject)->DetachSoundNode(this);
         break;
-    case 0x5F43504E: { // NPC_
+    case OBJECT_TYPE_NPC: {
         Attachment* p = GetAttachment(ATTACHMENT_BODY_PART_MANAGER);
         if (p) ((BodyPartManager*)p->m_pData)->RemoveThrownWeapon();
         if (pMobile->m_cActorType == 2 && this == pMobile->m_pReference) ((MobilePlayer*)pMobile)->m_pFirstPersonReference->DetachWeaponNodes(true);
@@ -879,7 +879,7 @@ void Reference::AttachWeaponNodes() {
     Attachment* pBodyParts = GetAttachment(ATTACHMENT_BODY_PART_MANAGER);
     if (!pMobile) return;
     switch (m_pBaseObject->m_kObjectType.Get()) {
-    case 0x41455243:   // CREA
+    case OBJECT_TYPE_CREATURE:
         ((CreatureInstance*)m_pBaseObject)->FUN_0049ea60(this);
         if (pMobile->m_pReadiedWeapon && pMobile->m_pReadiedWeapon->m_pObject) {
             int iType = ((Weapon*)pMobile->m_pReadiedWeapon->m_pObject)->m_cWeaponType;
@@ -890,7 +890,7 @@ void Reference::AttachWeaponNodes() {
             }
         }
         break;
-    case 0x5F43504E:   // NPC_
+    case OBJECT_TYPE_NPC:
         if (pMobile->m_cActorType == 2 && this == pMobile->m_pReference) ((MobilePlayer*)pMobile)->m_pFirstPersonReference->AttachWeaponNodes();
         if (pBodyParts && pMobile->m_pReadiedWeapon && pMobile->GetFlagWeaponDrawn()) ((BodyPartManager*)pBodyParts->m_pData)->FUN_00473170(pMobile->m_pReadiedWeapon->m_pObject);
         break;
@@ -899,19 +899,14 @@ void Reference::AttachWeaponNodes() {
     pMobile->UpdateOffhand();
 }
 
-// NOT MATCHING YET (0x004e8450): one x87 store is scheduled differently. The
-// original stores entry [1][1] (fstp) before pushing iFemale for GetHeight;
-// VC6 here pushes first. The height local already puts the [2][2] store after
-// the operator* pushes, as in the original. Tried: both chain orders, a weight
-// local (chained and separate), [1][1] copied from [0][0], both values in
-// locals (spills), and a second IsFemale call. GetAdjustedRotation has the
-// same pattern.
+// The local rotation from the orientation, or from the attached one, which can
+// also be applied the other way round; an NPC's race scales it.
 NiMatrix3 Reference::GetRotationMatrix(bool bReverse) {
     NiMatrix3 kResult(g_kIdentityMatrix);
     NiMatrix3 kRotation;
     NiPoint3* pPosition = GetPositionFromAttachment();
-    if (pPosition && m_pBaseObject->m_kObjectType.Get() != 0x5F43504E /* NPC_ */
-        && m_pBaseObject->m_kObjectType.Get() != 0x41455243 /* CREA */) {
+    if (pPosition && m_pBaseObject->m_kObjectType.Get() != OBJECT_TYPE_NPC
+        && m_pBaseObject->m_kObjectType.Get() != OBJECT_TYPE_CREATURE) {
         // The attachment's orientation follows its position.
         kRotation.MakeXRotation(pPosition[1].x);
         if (bReverse) kResult = kRotation * kResult;
@@ -930,12 +925,13 @@ NiMatrix3 Reference::GetRotationMatrix(bool bReverse) {
         kRotation.MakeZRotation(m_kOrientation.z);
         kResult = kResult * kRotation;
     }
-    if (m_pBaseObject->m_kObjectType.Get() == 0x5F43504E /* NPC_ */
+    if (m_pBaseObject->m_kObjectType.Get() == OBJECT_TYPE_NPC
         && (!g_pWorldController->GetMobilePlayer() || this != g_pWorldController->GetMobilePlayer()->m_pFirstPersonReference)) {
         NiMatrix3 kScale(g_kDefaultOrientation);
         Race* pRace = m_pBaseObject->GetRace();
         int iFemale = m_pBaseObject->IsFemale();
-        kScale.m_pEntry[1][1] = kScale.m_pEntry[0][0] = pRace->GetWeightScale(iFemale);
+        // The parentheses decide when the second store happens.
+        kScale.m_pEntry[1][1] = (kScale.m_pEntry[0][0] = pRace->GetWeightScale(iFemale));
         float fHeight = pRace->GetHeight(iFemale);
         kScale.m_pEntry[2][2] = fHeight;
         kResult = kResult * kScale;
@@ -948,10 +944,12 @@ NiMatrix3 Reference::GetRotationMatrix(bool bReverse) {
 // height's fstp lands before the first argument push. Tried: ternaries on
 // bInverse, float locals, the locals declared first (either order), a nested
 // if with an early return, GetBaseObject(), and a base-object local (right
-// registers, but it caches the base pointer the original reloads).
+// registers, but it caches the base pointer the original reloads). Parentheses
+// around the inner assignment, which GetRotationMatrix needed, fix the height's
+// store here too; the registers stay swapped.
 NiMatrix3 Reference::GetAdjustedRotation(const NiMatrix3& kRotation, bool bInverse) {
     NiMatrix3 kResult(kRotation);
-    if (m_pBaseObject->m_kObjectType.Get() == 0x5F43504E /* NPC_ */
+    if (m_pBaseObject->m_kObjectType.Get() == OBJECT_TYPE_NPC
         && (!g_pWorldController->GetMobilePlayer() || this != g_pWorldController->GetMobilePlayer()->m_pFirstPersonReference)) {
         NiMatrix3 kScale(g_kDefaultOrientation);
         Race* pRace = m_pBaseObject->GetRace();
@@ -961,7 +959,7 @@ NiMatrix3 Reference::GetAdjustedRotation(const NiMatrix3& kRotation, bool bInver
             kScale.m_pEntry[1][1] = kScale.m_pEntry[0][0] = 1.0f / pRace->GetWeightScale(iFemale);
             fHeight = 1.0f / pRace->GetHeight(iFemale);
         } else {
-            kScale.m_pEntry[1][1] = kScale.m_pEntry[0][0] = pRace->GetWeightScale(iFemale);
+            kScale.m_pEntry[1][1] = (kScale.m_pEntry[0][0] = pRace->GetWeightScale(iFemale));
             fHeight = pRace->GetHeight(iFemale);
         }
         kScale.m_pEntry[2][2] = fHeight;
@@ -995,7 +993,7 @@ Cell* Reference::GetCell() {
 }
 
 bool Reference::IsKeyReference() {
-    if (m_pBaseObject && m_pBaseObject->m_kObjectType.Get() == 0x4353494D) {   // 'MISC'
+    if (m_pBaseObject && m_pBaseObject->m_kObjectType.Get() == OBJECT_TYPE_MISC_ITEM) {
         return ((Misc*)m_pBaseObject)->IsKey();
     }
     return false;

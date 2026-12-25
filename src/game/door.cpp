@@ -10,6 +10,7 @@
 #include <game/data_handler.h>
 #include <game/string_buffer.h>
 #include <game/record_script.h>
+#include <game/object_type.h>
 
 Door::Door() {
     memset(m_szModel, 0, sizeof(m_szModel));
@@ -18,7 +19,7 @@ Door::Door() {
     g_pcAnimGroupListName = "objDOOR animGroup List";
     m_pOpenSound = 0;
     m_pCloseSound = 0;
-    m_kObjectType.m_iType = 0x524F4F44;   // DOOR
+    m_kObjectType.m_iType = OBJECT_TYPE_DOOR;
     SetSharedStrings(true);
 }
 

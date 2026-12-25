@@ -1,6 +1,7 @@
 // Small helpers for the DirectInput device, files and a few lists. Class and
 // member names are working names unless a header already has the class.
 #include <game/iterated_list.h>
+#include <game/object_type.h>
 #include <ni/NiRefObject.h>
 
 typedef struct _iobuf FILE;
@@ -272,7 +273,7 @@ public:
 bool ReferenceHolder::Attach() {
     ContainerObject* pObject = m_pObject;
     if (pObject) {
-        if (pObject->m_kTag.Get() == 0x52464552 && pObject->FindActor()) AttachReference(pObject);
+        if (pObject->m_kTag.Get() == OBJECT_TYPE_REFERENCE && pObject->FindActor()) AttachReference(pObject);
         return true;
     }
     return false;

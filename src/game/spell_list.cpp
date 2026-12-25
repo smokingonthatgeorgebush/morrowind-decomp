@@ -5,10 +5,11 @@
 #include <game/tes3_file.h>
 #include <game/activator.h>
 #include <game/data_handler.h>
+#include <game/object_type.h>
 #include <stdlib.h>
 
 bool SpellList::AddByObject(Spell* pSpell) {
-    if (pSpell->m_kObjectType.Get() != 0x4C455053 /* SPEL */) return false;
+    if (pSpell->m_kObjectType.Get() != OBJECT_TYPE_SPELL) return false;
     m_bHasSpells = true;
     for (IteratedList::Node* p = m_kList.GetFirst(); p; p = m_kList.GetNext()) {
         if (p->m_pData == pSpell) return false;
@@ -56,7 +57,7 @@ bool SpellList::AddByID(const char* pcID) {
     if (!strlen(pcID)) return false;
     if (m_bHasSpells) {
         BaseObject* pObject = g_pDataHandler->m_pNonDynamicData->ResolveObject(pcID);
-        if (!pObject || pObject->m_kObjectType.Get() != 0x4C455053 /* SPEL */) return false;
+        if (!pObject || pObject->m_kObjectType.Get() != OBJECT_TYPE_SPELL) return false;
         return AddByObject((Spell*)pObject);
     }
     for (IteratedList::Node* pNode = m_kList.GetFirst(); pNode; pNode = m_kList.GetNext()) {

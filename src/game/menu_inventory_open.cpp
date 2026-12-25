@@ -6,6 +6,7 @@
 #include <game/object.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
+#include <game/object_type.h>
 
 extern UI_ID g_idMenuInventory_Container;           // 0x007d398a
 extern UI_ID g_idMenuInventory_ObjectContainer;     // 0x007d3ab4
@@ -41,13 +42,13 @@ void UI_RefreshInventoryMenu() {   // 0x005ca900
         pMenu->TimingUpdate();
         LoadMenuPosition(pMenu, 0);
         pMenu->SetProperty((Property)(unsigned short)g_idMenuInventory_ObjectContainer, (int)pPlayer, 8);
-        if (pPlayer->m_kObjectType.Get() == 0x41455243) {
+        if (pPlayer->m_kObjectType.Get() == OBJECT_TYPE_CREATURE) {
             ((UI_CloneHolder*)pPlayer)->Restock();
             pMenu->SetProperty((Property)(unsigned short)g_idMenuInventory_Container, (int)&pPlayer->m_kInventory, 8);
-        } else if (pPlayer->m_kObjectType.Get() == 0x5F43504E) {
+        } else if (pPlayer->m_kObjectType.Get() == OBJECT_TYPE_NPC) {
             ((UI_CloneHolder*)pPlayer)->Restock();
             pMenu->SetProperty((Property)(unsigned short)g_idMenuInventory_Container, (int)&pPlayer->m_kInventory, 8);
-        } else if (pPlayer->m_kObjectType.Get() == 0x544E4F43) {
+        } else if (pPlayer->m_kObjectType.Get() == OBJECT_TYPE_CONTAINER) {
             ((UI_CloneHolder*)pPlayer)->Restock();
             pMenu->SetProperty((Property)(unsigned short)g_idMenuInventory_Container, (int)&pPlayer->m_kInventory, 8);
         }

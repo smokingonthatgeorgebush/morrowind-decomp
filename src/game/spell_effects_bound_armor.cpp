@@ -7,6 +7,7 @@
 #include <game/mobile.h>
 #include <game/spell_effects.h>
 #include <game/weapon.h>
+#include <game/object_type.h>
 
 // NOT MATCHING YET (0x00465de0): 7 bytes short. The original zeroes a bool in bl
 // at the top and returns it on the not-armour path, while both success paths
@@ -21,10 +22,10 @@ bool SwapBoundArmor(MagicEffectInstance* pInstance, const char* pcItemID, const 
     MobileActor* pMobile = (MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject();
     Armor* pPaired = 0;
     if (pcPairedItemID) pPaired = (Armor*)g_pDataHandler->m_pNonDynamicData->ResolveObject(pcPairedItemID);
-    if (pArmor && pArmor->m_kObjectType.Get() == 0x4F4D5241) {   // ARMO
+    if (pArmor && pArmor->m_kObjectType.Get() == OBJECT_TYPE_ARMOR) {
         Actor* pActor = (Actor*)pInstance->m_pTarget->m_pBaseObject;
         int iType = pActor->m_kObjectType.Get();
-        if (iType != 0x41455243 && iType != 0x5F43504E) return false;   // CREA, NPC_
+        if (iType != OBJECT_TYPE_CREATURE && iType != OBJECT_TYPE_NPC) return false;
         int iSlot = pArmor->m_iSlot;
         if (iSlot != 6) {
             EquipmentStack* pReplaced = pActor->GetEquippedArmorBySlot(iSlot);

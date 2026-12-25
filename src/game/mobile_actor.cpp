@@ -17,6 +17,7 @@
 #include <game/world_controller.h>
 #include <game/ui.h>
 #include <game/util.h>
+#include <game/object_type.h>
 
 extern int DAT_0078b0a8[];         // per animation group: 2 = a creature attack
 
@@ -218,13 +219,13 @@ void MobileActor::SetCurrentMagicFromSourceCombo(MagicSourceCombo kSource) {
         return;
     }
     switch (kSource.m_pGeneric->m_kObjectType.Get()) {
-    case 0x4C455053:   // SPEL
+    case OBJECT_TYPE_SPELL:
         m_kCurrentSpell.Set(kSource.m_pGeneric, MAGIC_SOURCE_SPELL);
         break;
-    case 0x48434E45:   // ENCH
+    case OBJECT_TYPE_ENCHANTMENT:
         m_kCurrentSpell.Set(kSource.m_pGeneric, MAGIC_SOURCE_ENCHANTMENT);
         break;
-    case 0x48434C41:   // ALCH
+    case OBJECT_TYPE_ALCHEMY:
         m_kCurrentSpell.Set(kSource.m_pGeneric, MAGIC_SOURCE_ALCHEMY);
         break;
     }

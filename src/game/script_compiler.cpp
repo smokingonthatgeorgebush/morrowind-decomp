@@ -12,6 +12,7 @@
 #include <game/script.h>
 #include <game/string_buffer.h>
 #include <game/ui.h>
+#include <game/object_type.h>
 #include <ni/NiPoint3.h>
 
 extern UI_ID g_idMenuConsole;               // 0x007d2ecc
@@ -107,7 +108,7 @@ bool ScriptCompiler::compileFunction(int function) {
     if (m_pReference) {
         EMIT_WORD(0x10c);
         BaseObject* pObject;
-        if (m_pReference->m_kObjectType.Get() == 0x52464552 /* REFR */) {
+        if (m_pReference->m_kObjectType.Get() == OBJECT_TYPE_REFERENCE) {
             pObject = m_pReference->m_pBaseObject;
         }
         else {
@@ -1554,7 +1555,7 @@ bool ScriptCompiler::compileFunction(int function) {
             ReportScriptError(this, "Script %s\nLeveledCreature %s was not found on line %d.\r\nCompiled script not saved!", m_kScriptHeader.m_szName, m_acTokenBuffer, m_iCurrentLine);
             return false;
         }
-        if (pList->m_kObjectType.Get() != 0x4356454C /* LEVC */) {
+        if (pList->m_kObjectType.Get() != OBJECT_TYPE_LEVELED_CREATURE) {
             ReportScriptError(this, "Script %s\nObject %s on line %d must be a LeveledCreature.\r\nCompiled script not saved!", m_kScriptHeader.m_szName, m_acTokenBuffer, m_iCurrentLine);
             return false;
         }
@@ -1570,7 +1571,7 @@ bool ScriptCompiler::compileFunction(int function) {
             ReportScriptError(this, "Script %s\nCreature, NPC, or LeveledCreature %s was not found on line %d.\r\nCompiled script not saved!", m_kScriptHeader.m_szName, m_acTokenBuffer, m_iCurrentLine);
             return false;
         }
-        if (pObject->m_kObjectType.Get() != 0x41455243 /* CREA */ && pObject->m_kObjectType.Get() != 0x5F43504E /* NPC_ */ && pObject->m_kObjectType.Get() != 0x4356454C /* LEVC */) {
+        if (pObject->m_kObjectType.Get() != OBJECT_TYPE_CREATURE && pObject->m_kObjectType.Get() != OBJECT_TYPE_NPC && pObject->m_kObjectType.Get() != OBJECT_TYPE_LEVELED_CREATURE) {
             ReportScriptError(this, "Script %s\nObject %s on line %d must be an NPC, Creature, or LeveledCreature.\r\nCompiled script not saved!", m_kScriptHeader.m_szName, m_acTokenBuffer, m_iCurrentLine);
             return false;
         }
@@ -1601,7 +1602,7 @@ bool ScriptCompiler::compileFunction(int function) {
             ReportScriptError(this, "Script %s\nLeveledItem %s was not found on line %d.\r\nCompiled script not saved!", m_kScriptHeader.m_szName, m_acTokenBuffer, m_iCurrentLine);
             return false;
         }
-        if (pList->m_kObjectType.Get() != 0x4956454C /* LEVI */) {
+        if (pList->m_kObjectType.Get() != OBJECT_TYPE_LEVELED_ITEM) {
             ReportScriptError(this, "Script %s\nObject %s on line %d must be a LeveledItem.\r\nCompiled script not saved!", m_kScriptHeader.m_szName, m_acTokenBuffer, m_iCurrentLine);
             return false;
         }
@@ -1619,16 +1620,16 @@ bool ScriptCompiler::compileFunction(int function) {
         }
         switch (pObject->m_kObjectType.Get()) {
         // ACTI, BODY, CONT, CREA, DOOR, ENCH, LEVC, NPC_, SPEL and STAT
-        case 0x49544341:
-        case 0x59444F42:
-        case 0x544E4F43:
-        case 0x41455243:
-        case 0x524F4F44:
-        case 0x48434E45:
-        case 0x4356454C:
-        case 0x5F43504E:
-        case 0x4C455053:
-        case 0x54415453:
+        case OBJECT_TYPE_ACTIVATOR:
+        case OBJECT_TYPE_BODY_PART:
+        case OBJECT_TYPE_CONTAINER:
+        case OBJECT_TYPE_CREATURE:
+        case OBJECT_TYPE_DOOR:
+        case OBJECT_TYPE_ENCHANTMENT:
+        case OBJECT_TYPE_LEVELED_CREATURE:
+        case OBJECT_TYPE_NPC:
+        case OBJECT_TYPE_SPELL:
+        case OBJECT_TYPE_STATIC:
             ReportScriptError(this, "Script %s\nObject %s on line %d is invalid type.\r\nCompiled script not saved!", m_kScriptHeader.m_szName, m_acTokenBuffer, m_iCurrentLine);
             return false;
         }

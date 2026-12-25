@@ -10,6 +10,7 @@
 #include <game/tes3_file.h>
 #include <game/sound.h>
 #include <game/record_script.h>
+#include <game/object_type.h>
 
 Light::Light() {
     m_pcModel = 0;
@@ -23,7 +24,7 @@ Light::Light() {
     m_pSound = 0;
     memset(&m_fWeight, 0, 24);   // weight to flags
     g_pcAnimGroupListName = "objLIGH animGroup List";
-    m_kObjectType.m_iType = 0x4847494C;   // LIGH
+    m_kObjectType.m_iType = OBJECT_TYPE_LIGHT;
     m_spSceneNode = 0;
     SetSharedStrings(true);
 }

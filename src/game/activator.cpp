@@ -6,6 +6,7 @@
 #include <game/tes3_file.h>
 #include <game/util.h>
 #include <game/record_script.h>
+#include <game/object_type.h>
 
 Activator::Activator() {
     m_pcModel = 0;
@@ -15,7 +16,7 @@ Activator::Activator() {
     TES3_SetStringSlot(&m_pcName, 0);
     m_pcScript = 0;
     g_pcAnimGroupListName = "objACTI animGroup List";
-    m_kObjectType.m_iType = 0x49544341;   // ACTI
+    m_kObjectType.m_iType = OBJECT_TYPE_ACTIVATOR;
     SetSharedStrings(true);
 }
 

@@ -5,6 +5,7 @@
 #include <game/body_part.h>
 #include <game/util.h>
 #include <game/debug.h>
+#include <game/object_type.h>
 #include <ni/NiNode.h>
 
 BodyPart::BodyPart() {
@@ -14,7 +15,7 @@ BodyPart::BodyPart() {
     TES3_SetStringSlot(&m_pcRaceName, 0);
     memset(&m_cPart, 0, 4);   // part, vampiric, flags, part type
     m_spMirroredNode = 0;
-    m_kObjectType.m_iType = 0x59444F42;   // BODY
+    m_kObjectType.m_iType = OBJECT_TYPE_BODY_PART;
 }
 
 // BYDT is the part, vampire flag, flags and part type.

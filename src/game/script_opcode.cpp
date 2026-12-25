@@ -54,6 +54,7 @@
 #include <game/actor_animation_controller.h>
 #include <game/magic_instance.h>
 #include <game/font.h>
+#include <game/object_type.h>
 
 class Actor;
 class MobileObject;
@@ -116,10 +117,10 @@ extern float DAT_007cebac;                   // 0x007cebac
 inline bool IsPlainWorldReference(Reference* pReference) {
     if (pReference && !pReference->GetBlocked()) {
         switch (pReference->GetBaseObject()->m_kObjectType.Get()) {
-        case 0x524F4F44:   // 'DOOR'
-        case 0x43544E43:   // 'CNTC'
-        case 0x49544341:   // 'ACTI'
-        case 0x54415453:   // 'STAT'
+        case OBJECT_TYPE_DOOR:
+        case OBJECT_TYPE_CONTAINER_CLONE:
+        case OBJECT_TYPE_ACTIVATOR:
+        case OBJECT_TYPE_STATIC:
             return true;
         }
     }
@@ -244,11 +245,11 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     }
     if (DAT_007cebf4) {
         switch (DAT_007cebf4->m_kObjectType.Get()) {
-        case 0x5F43504E:   // NPC_
+        case OBJECT_TYPE_NPC:
             pMobile = (MobileActor*)DAT_007cebec->GetAttachedMobileObject();
             pMobileNPC = (MobileNPC*)pMobile;
             break;
-        case 0x41455243:   // CREA
+        case OBJECT_TYPE_CREATURE:
             pMobile = (MobileActor*)DAT_007cebec->GetAttachedMobileObject();
             break;
         }
@@ -819,9 +820,9 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // StartCombat
         DAT_007cec04 = g_pScriptParamObject;
         if (!DAT_007cec04) break;
-        if (((Reference*)DAT_007cec04)->m_kObjectType.Get() != 0x52464552 /* REFR */) break;
-        if (((Reference*)DAT_007cec04)->GetPlacement()->m_pBaseObject->m_kObjectType.Get() != 0x5F43504E /* NPC_ */ &&
-            ((Reference*)DAT_007cec04)->GetPlacement()->m_pBaseObject->m_kObjectType.Get() != 0x41455243 /* CREA */) {
+        if (((Reference*)DAT_007cec04)->m_kObjectType.Get() != OBJECT_TYPE_REFERENCE) break;
+        if (((Reference*)DAT_007cec04)->GetPlacement()->m_pBaseObject->m_kObjectType.Get() != OBJECT_TYPE_NPC &&
+            ((Reference*)DAT_007cec04)->GetPlacement()->m_pBaseObject->m_kObjectType.Get() != OBJECT_TYPE_CREATURE) {
             break;
         }
         if (!pMobile) break;
@@ -962,7 +963,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1095: {   // 0x00507759
         // GetReputation
         if (!DAT_007cebf4) break;
-        if (DAT_007cebf4->m_kObjectType.Get() != 0x5F43504E /* NPC_ */) break;
+        if (DAT_007cebf4->m_kObjectType.Get() != OBJECT_TYPE_NPC) break;
         fResult = (float)DAT_007cebf4->GetReputation();
         if (DAT_007cebdc) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x095].m_pcName, fResult);
@@ -972,7 +973,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1098: {   // 0x005077af
         // GetDisposition
         if (!DAT_007cebf4) break;
-        if (DAT_007cebf4->m_kObjectType.Get() != 0x5F43504E /* NPC_ */) break;
+        if (DAT_007cebf4->m_kObjectType.Get() != OBJECT_TYPE_NPC) break;
         if (pMobile) {
             fResult = (float)((MobileNPC*)pMobile)->GetDisposition();
         } else {
@@ -1212,7 +1213,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         pMobile->GetFatigueStatistic()->SetBaseAndCurrent(DAT_007cebac);
         if (pMobile->GetFatigueStatistic()->GetCurrent() <= 0.0f) {
             pMobile->m_kActionData.SetAnimStateAttack(0x0F);
-            pMobile->GetReference()->SetActionFlag(0x20);
+            pMobile->GetReference()->SetActionFlag(ACTION_FLAG_ON_KNOCKOUT);
         }
         if (pMobile == (MobileActor*)g_pWorldController->GetMobilePlayer()) {
             UpdateFatigueFillBar(pMobile->GetFatigueStatistic()->GetCurrent(), pMobile->GetFatigueStatistic()->GetBase());
@@ -1221,7 +1222,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     }
     case 0x1096: {   // 0x00508051
         // SetReputation
-        if (DAT_007cebf4->m_kObjectType.Get() != 0x5F43504E /* NPC_ */) break;
+        if (DAT_007cebf4->m_kObjectType.Get() != OBJECT_TYPE_NPC) break;
         DAT_007cebf4->SetReputation((int)DAT_007cebac);
         if (!DAT_007cebdd) DAT_007cebf4->SetObjectModified(true);
         if (pMobileNPC && pMobileNPC->GetActorType() == 2) UI_UpdateStatsPane();
@@ -1229,7 +1230,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     }
     case 0x1099: {   // 0x005080ad
         // SetDisposition
-        if (DAT_007cebf4->m_kObjectType.Get() != 0x5F43504E /* NPC_ */) break;
+        if (DAT_007cebf4->m_kObjectType.Get() != OBJECT_TYPE_NPC) break;
         DAT_007cebf4->SetDispositionRaw((int)DAT_007cebac);
         if (!DAT_007cebdd) DAT_007cebf4->SetObjectModified(true);
         Element* pMenu = UI_FindMenu(g_idMenuDialog);
@@ -1319,7 +1320,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         ((SkillStatistic*)pMobile->GetFatigueStatistic())->ModSkillCapped(DAT_007cebac, false, false);
         if (pMobile->GetFatigueStatistic()->GetCurrent() <= 0.0f) {
             pMobile->m_kActionData.SetAnimStateAttack(0x0F);
-            pMobile->GetReference()->SetActionFlag(0x20);
+            pMobile->GetReference()->SetActionFlag(ACTION_FLAG_ON_KNOCKOUT);
         }
         if (pMobile == (MobileActor*)g_pWorldController->GetMobilePlayer()) {
             UpdateFatigueFillBar(pMobile->GetFatigueStatistic()->GetCurrent(), pMobile->GetFatigueStatistic()->GetBase());
@@ -1359,7 +1360,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         pMobile->GetFatigueStatistic()->ModCurrentWithCaps(DAT_007cebac, false, true, false);
         if (pMobile->GetFatigueStatistic()->GetCurrent() <= 0.0f) {
             pMobile->m_kActionData.SetAnimStateAttack(0x0F);
-            pMobile->GetReference()->SetActionFlag(0x20);
+            pMobile->GetReference()->SetActionFlag(ACTION_FLAG_ON_KNOCKOUT);
         }
         if (pMobile == (MobileActor*)g_pWorldController->GetMobilePlayer()) {
             UpdateFatigueFillBar(pMobile->GetFatigueStatistic()->GetCurrent(), pMobile->GetFatigueStatistic()->GetBase());
@@ -1368,7 +1369,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     }
     case 0x1097: {   // 0x0050856b
         // ModReputation
-        if (DAT_007cebf4->m_kObjectType.Get() != 0x5F43504E /* NPC_ */) break;
+        if (DAT_007cebf4->m_kObjectType.Get() != OBJECT_TYPE_NPC) break;
         DAT_007cebf4->ModReputation((int)DAT_007cebac);
         if (!DAT_007cebdd) DAT_007cebf4->SetObjectModified(true);
         if (pMobileNPC && pMobileNPC->GetActorType() == 2) UI_UpdateStatsPane();
@@ -1376,7 +1377,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     }
     case 0x109A: {   // 0x005085d2
         // ModDisposition
-        if (DAT_007cebf4->m_kObjectType.Get() != 0x5F43504E /* NPC_ */) break;
+        if (DAT_007cebf4->m_kObjectType.Get() != OBJECT_TYPE_NPC) break;
         if (pMobileNPC) {
             pMobileNPC->ModInstanceDisposition((int)DAT_007cebac);
         } else {
@@ -1398,7 +1399,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x109E: {   // 0x005086ab
         // SameFaction
         if (!DAT_007cebf4) break;
-        if (DAT_007cebf4->m_kObjectType.Get() != 0x5F43504E /* NPC_ */) break;
+        if (DAT_007cebf4->m_kObjectType.Get() != OBJECT_TYPE_NPC) break;
         if (DAT_007cebf4->GetFaction()) {
             fResult = DAT_007cebf4->GetFaction()->GetPlayerJoined();
         }
@@ -1416,7 +1417,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             pFaction = (Faction*)g_pScriptParamObject;
         } else {
             if (!DAT_007cebf4) break;
-            if (DAT_007cebf4->m_kObjectType.Get() != 0x5F43504E /* NPC_ */) break;
+            if (DAT_007cebf4->m_kObjectType.Get() != OBJECT_TYPE_NPC) break;
             pFaction = DAT_007cebf4->GetFaction();
         }
         if (!pFaction) break;
@@ -1486,7 +1487,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x10CE: {   // 0x00508932
         // RaiseRank
         if (!DAT_007cebf4) break;
-        if (DAT_007cebf4->m_kObjectType.Get() != 0x5F43504E /* NPC_ */) break;
+        if (DAT_007cebf4->m_kObjectType.Get() != OBJECT_TYPE_NPC) break;
         if (((NPCInstance*)DAT_007cebf4)->GetStats()->m_ucFactionRank >= 9) break;
         if (!DAT_007cebdd) DAT_007cebf4->SetObjectModified(true);
         ((NPCInstance*)DAT_007cebf4)->GetStats()->m_ucFactionRank++;
@@ -1495,7 +1496,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x10CF: {   // 0x00508992
         // LowerRank
         if (!DAT_007cebf4) break;
-        if (DAT_007cebf4->m_kObjectType.Get() != 0x5F43504E /* NPC_ */) break;
+        if (DAT_007cebf4->m_kObjectType.Get() != OBJECT_TYPE_NPC) break;
         if (!((NPCInstance*)DAT_007cebf4)->GetStats()->m_ucFactionRank) break;
         if (!DAT_007cebdd) DAT_007cebf4->SetObjectModified(true);
         ((NPCInstance*)DAT_007cebf4)->GetStats()->m_ucFactionRank--;
@@ -1510,7 +1511,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             pFaction = (Faction*)g_pScriptParamObject;
         } else {
             if (!DAT_007cebf4) break;
-            if (DAT_007cebf4->m_kObjectType.Get() != 0x5F43504E /* NPC_ */) break;
+            if (DAT_007cebf4->m_kObjectType.Get() != OBJECT_TYPE_NPC) break;
             pFaction = DAT_007cebf4->GetFaction();
         }
         if (!pFaction) break;
@@ -1527,7 +1528,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             pFaction = (Faction*)g_pScriptParamObject;
         } else {
             if (!DAT_007cebf4) break;
-            if (DAT_007cebf4->m_kObjectType.Get() != 0x5F43504E /* NPC_ */) break;
+            if (DAT_007cebf4->m_kObjectType.Get() != OBJECT_TYPE_NPC) break;
             pFaction = DAT_007cebf4->GetFaction();
         }
         if (!pFaction) break;
@@ -1543,7 +1544,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             pFaction = (Faction*)g_pScriptParamObject;
         } else {
             if (!DAT_007cebf4) break;
-            if (DAT_007cebf4->m_kObjectType.Get() != 0x5F43504E /* NPC_ */) break;
+            if (DAT_007cebf4->m_kObjectType.Get() != OBJECT_TYPE_NPC) break;
             pFaction = DAT_007cebf4->GetFaction();
         }
         if (!pFaction) break;
@@ -1559,7 +1560,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             pFaction = (Faction*)g_pScriptParamObject;
         } else {
             if (!DAT_007cebf4) break;
-            if (DAT_007cebf4->m_kObjectType.Get() != 0x5F43504E /* NPC_ */) break;
+            if (DAT_007cebf4->m_kObjectType.Get() != OBJECT_TYPE_NPC) break;
             pFaction = DAT_007cebf4->GetFaction();
         }
         if (!pFaction) break;
@@ -1571,7 +1572,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         BaseObject* pItem = (BaseObject*)g_pScriptParamObject;
         if (!DAT_007cebec) break;
         int iType = DAT_007cebec->GetPlacement()->m_pBaseObject->m_kObjectType.Get();
-        if (iType != 0x41455243 /* CREA */ && iType != 0x544E4F43 /* CONT */ && iType != 0x5F43504E /* NPC_ */) break;
+        if (iType != OBJECT_TYPE_CREATURE && iType != OBJECT_TYPE_CONTAINER && iType != OBJECT_TYPE_NPC) break;
         ((Actor*)DAT_007cebec->GetPlacement()->m_pBaseObject)->AddItem(pItem, DAT_007cebb4, 0);
         if (DAT_007cebec == g_pWorldController->GetMobilePlayer()->GetReference()) {
             g_pWorldController->m_pInventoryData->ClearIcons(2);
@@ -1586,9 +1587,9 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
                 sprintf(pcBuffer, (const char*)g_pWorldController->GetGameSettingValue(0x239), pItem->GetName());
             }
             UI_ShowMessageBox(pcBuffer, 0, true);
-        } else if (DAT_007cebec->GetPlacement()->m_pBaseObject->m_kObjectType.Get() == 0x5F43504E /* NPC_ */) {
+        } else if (DAT_007cebec->GetPlacement()->m_pBaseObject->m_kObjectType.Get() == OBJECT_TYPE_NPC) {
             iType = pItem->m_kObjectType.Get();
-            if (iType == 0x4F4D5241 /* ARMO */ || iType == 0x544F4C43 /* CLOT */) {
+            if (iType == OBJECT_TYPE_ARMOR || iType == OBJECT_TYPE_CLOTHING) {
                 DAT_007cebec->GetPlacement()->m_pBaseObject->ReevaluateEquipment();
                 DAT_007cebec->UpdateBipedParts();
             }
@@ -1603,7 +1604,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         EquipmentStack* pEquipped = pActor->GetEquippedItem(pItem);
         for (i = 0; i < DAT_007cebb4; i++) pActor->RemoveOneItem(pItem);
         int iType = DAT_007cebec->GetPlacement()->m_pBaseObject->m_kObjectType.Get();
-        if (iType != 0x41455243 /* CREA */ && iType != 0x5F43504E /* NPC_ */) break;
+        if (iType != OBJECT_TYPE_CREATURE && iType != OBJECT_TYPE_NPC) break;
         if (pEquipped && pMobile) {
             pMobile->GetReference()->UpdateBipedParts();
             if (pMobile->GetReference()->GetAttachedAnimationData()) {
@@ -1683,15 +1684,15 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (!((NiAVObject*)pSceneNode)->GetAppCulled()) break;
         ((NiAVObject*)pSceneNode)->SetAppCulled(false);
         switch (DAT_007cebec->GetPlacement()->m_pBaseObject->m_kObjectType.Get()) {
-        case 0x4847494C:   // LIGH
+        case OBJECT_TYPE_LIGHT:
             if (DAT_007cebec) {
                 g_pDataHandler->UpdateLightingForReference(DAT_007cebec);
                 g_pDataHandler->SetDynamicLightingForReference(DAT_007cebec);
             }
             g_pDataHandler->UpdateCollisionGroupsForActiveCells(true);
             break;
-        case 0x41455243:   // CREA
-        case 0x5F43504E:   // NPC_
+        case OBJECT_TYPE_CREATURE:
+        case OBJECT_TYPE_NPC:
             g_pWorldController->m_pMobManager->AddMob(DAT_007cebec);
             DAT_007cebec->GetAttachedMobileObject()->EnterLeaveSimulationByDistance();
             break;
@@ -1873,14 +1874,14 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         }
         if (pItemData && pItemData->m_pOwner) {
             NPCInstance* pPlayerBase = (NPCInstance*)g_pWorldController->GetMobilePlayer()->GetActorBase();
-            if (((BaseObject*)pItemData->m_pOwner)->m_kObjectType.Get() == 0x5F43504E /* NPC_ */
+            if (((BaseObject*)pItemData->m_pOwner)->m_kObjectType.Get() == OBJECT_TYPE_NPC
                 && (BaseObject*)pItemData->m_pOwner != (BaseObject*)pPlayerBase->GetBaseNPC()) {
                 if (pItemData->m_pRequirement
                     && ((GlobalVariable*)pItemData->m_pRequirement)->GetFloatValue() != 0.0f) {
                     goto showRestMenu;
                 }
             } else {
-                if (((BaseObject*)pItemData->m_pOwner)->m_kObjectType.Get() != 0x54434146 /* FACT */) goto showRestMenu;
+                if (((BaseObject*)pItemData->m_pOwner)->m_kObjectType.Get() != OBJECT_TYPE_FACTION) goto showRestMenu;
                 Faction* pFaction = (Faction*)pItemData->m_pOwner;
                 if (pFaction && pFaction->GetPlayerJoined()
                     && (int)pItemData->m_pRequirement <= ((Faction*)pItemData->m_pOwner)->GetEffectivePlayerRank()) {
@@ -1895,7 +1896,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             *(NiPoint3*)kCrime.m_afPosition = *pPlayer->GetReferencePosition();
             kCrime.m_strBountyKey = "trespass";
             kCrime.m_pVictim = (MobileActor*)pPlayer;
-            if (((BaseObject*)pItemData->m_pOwner)->m_kObjectType.Get() == 0x54434146 /* FACT */) {
+            if (((BaseObject*)pItemData->m_pOwner)->m_kObjectType.Get() == OBJECT_TYPE_FACTION) {
                 kCrime.m_pVictimFaction = (Faction*)pItemData->m_pOwner;
             } else if (pItemData->m_pOwner) {
                 kCrime.m_pVictimFaction = ((BaseObject*)pItemData->m_pOwner)->GetFaction();
@@ -1933,7 +1934,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             pReference->FUN_004e7050();
             pCell->InsertReference(pReference);
             int iType = pReference->GetPlacement()->m_pBaseObject->m_kObjectType.Get();
-            if (iType == 0x41455243 /* CREA */ || iType == 0x5F43504E /* NPC_ */) {
+            if (iType == OBJECT_TYPE_CREATURE || iType == OBJECT_TYPE_NPC) {
                 g_pWorldController->m_pMobManager->AddMob(pReference);
                 MobileObject* pMobileObject = pReference->GetAttachedMobileObject();
                 if (pMobileObject && pMobileObject->IsActor()) pMobileObject->EnterLeaveSimulation(true);
@@ -1958,7 +1959,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             pReference->FUN_004e7050();
             pCell->InsertReference(pReference);
             int iType = pReference->GetPlacement()->m_pBaseObject->m_kObjectType.Get();
-            if (iType == 0x41455243 /* CREA */ || iType == 0x5F43504E /* NPC_ */) {
+            if (iType == OBJECT_TYPE_CREATURE || iType == OBJECT_TYPE_NPC) {
                 g_pWorldController->m_pMobManager->AddMob(pReference);
                 MobileObject* pMobileObject = pReference->GetAttachedMobileObject();
                 if (pMobileObject && pMobileObject->IsActor()) pMobileObject->EnterLeaveSimulation(true);
@@ -2158,20 +2159,20 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     }
     case 0x10F0: {   // 0x0050a2ec
         // OnDeath
-        fResult = (float)DAT_007cebec->TestActionFlag(0x10);
-        DAT_007cebec->ClearActionFlag(0x10);
+        fResult = (float)DAT_007cebec->TestActionFlag(ACTION_FLAG_ON_DEATH);
+        DAT_007cebec->ClearActionFlag(ACTION_FLAG_ON_DEATH);
         break;
     }
     case 0x10F1: {   // 0x0050a316
         // OnKnockout
-        fResult = (float)DAT_007cebec->TestActionFlag(0x20);
-        DAT_007cebec->ClearActionFlag(0x20);
+        fResult = (float)DAT_007cebec->TestActionFlag(ACTION_FLAG_ON_KNOCKOUT);
+        DAT_007cebec->ClearActionFlag(ACTION_FLAG_ON_KNOCKOUT);
         break;
     }
     case 0x10F2: {   // 0x0050a340
         // OnMurder
-        fResult = (float)DAT_007cebec->TestActionFlag(0x40);
-        DAT_007cebec->ClearActionFlag(0x40);
+        fResult = (float)DAT_007cebec->TestActionFlag(ACTION_FLAG_ON_MURDER);
+        DAT_007cebec->ClearActionFlag(ACTION_FLAG_ON_MURDER);
         break;
     }
     case 0x10F3: {   // 0x0050a36a
@@ -2184,7 +2185,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         pConfig->m_ucReset = DAT_007ceba8 != 0;
         Actor* pActor = (Actor*)DAT_007cebec->GetPlacement()->m_pBaseObject;
         int iType = pActor->m_kObjectType.Get();
-        if (iType != 0x41455243 /* CREA */ && iType != 0x5F43504E /* NPC_ */) break;
+        if (iType != OBJECT_TYPE_CREATURE && iType != OBJECT_TYPE_NPC) break;
         pActor->SetAIPackage((int)pConfig, DAT_007cebec);
         break;
     }
@@ -2210,7 +2211,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         }
         Actor* pActor = (Actor*)DAT_007cebec->GetPlacement()->m_pBaseObject;
         int iType = pActor->m_kObjectType.Get();
-        if (iType != 0x41455243 /* CREA */ && iType != 0x5F43504E /* NPC_ */) break;
+        if (iType != OBJECT_TYPE_CREATURE && iType != OBJECT_TYPE_NPC) break;
         pActor->SetAIPackage((int)pConfig, DAT_007cebec);
         break;
     }
@@ -2237,7 +2238,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         }
         Actor* pActor = (Actor*)DAT_007cebec->GetPlacement()->m_pBaseObject;
         int iType = pActor->m_kObjectType.Get();
-        if (iType != 0x41455243 /* CREA */ && iType != 0x5F43504E /* NPC_ */) break;
+        if (iType != OBJECT_TYPE_CREATURE && iType != OBJECT_TYPE_NPC) break;
         pActor->SetAIPackage((int)pConfig, DAT_007cebec);
         break;
     }
@@ -2263,7 +2264,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         }
         Actor* pActor = (Actor*)DAT_007cebec->GetPlacement()->m_pBaseObject;
         int iType = pActor->m_kObjectType.Get();
-        if (iType != 0x41455243 /* CREA */ && iType != 0x5F43504E /* NPC_ */) break;
+        if (iType != OBJECT_TYPE_CREATURE && iType != OBJECT_TYPE_NPC) break;
         pActor->SetAIPackage((int)pConfig, DAT_007cebec);
         if (pMobile && pMobile->GetAnimationController()) pMobile->GetAnimationController()->StopTurning();
         break;
@@ -2291,7 +2292,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         }
         Actor* pActor = (Actor*)DAT_007cebec->GetPlacement()->m_pBaseObject;
         int iType = pActor->m_kObjectType.Get();
-        if (iType != 0x41455243 /* CREA */ && iType != 0x5F43504E /* NPC_ */) break;
+        if (iType != OBJECT_TYPE_CREATURE && iType != OBJECT_TYPE_NPC) break;
         pActor->SetAIPackage((int)pConfig, DAT_007cebec);
         if (pMobile && pMobile->GetAnimationController()) pMobile->GetAnimationController()->StopTurning();
         break;
@@ -2304,7 +2305,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         pConfig->m_ucReset = DAT_007ceba8 != 0;
         Actor* pActor = (Actor*)DAT_007cebec->GetPlacement()->m_pBaseObject;
         int iType = pActor->m_kObjectType.Get();
-        if (iType != 0x41455243 /* CREA */ && iType != 0x5F43504E /* NPC_ */) break;
+        if (iType != OBJECT_TYPE_CREATURE && iType != OBJECT_TYPE_NPC) break;
         pActor->SetAIPackage((int)pConfig, DAT_007cebec);
         break;
     }
@@ -2322,7 +2323,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         }
         Actor* pActor = (Actor*)DAT_007cebec->GetPlacement()->m_pBaseObject;
         int iType = pActor->m_kObjectType.Get();
-        if (iType != 0x41455243 /* CREA */ && iType != 0x5F43504E /* NPC_ */) break;
+        if (iType != OBJECT_TYPE_CREATURE && iType != OBJECT_TYPE_NPC) break;
         pActor->SetAIPackage((int)pConfig, DAT_007cebec);
         break;
     }
@@ -2340,7 +2341,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             Actor* pActor = (Actor*)DAT_007cebec->GetPlacement()->m_pBaseObject;
             int iType = pActor->m_kObjectType.Get();
             AIPackageConfig* pConfig;
-            if ((iType == 0x41455243 /* CREA */ || iType == 0x5F43504E /* NPC_ */)
+            if ((iType == OBJECT_TYPE_CREATURE || iType == OBJECT_TYPE_NPC)
                 && (pConfig = (AIPackageConfig*)pActor->GetAIPackageConfig()) != 0) {
                 fResult = (float)pConfig->m_iType;
             } else {
@@ -2363,7 +2364,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         } else if (DAT_007cebec) {
             Actor* pActor = (Actor*)DAT_007cebec->GetPlacement()->m_pBaseObject;
             int iType = pActor->m_kObjectType.Get();
-            if ((iType == 0x41455243 /* CREA */ || iType == 0x5F43504E /* NPC_ */) && !pActor->GetAIPackageConfig()) {
+            if ((iType == OBJECT_TYPE_CREATURE || iType == OBJECT_TYPE_NPC) && !pActor->GetAIPackageConfig()) {
                 fResult = 1.0f;
             }
         }
@@ -2393,7 +2394,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // GetItemCount
         if (!DAT_007cebec) break;
         int iType = DAT_007cebec->GetPlacement()->m_pBaseObject->m_kObjectType.Get();
-        if (iType != 0x41455243 /* CREA */ && iType != 0x544E4F43 /* CONT */ && iType != 0x5F43504E /* NPC_ */) break;
+        if (iType != OBJECT_TYPE_CREATURE && iType != OBJECT_TYPE_CONTAINER && iType != OBJECT_TYPE_NPC) break;
         if (!DAT_007cebec->GetEmptyInventoryFlag()) {
             ItemStack* pStack;
             if (pObjectParam) {
@@ -2863,7 +2864,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             pSpell = (Spell*)g_pScriptParamObject;
             if (!pSpell) break;
         }
-        if (pSpell->m_kObjectType.Get() != 0x4C455053 /* SPEL */) break;
+        if (pSpell->m_kObjectType.Get() != OBJECT_TYPE_SPELL) break;
         if (pMobile->GetCombatSpellList() && pMobile->GetCombatSpellList()->Contains(pSpell)) break;
         if (pMobile->GetActorBase() && pMobile->GetActorBase()->GetRace()
             && pMobile->GetActorBase()->GetRace()->GetAbilitiesList()
@@ -2924,7 +2925,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         } else {
             pSpell = (Spell*)g_pScriptParamObject;
         }
-        if (pSpell->m_kObjectType.Get() != 0x4C455053 /* SPEL */) break;
+        if (pSpell->m_kObjectType.Get() != OBJECT_TYPE_SPELL) break;
         ActiveMagicEffectIterator it;
         it = pMobile->GetActiveMagicEffects()->begin();
         while (it != pMobile->GetActiveMagicEffects()->end()) {
@@ -2956,7 +2957,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (!pMobile) break;
         Spell* pSpell = (Spell*)pObjectParam;
         if (!pSpell) pSpell = (Spell*)g_pScriptParamObject;
-        if (pSpell->m_kObjectType.Get() != 0x4C455053 /* SPEL */) break;
+        if (pSpell->m_kObjectType.Get() != OBJECT_TYPE_SPELL) break;
         fResult = (float)pMobile->GetSpellList()->ContainsObject(pSpell);
         if (DAT_007cebdc) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x11F].m_pcName, fResult);
@@ -2968,7 +2969,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (!pMobile) break;
         Spell* pSpell = (Spell*)pObjectParam;
         if (!pSpell) pSpell = (Spell*)g_pScriptParamObject;
-        if (pSpell->m_kObjectType.Get() != 0x4C455053 /* SPEL */) break;
+        if (pSpell->m_kObjectType.Get() != OBJECT_TYPE_SPELL) break;
         ActiveMagicEffectIterator it;
         for (it = pMobile->GetActiveMagicEffects()->begin(); it != pMobile->GetActiveMagicEffects()->end(); it++) {
             MagicSourceInstance* pInstance = g_pWorldController->m_pMagicInstanceController->GetInstanceFromSerial((*it).m_uiMagicInstanceSerial);
@@ -2985,7 +2986,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (!pMobile) break;
         Spell* pSpell = (Spell*)pObjectParam;
         if (!pSpell) pSpell = (Spell*)g_pScriptParamObject;
-        if (pSpell->m_kObjectType.Get() != 0x4C455053 /* SPEL */) break;
+        if (pSpell->m_kObjectType.Get() != OBJECT_TYPE_SPELL) break;
         ActiveMagicEffectIterator it;
         for (it = pMobile->GetActiveMagicEffects()->begin(); it != pMobile->GetActiveMagicEffects()->end(); it++) {
             MagicSourceInstance* pInstance = g_pWorldController->m_pMagicInstanceController->GetInstanceFromSerial((*it).m_uiMagicInstanceSerial);
@@ -3025,7 +3026,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (!DAT_007cebec) break;
         Spell* pSpell = (Spell*)g_pScriptParamObject;
         if (!pSpell) break;
-        if (pSpell->m_kObjectType.Get() != 0x4C455053 /* SPEL */) break;
+        if (pSpell->m_kObjectType.Get() != OBJECT_TYPE_SPELL) break;
         if (pMobile) {
             if (!pMobile->IsActive()) break;
             pMobile->SetCurrentMagicFromSourceCombo(pSpell, 1);
@@ -3044,9 +3045,9 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (!DAT_007cebec) break;
         Spell* pSpell = (Spell*)g_pScriptParamObject;
         PhysicalObject* pTargetObject = *(PhysicalObject**)pcSecondaryBuffer;
-        if (pSpell->m_kObjectType.Get() != 0x4C455053 /* SPEL */) break;
-        if (pTargetObject->m_kObjectType.Get() != 0x5F43504E /* NPC_ */
-            && pTargetObject->m_kObjectType.Get() != 0x41455243 /* CREA */) {
+        if (pSpell->m_kObjectType.Get() != OBJECT_TYPE_SPELL) break;
+        if (pTargetObject->m_kObjectType.Get() != OBJECT_TYPE_NPC
+            && pTargetObject->m_kObjectType.Get() != OBJECT_TYPE_CREATURE) {
             break;
         }
         Reference* pTarget;
@@ -3139,10 +3140,10 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             ReferencePlacement* pPlacement = DAT_007cebec->GetPlacement();
             DAT_007cebec->GetOrCreateOrientationFromAttachment()->z = pPlacement->m_kOrientation.z;
         }
-        DAT_007cebec->ClearActionFlag(0x100);
-        DAT_007cebec->ClearActionFlag(0x400);
-        DAT_007cebec->ClearActionFlag(0x200);
-        DAT_007cebec->ClearActionFlag(0x800);
+        DAT_007cebec->ClearActionFlag(ACTION_FLAG_DOOR_OPENING);
+        DAT_007cebec->ClearActionFlag(ACTION_FLAG_DOOR_JAMMED_OPENING);
+        DAT_007cebec->ClearActionFlag(ACTION_FLAG_DOOR_CLOSING);
+        DAT_007cebec->ClearActionFlag(ACTION_FLAG_DOOR_JAMMED_CLOSING);
         if (pSceneNode) {
             pSceneNode->SetLocalRotation(DAT_007cebec->GetRotationMatrix(0));
             pSceneNode->Update(0.0f, false, true);
@@ -3165,7 +3166,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1139: {   // 0x0050c638
         // GetRace
         if (!DAT_007cebf4) break;
-        if (DAT_007cebf4->m_kObjectType.Get() != 0x5F43504E /* NPC_ */) break;
+        if (DAT_007cebf4->m_kObjectType.Get() != OBJECT_TYPE_NPC) break;
         Race* pRace = (Race*)pObjectParam;
         if (!pRace) pRace = (Race*)g_pScriptParamObject;
         if (pRace == DAT_007cebf4->GetRace()) fResult = 1.0f;
@@ -3356,7 +3357,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1156: {   // 0x0050ccfe
         // SetLevel
         if (!DAT_007cebec) break;
-        if (DAT_007cebec->GetPlacement()->m_pBaseObject->m_kObjectType.Get() != 0x5F43504E /* NPC_ */) break;
+        if (DAT_007cebec->GetPlacement()->m_pBaseObject->m_kObjectType.Get() != OBJECT_TYPE_NPC) break;
         if (DAT_007cebec->GetPlacement()->m_pBaseObject->IsActorInstance()) {
             ((NPCInstance*)DAT_007cebec->GetPlacement()->m_pBaseObject)->GetStats()->m_sLevel = (short)DAT_007cebb4;
         } else {

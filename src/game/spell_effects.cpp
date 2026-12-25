@@ -20,6 +20,7 @@
 #include <game/vfx_manager.h>
 #include <game/weather_controller.h>
 #include <game/world_controller.h>
+#include <game/object_type.h>
 
 // The applied-once flag is tested in the argument itself: through a helper VC6
 // keeps it in a stack temporary.
@@ -392,7 +393,7 @@ inline int ObjectType(BaseObject* pObject) {
 // Plays an effect's sound at the target, at the effects volume, after warning
 // when the target is not a reference.
 #define EFFECT_SOUND(pReference, pcSound) \
-    if ((pReference) && ObjectType(pReference) != 0x52464552) {   /* REFR */ \
+    if ((pReference) && ObjectType(pReference) != OBJECT_TYPE_REFERENCE) {   \
         ReportWarning("SpellEffect adding sound '" pcSound "' for invalid target!"); \
     } \
     g_pDataHandler->AddSoundById(pcSound, (pReference), 0, \
@@ -405,7 +406,7 @@ inline void ChooseArmorToDisintegrate(MagicEffectInstance* pInstance, Actor* pAc
     int iChosenSlot = -1;
     for (IteratedList::Node* pNode = pActor->m_kEquipment.GetFirst(); pNode; pNode = pActor->m_kEquipment.GetNext()) {
         EquipmentStack* pStack = (EquipmentStack*)pNode->m_pData;
-        if (pStack->m_pObject->m_kObjectType.Get() != 0x4F4D5241) continue;   // ARMO
+        if (pStack->m_pObject->m_kObjectType.Get() != OBJECT_TYPE_ARMOR) continue;
         switch (((Armor*)pStack->m_pObject)->m_iSlot) {
         case 1:
             if (iChosenSlot == 8) continue;
@@ -457,8 +458,8 @@ inline void ChooseArmorToDisintegrate(MagicEffectInstance* pInstance, Actor* pAc
 // unequips it once it breaks. Any other target retires the effect.
 SPELL_EFFECT(SpellEffectDisintegrateArmor) {
     if (pInstance->m_pTarget->m_pBaseObject->IsActorInstance()
-        && (ObjectType(pInstance->m_pTarget->m_pBaseObject) == 0x4343504E        // NPCC
-            || ObjectType(pInstance->m_pTarget->m_pBaseObject) == 0x5F43504E)) {  // NPC_
+        && (ObjectType(pInstance->m_pTarget->m_pBaseObject) == OBJECT_TYPE_NPC_CLONE
+            || ObjectType(pInstance->m_pTarget->m_pBaseObject) == OBJECT_TYPE_NPC)) {
         Actor* pActor = (Actor*)pInstance->m_pTarget->m_pBaseObject;
         if (pInstance->m_apCreatedData[0] || pInstance->m_iState >= MAGIC_EFFECT_STATE_ENDING
             || (ChooseArmorToDisintegrate(pInstance, pActor), pInstance->m_apCreatedData[0] != 0)) {
@@ -486,11 +487,11 @@ SPELL_EFFECT(SpellEffectLock) {
     int iLevel = 0;
     CHANGE_VALUE(true, &iLevel, typeid(int), NO_RESIST_ATTRIBUTE);
     if (iLevel <= 0) return;
-    if (ObjectType(pInstance->m_pTarget->m_pBaseObject) != 0x524F4F44         // DOOR
-        && ObjectType(pInstance->m_pTarget->m_pBaseObject) != 0x544E4F43) {  // CONT
+    if (ObjectType(pInstance->m_pTarget->m_pBaseObject) != OBJECT_TYPE_DOOR
+        && ObjectType(pInstance->m_pTarget->m_pBaseObject) != OBJECT_TYPE_CONTAINER) {
         return;
     }
-    if (ObjectType(pInstance->m_pTarget->m_pBaseObject) == 0x544E4F43
+    if (ObjectType(pInstance->m_pTarget->m_pBaseObject) == OBJECT_TYPE_CONTAINER
         && ((Actor*)pInstance->m_pTarget->m_pBaseObject)->IsOrganic()) {
         return;
     }
@@ -552,8 +553,8 @@ SPELL_EFFECT(SpellEffectSoultrap) {
 // resistance passed is Sanctuary's, as in the original.
 SPELL_EFFECT(SpellEffectDisintegrateWeapon) {
     if (pInstance->m_pTarget->m_pBaseObject->IsActorInstance()
-        && (ObjectType(pInstance->m_pTarget->m_pBaseObject) == 0x4343504E        // NPCC
-            || ObjectType(pInstance->m_pTarget->m_pBaseObject) == 0x5F43504E)) {  // NPC_
+        && (ObjectType(pInstance->m_pTarget->m_pBaseObject) == OBJECT_TYPE_NPC_CLONE
+            || ObjectType(pInstance->m_pTarget->m_pBaseObject) == OBJECT_TYPE_NPC)) {
         Actor* pActor = (Actor*)pInstance->m_pTarget->m_pBaseObject;
         if (pInstance->m_apCreatedData[0] || pInstance->m_iState >= MAGIC_EFFECT_STATE_ENDING
             || ((pInstance->m_apCreatedData[0] = EquipmentStack::CanonicalCopy(Target(pInstance)->m_pReadiedWeapon)) != 0
@@ -885,7 +886,7 @@ SPELL_EFFECT(SpellEffectCharm) {
 
 // Plays the clothes sound at an actor; this effect's warning says "reference".
 #define CLOTHES_SOUND(pReference, pcSound) \
-    if ((pReference) && ObjectType(pReference) != 0x52464552) {   /* REFR */ \
+    if ((pReference) && ObjectType(pReference) != OBJECT_TYPE_REFERENCE) {   \
         ReportWarning("SpellEffect adding sound '" pcSound "' for invalid reference!"); \
     } \
     g_pDataHandler->AddSoundById(pcSound, (pReference), 0, \
@@ -900,7 +901,7 @@ SPELL_EFFECT(SpellEffectExtraSpell) {
     MobileActor* pMobile = Target(pInstance);
     Actor* pActor = (Actor*)pInstance->m_pTarget->m_pBaseObject;
     if (iValue > 0) {
-        if (!pMobile || pMobile == g_pWorldController->GetMobilePlayer() || ObjectType(pActor) != 0x5F43504E) return;   // NPC_
+        if (!pMobile || pMobile == g_pWorldController->GetMobilePlayer() || ObjectType(pActor) != OBJECT_TYPE_NPC) return;
         IteratedList::Node* pNode = pActor->m_kEquipment.GetFirst();
         if (!pNode) return;
         int iCount = 0;
@@ -910,7 +911,7 @@ SPELL_EFFECT(SpellEffectExtraSpell) {
             EquipmentStack* pStack = (EquipmentStack*)pNode->m_pData;
             if (pStack && ((Object*)pStack->m_pObject)->GetType()) {
                 int iType = pStack->m_pObject->m_kObjectType.Get();
-                if (iType == 0x4F4D5241 || iType == 0x544F4C43) {   // ARMO, CLOT
+                if (iType == OBJECT_TYPE_ARMOR || iType == OBJECT_TYPE_CLOTHING) {
                     *ppSlot = EquipmentStack::CanonicalCopy(pStack);
                     iCount++;
                     ppSlot++;
@@ -922,7 +923,7 @@ SPELL_EFFECT(SpellEffectExtraSpell) {
         if (iCount <= 0) return;
         CLOTHES_SOUND(pMobile->m_pReference, "Item Clothes Down")
     } else if (iValue < 0) {
-        if (!pMobile || pMobile == g_pWorldController->GetMobilePlayer() || ObjectType(pActor) != 0x5F43504E) return;   // NPC_
+        if (!pMobile || pMobile == g_pWorldController->GetMobilePlayer() || ObjectType(pActor) != OBJECT_TYPE_NPC) return;
         int iCount = 0;
         EquipmentStack** ppSlot = pInstance->m_apStacks;
         for (int i = 7; i; i--, ppSlot++) {

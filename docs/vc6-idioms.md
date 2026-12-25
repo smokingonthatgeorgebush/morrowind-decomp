@@ -1639,6 +1639,12 @@ draft only in the order or kind of a few moves, compare the macro expansions
 (`UpdateSun`, `SetNightSkyAlpha`). In `CalcSunDamageScalar` it is the other
 way round: `h <= (a + b)` needs them, to add `a` and `b` in that order.
 
+In a chained assignment they decide when the second store happens:
+`m[1][1] = (m[0][0] = f());` stores `m[1][1]` before the next call's arguments
+are pushed, `m[1][1] = m[0][0] = f();` after (`GetRotationMatrix`). For a near
+miss with one x87 store or load out of place, try parentheses around each
+assigned value and each sum before anything else.
+
 ## A division that uses up both operands
 
 When the original divides with `fdivp` and ours with `fdivr` and a later

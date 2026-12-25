@@ -10,6 +10,7 @@
 #include <string.h>
 #include <game/debug.h>
 #include <game/util.h>
+#include <game/object_type.h>
 
 Sound::Sound() {
     memset(m_szID, 0, sizeof(m_szID));
@@ -17,7 +18,7 @@ Sound::Sound() {
     memset(&m_ucVolume, 0, 3);   // volume and the min/max distances
     m_ucVolume = 0xFF;
     m_cUnknown10 = 1;
-    m_kObjectType.m_iType = 0x4E554F53;   // SOUN
+    m_kObjectType.m_iType = OBJECT_TYPE_SOUND;
     m_pSoundBuffer = 0;
 }
 

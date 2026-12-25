@@ -5,6 +5,7 @@
 #include <game/mobile.h>
 #include <game/reference.h>
 #include <game/world_controller.h>
+#include <game/object_type.h>
 
 // The cell's lists in this function's order: persistent, temporary, actors.
 static inline ReferenceList* GetSoundList(Cell* pCell, int iList) {
@@ -23,7 +24,7 @@ void DataHandler::StartCellLoopSounds(Cell* pCell) {
         for (Reference* pReference = pList->GetHead(); pReference; pReference = pList->GetNext(pReference)) {
             BaseObject* pBase = pReference->m_pBaseObject;
             switch (pBase->m_kObjectType.Get()) {
-            case 0x4847494C:   // LIGH
+            case OBJECT_TYPE_LIGHT:
                 if (pBase->GetSound()) {
                     g_pDataHandler->AddSound(pBase->GetSound(), pReference, 1,
                              g_pWorldController->m_pAudioController->m_ucVolumeEffects
@@ -31,8 +32,8 @@ void DataHandler::StartCellLoopSounds(Cell* pCell) {
                              1.0f, false, 0);
                 }
                 break;
-            case 0x41455243:   // CREA
-            case 0x5F43504E: {   // NPC_
+            case OBJECT_TYPE_CREATURE:
+            case OBJECT_TYPE_NPC: {
                 MobileActor* pMobile = (MobileActor*)pReference->GetAttachedMobileObject();
                 if (!pMobile) break;
                 EquipmentStack* pTorch = ((MobileActor*)pReference->GetAttachedMobileObject())->m_pTorchSlot;

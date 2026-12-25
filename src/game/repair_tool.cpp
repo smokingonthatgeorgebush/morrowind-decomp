@@ -6,6 +6,7 @@
 #include <game/script.h>
 #include <game/tes3_file.h>
 #include <game/record_script.h>
+#include <game/object_type.h>
 
 RepairTool::RepairTool() {
     memset(m_szModel, 0, sizeof(m_szModel));
@@ -13,7 +14,7 @@ RepairTool::RepairTool() {
     memset(m_szIcon, 0, sizeof(m_szIcon));
     m_pcScript = 0;
     memset(&m_fWeight, 0, 16);   // weight, value, quality and condition
-    m_kObjectType.m_iType = 0x41504552;   // REPA
+    m_kObjectType.m_iType = OBJECT_TYPE_REPAIR_TOOL;
     SetSharedStrings(true);
 }
 

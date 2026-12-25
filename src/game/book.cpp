@@ -11,6 +11,7 @@
 #include <game/record_script.h>
 #include <game/record_links.h>
 #include <game/data_handler.h>
+#include <game/object_type.h>
 
 Book::Book() {
     m_pcModel = 0;
@@ -24,7 +25,7 @@ Book::Book() {
     memset(&m_fWeight, 0, 20);   // weight, value, type, skill, capacity
     delete g_pcBookTextCache;
     g_pcBookTextCache = 0;
-    m_kObjectType.m_iType = 0x4B4F4F42;   // BOOK
+    m_kObjectType.m_iType = OBJECT_TYPE_BOOK;
     m_pEnchantment = 0;
     SetSharedStrings(true);
 }

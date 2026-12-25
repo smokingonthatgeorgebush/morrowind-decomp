@@ -114,6 +114,9 @@ struct AnimationStateAttachment {
 enum ActionFlag {
     ACTION_FLAG_USE_ENABLED = 0x1,            // no script has taken the default action over
     ACTION_FLAG_ON_ACTIVATE = 0x2,            // activated: OnActivate reads as true
+    ACTION_FLAG_ON_DEATH = 0x10,
+    ACTION_FLAG_ON_KNOCKOUT = 0x20,
+    ACTION_FLAG_ON_MURDER = 0x40,
     ACTION_FLAG_DOOR_OPENING = 0x100,
     ACTION_FLAG_DOOR_CLOSING = 0x200,
     ACTION_FLAG_DOOR_JAMMED_OPENING = 0x400,

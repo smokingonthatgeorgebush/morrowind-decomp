@@ -7,6 +7,7 @@
 #include <game/item_data.h>
 #include <game/npc.h>
 #include <game/reference.h>
+#include <game/object_type.h>
 
 // A container's view as used here: only the slot it calls.
 class OwnedContainer {
@@ -38,10 +39,10 @@ void InventoryData::FUN_00633c50(void* pActor) {   // 0x00633c50
         ReferenceList* pList = UI_CellList(i);
         if (pList) pReference = pList->GetHead();
         while (pReference) {
-            if (pReference->m_kObjectType.Get() == 0x52464552 && !pReference->GetDeleted()) {
+            if (pReference->m_kObjectType.Get() == OBJECT_TYPE_REFERENCE && !pReference->GetDeleted()) {
                 ItemData* pItemData = pReference->GetAttachedItemData();
                 PhysicalObject* pObject = pReference->m_pBaseObject;
-                if (pObject && pObject->m_kObjectType.Get() == 0x544E4F43 && pItemData && pItemData->m_pOwner
+                if (pObject && pObject->m_kObjectType.Get() == OBJECT_TYPE_CONTAINER && pItemData && pItemData->m_pOwner
                     && pItemData->m_pOwner == ((NPCInstance*)pActor)->m_pNPC) {
                     ((OwnedContainer*)pObject)->SetInstanceOwnership(pReference, 1);
                 }

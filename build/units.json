@@ -4164,6 +4164,10 @@
         {
           "address": "0x004e9610",
           "name": "?Activate@Reference@@QAEXPAV1@_N@Z"
+        },
+        {
+          "address": "0x004e8450",
+          "name": "?GetRotationMatrix@Reference@@QAE?AVNiMatrix3@@_N@Z"
         }
       ]
     },
@@ -5799,7 +5803,7 @@
       "functions": [
         {
           "address": "0x00582980",
-          "name": "?CallHandler5D@Element@@QAEXFHE@Z"
+          "name": "?CallPostSetHandler@Element@@QAEXFHE@Z"
         }
       ]
     },

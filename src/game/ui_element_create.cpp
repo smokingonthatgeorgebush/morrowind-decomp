@@ -22,7 +22,7 @@ static inline bool HasChild(Element* pParent, Element* pChild) {
 
 typedef void (__cdecl *ElementHandler)(Element* pElement, UI_ID idEvent, int iA, unsigned char ucType);
 
-// CallHandler5D as the creators inline it.
+// CallPostSetHandler as the creators inline it.
 static inline void NotifyHandler5D(Element* p, UI_ID id, int iA, unsigned char ucType) {
     if (id > (UI_ID)0x8108) {
         ElementHandler pHandler = (ElementHandler)p->GetProperty(UI_PROPERTY_POST_PROCESS_SET, 0x40, 0, 0).m_pPointer;
@@ -35,8 +35,8 @@ static inline void RegisterElement(Element* pThis, UI_ID id, Element* pElement) 
     if (id < (UI_ID)0x80B4 || id > (UI_ID)0x8105) {
         Element* pTop = TopLevelParent(pThis);
         unsigned char ucType = 8;
-        if (pTop->CallHandler5C(id, (int)pElement, &ucType)) pTop->SetPropertyRaw(id, (int)pElement, ucType);
-        pTop->CallHandler5D(id, (int)pElement, ucType);
+        if (pTop->CallPreSetHandler(id, (int)pElement, &ucType)) pTop->SetPropertyRaw(id, (int)pElement, ucType);
+        pTop->CallPostSetHandler(id, (int)pElement, ucType);
     }
 }
 
@@ -147,7 +147,7 @@ Element* Element::CreateBlock(UI_ID id, bool bReplace) {
     if (id < (UI_ID)0x80B4 || id > (UI_ID)0x8105) {
         Element* pTop = TopLevelParent(this);
         unsigned char ucType = 8;
-        if (pTop->CallHandler5C(id, (int)pElement, &ucType)) pTop->SetPropertyRaw(id, (int)pElement, ucType);
+        if (pTop->CallPreSetHandler(id, (int)pElement, &ucType)) pTop->SetPropertyRaw(id, (int)pElement, ucType);
         NotifyHandler5D(pTop, id, (int)pElement, ucType);
     }
     pElement->SetMenuID(id);
