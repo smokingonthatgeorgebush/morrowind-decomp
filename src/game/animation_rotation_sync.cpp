@@ -3,6 +3,7 @@
 #include <game/mobile.h>
 #include <game/node_rotation.h>
 #include <game/reference.h>
+#include <game/render_properties.h>
 #include <game/world_controller.h>
 #include <ni/NiMaterialProperty.h>
 #include <ni/NiNode.h>
@@ -29,43 +30,25 @@ void PlayerAnimationController::SyncRotation() {
     }
 }
 
-// The alpha and vertex colour properties, as far as used here.
-struct AlphaPropertyFlags {
-    char m_pad00[0x14];
-    unsigned short m_usFlags;     // +0x14
-    char m_pad16[2];
-    int m_iUnknown18;             // +0x18
-};
-
-static inline void SetMaterialAlpha(NiMaterialProperty* pMaterial, float fAlpha) {
-    pMaterial->m_usFlags |= 1;
-    pMaterial->m_fAlpha = fAlpha;
-}
-
-// NOT MATCHING YET (0x00542030): the original saves ebx and edi before the
-// 1.0 test, for both branches; VC6 saves ours in the second branch only (6
-// bytes).
-void ActorAnimationController::SetOpacity(float fOpacity) {
+// At full opacity the vertex colours count; below, the material's alpha does.
+void ActorAnimationController::SetOpacity(float fOpacity) {   // 0x00542030
     if (!GetMaterial() || GetMaterial()->m_fAlpha == fOpacity) return;
-    AlphaPropertyFlags* pAlpha;
-    AlphaPropertyFlags* pVertexColor;
     if (fOpacity >= 1.0f) {
         SetNodeAlpha(m_pMobileActor->m_pReference->m_spSceneNode, fOpacity);
-        pAlpha = (AlphaPropertyFlags*)m_spAlphaProperty.m_pObject;
-        if (pAlpha) pAlpha->m_usFlags &= ~1;
-        pVertexColor = (AlphaPropertyFlags*)m_spVertexColorProperty.m_pObject;
-        if (pVertexColor) pVertexColor->m_iUnknown18 = 2;
-        SetMaterialAlpha(GetMaterial(), fOpacity);
+        AlphaProperty* pAlpha = (AlphaProperty*)m_spAlphaProperty.m_pObject;
+        if (pAlpha) pAlpha->SetBlending(false);
+        VertexColorProperty* pVertexColor = (VertexColorProperty*)m_spVertexColorProperty.m_pObject;
+        if (pVertexColor) pVertexColor->SetSourceMode(VertexColorProperty::SOURCE_AMBIENT_DIFFUSE);
     } else {
-        pAlpha = (AlphaPropertyFlags*)m_spAlphaProperty.m_pObject;
-        if (pAlpha) pAlpha->m_usFlags |= 1;
-        pVertexColor = (AlphaPropertyFlags*)m_spVertexColorProperty.m_pObject;
-        if (pVertexColor) pVertexColor->m_iUnknown18 = 0;
+        AlphaProperty* pAlpha = (AlphaProperty*)m_spAlphaProperty.m_pObject;
+        if (pAlpha) pAlpha->SetBlending(true);
+        VertexColorProperty* pVertexColor = (VertexColorProperty*)m_spVertexColorProperty.m_pObject;
+        if (pVertexColor) pVertexColor->SetSourceMode(VertexColorProperty::SOURCE_IGNORE);
         if (fOpacity < 0.0f) fOpacity = 0.0f;
         SetNodeAlpha(m_pMobileActor->m_pReference->m_spSceneNode, fOpacity);
         if (m_pMobileActor == g_pWorldController->GetMobilePlayer()) {
             SetNodeAlpha(((MobilePlayer*)m_pMobileActor)->m_pFirstPersonReference->m_spSceneNode, fOpacity);
         }
-        SetMaterialAlpha(GetMaterial(), fOpacity);
     }
+    ((MaterialProperty*)m_spMaterialProperty.m_pObject)->SetAlpha(fOpacity);
 }

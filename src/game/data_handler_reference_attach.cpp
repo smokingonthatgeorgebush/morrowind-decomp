@@ -2,17 +2,12 @@
 #include <game/data_handler.h>
 #include <game/debug.h>
 #include <game/light.h>
+#include <game/node_transform.h>
 #include <game/object.h>
 #include <game/reference.h>
 #include <ni/NiNode.h>
 
 void UI_SetLoadingBarPosition(float fPercent);   // 0x004c7d90
-
-// NiAVObject's parent node, which ni/NiAVObject.h does not lay out yet.
-struct SceneNodeParentView {
-    char m_pad00[0x18];
-    NiNode* m_pParent;   // +0x18
-};
 
 // GetTotalLoadedRecordsFraction, inlined here.
 static inline float GetLoadedFraction(DataHandler* pDataHandler) {
@@ -54,7 +49,7 @@ void DataHandler::AttachReferenceToCellRoots(Reference* pReference, NiNode* pSta
     NiNode* pNode = pReference->GetSceneGraphNode();
     if (!pNode || iMode == 1) return;
     if (iType == 'CVEL') {
-        NiNode* pParent = ((SceneNodeParentView*)pNode)->m_pParent;
+        NiNode* pParent = NODE_TRANSFORM(pNode)->m_pParent;
         if (pParent) pParent->DetachChild(pNode);
         return;
     }

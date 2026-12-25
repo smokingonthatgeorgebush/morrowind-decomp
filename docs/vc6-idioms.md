@@ -1995,3 +1995,23 @@ constructor is inline and calls another function
 `NiPointer` in `include/ni` has no copy constructor or assignment from another
 `NiPointer`, so the compiler copies the pointer without counting it. Pass and
 return `sp.m_pObject`, or cast to the plain pointer.
+
+## A last step shared by both branches
+
+When both branches of an `if` end with the same code and the original has it once
+(or once whole and once merged into the end of the function), write it after the
+`if`, not in each branch. VC6 may still copy it into a short branch by itself.
+Written twice, it also changes which registers are saved and whether a zero is
+kept in one (`SetOpacity`, `ReleaseNockedProjectile`).
+
+## `if (!p) return;` against a block
+
+The two forms of the same test schedule the code after them differently. When
+only the order of a few loads and stores differs near the start of the rest, put
+it in the block: `if (p) { ... }` (`TeleportToNearestMarker`).
+
+## No local copy of a value that is changed and stored back
+
+`int i = p->m_i; i--; p->m_i = i;` keeps `i` in a register for the rest of the
+function. If the original compares the member again afterwards, or has other
+registers free, change the member directly (`Inventory::RemoveItemCount`).

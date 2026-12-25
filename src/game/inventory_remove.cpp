@@ -22,8 +22,9 @@ static inline void ForgetApparatus(BaseObject* pObject) {
     }
 }
 
-// NOT MATCHING YET (0x00499170): register allocation and the inlined array
-// removal differ (441 vs 506 bytes).
+// NOT MATCHING YET (0x00499170): 441 bytes against 506; pMobile and the result
+// are in the other registers, as in RemoveItem below. The original multiplies the
+// condition as an unsigned number (461 bytes that way).
 void Inventory::RemoveItemData(MobileActor* pMobile, BaseObject* pObject, ItemData* pItemData) {
     ForgetApparatus(pObject);
     if (pMobile) {
@@ -65,8 +66,9 @@ void Inventory::RemoveItemData(MobileActor* pMobile, BaseObject* pObject, ItemDa
     if (pMobile) UpdateInternalLight(pMobile);
 }
 
-// NOT MATCHING YET (0x00499370): register allocation and the inlined array
-// removal differ (450 vs 474 bytes).
+// NOT MATCHING YET (0x00499370): 450 bytes against 474. The original keeps pMobile
+// in ebp and the result on the stack, ours the other way round. Tried: the
+// absolute count in one local, five forms of TakeAndFill, no Statistic pointer.
 ItemData* Inventory::RemoveItem(MobileActor* pMobile, BaseObject* pObject, unsigned int uiIndex) {
     ItemData* pResult = 0;
     ForgetApparatus(pObject);
@@ -100,8 +102,6 @@ ItemData* Inventory::RemoveItem(MobileActor* pMobile, BaseObject* pObject, unsig
     return pResult;
 }
 
-// NOT MATCHING YET (0x00499550): register allocation and the inlined array
-// removal differ (570 vs 578 bytes).
 int Inventory::RemoveItemCount(MobileActor* pMobile, BaseObject* pObject, ItemData* pItemData, int iCount,
                                bool bDeleteItemData) {
     int iHeld = 0;
@@ -128,16 +128,14 @@ int Inventory::RemoveItemCount(MobileActor* pMobile, BaseObject* pObject, ItemDa
                 }
             }
             if (iCount < 1) iCount = 1;
-            int iRemaining = pStack->m_iCount;
             if (bFound) {
-                if (iRemaining < 0) iRemaining++;
-                else iRemaining--;
+                if (pStack->m_iCount < 0) pStack->m_iCount++;
+                else pStack->m_iCount--;
             } else {
-                if (iRemaining < 0) iRemaining += iCount;
-                else iRemaining -= iCount;
+                if (pStack->m_iCount < 0) pStack->m_iCount += iCount;
+                else pStack->m_iCount -= iCount;
             }
-            pStack->m_iCount = iRemaining;
-            if (!iRemaining) {
+            if (!pStack->m_iCount) {
                 m_kItemStacks.RemoveData(pStack);
                 if (pObject && pObject->GetEnchantment() && g_pWorldController
                     && g_pWorldController->GetMobilePlayer() && g_pWorldController->GetMobilePlayer()->m_pNPCInstance

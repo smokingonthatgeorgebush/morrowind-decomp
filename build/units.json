@@ -118723,6 +118723,36 @@
       ]
     },
     {
+      "source": "src/game/spell_effect_intervention.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00463740",
+          "name": "?TeleportToNearestMarker@@YAXPAVMagicSourceInstance@@PAVStatic@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_release_ammo.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00528200",
+          "name": "?ReleaseNockedProjectile@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/inventory_remove.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00499550",
+          "name": "?RemoveItemCount@Inventory@@QAEHPAVMobileActor@@PAVBaseObject@@PAVItemData@@H_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
@@ -119086,6 +119116,10 @@
       "source": "src/game/animation_rotation_sync.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00542030",
+          "name": "?SetOpacity@ActorAnimationController@@QAEXM@Z"
+        },
         {
           "address": "0x005438f0",
           "name": "?SyncRotation@PlayerAnimationController@@QAEXXZ"

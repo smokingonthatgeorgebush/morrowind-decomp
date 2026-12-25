@@ -6,17 +6,12 @@
 #include <game/creature.h>
 #include <game/data_handler.h>
 #include <game/misc_item.h>
+#include <game/node_transform.h>
 #include <game/reference.h>
 #include <game/sound_generator.h>
 #include <game/static.h>
 #include <game/object_type.h>
 #include <ni/NiNode.h>
-
-// NiAVObject's parent node, which ni/NiAVObject.h does not lay out yet.
-struct SceneNodeParentView {
-    char m_pad00[0x18];
-    NiNode* m_pParent;   // +0x18
-};
 
 static inline bool HasActorFlag8(Object* pObject) {
     return (((Actor*)pObject)->m_uiActorFlags >> 3) & 1;
@@ -87,7 +82,7 @@ int NonDynamicData::ReleaseCellObjects(Cell* pCell) {
 bool NonDynamicData::AddReferenceToCell(Cell* pCell, Reference* pReference) {
     NiNode* pNode = pReference->GetSceneGraphNode();
     if (pNode) {
-        NiNode* pParent = ((SceneNodeParentView*)pNode)->m_pParent;
+        NiNode* pParent = NODE_TRANSFORM(pNode)->m_pParent;
         if (pParent) pParent->DetachChild(pNode);
     }
     bool bModified = pCell->GetModified();

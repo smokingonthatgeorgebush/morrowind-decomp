@@ -1,6 +1,10 @@
 // The Update functions of the ash storm, the blight storm and the blizzard.
 #include <math.h>
 #include <game/mobile.h>
+#include <game/node_cast.h>
+#include <game/node_children.h>
+#include <game/quaternion.h>
+#include <game/render_properties.h>
 #include <game/spell_list.h>
 #include <game/weather_update.h>
 #include <ni/NiClasses.h>
@@ -27,51 +31,10 @@ struct NiPoint2 {
 };
 extern const NiPoint2 g_kUnitY2;        // 0x007ded94: (0, 1)
 
-// A rotation as a quaternion, as in vfx_manager.cpp.
-struct VfxQuaternion {
-    VfxQuaternion* FromAngleAxis(float fAngle, const NiPoint3& kAxis);    // 0x006fb5d0
-    void ToRotation(NiMatrix3& kMatrix);                                  // 0x006fbef0
-    float m_fW, m_fX, m_fY, m_fZ;
-};
-extern const NiPoint3 g_kVfxUpAxis;     // 0x007de6c0
-
-// NiNode's child array, as in scene_node_alpha.cpp.
-struct StormNodeChildren {
-    char m_pad00[0x94];
-    NiAVObject** m_apChildren;   // +0x94
-    unsigned int m_uiMaxSize;    // +0x98
-    unsigned int m_uiSize;       // +0x9C
-    NiAVObject* GetAt(unsigned int i) { return m_uiSize > i ? m_apChildren[i] : 0; }
-};
-
-struct StormRtti {
-    const char* m_pcName;
-    const NiRTTI* m_pBase;       // +0x04
-};
-
 // NiObject's first virtual functions; NiObject itself is still a stub.
 struct StormObject : public NiRefObject {
     virtual const NiRTTI* GetRTTI() const;
 };
-
-struct StormMaterial : public StormObject {
-    char m_pad08[0x14 - 0x08];
-    unsigned short m_usFlags;    // +0x14
-    char m_pad16[0x50 - 0x16];
-    float m_fAlpha;              // +0x50
-    void SetAlpha(float fAlpha) {
-        m_fAlpha = fAlpha;
-        m_usFlags |= 1;
-    }
-};
-
-// NetImmerse's run-time type test.
-static inline bool IsKindOf(StormObject* pObject, const NiRTTI* pType) {
-    for (const NiRTTI* pRTTI = pObject->GetRTTI(); pRTTI; pRTTI = ((const StormRtti*)pRTTI)->m_pBase) {
-        if (pRTTI == pType) return true;
-    }
-    return false;
-}
 
 struct WindVelocity : public NiPoint3 {
     bool operator==(const NiPoint3& kOther) const;    // 0x00442270
@@ -91,31 +54,31 @@ extern float g_fBlizzardAlpha;   // 0x00785fb8
 #define TURN_NODE(pTurned, fAngle)                                                  \
     {                                                                               \
         WeatherNodeTransform* pTransform = (WeatherNodeTransform*)pTurned;          \
-        VfxQuaternion kQuaternion;                                                  \
+        Quaternion kQuaternion;                                                  \
         NiMatrix3 kRotation;                                                        \
-        VfxQuaternion* pAngle = kQuaternion.FromAngleAxis(fAngle, g_kVfxUpAxis);    \
+        Quaternion* pAngle = kQuaternion.FromAngleAxis(fAngle, g_kVfxUpAxis);    \
         pAngle->ToRotation(kRotation);                                              \
         pTransform->m_kLocalRotation.Assign(kRotation);                             \
     }
 
-#define STORM_CHILDREN(spStorm) ((StormNodeChildren*)(NiNode*)m_pController->spStorm)
+#define STORM_CHILDREN(spStorm) ((NodeChildren*)(NiNode*)m_pController->spStorm)
 
 #define AS_KIND(Type, pObject, Kind) (Type*)(IsKindOf((StormObject*)pObject, &Kind::m_RTTI) ? pObject : 0)
 
 // Gives the material of each particle system's first child the alpha. A
 // function of this size would not be inlined.
 #define SET_STORM_ALPHA(spStorm, fAlpha)                                                        \
-    NiPointer<StormMaterial> spMaterial = 0;                                                    \
+    NiPointer<MaterialProperty> spMaterial = 0;                                                    \
     for (unsigned int i = 0; STORM_CHILDREN(spStorm)->m_uiSize > i; i++) {                      \
         NiAVObject* pChild = STORM_CHILDREN(spStorm)->GetAt(i);                                 \
         if (pChild) {                                                                           \
-            StormNodeChildren* pSystem = AS_KIND(StormNodeChildren, pChild, NiBSParticleNode);  \
+            NodeChildren* pSystem = AS_KIND(NodeChildren, pChild, NiBSParticleNode);  \
             if (pSystem) {                                                                      \
                 NiAVObject* pParticles = pSystem->GetAt(0);                                     \
                 if (pParticles) {                                                               \
                     NiProperty* pProperty = pParticles->GetProperty(NiProperty::MATERIAL);      \
                     if (pProperty) {                                                            \
-                        spMaterial = AS_KIND(StormMaterial, pProperty, NiMaterialProperty);     \
+                        spMaterial = AS_KIND(MaterialProperty, pProperty, NiMaterialProperty);     \
                         if (spMaterial) {                                                       \
                             spMaterial->SetAlpha(fAlpha);                                       \
                             spMaterial = 0;                                                     \
