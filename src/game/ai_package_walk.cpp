@@ -25,7 +25,7 @@ bool AIPackage::WalkToTarget() {
             || m_pOwningActor->m_kActionData.m_kWalkDestination.z != kTarget.z) {
             m_pOwningActor->m_kActionData.m_kWalkDestination = kTarget;
         }
-        if (m_pOwningActor->GetAnimationController()->TurnToward(m_pOwningActor->GetReferencePosition(), &kTarget, 0)) {
+        if (m_pOwningActor->GetAnimationController()->TurnToward(m_pOwningActor->GetReferencePosition(), &kTarget, false)) {
             m_bMoving = false;
             m_pOwningActor->m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
         }

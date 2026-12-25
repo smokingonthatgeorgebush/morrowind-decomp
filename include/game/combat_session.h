@@ -47,7 +47,7 @@ public:
     // 1 slash, 2 chop, 3 thrust: mostly the strongest of the weapon's.
     int ChooseAttackDirection();                                     // 0x005373b0
     // Adds the spells not already known.
-    void AddSpells(IteratedList* pSpells, std::list<Spell*>& kSpells);   // 0x00538ae0
+    void AddSpells(std::list<Spell*>& kSpells, IteratedList* pSpells);   // 0x00538ae0
     // Drops the selected action once it can no longer be done.
     void RecheckAction();                                            // 0x00539410
     // True for a thrown weapon, and for a launcher with ammunition in the
@@ -73,6 +73,13 @@ public:
     void ConsiderRestorePotions();                                   // 0x00538700
     void ConsiderCurePotions();                                      // 0x00538750
     void ConsiderTargetPotions();                                    // 0x00538850
+
+    // How much the actor wants to use an enchanted item or a spell on its
+    // target, or to run away from it; each remembers the best item or spell.
+    // Working names.
+    float RateEnchantedItems();                                      // 0x00538940
+    float RateAttackSpells();                                        // 0x00538b80
+    float RateFleeing();                                             // 0x00538d60
 
     // One step of the chosen action (working names). Each returns nonzero
     // when the actor can carry on, zero while it is still getting ready.
@@ -109,7 +116,7 @@ public:
     int m_iUnknown44;                // +0x44
     signed char m_cHasPotions;       // +0x48: -1 until looked for
     signed char m_cHasSpells;        // +0x49
-    signed char m_cUnknown4A;        // +0x4A
+    signed char m_cHasEnchantedItems;   // +0x4A
 };
 MW_ASSERT_OFFSET(CombatSession, m_pActor, 0x0C);
 MW_ASSERT_OFFSET(CombatSession, m_cHasPotions, 0x48);

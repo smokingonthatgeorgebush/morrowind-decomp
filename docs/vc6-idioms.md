@@ -1755,3 +1755,26 @@ the next argument, is a union or small struct passed by value:
 `NiPoint3 k = p->m_kPoint;` goes through a pointer to the source (`lea` first);
 `NiPoint3 k; k = p->m_kPoint;` reads its fields directly (`StepBack`,
 `DriftWhileSwimming`).
+
+## A pointer to a record's data that is tested for null
+
+`lea eax,[esi+30h]; test eax,eax; je` can never jump: the source takes the
+address of the record's data block and passes it on, or tests it, like any
+pointer. Everything after it is then read from that pointer
+(`[eax]`, `lea ebp,[eax+4]`), so use it for all the fields:
+`SpellData* pData = pSpell->GetData(); if (pData && pData->m_cCastType == ...)`
+(`WeighSpellsCuring`, `WeighAlchemyCuring`).
+
+## The first element of a std::list
+
+`list.front()` reads `[node+8]`, `[node+0Ch]`, `[node+10h]`. Where the original
+adds 8 to the node first, the iterator was stepped with `++`:
+`it = list.end(); ++it; *it`. The list goes round, so one past the end is the
+first (`GetFirstPoint`).
+
+## Two registers swapped in a search loop
+
+In loops over a record's effects, helpers that take the record itself
+(`HasEffectWithFlag(pSpell, uiFlag)`) and copy the effect's id to a local, or a
+reference to the effect, decided which register the record and the effects got.
+A getter for one argument (`GetActor(this)`) did the rest (`RateAttackSpells`).

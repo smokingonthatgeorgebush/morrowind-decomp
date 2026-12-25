@@ -2201,7 +2201,6 @@
     "?g_aiWeaponTypeSkills@@3PAHA": "0x007a8c0c",
     "?CalculateWeaponDamage@MobileActor@@UAEXXZ": "0x00556660",
     "?ReleaseNockedProjectile@MobileActor@@QAEXXZ": "0x00528200",
-    "?TurnToward@ActorAnimationController@@QAE_NPAVNiPoint3@@0H@Z": "0x0053ed30",
     "?UpdateSounds@ActorAnimationController@@QAEXXZ": "0x0053e160",
     "?SetModelNode@ActorAnimationController@@QAEXPAVNiNode@@@Z": "0x00542150",
     "?UpdateCameraMode@PlayerAnimationController@@QAEXXZ": "0x00542570",
@@ -2362,11 +2361,8 @@
     "?SetOwningActor@AIPackage@@QAEXPAVMobileActor@@@Z": "0x004f5380",
     "?SpawnBloodSplash@SplashController@@QAEXPAVMobileActor@@0@Z": "0x0054b8b0",
     "?erase@?$list@VNiPoint3@@V?$allocator@VNiPoint3@@@std@@@std@@QAE?AViterator@12@V312@@Z": "0x005365c0",
-    "?ChooseDestination@AIPackageWander@@QAEXXZ": "0x00533f10",
     "?ChooseDestination@AIPackageEscort@@QAEXXZ": "0x00535250",
     "?WeighSpellsWithEffect@CombatSession@@QAEMF@Z": "0x00537d40",
-    "?WeighSpellsCuring@CombatSession@@QAEMUActiveMagicEffect@@@Z": "0x00537e50",
-    "?WeighAlchemyCuring@CombatSession@@QAEMUActiveMagicEffect@@@Z": "0x00538400",
     "?ShowBorders@Landscape@@QAEXE@Z": "0x004ce0e0",
     "?RetireMagicCastByReference@MagicInstanceController@@QAEXPAVReference@@@Z": "0x00454f90",
     "?RetireItemConstantEffect@MagicInstanceController@@QAEXPAVItemData@@@Z": "0x00454df0",
@@ -3552,6 +3548,11 @@
     "?IsWalkableSlope@@YA_NPBVNiPoint3@@@Z": "0x005539b0",
     "?CanReachActor@@YA_NPAVMobileActor@@0M@Z": "0x0053b830",
     "?StartPursuit@MobileActor@@QAEXPAV1@H@Z": "0x0052fa00",
-    "?WalkTo@MobileActor@@QAE_NPAVNiPoint3@@@Z": "0x00547e30"
+    "?WalkTo@MobileActor@@QAE_NPAVNiPoint3@@@Z": "0x00547e30",
+    "?TurnToward@ActorAnimationController@@QAE_NPAVNiPoint3@@0_N@Z": "0x0053ed30",
+    "?PlayIdle@ActorAnimationController@@QAEXHH@Z": "0x0053ded0",
+    "?GetLastCollision@MobileActor@@QAE?AUCollision@@XZ": "0x005370f0",
+    "?ChooseWanderTarget@AIPackageWander@@QAEXXZ": "0x00533d00",
+    "?g_aiCounterEffects@@3PAY04HA": "0x00787950"
   }
 }

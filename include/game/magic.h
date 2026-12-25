@@ -145,6 +145,7 @@ public:
 
     char* m_pcObjectID;           // +0x28
     char* m_pcName;               // +0x2C
+    SpellData* GetData() { return (SpellData*)&m_cCastType; }
     signed char m_cCastType;      // +0x30 (SpellCastType)
     char m_pad31;
     unsigned short m_usMagickaCost;   // +0x32

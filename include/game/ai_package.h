@@ -18,6 +18,13 @@ public:
 
     std::list<NiPoint3> m_kPoints;
 };
+
+// The list's first point: one past its end, as the list goes round.
+inline NiPoint3& GetFirstPoint(std::list<NiPoint3>& rkPoints) {
+    std::list<NiPoint3>::iterator it = rkPoints.end();
+    ++it;
+    return *it;
+}
 class MobileActor;
 
 // The five kinds derive from this; m_iPackageType is -1 once destroyed.
@@ -95,12 +102,15 @@ public:
     virtual void Update();                                      // 0x04: 0x005340f0
     virtual void Finalize();                                    // 0x10: 0x00534080
     void SetIdleChance(unsigned char ucIdle, signed char cChance);   // 0x00533bb0: working name
-    void ChooseDestination();                                   // 0x00533f10: working name
+    // Working names for the next three.
+    void ChooseDestination();                                   // 0x00533f10
+    void ChooseIdle();                                          // 0x00533be0
+    void ChooseWanderTarget();                                  // 0x00533d00
 
     NiPoint3 m_kStayPoint;              // +0x3C: FLT_MAX x for none
     char m_pad48[0x4C - 0x48];
     short m_sUnknown4C;                 // +0x4C
-    char m_cUnknown4E;                  // +0x4E
+    bool m_bIdling;                     // +0x4E: playing an idle; working name
     bool m_bUnknown4F;                  // +0x4F
     AIPath* m_pPath;                    // +0x50
     int m_iUnknown54;                   // +0x54
@@ -115,6 +125,7 @@ public:
     AIPackageTravel(float x, float y, float z);                 // 0x005341e0
     virtual ~AIPackageTravel();                                 // 0x005342c0
     virtual void Update();                                      // 0x04: 0x005349b0
+    virtual bool WalkToTarget();                                // 0x08: 0x00534740
     virtual void Finalize();                                    // 0x10: 0x00534900
 
     NiPoint3 m_kStayPoint;              // +0x3C: the destination
@@ -128,6 +139,7 @@ public:
     AIPackageEscort();                                          // 0x00534a40
     virtual ~AIPackageEscort();                                 // 0x00534ad0
     virtual void Update();                                      // 0x04: 0x00535330
+    virtual bool WalkToTarget();                                // 0x08: 0x00534b40
     void ChooseDestination();                                   // 0x00535250: working name
     void SetTargetFromObject(PhysicalObject* pObject);         // 0x00534d40: working name
     virtual void Finalize();                                    // 0x10: 0x00535190
@@ -142,6 +154,7 @@ public:
     AIPackageFollow();                                          // 0x00535420
     virtual ~AIPackageFollow();                                 // 0x00535540
     virtual void Update();                                      // 0x04: 0x00536030
+    void ChooseDestination();                                   // 0x00535a20: working name
     void SetTargetFromObjectIfActive(PhysicalObject* pObject); // 0x005356e0: working name
     void SetStayPoint(const NiPoint3* pPoint);                  // 0x00535790: working name
     void SetDestinationCell(Cell* pCell);                       // 0x005357e0: working name
@@ -150,7 +163,8 @@ public:
     NiPoint3 m_kStayPoint;            // +0x3C: FLT_MAX x for none
     char m_pad48[0x4C - 0x48];
     std::list<NiPoint3> m_kPoints;      // +0x4C
-    char m_pad58[0x68 - 0x58];          // not read by the code matched so far
+    NiPoint3 m_kLastTargetPosition;     // +0x58: the last point added; working name
+    float m_fDistance;                  // +0x64: how closely to follow; working name
 };
 MW_ASSERT_SIZE(AIPackageFollow, 0x68);
 
