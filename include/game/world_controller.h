@@ -129,7 +129,7 @@ public:
     unsigned int m_uiLastFrameTimeMillis;    // +0x024
     unsigned int m_uiLastFPSMeasureTimeMillis; // +0x028
     float m_fDeltaTime;                      // +0x02C
-    void* m_pRenderer;                       // +0x030
+    NiRenderer* m_pRenderer;                 // +0x030
     AudioController* m_pAudioController;    // +0x034
     char m_pad038[0x40 - 0x38];
     void* m_apFonts[3];                      // +0x040

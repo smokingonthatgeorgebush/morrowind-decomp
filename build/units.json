@@ -2293,8 +2293,24 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004586c0",
+          "name": "??0LoadScreenManager@@QAE@XZ"
+        },
+        {
+          "address": "0x00458770",
+          "name": "??1LoadScreenManager@@QAE@XZ"
+        },
+        {
+          "address": "0x004587e0",
+          "name": "?Open@LoadScreenManager@@QAEXPBD_N11111@Z"
+        },
+        {
+          "address": "0x00458910",
+          "name": "?Render@LoadScreenManager@@QAE_N_N00@Z"
+        },
+        {
           "address": "0x004599e0",
-          "name": "?ClearMovieState@LoadScreenManager@@QAEXH@Z"
+          "name": "?ClearMovieState@LoadScreenManager@@QAEX_N@Z"
         }
       ]
     },
@@ -118815,6 +118831,46 @@
         {
           "address": "0x0046c710",
           "name": "?LoadFootstepSounds@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/splash_screens.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00458cc0",
+          "name": "?StopMovie@LoadScreenManager@@QAEX_N@Z"
+        },
+        {
+          "address": "0x00459420",
+          "name": "?SetSplashImage@LoadScreenManager@@QAEXPBD@Z"
+        },
+        {
+          "address": "0x004596c0",
+          "name": "?CloseSplash@LoadScreenManager@@QAEXXZ"
+        },
+        {
+          "address": "0x00459830",
+          "name": "?PickSplash@LoadScreenManager@@QAEXPADH@Z"
+        },
+        {
+          "address": "0x00459a10",
+          "name": "?ListSplashScreens@LoadScreenManager@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/splash_screen_show.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00405760",
+          "name": "??0PackedColor@@QAE@MMMM@Z"
+        },
+        {
+          "address": "0x0042dcd0",
+          "name": "??0TextureMap@@QAE@XZ"
         }
       ]
     },

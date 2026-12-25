@@ -3,28 +3,9 @@
 #define GAME_GAME_H
 
 #include <mw/common.h>
+#include <game/load_screen_manager.h>
 
 class Reference;
-
-class LoadScreenManager {
-public:
-    // Always false in this build. Working name.
-    bool IsBusy();                           // 0x00459c70
-    // Working names.
-    void GetNextTip(char* pcBuffer, int iKind);   // 0x00459830
-    void SetTip(const char* pcText);         // 0x00459420
-    void ClearMovieState(int iUnknown);      // 0x004599e0 (MWSE name)
-    // Passes the value to the movie's virtual slot 0x1C, if there is a movie. Working name.
-    void SetMovieUnknown(int iValue);        // 0x0050fc70
-    // MWSE TES3_LoadScreenManager_open; parameters past the name are unknown.
-    void Open(const char* pcName, bool bUnknown, int iUnknown1, int iUnknown2, int iUnknown3, int iUnknown4, int iUnknown5);   // 0x004587e0
-    // MWSE TES3_LoadScreenManager_render.
-    void Render(int iUnknown1, int iUnknown2, int iUnknown3);   // 0x00458910
-    // True while the movie's state is 2 or 3. Working name.
-    bool IsMoviePlaying();                   // 0x0050fc90
-
-    int m_iMode;                             // +0x00
-};
 
 class Game {
 public:
@@ -100,7 +81,7 @@ public:
     Reference* m_pPlayerTarget;              // +0xE8
     Reference* m_pTooltipTarget;             // +0xEC
     char m_pad0F0[0x108 - 0xF0];
-    class LoadScreenManager* m_pLoadScreenManager;   // +0x108
+    LoadScreenManager* m_pLoadScreenManager;   // +0x108
 };
 MW_ASSERT_OFFSET(Game, m_fGamma, 0x3C);
 MW_ASSERT_OFFSET(Game, m_pPlayerTarget, 0xE8);
