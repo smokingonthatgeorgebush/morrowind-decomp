@@ -44,7 +44,7 @@ bool MobileActor::TurnToFacing(float fFacing) {   // 0x0052f540
 // Remembers where the actor is and what it does, unless it is dying or already
 // busy with something that has to be remembered.
 static inline void SaveStateToResume(MobileActor* pActor) {
-    if (!pActor->m_cUnknownC0 && !pActor->IsDyingOrDeadAnim()) {
+    if (!pActor->m_cReturnStage && !pActor->IsDyingOrDeadAnim()) {
         int iState = pActor->m_kActionData.m_cAIBehaviorState;
         if (iState != AI_BEHAVIOR_5 && iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED
             && iState != AI_BEHAVIOR_FLEE && iState != AI_BEHAVIOR_FORCED_CAST) {

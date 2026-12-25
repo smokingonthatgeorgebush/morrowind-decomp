@@ -6,7 +6,7 @@
 
 void MobileActor::RespondToCrime(MobileActor* pCriminal, int iBountyLimit, bool bAttack) {
     if (pCriminal && pCriminal == g_pWorldController->GetMobilePlayer()) {
-        m_cUnknownC0 = 0;
+        m_cReturnStage = COMBAT_RETURN_NONE;
         int iBounty = ((MobilePlayer*)pCriminal)->m_pBounty->GetValueByName("bounty");
         if (!bAttack && (!iBounty || iBounty >= iBountyLimit)) {
             AlertAlliesAgainst(this, pCriminal);
@@ -15,6 +15,6 @@ void MobileActor::RespondToCrime(MobileActor* pCriminal, int iBountyLimit, bool 
             m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_ALARMED;
         }
     } else {
-        m_cUnknownC0 = 1;
+        m_cReturnStage = COMBAT_RETURN_START;
     }
 }

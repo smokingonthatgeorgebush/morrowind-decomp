@@ -7,6 +7,7 @@
 #include <game/iterated_list.h>
 #include <game/pooled_list.h>
 
+class NiPoint3;
 class MobilePlayer;
 class NiCollisionGroup;
 class ProjectileManager;
@@ -60,7 +61,12 @@ public:
     bool RollDetection(MobileActor* pActor, MobileActor* pTarget, int iUnknown);   // 0x00570600
     // Appends the planners of the actors within fAlarmRadius of pActor.
     void CheckAlarmRadius(MobileActor* pActor, IteratedList* pResults);   // 0x005704b0
-    bool DetectPresence(MobileActor* pActor, bool bUnknown);   // 0x00570a60 (MWSE detectPresence)
+    // Whether anyone but its friends notices the actor; without creatures if
+    // bNotCreatures. And whether anyone near enough to be alarmed does (MWSE).
+    bool DetectPresence(MobileActor* pActor, bool bNotCreatures);   // 0x00570a60
+    bool DetectAttack(MobileActor* pActor);                         // 0x00570c60
+    // Appends the living actors around a point, the player among them (MWSE).
+    void FindActorsInProximity(const NiPoint3* pPosition, float fRange, IteratedList* pResults);   // 0x005702b0
     IteratedList* GetAIPlanners();                   // 0x0050f910: &m_kAIPlanners
     void Lock(const char* pcOwner);       // 0x00571170
     void Unlock();                        // 0x00571180
@@ -68,7 +74,7 @@ public:
     MobilePlayer* m_pMobilePlayer;        // +0x00
     IteratedList m_kAIPlanners;           // +0x04
     bool m_bUnknown18;                    // +0x18
-    bool m_bUnknown19;                    // +0x19
+    bool m_bThreeSecondsPassed;           // +0x19: set for one frame; working name
     char m_pad1A[2];
     CriticalSection m_kCriticalSection;   // +0x1C
     PooledList m_kPlannerQueue;           // +0x40: working name

@@ -2383,3 +2383,25 @@ it directly (`MobileActor::UpdateCombat`).
 An early `if (fReach >= 1000.0f) return 1;` instead of a wrapped block, and an
 output variable declared before the pointer it is computed from, settled all the
 slots of `CombatSession::HoldRange`.
+
+## Lessons from the AI frame loop
+
+- **The same null check twice** (`test esi,esi` again right after another check
+  passed) means the pointer was read twice: `if (!p->m_pActor || ...) continue;
+  MobileActor* pActor = p->m_pActor; if (pActor && ...)`. VC6 merges the two
+  loads after it has decided about the branches, so the second check stays
+  (`ProcessManager::FindActorsInProximity`).
+- **Compiler-made copy operators spend the inline budget.** `ActionData` is
+  copied by calling `operator=` twice, and copied field by field the third time,
+  the first `NiPoint3` in place and the rest through calls. It takes the operator
+  as a real inline (`game/action_data_copy.h`) and the right number of small
+  setters around it (`MobileActor::ReturnFromCombat`).
+- **A counter and a pointer that move together** are one `for` with both:
+  `for (i = 1, p = a; i <= 8; i++, p++)`. With `a[i - 1]`, VC6 shares the
+  starting 1 with other constants (`ProcessManager::AddConfiguredPackage`).
+- **A shared last call in a switch** can be one call in each case that VC6 has
+  merged. Written once after the switch, the registers differ.
+- **A constant's address says what it is:** `0x00746468` is 0.0f and
+  `0x00746470` is 1.0f. Read the bytes before calling a comparison "with zero".
+- **Only the length of one jump differs:** the jump goes somewhere else. In
+  `MobileActor::ScanForTargets` that showed that a block belongs inside an `if`.

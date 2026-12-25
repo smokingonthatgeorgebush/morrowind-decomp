@@ -28,7 +28,7 @@ void MobileActor::UpdateForcedCast() {   // 0x0052f830
                 m_kActionData.SetAIBehaviorState(AI_BEHAVIOR_UNDECIDED);
                 rucState = ATTACK_STATE_UNREADYING_MAGIC;
                 SetCurrentMagicFromSourceCombo(0, 0);
-                m_cUnknownC0 = 1;
+                m_cReturnStage = COMBAT_RETURN_START;
             }
         }
     }

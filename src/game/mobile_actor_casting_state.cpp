@@ -4,12 +4,12 @@
 #include <game/mobile.h>
 #include <game/reference.h>
 
-void MobileActor::SaveStateToCast(int iUnused) {
+void MobileActor::StartGreeting(int iUnused) {
     if (IsDyingOrDeadAnim()) {
         m_kActionData.m_pTarget = 0;
         return;
     }
-    if (!m_cUnknownC0) {
+    if (!m_cReturnStage) {
         int iState = m_kActionData.m_cAIBehaviorState;
         if (iState != AI_BEHAVIOR_5 && iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED && iState != AI_BEHAVIOR_FLEE && iState != AI_BEHAVIOR_FORCED_CAST) {
             m_kActionData.m_kLastPositionBeforeCombat = m_pReference->m_kPosition;
@@ -26,7 +26,7 @@ void MobileActor::SaveStateToCast(int iUnused) {
 void MobileActor::ResumeAfterCast(int iType) {   // 0x00530390
     if (iType > 0 && iType <= 4 && !GetFlagInCombat() && !GetActorBit(20)) {
         m_kActionData.m_pTarget = 0;
-        m_cUnknownC0 = 1;
+        m_cReturnStage = COMBAT_RETURN_START;
     }
     if (m_pPath) {
         delete m_pPath;

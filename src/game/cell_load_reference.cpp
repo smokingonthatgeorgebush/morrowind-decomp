@@ -59,7 +59,7 @@ struct SavedActorData {                // ACDT
 
 struct SavedActivatePackage {          // AI_A
     char m_szTarget[32];
-    unsigned char m_ucReset;
+    bool m_bReset;
 };
 
 #pragma pack(push, 1)
@@ -67,7 +67,7 @@ struct SavedFollowPackage {            // AI_E and AI_F
     NiPoint3 m_kDestination;
     unsigned short m_usDuration;       // in hours, or in hundredths if above 24
     char m_szTarget[32];
-    unsigned char m_ucReset;
+    bool m_bReset;
     unsigned char m_ucPad;
 };
 
@@ -76,13 +76,13 @@ struct SavedWanderPackage {            // AI_W
     unsigned short m_usDuration;       // as above
     unsigned char m_ucTimeOfDay;
     unsigned char m_aucIdles[8];
-    unsigned char m_ucReset;
+    bool m_bReset;
 };
 #pragma pack(pop)
 
 struct SavedTravelPackage {            // AI_T
     NiPoint3 m_kDestination;
-    unsigned char m_ucReset;
+    bool m_bReset;
 };
 
 struct SavedCreatureSkills {           // CRED: current and base value of each
@@ -192,7 +192,7 @@ static inline int GetGridY(Cell* pCell) { return pCell->m_iGridY; }
         pFollow->m_kDestination = kSaved.m_kDestination; \
         if (kSaved.m_usDuration > 24) kSaved.m_usDuration = kSaved.m_usDuration / 100; \
         pFollow->m_ucDuration = ClampInt(kSaved.m_usDuration, 0, 24); \
-        pFollow->m_ucReset = kSaved.m_ucReset; \
+        pFollow->m_bReset = kSaved.m_bReset; \
         pFollow->m_pcTargetID = (char*)malloc(32); \
         strcpy(pFollow->m_pcTargetID, kSaved.m_szTarget); \
         pFollow->m_pcCellName = 0; \
@@ -473,7 +473,7 @@ bool __cdecl Cell::LoadReference(Reference* pReference, TES3File* pFile, bool bM
             memset(&kSaved, 0, sizeof(kSaved));
             pFile->ReadChunkData(&kSaved, 0);
             pActivate->m_iType = AI_CONFIG_ACTIVATE;
-            pActivate->m_ucReset = kSaved.m_ucReset;
+            pActivate->m_bReset = kSaved.m_bReset;
             pActivate->m_pcTargetID = (char*)malloc(32);
             strcpy(pActivate->m_pcTargetID, kSaved.m_szTarget);
             SET_AI_PACKAGE(pActivate)
@@ -489,7 +489,7 @@ bool __cdecl Cell::LoadReference(Reference* pReference, TES3File* pFile, bool bM
             pFile->ReadChunkData(&kSaved, 0);
             pTravel->m_iType = AI_CONFIG_TRAVEL;
             pTravel->m_kDestination = kSaved.m_kDestination;
-            pTravel->m_ucReset = kSaved.m_ucReset;
+            pTravel->m_bReset = kSaved.m_bReset;
             SET_AI_PACKAGE(pTravel)
             break;
         }
@@ -504,7 +504,7 @@ bool __cdecl Cell::LoadReference(Reference* pReference, TES3File* pFile, bool bM
             if (kSaved.m_usDuration > 24) kSaved.m_usDuration = kSaved.m_usDuration / 100;
             pWander->m_ucDuration = ClampInt(kSaved.m_usDuration, 0, 24);
             pWander->m_ucTimeOfDay = kSaved.m_ucTimeOfDay;
-            pWander->m_ucReset = kSaved.m_ucReset;
+            pWander->m_bReset = kSaved.m_bReset;
             memcpy(pWander->m_aucIdles, kSaved.m_aucIdles, 8);
             SET_AI_PACKAGE(pWander)
             break;

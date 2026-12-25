@@ -21,7 +21,17 @@ inline NiPoint3& GetFirstPoint(std::list<T>& rkPoints) {
 }
 class MobileActor;
 
-// The five kinds derive from this; m_iPackageType is -1 once destroyed.
+// AIPackage::m_iPackageType: what GetCurrentAIPackage returns in scripts.
+enum AIPackageType {
+    AI_PACKAGE_NONE = -1,
+    AI_PACKAGE_WANDER = 0,
+    AI_PACKAGE_TRAVEL = 1,
+    AI_PACKAGE_ESCORT = 2,
+    AI_PACKAGE_FOLLOW = 3,
+    AI_PACKAGE_ACTIVATE = 4
+};
+
+// The five kinds derive from this; m_iPackageType is AI_PACKAGE_NONE once destroyed.
 class AIPackage {
 public:
     int GetPackageType() { return m_iPackageType; }   // 0x0050fb90 out of line
@@ -36,7 +46,7 @@ public:
         m_bFinalized = false;
         m_cUnknown04 = 0;
         m_bReset = true;
-        m_iPackageType = -1;
+        m_iPackageType = AI_PACKAGE_NONE;
     }
     virtual ~AIPackage();                                       // 0x00: 0x00532f10
     virtual void Update() = 0;                                  // 0x04: working name
@@ -70,7 +80,7 @@ public:
     char m_pad06[2];
     float m_fStartGameHour;             // +0x08
     MobileActor* m_pTargetActor;        // +0x0C
-    int m_iPackageType;                 // +0x10
+    int m_iPackageType;                 // +0x10: AIPackageType
     NiPoint3* m_pStartPosition;         // +0x14
     unsigned short m_usDuration;        // +0x18
     char m_pad1A[2];

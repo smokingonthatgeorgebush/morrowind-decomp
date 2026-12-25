@@ -25,6 +25,10 @@ public:
     void RemoveCurrentPackage();                    // 0x00564c50
     // Appends the package and makes it the current one.
     void AddPackage(AIPackage* pPackage);           // 0x00564d60
+    // Starts the package set by a script, drops finished ones and updates the
+    // current one.
+    void UpdatePackages();                          // 0x00565090
+    short GetPackageCount() { return m_iNextOpenPackageIndex; }
     void CompactPackages();                         // 0x00564cb0
     void AddPackageAtEnd(AIPackage* pPackage);      // 0x00564d10
     void RemoveMobileActor(MobileActor* pMobile);   // 0x00564e70

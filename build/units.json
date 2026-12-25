@@ -2891,10 +2891,6 @@
           "name": "?IsAffectedByAlchemy@MobileActor@@QAE_NPAVAlchemy@@@Z"
         },
         {
-          "address": "0x0052f690",
-          "name": "??4ActionData@@QAEAAU0@ABU0@@Z"
-        },
-        {
           "address": "0x0052f790",
           "name": "?ForceSpellCast@MobileActor@@QAEXPAV1@@Z"
         },
@@ -119263,12 +119259,20 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x005702b0",
+          "name": "?FindActorsInProximity@ProcessManager@@QAEXPBVNiPoint3@@MPAVIteratedList@@@Z"
+        },
+        {
           "address": "0x005704b0",
           "name": "?CheckAlarmRadius@ProcessManager@@QAEXPAVMobileActor@@PAVIteratedList@@@Z"
         },
         {
           "address": "0x00570960",
           "name": "?DetectByActor@ProcessManager@@QAE_NPAVMobileActor@@0@Z"
+        },
+        {
+          "address": "0x00570c60",
+          "name": "?DetectAttack@ProcessManager@@QAE_NPAVMobileActor@@@Z"
         }
       ]
     },
@@ -119567,6 +119571,90 @@
         {
           "address": "0x0053b190",
           "name": "?IsLineBlocked@@YA_NPAVNiNode@@PBVNiPoint3@@1M@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_perform_behavior.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052eaa0",
+          "name": "?PerformBehavior@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ai_planner_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00565090",
+          "name": "?UpdatePackages@AIPlanner@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_scan_targets.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00558bc0",
+          "name": "?ScanForTargets@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_rate_target.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00530750",
+          "name": "?RateTarget@MobileActor@@QAEHPAV1@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_carried_light.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00524e40",
+          "name": "?UpdateCarriedLight@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_return.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052f010",
+          "name": "?ReturnFromCombat@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x0052f690",
+          "name": "??4ActionData@@QAEAAU0@ABU0@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/process_manager_packages.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0056ebf0",
+          "name": "?AddConfiguredPackage@ProcessManager@@QAEXPAXPAVMobileActor@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/process_manager_reset.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00570f40",
+          "name": "?ResetActor@ProcessManager@@QAEXPAVMobileActor@@@Z"
         }
       ]
     },
@@ -121372,7 +121460,7 @@
         },
         {
           "address": "0x005379a0",
-          "name": "?CanUseLauncher@CombatSession@@QAE_NPBUEquipmentStack@@@Z"
+          "name": "?IsOffhandFree@CombatSession@@QAE_NPBUEquipmentStack@@@Z"
         }
       ]
     },
@@ -121504,7 +121592,7 @@
         },
         {
           "address": "0x00531e70",
-          "name": "?SaveStateBeforeCombat@MobileActor@@QAEXH@Z"
+          "name": "?StartAvoiding@MobileActor@@QAEXH@Z"
         }
       ]
     },
@@ -121958,7 +122046,7 @@
       "functions": [
         {
           "address": "0x0052f930",
-          "name": "?SaveStateToCast@MobileActor@@QAEXH@Z"
+          "name": "?StartGreeting@MobileActor@@QAEXH@Z"
         },
         {
           "address": "0x00530390",

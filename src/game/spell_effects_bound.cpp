@@ -72,7 +72,7 @@ void BeginCommand(MagicSourceInstance* pSource, MagicEffectInstance* pInstance) 
     MobileActor* pTarget = (MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject();
     AIPackage* pActive = pTarget->m_pAIPlanner->GetActivePackage();
     MobileActor* pFollowed;
-    if (pActive && pActive->m_iPackageType == 3 && (pFollowed = pActive->m_pTargetActor) != 0) {
+    if (pActive && pActive->m_iPackageType == AI_PACKAGE_FOLLOW && (pFollowed = pActive->m_pTargetActor) != 0) {
         pInstance->m_apCreatedData[0] = new EquipmentStack;
         BaseObject* pFollowedObject = (BaseObject*)pFollowed->m_pReference;
         pInstance->m_apCreatedData[0]->m_pObject = pFollowedObject;

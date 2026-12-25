@@ -20,7 +20,7 @@ void MobileActor::StartCombat(MobileActor* pTarget) {   // 0x00530470
     if (m_cActorType == 2 && !GetActorBit(15)) {
         bPlayerAtPeace = true;
     } else {
-        if (!m_cUnknownC0) {
+        if (!m_cReturnStage) {
             int iState = m_kActionData.m_cAIBehaviorState;
             if (iState != AI_BEHAVIOR_5 && iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED && iState != AI_BEHAVIOR_FLEE && iState != AI_BEHAVIOR_FORCED_CAST) {
                 CopyPoint(&m_kActionData.m_kLastPositionBeforeCombat, &m_pReference->m_kPosition);
@@ -28,11 +28,11 @@ void MobileActor::StartCombat(MobileActor* pTarget) {   // 0x00530470
                 m_kActionBeforeCombat = m_kActionData;
             }
         }
-        m_cUnknownC0 = 0;
+        m_cReturnStage = COMBAT_RETURN_NONE;
         m_sGreetDuration = 0;
     }
     if (!pTarget || pTarget->IsDyingOrDeadAnim()) {
-        if (!bPlayerAtPeace) m_cUnknownC0 = 1;
+        if (!bPlayerAtPeace) m_cReturnStage = COMBAT_RETURN_START;
         return;
     }
     if (GetAnimationController()) GetAnimationController()->StopTurning();

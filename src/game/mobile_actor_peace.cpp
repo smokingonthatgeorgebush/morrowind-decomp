@@ -1,6 +1,7 @@
 // TES3::MobileActor: ending fights.
 #include <game/ai_package.h>
 #include <game/combat_session.h>
+#include <game/friend_state.h>
 #include <game/iterated_list.h>
 #include <game/mobile_active.h>
 #include <game/world_controller.h>
@@ -36,25 +37,6 @@ static inline void SetAnimStateAttack(ActionData& kData, int iState) { kData.m_u
 
 static inline void ClearFlags(unsigned int& uiFlags, unsigned int uiMask) { uiFlags &= ~uiMask; }
 
-// The +0x224 state of the first actor in the list that is in the simulation
-// and not disabled, or -1; the list's cursor is left where it was.
-static inline int GetFirstActiveState(IteratedList* pList) {
-    IteratedList::Node* pSavedCursor = pList->m_pCursor;
-    IteratedList::Node* pNode = pList->GetFirst();
-    if (pNode) {
-        do {
-            MobileActor* pActor = (MobileActor*)pNode->m_pData;
-            if (pActor && pActor->IsActiveInline()) {
-                pList->m_pCursor = pSavedCursor;
-                return pActor->m_cUnknown224;
-            }
-            pNode = pList->GetNext();
-        } while (pNode);
-    }
-    pList->m_pCursor = pSavedCursor;
-    return -1;
-}
-
 // Leaves combat; with bForce false, an actor that finds a new target keeps
 // fighting. The argument is reused: past the target search it is "not the
 // player", which also decides whether the equipped constant effects go.
@@ -88,6 +70,6 @@ bool MobileActor::StopCombat(bool bForce) {   // 0x00558720
     }
     ClearFlags(m_uiActorFlags, 0x10000);
     if (m_kActionData.m_cAIBehaviorState != AI_BEHAVIOR_CORPSE_FLOATING_UP && m_kActionData.m_cAIBehaviorState != AI_BEHAVIOR_CORPSE_FALLING) m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
-    if (!IsDyingOrDeadAnim() && !m_cUnknownC0) m_cUnknownC0 = 1;
+    if (!IsDyingOrDeadAnim() && !m_cReturnStage) m_cReturnStage = COMBAT_RETURN_START;
     return true;
 }

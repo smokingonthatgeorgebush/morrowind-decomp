@@ -68,7 +68,7 @@ void SummonCreature(MagicSourceInstance* pSource, MagicEffectInstance* pInstance
             pFollow->m_kDestination = NiPoint3::ZERO;
             pFollow->m_ucDuration = 0;
             pFollow->m_pCell = 0;
-            pFollow->m_ucReset = 1;
+            pFollow->m_bReset = true;
             pFollow->m_pTarget = pMasterObject;
             pMobile->SetAIPackage(pFollow);
             if (pMobile->m_pAIPlanner) {

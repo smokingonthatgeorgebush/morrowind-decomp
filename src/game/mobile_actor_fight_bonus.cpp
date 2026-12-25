@@ -32,14 +32,14 @@ float MobileActor::GetFightBonusForBounty(MobileActor* pTarget) {   // 0x0053187
 // to do than wander.
 float MobileActor::GetFightBonusForNearbyFight(MobileActor* pTarget) {   // 0x00531d70
     float fBonus = 0.0f;
-    if (GetFlagInCombat() || m_cUnknownC0 || pTarget->m_aiEffectAttributes[EFFECT_ATTRIBUTE_INVISIBILITY]
+    if (GetFlagInCombat() || m_cReturnStage || pTarget->m_aiEffectAttributes[EFFECT_ATTRIBUTE_INVISIBILITY]
         || pTarget->m_aiEffectAttributes[EFFECT_ATTRIBUTE_CHAMELEON] >= 75) {
         return 0.0f;
     }
     if (m_pAIPlanner) {
         AIPackage* pPackage = m_pAIPlanner->GetActivePackage();
         if (pPackage && !pPackage->m_bDone) {
-            if (pPackage->m_iPackageType) return 0.0f;
+            if (pPackage->m_iPackageType != AI_PACKAGE_WANDER) return 0.0f;
             if (!pPackage->m_iDistance && (short)m_pAIPlanner->m_iNextOpenPackageIndex == 1) return 0.0f;
         }
         if (pTarget->GetFlagInCombat() && GetDistance(GetReferencePosition(), pTarget->GetReferencePosition()) < 640.0f

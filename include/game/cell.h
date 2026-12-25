@@ -217,6 +217,8 @@ public:
     void SetCellFlags(unsigned char ucFlags);                 // 0x004db9c0: the low byte of m_uiCellFlags
     // Reads one reference record into pReference (MWSE loadReference).
     static bool __cdecl LoadReference(Reference* pReference, TES3File* pFile, bool bMustBeInMaster, bool bAddToCell, Cell* pCell);   // 0x004de380
+    // Reads the reference with that id from a file again. Working name.
+    bool ReadOriginalReference(TES3File* pFile, Reference* pResult, unsigned int uiReferenceID);   // 0x004e0ab0
     NiNode* GetOrCreatePickObjectsRoot();                     // 0x004e2680: working name
     NiNode* GetOrCreateStaticObjectsRoot();                   // 0x004e2330: working name (makes the pick root first)
     const char* GetNameOrEmpty();                             // 0x004b3120 (folded)

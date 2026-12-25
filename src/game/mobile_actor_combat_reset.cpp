@@ -37,5 +37,5 @@ void MobileActor::ResetCombatState() {   // 0x00531c30
     m_kActionData.m_sDispositionCombatChange = 0;
     m_kActionBeforeCombat.m_sFightAttrCombatChange = 0;
     m_kActionBeforeCombat.m_sDispositionCombatChange = 0;
-    if (!m_cUnknownC0) m_cUnknownC0 = 1;
+    if (!m_cReturnStage) m_cReturnStage = COMBAT_RETURN_START;
 }

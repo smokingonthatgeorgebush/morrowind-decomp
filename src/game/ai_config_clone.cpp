@@ -51,7 +51,7 @@ IteratedList* CloneAIPackageList(IteratedList* pFrom, bool bShared) {
                 AITravelConfig* pCopy = new AITravelConfig;
                 pCopy->m_iType = AI_CONFIG_TRAVEL;
                 pCopy->m_kDestination = ((AITravelConfig*)pNode->m_pData)->m_kDestination;
-                pCopy->m_ucReset = 1;
+                pCopy->m_bReset = true;
                 pList->AddTail(pCopy);
                 break;
             }
@@ -61,7 +61,7 @@ IteratedList* CloneAIPackageList(IteratedList* pFrom, bool bShared) {
                 pCopy->m_sDistance = ((AIWanderConfig*)pNode->m_pData)->m_sDistance;
                 pCopy->m_ucDuration = ((AIWanderConfig*)pNode->m_pData)->m_ucDuration;
                 pCopy->m_ucTimeOfDay = ((AIWanderConfig*)pNode->m_pData)->m_ucTimeOfDay;
-                pCopy->m_ucReset = 1;
+                pCopy->m_bReset = true;
                 for (int i = 0; i < 8; i++) pCopy->m_aucIdles[i] = ((AIWanderConfig*)pNode->m_pData)->m_aucIdles[i];
                 pList->AddTail(pCopy);
                 break;
@@ -71,7 +71,7 @@ IteratedList* CloneAIPackageList(IteratedList* pFrom, bool bShared) {
                 pCopy->m_iType = AI_CONFIG_ESCORT;
                 pCopy->m_kDestination = ((AIFollowConfig*)pNode->m_pData)->m_kDestination;
                 pCopy->m_ucDuration = ((AIFollowConfig*)pNode->m_pData)->m_ucDuration;
-                pCopy->m_ucReset = 1;
+                pCopy->m_bReset = true;
                 if (bShared) {
                     pCopy->m_pcTargetID = ((AIFollowConfig*)pNode->m_pData)->m_pcTargetID;
                     pCopy->m_pcCellName = ((AIFollowConfig*)pNode->m_pData)->m_pcCellName;
@@ -87,7 +87,7 @@ IteratedList* CloneAIPackageList(IteratedList* pFrom, bool bShared) {
                 pCopy->m_iType = AI_CONFIG_FOLLOW;
                 pCopy->m_kDestination = ((AIFollowConfig*)pNode->m_pData)->m_kDestination;
                 pCopy->m_ucDuration = ((AIFollowConfig*)pNode->m_pData)->m_ucDuration;
-                pCopy->m_ucReset = 1;
+                pCopy->m_bReset = true;
                 if (bShared) {
                     pCopy->m_pcTargetID = ((AIFollowConfig*)pNode->m_pData)->m_pcTargetID;
                     pCopy->m_pcCellName = ((AIFollowConfig*)pNode->m_pData)->m_pcCellName;
@@ -101,7 +101,7 @@ IteratedList* CloneAIPackageList(IteratedList* pFrom, bool bShared) {
             case AI_CONFIG_ACTIVATE: {
                 AIActivateConfig* pCopy = new AIActivateConfig;
                 pCopy->m_iType = AI_CONFIG_ACTIVATE;
-                pCopy->m_ucReset = 1;
+                pCopy->m_bReset = true;
                 if (bShared) {
                     pCopy->m_pcTargetID = ((AIActivateConfig*)pNode->m_pData)->m_pcTargetID;
                 } else {
