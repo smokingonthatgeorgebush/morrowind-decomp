@@ -221,6 +221,7 @@ enum GameSettingID {
     GMST_fGreetDistanceReset = 0x4A9,
     GMST_fFleeDistance = 0x502,
     GMST_fIdleChanceMultiplier = 0x4AA,
+    GMST_fSneakUseDist = 0x4AB,
     GMST_fSneakSpeedMultiplier = 0x4AF,
     GMST_fUnarmoredBase1 = 0x3E6,
     GMST_fUnarmoredBase2 = 0x3E7,

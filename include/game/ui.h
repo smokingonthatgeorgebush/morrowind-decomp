@@ -11,6 +11,8 @@
 #include <game/ui_id.h>
 #include <game/ui_property.h>
 
+class NiPoint3;
+class PhysicalObject;
 class BaseObject;
 class ItemData;
 class MobileActor;
@@ -306,6 +308,10 @@ class MenuController;
 class MenuInputController {
 public:
     Element* FindTopElementAt(Element* pParent, int iX, int iY);   // 0x0058ede0: working name
+    // Where a ray first hits the world, and the reference hit. False when it
+    // hits nothing to put an object down on. Working name.
+    bool FindDropPoint(PhysicalObject* pObject, const NiPoint3* pOrigin, const NiPoint3* pDirection, float fMaxDistance,
+                       NiPoint3* pPoint, Reference** ppReference);   // 0x00590560
     void FUN_0058e9e0(int iArg);            // 0x0058e9e0
     void DisplayObjectTooltip(void* pFirst, void* pSecond, int iThird);   // 0x00590d90
     void Reset();                           // 0x0058e0f0: working name

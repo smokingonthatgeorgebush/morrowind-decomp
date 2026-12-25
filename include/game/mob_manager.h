@@ -24,6 +24,7 @@ public:
     // Names from the lock labels each one passes.
     void FillProcessLists(float fDeltaTime);         // 0x00571190
     void CalculateMovement(float fDeltaTime);        // 0x0056f250
+    // Turns the actors' heads and lets every AI act.
     void Update();                                   // 0x0056f4d0
     void DoNothing();                                // 0x006e9a00: folded, empty
     ~ProcessManager();                               // 0x0056e910
@@ -56,6 +57,9 @@ public:
     void CheckPlayerDist();               // 0x0056f730
     // False when an active actor nearby forbids resting.
     bool CheckIfCanRest();                // 0x0056f810
+    // Whether an actor that is no friend of the player has noticed it. Adds the
+    // unaware ones within fSneakUseDist to *piUnaware. Working name.
+    bool IsPlayerNoticed(int* piUnaware);            // 0x0056f8b0
     // Whether pTarget detects pActor... Working names.
     bool DetectByActor(MobileActor* pActor, MobileActor* pTarget);   // 0x00570960
     bool RollDetection(MobileActor* pActor, MobileActor* pTarget, int iUnknown);   // 0x00570600

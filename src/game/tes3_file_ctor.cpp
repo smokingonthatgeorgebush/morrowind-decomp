@@ -8,8 +8,8 @@ TES3File::TES3File(const char* pcPath, const char* pcFileName, int iMode) {
     memset(m_aSaveHeader, 0, sizeof(m_aSaveHeader));
     m_spScreenShot = 0;
     m_i21C = 0;
-    m_i220 = 0;
-    m_pCell224 = 0;
+    m_uiCellRecordOffset = 0;
+    m_pCellOfRecord = 0;
     m_iErrorCode = 0;
     m_uiFileSize = 0;
     m_uiFileOffsetNextForm = 0;
@@ -24,7 +24,7 @@ TES3File::TES3File(const char* pcPath, const char* pcFileName, int iMode) {
     m_i4EC = 0;
     m_pIOObjectBeforeSave = 0;
     m_pIOObject = 0;
-    m_i228 = 0;
+    m_uiCellSearchOffset = 0;
     m_uiFileOffsetCurrentForm = 0;
     m_uiBytesWritten = 0;
     m_pBuffer = 0;

@@ -28,9 +28,9 @@ bool Cell::LoadWaterLevel() {
         TES3File* pFile;
         if (pMod && (pFile = pMod->m_pFile) != 0 && pFile->Reopen(0, false) && pFile->SetFilePointer(pMod->m_uiFileOffset)
             && pFile->GetFirstSubrecord() == 'LLEC') {
-            pFile->m_i220 = pFile->m_uiFileOffsetNextForm;
-            pFile->m_pCell224 = this;
-            pFile->m_i228 = 0;
+            pFile->m_uiCellRecordOffset = pFile->m_uiFileOffsetNextForm;
+            pFile->m_pCellOfRecord = this;
+            pFile->m_uiCellSearchOffset = 0;
             bool bDone = false;
             do {
                 switch ((int)pFile->GetNextSubrecord()) {

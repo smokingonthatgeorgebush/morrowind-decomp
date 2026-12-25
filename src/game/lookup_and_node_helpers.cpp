@@ -80,35 +80,6 @@ void AppendWideString(unsigned short** ppwOut, const char* pcSource) {   // 0x00
     *ppwOut += iLength + 1;
 }
 
-struct FixedName {
-    FixedName(const char* pcName);              // 0x006e7cd0
-    FixedName(const FixedName& kOther);
-    void* m_pData;
-};
-extern const char g_acNoName[];                 // 0x007de664
-
-struct NamedTarget {
-    char m_pad00[0x2C];
-    const char* m_pcName;                       // +0x2C
-};
-struct NamedLink {
-    char m_pad00[0x10];
-    NamedTarget* m_pTarget;                     // +0x10
-};
-
-class NameSource {
-public:
-    FixedName GetName();                        // 0x00561920
-    char m_pad00[0x14];
-    NamedLink* m_pLink;                         // +0x14
-};
-
-// NOT MATCHING YET (0x00561920): one byte long.
-FixedName NameSource::GetName() {
-    if (!m_pLink) return FixedName(g_acNoName);
-    return FixedName(m_pLink->m_pTarget->m_pcName);
-}
-
 struct SceneNode {
     virtual void Slot00();
     void SetProperty(void* pProperty);          // 0x006ea1a0

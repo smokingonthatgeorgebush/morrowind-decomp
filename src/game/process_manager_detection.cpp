@@ -15,7 +15,7 @@ static inline bool IsDead(MobileActor* pMobile) {
 bool ProcessManager::DetectByActor(MobileActor* pActor, MobileActor* pTarget) {
     if (pActor && pActor->IsActiveInline() && pTarget && pTarget->IsActiveInline() && !IsDead(pTarget)) {
         if (!g_pDataHandler->m_pCurrentInteriorCell || pActor->GetCell() == pTarget->GetCell()) {
-            pActor->m_uiActorFlags &= ~0x60000000;
+            pActor->m_uiActorFlags &= ~(MOBILE_FLAG_PLAYER_HIDDEN | MOBILE_FLAG_PLAYER_DETECTED);
             float fTargetHeight = pTarget->m_fHeight;
             float fHeight = pActor->m_fHeight;
             if (CanSee(pActor->GetReferencePosition(), fHeight, pTarget->GetReferencePosition(), fTargetHeight)) {

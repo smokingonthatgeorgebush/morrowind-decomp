@@ -2427,3 +2427,40 @@ slots of `CombatSession::HoldRange`.
   with a pointer parameter (`Reference::GetBoundingBoxMin`).
 - **Keep a callee from being inlined** by defining it after its caller in the
   same file (`CreatureInstance::DetachWeapon`).
+
+## A stack slot for each point: results returned by value
+
+Many `NiPoint3` temporaries, each with its own slot, are calls of a function
+returning `NiPoint3` by value, used directly in the expression
+(`GetPlacePositionNear`: the eight corners of a bounding box). Declare such a
+function both ways when others pass the result pointer on. Taking the largest
+of them with `__max(y, x)`, brackets included, settled the last bytes; a
+conditional expression written by hand did not.
+
+## Branches whose temporaries do not share slots
+
+Two branches that could share stack slots but don't are one inline helper,
+called inside a condition: `if (!JamDoor(...)) return;`
+(`CollisionResolver::PropTransferVelocity`). If another variable does share a
+slot with them, the code after it is an inline helper of its own.
+
+## Flags set at the start
+
+The order in which a function declares its flags is the order of their first
+stores (`Cell::ReloadReference`).
+
+## Adding a vector with two zero components
+
+`velocity += NiPoint3(0, 0, g * dt)` through an inline helper leaves copies of x
+and y onto themselves through integer registers, since VC6 drops the `+ 0` but
+not the store. `kVelocity.z += g * dt` has no such copies. Read the time step
+into a local first (`MobileProjectile::UpdateVisuals`).
+
+## A distance with z in memory and x and y left on the x87 stack
+
+This is a `Vector3` filled by `Set(...)` whose length is an inline member that
+returns `double`: `return sqrt(y * y + z * z + x * x);`, stored in a `float`.
+The same sum in a free function, returning `float`, or on a vector built by its
+constructor each give other code (`Vector3::GetLength`; found by
+`MobileProjectile::UpdateVisuals`, it also solved
+`EnterLeaveSimulationByDistance`).

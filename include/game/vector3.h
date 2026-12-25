@@ -23,6 +23,9 @@ struct Vector3 {
         fLength += y * y + z * z;
         return (float)sqrt(fLength);
     }
+    // The same length as a double, for distances to the player. The order of the
+    // sum shows in the code. Working name.
+    double GetLength() const { return sqrt(y * y + z * z + x * x); }
     Vector3* Negate(Vector3* pResult) const;    // 0x005625c0: working name
     int operator==(const Vector3& kOther) const;   // 0x00442270: returns a full int
     float Normalize();                              // 0x00553b00: returns the old length; zero vector when it is tiny
@@ -35,6 +38,8 @@ struct Plane {
     Vector3 m_kNormal;   // +0x00
     float m_fDistance;   // +0x0C
 
+    Plane() {}
+    Plane(const NiPoint3& kNormal, const NiPoint3& kPoint);   // 0x006fdaf0: through a point
     // 2 behind the plane, 1 in front of it, 0 on it. Working name.
     int ClassifyPoint(const Vector3* pPoint) const;   // 0x00553ba0
 };

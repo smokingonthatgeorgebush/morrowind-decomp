@@ -196,6 +196,9 @@ public:
     virtual void SetID(const char* pcID);           // 0x28: 0x004ef880
     NiPoint3* GetBoundingBoxMin(NiPoint3* pResult); // 0x004ef7b0: working name
     NiPoint3* GetBoundingBoxMax(NiPoint3* pResult); // 0x004ef7f0: working name
+    // The same two functions, for use in expressions.
+    NiPoint3 GetBoundingBoxMin();
+    NiPoint3 GetBoundingBoxMax();
     bool GetStolenFlag(BaseObject* pOwner);
     void AddStolenFlag(BaseObject* pOwner);
     void RemoveStolenFlag(BaseObject* pOwner);

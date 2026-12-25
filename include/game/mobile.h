@@ -20,6 +20,7 @@ class NPC;
 
 class AnimationData;
 class Reference;
+struct Vector3;
 struct AIPackageConfig;
 class Dialogue;
 class TES3File;
@@ -179,6 +180,8 @@ public:
     void EnterLeaveSimulationByDistance();                     // 0x0055ffc0
     // Finds what the next step hits in the land around; nothing indoors. Working name.
     void CollideWithTerrain(float fDeltaTime);                 // 0x00560150
+    // The same for the surface of the water. Working name.
+    void CollideWithWater(float fDeltaTime);                   // 0x00560be0
     // Lights the reference again once it has moved far enough, or for the first
     // time. Working name.
     void UpdateLighting();                                     // 0x005616a0
@@ -273,10 +276,20 @@ enum MobileActorFlag {
     MOBILE_FLAG_IN_COMBAT = 0x10000,
     MOBILE_FLAG_ATTACKED = 0x20000,
     MOBILE_FLAG_GROUND_COLLISION = 0x200000,
-    MOBILE_FLAG_PUSHED_ASIDE = 0x800000   // working name: Physics8 moves the actor to its free corners
+    MOBILE_FLAG_PUSHED_ASIDE = 0x800000,   // working name: Physics8 moves the actor to its free corners
+    // Whether the actor has noticed the sneaking player (MWSE PCHidden, PCDetected).
+    MOBILE_FLAG_PLAYER_HIDDEN = 0x20000000,
+    MOBILE_FLAG_PLAYER_DETECTED = 0x40000000
 };
 
 // How a mobile moves (MWSE ActorMovement).
+// MobileActor::m_cActorType.
+enum ActorType {
+    ACTOR_TYPE_CREATURE = 0,
+    ACTOR_TYPE_NPC = 1,
+    ACTOR_TYPE_PLAYER = 2
+};
+
 enum MobileMovementFlag {
     MOVEMENT_FORWARD = 0x1,
     MOVEMENT_BACK = 0x2,
@@ -525,6 +538,9 @@ public:
     // Turns a door back that hits the mobile, and passes the velocity of any
     // other object on to it.
     void PropTransferVelocity(MobileObject* pMobile, Collision* pCollision);   // 0x00551af0
+    // Whether a point is on the side of the door that its panel faces.
+    // pNormal, if given, gets that direction. Working name.
+    bool IsInFrontOfDoor(Reference* pDoor, Vector3 kPoint, NiPoint3* pNormal);   // 0x00551df0
 };
 extern CollisionResolver g_kCollisionResolver;   // 0x007cf5b8: working name
 
@@ -666,7 +682,9 @@ public:
     // Only the player's crimes are answered; a small enough bounty just gets
     // the actor's attention.
     void RespondToCrime(MobileActor* pCriminal, int iBountyLimit, bool bAttack);     // 0x00531980
-    void AlertAlliesAgainst(MobileActor* pActor, MobileActor* pTarget);   // 0x00556320: working name
+    // Two actors start to fight: the friends of each attack the other, or are
+    // told through their script when the player hit them. Working name.
+    void AlertAlliesAgainst(MobileActor* pFirst, MobileActor* pSecond);   // 0x00556320
     void ReleaseNockedProjectile();                            // 0x00528200: working name
     ActorAnimationController* GetAnimationController();        // 0x005264b0: working name
     void StopMoving();                                         // 0x00561a20: working name
@@ -1177,6 +1195,8 @@ public:
     MobileProjectile(const MobileProjectile& kOther);          // 0x00572420
     MobileProjectile(Reference* pReference, MobileActor* pFiringActor);   // 0x00572340
     virtual ~MobileProjectile();                               // 0x00 (override): 0x00572600
+    virtual void GatherCollisions(float fDeltaTime);           // 0x14 (override): 0x005735e0
+    virtual void UpdateVisuals();                              // 0x1C (override): 0x005731c0
     virtual void CreateSceneLight();                           // 0x94 (override): 0x00573fd0
     virtual void InitStats(float fSwing, float fDamage);       // 0x98
     virtual void InitPhysics(float fSwing, float fDamage);     // 0x9C: 0x005733e0
@@ -1226,6 +1246,9 @@ MW_ASSERT_SIZE(ProjectileSaveData, 0xB8);
 // A spell's projectile; it hands its hits to the cast's MagicSourceInstance.
 class MobileSpellProjectile : public MobileProjectile {
 public:
+    virtual void UpdateVisuals();                              // 0x1C (override): 0x00574ba0
+    virtual void OnActorCollision(int iCollision);             // 0x80 (override): 0x00574c20
+    virtual void InitPhysics(float fSwing, float fDamage);     // 0x9C (override): 0x00574180
     virtual bool OnObjectCollision(int iCollision, bool b);    // 0x84 (overrides): 0x00574eb0
     virtual bool OnTerrainCollision(int iCollision);           // 0x88 (overrides): 0x00574e40
     virtual bool OnWaterCollision(int iCollision);             // 0x8C (overrides): 0x00574da0
