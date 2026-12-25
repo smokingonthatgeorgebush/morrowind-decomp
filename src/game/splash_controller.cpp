@@ -11,21 +11,12 @@
 
 extern int g_iTexturedObjectsToSkip;   // 0x007d0670
 
-// Parts of a scene object that ni/NiAVObject.h does not declare yet.
-struct SceneObjectView {
-    void SetName(const char* pcName);  // 0x006ea1a0
-    char m_pad00[0x18];
-    NiNode* m_pParent;                 // +0x18
-};
-
-static inline SceneObjectView* View(NiAVObject* pObject) { return (SceneObjectView*)pObject; }
-
 // Original bug: the last loop clears the entry after the last texture, over and
 // over, rather than each one.
 SplashController::~SplashController() {   // 0x0054b750
     while (m_pSplashes->m_uiCount) {
         Splash* pSplash = (Splash*)m_pSplashes->GetFirst()->m_pData;
-        if (View(pSplash->m_pNode)->m_pParent) View(pSplash->m_pNode)->m_pParent->DetachChild(pSplash->m_pNode);
+        if (NODE_TRANSFORM(pSplash->m_pNode)->m_pParent) NODE_TRANSFORM(pSplash->m_pNode)->m_pParent->DetachChild(pSplash->m_pNode);
         m_pSplashes->RemoveData(pSplash);
         delete pSplash;
     }
@@ -46,7 +37,7 @@ void SplashController::Spawn(const NiPoint3* pPosition, int iTexture, int iUnuse
     Splash* pSplash = new Splash;
     int iModel = TES3_Rand(0) % m_iModelCount;
     pSplash->m_pNode = g_pDataHandler->CloneNode(m_apModels[iModel]);
-    View(pSplash->m_pNode)->SetName(0);
+    NODE_PROPERTIES(pSplash->m_pNode)->SetName(0);
     pSplash->m_fDuration = m_afDurations[iModel];
     pSplash->m_fTime = 0.0f;
     if (iTexture >= 0 && iTexture < 8 && m_aspTextures[iTexture]) {

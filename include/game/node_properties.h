@@ -17,6 +17,7 @@ enum {
 struct PropertyList {
     void Add(NiPointer<NiProperty> spProperty);      // 0x00405840
     void Remove(NiPointer<NiProperty> spProperty);   // 0x00413910
+    void RemoveAll();                                // 0x004534c0
     // Changes this entry's property; null changes nothing.
     void Set(NiPointer<NiProperty> spProperty);      // 0x00430ef0
 

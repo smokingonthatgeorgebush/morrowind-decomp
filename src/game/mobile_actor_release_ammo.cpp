@@ -16,11 +16,7 @@ static inline Reference* GetFirstPersonReference(MobilePlayer* pPlayer) { return
 
 // Takes one from the readied ammunition. After the last one a thrown weapon
 // leaves the hand; others than the player ready their next best ammunition.
-// NOT MATCHING YET (0x00528200): ours keeps 0 in ebp for the whole function, the
-// original writes it out each time. The code is the same otherwise. Tried
-// getters and setters for every field, other tests against zero and other forms
-// of GetActorBase (about 2500 variants).
-void MobileActor::ReleaseNockedProjectile() {
+void MobileActor::ReleaseNockedProjectile() {   // 0x00528200
     if ((unsigned short)m_sReadiedAmmoCount > 0) {
         m_sReadiedAmmoCount--;
         if (m_pReadiedAmmo != m_pReadiedWeapon && (MobileActor*)g_pWorldController->GetMobilePlayer() == this) {
@@ -51,7 +47,6 @@ void MobileActor::ReleaseNockedProjectile() {
             } else {
                 m_uiActorFlags &= ~MOBILE_FLAG_WEAPON_DRAWN;
             }
-            m_pReadiedAmmo = 0;
         } else {
             if (m_pReadiedAmmo) {
                 GetActorBaseInline()->UnequipItem(m_pReadiedAmmo->m_pObject, true, this, true, m_pReadiedAmmo->m_pItemData);
@@ -66,7 +61,7 @@ void MobileActor::ReleaseNockedProjectile() {
                     return;
                 }
             }
-            m_pReadiedAmmo = 0;
         }
+        m_pReadiedAmmo = 0;
     }
 }

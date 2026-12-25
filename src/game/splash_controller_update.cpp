@@ -1,19 +1,11 @@
 // SplashController: advancing the splashes, and finding what to texture in one.
 #include <game/node_cast.h>
+#include <game/node_children.h>
 #include <game/node_properties.h>
 #include <game/splash_controller.h>
 
 // How many textured objects FindTexturedObject still has to pass over.
 extern int g_iTexturedObjectsToSkip;   // 0x007d0670: working name
-
-// The children of a node (NiNode.h does not declare them).
-struct NodeChildren {
-    char m_pad00[0x94];
-    NiAVObject** m_apChildren;         // +0x94
-    unsigned int m_uiMaxSize;          // +0x98
-    unsigned int m_uiSize;             // +0x9C
-    NiAVObject* GetAt(unsigned int i) { return m_uiSize <= i ? 0 : m_apChildren[i]; }
-};
 
 void SplashController::Update(float fDeltaTime) {   // 0x0054bc70
     for (IteratedList::Node* p = m_pSplashes->GetFirst(); p; p = m_pSplashes->GetNext()) {
