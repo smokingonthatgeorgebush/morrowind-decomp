@@ -26,7 +26,7 @@ NiAVObject* SplashController::FindTexturedObject(NiAVObject* pObject) {   // 0x0
         }
         NodeChildren* pNode = (NodeChildren*)(IsNode(pObject) ? pObject : 0);
         if (pNode) {
-            for (unsigned int i = 0; i < pNode->m_uiSize; i++) {
+            for (unsigned int i = 0; i < pNode->GetSize(); i++) {
                 NiAVObject* pFound = FindTexturedObject(pNode->GetAt(i));
                 if (pFound) return pFound;
             }

@@ -216,15 +216,3 @@ void SliderBank::ResetValues() {
     g_pMain->m_bFlagE1 = false;
     g_pMain->m_bFlagE0 = false;
 }
-
-class BodyPartManager {
-public:
-    ~BodyPartManager();                         // 0x00472b40
-    void RemoveActiveBodyPart(int iLayer, int iIndex, bool bSetOverride, int iOverrideData);   // 0x00472ea0
-};
-
-BodyPartManager::~BodyPartManager() {
-    for (int i = 0; i < 3; i++) {
-        for (int j = 0; j < 27; j++) RemoveActiveBodyPart(i, j, true, 0);
-    }
-}

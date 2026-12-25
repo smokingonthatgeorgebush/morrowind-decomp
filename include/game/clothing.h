@@ -6,6 +6,8 @@
 #include <game/object.h>
 #include <game/wearable_part.h>
 
+class BodyPartManager;
+
 class Clothing : public PhysicalObject {
 public:
     virtual bool LoadObjectSpecific(TES3File* pFile);         // 0x04 (override): 0x004a2fd0
@@ -15,6 +17,7 @@ public:
     Clothing();                          // 0x004a2c70
     virtual ~Clothing();                 // 0x004a2d60
     const char* GetSlotName();           // 0x004a38e0
+    void SetupBodyParts(BodyPartManager* pManager, int iFemale, bool bFirstPerson);   // 0x004a38f0: iFemale is compared with 1
     IteratedList m_kStolenList;          // +0x30
     char* m_pcName;                      // +0x44
     Script* m_pScript;                   // +0x48

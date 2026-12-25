@@ -39,7 +39,7 @@ void DataHandler::UpdateCollisionBoxes(NiNode* pNode) {
         return;
     }
     NodeChildren* pChildren = (NodeChildren*)pNode;
-    for (unsigned int i = pChildren->m_uiSize; i-- != 0;) {
+    for (unsigned int i = pChildren->GetSize(); i-- != 0;) {
         UpdateCollisionBoxes(AsNode(pChildren->GetAt(i)));
     }
 }

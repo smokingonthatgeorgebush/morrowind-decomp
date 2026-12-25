@@ -137,6 +137,8 @@ public:
     void ReleaseCell(Cell* pCell);                             // 0x004baaf0 (wraps 0x004bab00)
     TES3File* GetGameFile(const char* pcName);                 // 0x004baf80
     const char* GetBaseAnimationFile(int iSex, int iFirstPerson);   // 0x004c2720
+    NiNode* GetBaseSkeleton(int iSex, int iFirstPerson);       // 0x004c2760: null for iSex -1; working name
+    NiNode* GetBaseBeastSkeleton(int iFirstPerson);            // 0x004c2780: working name
     // Reads the next record of pFile and adds or merges what it holds; 0 on
     // an error. With bCheck the plain records skip the merge. Each object
     // loaded is also put in pLoadedList when there is one. The name is from

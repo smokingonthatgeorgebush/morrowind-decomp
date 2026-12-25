@@ -12,6 +12,10 @@ struct NodeTransform {
     const NiMatrix3& GetLocalRotation() const { return *(const NiMatrix3*)m_pLocalRotation; }
     void SetLocalRotation(const NiMatrix3& kRotation) { ((NiMatrix3*)&m_pLocalRotation)->Assign(kRotation); }
 
+    const NiPoint3& GetLocalPosition() const { return m_kLocalPosition; }
+    void SetLocalPosition(const NiPoint3& kPosition) { m_kLocalPosition = kPosition; }
+    NiNode* GetParent() const { return m_pParent; }
+
     char m_pad00[0x18];
     NiNode* m_pParent;            // +0x18
     char m_pad1C[0x2C - 0x1C];

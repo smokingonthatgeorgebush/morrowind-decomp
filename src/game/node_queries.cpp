@@ -26,7 +26,7 @@ float GetKeyTimeRange(NiNode* pNode, float* pfBegin, float* pfEnd) {   // 0x0046
     if (!pfBegin) pfBegin = &fUnusedBegin;
     if (!pfEnd) pfEnd = &fUnusedEnd;
     if (!pNode) return 0.0f;
-    for (unsigned int i = 0; i < ChildrenOf(pNode)->m_uiSize; i++) {
+    for (unsigned int i = 0; i < ChildrenOf(pNode)->GetSize(); i++) {
         NiAVObject* pChild = ChildrenOf(pNode)->GetAt(i);
         if (pChild) {
             if (IsKindOf(pChild, &NiObjectNET::m_RTTI)) {
@@ -53,7 +53,7 @@ NiNode* FindKeyframedNode(NiNode* pNode) {   // 0x0046c570
     for (NodeController* pController = ControllersOf(pNode); pController; pController = pController->m_pNext) {
         if (IsKindOf(pController, &NiKeyframeController::m_RTTI)) return pNode;
     }
-    for (unsigned int i = 0; i < ChildrenOf(pNode)->m_uiSize; i++) {
+    for (unsigned int i = 0; i < ChildrenOf(pNode)->GetSize(); i++) {
         NiAVObject* pChild = ChildrenOf(pNode)->GetAt(i);
         if (pChild) {
             NiNode* pChildNode = (NiNode*)(IsNode(pChild) ? pChild : 0);
@@ -66,7 +66,7 @@ NiNode* FindKeyframedNode(NiNode* pNode) {   // 0x0046c570
 int HasSkinnedGeometry(NiNode* pNode) {   // 0x0046c640
     int iSkinned = 0;
     if (!pNode) return 0;
-    for (unsigned int i = 0; i < ChildrenOf(pNode)->m_uiSize; i++) {
+    for (unsigned int i = 0; i < ChildrenOf(pNode)->GetSize(); i++) {
         NiAVObject* pChild = ChildrenOf(pNode)->GetAt(i);
         if (pChild) {
             NiNode* pChildNode = (NiNode*)(IsNode(pChild) ? pChild : 0);

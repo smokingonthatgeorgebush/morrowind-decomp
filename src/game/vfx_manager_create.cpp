@@ -25,6 +25,10 @@ static inline void SetScale(NiAVObject* pObject, float fScale) {
     NODE_TRANSFORM(pObject)->m_fLocalScale = (float)fabs(fScale);
 }
 
+static inline NiNode* CastToNode(NiNode* pObject) {
+    return pObject ? (((KindOfObject*)pObject)->IsKindOf(&NiNode::m_RTTI) ? pObject : 0) : 0;
+}
+
 // A scale below 1 counts as 1. Particle systems directly below the model keep
 // their own size. The effect is not placed yet.
 VisualEffect* VFXManager::CreateEffect(unsigned int uiSourceSerial, PhysicalObject* pEffectObject,
@@ -44,7 +48,7 @@ VisualEffect* VFXManager::CreateEffect(unsigned int uiSourceSerial, PhysicalObje
     if (!pEffect->m_uiSerial) pEffect->m_uiSerial = ++g_uiVfxSerial;
 
     NiNode* pModel = pEffectObject->CloneModelForReference(0, 1);
-    pEffect->m_spNode = pModel ? (((KindOfObject*)pModel)->IsKindOf(&NiNode::m_RTTI) ? pModel : 0) : 0;
+    pEffect->m_spNode = CastToNode(pModel);
     ZBufferProperty* pZBuffer = new ZBufferProperty;
     pZBuffer->SetTesting(true);
     pZBuffer->SetWriting(true);

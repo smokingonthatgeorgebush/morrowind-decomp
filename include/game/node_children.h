@@ -1,19 +1,33 @@
-// The children of an NiNode, an NiTArray at +0x90 that ni/NiNode.h does not
-// declare yet.
+// The children of an NiNode, an NiTArray<NiAVObjectPtr> at +0x90 that
+// ni/NiNode.h does not declare yet.
 #ifndef GAME_NODE_CHILDREN_H
 #define GAME_NODE_CHILDREN_H
 
 #include <ni/NiAVObject.h>
 
-struct NodeChildren {
+struct ChildArray {
     unsigned int GetSize() const { return m_uiSize; }
-    // Null past the end, and for a free slot.
-    NiAVObject* GetAt(unsigned int i) { return m_uiSize <= i ? 0 : m_apChildren[i]; }
+    unsigned int GetCount() const { return m_uiCount; }
+    NiPointer<NiAVObject>& GetAt(unsigned int i) const { return m_aspItems[i]; }
 
-    char m_pad00[0x94];
-    NiAVObject** m_apChildren;         // +0x94
-    unsigned int m_uiMaxSize;          // +0x98
-    unsigned int m_uiSize;             // +0x9C
+    void* m_pVirtualTable;             // +0x00
+    NiPointer<NiAVObject>* m_aspItems; // +0x04
+    unsigned int m_uiMaxSize;          // +0x08
+    unsigned int m_uiSize;             // +0x0C
+    unsigned int m_uiCount;            // +0x10: the slots in use
+};
+
+struct NodeChildren {
+    unsigned int GetSize() const { return m_kChildren.GetSize(); }
+    unsigned int GetCount() const { return m_kChildren.GetCount(); }
+    // Null past the end, and for a free slot.
+    NiAVObject* GetAt(unsigned int i) const {   // 0x0041ca30 (out of line)
+        if (m_kChildren.GetSize() <= i) return 0;
+        return m_kChildren.GetAt(i);
+    }
+
+    char m_pad00[0x90];
+    ChildArray m_kChildren;            // +0x90
 };
 
 #endif // GAME_NODE_CHILDREN_H

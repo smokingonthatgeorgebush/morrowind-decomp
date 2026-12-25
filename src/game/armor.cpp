@@ -94,16 +94,14 @@ float Armor::CalculateArmorRating(MobileActor* pMobile) {
     return (float)m_uiArmorRating * fSkill / g_pDataHandler->GetGameSetting(GMST_iBaseArmorSkill)->m_lValue;
 }
 
-// NOT MATCHING YET (0x004a1280): the original keeps a second pointer (to the
-// female part) in ebp and reloads the last argument each time round.
-void Armor::SetupBodyParts(BodyPartManager* pManager, int iFemale, bool bFirstPerson) {
-    for (int i = 0; i < 7; i++) {
-        WearablePart* pPart = &m_akParts[i];
-        if (pPart->m_cPart != -1) {
-            if (pPart->m_cPart == 0) pManager->RemoveActiveBodyPart(0, 1, true, 0);   // the hair, for a helmet
-            BodyPart* pBodyPart = (iFemale == 1 && pPart->m_pFemale) ? pPart->m_pFemale : pPart->m_pMale;
-            pManager->SetBodyPartForItem(this, pPart->m_cPart, pBodyPart, bFirstPerson);
-        }
+void Armor::SetupBodyParts(BodyPartManager* pManager, int iFemale, bool bFirstPerson) {   // 0x004a1280
+    WearablePart* pPart = m_akParts;
+    for (int i = 0; i < 7; i++, pPart++) {
+        if (pPart->m_cPart == -1) continue;
+        // A helmet hides the hair.
+        if (pPart->m_cPart == BODY_PART_HEAD) pManager->RemoveActiveBodyPart(BODY_LAYER_BASE, BODY_PART_HAIR, true, 0);
+        BodyPart* pBodyPart = (iFemale == 1 && m_akParts[i].m_pFemale) ? m_akParts[i].m_pFemale : pPart->m_pMale;
+        pManager->SetBodyPartForItem(this, pPart->m_cPart, pBodyPart, bFirstPerson);
     }
 }
 

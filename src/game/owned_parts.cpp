@@ -44,46 +44,6 @@ OwnedWindow::OwnedWindow(int iHandle, void* pOwner) : BaseWindow(iHandle) {
     m_iCopy = m_iField2C04;
 }
 
-struct WornObject {
-    void* FindActor();                          // 0x004e50c0
-};
-struct PlayerView {
-    char m_pad00[0x660];
-    WornObject* m_pObject;                      // +0x660
-};
-struct ListVisitor {
-    void VisitAll(int iValue);                  // 0x00434fe0
-    char m_pad00[0xC];
-    bool m_bActive;                             // +0x0C
-};
-class Game {
-public:
-    PlayerView* GetPlayer();                    // 0x0040ff20
-    char m_pad00[0x2DC];
-    ListVisitor* m_pVisitor;                    // +0x2DC
-};
-extern Game* g_pGameState;                           // 0x007c67dc
-
-struct OwnerTag {
-    char m_pad00[0x18];
-    int m_iValue;                               // +0x18
-};
-
-class BodyPartManager {
-public:
-    void RemoveActiveBodyPart(int iLayer, int iIndex, bool bSetOverride, int iOverrideData);   // 0x00472ea0
-    void RemoveHairAndNotify();                 // 0x00473100
-    OwnerTag* m_pOwner;                         // +0x00
-};
-
-void BodyPartManager::RemoveHairAndNotify() {
-    RemoveActiveBodyPart(2, 0x19, true, 0);
-    if (g_pGameState->m_pVisitor && g_pGameState->m_pVisitor->m_bActive && g_pGameState->GetPlayer()
-        && g_pGameState->GetPlayer()->m_pObject->FindActor() != this) {
-        g_pGameState->m_pVisitor->VisitAll(m_pOwner->m_iValue);
-    }
-}
-
 struct DeferredCall {
     int m_iElement;
     void (*m_pfnHandler)();

@@ -69,7 +69,7 @@ extern float g_fBlizzardAlpha;   // 0x00785fb8
 // function of this size would not be inlined.
 #define SET_STORM_ALPHA(spStorm, fAlpha)                                                        \
     NiPointer<MaterialProperty> spMaterial = 0;                                                    \
-    for (unsigned int i = 0; STORM_CHILDREN(spStorm)->m_uiSize > i; i++) {                      \
+    for (unsigned int i = 0; STORM_CHILDREN(spStorm)->GetSize() > i; i++) {                      \
         NiAVObject* pChild = STORM_CHILDREN(spStorm)->GetAt(i);                                 \
         if (pChild) {                                                                           \
             NodeChildren* pSystem = AS_KIND(NodeChildren, pChild, NiBSParticleNode);  \

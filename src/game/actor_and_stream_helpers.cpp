@@ -241,28 +241,6 @@ void SavedObject::Save(SavedRecordFile* pFile) {
     SaveRest(pFile, this);
 }
 
-struct EquippedItem {
-    int m_iField00;
-    int m_iType;                                // +0x04
-};
-
-class BodyPartManager {
-public:
-    void RemoveActiveBodyPart(int iLayer, int iIndex, bool bSetOverride, int iOverrideData);   // 0x00472ea0
-    void SetCarriedLight(EquippedItem* pItem);  // 0x00473930
-    char m_pad00[0x97C];
-    EquippedItem* m_pLight;                     // +0x97C
-    EquippedItem* m_pShownLight;                // +0x980
-};
-
-void BodyPartManager::SetCarriedLight(EquippedItem* pItem) {
-    if (pItem && ((WalkKind*)&pItem->m_iType)->Get() == 'HGIL') {
-        RemoveActiveBodyPart(2, 10, true, 0);
-        m_pLight = pItem;
-        m_pShownLight = pItem;
-    }
-}
-
 class PointerArray {
 public:
     void SetSize(unsigned int uiSize);          // 0x0047c5a0
