@@ -2369,7 +2369,6 @@
     "?SetOwningActor@AIPackage@@QAEXPAVMobileActor@@@Z": "0x004f5380",
     "?SpawnBloodSplash@SplashController@@QAEXPAVMobileActor@@0@Z": "0x0054b8b0",
     "?erase@?$list@VNiPoint3@@V?$allocator@VNiPoint3@@@std@@@std@@QAE?AViterator@12@V312@@Z": "0x005365c0",
-    "?Activate@Reference@@QAEXPAV1@H@Z": "0x004e9610",
     "?ChooseDestination@AIPackageWander@@QAEXXZ": "0x00533f10",
     "?ChooseDestination@AIPackageEscort@@QAEXXZ": "0x00535250",
     "?WeighSpellsWithEffect@CombatSession@@QAEMF@Z": "0x00537d40",
@@ -3503,6 +3502,18 @@
     "?HasFloorAt@MobileActor@@QAE_NPBVNiPoint3@@@Z": "0x00528440",
     "?UpdatePlayerCamera@MobManager@@QAEXXZ": "0x00563ce0",
     "?UpdateLightOfMobile@DataHandler@@QAEXPAVMobileObject@@@Z": "0x00485bc0",
-    "?IsBadPosition@@YA_NPBVNiPoint3@@0@Z": "0x0053ba20"
+    "?IsBadPosition@@YA_NPBVNiPoint3@@0@Z": "0x0053ba20",
+    "?g_pScrollReference@@3PAVReference@@A": "0x007d5ef4",
+    "?CheckDiseaseTransfer@@YAXPAVMobileActor@@0@Z": "0x0056be30",
+    "?UI_ShowContentsMenu@@YAXPAVPhysicalObject@@PAVReference@@PAVMobileActor@@H@Z": "0x005b4220",
+    "?CastSpellByID@MagicInstanceController@@QAEXPAVReference@@PBDM0@Z": "0x00454930",
+    "?g_kLastTravelMarkerPosition@@3VNiPoint3@@A": "0x007d1580",
+    "?GetPlacement@PlacementSource@@QAEPAUReferencePlacement@@XZ": "0x0045e5c0",
+    "?CellChangeWithFollowers@@YAXUVector3@@0PAVCell@@@Z": "0x0045c9b0",
+    "?Teleport@ActorTeleporter@@QAEXUVector3@@MPAVCell@@_N@Z": "0x0052bfc0",
+    "?PickUpItem@MobileActor@@QAEXPAVReference@@PAH@Z": "0x0052c010",
+    "?insert@?$vector@PAVInventoryTile@@V?$allocator@PAVInventoryTile@@@std@@@std@@QAEXPAPAVInventoryTile@@IABQAV3@@Z": "0x004228a0",
+    "?UI_AttachTileToCursor@@YAXPAVInventoryTile@@H@Z": "0x005d14f0",
+    "?GetActionWeightFight@MobileActor@@QAEMPAV1@@Z": "0x00530a20"
   }
 }

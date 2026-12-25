@@ -145,7 +145,7 @@ bool __cdecl CancelDeferredCall(int iA, int iB, int iC, int iD, int iE);   // 0x
 void __cdecl LeaveServiceMode(int iID);         // 0x00595270
 class Reference {
 public:
-    void Activate(Reference* pActivator, int iFlag);   // 0x004e9610
+    void Activate(Reference* pActivator, bool bUse);   // 0x004e9610
 };
 struct BookPlayer {
     char m_pad00[0x14];

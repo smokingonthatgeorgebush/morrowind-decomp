@@ -4160,6 +4160,10 @@
         {
           "address": "0x004eba30",
           "name": "?RemoveLightAttachment@Reference@@QAEXXZ"
+        },
+        {
+          "address": "0x004e9610",
+          "name": "?Activate@Reference@@QAEXPAV1@_N@Z"
         }
       ]
     },

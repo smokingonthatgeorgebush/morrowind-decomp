@@ -110,6 +110,16 @@ struct AnimationStateAttachment {
     float m_fTiming;         // +0x0C
 };
 
+// Values of an action attachment's flags (MWSE ActionFlags).
+enum ActionFlag {
+    ACTION_FLAG_USE_ENABLED = 0x1,            // no script has taken the default action over
+    ACTION_FLAG_ON_ACTIVATE = 0x2,            // activated: OnActivate reads as true
+    ACTION_FLAG_DOOR_OPENING = 0x100,
+    ACTION_FLAG_DOOR_CLOSING = 0x200,
+    ACTION_FLAG_DOOR_JAMMED_OPENING = 0x400,
+    ACTION_FLAG_DOOR_JAMMED_CLOSING = 0x800
+};
+
 struct ActionAttachment {
     ActionAttachment() {
         m_iType = ATTACHMENT_ACTION;
@@ -200,7 +210,9 @@ public:
     // Takes down the offhand model: clears the torch (and its sound) and the
     // readied shield, removes the shield body part and the light attachment.
     void UpdateShield();                            // 0x004e9390: working name
-    void Activate(Reference* pActivator, int iDefault);   // 0x004e9610: working name
+    // Opens, reads, loots, talks to or picks up what the reference is; bUse is
+    // false when a book being read is taken. Working name.
+    void Activate(Reference* pActivator, bool bUse);      // 0x004e9610
     Cell* GetCell();                                // 0x004eb670: working name
     PhysicalObject* GetBaseObject() { return m_pBaseObject; }   // 0x0050f580 out of line
     bool ReloadModelFromBase();                     // 0x004efd50: working name

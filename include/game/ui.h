@@ -483,6 +483,11 @@ const int UI_PROPERTY_SHOW = -0x7F4E;       // the show event
 const int UI_EVENT_UPDATE = -0x7FBC;        // MWSE event_update
 const int UI_EVENT_DESTROY = -0x7FB9;       // MWSE event_destroy
 const int UI_PROPERTY_NULL = -0x7F4C;       // MWSE null
+// Properties by the names the game registers them under.
+const Property UI_PROPERTY_CLICK = (Property)0xFFFF8035;   // "click"
+const Property UI_PROPERTY_HELP = (Property)0xFFFF8063;    // "help"
+const int UI_PROPERTY_INHERIT = 0xFFFF80CD;                      // "inherit": ask the parent
+const UI_ID UI_COLOUR_COUNT = (UI_ID)0x8101;                  // "count_color"
 const int UI_PROPERTY_TYPE_PROPERTY = 0x10; // MWSE PropertyType::Property
 
 class Element;
@@ -763,6 +768,9 @@ void UI_UpdateEncumbrance();                    // 0x005cd1b0
 // Runs the inventory menu's update and titles it with the readied weapon
 // (or Hand-to-hand).
 void UI_UpdateInventoryWindowTitle();           // 0x005ce080
+// The contents menu of a container or an actor. Working name (MWSE:
+// showContentsMenu).
+void UI_ShowContentsMenu(class PhysicalObject* pObject, class Reference* pReference, class MobileActor* pMobile, int iPickpocket);   // 0x005b4220
 bool MenuInventory_OnUpdate(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // 0x005cadd0
 extern UI_ID g_idMenuInventory;                 // 0x007d3988
 extern UI_ID g_idMenuStat;                      // 0x007d6b9c
