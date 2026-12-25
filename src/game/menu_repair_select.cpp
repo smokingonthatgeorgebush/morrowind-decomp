@@ -36,7 +36,7 @@ bool __cdecl UI_RepairSelectItem() {   // 0x0060e110
             if (pTile) {
                 if (pTile->m_pElement) {
                     PropertyValue kNone;
-                    kNone.m_iInteger = 0xFFFF80B4;
+                    kNone.m_iInteger = UI_PROPERTY_NULL;
                     pTile->m_pElement->SetProperty((Property)(unsigned short)g_idMenuInventory_extra, kNone, 0x10);
                 }
                 pTile->m_pItemData = 0;
@@ -52,6 +52,6 @@ bool __cdecl UI_RepairSelectItem() {   // 0x0060e110
     if (pMenu) delete pMenu;
     UI_RequestMenuModeOff((UI_ID)0);
     UI_UpdateInventoryTiles();
-    MenuInventory_Rebuild(0, 0xFFFF80C4, 0, 0, 0);
+    MenuInventory_Rebuild(0, UI_PROPERTY_VISIBILITY_SHOW, 0, 0, 0);
     return true;
 }

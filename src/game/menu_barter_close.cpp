@@ -18,6 +18,6 @@ void UI_CloseBarterMenuHandler() {
     }
     UI_UpdateEncumbrance();
     g_pWorldController->m_pInventoryData->ClearIcons(8);
-    UI_ShowInventoryFor(0, 0xFFFF80C5, 0, 0, 0);
+    UI_ShowInventoryFor(0, UI_PROPERTY_VISIBILITY_HIDE, 0, 0, 0);
     UI_ReenableMenuDialog();
 }

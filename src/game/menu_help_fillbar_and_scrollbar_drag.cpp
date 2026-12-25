@@ -14,7 +14,7 @@ extern UI_ID g_idPartHelpMenu_fillbar;          // 0x007d7c52
 // the early test and copies the charge through the FPU. Tried: a ternary, split
 // branches, nested and early-return guards.
 void __stdcall UI_UpdateHelpCharge(Object* pItem, ItemData* pData, int iUnused) {   // 0x00592e10
-    Element* pMenu = UI_FindHelpLayerMenu((UI_ID)0xFFFF8105);
+    Element* pMenu = UI_FindHelpLayerMenu((UI_ID)UI_ID_HELP_MENU);
     if (pMenu) {
         if (pItem->GetEnchantment()) {
             Enchantment* pEnchantment = pItem->GetEnchantment();
@@ -41,17 +41,17 @@ extern bool g_b7D207D;                          // 0x007d207d
 // Retried with named PropertyKey locals: still differs.
 bool UI_DragScrollBar(Element* pElement, int iX, int iY) {   // 0x00647230
     Element* pTop = pElement->GetTopLevelParent();
-    if (pTop->GetPropertyType((int)0xFFFF80B0)) {
-        iX = (int)(iX * pTop->GetProperty((int)0xFFFF80B0, 2, 0, 0).m_fFloat);
-        iY = (int)(iY * pTop->GetProperty((int)0xFFFF80B0, 2, 0, 0).m_fFloat);
+    if (pTop->GetPropertyType((int)UI_PROPERTY_CURSOR_SCALE)) {
+        iX = (int)(iX * pTop->GetProperty((int)UI_PROPERTY_CURSOR_SCALE, 2, 0, 0).m_fFloat);
+        iY = (int)(iY * pTop->GetProperty((int)UI_PROPERTY_CURSOR_SCALE, 2, 0, 0).m_fFloat);
     }
     PropertyKey kFlow = *(PropertyKey*)&g_idPartScrollBar_flow;
     if ((unsigned short)pElement->GetProperty(kFlow, 0x10, 0, 0).m_iInteger == 0x80CC) {
         pElement->SetProperty((Property)(unsigned short)g_idPartScrollBar_curr_x,
-            pElement->GetProperty((int)0xFFFF801B, 1, 0, 0).m_iInteger - iY, 1);
+            pElement->GetProperty((int)UI_PROPERTY_ABS_Y, 1, 0, 0).m_iInteger - iY, 1);
     } else {
         pElement->SetProperty((Property)(unsigned short)g_idPartScrollBar_curr_x,
-            iX - pElement->GetProperty((int)0xFFFF801A, 1, 0, 0).m_iInteger, 1);
+            iX - pElement->GetProperty((int)UI_PROPERTY_ABS_X, 1, 0, 0).m_iInteger, 1);
     }
     g_b7D207D = true;
     g_pWorldController->m_pSoundMenuClick->Play(0,

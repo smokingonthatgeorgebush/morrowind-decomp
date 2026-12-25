@@ -14,36 +14,36 @@ struct TooltipElement {
 extern UI_ID g_idMenuEnchantment_helptag;       // 0x007d3600
 
 bool UI_ShowEnchantCastTypeHelp(Element* pElement, int iA, int iB, int iC, Element* pSource) {   // 0x005c72e0
-    Element* pHelp = CreateTooltipMenu((short)0xFFFF8105);
-    Element* pBlock = pHelp->CreateBlock((UI_ID)0xFFFF80B4, 0);
+    Element* pHelp = CreateTooltipMenu((short)UI_ID_HELP_MENU);
+    Element* pBlock = pHelp->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
     pBlock->SetWidth(0x10E);
     pBlock->SetAutoHeight(true);
     PropertyValue kWrap;
-    kWrap.m_iInteger = 0xFFFF80BD;
-    pBlock->SetProperty((Property)0xFFFF8061, kWrap, 0x10);
+    kWrap.m_iInteger = UI_PROPERTY_TRUE;
+    pBlock->SetProperty(UI_PROPERTY_WRAP_TEXT, kWrap, 0x10);
     if (pBlock) {
         PropertyKey kTag = *(PropertyKey*)&g_idMenuEnchantment_helptag;
         int iTag = pSource->GetProperty(kTag, 1, 0, 0).m_iInteger;
         if (iTag) switch (iTag) {
-        case 1: ((TooltipElement*)pBlock)->SetText((short)0xFFFF80B4,
+        case 1: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
                     (const char*)g_pWorldController->GetGameSettingValue(0x29A), 0, 0); break;
-        case 2: ((TooltipElement*)pBlock)->SetText((short)0xFFFF80B4,
+        case 2: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
                     (const char*)g_pWorldController->GetGameSettingValue(0x29B), 0, 0); break;
-        case 3: ((TooltipElement*)pBlock)->SetText((short)0xFFFF80B4,
+        case 3: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
                     (const char*)g_pWorldController->GetGameSettingValue(0x29C), 0, 0); break;
-        case 4: ((TooltipElement*)pBlock)->SetText((short)0xFFFF80B4,
+        case 4: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
                     (const char*)g_pWorldController->GetGameSettingValue(0x29D), 0, 0); break;
-        case 5: ((TooltipElement*)pBlock)->SetText((short)0xFFFF80B4,
+        case 5: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
                     (const char*)g_pWorldController->GetGameSettingValue(0x29E), 0, 0); break;
-        case 6: ((TooltipElement*)pBlock)->SetText((short)0xFFFF80B4,
+        case 6: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
                     (const char*)g_pWorldController->GetGameSettingValue(0x29F), 0, 0); break;
-        case 7: ((TooltipElement*)pBlock)->SetText((short)0xFFFF80B4,
+        case 7: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
                     (const char*)g_pWorldController->GetGameSettingValue(0x2A0), 0, 0); break;
-        case 8: ((TooltipElement*)pBlock)->SetText((short)0xFFFF80B4,
+        case 8: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
                     (const char*)g_pWorldController->GetGameSettingValue(0x2A1), 0, 0); break;
-        case 9: ((TooltipElement*)pBlock)->SetText((short)0xFFFF80B4,
+        case 9: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
                     (const char*)g_pWorldController->GetGameSettingValue(0x2A2), 0, 0); break;
-        case 10: ((TooltipElement*)pBlock)->SetText((short)0xFFFF80B4,
+        case 10: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
                     (const char*)g_pWorldController->GetGameSettingValue(0x2A3), 0, 0); break;
         }
     }
@@ -53,29 +53,29 @@ bool UI_ShowEnchantCastTypeHelp(Element* pElement, int iA, int iB, int iC, Eleme
 extern UI_ID g_idMenuSpellmaking_helptag;       // 0x007d68c6
 
 bool UI_ShowSpellmakingHelp(Element* pElement, int iA, int iB, int iC, Element* pSource) {   // 0x00623350
-    Element* pHelp = CreateTooltipMenu((short)0xFFFF8105);
-    Element* pBlock = pHelp->CreateBlock((UI_ID)0xFFFF80B4, 0);
+    Element* pHelp = CreateTooltipMenu((short)UI_ID_HELP_MENU);
+    Element* pBlock = pHelp->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
     pBlock->SetWidth(0x10E);
     pBlock->SetAutoHeight(true);
     PropertyValue kWrap;
-    kWrap.m_iInteger = 0xFFFF80BD;
-    pBlock->SetProperty((Property)0xFFFF8061, kWrap, 0x10);
+    kWrap.m_iInteger = UI_PROPERTY_TRUE;
+    pBlock->SetProperty(UI_PROPERTY_WRAP_TEXT, kWrap, 0x10);
     if (pBlock) {
         PropertyKey kTag;
         kTag.m_id = g_idMenuSpellmaking_helptag;
         int iTag = pSource->GetProperty(kTag, 1, 0, 0).m_iInteger;
         if (iTag) switch (iTag) {
-        case 1: ((TooltipElement*)pBlock)->SetText((short)0xFFFF80B4,
+        case 1: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
                     (const char*)g_pWorldController->GetGameSettingValue(0x2F7), 0, 0); break;
-        case 2: ((TooltipElement*)pBlock)->SetText((short)0xFFFF80B4,
+        case 2: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
                     (const char*)g_pWorldController->GetGameSettingValue(0x2F8), 0, 0); break;
-        case 3: ((TooltipElement*)pBlock)->SetText((short)0xFFFF80B4,
+        case 3: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
                     (const char*)g_pWorldController->GetGameSettingValue(0x2F9), 0, 0); break;
-        case 4: ((TooltipElement*)pBlock)->SetText((short)0xFFFF80B4,
+        case 4: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
                     (const char*)g_pWorldController->GetGameSettingValue(0x2FA), 0, 0); break;
-        case 5: ((TooltipElement*)pBlock)->SetText((short)0xFFFF80B4,
+        case 5: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
                     (const char*)g_pWorldController->GetGameSettingValue(0x2FB), 0, 0); break;
-        case 6: ((TooltipElement*)pBlock)->SetText((short)0xFFFF80B4,
+        case 6: ((TooltipElement*)pBlock)->SetText((short)UI_PROPERTY_NULL,
                     (const char*)g_pWorldController->GetGameSettingValue(0x2FC), 0, 0); break;
         }
     }
@@ -102,7 +102,7 @@ bool UI_SizeHelpToCorner(Element* pElement) {   // 0x0063f8b0
     if (pMulti && pMulti->m_bVisibleAtLastUpdate) {
         Element* pBox = pMulti->Get58(g_idMenuMulti_help_box);
         if (pBox) {
-            if (pBox->m_pParent && pBox->m_iWidth == (int)0xFFFF80CD) {
+            if (pBox->m_pParent && pBox->m_iWidth == (int)UI_PROPERTY_INHERIT) {
                 iWidth = pBox->m_pParent->GetInheritedWidth();
             } else {
                 iWidth = abs(pBox->m_iWidth);

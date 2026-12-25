@@ -42,23 +42,23 @@ bool UI_JournalLinkClick(Element*, int, int, int, Element*);// 0x005d70c0
 bool UI_RefreshListPanes(Element* pSource, int iA, int iB, int iC) {   // 0x005d7260
     Element* pMenu = pSource->GetTopLevelParent();
     PropertyValue kTrue;
-    kTrue.m_iInteger = 0xFFFF80BD;
-    pMenu->SetProperty((Property)0xFFFF8046, kTrue, 0x10);
+    kTrue.m_iInteger = UI_PROPERTY_TRUE;
+    pMenu->SetProperty(UI_PROPERTY_UPDATE_DISABLE, kTrue, 0x10);
     pMenu->TimingUpdate();
     Element* pList = pMenu->Get58(g_g007d3d16);
     for (std::vector<Element*>::iterator it = pList->m_vChildren.begin(); it != pList->m_vChildren.end(); ++it) {
         FUN_00641730(*it, iA, iB, iC, *it);
-        (*it)->SetProperty((Property)0xFFFF8035, (int)UI_JournalLinkClick, 0x20);
+        (*it)->SetProperty(UI_PROPERTY_CLICK, (int)UI_JournalLinkClick, 0x20);
     }
     pList = pMenu->Get58(g_g007d3dea);
     for (std::vector<Element*>::iterator it2 = pList->m_vChildren.begin(); it2 != pList->m_vChildren.end(); ++it2) {
         FUN_00641730(*it2, iA, iB, iC, *it2);
-        (*it2)->SetProperty((Property)0xFFFF8035, (int)UI_JournalLinkClick, 0x20);
+        (*it2)->SetProperty(UI_PROPERTY_CLICK, (int)UI_JournalLinkClick, 0x20);
     }
     pMenu->PerformLayout(1);
     PropertyValue kFalse;
-    kFalse.m_iInteger = 0xFFFF80BE;
-    pMenu->SetProperty((Property)0xFFFF8046, kFalse, 0x10);
+    kFalse.m_iInteger = UI_PROPERTY_FALSE;
+    pMenu->SetProperty(UI_PROPERTY_UPDATE_DISABLE, kFalse, 0x10);
     return true;
 }
 
@@ -80,7 +80,7 @@ bool UI_CancelLoadMenu() {                      // 0x005dd6b0
                 SaveFileEntry* pFile = (SaveFileEntry*)(*it)->GetProperty(kKey, 8, 0, 0).m_pPointer;
                 if (pFile) delete pFile;
             }
-            pMenu->RemoveProperty((Property)0xFFFF8047);
+            pMenu->RemoveProperty(UI_PROPERTY_DESTROY);
             delete pMenu;
         }
         UI_OpenGameMenu(0);
@@ -96,7 +96,7 @@ extern void* g_pUnknown7D2894;                  // 0x007d2894
 void UI_UpdateWeightBar();                      // 0x005cd1b0
 
 bool UI_AcceptBarter() {                        // 0x005a6e80
-    if (UI_FindHelpLayerMenu((UI_ID)0xFFFF8106)) {
+    if (UI_FindHelpLayerMenu((UI_ID)UI_ID_CURSOR_ICON)) {
         UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x270), 0, true);
         return true;
     }
@@ -112,7 +112,7 @@ bool UI_AcceptBarter() {                        // 0x005a6e80
     {
         UI_UpdateWeightBar();
         g_pWorldController->m_pInventoryData->ClearIcons(8);
-        UI_ShowInventoryMenuQuietly(0, 0xFFFF80C5, 0, 0, 0);
+        UI_ShowInventoryMenuQuietly(0, UI_PROPERTY_VISIBILITY_HIDE, 0, 0, 0);
         UI_ReenableMenuDialog();
         g_pWorldController->m_pInventoryData->DeleteAllTiles();
         MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer();
@@ -140,12 +140,12 @@ bool UI_ToggleConsole() {                       // 0x005b2d90
         g_pWorldController->m_pMenuController->m_pMenuInputController->m_pTextInputFocus = pMenu;
         if (!g_pWorldController->m_bFlagMenuMode) {
             PropertyValue kFalse;
-            kFalse.m_iInteger = 0xFFFF80BE;
+            kFalse.m_iInteger = UI_PROPERTY_FALSE;
             pMenu->SetProperty((Property)(unsigned short)g_idMenuConsole_was_in_menu_mode, kFalse, 0x10);
             UI_RequestMenuModeOn(g_idMenuConsole);
         } else {
             PropertyValue kTrue;
-            kTrue.m_iInteger = 0xFFFF80BD;
+            kTrue.m_iInteger = UI_PROPERTY_TRUE;
             pMenu->SetProperty((Property)(unsigned short)g_idMenuConsole_was_in_menu_mode, kTrue, 0x10);
         }
         FUN_00595350(pMenu);
@@ -156,7 +156,7 @@ bool UI_ToggleConsole() {                       // 0x005b2d90
             UI_RequestMenuModeOff(g_idMenuConsole);
         }
     }
-    UI_SaveMenuPosition(pMenu, 0xFFFF80B4);
+    UI_SaveMenuPosition(pMenu, UI_PROPERTY_NULL);
     return bShow;
 }
 
@@ -185,7 +185,7 @@ void UI_OpenCreateClassMenu() {                 // 0x005ba6a0
             kOk.m_id = g_idMenuCreateClass_Okbutton;
             Element* pOk = (Element*)pMenu->GetProperty(kOk, 8, 0, 0).m_pPointer;
             pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1D));
-            pOk->SetProperty((Property)0xFFFF8035, (int)FUN_005ba260, 0x20);
+            pOk->SetProperty(UI_PROPERTY_CLICK, (int)FUN_005ba260, 0x20);
             pMenu->PerformLayout(1);
         }
         g_pWorldController->m_pMenuController->m_pMenuInputController->FlushBufferedTextEvents();

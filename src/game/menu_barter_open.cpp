@@ -56,7 +56,7 @@ void UI_OpenBarterMenu(Actor* pMerchant) {   // 0x005a3c00
     }
     pMenu->SetText(pMerchant->GetName());
     pMenu->SetProperty((Property)(unsigned short)g_idMenuBarter_Actor, (int)pMerchant, 8);
-    pMenu->SetProperty((Property)0xFFFF80AE, (int)&UI_BarterUseDefaultKeys, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_BECOME_FRONT, (int)&UI_BarterUseDefaultKeys, 0x20);
     g_pWorldController->m_pInventoryData->ClearIcons(8);
     PropertyKey kActor;
     kActor = *(PropertyKey*)&g_idMenuBarter_Actor;

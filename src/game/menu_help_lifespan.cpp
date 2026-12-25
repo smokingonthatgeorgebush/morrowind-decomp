@@ -3,7 +3,7 @@
 #include <game/world_controller.h>
 
 void UI_ExtendHelpLifespan() {
-    Element* pHelp = UI_FindHelpLayerMenu(0xFFFF8105);
+    Element* pHelp = UI_FindHelpLayerMenu(UI_ID_HELP_MENU);
     if (pHelp) {
         PropertyKey kKey = *(PropertyKey*)&g_idPartHelpMenu_lifespan;
         float fLifespan = pHelp->GetProperty(kKey, 2, 0, 0).m_fFloat;

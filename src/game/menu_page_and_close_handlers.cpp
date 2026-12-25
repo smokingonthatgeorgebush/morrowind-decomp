@@ -49,7 +49,7 @@ bool UI_RaiseAndSelect(Element* pSource, int iA, int iB, int iC, int iD) {      
     pMenu->BringToFront();
     PropertyValue kValue;
     kValue.m_iInteger = (short)0x80BD;
-    pMenu->SetProperty((Property)0xFFFF801C, kValue, 0x10);
+    pMenu->SetProperty(UI_PROPERTY_Y_VISIBLE, kValue, 0x10);
     return true;
 }
 
@@ -96,7 +96,7 @@ void UI_RefreshSkillsMenu() {                   // 0x0061db40
         if (pOpen) {
             PropertyValue kValue;
             kValue.m_iInteger = (short)0x80BD;
-            pOpen->SetProperty((Property)0xFFFF801C, kValue, 0x10);
+            pOpen->SetProperty(UI_PROPERTY_Y_VISIBLE, kValue, 0x10);
             pOpen->TimingUpdate();
             pOpen->PerformLayout(1);
         } else {
@@ -104,7 +104,7 @@ void UI_RefreshSkillsMenu() {                   // 0x0061db40
         }
     }
     pMenu->TimingUpdate();
-    pMenu->SetProperty((Property)0xFFFF80AE, (int)SkillsMenuEventHandler, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_BECOME_FRONT, (int)SkillsMenuEventHandler, 0x20);
     pMenu->PerformLayout(1);
     pMenu->TimingUpdate();
     pMenu->PerformLayout(1);
@@ -167,8 +167,8 @@ static inline bool DispatchToTop(int iSecond, int iThird, int iFourth, Element* 
     bool bResult = true;
     if (pSource == pTop) return bResult;
     if (pTop != UI_FindMenu(g_idMenuConsole)) {
-        MenuEventHandler pfnHandler = (MenuEventHandler)pTop->GetProperty((Property)0xFFFF8043, 0x20, 0, 0).m_pPointer;
-        if (pfnHandler) bResult = pfnHandler(pTop, 0xFFFF8043, iThird, iFourth, pSource);
+        MenuEventHandler pfnHandler = (MenuEventHandler)pTop->GetProperty(UI_PROPERTY_UNFOCUS, 0x20, 0, 0).m_pPointer;
+        if (pfnHandler) bResult = pfnHandler(pTop, UI_PROPERTY_UNFOCUS, iThird, iFourth, pSource);
     }
     return bResult;
 }
@@ -295,7 +295,7 @@ void UI_CloseSaveMenu() {                       // 0x00611600
             SaveFileEntry* pFile = (SaveFileEntry*)pEntry->GetProperty(kKey, 8, 0, 0).m_pPointer;
             if (pFile) delete pFile;
         }
-        pMenu->RemoveProperty((Property)0xFFFF8047);
+        pMenu->RemoveProperty(UI_PROPERTY_DESTROY);
         delete pMenu;
     }
 }

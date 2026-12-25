@@ -26,7 +26,7 @@ bool UI_InventorySelectDone(int iA, int iB, int iC, int iD, int iConfirm) {
         { PropertyValue kEvent; kEvent.m_iInteger = (short)0x80B4;
           pMenu->SetProperty(g_idMenuInventorySelect_container_object, kEvent, 0x10); }
         InventorySelectFunc pFunc = (InventorySelectFunc)pMenu->GetProperty((unsigned short)g_idMenuInventorySelect_func, 0x20, 0, 0).m_pPointer;
-        if (pFunc) pFunc(pMenu, 0xFFFF80B4, 0, 0, pMenu);
+        if (pFunc) pFunc(pMenu, UI_PROPERTY_NULL, 0, 0, pMenu);
         delete pMenu;
     }
     return true;

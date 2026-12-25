@@ -28,7 +28,7 @@ static inline void UI_SetStateValue(Element* pElement, Property eProperty, float
 }
 
 bool __cdecl UI_HyperTextSetColour(Element* pElement, UI_ID idProperty, UI_ID idPalette, unsigned char ucType) {   // 0x00640c50
-    Element* pText = pElement->FindPartRootOrComponent((UI_ID)0xFFFF80B4);
+    Element* pText = pElement->FindPartRootOrComponent((UI_ID)UI_PROPERTY_NULL);
     if ((ucType & 0x7F) == 0x10) {
         if (idProperty == g_idPartHyperText_idle_color || idProperty == g_idPartHyperText_over_color || idProperty == g_idPartHyperText_pressed_color) {
             float fRed = pText->m_fRed;
@@ -165,14 +165,14 @@ public:
 bool __cdecl UI_HyperTextMouseMove(Element* pElement, int iEvent, int iX, int iY, Element* pSource) {   // 0x00640fb0
     PropertyKey kDisabled = *(PropertyKey*)&g_idPartHyperText_disabled;
     if (pSource->GetProperty(kDisabled, 0x10, 0, 0).m_eProperty == (Property)0x80BD) return true;
-    Element* pText = pElement->FindPartRootOrComponent((UI_ID)0xFFFF80B4);
+    Element* pText = pElement->FindPartRootOrComponent((UI_ID)UI_PROPERTY_NULL);
     Element* pPlain = pText->Get58(g_idPartHyperText_plain_text);
     PropertyKey kLast = *(PropertyKey*)&g_idPartHyperText_last_link;
     Element* pLast = (Element*)pText->GetProperty(kLast, 8, 0, 0).m_pPointer;
     Element* pLink = pPlain->FindLinkAt(iX, iY);
     bool bResult = true;
     if (pLink != pLast) {
-        if (pLast && pLast->GetProperty((Property)0xFFFF8032, 0x10, 0, 0).m_eProperty != (Property)0x80B4) {
+        if (pLast && pLast->GetProperty(UI_PROPERTY_IDLE, 0x10, 0, 0).m_eProperty != (Property)0x80B4) {
             pText->GetTopLevelParent();
             UI_RestoreIdleColour(pLast, pText);
             ((UI_LinkHolder*)pText)->ClearLink(g_idPartHyperText_last_link, 0);
@@ -180,7 +180,7 @@ bool __cdecl UI_HyperTextMouseMove(Element* pElement, int iEvent, int iX, int iY
             pLast->UpdateSceneNodeIfShown(false);
         }
         if (pLink && pLink->GetProperty(*(PropertyKey*)&g_idPartHyperText_disabled, 0x10, 0, 0).m_eProperty != (Property)0x80BD
-            && pLink->GetProperty((Property)0xFFFF8033, 0x10, 0, 0).m_eProperty != (Property)0x80B4) {
+            && pLink->GetProperty(UI_PROPERTY_OVER, 0x10, 0, 0).m_eProperty != (Property)0x80B4) {
             pText->GetTopLevelParent();
             UI_ApplyOverColour(pLink, pText);
             ((UI_LinkHolder*)pText)->SetLink(g_idPartHyperText_last_link, pLink);
@@ -194,7 +194,7 @@ bool __cdecl UI_HyperTextMouseMove(Element* pElement, int iEvent, int iX, int iY
 }
 
 bool __cdecl UI_HyperTextMouseEnter(Element* pElement, int iEvent, int iX, int iY) {   // 0x00641250
-    Element* pText = pElement->FindPartRootOrComponent((UI_ID)0xFFFF80B4);
+    Element* pText = pElement->FindPartRootOrComponent((UI_ID)UI_PROPERTY_NULL);
     Element* pPlain = pText->Get58(g_idPartHyperText_plain_text);
     UI_HoverWatch kWatch;
     kWatch.m_pElement = pText;

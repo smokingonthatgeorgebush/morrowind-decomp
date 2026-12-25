@@ -6,7 +6,7 @@ void UI_UpdateCurrentMagicFromEquipmentStack(void* pUnused1, void* pUnused2, Equ
     Element* pMenu = UI_FindMenu(g_idMenuMulti);
     if (pMenu) {
         Element* pLayout = pMenu->FindChild(g_idMenuMulti_magic_layout);
-        pLayout->SetProperty((Property)0xFFFF8063, (int)&UI_CurrentMagicHelpEvent, 0x20);
+        pLayout->SetProperty(UI_PROPERTY_HELP, (int)&UI_CurrentMagicHelpEvent, 0x20);
         Element* pWeapon = pMenu->FindChild(g_idMenuMulti_weapon_icon);
         Element* pMagic = pMenu->FindChild(g_idMenuMulti_magic_icon);
         pWeapon->SetMenuID(g_idMenuMulti_magic_icon);

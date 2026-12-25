@@ -50,7 +50,7 @@ bool __cdecl UI_LevelUpUndoPick(Element* pElement, int iEvent, int iData0, int i
             ((UI_LevelUpIcon*)pSource)->ReturnTo(pList);
             PropertyValue kTen;
             kTen.m_iInteger = 0xA;
-            pSource->SetProperty((Property)0xFFFF800B, kTen, 1);
+            pSource->SetProperty(UI_PROPERTY_BORDER, kTen, 1);
             pList->SetProperty((Property)(unsigned short)g_idMenuLevelUp_IconList, UI_NullValue(), 1);
             PropertyKey kList = *(PropertyKey*)&g_idMenuLevelUp_ListNumber;
             int i = pAttribute->GetProperty(kList, 1, 0, 0).m_iInteger;

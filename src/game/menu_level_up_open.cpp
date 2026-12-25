@@ -33,7 +33,7 @@ void UI_OpenLevelUpMenu() {   // 0x005da050
         g_iLevelUpPicked = 0;
     }
     pMenu->TimingUpdate();
-    pMenu->SetProperty((Property)0xFFFF80AE, (int)UI_LevelUpKey, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_BECOME_FRONT, (int)UI_LevelUpKey, 0x20);
     FUN_005db2b0();
     FUN_005dbb00();
     Element* pOne = pMenu->Get58(g_idMenuLevelUp_IconOne);

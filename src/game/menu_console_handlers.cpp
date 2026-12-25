@@ -19,11 +19,11 @@ bool UI_RefreshConsoleMenu() {
     if (pMenu) {
         PropertyValue kOff;
         kOff.m_iInteger = (short)0x80BD;
-        pMenu->SetProperty((Property)0xFFFF8046, kOff, 0x10);
+        pMenu->SetProperty(UI_PROPERTY_UPDATE_DISABLE, kOff, 0x10);
         UI_ScrollPane_UpdateScrollBars(pMenu);
         PropertyValue kOn;
         kOn.m_iInteger = (short)0x80BE;
-        pMenu->SetProperty((Property)0xFFFF8046, kOn, 0x10);
+        pMenu->SetProperty(UI_PROPERTY_UPDATE_DISABLE, kOn, 0x10);
     }
     return true;
 }

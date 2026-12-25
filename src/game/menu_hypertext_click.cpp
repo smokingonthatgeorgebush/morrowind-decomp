@@ -8,7 +8,7 @@ extern UI_ID g_idPartHyperText_disabled;      // 0x007d7cf4
 bool UI_ApplyElementColour(Element* pText, int iEvent, int iX, int iY, Element* pLink);   // 0x00640eb0
 
 bool UI_HyperTextClick(Element* pElement, int iEvent, int iX, int iY) {
-    Element* pText = pElement->FindPartRootOrComponent(0xFFFF80B4);
+    Element* pText = pElement->FindPartRootOrComponent(UI_PROPERTY_NULL);
     Element* pPlain = pText->FindChild(g_idPartHyperText_plain_text);
     int iArgX = iX;
     int iArgY = iY;

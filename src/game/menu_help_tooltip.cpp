@@ -12,8 +12,8 @@ Element* CreateTooltipMenu(UI_ID id);                // 0x00595a40
 void* FUN_005cdd70();                           // 0x005cdd70
 
 bool UI_BarterItemHover(int iA, int iB, int iC, int iD, Element* pSource) {
-    Element* pTile = pSource->FindPartRootOrComponent(0xFFFF80B4);
-    Element* pHelp = CreateTooltipMenu(0xFFFF8105);
+    Element* pTile = pSource->FindPartRootOrComponent(UI_PROPERTY_NULL);
+    Element* pHelp = CreateTooltipMenu(UI_ID_HELP_MENU);
     pHelp->SetFlag57F2(1);
     pHelp->SetProperty(g_idUnknown7D7C60, (int)pTile, 8);
     PropertyKey kObject = *(PropertyKey*)&g_idMenuBarter_Object;

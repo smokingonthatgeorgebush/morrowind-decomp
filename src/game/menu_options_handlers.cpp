@@ -14,7 +14,7 @@ bool UI_OptionsQuitConfirmEvent(Element* pOwner, int iEvent, int iData0, int iDa
 void UI_CloseOptionsMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuOptions);
     if (pMenu) {
-        pMenu->RemoveProperty((Property)0xFFFF8047);
+        pMenu->RemoveProperty(UI_PROPERTY_DESTROY);
         UI_DetachOptionsBackground(pMenu);
         delete pMenu;
     }

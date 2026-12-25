@@ -64,7 +64,7 @@ void UI_RefreshRaceSexMenu() {                  // 0x0060bcb0
         kOk.m_id = g_idMenuRaceSex_Okbutton;
         Element* pOk = (Element*)pMenu->GetProperty(kOk, 8, 0, 0).m_pPointer;
         pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1D));
-        pOk->SetProperty((Property)0xFFFF8035, (int)UI_StatReviewEvent, 0x20);
+        pOk->SetProperty(UI_PROPERTY_CLICK, (int)UI_StatReviewEvent, 0x20);
         pMenu->PerformLayout(1);
     }
     PropertyKey kSelected = *(PropertyKey*)&g_idMenuRaceSex_SelectedText;
@@ -107,7 +107,7 @@ bool UI_DragMenuClick(Element* pElement, int iProperty, int iA, int iB, int iC) 
     DWORD dwLast = pElement->GetProperty(kClick, 1, 0, 0).m_iInteger;
     DWORD dwNow = GetTickCount();
     if (dwNow - dwLast < GetDoubleClickTime()) {
-        UI_DragMenuDoubleClick(pElement, 0xFFFF8038, iA, iB, iC);
+        UI_DragMenuDoubleClick(pElement, UI_PROPERTY_DOUBLE_CLICK, iA, iB, iC);
     }
     pElement->SetProperty((Property)(unsigned short)g_idPartDragMenu_last_click, (int)dwNow, 1);
     PropertyKey kChanged;

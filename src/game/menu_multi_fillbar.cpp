@@ -1,5 +1,5 @@
 // Sets the multiplayer-style fill bar of the Multi menu: the bar's maximum and current
-// values, then the colour channels of the 0xFFFF80FD/0xFFFF80FE colours.
+// values, then the colour channels of the UI_PROPERTY_WEAPON_FILL_COLOR/UI_PROPERTY_MAGIC_FILL_COLOR colours.
 #include <game/ui.h>
 
 extern UI_ID g_idMenuMulti_weapon_fill;         // 0x007d4a36
@@ -18,9 +18,9 @@ void UI_SetMultiFillBar(int iCurrent, int iMax, float fA, float fB, float fC) {
         if (iMax > 0) pBar->SetProperty(g_idPartFillbar_max, iMax, 1);
         pBar->SetProperty(g_idPartFillbar_current, iCurrent, 1);
         PropertyValue kRed;
-        kRed.m_fFloat = UI_GetColorRed(0xFFFF80FD);
+        kRed.m_fFloat = UI_GetColorRed(UI_PROPERTY_WEAPON_FILL_COLOR);
         pBar->SetProperty(g_idPartFillbar_red, kRed, 2);
-        SetFloatProperty(pBar, g_idPartFillbar_green, UI_GetColorGreen(0xFFFF80FE));
-        SetFloatProperty(pBar, g_idPartFillbar_blue, UI_GetColorBlue(0xFFFF80FD));
+        SetFloatProperty(pBar, g_idPartFillbar_green, UI_GetColorGreen(UI_PROPERTY_MAGIC_FILL_COLOR));
+        SetFloatProperty(pBar, g_idPartFillbar_blue, UI_GetColorBlue(UI_PROPERTY_WEAPON_FILL_COLOR));
     }
 }

@@ -20,12 +20,12 @@ void __cdecl UI_HighlightMagicEntry(Element* pSelected) {   // 0x005e1ab0
         Element* pPower = *ppPower;
         if (pPower == pSelected) {
             UI_SetPartSelectState4(pPower, 0);
-            TES3_ui_updateTextSelectColorForState(pPower, 0xFFFF8032, 0, 0, pPower);
+            TES3_ui_updateTextSelectColorForState(pPower, UI_PROPERTY_IDLE, 0, 0, pPower);
         } else {
             UI_SetPartSelectState1(pPower, 0);
-            TES3_ui_updateTextSelectColorForState(pPower, 0xFFFF8032, 0, 0, pPower);
+            TES3_ui_updateTextSelectColorForState(pPower, UI_PROPERTY_IDLE, 0, 0, pPower);
         }
-        TES3_ui_updateTextSelectColorForState(pPower, 0xFFFF8032, 0, 0, pPower);
+        TES3_ui_updateTextSelectColorForState(pPower, UI_PROPERTY_IDLE, 0, 0, pPower);
     }
     Element* pNames = pMenu->FindChild(g_idMenuMagic_spell_names);
     Element* pCosts = pMenu->FindChild(g_idMenuMagic_spell_costs);
@@ -39,18 +39,18 @@ void __cdecl UI_HighlightMagicEntry(Element* pSelected) {   // 0x005e1ab0
         Element* pPercent = *ppPercent;
         if (pName != pSelected && pCost != pSelected && pPercent != pSelected) {
             UI_SetPartSelectState1(pName, 0);
-            TES3_ui_updateTextSelectColorForState(pName, 0xFFFF8032, 0, 0, pName);
+            TES3_ui_updateTextSelectColorForState(pName, UI_PROPERTY_IDLE, 0, 0, pName);
             UI_SetPartSelectState1(pCost, 0);
-            TES3_ui_updateTextSelectColorForState(pCost, 0xFFFF8032, 0, 0, pCost);
+            TES3_ui_updateTextSelectColorForState(pCost, UI_PROPERTY_IDLE, 0, 0, pCost);
             UI_SetPartSelectState1(pPercent, 0);
-            TES3_ui_updateTextSelectColorForState(pPercent, 0xFFFF8032, 0, 0, pPercent);
+            TES3_ui_updateTextSelectColorForState(pPercent, UI_PROPERTY_IDLE, 0, 0, pPercent);
         } else {
             UI_SetPartSelectState4(pName, 0);
-            TES3_ui_updateTextSelectColorForState(pName, 0xFFFF8032, 0, 0, pName);
+            TES3_ui_updateTextSelectColorForState(pName, UI_PROPERTY_IDLE, 0, 0, pName);
             UI_SetPartSelectState4(pCost, 0);
-            TES3_ui_updateTextSelectColorForState(pCost, 0xFFFF8032, 0, 0, pCost);
+            TES3_ui_updateTextSelectColorForState(pCost, UI_PROPERTY_IDLE, 0, 0, pCost);
             UI_SetPartSelectState4(pPercent, 0);
-            TES3_ui_updateTextSelectColorForState(pPercent, 0xFFFF8032, 0, 0, pPercent);
+            TES3_ui_updateTextSelectColorForState(pPercent, UI_PROPERTY_IDLE, 0, 0, pPercent);
         }
     }
 }

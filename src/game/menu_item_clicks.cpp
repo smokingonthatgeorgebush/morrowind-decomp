@@ -71,7 +71,7 @@ bool __cdecl UI_SaveOverClick(int iA, int iB, int iC, int iD, Element* pEntry) {
                 Element* pOld = (Element*)pList->GetProperty(kSave, 8, 0, 0).m_pPointer;
                 if (pOld) {
                     UI_SetPartSelectState1(pOld, 0);
-                    TES3_ui_updateTextSelectColorForState(pOld, 0xFFFF8032, 0, 0, pOld);
+                    TES3_ui_updateTextSelectColorForState(pOld, UI_PROPERTY_IDLE, 0, 0, pOld);
                 }
                 UI_SetPartSelectState4(pEntry, 0);
                 FUN_0064ce30(pEntry, 0, 0, 0, pEntry);

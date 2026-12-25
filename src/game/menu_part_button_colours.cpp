@@ -61,54 +61,54 @@ bool __cdecl UI_WidgetButton_UpdateStateColor(Element* pElement, int iProperty, 
     if (iState == 1) {
         {
             PropertyKey kKey = *(PropertyKey*)&g_idPartButton_idle_red;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804D);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_RED);
         }
         {
             PropertyKey kKey = *(PropertyKey*)&g_idPartButton_idle_green;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804E);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_GREEN);
         }
         {
             PropertyKey kKey = *(PropertyKey*)&g_idPartButton_idle_blue;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804F);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_BLUE);
         }
         {
             PropertyKey kKey = *(PropertyKey*)&g_idPartButton_idle_alpha;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF8050);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_ALPHA);
         }
     } else if (iState == 2) {
         {
             PropertyKey kKey = *(PropertyKey*)&g_idPartButton_disabled_red;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804D);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_RED);
         }
         {
             PropertyKey kKey;
             kKey.m_id = g_idPartButton_disabled_green;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804E);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_GREEN);
         }
         {
             PropertyKey kKey;
             kKey.m_id = g_idPartButton_disabled_blue;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804F);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_BLUE);
         }
         {
             PropertyKey kKey = *(PropertyKey*)&g_idPartButton_disabled_alpha;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF8050);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_ALPHA);
         }
     } else if (iState == 4) {
         {
             PropertyKey kKey = *(PropertyKey*)&g_idPartButton_active_red;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804D);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_RED);
         }
         {
             PropertyKey kKey;
             kKey.m_id = g_idPartButton_active_green;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804E);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_GREEN);
         }
         {
             PropertyKey kKey = *(PropertyKey*)&g_idPartButton_active_blue;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804F);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_BLUE);
         }
-        pText->SetPropertyFloat((Property)0xFFFF8050, pElement->GetPropertyFloat((unsigned short)g_idPartButton_active_alpha, 0));
+        pText->SetPropertyFloat(UI_PROPERTY_ALPHA, pElement->GetPropertyFloat((unsigned short)g_idPartButton_active_alpha, 0));
     }
     pText->UpdateSceneColour();
     pText->UpdateSceneNodeIfShown(false);
@@ -123,56 +123,56 @@ bool __cdecl UI_WidgetButton_UpdateOverColor(Element* pElement, int iProperty, i
     if (iState == 1) {
         {
             PropertyKey kKey = *(PropertyKey*)&g_idPartButton_over_red;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804D);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_RED);
         }
         {
             PropertyKey kKey;
             kKey.m_id = g_idPartButton_over_green;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804E);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_GREEN);
         }
         {
             PropertyKey kKey;
             kKey.m_id = g_idPartButton_over_blue;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804F);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_BLUE);
         }
         {
             PropertyKey kKey = *(PropertyKey*)&g_idPartButton_over_alpha;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF8050);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_ALPHA);
         }
     } else if (iState == 2) {
         {
             PropertyKey kKey;
             kKey.m_id = g_idPartButton_disabled_over_red;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804D);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_RED);
         }
         {
             PropertyKey kKey = *(PropertyKey*)&g_idPartButton_disabled_over_green;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804E);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_GREEN);
         }
         {
             PropertyKey kKey = *(PropertyKey*)&g_idPartButton_disabled_over_blue;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804F);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_BLUE);
         }
         {
             PropertyKey kKey;
             kKey.m_id = g_idPartButton_disabled_over_alpha;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF8050);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_ALPHA);
         }
     } else if (iState == 4) {
         {
             PropertyKey kKey;
             kKey.m_id = g_idPartButton_active_over_red;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804D);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_RED);
         }
         {
             PropertyKey kKey = *(PropertyKey*)&g_idPartButton_active_over_green;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804E);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_GREEN);
         }
         {
             PropertyKey kKey = *(PropertyKey*)&g_idPartButton_active_over_blue;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804F);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_BLUE);
         }
-        pText->SetPropertyFloat((Property)0xFFFF8050, pElement->GetPropertyFloat((unsigned short)g_idPartButton_active_over_alpha, 0));
+        pText->SetPropertyFloat(UI_PROPERTY_ALPHA, pElement->GetPropertyFloat((unsigned short)g_idPartButton_active_over_alpha, 0));
     }
     pText->UpdateSceneColour();
     pText->UpdateSceneNodeIfShown(false);
@@ -187,54 +187,54 @@ bool __cdecl UI_WidgetButton_UpdatePressedColor(Element* pElement, int iProperty
     if (iState == 1) {
         {
             PropertyKey kKey = *(PropertyKey*)&g_idPartButton_pressed_red;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804D);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_RED);
         }
         {
             PropertyKey kKey = *(PropertyKey*)&g_idPartButton_pressed_green;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804E);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_GREEN);
         }
         {
             PropertyKey kKey = *(PropertyKey*)&g_idPartButton_pressed_blue;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804F);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_BLUE);
         }
         {
             PropertyKey kKey = *(PropertyKey*)&g_idPartButton_pressed_alpha;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF8050);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_ALPHA);
         }
     } else if (iState == 2) {
         {
             PropertyKey kKey = *(PropertyKey*)&g_idPartButton_disabled_pressed_red;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804D);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_RED);
         }
         {
             PropertyKey kKey;
             kKey.m_id = g_idPartButton_disabled_pressed_green;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804E);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_GREEN);
         }
         {
             PropertyKey kKey;
             kKey.m_id = g_idPartButton_disabled_pressed_blue;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804F);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_BLUE);
         }
         {
             PropertyKey kKey;
             kKey.m_id = g_idPartButton_disabled_pressed_alpha;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF8050);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_ALPHA);
         }
     } else if (iState == 4) {
         {
             PropertyKey kKey = *(PropertyKey*)&g_idPartButton_active_pressed_red;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804D);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_RED);
         }
         {
             PropertyKey kKey = *(PropertyKey*)&g_idPartButton_active_pressed_green;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804E);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_GREEN);
         }
         {
             PropertyKey kKey = *(PropertyKey*)&g_idPartButton_active_pressed_blue;
-            UI_CopyColourValue(pElement, pText, kKey, (Property)0xFFFF804F);
+            UI_CopyColourValue(pElement, pText, kKey, UI_PROPERTY_BLUE);
         }
-        pText->SetPropertyFloat((Property)0xFFFF8050, pElement->GetPropertyFloat((unsigned short)g_idPartButton_active_pressed_alpha, 0));
+        pText->SetPropertyFloat(UI_PROPERTY_ALPHA, pElement->GetPropertyFloat((unsigned short)g_idPartButton_active_pressed_alpha, 0));
     }
     if (g_pWorldController->m_pSoundMenuClick) {
         g_pWorldController->m_pSoundMenuClick->Play(0, g_pWorldController->m_pAudioController->m_ucVolumeMaster, 1.0f, true);

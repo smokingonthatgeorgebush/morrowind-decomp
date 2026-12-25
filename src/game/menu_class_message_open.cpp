@@ -15,7 +15,7 @@ void UI_OpenClassMessageMenu(void* pArg) {
     }
     UI_RequestMenuModeOn(g_idMenuClassMessage);
     pMenu->TimingUpdate();
-    pMenu->SetProperty((Property)0xFFFF80AE, (int)&ReturnTrueHandler, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_BECOME_FRONT, (int)&ReturnTrueHandler, 0x20);
     pMenu->PerformLayout(1);
     pMenu->TimingUpdate();
     pMenu->PerformLayout(1);

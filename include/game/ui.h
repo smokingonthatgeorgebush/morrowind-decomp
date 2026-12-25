@@ -142,7 +142,7 @@ public:
     Element* CreateNif(UI_ID id, const char* pcPath, bool bReplace);   // 0x00588830
     Element* CreateImage(UI_ID id, const char* pcPath, bool bReplace);   // 0x00588630: MWSE createImage
     Element* CreateRect(UI_ID id, bool bReplace, bool bRandomColour);   // 0x00588340: MWSE createRect
-    Element* CreateLabel(UI_ID id, const char* pcText, bool bNormal, bool bReplace);   // 0x00588be0: MWSE createLabel
+    Element* CreateLabel(UI_ID id, const char* pcText, bool bBlack, bool bReplace);   // 0x00588be0: MWSE createLabel
     int GetUnknown104();                            // 0x0058a750: working name; follows the parent chain
     int GetUnknown108();                            // 0x0058a780: working name
     void RequestRelayout();                         // 0x00583060: working name
@@ -202,8 +202,8 @@ public:
     static Element* AllocateChild();               // 0x0057b390: working name; allocates and constructs an element
     void AttachChild(Element* pChild, int iUnknown);   // adds a child
     short RemoveChild(Element* pChild);             // 0x0057b4a0 (working name): 0x8002/0x8003 on failure
-    void CallHandler5D(UI_ID idEvent, int iA, unsigned char ucType);   // 0x00582980: working name; calls the pointer in property 0xFFFF805D
-    // Asks the handler in property 0xFFFF805C whether a property may change;
+    void CallHandler5D(UI_ID idEvent, int iA, unsigned char ucType);   // 0x00582980: working name; calls the pointer in UI_PROPERTY_POST_PROCESS_SET
+    // Asks the handler in UI_PROPERTY_PRE_PROCESS_SET whether a property may change;
     // it may rewrite the type. Working name.
     bool CallHandler5C(UI_ID id, int iValue, unsigned char* pucType);   // 0x00582010
     // Stores a property value without the handlers. Working name.
@@ -261,7 +261,7 @@ public:
     int m_iChildOffsetY;                            // +0x0F8
     int m_iUnknown0FC;                              // +0x0FC: inherited like +0x104 (working name)
     int m_iUnknown100;                              // +0x100: likewise
-    int m_iUnknown104;                              // +0x104: 0xFFFF80CD means "ask the parent" (working name)
+    int m_iUnknown104;                              // +0x104: UI_PROPERTY_INHERIT means "ask the parent" (working name)
     int m_iUnknown108;                              // +0x108: likewise
     int m_iUnknown10C;                              // +0x10C: inherited like +0x104 (working name)
     int m_iUnknown110;                              // +0x110: likewise
@@ -497,7 +497,7 @@ Element* UI_FindMenu(UI_ID id);                // 0x00595370
 void UI_ShowSetValuesMenu(void* pEffect, Element* pBrick, int iSkill, int iAttribute, int iFlag);   // 0x0061a9c0
 Element* UI_CreateMenu(UI_ID id);
 // Matches children of a menu by name to the listed ids; the list ends with
-// 0xFFFF80B4. False when one of them is missing. Working name. The ids after
+// UI_PROPERTY_NULL. False when one of them is missing. Working name. The ids after
 // idFirst are pushed sign-extended, as (short).
 bool UI_RestoreSavedLayout(Element* pMenu, UI_ID idMenu, UI_ID idFirst, ...);   // 0x00587970
 // The audio menu and its handlers (working names, in address order).
@@ -678,7 +678,7 @@ bool UI_RequestMenuModeOff(UI_ID idMenu);      // 0x00595270: the id is unused
 const char* UI_GetIDName(UI_ID id);            // 0x0057b220
 void UpdateMenuFocus();                            // 0x005958e0: working name; updates the menu focus
 void UI_SaveMenuPosition(Element* pMenu, int iUnknown);   // 0x00596fa0
-// Saves the position of the menu when there is one (the property id 0xFFFF80B4). Working names.
+// Saves the position of the menu when there is one (UI_PROPERTY_NULL). Working names.
 void UI_SaveMenuPositionIfAny(Element* pMenu);   // 0x005b2370
 void UI_UpdateInventoryTiles();                // 0x005cc910
 void UI_UpdateContainerContents(int iUnknown);   // 0x005e3070

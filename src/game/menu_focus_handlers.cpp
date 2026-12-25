@@ -28,7 +28,7 @@ bool UI_ResetInputControllerEvents() {
 bool UI_FillbarScreenEvent(Element* pElement, UI_ID idProperty, int iC, unsigned char ucType) {
     if (ucType == 2 && idProperty == g_idPartFillbar_current_screen) {
         Element* pChild = pElement->FindChild(g_idPartFillbar_colorbar_ptr);
-        pChild->GetProperty((Property)0xFFFF802B, 1, 0, 0);
+        pChild->GetProperty(UI_PROPERTY_WIDTH, 1, 0, 0);
         return true;
     }
     return false;

@@ -41,8 +41,8 @@ void __cdecl UI_ShowQuantityMenu(const char* pcName, int iUnused, void* pfnDone,
     if (!pMenu) {
         pMenu = CreateSkillsMenu(g_idMenuQuantity);
         UI_BuildQuantityMenu(pMenu);
-        pMenu->SetProperty((Property)0xFFFF8043, (int)UI_IsConsoleEvent, 0x20);
-        pMenu->SetProperty((Property)0xFFFF803F, (int)UI_QuantityMenuDestroy, 0x20);
+        pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)UI_IsConsoleEvent, 0x20);
+        pMenu->SetProperty(UI_PROPERTY_ENTER, (int)UI_QuantityMenuDestroy, 0x20);
     }
     char* pcBuffer = g_kScratchBuffers.Get();
     Element* pMessage = pMenu->Get58(g_idMenuQuantity_message);
@@ -51,7 +51,7 @@ void __cdecl UI_ShowQuantityMenu(const char* pcName, int iUnused, void* pfnDone,
     UI_RequestClearHelpMenu();
     pMenu->TimingUpdate();
     PropertyValue kOn;
-    kOn.m_iInteger = 0xFFFF80BD;
+    kOn.m_iInteger = UI_PROPERTY_TRUE;
     pMenu->SetProperty((Property)(unsigned short)g_idMenuQuantity_is_new_inv, kOn, 0x10);
     if (iMax > 10) pScroll->SetProperty((Property)(unsigned short)g_idPartScrollBar_jump_x, iMax / (iMax / 2), 1);
     pMessage->SetText(!acName[0] ? (const char*)g_pWorldController->GetGameSettingValue(0x2DE) : acName);
@@ -61,8 +61,8 @@ void __cdecl UI_ShowQuantityMenu(const char* pcName, int iUnused, void* pfnDone,
     pScroll->SetProperty((Property)(unsigned short)g_idPartScrollBar_max, iMax, 1);
     pScroll->SetProperty((Property)(unsigned short)g_idPartScrollBar_current, iMax, 1);
     pMenu->SetProperty((Property)(unsigned short)g_idMenuQuantity_func, (int)pfnDone, 0x20);
-    pMenu->Get58(g_idMenuQuantity_buttonok)->SetProperty((Property)0xFFFF8035, (int)UI_QuantityMenuOk, 0x20);
-    pMenu->Get58(g_idMenuQuantity_buttoncancel)->SetProperty((Property)0xFFFF8035, (int)UI_QuantityMenuCancel, 0x20);
+    pMenu->Get58(g_idMenuQuantity_buttonok)->SetProperty(UI_PROPERTY_CLICK, (int)UI_QuantityMenuOk, 0x20);
+    pMenu->Get58(g_idMenuQuantity_buttoncancel)->SetProperty(UI_PROPERTY_CLICK, (int)UI_QuantityMenuCancel, 0x20);
     pMenu->PerformLayout(1);
     pMenu->TimingUpdate();
     pMenu->PerformLayout(1);

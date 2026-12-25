@@ -31,8 +31,8 @@ void __cdecl UI_OpenMapNoteMenu(Cell* pCell, int iX, int iY, MapNote* pNote) {  
     } else {
         Element* pDelete = pMenu->Get58(g_idMenuNote_delete_button);
         PropertyValue kOn;
-        kOn.m_iInteger = 0xFFFF80BE;
-        pDelete->SetProperty((Property)0xFFFF801C, kOn, 0x10);
+        kOn.m_iInteger = UI_PROPERTY_FALSE;
+        pDelete->SetProperty(UI_PROPERTY_Y_VISIBLE, kOn, 0x10);
     }
     pMenu->TimingUpdate();
     pMenu->PerformLayout(1);

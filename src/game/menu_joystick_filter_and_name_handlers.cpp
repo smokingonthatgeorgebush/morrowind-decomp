@@ -47,23 +47,23 @@ bool __cdecl UI_WidgetButton_UpdateStateColor(Element* pElement, int iProperty, 
 
 void UI_SetupBarterMenu(Element* pMenu) {       // 0x005a2de0
     FUN_005a2f00(pMenu);
-    pMenu->SetProperty((Property)0xFFFF8036, (int)UI_ScrollStepEvent, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8037, (int)UI_ScrollStepEvent, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8076, (int)FUN_005a7780, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_SCROLL_UP, (int)UI_ScrollStepEvent, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_SCROLL_DOWN, (int)UI_ScrollStepEvent, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_MOVE_HOME, (int)FUN_005a7780, 0x20);
     Element* pFilter = pMenu->Get58(g_idMenuBarter_Wornfilter);
     PropertyValue kOn;
     kOn.m_iInteger = 1;
     pFilter->SetProperty((Property)(unsigned short)g_idMenuBarter_FilterOnOff, kOn, 1);
     UI_SetButtonState4(pFilter);
-    UI_WidgetButton_UpdateStateColor(pFilter, 0xFFFF8032, 0, 0, pFilter);
+    UI_WidgetButton_UpdateStateColor(pFilter, UI_PROPERTY_IDLE, 0, 0, pFilter);
     Element* pOther = pMenu->Get58(g_idMenuBarter_Filter2);
-    UI_WidgetButton_UpdateStateColor(pOther, 0xFFFF8032, 0, 0, pOther);
+    UI_WidgetButton_UpdateStateColor(pOther, UI_PROPERTY_IDLE, 0, 0, pOther);
     pOther = pMenu->Get58(g_idMenuBarter_Filter3);
-    UI_WidgetButton_UpdateStateColor(pOther, 0xFFFF8032, 0, 0, pOther);
+    UI_WidgetButton_UpdateStateColor(pOther, UI_PROPERTY_IDLE, 0, 0, pOther);
     pOther = pMenu->Get58(g_idMenuBarter_Filter4);
-    UI_WidgetButton_UpdateStateColor(pOther, 0xFFFF8032, 0, 0, pOther);
+    UI_WidgetButton_UpdateStateColor(pOther, UI_PROPERTY_IDLE, 0, 0, pOther);
     pOther = pMenu->Get58(g_idMenuBarter_Filter5);
-    UI_WidgetButton_UpdateStateColor(pOther, 0xFFFF8032, 0, 0, pOther);
+    UI_WidgetButton_UpdateStateColor(pOther, UI_PROPERTY_IDLE, 0, 0, pOther);
 }
 
 extern UI_ID g_idMenuInputSave;                 // 0x007d381c

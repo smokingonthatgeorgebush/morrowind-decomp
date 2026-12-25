@@ -24,7 +24,7 @@ bool __cdecl UI_BarterClickTile(Element* pElement, int iEvent, int iData0, int i
     if (pSource) {
         Element* pMenu = UI_FindMenu(g_idMenuBarter);
         if (pMenu) {
-            if (!UI_FindHelpLayerElement(0xFFFF8106)) {
+            if (!UI_FindHelpLayerElement(UI_ID_CURSOR_ICON)) {
                 PropertyKey kThing = *(PropertyKey*)&g_idMenuBarter_Thing;
                 InventoryTile* pTile = (InventoryTile*)pSource->GetProperty(kThing, 8, 0, 0).m_pPointer;
                 if (pTile) {

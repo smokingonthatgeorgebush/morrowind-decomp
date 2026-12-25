@@ -36,7 +36,7 @@ Element* __cdecl FUN_00649cc0(Element* pMenu);      // 0x00649cc0
 
 #define STAT_BAR(bar, id, iNumber, stat) \
     Element* bar = pMenu->Get58(id); \
-    bar->SetProperty((Property)0xFFFF8063, (int)UI_StatMessageClick, 0x20); \
+    bar->SetProperty(UI_PROPERTY_HELP, (int)UI_StatMessageClick, 0x20); \
     PropertyValue bar##Message; \
     bar##Message.m_iInteger = iNumber; \
     bar->SetProperty((Property)(unsigned short)g_idMenuStat_message, bar##Message, 1); \
@@ -54,9 +54,9 @@ Element* __cdecl FUN_00649cc0(Element* pMenu);      // 0x00649cc0
 // controller as an argument, and a float setter taking the value by argument.
 void UI_SetUpStatBars(Element* pMenu) {
     FUN_005f3180(pMenu);
-    pMenu->SetProperty((Property)0xFFFF8047, (int)UI_SaveLastMenu, 8);
-    pMenu->SetProperty((Property)0xFFFF8040, (int)FUN_005f6b40, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8041, (int)FUN_005f6830, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_DESTROY, (int)UI_SaveLastMenu, 8);
+    pMenu->SetProperty(UI_PROPERTY_LEAVE_MENU_MODE, (int)FUN_005f6b40, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_ENTER_MENU_MODE, (int)FUN_005f6830, 0x20);
     STAT_BAR(pHealth, g_idMenuStat_health_fillbar, 0, m_kHealth)
     STAT_BAR(pMagicka, g_idMenuStat_magic_fillbar, 1, m_kMagicka)
     STAT_BAR(pFatigue, g_idMenuStat_fatigue_fillbar, 2, m_kFatigue)
@@ -64,20 +64,20 @@ void UI_SetUpStatBars(Element* pMenu) {
 
 #define FILTER_BUTTON(button, id) \
     Element* button = pMenu->Get58(id); \
-    button->SetProperty((Property)0xFFFF8035, (int)UI_InventoryFilterClick, 0x20); \
-    UI_WidgetButton_UpdateStateColor(button, 0xFFFF8032, 0, 0, button);
+    button->SetProperty(UI_PROPERTY_CLICK, (int)UI_InventoryFilterClick, 0x20); \
+    UI_WidgetButton_UpdateStateColor(button, UI_PROPERTY_IDLE, 0, 0, button);
 
 void UI_SetUpInventoryMenu(Element* pMenu) {   // 0x005c9ca0
     FUN_005c9f90(pMenu);
     g_iUnknown7D3B74 = 0;
-    pMenu->SetProperty((Property)0xFFFF8047, (int)UI_TraceInventoryMenu, 8);
-    pMenu->SetProperty((Property)0xFFFF8044, (int)MenuInventory_OnUpdate, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8036, (int)UI_ScrollStepEvent, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8037, (int)UI_ScrollStepEvent, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8038, (int)UI_HudResized, 0x20);
-    pMenu->SetProperty((Property)0xFFFF80AE, (int)ReturnTrueHandler, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_DESTROY, (int)UI_TraceInventoryMenu, 8);
+    pMenu->SetProperty(UI_PROPERTY_UPDATE, (int)MenuInventory_OnUpdate, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_SCROLL_UP, (int)UI_ScrollStepEvent, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_SCROLL_DOWN, (int)UI_ScrollStepEvent, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_DOUBLE_CLICK, (int)UI_HudResized, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_BECOME_FRONT, (int)ReturnTrueHandler, 0x20);
     PropertyValue kHelp;
-    kHelp.m_iInteger = 0xFFFF80BD;
+    kHelp.m_iInteger = UI_PROPERTY_TRUE;
     pMenu->SetProperty((Property)(unsigned short)g_idMenuMulti_always_show_small_help, kHelp, 0x10);
     Element* pBucket = pMenu->CreateBlock(g_idMenuInventory_bucket, 0);
     pBucket->SetFlag57F2(0);
@@ -86,8 +86,8 @@ void UI_SetUpInventoryMenu(Element* pMenu) {   // 0x005c9ca0
     kOn.m_iInteger = 1;
     pWorn->SetProperty((Property)(unsigned short)g_idMenuInventory_FilterOnOff, kOn, 1);
     UI_SetButtonState4(pWorn);
-    pWorn->SetProperty((Property)0xFFFF8035, (int)UI_InventoryFilterClick, 0x20);
-    UI_WidgetButton_UpdateStateColor(pWorn, 0xFFFF8032, 0, 0, pWorn);
+    pWorn->SetProperty(UI_PROPERTY_CLICK, (int)UI_InventoryFilterClick, 0x20);
+    UI_WidgetButton_UpdateStateColor(pWorn, UI_PROPERTY_IDLE, 0, 0, pWorn);
     FILTER_BUTTON(pWeapons, g_idMenuInventory_weapon_filter)
     FILTER_BUTTON(pApparel, g_idMenuInventory_apparel_filter)
     FILTER_BUTTON(pMagic, g_idMenuInventory_magic_filter)
@@ -95,17 +95,17 @@ void UI_SetUpInventoryMenu(Element* pMenu) {   // 0x005c9ca0
     Element* pCharacter = pMenu->Get58(g_idMenuInventory_character_box);
     PropertyValue kX;
     kX.m_fFloat = 0.5f;
-    pCharacter->SetProperty((Property)0xFFFF8054, kX, 2);
+    pCharacter->SetProperty(UI_PROPERTY_ALIGN_X, kX, 2);
     PropertyValue kY;
     kY.m_fFloat = 0.5f;
-    pCharacter->SetProperty((Property)0xFFFF8055, kY, 2);
+    pCharacter->SetProperty(UI_PROPERTY_ALIGN_Y, kY, 2);
     Element* pPane = FUN_00649cc0(pMenu);
     PropertyValue kMinHeight;
     kMinHeight.m_iInteger = 0x2C;
-    pPane->SetProperty((Property)0xFFFF802E, kMinHeight, 1);
+    pPane->SetProperty(UI_PROPERTY_MIN_HEIGHT, kMinHeight, 1);
     PropertyValue kMinWidth;
     kMinWidth.m_iInteger = 0x2C;
-    pPane->SetProperty((Property)0xFFFF802D, kMinWidth, 1);
+    pPane->SetProperty(UI_PROPERTY_MIN_WIDTH, kMinWidth, 1);
     Element* pContent = WidgetScrollPane_GetContentPane(pPane);
     pContent->m_fUnknown118 = -1.0f;
     pContent->SetAutoWidth(true);

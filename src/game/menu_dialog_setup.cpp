@@ -25,26 +25,26 @@ void UI_DialogByeClick();                           // 0x005bf7c0: working name
 void __cdecl UI_SetupDialogMenu(Element* pMenu) {   // 0x005bdc20
     if (!UI_RestoreSavedLayout(pMenu, g_idMenuDialog, g_idMenuDialog_button_topics, (short)g_idMenuDialog_button_services,
                       (short)g_idMenuDialog_button_persuasion, (short)g_idMenuDialog_scroll_pane,
-                      (short)g_idMenuDialog_button_bye, 0xFFFF80B4)) {
+                      (short)g_idMenuDialog_button_bye, UI_PROPERTY_NULL)) {
         FUN_005bdd90(pMenu);
     }
     pMenu->SetProperty((Property)(unsigned short)g_idPartDragMenu_on_end_resize, (int)UI_DialogResize, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8044, (int)UI_DialogReflow, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8047, (int)UI_DialogDestroy, 8);
-    pMenu->SetProperty((Property)0xFFFF8043, (int)UI_DialogVisibility, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8040, (int)UI_DialogKey, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8036, (int)UI_DialogScroll, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8037, (int)UI_DialogScroll, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_UPDATE, (int)UI_DialogReflow, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_DESTROY, (int)UI_DialogDestroy, 8);
+    pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)UI_DialogVisibility, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_LEAVE_MENU_MODE, (int)UI_DialogKey, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_SCROLL_UP, (int)UI_DialogScroll, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_SCROLL_DOWN, (int)UI_DialogScroll, 0x20);
     Element* pBye = pMenu->Get58(g_idMenuDialog_button_bye);
-    pBye->SetProperty((Property)0xFFFF8035, (int)UI_DialogByeClick, 0x20);
+    pBye->SetProperty(UI_PROPERTY_CLICK, (int)UI_DialogByeClick, 0x20);
     Element* pBar = pMenu->Get58(g_idPartScrollPane_vert_scrollbar);
     PropertyValue kHide;
-    kHide.m_iInteger = 0xFFFF80BE;
+    kHide.m_iInteger = UI_PROPERTY_FALSE;
     pBar->SetProperty((Property)(unsigned short)g_idPartScrollPane_hide_if_unneeded, kHide, 0x10);
     pMenu->Get58(g_idPartScrollPane_outer_frame);
     Element* pPane = pMenu->Get58(g_idPartScrollPane_pane);
     pPane->SetAutoWidth(false);
     PropertyValue kOff;
-    kOff.m_iInteger = 0xFFFF80BD;
-    pPane->SetProperty((Property)0xFFFF8061, kOff, 0x10);
+    kOff.m_iInteger = UI_PROPERTY_TRUE;
+    pPane->SetProperty(UI_PROPERTY_WRAP_TEXT, kOff, 0x10);
 }

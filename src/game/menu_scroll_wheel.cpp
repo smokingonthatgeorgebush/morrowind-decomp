@@ -25,9 +25,9 @@ bool UI_ScrollStepEvent(Element* pElement, int iEvent, int iA, int iB) {
     Element* pLeft = pPart->FindChild(g_idPartScrollBar_left_arrow);
     Element* pRight = pPart->FindChild(g_idPartScrollBar_right_arrow);
     if (iA < 0) {
-        UI_UpdateScrollBar(pBar, 0xFFFF8037, iA, iB, pRight);
+        UI_UpdateScrollBar(pBar, UI_PROPERTY_SCROLL_DOWN, iA, iB, pRight);
         return true;
     }
-    if (iA > 0) UI_UpdateScrollBar(pBar, 0xFFFF8036, iA, iB, pLeft);
+    if (iA > 0) UI_UpdateScrollBar(pBar, UI_PROPERTY_SCROLL_UP, iA, iB, pLeft);
     return true;
 }

@@ -29,25 +29,25 @@ void UI_ShowSkillServiceList(Element* pActorElement) {
     if (!pMenu) {
         pMenu = CreateSkillsMenu(g_idMenuSkillsList);
         UI_BuildSkillServiceList(pMenu);
-        pMenu->SetProperty((Property)0xFFFF8036, (int)UI_ScrollStepEvent, 0x20);
-        pMenu->SetProperty((Property)0xFFFF8037, (int)UI_ScrollStepEvent, 0x20);
-        pMenu->SetProperty((Property)0xFFFF80AE, (int)ReturnTrueHandler, 0x20);
+        pMenu->SetProperty(UI_PROPERTY_SCROLL_UP, (int)UI_ScrollStepEvent, 0x20);
+        pMenu->SetProperty(UI_PROPERTY_SCROLL_DOWN, (int)UI_ScrollStepEvent, 0x20);
+        pMenu->SetProperty(UI_PROPERTY_BECOME_FRONT, (int)ReturnTrueHandler, 0x20);
         PropertyValue kAlpha;
         kAlpha.m_fFloat = 1.0f;
-        pMenu->SetProperty((Property)0xFFFF8050, kAlpha, 2);
+        pMenu->SetProperty(UI_PROPERTY_ALPHA, kAlpha, 2);
     }
     pMenu->TimingUpdate();
     pMenu->SetProperty((Property)(unsigned short)g_idMenuSkillsList_Brick, (int)pActorElement, 8);
     PropertyKey kList = *(PropertyKey*)&g_idMenuSkillsList_ServiceList;
     Element* pContent = WidgetScrollPane_GetContentPane((Element*)pMenu->GetProperty(kList, 8, 0, 0).m_pPointer);
     for (int i = 0; i < 0x1B; i++) {
-        Element* pRow = pContent->CreateBlock((UI_ID)0xFFFF80B4, 0);
+        Element* pRow = pContent->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
         pRow->SetAutoWidth(true);
         pRow->SetAutoHeight(true);
-        pRow = pRow->CreateWidget((UI_ID)0xFFFF80B4, (int)UI_CreatePartTextSelect, 0);
+        pRow = pRow->CreateWidget((UI_ID)UI_PROPERTY_NULL, (int)UI_CreatePartTextSelect, 0);
         pRow->SetText((const char*)g_pWorldController->GetGameSettingValue(0x380 + i));
         pRow->SetProperty((Property)(unsigned short)g_idMenuSkillsList_ListNumber, i, 1);
-        pRow->SetProperty((Property)0xFFFF8035, (int)UI_SpellmakingPickSkill, 0x20);
+        pRow->SetProperty(UI_PROPERTY_CLICK, (int)UI_SpellmakingPickSkill, 0x20);
     }
     pMenu->PerformLayout(1);
 }
@@ -65,19 +65,19 @@ void UI_FillControlsList() {
             PropertyValue kLeft;
             kLeft.m_fFloat = -1.0f;
             PropertyValue kPass;
-            kPass.m_iInteger = 0xFFFF80CD;
+            kPass.m_iInteger = UI_PROPERTY_INHERIT;
             for (int i = 0; i < 0x22; i++) {
                 Element* pLine = pContent->CreateBlock(UI_RegisterID("control line"), 0);
                 PropertyValue kWidth;
                 kWidth.m_iInteger = 0xC8;
-                pLine->SetProperty((Property)0xFFFF802B, kWidth, 1);
+                pLine->SetProperty(UI_PROPERTY_WIDTH, kWidth, 1);
                 pLine->m_fUnknown118 = 1.0f;
                 pLine->SetAutoHeight(true);
-                pLine->SetProperty((Property)0xFFFF8054, kLeft, 2);
-                pLine->SetProperty((Property)0xFFFF8035, (int)UI_BeginRebind, 0x20);
+                pLine->SetProperty(UI_PROPERTY_ALIGN_X, kLeft, 2);
+                pLine->SetProperty(UI_PROPERTY_CLICK, (int)UI_BeginRebind, 0x20);
                 Element* pLabel = pLine->CreateLabel(UI_RegisterID("label"),
                     (const char*)g_pWorldController->GetGameSettingValue(0x78 + i), 0, 0);
-                pLabel->SetProperty((Property)0xFFFF8035, kPass, 0x10);
+                pLabel->SetProperty(UI_PROPERTY_CLICK, kPass, 0x10);
                 pLabel->SetProperty((Property)(unsigned short)g_idMenuCtrls_action_number, i, 1);
                 Element* pHilite = pLine->CreateRect(UI_RegisterID("hilite"), 0, 0);
                 pHilite->SetAutoWidth(true);
@@ -85,7 +85,7 @@ void UI_FillControlsList() {
                 pHilite->SetColourFields(1.0f, 0.0f, 0.0f, 0.0f);
                 Element* pKey = pHilite->CreateLabel(g_idMenuCtrls_key,
                     g_pWorldController->m_pInputController->GetBindingName(i, 0), 0, 0);
-                pKey->SetProperty((Property)0xFFFF8035, kPass, 0x10);
+                pKey->SetProperty(UI_PROPERTY_CLICK, kPass, 0x10);
                 pKey->SetProperty((Property)(unsigned short)g_idMenuCtrls_action_number, i, 1);
                 pKey->m_iBorderRight = 6;
             }

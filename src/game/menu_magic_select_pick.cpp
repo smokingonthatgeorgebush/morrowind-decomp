@@ -12,7 +12,7 @@ bool UI_MagicSelectPick(Element* pElement) {
         if (pMenu) {
             PropertyValue kNone;
             kNone.m_iInteger = (short)0x80B4;
-            pMenu->SetProperty((Property)0xFFFF8047, kNone, 0x10);
+            pMenu->SetProperty(UI_PROPERTY_DESTROY, kNone, 0x10);
             delete pMenu;
         }
     }

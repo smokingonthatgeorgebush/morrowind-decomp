@@ -9,26 +9,26 @@
 #pragma intrinsic(abs, memset)
 
 static inline int WidthOf(Element* p) {
-    if (p->m_pParent && p->m_iWidth == -0x7F33) return p->m_pParent->GetInheritedWidth();
+    if (p->m_pParent && p->m_iWidth == UI_PROPERTY_INHERIT) return p->m_pParent->GetInheritedWidth();
     return abs(p->m_iWidth);
 }
 static inline int HeightOf(Element* p) {
-    if (p->m_pParent && p->m_iHeight == -0x7F33) return p->m_pParent->GetInheritedHeight();
+    if (p->m_pParent && p->m_iHeight == UI_PROPERTY_INHERIT) return p->m_pParent->GetInheritedHeight();
     return abs(p->m_iHeight);
 }
 
 #pragma auto_inline(off)
 bool UI_SaveMenuGeometry(Element* pSource, int iFirst, int iSecond, int iThird, Element* pLast) {   // 0x0063d760
     Element* pMenu = pSource->GetTopLevelParent();
-    pMenu->SetProperty((Property)0xFFFF807A, WidthOf(pMenu), 1);
-    pMenu->SetProperty((Property)0xFFFF807B, HeightOf(pMenu), 1);
-    pMenu->SetProperty((Property)0xFFFF8078, pMenu->m_iPositionX, 1);
+    pMenu->SetProperty(UI_PROPERTY_MOVED_WIDTH, WidthOf(pMenu), 1);
+    pMenu->SetProperty(UI_PROPERTY_MOVED_HEIGHT, HeightOf(pMenu), 1);
+    pMenu->SetProperty(UI_PROPERTY_MOVED_X, pMenu->m_iPositionX, 1);
     PropertyValue kY;
     kY.m_iInteger = pMenu->m_iPositionY;
-    pMenu->SetProperty((Property)0xFFFF8079, kY, 1);
+    pMenu->SetProperty(UI_PROPERTY_MOVED_Y, kY, 1);
     PropertyValue kValue;
     kValue.m_iInteger = (short)0x80BE;
-    pMenu->SetProperty((Property)0xFFFF8074, kValue, 0x10);
+    pMenu->SetProperty(UI_PROPERTY_MENU_IS_HOME, kValue, 0x10);
     UI_SaveMenuPosition(pMenu, 0);
     return true;
 }
@@ -93,18 +93,18 @@ extern FocusGame* g_pFocusGame;                 // 0x007c67dc
 bool UI_ActivateOption(Element* pSource, int iKey, int iFirst, int iSecond, Element* pLast) {   // 0x00645090
     Element* pMenu = pSource->GetTopLevelParent();
     Element* pTarget = pSource->Get58(g_idPartParagraphInput_scroll_pane);
-    bool bHandled = FUN_00649360(pTarget, 0xFFFF80B4, iFirst, iSecond, pTarget);
+    bool bHandled = FUN_00649360(pTarget, UI_PROPERTY_NULL, iFirst, iSecond, pTarget);
     if (bHandled && (short)iKey == (short)0x8044) {
         Element* pButton = pSource->Get58(g_idPartParagraphInput_text_input);
         PropertyValue kBusy;
         kBusy.m_iInteger = (short)0x80BD;
-        pMenu->SetProperty((Property)0xFFFF8046, kBusy, 0x10);
+        pMenu->SetProperty(UI_PROPERTY_UPDATE_DISABLE, kBusy, 0x10);
         pMenu->TimingUpdate();
         pButton->m_bFlagContentChanged = true;
         pMenu->PerformLayout(1);
         PropertyValue kDone;
         kDone.m_iInteger = (short)0x80BE;
-        pMenu->SetProperty((Property)0xFFFF8046, kDone, 0x10);
+        pMenu->SetProperty(UI_PROPERTY_UPDATE_DISABLE, kDone, 0x10);
         if (UI_IsElementOnTop(pMenu)) g_pFocusGame->m_pOwner->m_pMenu->m_pFocus = pButton;
     }
     return bHandled;

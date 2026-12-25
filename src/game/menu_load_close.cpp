@@ -15,7 +15,7 @@ void UI_CloseLoadMenu() {
             TES3File* pFile = (TES3File*)(*it)->GetProperty(kFile, 8, 0, 0).m_pPointer;
             if (pFile) delete pFile;
         }
-        pMenu->RemoveProperty(0xFFFF8047);
+        pMenu->RemoveProperty(UI_PROPERTY_DESTROY);
         delete pMenu;
     }
 }

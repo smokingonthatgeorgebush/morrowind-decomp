@@ -13,7 +13,7 @@ void UI_InventoryAddTile(int iUnknown, InventoryTile* pTile);              // 0x
 // weapon's name, or the plain inventory title).
 static inline void RefreshInventoryMenu() {
     g_bMenuInventoryUpdateRequested = true;
-    MenuInventory_OnUpdate(UI_FindMenu(g_idMenuInventory), 0xFFFF8044, 0, 0, UI_FindMenu(g_idMenuInventory));
+    MenuInventory_OnUpdate(UI_FindMenu(g_idMenuInventory), UI_PROPERTY_UPDATE, 0, 0, UI_FindMenu(g_idMenuInventory));
     UI_UpdateEncumbrance();
     const char* pcTitle;
     MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer();
@@ -34,7 +34,7 @@ bool UI_EquipInventoryItemToPlayer(BaseObject* pItem, ItemData* pItemData) {   /
         if (!pTile) return false;
     }
     bool bEquipped = UI_EquipInventoryTileToPlayer(pTile, 0);
-    UI_FindHelpLayerMenu(0xFFFF8106);
+    UI_FindHelpLayerMenu(UI_ID_CURSOR_ICON);
     if (bEquipped) {
         Element* pElement = pTile->m_pElement;
         if (pElement) delete pElement;
@@ -43,7 +43,7 @@ bool UI_EquipInventoryItemToPlayer(BaseObject* pItem, ItemData* pItemData) {   /
         if (pItem->GetEnchantment()) UI_UpdateContainerContents(0);
         RefreshInventoryMenu();
     } else {
-        Element* pHelp = UI_FindHelpLayerMenu(0xFFFF8106);
+        Element* pHelp = UI_FindHelpLayerMenu(UI_ID_CURSOR_ICON);
         if (pHelp) delete pHelp;
     }
     return bEquipped;

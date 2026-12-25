@@ -50,12 +50,12 @@ bool __cdecl UI_KeepMenuPosition(Element* pElement) {   // 0x0063db70
         bool bPending = pMenu->m_iUpdateReqTimestamp != 0;
         pMenu->TimingUpdate();
         PropertyValue kNone;
-        kNone.m_iInteger = 0xFFFF80BE;
-        pMenu->SetProperty((Property)0xFFFF8074, kNone, 0x10);
-        int iWidth = pMenu->GetProperty((int)0xFFFF807A, 1, 0, 0).m_iInteger;
-        int iHeight = pMenu->GetProperty((int)0xFFFF807B, 1, 0, 0).m_iInteger;
-        int iX = pMenu->GetProperty((int)0xFFFF8078, 1, 0, 0).m_iInteger;
-        int iY = pMenu->GetProperty((int)0xFFFF8079, 1, 0, 0).m_iInteger;
+        kNone.m_iInteger = UI_PROPERTY_FALSE;
+        pMenu->SetProperty(UI_PROPERTY_MENU_IS_HOME, kNone, 0x10);
+        int iWidth = pMenu->GetProperty((int)UI_PROPERTY_MOVED_WIDTH, 1, 0, 0).m_iInteger;
+        int iHeight = pMenu->GetProperty((int)UI_PROPERTY_MOVED_HEIGHT, 1, 0, 0).m_iInteger;
+        int iX = pMenu->GetProperty((int)UI_PROPERTY_MOVED_X, 1, 0, 0).m_iInteger;
+        int iY = pMenu->GetProperty((int)UI_PROPERTY_MOVED_Y, 1, 0, 0).m_iInteger;
         pMenu->SetWidth(iWidth);
         pMenu->SetHeight(iHeight);
         pMenu->SetPosition(iX, iY);

@@ -15,12 +15,12 @@ void UI_OpenLoadMenu() {
         pMenu = UI_CreateMenu(g_idMenuLoad);
         UI_BuildLoadMenu(pMenu);
         g_pWorldController->m_pMenuController->m_pMenuInputController->FlushBufferedTextEvents();
-        pMenu->SetProperty((Property)0xFFFF80AE, (int)&ReturnTrueHandler, 0x20);
-        pMenu->SetProperty((Property)0xFFFF8036, (int)&UI_ScrollStepEvent, 0x20);
-        pMenu->SetProperty((Property)0xFFFF8037, (int)&UI_ScrollStepEvent, 0x20);
+        pMenu->SetProperty(UI_PROPERTY_BECOME_FRONT, (int)&ReturnTrueHandler, 0x20);
+        pMenu->SetProperty(UI_PROPERTY_SCROLL_UP, (int)&UI_ScrollStepEvent, 0x20);
+        pMenu->SetProperty(UI_PROPERTY_SCROLL_DOWN, (int)&UI_ScrollStepEvent, 0x20);
         PropertyValue kOne;
         kOne.m_fFloat = 1.0f;
-        pMenu->SetProperty((Property)0xFFFF8050, kOne, 2);
+        pMenu->SetProperty(UI_PROPERTY_ALPHA, kOne, 2);
     }
     pMenu->TimingUpdate();
     FUN_005dd7a0();

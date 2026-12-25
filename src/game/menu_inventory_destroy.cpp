@@ -11,7 +11,7 @@ void UI_DestroyInventoryMenu() {
     if (pMenu) {
         DebugTrace(pMenu, UI_GetIDName(g_idMenuInventory));
         DAT_007d3b30.RemoveAll();
-        pMenu->RemoveProperty((Property)0xFFFF8047);
+        pMenu->RemoveProperty(UI_PROPERTY_DESTROY);
         delete pMenu;
     }
     DAT_007d3b30.RemoveAll();

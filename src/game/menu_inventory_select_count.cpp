@@ -37,7 +37,7 @@ void __cdecl UI_UpdateSelectCount(Element* pElement) {   // 0x005d4980
             pNew->m_fAbsolutePositionAlignX = 1.0f;
             pNew->m_fAbsolutePositionAlignY = 1.0f;
             pNew->m_bFlagConsumeMouseEvents = false;
-            pNew->SetPaletteColour((UI_ID)0xFFFF8101);
+            pNew->SetPaletteColour((UI_ID)UI_PROPERTY_COUNT_COLOR);
             if (bEnchanting) {
                 pNew->SetVisible(false);
             }

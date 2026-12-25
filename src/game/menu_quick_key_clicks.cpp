@@ -51,8 +51,8 @@ bool UI_QuickKeyChoice() {   // 0x00607540
             char* pcText = g_kThreadSafeStringBuffer.Get();
             pSlot->ReleaseContents(0);
             sprintf(pcText, "%d", iKey);
-            Element* pLabel = pSlot->CreateLabel(0xFFFF80B4, pcText, 0, 0);
-            pLabel->SetProperty((Property)0xFFFF800B, 4, 1);
+            Element* pLabel = pSlot->CreateLabel(UI_PROPERTY_NULL, pcText, 0, 0);
+            pLabel->SetProperty(UI_PROPERTY_BORDER, 4, 1);
             pLabel->m_iBorderLeft = 0x14;
             pLabel->m_bFlagConsumeMouseEvents = false;
         }

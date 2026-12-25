@@ -25,7 +25,7 @@ typedef void (__cdecl *ElementHandler)(Element* pElement, UI_ID idEvent, int iA,
 // CallHandler5D as the creators inline it.
 static inline void NotifyHandler5D(Element* p, UI_ID id, int iA, unsigned char ucType) {
     if (id > (UI_ID)0x8108) {
-        ElementHandler pHandler = (ElementHandler)p->GetProperty((Property)0xFFFF805D, 0x40, 0, 0).m_pPointer;
+        ElementHandler pHandler = (ElementHandler)p->GetProperty(UI_PROPERTY_POST_PROCESS_SET, 0x40, 0, 0).m_pPointer;
         if (pHandler) pHandler(p, id, iA, ucType);
     }
 }
@@ -40,18 +40,18 @@ static inline void RegisterElement(Element* pThis, UI_ID id, Element* pElement) 
     }
 }
 
-// The inherited size limits; 0xFFFF80CD means "ask the parent", and a
+// The inherited size limits; UI_PROPERTY_INHERIT means "ask the parent", and a
 // negative maximum means none.
 static inline int MinWidthOf(Element* p) {
-    if (p->m_pParent && p->m_iUnknown0FC == (int)0xFFFF80CD) return p->m_pParent->GetUnknown0FC();
+    if (p->m_pParent && p->m_iUnknown0FC == (int)UI_PROPERTY_INHERIT) return p->m_pParent->GetUnknown0FC();
     return p->m_iUnknown0FC;
 }
 static inline int MinHeightOf(Element* p) {
-    if (p->m_pParent && p->m_iUnknown100 == (int)0xFFFF80CD) return p->m_pParent->GetUnknown100();
+    if (p->m_pParent && p->m_iUnknown100 == (int)UI_PROPERTY_INHERIT) return p->m_pParent->GetUnknown100();
     return p->m_iUnknown100;
 }
 static inline int MaxWidthOf(Element* p) {
-    return (p->m_pParent && p->m_iUnknown104 == (int)0xFFFF80CD) ? p->m_pParent->GetUnknown104()
+    return (p->m_pParent && p->m_iUnknown104 == (int)UI_PROPERTY_INHERIT) ? p->m_pParent->GetUnknown104()
         : (p->m_iUnknown104 >= 0 ? p->m_iUnknown104 : 0x3FFFFFFF);
 }
 
@@ -118,8 +118,8 @@ Element* Element::CreateNif(UI_ID id, const char* pcPath, bool bReplace) {
     }
     RegisterElement(this, id, pElement);
     pElement->SetMenuID(id);
-    if (pElement->m_iContentType != (int)0xFFFF80B5) pElement->m_bFlagContentChanged = true;
-    pElement->m_iContentType = (int)0xFFFF80B5;
+    if (pElement->m_iContentType != (int)UI_PROPERTY_MODEL) pElement->m_bFlagContentChanged = true;
+    pElement->m_iContentType = (int)UI_PROPERTY_MODEL;
     pElement->SetIcon(pcPath);
     SetColourComponent(pElement, &pElement->m_fRed, 1.0f);
     SetColourComponent(pElement, &pElement->m_fGreen, 1.0f);
@@ -151,8 +151,8 @@ Element* Element::CreateBlock(UI_ID id, bool bReplace) {
         NotifyHandler5D(pTop, id, (int)pElement, ucType);
     }
     pElement->SetMenuID(id);
-    if (pElement->m_iContentType != (int)0xFFFF80B9) pElement->m_bFlagContentChanged = true;
-    pElement->m_iContentType = (int)0xFFFF80B9;
+    if (pElement->m_iContentType != (int)UI_PROPERTY_LAYOUT) pElement->m_bFlagContentChanged = true;
+    pElement->m_iContentType = (int)UI_PROPERTY_LAYOUT;
     ClampWidth(pElement, 0);
     ClampHeight(pElement, 0);
     return pElement;
@@ -179,8 +179,8 @@ Element* Element::CreateImage(UI_ID id, const char* pcPath, bool bReplace) {
     pElement->SetMenuID(id);
     ImageWidth(pElement, 0x7FFFFFFF);
     ImageHeight(pElement, 0x7FFFFFFF);
-    if (pElement->m_iContentType != (int)0xFFFF80B8) pElement->m_bFlagContentChanged = true;
-    pElement->m_iContentType = (int)0xFFFF80B8;
+    if (pElement->m_iContentType != (int)UI_PROPERTY_IMAGE) pElement->m_bFlagContentChanged = true;
+    pElement->m_iContentType = (int)UI_PROPERTY_IMAGE;
     pElement->SetIcon(pcPath);
     SetColourComponent(pElement, &pElement->m_fRed, 1.0f);
     SetColourComponent(pElement, &pElement->m_fGreen, 1.0f);
@@ -189,8 +189,8 @@ Element* Element::CreateImage(UI_ID id, const char* pcPath, bool bReplace) {
     return pElement;
 }
 
-// bNormal picks the normal text colour (palette 0xFFFF80CF) over 0xFFFF80D1.
-Element* Element::CreateLabel(UI_ID id, const char* pcText, bool bNormal, bool bReplace) {
+// bBlack picks UI_PROPERTY_BLACK_COLOR for the text over UI_PROPERTY_NORMAL_COLOR.
+Element* Element::CreateLabel(UI_ID id, const char* pcText, bool bBlack, bool bReplace) {
     if (m_cTag != 'X') return 0;
     Element* pElement;
     if (bReplace) {
@@ -210,13 +210,13 @@ Element* Element::CreateLabel(UI_ID id, const char* pcText, bool bNormal, bool b
     RegisterElement(this, id, pElement);
     pElement->SetMenuID(id);
     pElement->SetText(pcText);
-    if (pElement->m_iContentType != (int)0xFFFF80B6) pElement->m_bFlagContentChanged = true;
-    pElement->m_iContentType = (int)0xFFFF80B6;
+    if (pElement->m_iContentType != (int)UI_PROPERTY_TEXT) pElement->m_bFlagContentChanged = true;
+    pElement->m_iContentType = (int)UI_PROPERTY_TEXT;
     pElement->m_bFlagExtendImageToBounds = false;
     pElement->m_pUnknown15C = 0;
     pElement->m_bFlagContentChanged = true;
-    if (bNormal) SetPaletteColourOf(pElement, (UI_ID)0xFFFF80CF);
-    else SetPaletteColourOf(pElement, (UI_ID)0xFFFF80D1);
+    if (bBlack) SetPaletteColourOf(pElement, (UI_ID)UI_PROPERTY_BLACK_COLOR);
+    else SetPaletteColourOf(pElement, (UI_ID)UI_PROPERTY_NORMAL_COLOR);
     return pElement;
 }
 
@@ -243,8 +243,8 @@ Element* Element::CreateRect(UI_ID id, bool bReplace, bool bRandomColour) {
     pElement->SetMenuID(id);
     ImageWidth(pElement, 100);
     ImageHeight(pElement, 100);
-    if (pElement->m_iContentType != (int)0xFFFF80B7) pElement->m_bFlagContentChanged = true;
-    pElement->m_iContentType = (int)0xFFFF80B7;
+    if (pElement->m_iContentType != (int)UI_PROPERTY_RECT) pElement->m_bFlagContentChanged = true;
+    pElement->m_iContentType = (int)UI_PROPERTY_RECT;
     if (bRandomColour) {
         float fPick = rand() * (1.0f / 32767.0f);
         float fRed = rand() * (1.0f / 32767.0f) + 0.33333f;

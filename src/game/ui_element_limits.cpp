@@ -2,12 +2,12 @@
 #include <game/ui.h>
 
 int Element::GetUnknown104() {
-    return (m_pParent && m_iUnknown104 == (int)0xFFFF80CD) ? m_pParent->GetUnknown104()
+    return (m_pParent && m_iUnknown104 == (int)UI_PROPERTY_INHERIT) ? m_pParent->GetUnknown104()
         : (m_iUnknown104 < 0 ? 0x3FFFFFFF : m_iUnknown104);
 }
 
 int Element::GetUnknown108() {
-    return (m_pParent && m_iUnknown108 == (int)0xFFFF80CD) ? m_pParent->GetUnknown108()
+    return (m_pParent && m_iUnknown108 == (int)UI_PROPERTY_INHERIT) ? m_pParent->GetUnknown108()
         : (m_iUnknown108 < 0 ? 0x3FFFFFFF : m_iUnknown108);
 }
 

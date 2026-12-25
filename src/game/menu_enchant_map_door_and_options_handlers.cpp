@@ -26,11 +26,11 @@ void UI_InitEnchantmentMenu(Element* pMenu) {   // 0x005c18d0
     g_iUnknown7D35F4 = 0;
     g_pUnknown7D363C = new Enchantment;
     FUN_005c19b0(pMenu);
-    pMenu->SetProperty((Property)0xFFFF8036, (int)UI_ScrollStepEvent, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8037, (int)UI_ScrollStepEvent, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8044, (int)FUN_005c2a30, 0x20);
-    pMenu->SetProperty((Property)0xFFFF8043, (int)UI_IsNotEnchantmentOrIsInventory, 0x20);
-    pMenu->SetProperty((Property)0xFFFF80AE, (int)UI_EnchantmentFocusSpellName, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_SCROLL_UP, (int)UI_ScrollStepEvent, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_SCROLL_DOWN, (int)UI_ScrollStepEvent, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_UPDATE, (int)FUN_005c2a30, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)UI_IsNotEnchantmentOrIsInventory, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_BECOME_FRONT, (int)UI_EnchantmentFocusSpellName, 0x20);
 }
 
 extern UI_ID g_idMenuMap_active_door;           // 0x007d46f4
@@ -59,7 +59,7 @@ void UI_UncoverMapDoor(Element* pElement) {     // 0x005eddd0
                 if (FUN_005edec0(kPosition.x, kPosition.y, pCell, -1, -1)) {
                     pElement->SetFlag57F2(1);
                     PropertyValue kYes;
-                    kYes.m_iInteger = 0xFFFF80BD;
+                    kYes.m_iInteger = UI_PROPERTY_TRUE;
                     pElement->SetProperty((Property)(unsigned short)g_idMenuMap_uncovered, kYes, 0x10);
                 }
             }
@@ -84,7 +84,7 @@ bool UI_DispatchOptionsKey(int iA, int iB, int iC, int iD, int iE) {   // 0x005f
         FUN_005fe7b0(iA, iB, iC, iD, iE);
         pMenu = UI_FindMenu(g_idMenuOptions);
         if (pMenu) {
-            pMenu->RemoveProperty((short)0xFFFF8047);
+            pMenu->RemoveProperty((short)UI_PROPERTY_DESTROY);
             UI_DetachOptionsBackground(pMenu);
             delete pMenu;
         }

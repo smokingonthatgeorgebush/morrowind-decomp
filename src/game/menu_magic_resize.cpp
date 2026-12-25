@@ -14,19 +14,19 @@ struct CallSink {
 };
 
 static inline int GetWidthOf(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iWidth == 0xFFFF80CD) return pElement->m_pParent->GetInheritedWidth();
+    if (pElement->m_pParent && pElement->m_iWidth == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetInheritedWidth();
     return abs(pElement->m_iWidth);
 }
 static inline int GetMinWidthOf(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iUnknown0FC == 0xFFFF80CD) return pElement->m_pParent->GetUnknown0FC();
+    if (pElement->m_pParent && pElement->m_iUnknown0FC == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetUnknown0FC();
     return pElement->m_iUnknown0FC;
 }
 static inline int GetHeightOf(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iHeight == 0xFFFF80CD) return pElement->m_pParent->GetInheritedHeight();
+    if (pElement->m_pParent && pElement->m_iHeight == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetInheritedHeight();
     return abs(pElement->m_iHeight);
 }
 static inline int GetMinHeightOf(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iUnknown100 == 0xFFFF80CD) return pElement->m_pParent->GetUnknown100();
+    if (pElement->m_pParent && pElement->m_iUnknown100 == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetUnknown100();
     return pElement->m_iUnknown100;
 }
 

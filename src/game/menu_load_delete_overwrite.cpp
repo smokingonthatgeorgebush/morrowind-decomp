@@ -60,7 +60,7 @@ bool UI_LoadChosenSave() {   // 0x005dd4f0
                             SaveFileEntry* pEntry = (SaveFileEntry*)pRow->GetProperty(kKey, 8, 0, 0).m_pPointer;
                             if (pEntry) delete pEntry;
                         }
-                        pList->RemoveProperty((Property)0xFFFF8047);
+                        pList->RemoveProperty(UI_PROPERTY_DESTROY);
                         delete pList;
                     }
                     UI_CloseOptionsMenu();
@@ -119,7 +119,7 @@ bool UI_OverwriteChosenSave() {   // 0x00611a60
                     SaveFileEntry* pEntry = (SaveFileEntry*)pRow->GetProperty(kKey, 8, 0, 0).m_pPointer;
                     if (pEntry) delete pEntry;
                 }
-                pList->RemoveProperty((Property)0xFFFF8047);
+                pList->RemoveProperty(UI_PROPERTY_DESTROY);
                 delete pList;
             }
             UI_CloseOptionsMenu();

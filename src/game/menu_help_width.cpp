@@ -8,7 +8,7 @@ extern UI_ID g_idMenuMulti_help_box;                // 0x007d4a60
 extern UI_ID g_idPartHelpMenu_main;                 // 0x007d7b60
 
 static inline int UI_WidthOf(Element* p) {
-    if (p->m_pParent && p->m_iWidth == -0x7F33) return p->m_pParent->GetInheritedWidth();
+    if (p->m_pParent && p->m_iWidth == UI_PROPERTY_INHERIT) return p->m_pParent->GetInheritedWidth();
     return abs(p->m_iWidth);
 }
 static inline int UI_InnerWidth(Element* p, int iWidth) {
@@ -34,7 +34,7 @@ static inline void UI_SetPropertyOf(Element* p, int iProperty, int iValue) {
 // NOT MATCHING YET (0x0063fcb0): the padding getters come out 2 bytes long (ternary)
 // or 6 short (if form); the original mixes the two register patterns.
 void __cdecl UI_SizeHelpMenu(int iWidth) {   // 0x0063fcb0
-    Element* pHelp = UI_FindHelpLayerMenu((UI_ID)0xFFFF8105);
+    Element* pHelp = UI_FindHelpLayerMenu((UI_ID)UI_ID_HELP_MENU);
     if (!pHelp) {
         return;
     }
@@ -46,14 +46,14 @@ void __cdecl UI_SizeHelpMenu(int iWidth) {   // 0x0063fcb0
         if (pHud) {
             Element* pFrame = pHud->FindChild(g_idMenuMulti_help_box);
             if (pFrame) {
-                UI_SetPropertyOf(pHelp, 0xFFFF8083, 0xFFFF80BD);
+                UI_SetPropertyOf(pHelp, UI_PROPERTY_XBOX_BUTTON_Y, UI_PROPERTY_TRUE);
                 UI_SetMaximumWidth(pHelp, UI_WidthOf(pFrame));
                 pHelp->SetWidth(UI_WidthOf(pFrame));
                 pHelp->SetAutoWidth(false);
                 UI_SetMaximumWidth(pMain, UI_InnerWidth(pHelp, UI_WidthOf(pFrame)));
                 pMain->SetWidth(UI_InnerWidth(pHelp, UI_WidthOf(pFrame)));
                 pMain->SetAutoWidth(false);
-                UI_SetPropertyOf(pMain, 0xFFFF8061, 0xFFFF80BD);
+                UI_SetPropertyOf(pMain, UI_PROPERTY_WRAP_TEXT, UI_PROPERTY_TRUE);
             }
         }
     }

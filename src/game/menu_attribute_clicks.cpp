@@ -15,7 +15,7 @@ bool UI_AttributeOneClick(Element* pElement, int iB, int iC, int iD, int iE) {
     if (pElement) {
         UI_OpenAttributesMenu();
         UI_SetAttributesMenuValues(iE, (int)g_szOne);
-        UpdateTextSelectColorForState(pElement, (Property)0xFFFF8032, 0, 0, pElement);
+        UpdateTextSelectColorForState(pElement, UI_PROPERTY_IDLE, 0, 0, pElement);
     }
     return true;
 }
@@ -24,7 +24,7 @@ bool UI_AttributeTwoClick(Element* pElement, int iB, int iC, int iD, int iE) {
     if (pElement) {
         UI_OpenAttributesMenu();
         UI_SetAttributesMenuValues(iE, (int)g_szTwo);
-        UpdateTextSelectColorForState(pElement, (Property)0xFFFF8032, 0, 0, pElement);
+        UpdateTextSelectColorForState(pElement, UI_PROPERTY_IDLE, 0, 0, pElement);
     }
     return true;
 }

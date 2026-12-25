@@ -33,7 +33,7 @@ static inline PropertyValue UI_NullValue() {
     if (button && button != pElement) { \
         button->SetProperty((Property)(unsigned short)onoff, UI_NullValue(), 1); \
         UI_SetButtonState1(button); \
-        UI_WidgetButton_UpdateStateColor(button, 0xFFFF8032, 0, 0, button); \
+        UI_WidgetButton_UpdateStateColor(button, UI_PROPERTY_IDLE, 0, 0, button); \
     }
 
 #define FILTER_CLICK(Name, menu, onoff, flag, weapon, apparel, magic, misc, worn, Refresh) \

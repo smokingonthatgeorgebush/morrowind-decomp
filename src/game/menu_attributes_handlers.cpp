@@ -17,7 +17,7 @@ void UI_OpenAttributesMenu() {
         UI_BuildAttributesMenu(pMenu);
     }
     pMenu->TimingUpdate();
-    pMenu->SetProperty((Property)0xFFFF80AE, (int)&ReturnTrueHandler, 0x20);
+    pMenu->SetProperty(UI_PROPERTY_BECOME_FRONT, (int)&ReturnTrueHandler, 0x20);
     pMenu->PerformLayout(1);
 }
 
