@@ -20,7 +20,7 @@ public:
     void AssignMobileActor(MobileActor* pMobile);   // 0x00564e40
     // Working names for those below.
     AIPlanner();                                    // 0x00564ab0
-    void Shutdown();                                // 0x00564af0
+    ~AIPlanner();                                   // 0x00564af0
     void RemovePackages(bool bAll);                 // 0x00564b30
     void RemoveCurrentPackage();                    // 0x00564c50
     // Appends the package and makes it the current one.

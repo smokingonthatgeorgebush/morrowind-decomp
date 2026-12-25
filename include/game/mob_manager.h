@@ -48,6 +48,8 @@ public:
     void AddPlanner(MobileActor* pActor);            // 0x0056ef60
     bool IsWithinRange(MobileActor* pActor, MobileActor* pTarget, float fRange);   // 0x00570440
     void RemovePlanner(AIPlanner* pPlanner);         // inline
+    // Takes the actor out of the simulation and frees its AI. Working name.
+    void DeletePlanner(AIPlanner* pPlanner);         // inline
     void RemoveAllPlanners();                        // 0x0056f0d0
     void ForgetActor(Reference* pReference);   // forgets an actor's AI
     void CheckPlayerDist();               // 0x0056f730
@@ -78,6 +80,7 @@ MW_ASSERT_OFFSET(ProcessManager, m_kCriticalSection, 0x1C);
 
 class MobManager {
 public:
+    MobManager();                         // 0x00563240
     MobilePlayer* GetMobilePlayer();      // 0x00563cc0
     void UpdatePlayerCamera();            // 0x00563ce0: working name
     ProcessManager* GetProcessManager();  // 0x0050f920: m_pProcessManager
@@ -99,6 +102,10 @@ public:
     // The reference's mobile, made if it has none. With bUseReference false
     // the new one is built blank. Working names.
     MobileObject* CreateMobile(Reference* pReference, bool bUseReference);   // 0x005634b0
+
+    // The slope is kept both ways. Working names.
+    void SetMaxClimbableSlope(float fDegrees);   // inline
+    void SetSlopeDotProduct(float fDegrees);     // inline
 
     NiCollisionGroup* m_pMobCollisionGroup;   // +0x00
     float m_afGravity[3];                 // +0x04

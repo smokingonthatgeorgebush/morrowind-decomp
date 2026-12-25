@@ -1,6 +1,8 @@
 #ifndef GAME_NI_MATRIX_H
 #define GAME_NI_MATRIX_H
 
+#include <ni/NiPoint3.h>
+
 // NetImmerse's NiMatrix3 (only what the game files need).
 class NiMatrix3 {
 public:
@@ -14,6 +16,7 @@ public:
     void MakeRotation(float fAngle, float fX, float fY, float fZ);   // 0x006e7de0: about an axis; working name
     void Assign(const NiMatrix3& kMat);         // 0x006e93d0: working name
     NiMatrix3 operator*(const NiMatrix3& kMat) const;
+    NiPoint3 operator*(const NiPoint3& kPoint) const;   // 0x006e8230
     // operator* with the result passed explicitly, for callers that hand it
     // straight back.
     NiMatrix3* Multiply(NiMatrix3* pResult, const NiMatrix3& kMat) const;   // 0x006e80a0

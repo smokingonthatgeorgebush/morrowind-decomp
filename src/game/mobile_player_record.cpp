@@ -52,8 +52,7 @@ MobilePlayer::~MobilePlayer() {
     }
     AIPlanner* pPlanner = m_pAIPlanner;
     if (pPlanner) {
-        pPlanner->Shutdown();   // the AIPlanner destructor body
-        ::operator delete(pPlanner);
+        delete pPlanner;
         m_pAIPlanner = 0;
     }
     if (m_pfHumanStatsBackup) delete[] m_pfHumanStatsBackup;
@@ -69,7 +68,7 @@ MobilePlayer::~MobilePlayer() {
     m_pFirstPersonReference = 0;
     m_pFirstPerson = 0;
     m_pReference = 0;
-    m_iUnknown5E4 = 0;
+    m_fArmFollowTimer = 0.0f;
     memset(m_afSkillProgress, 0, sizeof(m_afSkillProgress));
     m_cActorType = 2;
     m_pBirthsign = 0;

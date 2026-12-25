@@ -119498,7 +119498,7 @@
         },
         {
           "address": "0x00564af0",
-          "name": "?Shutdown@AIPlanner@@QAEXXZ"
+          "name": "??1AIPlanner@@QAE@XZ"
         },
         {
           "address": "0x00564cb0",
@@ -120481,50 +120481,6 @@
       ]
     },
     {
-      "source": "src/game/pooled_list.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x005717f0",
-          "name": "?FreeBlocks@PooledList@@QAEXXZ"
-        }
-      ]
-    },
-    {
-      "source": "src/game/pooled_list_remove.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x00571830",
-          "name": "?Remove@PooledList@@QAEPAXAAPAUNode@1@@Z"
-        }
-      ]
-    },
-    {
-      "source": "src/game/pooled_list_find.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x00571910",
-          "name": "?Find@PooledList@@QAEPAUNode@1@PAXPAU21@@Z"
-        }
-      ]
-    },
-    {
-      "source": "src/game/pooled_list_ends.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x00571b70",
-          "name": "?RemoveHead@PooledList@@QAEPAXXZ"
-        },
-        {
-          "address": "0x00571bb0",
-          "name": "?RemoveTail@PooledList@@QAEPAXXZ"
-        }
-      ]
-    },
-    {
       "source": "src/game/pooled_list_new_node.cpp",
       "module": "game",
       "functions": [
@@ -120539,8 +120495,66 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0056e910",
+          "name": "??1ProcessManager@@QAE@XZ"
+        },
+        {
           "address": "0x0056f0d0",
           "name": "?RemoveAllPlanners@ProcessManager@@QAEXXZ"
+        },
+        {
+          "address": "0x005717f0",
+          "name": "??1PooledList@@QAE@XZ"
+        },
+        {
+          "address": "0x00571830",
+          "name": "?Remove@PooledList@@QAEPAXAAPAUNode@1@@Z"
+        },
+        {
+          "address": "0x00571910",
+          "name": "?Find@PooledList@@QAEPAUNode@1@PAXPAU21@@Z"
+        },
+        {
+          "address": "0x00571b70",
+          "name": "?RemoveHead@PooledList@@QAEPAXXZ"
+        },
+        {
+          "address": "0x00571bb0",
+          "name": "?RemoveTail@PooledList@@QAEPAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mob_manager_setup.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00563240",
+          "name": "??0MobManager@@QAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_player_first_person.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005684e0",
+          "name": "?UpdateFirstPersonBody@MobilePlayer@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_player_magic_keys.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0056c4e0",
+          "name": "?ReadyNextMagic@MobilePlayer@@QAEXXZ"
+        },
+        {
+          "address": "0x0056c690",
+          "name": "?ReadyPreviousMagic@MobilePlayer@@QAEXXZ"
         }
       ]
     },
