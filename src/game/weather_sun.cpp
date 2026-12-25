@@ -55,10 +55,6 @@ struct SunPoint {
     float z;
 };
 
-struct GlareFader : public Fader {
-    void SetColor(Vector3 kColor, int iUnknown);   // 0x0040a230: working name
-};
-
 static inline float AbsoluteValue(float f) { return (float)fabs(f); }
 static inline void SetEntry(NiMatrix3& kMatrix, int iRow, int iColumn, float f) { kMatrix.m_pEntry[iRow][iColumn] = f; }
 
@@ -99,7 +95,7 @@ void WeatherController::UpdateSun(float fGameHour) {   // 0x0043ff80
     fGlare *= m_fSmoothedSunglareVis;
     if (fGlare > 0.0f) {
         if (!g_pWorldController->m_pSunglareFader->m_bActive) g_pWorldController->m_pSunglareFader->Activate();
-        ((GlareFader*)g_pWorldController->GetSunglareFader())->SetColor(*(NiPoint3*)&m_kSunglareFaderColor, 1);
+        g_pWorldController->GetSunglareFader()->SetColor(*(NiPoint3*)&m_kSunglareFaderColor, true);
         g_pWorldController->m_pSunglareFader->UpdateMaterialProperty(fGlare);
     } else if (g_pWorldController->m_pSunglareFader->m_bActive) {
         g_pWorldController->m_pSunglareFader->Deactivate();

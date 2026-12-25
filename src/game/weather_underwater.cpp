@@ -2,6 +2,7 @@
 #include <game/audio_controller.h>
 #include <game/cell.h>
 #include <game/data_handler.h>
+#include <game/node_transform.h>
 #include <game/sound.h>
 #include <game/water_controller.h>
 #include <game/weather_controller.h>
@@ -19,7 +20,7 @@ static inline void MarkWaterDirty() {
 // The caller passes the cell's water level; the original replaces it with the
 // height of the water plane at once.
 void WeatherController::UpdateUnderwater(float fCameraHeight, float fWaterLevel) {   // 0x00440af0
-    fWaterLevel = g_pDataHandler->m_pWaterController->m_pPlane->m_fHeight;
+    fWaterLevel = NODE_TRANSFORM(g_pDataHandler->m_pWaterController->m_spWaterNode)->m_kWorldPosition.z;
     if (!m_pSoundUnderwater) {
         m_pSoundUnderwater = g_pDataHandler->m_pNonDynamicData->FindSound("Underwater");
         if (m_pSoundUnderwater) m_pSoundUnderwater->LoadBuffer(false);

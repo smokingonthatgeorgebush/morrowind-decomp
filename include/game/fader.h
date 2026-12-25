@@ -37,6 +37,8 @@ public:
     // Moves the alpha by fDelta, at once when fDuration is 0. Working name.
     void ModAlpha(float fDelta, float fDuration);   // 0x004099c0
     void SetUpSceneGraph(int iUnknown1, int iUnknown2);   // sets up the scene graph
+    // Gives the quad its colour. Working name for bAdditive.
+    void SetColor(struct Vector3 kColor, bool bAdditive);   // 0x0040a230 (MWSE setColor)
     void Destroy();                               // 0x0040a0b0: detaches from the scene, frees the queue
 
     bool m_bActive;                               // +0x00

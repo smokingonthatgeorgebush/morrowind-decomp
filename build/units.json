@@ -118583,6 +118583,82 @@
       ]
     },
     {
+      "source": "src/game/water_controller_nodes.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0051d2f0",
+          "name": "?CreateRippleNode@WaterController@@QAEXPAVNiNode@@@Z"
+        },
+        {
+          "address": "0x0051d790",
+          "name": "?CreateWaterNode@WaterController@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/fader_color_and_character_picking.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0040a230",
+          "name": "?SetColor@Fader@@QAEXUVector3@@_N@Z"
+        },
+        {
+          "address": "0x0042ff50",
+          "name": "?InitPicking@CharacterRenderTarget@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mouse_controller.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004080e0",
+          "name": "??0MouseController@@QAE@XZ"
+        },
+        {
+          "address": "0x00408350",
+          "name": "?LoadCursors@MouseController@@QAEXXZ"
+        },
+        {
+          "address": "0x004083d0",
+          "name": "?LoadCursorModel@MouseController@@QAEXHPBD@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/image_scene.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00414430",
+          "name": "?CreateNode@ImageScene@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/shadow_overlay.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004357a0",
+          "name": "?CreateOverlay@ShadowManager@@QAEPAVNiNode@@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/shadow_volume.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00436de0",
+          "name": "?CreateMesh@ShadowVolume@@QAEXH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
