@@ -118753,6 +118753,72 @@
       ]
     },
     {
+      "source": "src/game/vfx_manager_create.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00468940",
+          "name": "?CreateEffect@VFXManager@@QAEPAUVisualEffect@@IPAVPhysicalObject@@IMMM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/vfx_manager_remove.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00468d00",
+          "name": "?Remove@VFXManager@@QAEXPAUVisualEffect@@@Z"
+        },
+        {
+          "address": "0x00469040",
+          "name": "?RemoveFromAVObject@VFXManager@@QAEXPAVNiAVObject@@@Z"
+        },
+        {
+          "address": "0x004691e0",
+          "name": "?RemoveForSerialForReference@VFXManager@@QAEXIPAVReference@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/vfx_manager_save.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00469f00",
+          "name": "?Load@VFXManager@@QAEXPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/node_queries.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0046c410",
+          "name": "?GetKeyTimeRange@@YAMPAVNiNode@@PAM1@Z"
+        },
+        {
+          "address": "0x0046c570",
+          "name": "?FindKeyframedNode@@YAPAVNiNode@@PAV1@@Z"
+        },
+        {
+          "address": "0x0046c640",
+          "name": "?HasSkinnedGeometry@@YAHPAVNiNode@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/footstep_sounds.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0046c710",
+          "name": "?LoadFootstepSounds@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
@@ -124004,19 +124070,23 @@
         },
         {
           "address": "0x00468370",
-          "name": "?CreateForReference@VFXManager@@QAEPAUVisualEffect@@HHPAVReference@@HHHM@Z"
+          "name": "?CreateForReference@VFXManager@@QAEPAUVisualEffect@@IPAVPhysicalObject@@PAVReference@@IMMM@Z"
         },
         {
           "address": "0x00468470",
-          "name": "?CreateAtPosition@VFXManager@@QAEPAUVisualEffect@@HHPBVNiPoint3@@HHHM@Z"
+          "name": "?CreateAtPosition@VFXManager@@QAEPAUVisualEffect@@IPAVPhysicalObject@@PBVNiPoint3@@IMMM@Z"
         },
         {
           "address": "0x00468560",
-          "name": "?CreateForAVObject@VFXManager@@QAEPAUVisualEffect@@HHPAVNiAVObject@@HHHM@Z"
+          "name": "?CreateForAVObject@VFXManager@@QAEPAUVisualEffect@@IPAVPhysicalObject@@PAVNiAVObject@@IMMM@Z"
+        },
+        {
+          "address": "0x00468620",
+          "name": "?CreateFromSaveData@VFXManager@@QAEPAUVisualEffect@@PAVPhysicalObject@@PAVReference@@PAUSavedVisualEffect@@M@Z"
         },
         {
           "address": "0x00469570",
-          "name": "?CreateForSource@VFXManager@@QAEPAUVisualEffect@@PAXPAVReference@@M@Z"
+          "name": "?CreateForSource@VFXManager@@QAEPAUVisualEffect@@PAVMagicSourceInstance@@PAVReference@@M@Z"
         },
         {
           "address": "0x004696a0",

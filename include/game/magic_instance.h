@@ -14,6 +14,9 @@ struct EquipmentStack;
 class MobileProjectile;
 class MobileActor;
 
+// One effect's instances, by the object id of their target (MWSE).
+typedef NiTMapBase<const char*, MagicEffectInstance> MagicEffectMap;
+
 // Two words of a magic instance; the second is its state (MWSE
 // MagicSourceInstance.state). Working name.
 struct MagicInstanceStateBlock {
@@ -39,7 +42,7 @@ public:
     Reference* m_pTarget;                   // +0x14
     bool m_bBypassResistances;              // +0x18
     char m_pad19[3];
-    NiTMapBase<Reference*, MagicEffectInstance> m_aEffects[8];   // +0x1C: each effect's instances by target
+    MagicEffectMap m_aEffects[8];           // +0x1C: each effect's instances
     MobileProjectile* m_pMagicProjectile;   // +0x9C
     MagicSourceCombo m_kSourceCombo;        // +0xA0
     unsigned int m_uiSerialNumber;          // +0xA8

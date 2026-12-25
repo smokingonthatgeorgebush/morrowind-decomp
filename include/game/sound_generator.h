@@ -7,6 +7,19 @@
 
 class Sound;
 
+// What a creature's sound is for: SoundGenerator::m_iType, and
+// NonDynamicData::GetCreatureSound's argument (MWSE).
+enum SoundGeneratorType {
+    SOUND_GENERATOR_LEFT_FOOT = 0,
+    SOUND_GENERATOR_RIGHT_FOOT = 1,
+    SOUND_GENERATOR_SWIM_LEFT = 2,
+    SOUND_GENERATOR_SWIM_RIGHT = 3,
+    SOUND_GENERATOR_MOAN = 4,
+    SOUND_GENERATOR_ROAR = 5,
+    SOUND_GENERATOR_SCREAM = 6,
+    SOUND_GENERATOR_LAND = 7
+};
+
 class SoundGenerator : public BaseObject {
 public:
     SoundGenerator();                          // 0x00511450

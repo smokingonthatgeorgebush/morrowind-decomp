@@ -2015,3 +2015,31 @@ it in the block: `if (p) { ... }` (`TeleportToNearestMarker`).
 `int i = p->m_i; i--; p->m_i = i;` keeps `i` in a register for the rest of the
 function. If the original compares the member again afterwards, or has other
 registers free, change the member directly (`Inventory::RemoveItemCount`).
+
+## The current list element in a local, the removed one through its iterator
+
+In a loop that removes elements, `T* p = *it;` for the tests and the first uses,
+and `(*itRemove)->` for what comes after a call, are different code: the first
+stays in a register, the second is read from the list node again. Look at each
+use on its own; mixing them took `VFXManager::Remove` from 349 different bytes
+to a match.
+
+## A getter for an array's size in a loop condition
+
+`i < a.GetSize()` and `i < a.m_uiSize` can give the index and the element each
+other's registers, and through them move a pointer (such as `this`) that lives
+across the loop. Try the getter when only that swap is left
+(`VFXManager::CreateEffect`).
+
+## A float passed on by an inline helper
+
+A float passed by value to an inline helper that passes it on to a real call is
+stored and pushed again; written at the call, `fstp [esp]` writes it straight to
+the argument. If the original does that, leave the call out of the helper
+(`VFXManager::CreateFromSaveData`).
+
+## A chunk loop with `continue`
+
+`for (tag = GetNext(); tag; tag = HasNext() ? GetNext() : 0)` with `continue`
+for each chunk that is not usable gives one shared step at the end of the loop,
+with no `goto` (`VFXManager::Load`).

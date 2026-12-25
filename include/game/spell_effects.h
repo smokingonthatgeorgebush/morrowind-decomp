@@ -13,7 +13,7 @@ class Armor;
 class ItemData;
 class Statistic;
 class Static;
-class VisualEffect;
+struct VisualEffect;
 
 // One effect applied to one target. Only the fields used here are declared.
 struct MagicEffectInstance {
