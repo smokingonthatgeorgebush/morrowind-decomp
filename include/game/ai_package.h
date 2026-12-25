@@ -13,8 +13,8 @@ class Reference;
 class PhysicalObject;
 
 // The list's first point: one past its end, as the list goes round.
-inline NiPoint3& GetFirstPoint(std::list<NiPoint3>& rkPoints) {
-    std::list<NiPoint3>::iterator it = rkPoints.end();
+inline NiPoint3& GetFirstPoint(std::list<WorldPoint>& rkPoints) {
+    std::list<WorldPoint>::iterator it = rkPoints.end();
     ++it;
     return *it;
 }
@@ -155,7 +155,7 @@ public:
 
     NiPoint3 m_kStayPoint;            // +0x3C: FLT_MAX x for none
     char m_pad48[0x4C - 0x48];
-    std::list<NiPoint3> m_kPoints;      // +0x4C
+    std::list<WorldPoint> m_kPoints;    // +0x4C
     NiPoint3 m_kLastTargetPosition;     // +0x58: the last point added; working name
     float m_fDistance;                  // +0x64: how closely to follow; working name
 };

@@ -119003,6 +119003,20 @@
       ]
     },
     {
+      "source": "src/game/ai_path.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00544c70",
+          "name": "?SetBounds@AIPath@@QAEXPAVCell@@@Z"
+        },
+        {
+          "address": "0x005464e0",
+          "name": "?WalkToNextPoint@AIPath@@QAEXPAVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
@@ -121825,8 +121839,16 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x005322a0",
+          "name": "?insert@?$list@UWorldPoint@@V?$allocator@UWorldPoint@@@std@@@std@@QAE?AViterator@12@V312@ABUWorldPoint@@@Z"
+        },
+        {
           "address": "0x00544920",
           "name": "?Start@AIPath@@QAEXPAVPathGrid@@PAVCell@@@Z"
+        },
+        {
+          "address": "0x005449f0",
+          "name": "??1AIPath@@QAE@XZ"
         },
         {
           "address": "0x00544e80",
@@ -121834,7 +121856,7 @@
         },
         {
           "address": "0x00544eb0",
-          "name": "?ToWorld@AIPath@@QAEXPAVNiPoint3@@PBUPathGridPoint@@@Z"
+          "name": "?ToWorld@AIPath@@QAE?AUWorldPoint@@PBUPathGridPoint@@@Z"
         },
         {
           "address": "0x00544f10",
@@ -121847,6 +121869,10 @@
         {
           "address": "0x00545080",
           "name": "?AddNodeIfMissing@AIPath@@QAEXPBVPathSearchNode@@@Z"
+        },
+        {
+          "address": "0x00545830",
+          "name": "?BuildPoints@AIPath@@QAEXPAVPathSearchNode@@@Z"
         }
       ]
     },
