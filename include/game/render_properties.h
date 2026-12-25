@@ -145,7 +145,10 @@ public:
 
     void SetAmbient(const NiPoint3& kColor) { m_kAmbient = kColor; SetFlag(true, 0); }
     void SetDiffuse(const NiPoint3& kColor) { m_kDiffuse = kColor; SetFlag(true, 0); }
+    void SetSpecular(const NiPoint3& kColor) { m_kSpecular = kColor; SetFlag(true, 0); }
     void SetEmittance(const NiPoint3& kColor) { m_kEmittance = kColor; SetFlag(true, 0); }
+    void SetShine(float fShine) { m_fShine = fShine; SetFlag(true, 0); }
+    void SetAlpha(float fAlpha) { m_fAlpha = fAlpha; SetFlag(true, 0); }
 
     int m_iIndex;                                          // +0x18
     NiPoint3 m_kAmbient;                                   // +0x1C: the colours are red, green, blue

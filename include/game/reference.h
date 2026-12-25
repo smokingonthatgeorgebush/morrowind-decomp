@@ -149,6 +149,7 @@ class BodyPart;
 
 class BodyPartManager {
 public:
+    NiNode* GetActiveBodyPartNode(int iLayer, int iIndex);   // 0x00473060 (see body_part_manager.h)
     void RemoveThrownWeapon();   // 0x00473100: working name
     void FUN_00473170(BaseObject* pWeapon);   // 0x00473170: shows the readied weapon
     void RemoveActiveBodyPart(int iLayer, int iIndex, bool bSetOverride, int iOverrideData);   // 0x00472ea0 (see body_part_manager.h)

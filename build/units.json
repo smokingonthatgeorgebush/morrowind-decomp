@@ -118606,7 +118606,7 @@
         },
         {
           "address": "0x0042ff50",
-          "name": "?InitPicking@CharacterRenderTarget@@QAEXXZ"
+          "name": "?InitPicking@WorldControllerRenderTarget@@QAEXXZ"
         }
       ]
     },
@@ -118655,6 +118655,70 @@
         {
           "address": "0x00436de0",
           "name": "?CreateMesh@ShadowVolume@@QAEXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/render_target.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0042f620",
+          "name": "?UnlockRenderTarget@WorldControllerRenderTarget@@QAEXPAUD3DLockedRect@@_N@Z"
+        },
+        {
+          "address": "0x0042f6f0",
+          "name": "?UpdateReadback@WorldControllerRenderTarget@@QAEX_N@Z"
+        },
+        {
+          "address": "0x0042f830",
+          "name": "?CopyToReadback@WorldControllerRenderTarget@@QAEXPAUD3DLockedRect@@@Z"
+        },
+        {
+          "address": "0x0042f9d0",
+          "name": "?CreateFogTexture@WorldControllerRenderTarget@@QAE?AV?$NiPointer@VRenderedTexture@@@@XZ"
+        },
+        {
+          "address": "0x0042fe20",
+          "name": "?GetFogOfWarPixel@WorldControllerRenderTarget@@QAEEV?$NiPointer@VRenderedTexture@@@@MM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/property_list.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00430ef0",
+          "name": "?Set@PropertyList@@QAEXV?$NiPointer@VNiProperty@@@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/character_picking.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00430130",
+          "name": "?BeginPicking@WorldControllerRenderTarget@@QAEXXZ"
+        },
+        {
+          "address": "0x00430540",
+          "name": "?EndPicking@WorldControllerRenderTarget@@QAEXXZ"
+        },
+        {
+          "address": "0x00430890",
+          "name": "?GetPickedPart@WorldControllerRenderTarget@@QAEFMM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/character_light.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004308e0",
+          "name": "?SetInventoryLightFromIni@@YAXPAVNiLight@@@Z"
         }
       ]
     },

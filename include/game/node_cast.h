@@ -10,6 +10,14 @@ struct NodeCastRtti {
     const NiRTTI* m_pBase;       // +0x04
 };
 
+// Whether an object is of a class or one derived from it (NiObject::IsKindOf).
+template <class T> static inline bool IsKindOf(const T* pObject, const NiRTTI* pKind) {
+    for (const NiRTTI* pRTTI = pObject->GetRTTI(); pRTTI; pRTTI = ((const NodeCastRtti*)pRTTI)->m_pBase) {
+        if (pRTTI == pKind) return true;
+    }
+    return false;
+}
+
 static inline bool IsNode(NiAVObject* pObject) {
     for (const NiRTTI* pRTTI = pObject->GetRTTI(); pRTTI; pRTTI = ((const NodeCastRtti*)pRTTI)->m_pBase) {
         if (pRTTI == &NiNode::m_RTTI) return true;
