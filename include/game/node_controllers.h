@@ -13,7 +13,8 @@ public:
     float GetBeginKeyTime() const { return m_fBeginKeyTime; }
     float GetEndKeyTime() const { return m_fEndKeyTime; }
 
-    char m_pad04[0x14 - 4];
+    char m_pad04[0x10 - 4];
+    float m_fPhase;                    // +0x10
     float m_fBeginKeyTime;             // +0x14
     float m_fEndKeyTime;               // +0x18
     char m_pad1C[0x2C - 0x1C];

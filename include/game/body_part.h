@@ -11,13 +11,17 @@ public:
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a1670
     virtual bool LoadObjectSpecific(TES3File* pFile);   // 0x04 (override): 0x004a1500
 
+    // Gives back the model a reference showed on one side of its body
+    // (BODY_SIDE_*). Working name.
+    void ReleaseNode(Reference* pReference, int iSide, int iSkinned);   // 0x004a1d80
+
     char* m_pcFileName;                     // +0x30
     char* m_pcRaceName;                     // +0x34
     signed char m_cPart;                    // +0x38
     bool m_bVampiric;                       // +0x39
     unsigned char m_ucFlags;                // +0x3A
     signed char m_cPartType;                // +0x3B
-    NiPointer<NiNode> m_spMirroredNode;     // +0x3C
+    NiPointer<NiNode> m_spMirroredNode;     // +0x3C: the model for the left side
 };
 MW_ASSERT_OFFSET(BodyPart, m_cPart, 0x38);
 MW_ASSERT_SIZE(BodyPart, 0x40);
