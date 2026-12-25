@@ -78,7 +78,7 @@ void MagicInstanceController::RetireMagicCastedByActor(Reference* pActor) {
 }
 
 // NiTMapBase's GetFirstPos: the first item in the table.
-static inline NiTMapItem<Reference*, MagicEffectInstance>* GetFirstItem(NiTMapBase<Reference*, MagicEffectInstance>* pMap) {
+static inline MagicEffectMap::Item* GetFirstItem(MagicEffectMap* pMap) {
     for (unsigned int i = 0; i < pMap->m_uiHashSize; i++) {
         if (pMap->m_ppkHashTable[i]) return pMap->m_ppkHashTable[i];
     }
@@ -86,7 +86,7 @@ static inline NiTMapItem<Reference*, MagicEffectInstance>* GetFirstItem(NiTMapBa
 }
 
 // NiTMapBase's GetNext: copies the item's value and steps to the next item.
-static inline void GetNextItem(NiTMapBase<Reference*, MagicEffectInstance>* pMap, NiTMapItem<Reference*, MagicEffectInstance>*& pItem, MagicEffectInstance& kValue) {
+static inline void GetNextItem(MagicEffectMap* pMap, MagicEffectMap::Item*& pItem, MagicEffectInstance& kValue) {
     kValue = pItem->m_val;
     if (pItem->m_pkNext) {
         pItem = pItem->m_pkNext;
@@ -111,8 +111,8 @@ static inline void GetNextItem(NiTMapBase<Reference*, MagicEffectInstance>* pMap
 int MagicSourceInstance::GetMagnitudeForIndex(int iIndex) {
     int iMagnitude = 0;
     if (iIndex >= 0 && iIndex < 8) {
-        NiTMapBase<Reference*, MagicEffectInstance>* pMap = &m_aEffects[iIndex];
-        NiTMapItem<Reference*, MagicEffectInstance>* pItem = GetFirstItem(pMap);
+        MagicEffectMap* pMap = &m_aEffects[iIndex];
+        MagicEffectMap::Item* pItem = GetFirstItem(pMap);
         if (pItem) {
             MagicEffectInstance kInstance;
             GetNextItem(pMap, pItem, kInstance);

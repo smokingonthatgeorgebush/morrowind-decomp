@@ -97,7 +97,9 @@ public:
     virtual bool GetAutoCalc();                            // 0xE8
     virtual void SetAutoCalc(bool bAutoCalc);              // 0xEC
     virtual void VirtualSlotF0();
-    virtual NiNode* CloneNewSceneNode();                   // 0xF4
+    // A copy of the model to show for a reference (null when there is none).
+    // Working name.
+    virtual NiNode* CloneModelForReference(Reference* pReference, int iUnknown);   // 0xF4: 0x004ef8d0
     virtual void ReleaseClone(int iUnused);                // 0xF8: 0x004f1120 (the argument is passed on, never read)
     virtual void SetModelPath(const char* pcPath);         // 0xFC
     virtual void VirtualSlot100();
@@ -192,7 +194,6 @@ public:
     virtual ~PhysicalObject();                      // 0x004eef50
     virtual const char* GetObjectID();              // 0x20: 0x004ef8c0 ("" without an id; folded_virtuals.cpp)
     virtual void SetID(const char* pcID);           // 0x28: 0x004ef880
-    NiNode* CloneModelForReference(Reference* pReference, int i);   // 0x004ef8d0: working name; clones the model for a reference
     NiPoint3* GetBoundingBoxMin(NiPoint3* pResult); // 0x004ef7b0: working name
     NiPoint3* GetBoundingBoxMax(NiPoint3* pResult); // 0x004ef7f0: working name
     bool GetStolenFlag(BaseObject* pOwner);

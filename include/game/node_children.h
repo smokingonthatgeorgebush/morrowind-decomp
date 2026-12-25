@@ -6,6 +6,7 @@
 #include <ni/NiAVObject.h>
 
 struct NodeChildren {
+    unsigned int GetSize() const { return m_uiSize; }
     // Null past the end, and for a free slot.
     NiAVObject* GetAt(unsigned int i) { return m_uiSize <= i ? 0 : m_apChildren[i]; }
 
