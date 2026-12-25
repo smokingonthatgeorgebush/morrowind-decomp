@@ -1651,3 +1651,39 @@ When the original divides with `fdivp` and ours with `fdivr` and a later
 `fstp st(0)`, the dividend is a variable in ours. Write the complete formula in
 each branch: the compiler merges the identical ends, and nothing stays on the
 FPU stack (`UpdateSun`).
+
+## A constant kept in a register because of a getter
+
+`while (m_kList.m_uiCount)` and `while (m_kList.GetCount())` can compile to the
+same test and still differ in the whole function: with the inline getter the
+zero it is compared with counts as one more use of 0, and VC6 then keeps 0 in a
+register for every comparison, store and push (`~ProcessManager`). When only
+`test eax,eax` against `cmp eax,ebp` differs, try getters in the conditions.
+
+## A float loaded twice for two assignments
+
+`fld g; fstp [a]; fld g; fmul k` means two inline functions that each take the
+float by value: `SetA(g); SetB(g);`. Assigning directly copies it as an integer
+(`mov`), and one function with both assignments loads it once (`MobManager`'s
+constructor).
+
+## A product of two named constants loads the second one first
+
+For `extern const float` operands, `a * b` becomes `fld b; fmul a`. The tool
+suggests names by position, so check the values before adding the names: they
+come out swapped when the source has the operands the wrong way round.
+
+## One helper inlined to different depths
+
+A helper called as a function in one place and inlined in another, or inlined
+only down to its own helpers, is one ordinary inline function; the inlining
+budget made the difference. Write the class with all its functions inline
+instead of adding variants for the inlined callers. `PooledList` needed two
+extra functions until `Find`, `Remove`, `RemoveHead` and `RemoveTail` were all
+inline; then the callers and the separate copies matched from the same source.
+
+## The last step of a search sets which list it found
+
+`p = Next(); if (!p) { p = other; kind = 2; } else kind = 1;` shares the code
+that follows; setting `kind = 1` before the test does not, and duplicates it
+(`ReadyNextMagic`).

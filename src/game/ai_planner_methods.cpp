@@ -16,7 +16,7 @@ AIPlanner::AIPlanner() {
     m_fDeltaTime = 0.0f;
 }
 
-void AIPlanner::Shutdown() {
+AIPlanner::~AIPlanner() {
     if (m_pMobileActor) {
         m_pMobileActor->SetActorFlag40(true);
         m_pMobileActor->m_pAIPlanner = 0;

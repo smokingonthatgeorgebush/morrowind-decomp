@@ -906,6 +906,10 @@ public:
     int GetTelekinesis();                                      // 0x0056b820
     void SetNightEye(float fNightEye);                         // 0x0056b830: working name
     void UpdateCrosshairTarget();                              // 0x00568910: working name
+    // Working names. What the next and previous spell keys do.
+    void ReadyNextMagic();                                     // 0x0056c4e0
+    void ReadyPreviousMagic();                                 // 0x0056c690
+    void UpdateFirstPersonBody();                              // 0x005684e0: working name
     float GetNightEye();                                       // 0x0056b8a0: working name
     void SetMarkLocation();                                    // 0x0056b710: working name
     bool RecallToMarkLocation();                               // 0x0056b770: working name
@@ -984,7 +988,7 @@ public:
     int m_iDetectEnchantmentDistance;      // +0x5D0
     int m_iDetectAnimalDistance;           // +0x5D4
     char m_pad5D8[0x5E4 - 0x5D8];
-    int m_iUnknown5E4;                     // +0x5E4: cleared by the destructor
+    float m_fArmFollowTimer;               // +0x5E4: seconds, from 2; working name
     int m_iLevelUpProgress;                // +0x5E8
     int m_iRestHoursRemaining;             // +0x5EC
     int m_iLastUsedAmmoCount;              // +0x5F0

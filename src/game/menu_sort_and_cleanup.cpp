@@ -1,6 +1,7 @@
 // Menu housekeeping: sorting name lists, releasing the menu owner's parts,
 // and a few handlers. Function and member names are working
 // names unless a header already has them.
+#include <game/magic_menu.h>
 #include <game/iterated_list.h>
 #include <game/ui.h>
 
@@ -195,9 +196,6 @@ bool UI_PickSpellEffect(Element* pSource) {         // 0x00621bb0
 }
 
 extern IteratedList g_kBirthSignList;           // 0x007d4398
-extern IteratedList g_kBirthSignColumnA;        // 0x007d42a8
-extern IteratedList g_kBirthSignColumnB;        // 0x007d4378
-extern IteratedList g_kBirthSignColumnC;        // 0x007d4428
 extern IteratedList g_kBirthSignColumnD;        // 0x007d4328
 struct BirthSignGroup {
     ~BirthSignGroup();                          // 0x005e14b0
@@ -215,9 +213,9 @@ void __cdecl UI_ClearBirthSignLists(Element* pMenu) {   // 0x005e1400
             pGroup->m_kNames.RemoveAll();
             if (pGroup) delete pGroup;
         }
-        g_kBirthSignColumnA.RemoveAll();
-        g_kBirthSignColumnB.RemoveAll();
-        g_kBirthSignColumnC.RemoveAll();
+        g_kMagicMenuItems.RemoveAll();
+        g_kMagicMenuPowers.RemoveAll();
+        g_kMagicMenuSpells.RemoveAll();
         g_kBirthSignList.RemoveAll();
         g_kBirthSignColumnD.RemoveAll();
     }

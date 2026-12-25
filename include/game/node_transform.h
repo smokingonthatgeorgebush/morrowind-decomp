@@ -7,10 +7,11 @@
 #include <ni/NiPoint3.h>
 
 struct NodeTransform {
+    const NiMatrix3& GetLocalRotation() const { return *(const NiMatrix3*)m_pLocalRotation; }
     void SetLocalRotation(const NiMatrix3& kRotation) { ((NiMatrix3*)&m_pLocalRotation)->Assign(kRotation); }
 
     char m_pad00[0x2C];
-    void* m_pLocalRotation;       // +0x2C: only NiMatrix3::Assign uses it here
+    void* m_pLocalRotation;       // +0x2C: points at the matrix, and is what NiMatrix3::Assign takes
     NiPoint3 m_kLocalPosition;    // +0x30
 };
 

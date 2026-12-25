@@ -2809,9 +2809,9 @@
     "?SetText@TooltipElement@@QAEXFPBDHH@Z": "0x00588be0",
     "?g_kBirthSignList@@3VIteratedList@@A": "0x007d4398",
     "??1BirthSignGroup@@QAE@XZ": "0x005e14b0",
-    "?g_kBirthSignColumnA@@3VIteratedList@@A": "0x007d42a8",
-    "?g_kBirthSignColumnB@@3VIteratedList@@A": "0x007d4378",
-    "?g_kBirthSignColumnC@@3VIteratedList@@A": "0x007d4428",
+    "?g_kMagicMenuItems@@3VIteratedList@@A": "0x007d42a8",
+    "?g_kMagicMenuPowers@@3VIteratedList@@A": "0x007d4378",
+    "?g_kMagicMenuSpells@@3VIteratedList@@A": "0x007d4428",
     "?g_kBirthSignColumnD@@3VIteratedList@@A": "0x007d4328",
     "?g_pMagicEntries@@3PAVIteratedList@@A": "0x007d2b14",
     "?g_pMagicIndex@@3PAVIteratedList@@A": "0x007d2b10",
@@ -3537,6 +3537,18 @@
     "?g_pcWeaponBoneName@@3PBDB": "0x007894f8",
     "?GetDisposition@MobileNPC@@UAEHXZ": "0x0054dc80",
     "?StartGroupAt@AnimationData@@QAEXEHMH@Z": "0x00471a40",
-    "?Update@AnimationData@@QAEXMMMHH@Z": "0x0046c860"
+    "?Update@AnimationData@@QAEXMMMHH@Z": "0x0046c860",
+    "?GetNextData@PooledList@@QAEPAXAAPAUNode@1@@Z": "0x006b2da0",
+    "?g_kMobPick@@3UNiPick@@A": "0x007d12e8",
+    "??0CollisionGroup@@QAE@XZ": "0x006fd310",
+    "?g_fUnitsPerMeter@@3MB": "0x0074b160",
+    "?g_fDegreesToRadians@@3MB": "0x0074b164",
+    "?g_fGravityAcceleration@@3MB": "0x0074b168",
+    "?g_fMaxClimbableSlopeDegrees@@3MA": "0x007b2024",
+    "??DNiMatrix3@@QBE?AVNiPoint3@@ABV1@@Z": "0x006e8230",
+    "?g_fPlayerEyeHeight@@3MA": "0x007d1558",
+    "?UI_FindReadiedMagicEntry@@YAPAVElement@@_N@Z": "0x005e16a0",
+    "?UI_MagicMenuItemClick@@YA_NPAVElement@@HHH0@Z": "0x005e2060",
+    "?UI_MagicMenuSpellClick@@YA_NPAVElement@@HHH0@Z": "0x005e1910"
   }
 }
