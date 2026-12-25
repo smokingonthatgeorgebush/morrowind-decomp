@@ -21,6 +21,11 @@ class CrimeEvent;
 class ProcessManager {
 public:
     // Names from the lock labels each one passes.
+    void FillProcessLists(float fDeltaTime);         // 0x00571190
+    void CalculateMovement(float fDeltaTime);        // 0x0056f250
+    void Update();                                   // 0x0056f4d0
+    void DoNothing();                                // 0x006e9a00: folded, empty
+    ~ProcessManager();                               // 0x0056e910
     void ResetConstantVelocities();                  // 0x0056f1d0
     void ResolveCollisions(float fDeltaTime);        // 0x0056f440
     bool IsFighting();                               // 0x0056f780
@@ -77,8 +82,14 @@ public:
     void UpdatePlayerCamera();            // 0x00563ce0: working name
     ProcessManager* GetProcessManager();  // 0x0050f920: m_pProcessManager
     void AddPlayerAsCollider();           // 0x00563640
-    // Working name: queues a moved reference for its collision update.
-    void AddMovedReference(Reference* pReference, int iUnknown);   // 0x00563a20
+    ~MobManager();                        // 0x00563390
+    // Props are references without a mobile actor that move, as scripts make
+    // them. iKeepUnmodified: the reference is not marked as changed.
+    void AddProp(Reference* pReference, int iKeepUnmodified);   // 0x00563a20
+    // Moves the props; ProcessMobs then forgets them with RemoveProps.
+    void ProcessProps(float fDeltaTime);  // 0x00563af0
+    // One step of the simulation: actors, projectiles, props.
+    void ProcessMobs(float fDeltaTime);   // 0x00563870
     void AddMob(Reference* pReference);      // 0x005636a0
     void RemoveMob(Reference* pReference);   // 0x005637f0
     void RemoveProps();                   // 0x005639a0

@@ -5,7 +5,7 @@
 #include <game/fader.h>
 #include <game/global_variable.h>
 #include <game/mobile.h>
-#include <game/sky_node.h>
+#include <game/node_transform.h>
 #include <game/vector3.h>
 #include <game/weather_glare.h>
 #include <game/world_controller.h>
@@ -82,10 +82,10 @@ void WeatherController::UpdateSun(float fGameHour) {   // 0x0043ff80
     SetEntry(kRotation, 0, 0, fX);
     SetEntry(kRotation, 1, 0, m_afSunTransitConstants[1]);
     SetEntry(kRotation, 2, 0, m_afSunTransitConstants[2]);
-    ((SkyNodeTransform*)m_pSkyLight)->SetLocalRotation(kRotation);
+    ((NodeTransform*)m_pSkyLight)->SetLocalRotation(kRotation);
     ((NiAVObject*)m_pSkyLight)->Update(0.0f, false, true);
     // The sun stands against the light's direction, highest in the middle.
-    *(SunPoint*)&SKY_NODE(m_pSunVis)->m_kLocalPosition =
+    *(SunPoint*)&NODE_TRANSFORM(m_pSunVis)->m_kLocalPosition =
         SunPoint(-fX, -m_afSunTransitConstants[1], -AbsoluteValue(fX) + AbsoluteValue(m_afSunTransitConstants[0]));
     m_pSunVis->Update(0.0f, false, true);
 

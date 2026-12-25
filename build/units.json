@@ -123731,6 +123731,62 @@
           "name": "?UpdateSun@WeatherController@@QAEXM@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/mob_manager_process.cpp",
+      "functions": [
+        {
+          "address": "0x00563870",
+          "name": "?ProcessMobs@MobManager@@QAEXM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mob_manager_props.cpp",
+      "functions": [
+        {
+          "address": "0x00563a20",
+          "name": "?AddProp@MobManager@@QAEXPAVReference@@H@Z"
+        },
+        {
+          "address": "0x00563af0",
+          "name": "?ProcessProps@MobManager@@QAEXM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_weapon_ready.cpp",
+      "functions": [
+        {
+          "address": "0x00527dc0",
+          "name": "?ResolveArrowBone@MobileActor@@UAEXXZ"
+        },
+        {
+          "address": "0x00527eb0",
+          "name": "?OnWeaponEquip@MobileActor@@UAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_player_weapon.cpp",
+      "functions": [
+        {
+          "address": "0x00568850",
+          "name": "?GetDisposition@MobilePlayer@@UAEHXZ"
+        },
+        {
+          "address": "0x0056a280",
+          "name": "?OnWeaponEquip@MobilePlayer@@UAEXXZ"
+        },
+        {
+          "address": "0x0056a360",
+          "name": "?ResolveArrowBone@MobilePlayer@@UAEXXZ"
+        },
+        {
+          "address": "0x0056b630",
+          "name": "?GetBestAttackType@MobilePlayer@@QAEHXZ"
+        }
+      ]
     }
   ]
 }
