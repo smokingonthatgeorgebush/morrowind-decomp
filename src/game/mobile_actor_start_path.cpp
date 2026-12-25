@@ -46,7 +46,7 @@ bool MobileActor::TurnToFacing(float fFacing) {   // 0x0052f540
 static inline void SaveStateToResume(MobileActor* pActor) {
     if (!pActor->m_cReturnStage && !pActor->IsDyingOrDeadAnim()) {
         int iState = pActor->m_kActionData.m_cAIBehaviorState;
-        if (iState != AI_BEHAVIOR_5 && iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED
+        if (iState != AI_BEHAVIOR_PURSUE && iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED
             && iState != AI_BEHAVIOR_FLEE && iState != AI_BEHAVIOR_FORCED_CAST) {
             pActor->m_kActionData.SetPositionBeforeCombat(pActor->m_pReference->m_kPosition);
             pActor->m_kActionData.SetFacingBeforeCombat((short)(pActor->GetFacing() * 5119.0f));
@@ -61,7 +61,7 @@ static inline void SaveStateToResume(MobileActor* pActor) {
 // Must not come first in this file: VC6 then gives it several exits instead of
 // one (docs/vc6-idioms.md).
 void MobileActor::StartPathTo(Vector3 kPoint) {   // 0x00530040
-    if (m_pPursuit) ResumeCombat();
+    if (m_pPursuit) StopPursuit();
     else SaveStateToResume(this);
     Cell* pCell = GetCell();
     PathGrid* pGrid = pCell->GetPathGrid();
@@ -84,11 +84,11 @@ void MobileActor::StartPathTo(Vector3 kPoint) {   // 0x00530040
             }
         }
         if (!m_pPath->FindPath((int)kFrom.x, (int)kFrom.y, (int)kFrom.z, (int)kPoint.x, (int)kPoint.y, (int)kPoint.z)) {
-            ResumeAfterCast(3);
+            StopFleeing(PATH_FAILURE_NO_WAY);
             return;
         }
         if (!m_pPath->m_kPoints.size()) {
-            ResumeAfterCast(4);
+            StopFleeing(PATH_FAILURE_EMPTY);
             return;
         }
         if (!bSameCell) {
@@ -100,7 +100,7 @@ void MobileActor::StartPathTo(Vector3 kPoint) {   // 0x00530040
         }
         m_kActionData.SetAIBehaviorState(AI_BEHAVIOR_FLEE);
     } else {
-        ResumeAfterCast(2);
+        StopFleeing(PATH_FAILURE_NO_GRID);
     }
 }
 
@@ -123,16 +123,16 @@ static inline void AddPoint(AIPath* pPath, const WorldPoint& kPoint) {
 // path ends at m_kTurnTarget; if it has one, that is added twice.
 // NOT MATCHING YET (0x0052fc50): the original calls the list's insert for the
 // last AddPoint, where ours inlines it. It matches once one more inlined call
-// follows (a wrapper around the last ResumeAfterCast does it), so the real
+// follows (a wrapper around the last StopFleeing does it), so the real
 // source has one there that is not known. Getters for the pursuit, the path
-// and the effects, one helper for all four ResumeAfterCast calls, and a setter
+// and the effects, one helper for all four StopFleeing calls, and a setter
 // for the behaviour state were tried.
 void MobileActor::StartPathToActor(MobileActor* pTarget) {   // 0x0052fc50
-    if (m_pPursuit) ResumeCombat();
+    if (m_pPursuit) StopPursuit();
     else SaveStateToResume(this);
     if (!pTarget || !IsInPlay(pTarget) || pTarget->IsDyingOrDeadAnim() ||
         pTarget->m_aiEffectAttributes[EFFECT_ATTRIBUTE_INVISIBILITY] || GetEffect(pTarget, EFFECT_ATTRIBUTE_CHAMELEON) >= 75) {
-        ResumeAfterCast(1);
+        StopFleeing(PATH_FAILURE_NO_TARGET);
         return;
     }
     Cell* pCell = GetCell();
@@ -153,11 +153,11 @@ void MobileActor::StartPathToActor(MobileActor* pTarget) {   // 0x0052fc50
             kPoint = *(const NiPoint3*)&FindClosestPathPoint(this, &kPoint);
         }
         if (!m_pPath->FindPath((int)kFrom.x, (int)kFrom.y, (int)kFrom.z, (int)kPoint.x, (int)kPoint.y, (int)kPoint.z)) {
-            ResumeAfterCast(3);
+            StopFleeing(PATH_FAILURE_NO_WAY);
             return;
         }
         if (!m_pPath->m_kPoints.size()) {
-            ResumeAfterCast(4);
+            StopFleeing(PATH_FAILURE_EMPTY);
             return;
         }
         if (!bSameCell) {
@@ -171,6 +171,6 @@ void MobileActor::StartPathToActor(MobileActor* pTarget) {   // 0x0052fc50
         }
         m_kActionData.SetAIBehaviorState(AI_BEHAVIOR_FLEE);
     } else {
-        ResumeAfterCast(2);
+        StopFleeing(PATH_FAILURE_NO_GRID);
     }
 }

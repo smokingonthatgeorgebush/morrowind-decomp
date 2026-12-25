@@ -90,7 +90,7 @@ public:
     Fader* GetTransitionFader();                   // 0x0050f780: m_pTransitionFader
     Fader* GetSunglareFader();                     // 0x0050f7a0: m_pSunglareFader
     Fader* GetWerewolfFader();                     // 0x0050f8e0: m_pWerewolfFader
-    float FUN_0040ff30();                          // 0x0040ff30: working name
+    float GetGameHoursPassed();                    // 0x0040ff30: by this frame; working name
     void ForgetItemData(ItemData* pItemData);      // 0x00410740: working name; forgets references to an item data
     // The setting's raw value: a long, or a string setting's char*.
     long GetGameSettingValue(int iGameSetting);    // 0x0040f930

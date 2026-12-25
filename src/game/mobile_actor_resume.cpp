@@ -1,10 +1,10 @@
-// MobileActor: going into and back into combat.
+// MobileActor: the end of a pursuit, and avoiding another actor.
 #include <game/mobile.h>
 #include <game/reference.h>
 
 static inline void SetState(ActionData& kData, int iState) { kData.m_cAIBehaviorState = iState; }
 
-void MobileActor::ResumeCombat() {
+void MobileActor::StopPursuit() {
     if (m_pPursuit) {
         delete m_pPursuit;
         m_pPursuit = 0;
@@ -31,7 +31,7 @@ static inline void SetBehaviorState(ActionData& kData, int iState) { kData.m_cAI
 void MobileActor::StartAvoiding(int iUnused) {
     if (!m_cReturnStage && !IsDyingOrDeadAnim()) {
         int iState = m_kActionData.m_cAIBehaviorState;
-        if (iState != AI_BEHAVIOR_5 && iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED && iState != AI_BEHAVIOR_FLEE && iState != AI_BEHAVIOR_FORCED_CAST) {
+        if (iState != AI_BEHAVIOR_PURSUE && iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED && iState != AI_BEHAVIOR_FLEE && iState != AI_BEHAVIOR_FORCED_CAST) {
             m_kActionData.m_kLastPositionBeforeCombat = m_pReference->m_kPosition;
             m_kActionData.m_sRescaledFacingBeforeCombat = (short)(GetFacing() * 5119.0f);
             m_kActionBeforeCombat = m_kActionData;

@@ -17,12 +17,7 @@ float BaseObject::GetScale() {
     return 1.0f;
 }
 
-// NOT MATCHING YET (0x004f10d0): the original shares one `return 0` between
-// the instance tags and the flag test, ahead of the second comparison branch;
-// a switch duplicates it and calling IsActorInstance() compiles longer.
-// Also tried: goto into the flag test, an inline predicate, a result local and
-// if chains. Only putting the three instance cases inside an `if (0)` ahead of
-// the `return 0` matched, which is not plausible source, so it is not used.
+// Actors that are cloned for each reference, and the clones, have none.
 void* Object::GetUniqueReference() {
     switch (m_kObjectType.m_iType) {
     case 'CTNC':
@@ -32,7 +27,8 @@ void* Object::GetUniqueReference() {
     case 'AERC':
     case 'TNOC':
     case '_CPN':
-        if (!(((Actor*)this)->m_uiActorFlags & 8)) return 0;
+        if (((Actor*)this)->m_uiActorFlags & 8) break;
+        return 0;
     }
     return m_pReferenceToThis;
 }

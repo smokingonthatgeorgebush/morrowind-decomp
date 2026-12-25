@@ -67,7 +67,7 @@ void WorldController::ProcessGlobalScripts() {
     }
 }
 
-float WorldController::FUN_0040ff30() {
+float WorldController::GetGameHoursPassed() {
     return m_pGvarTimescale->m_fValue * m_fDeltaTime * 0.00027777778f;
 }
 

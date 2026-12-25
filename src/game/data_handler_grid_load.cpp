@@ -1,6 +1,7 @@
 // DataHandler: loading one exterior cell into the 3x3 grid.
 #include <game/cell.h>
 #include <game/data_handler.h>
+#include <game/point_argument.h>
 #include <ni/NiNode.h>
 #include <ni/NiPoint3.h>
 
@@ -12,11 +13,6 @@ struct NodeChildCount {
 
 // NonDynamicData::GetOrCreateExteriorCell takes its point by value, copied
 // by the out-of-line constructor at 0x0040a7e0.
-class PointArgument {
-public:
-    PointArgument(const NiPoint3& kPoint);   // 0x0040a7e0
-    float x, y, z;
-};
 class ExteriorCellSource {
 public:
     Cell* GetOrCreateExteriorCell(PointArgument kPosition, bool* pbCreated);   // 0x004c1730

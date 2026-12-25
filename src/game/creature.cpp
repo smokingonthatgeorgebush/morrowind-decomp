@@ -158,10 +158,10 @@ void Creature::ResolveInternalIDs(NonDynamicData* pData) {
     SetSharedStrings(true);
 }
 
-// NOT MATCHING YET (0x0049d190): the original loads the sound generator
-// between the flag test and its branch; ours loads it before or after.
+// Until the links are resolved, m_pSoundGen is still the other creature's name.
 Creature* Creature::GetSoundGenCreature() {
-    return (GetSharedStrings() && m_pSoundGen) ? m_pSoundGen : this;
+    if (GetSharedStrings()) return m_pSoundGen ? m_pSoundGen : this;
+    return m_pSoundGen;
 }
 
 static inline void DuplicateID(char*& pcSlot, const char* pcID) {
@@ -174,8 +174,6 @@ static inline void DuplicateID(char*& pcSlot, const char* pcID) {
     }
 }
 
-// NOT MATCHING YET (0x0049d1b0): only the two inlined GetSoundGenCreature
-// loads are placed differently (see 0x0049d190).
 void Creature::Copy(BaseObject* pFrom, int iUnused) {
     if (pFrom->m_kObjectType.Get() == 'AERC') {
         Creature* p = (Creature*)pFrom;
@@ -217,24 +215,24 @@ CreatureInstance::CreatureInstance() {
     m_pAIData = 0;
     m_pCreature = 0;
     m_kObjectType.m_iType = 'AERC';
-    m_sp74 = 0;
-    m_sp7C = 0;
-    m_sp84 = 0;
-    m_iUnknown70 = 0;
-    m_iUnknown78 = 0;
-    m_iUnknown80 = 0;
+    m_spWeaponNode = 0;
+    m_spShieldNode = 0;
+    m_spLightNode = 0;
+    m_pWeapon = 0;
+    m_pShieldBodyPart = 0;
+    m_pLight = 0;
 }
 
 CreatureInstance::CreatureInstance(Creature* pCreature, Reference* pReference) {
     m_pAIData = 0;
     m_pCreature = pCreature;
     m_kObjectType.m_iType = 'AERC';
-    m_sp74 = 0;
-    m_sp7C = 0;
-    m_sp84 = 0;
-    m_iUnknown70 = 0;
-    m_iUnknown78 = 0;
-    m_iUnknown80 = 0;
+    m_spWeaponNode = 0;
+    m_spShieldNode = 0;
+    m_spLightNode = 0;
+    m_pWeapon = 0;
+    m_pShieldBodyPart = 0;
+    m_pLight = 0;
     CopyFromBaseActor(m_pCreature, 0);
     m_pReferenceToThis = pReference;
     if (pReference) {
@@ -246,8 +244,8 @@ CreatureInstance::CreatureInstance(Creature* pCreature, Reference* pReference) {
 }
 
 CreatureInstance::~CreatureInstance() {
-    m_sp7C = 0;
-    m_sp84 = 0;
+    m_spShieldNode = 0;
+    m_spLightNode = 0;
     SetAIData(0, 0);
 }
 

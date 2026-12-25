@@ -20,12 +20,6 @@ bool BaseObject::IsActorInstance() {
     return false;
 }
 
-// NOT MATCHING YET (0x004f10d0): returns the reference-to-this of actor and
-// container base records that have actor flag 8, and 0 for their clones and
-// every other type. The original's default case jumps to a `xor eax,eax; ret`
-// that lies past the end of the function (shared with the next one), which a
-// compiled switch never leaves out.
-
 // Working name: a reference that is not flagged and whose base is a door, a
 // container clone, an activator or a static.
 bool IsPlainWorldReference(Reference* pReference) {

@@ -22,7 +22,7 @@ void MobileActor::StartCombat(MobileActor* pTarget) {   // 0x00530470
     } else {
         if (!m_cReturnStage) {
             int iState = m_kActionData.m_cAIBehaviorState;
-            if (iState != AI_BEHAVIOR_5 && iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED && iState != AI_BEHAVIOR_FLEE && iState != AI_BEHAVIOR_FORCED_CAST) {
+            if (iState != AI_BEHAVIOR_PURSUE && iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED && iState != AI_BEHAVIOR_FLEE && iState != AI_BEHAVIOR_FORCED_CAST) {
                 CopyPoint(&m_kActionData.m_kLastPositionBeforeCombat, &m_pReference->m_kPosition);
                 m_kActionData.m_sRescaledFacingBeforeCombat = (short)(GetFacing() * 5119.0f);
                 m_kActionBeforeCombat = m_kActionData;

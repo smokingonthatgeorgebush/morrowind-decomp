@@ -71,7 +71,7 @@ void MobileActor::ReturnFromCombat() {   // 0x0052f010
             }
         }
         NiPoint3& kPosition = m_kActionBeforeCombat.m_kLastPositionBeforeCombat;
-        if (IsSamePoint(kPosition, NiPoint3::ZERO) || kPosition.x == FLT_MAX) kPosition = m_kActionData.m_kUnknown3C;
+        if (IsSamePoint(kPosition, NiPoint3::ZERO) || kPosition.x == FLT_MAX) kPosition = m_kActionData.m_kHomePosition;
         if (m_pActorAnimationController->TurnToward(GetReferencePosition(), &kPosition, false)) {
             StandStill(this);
             SetBehavior(m_kActionData, AI_BEHAVIOR_UNDECIDED);

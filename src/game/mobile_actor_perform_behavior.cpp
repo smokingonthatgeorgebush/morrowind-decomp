@@ -110,9 +110,9 @@ void MobileActor::PerformBehavior() {   // 0x0052eaa0
     case AI_BEHAVIOR_ATTACK:
         UpdateCombat();
         break;
-    case AI_BEHAVIOR_5:
+    case AI_BEHAVIOR_PURSUE:
         if (m_pPursuit && !m_pPursuit->IsFinished()) m_pPursuit->Update();
-        else ResumeCombat();
+        else StopPursuit();
         break;
     case AI_BEHAVIOR_FLEE:
         if (GetActorBit(16) && m_pCombatSession && m_pCombatSession->m_iSelectedAction == COMBAT_ACTION_FLEE) {
@@ -126,7 +126,7 @@ void MobileActor::PerformBehavior() {   // 0x0052eaa0
                         StandStill(this);
                         ClearMovementFlags();
                         m_pCombatSession->SelectAction(COMBAT_ACTION_UNDECIDED);
-                        ResumeAfterCast(0);
+                        StopFleeing(PATH_FAILURE_NONE);
                         return;
                     }
                 }

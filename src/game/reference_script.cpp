@@ -19,7 +19,7 @@ static inline Attachment* FindAttachment(Reference* pReference, int iType) {
 }
 
 // Ensure the variables attachment has instanced script data.
-void Reference::FUN_004e7050() {
+void Reference::EnsureScriptDataIsInstanced() {
     Attachment* pAttachment = FindAttachment(this, ATTACHMENT_VARIABLES);
     bool bDeleted = (m_uiObjectFlags >> 5) & 1;
     if (bDeleted) return;

@@ -1,4 +1,4 @@
-// TES3::MobileActor: what it was doing before and after casting.
+// TES3::MobileActor: greeting another actor, and the end of fleeing from one.
 #include <game/actor_animation_controller.h>
 #include <game/ai_package.h>
 #include <game/mobile.h>
@@ -11,7 +11,7 @@ void MobileActor::StartGreeting(int iUnused) {
     }
     if (!m_cReturnStage) {
         int iState = m_kActionData.m_cAIBehaviorState;
-        if (iState != AI_BEHAVIOR_5 && iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED && iState != AI_BEHAVIOR_FLEE && iState != AI_BEHAVIOR_FORCED_CAST) {
+        if (iState != AI_BEHAVIOR_PURSUE && iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED && iState != AI_BEHAVIOR_FLEE && iState != AI_BEHAVIOR_FORCED_CAST) {
             m_kActionData.m_kLastPositionBeforeCombat = m_pReference->m_kPosition;
             m_kActionData.m_sRescaledFacingBeforeCombat = (short)(GetFacing() * 5119.0f);
             m_kActionBeforeCombat = m_kActionData;
@@ -23,8 +23,8 @@ void MobileActor::StartGreeting(int iUnused) {
     m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_GREET;
 }
 
-void MobileActor::ResumeAfterCast(int iType) {   // 0x00530390
-    if (iType > 0 && iType <= 4 && !GetFlagInCombat() && !GetActorBit(20)) {
+void MobileActor::StopFleeing(int iFailure) {   // 0x00530390
+    if (iFailure > PATH_FAILURE_NONE && iFailure <= PATH_FAILURE_EMPTY && !GetFlagInCombat() && !GetActorBit(20)) {
         m_kActionData.m_pTarget = 0;
         m_cReturnStage = COMBAT_RETURN_START;
     }

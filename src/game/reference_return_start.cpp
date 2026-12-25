@@ -3,6 +3,7 @@
 #include <game/data_handler.h>
 #include <game/debug.h>
 #include <game/mob_manager.h>
+#include <game/point_argument.h>
 #include <game/reference.h>
 #include <game/stl_list.h>
 #include <game/vector3.h>
@@ -11,14 +12,6 @@
 
 extern const char g_szReturningToStartCell[];   // 0x007a89ec: "Returning '%s' to start cell..."
 extern const char g_szReturnDone[];             // 0x007a89e4: "...Done"
-
-// A copy of a point, made by the out-of-line copy the linker kept.
-class PointArgument {
-public:
-    PointArgument(const NiPoint3& kPoint);   // 0x0040a7e0
-    const NiPoint3& AsPoint() const { return *(const NiPoint3*)this; }
-    float x, y, z;
-};
 
 static inline Attachment* FindAttachment(Reference* pReference, int iType) {
     for (Attachment* p = pReference->m_pAttachments; p; p = p->m_pNext) {
@@ -72,7 +65,7 @@ void ReturnToStartCell(Reference* pReference) {   // 0x004ebb00
 found:
     if (pCell) {
         pCell->ProcessMovedReferenceFor(pReference);
-        pReference->m_kPosition = kStart.AsPoint();
+        pReference->m_kPosition = kStart;
         Vector3 kOrientation(GetNewOrientation(pReference)->m_kOrientation);
         pReference->m_kOrientation.x = kOrientation.x;
         pReference->m_kOrientation.y = kOrientation.y;

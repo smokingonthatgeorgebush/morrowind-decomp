@@ -6,7 +6,7 @@
 #include <game/npc.h>
 #include <game/reference.h>
 
-#define HANDLER g_kMobileCollisionHandler
+#define HANDLER g_kCollisionResolver
 
 bool MobileActor::OnTerrainCollision(int iCollision) {
     int iKind = GetMovementKind(m_usMovementFlags);

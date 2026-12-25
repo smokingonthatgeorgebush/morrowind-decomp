@@ -8,7 +8,7 @@
 void MobileActor::StartPursuit(MobileActor* pTarget, bool bFindPath) {   // 0x0052fa00
     if (!m_cReturnStage && !IsDyingOrDeadAnim()) {
         int iState = m_kActionData.m_cAIBehaviorState;
-        if (iState != AI_BEHAVIOR_5 && iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED
+        if (iState != AI_BEHAVIOR_PURSUE && iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED
             && iState != AI_BEHAVIOR_FLEE && iState != AI_BEHAVIOR_FORCED_CAST) {
             Reference* pReference = m_pReference;
             m_kActionData.m_kLastPositionBeforeCombat = pReference->m_kPosition;
@@ -22,9 +22,9 @@ void MobileActor::StartPursuit(MobileActor* pTarget, bool bFindPath) {   // 0x00
         if (m_kActionData.m_cAIBehaviorState == AI_BEHAVIOR_FLEE && bFindPath) return;
         if (!m_pPursuit) m_pPursuit = new PursuitData(this, pTarget, false, 200.0f);
         if (m_pPursuit && !m_pPursuit->m_bFinished) {
-            m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_5;
+            m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_PURSUE;
             return;
         }
     }
-    ResumeCombat();
+    StopPursuit();
 }

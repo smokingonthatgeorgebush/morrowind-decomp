@@ -26,7 +26,7 @@ void ProcessManager::ResetActor(MobileActor* pActor) {   // 0x00570f40
     else kPosition = pOriginal->m_kPosition;
     if (!IsSamePoint(kPosition, NiPoint3::ZERO) && kPosition.x != FLT_MAX) {
         pActor->GetAnimationController()->StopTurning();
-        pActor->m_kActionData.m_kUnknown3C = kPosition;
+        pActor->m_kActionData.m_kHomePosition = kPosition;
         if (!pActor->GetActorBit(9)) pActor->SetInstantVelocity(NiPoint3::ZERO);
         pActor->ClearMovementFlags();
         pActor->SetPosition((float*)&kPosition);

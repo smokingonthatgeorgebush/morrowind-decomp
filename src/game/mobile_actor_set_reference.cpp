@@ -21,8 +21,8 @@ void MobileActor::SetReference(BaseObject* pObject) {   // 0x005218f0
     if (GetActorOf(this)->CanSwim() && !GetActorOf(this)->CanWalk() && !GetActorOf(this)->CanFly()) WaterImpact(true);
     if (_isnan(pReference->m_kPosition.x)) ReportWarning("setobjectref qnan %s", m_pReference->m_pBaseObject->GetObjectID());
     m_kLastGoodPosition = m_pReference->m_kPosition;
-    m_kActionData.m_kUnknown3C = m_pReference->m_kPosition;
-    m_kActionBeforeCombat.m_kUnknown3C = m_pReference->m_kPosition;
+    m_kActionData.m_kHomePosition = m_pReference->m_kPosition;
+    m_kActionBeforeCombat.m_kHomePosition = m_pReference->m_kPosition;
     if (m_pReference && m_pReference->m_pBaseObject && GetActorBase()->GetInventory()) {
         GetActorBase()->GetInventory()->UpdateInternalLight(this);
     }

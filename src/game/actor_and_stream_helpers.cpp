@@ -190,32 +190,6 @@ void PlayerMover::MoveTo(int iValue) {
     if (g_pActorGame && g_pActorGame->m_pWorld && this) g_pActorGame->m_pWorld->Simulate();
 }
 
-struct SavedRecordFile {
-    void Write(unsigned int uiTag, const void* pData, int iSize);   // 0x004b6ba0
-};
-struct SavedBlock { unsigned char m_ucFlags; int m_aiValues[3]; };
-class SavedObject {
-public:
-    void Save(SavedRecordFile* pFile);          // 0x00576a50
-    char m_pad00[0x14];
-    unsigned char m_ucFlags;                    // +0x14
-    char m_pad15[0x13];
-    int m_iFirst;
-    int m_iSecond;
-    int m_iThird;
-};
-void __cdecl SaveRest(SavedRecordFile* pFile, SavedObject* pObject);   // 0x00576aa0
-
-void SavedObject::Save(SavedRecordFile* pFile) {
-    SavedBlock kBlock;
-    kBlock.m_ucFlags = m_ucFlags;
-    kBlock.m_aiValues[0] = m_iFirst;
-    kBlock.m_aiValues[1] = m_iSecond;
-    kBlock.m_aiValues[2] = m_iThird;
-    pFile->Write('TDRP', &kBlock, sizeof(kBlock));
-    SaveRest(pFile, this);
-}
-
 class PointerArray {
 public:
     void SetSize(unsigned int uiSize);          // 0x0047c5a0

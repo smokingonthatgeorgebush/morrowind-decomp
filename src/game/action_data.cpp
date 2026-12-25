@@ -34,9 +34,9 @@ ActionData::ActionData() {
     m_asQuantizedHitAngle[1] = g_asZeroDirection[1];
     m_asQuantizedHitAngle[2] = g_asZeroDirection[2];
     m_bAttackWasBlocked = false;
-    m_kUnknown3C.x = FLT_MAX;
-    m_kUnknown3C.y = 0.0f;
-    m_kUnknown3C.z = 0.0f;
+    m_kHomePosition.x = FLT_MAX;
+    m_kHomePosition.y = 0.0f;
+    m_kHomePosition.z = 0.0f;
     m_kUnknown48 = NiPoint3::ZERO;
 }
 

@@ -118,12 +118,9 @@ int Faction::GetReaction(Faction* pFaction) {
 }
 
 // A reaction of 0 removes the entry.
-// NOT MATCHING YET (0x004ad720): the original copies this to ebp and branches
-// before pushing esi and edi; here the pushes come first. Tried: early return,
-// several loop and declaration shapes, the body in an inline helper behind the
-// null check, the search as a helper, and the list through a pointer or getter.
 void Faction::SetReaction(Faction* pFaction, int iReaction) {
     if (pFaction) {
+        bool bFound = false;
         for (IteratedList::Node* p = m_kReactions.GetFirst(); p; p = m_kReactions.GetNext()) {
             FactionReaction* pReaction = (FactionReaction*)p->m_pData;
             if (pReaction->m_pFaction == pFaction) {
@@ -133,11 +130,11 @@ void Faction::SetReaction(Faction* pFaction, int iReaction) {
                 } else {
                     pReaction->m_iReaction = iReaction;
                 }
-                SetObjectModified(true);
-                return;
+                bFound = true;
+                break;
             }
         }
-        if (iReaction) {
+        if (!bFound && iReaction) {
             FactionReaction* pReaction = new FactionReaction;
             pReaction->m_pFaction = pFaction;
             pReaction->m_iReaction = iReaction;

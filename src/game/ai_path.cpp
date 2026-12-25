@@ -142,7 +142,7 @@ void AIPath::Follow() {
         }
     }
     if (m_bFinished) {
-        m_pActor->ResumeAfterCast(0);
+        m_pActor->StopFleeing(PATH_FAILURE_NONE);
         return;
     }
     if (!m_bHasNextPoint) {
