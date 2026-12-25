@@ -25,6 +25,19 @@ enum {
     ANIM_GROUP_SWIM_DEATH_KNOCK_OUT = 0x28
 };
 
+// The group each weapon type is held and used with.
+enum {
+    ANIM_GROUP_HAND_TO_HAND = 0x89,
+    ANIM_GROUP_CROSSBOW = 0x8A,
+    ANIM_GROUP_BOW_AND_ARROW = 0x8B,
+    ANIM_GROUP_THROW_WEAPON = 0x8C,
+    ANIM_GROUP_WEAPON_ONE_HAND = 0x8D,
+    ANIM_GROUP_WEAPON_TWO_HAND = 0x8E,
+    ANIM_GROUP_WEAPON_TWO_WIDE = 0x8F,
+    ANIM_GROUP_SHIELD = 0x90,
+    ANIM_GROUP_PICK_PROBE = 0x91
+};
+
 // What kind of attack each group is, if it is one. Working names, from the
 // groups that have them.
 enum {

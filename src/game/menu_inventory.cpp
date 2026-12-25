@@ -7,6 +7,7 @@
 #include <string>
 #include <game/actor.h>
 #include <game/alchemy.h>
+#include <game/anim_group.h>
 #include <game/animation_data.h>
 #include <game/armor.h>
 #include <game/audio_controller.h>
@@ -60,14 +61,6 @@ void UI_SetMultiFillBar(int iCurrent, int iMax, float fRed, float fGreen, float 
 void FUN_00595350(Element* pElement);           // 0x00595350
 void UI_ShowRepairMenu(InventoryTile* pTile);   // 0x0060d580: with a repair tool's tile; working name
 bool UI_OpenRepairOrEnchant();                  // 0x005d07d0
-
-// Animation groups of the weapon types that leave the shield alone.
-enum {
-    ANIM_GROUP_THROW_WEAPON = 0x8C,
-    ANIM_GROUP_WEAPON_ONE_HAND = 0x8D
-};
-
-const int ARMOR_SLOT_SHIELD = 8;
 
 // ItemData::m_iSoul when it is not a soul but an unset charge (-1.0f).
 const int CHARGE_UNSET = 0xBF800000;

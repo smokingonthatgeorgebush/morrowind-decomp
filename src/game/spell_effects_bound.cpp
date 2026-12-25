@@ -1,6 +1,7 @@
 // Ending the items a magic effect created, such as a bound weapon. Kept apart
 // from the spell effect handlers, which call it without inlining it.
 #include <game/actor.h>
+#include <game/anim_group.h>
 #include <game/armor.h>
 #include <game/ai_package.h>
 #include <game/ai_planner.h>
@@ -47,8 +48,9 @@ bool EquipBoundWeapon(MagicEffectInstance* pInstance, const char* pcWeaponID) {
             }
             // A two-handed weapon takes the shield's and the light's hand.
             unsigned char ucGroup = g_aucWeaponTypeAnimationGroups[pWeapon->m_cWeaponType];
-            if (ucGroup == 0x8E || ucGroup == 0x8F || ucGroup == 0x8B) {
-                EquipmentStack* pShield = pActor->GetEquippedArmorBySlot(8);
+            if (ucGroup == ANIM_GROUP_WEAPON_TWO_HAND || ucGroup == ANIM_GROUP_WEAPON_TWO_WIDE
+                || ucGroup == ANIM_GROUP_BOW_AND_ARROW) {
+                EquipmentStack* pShield = pActor->GetEquippedArmorBySlot(ARMOR_SLOT_SHIELD);
                 if (pShield) pInstance->m_pLastUsedShield = EquipmentStack::CanonicalCopy(pShield);
                 EquipmentStack* pLight = pActor->GetEquippedLight();
                 if (pLight) pInstance->m_pLastUsedLight = EquipmentStack::CanonicalCopy(pLight);
@@ -171,12 +173,9 @@ inline void RestoreStack(MagicEffectInstance* pInstance, MobileActor* pMobile, E
     }
 }
 
-// NOT MATCHING YET (0x00465f80): one byte short. In the last-used armour block
-// the original tests the stack field in memory and reads it again for the
-// compare; ours keeps it in edx. Tried: the block through an inline taking the
-// field by reference, both compare orders, a nested if, and the test through
-// m_apStacks[3]. The third RestoreStack is written out because the inline
-// budget runs out there (its delete becomes a call).
+// Removes the pieces a Bound effect created and puts back on what they
+// replaced. m_pLastUsedArmor is stack 3, so its own block at the end finds it
+// already freed and cleared.
 void RemoveBoundArmor(MagicEffectInstance* pInstance) {
     MobileActor* pMobile = (MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject();
     if (!pInstance->m_apCreatedData[0]) return;
@@ -212,7 +211,7 @@ void RemoveBoundArmor(MagicEffectInstance* pInstance) {
         pInstance->m_pLastUsedLight = 0;
     }
     if (pInstance->m_pLastUsedArmor) {
-        if (pInstance->m_pLastUsedEnchItem && pInstance->m_pLastUsedArmor->m_pObject == pInstance->m_pLastUsedEnchItem->m_pObject) {
+        if (pInstance->m_pLastUsedEnchItem && pInstance->GetStack(3)->m_pObject == pInstance->m_pLastUsedEnchItem->m_pObject) {
             EquipmentStack* pEnchanted = &pMobile->m_kCurrentEnchantedItem;
             if (!pEnchanted || !pEnchanted->m_pObject) {
                 MagicSourceCombo* pSpell = &pMobile->m_kCurrentSpell;

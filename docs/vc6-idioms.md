@@ -2243,3 +2243,24 @@ one byte shorter; `?:` and an inline helper store the result first
 with a converting constructor, built from another type (`Vector3` from `NiPoint3`).
 A plain copy of the same type loads ahead of the stores
 (`Creature::CloneNewModelWithBodyParts`).
+
+## Three endings: a literal true, a literal false and the variable
+
+A function that zeroes a bool register at the top, returns it (`mov al,bl`) on one
+path, and has separate `mov al,1` and `xor al,al` endings on others, holds an inline
+helper with literal returns: `if (p && Helper(p)) bResult = true; return bResult;`.
+Written out by hand, the variable is folded into a constant and its register is gone
+(`SwapBoundArmor`).
+
+## Getters that make two branches share one ending
+
+When both branches load the same kind of pointer and ours repeats the function's
+ending after each, read the pointers through inline getters
+(`pMobile->GetReference()->GetSceneNode()`) instead of the fields. VC6 then joins the
+branches before the test that follows (`CanEndWaterWalking`).
+
+## A field tested in memory and read again
+
+`cmp [esi+28h],ebx; ...; mov ecx,[esi+28h]` where ours loads the field once and keeps
+it: the second read goes through an inline getter, for example an indexed one over the
+same fields (`GetStack(3)` in `RemoveBoundArmor`).

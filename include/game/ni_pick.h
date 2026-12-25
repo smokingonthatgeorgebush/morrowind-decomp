@@ -39,7 +39,8 @@ struct NiPick {
     NiPick();                                                 // 0x006f2df0
     ~NiPick();                                                // 0x006f2ea0
     void ClearResults();                                      // 0x006f2f80: working name
-    bool PickObjects(const NiPoint3& kOrigin, const NiPoint3& kDirection, bool bAppend, bool bUnknown);   // 0x006f3050
+    // Hits further away than fMaxDistance are left out; 0 means no limit.
+    bool PickObjects(const NiPoint3& kOrigin, const NiPoint3& kDirection, bool bAppend, float fMaxDistance);   // 0x006f3050
 
     PickType m_ePickType;               // +0x00
     SortType m_eSortType;               // +0x04

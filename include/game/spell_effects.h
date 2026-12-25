@@ -37,10 +37,14 @@ struct MagicEffectInstance {
             EquipmentStack* m_pLastUsedLight;     // +0x30
             EquipmentStack* m_pLastUsedEnchItem;  // +0x34
         };
+        // Vampirism: the number of the head the actor had before.
+        int m_iHeadNumber;                        // +0x1C
         // The same seven, indexed: bound armour keeps a left-hand piece's
         // stacks at 0 and 2 and any other piece's at 1 and 3.
         EquipmentStack* m_apStacks[7];            // +0x1C
     };
+
+    EquipmentStack* GetStack(int iIndex) { return m_apStacks[iIndex]; }
 };
 MW_ASSERT_SIZE(MagicEffectInstance, 0x38);
 
