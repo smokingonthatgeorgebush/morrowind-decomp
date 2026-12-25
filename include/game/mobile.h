@@ -563,6 +563,8 @@ public:
     void StartPursuit(MobileActor* pTarget, int iUnknown);     // 0x0052fa00
     // True once it is there, or cannot walk.
     bool WalkTo(NiPoint3* pPoint);                             // 0x00547e30
+    void StartPathTo(struct Vector3 kPoint);                   // 0x00530040: plans a path; working name
+    void CreateAnimationController();                          // 0x005216b0: working name
     bool FoundUsableFloor();                                   // 0x0052d420
     void ActivateAbilities();                                  // 0x0052c9b0
     void BurnOutLight();                                       // 0x00525100
@@ -956,6 +958,7 @@ public:
     // Working names. What the next and previous spell keys do.
     void ReadyNextMagic();                                     // 0x0056c4e0
     void ReadyPreviousMagic();                                 // 0x0056c690
+    void SetupCameras();                                       // 0x00566500 (MWSE)
     void UpdateFirstPersonBody();                              // 0x005684e0: working name
     float GetNightEye();                                       // 0x0056b8a0: working name
     void SetMarkLocation();                                    // 0x0056b710: working name
@@ -1062,14 +1065,15 @@ class MobileProjectile : public MobileObject {
 public:
     MobileProjectile(Reference* pReference, MobileActor* pFiringActor);   // 0x00572340
     virtual ~MobileProjectile();                               // 0x00 (override): 0x00572600
+    virtual void CreateSceneLight();                           // 0x94 (override): 0x00573fd0
     virtual void InitStats(float fSwing, float fDamage);       // 0x98
-    virtual void InitPhysics();                                // 0x9C
+    virtual void InitPhysics(float fSwing, float fDamage);     // 0x9C: 0x005733e0
     virtual void SerializeExtraData(char* pcRecord);           // 0xA0
     virtual bool OnObjectCollision(int iCollision, bool b);    // 0x84 (overrides)
     virtual bool OnTerrainCollision(int iCollision);           // 0x88 (overrides)
     virtual bool OnWaterCollision(int iCollision);             // 0x8C (overrides)
 
-    void MoveToCollision(Collision* pCollision);                  // moves to the collision point
+    void CastAreaEnchantment(Collision* pCollision);           // 0x00573670: working name
 
     MobileActor* m_pFiringActor;           // +0x80
     Weapon* m_pFiringWeapon;               // +0x84

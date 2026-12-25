@@ -26,7 +26,7 @@ void ActorAnimationController::Reset() {
     m_iUnknown9C = 0;
     m_ucUnknown98 = 0xFF;
     m_ucUnknown99 = 0xFF;
-    *(unsigned char*)&m_cAnimGroupUnknown = 0xFF;
+    m_ucAttackAnimGroup = 0xFF;
     m_fAttackFollowTiming = -1.0f;
 }
 

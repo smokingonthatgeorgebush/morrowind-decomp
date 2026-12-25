@@ -409,7 +409,7 @@ bool __cdecl Cell::LoadReference(Reference* pReference, TES3File* pFile, bool bM
                 pAnim = pMobile->m_cActorType == 2 ? new PlayerAnimationController : new ActorAnimationController;
                 pAnim->m_pMobileActor = pMobile;
             }
-            pFile->ReadChunkData(&pAnim->m_cAnimGroupUnknown, 0x2C);   // up to m_fAttachTiming
+            pFile->ReadChunkData(&pAnim->m_ucAttackAnimGroup, 0x2C);   // up to m_fAttachTiming
             pMobile->SetAnimationController(pAnim);
             break;
         }

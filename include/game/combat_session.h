@@ -37,6 +37,9 @@ float GetHeightDifference(const NiPoint3* pFirst, const NiPoint3* pSecond);   //
 float GetDistanceToActorBounds(MobileActor* pActor, MobileActor* pTarget, bool bKeepHeight);   // 0x0053add0
 // Whether the first actor can strike the second, and from how far.
 bool IsInStrikingRange(MobileActor* pActor, MobileActor* pTarget, float* pfRange, int iUnknown);   // 0x00554e50
+// How far a strike from a point reaches the target; 0 for not at all. Working
+// name.
+float GetHitDistance(MobileActor* pAttacker, MobileActor* pTarget, NiPoint3* pFrom, float* pfRange, NiPoint3* pAngle);   // 0x00554f20
 // Whichever of the actor's speeds applies to how it is moving. Working name.
 float GetCurrentMoveSpeed(MobileActor* pActor);                  // 0x00548d20
 
@@ -87,6 +90,10 @@ public:
     int Dodge(MobileActor* pActor);                                  // 0x00549b80
     int Aim(MobileActor* pActor);                                    // 0x00549c70
     int CheckVerticalReach(MobileActor* pActor);                     // 0x00549ce0
+    int Flee(MobileActor* pActor);                                   // 0x00549da0
+    int Attack(MobileActor* pActor);                                 // 0x0054a290
+    int CastWithinReach(MobileActor* pActor);                        // 0x0054a500
+    int Cast(MobileActor* pActor);                                   // 0x0054a670
     // Targets the closest actor, the player counting as closer than it is.
     int PickNearestTarget(MobileActor* pActor);                      // 0x00549fb0
     int ReadyWeapon(MobileActor* pActor);                            // 0x0054a0b0
@@ -112,8 +119,8 @@ public:
     float m_fBestSpellWeight;        // +0x2C
     float m_fBestPotionWeight;       // +0x30
     std::list<Spell*> m_kSpells;     // +0x34
-    int m_iUnknown40;                // +0x40
-    int m_iUnknown44;                // +0x44
+    float m_fAttackTimer;            // +0x40: seconds since the last attack; working name
+    float m_fAttackDelay;            // +0x44: how long to wait; working name
     signed char m_cHasPotions;       // +0x48: -1 until looked for
     signed char m_cHasSpells;        // +0x49
     signed char m_cHasEnchantedItems;   // +0x4A
