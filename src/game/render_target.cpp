@@ -7,24 +7,6 @@
 #include <ni/NiClasses.h>
 #include <ni/NiRenderer.h>
 
-void WorldControllerRenderTarget::UnlockRenderTarget(D3DLockedRect* pLocked, bool bWriteBack) {   // 0x0042f620
-    NiRenderer* pRenderer = m_spRenderer;
-    Direct3DDevice* pDevice =
-        ((DX8RendererView*)(pRenderer ? (IsKindOf(pRenderer, &NiDX8Renderer::m_RTTI) ? pRenderer : 0) : 0))->m_pDevice;
-    if (m_pMemorySurface) {
-        if (m_pMemorySurface->UnlockRect()) DebugTrace("OffscreenSceneGraph error: Could not unlock local rect");
-        if (bWriteBack) {
-            if (pDevice->CopyRects(m_pMemorySurface, 0, 0, m_pTextureSurface, 0)) {
-                DebugTrace("OffscreenSceneGraph error: Could not copy to texture memory");
-            }
-        }
-        if (m_pMemorySurface->Release()) DebugTrace("OffscreenSceneGraph error: local surface was released but not freed!");
-    }
-    m_pMemorySurface = 0;
-    m_pTextureSurface->Release();
-    delete pLocked;
-}
-
 // The copy is made opaque; nothing drawn to the target sets its alpha.
 void WorldControllerRenderTarget::UpdateReadback(bool bSkip) {   // 0x0042f6f0
     if (!bSkip) {

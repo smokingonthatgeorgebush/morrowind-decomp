@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
+#include <game/debug.h>
 #include <game/load_screen_manager.h>
 #include <game/screen_polygon.h>
 #include <game/util.h>
@@ -26,6 +27,24 @@ void LoadScreenManager::StopMovie(bool bUnknown) {   // 0x00458cc0
         (NiCamera*)g_pWorldController->m_kWorldCamera.m_kCameraData.GetCamera()) {
         g_pWorldController->m_pRenderer->SetBackgroundColor(g_kPaletteBlack);
     }
+}
+
+void LoadScreenManager::LockMovie() {   // 0x00458d70
+    if (m_uiLockDepth) {
+        m_uiLockDepth++;
+        return;
+    }
+    m_uiLockDepth = 1;
+    if (m_pMovie) m_pMovie->m_kCriticalSection.Enter("na");
+}
+
+void LoadScreenManager::UnlockMovie() {   // 0x00458da0
+    if (m_uiLockDepth <= 0) {
+        ReportWarning("Your MoviePlayer Critical Sections Are Screwed.");
+        return;
+    }
+    m_uiLockDepth--;
+    if (m_uiLockDepth == 0 && m_pMovie) m_pMovie->m_kCriticalSection.Leave();
 }
 
 // Every movie and picture is drawn with this camera.

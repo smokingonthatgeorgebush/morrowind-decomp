@@ -1,11 +1,45 @@
-// MobileActor::StartPathTo.
+// MobileActor: turning on the spot and setting off to a point.
 #include <float.h>
+#include <math.h>
 #include <game/ai_position.h>
 #include <game/cell.h>
 #include <game/mobile.h>
 #include <game/path_search.h>
 #include <game/reference.h>
 #include <game/vector3.h>
+
+#define RAD_TO_DEG 57.295776f
+#define ABS(f) ((float)fabs(f))
+
+// Turns by up to 15 degrees towards a facing in radians, the shorter way round.
+// True once it needs no more turning.
+bool MobileActor::TurnToFacing(float fFacing) {   // 0x0052f540
+    bool bDone = true;
+    if (IsDyingOrDeadAnim() || !IsNotKnockedDownOrOut()) return true;
+    fFacing *= RAD_TO_DEG;
+    float fTurn = fFacing - GetFacing() * RAD_TO_DEG;
+    float fOtherWay;
+    if (fTurn < 0.0f) fOtherWay = fTurn + 360.0f;
+    else fOtherWay = -(360.0f - fTurn);
+    float fDegrees = ABS(fTurn) > ABS(fOtherWay) ? fOtherWay : fTurn;
+    if (ABS(fDegrees) > 1.0f) {
+        if (fDegrees > 15.0f) {
+            m_usMovementFlags |= 0x20;   // turning right
+            MobileActor::SetFacing(GetFacingOffsetByDegrees(15.0f));
+            bDone = false;
+        } else if (fDegrees < -15.0f) {
+            m_usMovementFlags |= 0x10;   // turning left
+            MobileActor::SetFacing(GetFacingOffsetByDegrees(-15.0f));
+            bDone = false;
+        } else {
+            MobileActor::SetFacing(GetFacingOffsetByDegrees(fDegrees));
+            m_usMovementFlags &= ~0x30;
+        }
+    } else {
+        m_usMovementFlags &= ~0x30;
+    }
+    return bDone;
+}
 
 // Remembers where the actor is and what it does, unless it is dying or already
 // busy with something that has to be remembered.
@@ -24,10 +58,8 @@ static inline void SaveStateToResume(MobileActor* pActor) {
 // Plans a way to a point over the cell's path grid and sets off. A point in
 // another exterior cell is reached through the path point closest to it, and
 // then one more. When there is no way, the actor resumes what it did before.
-// NOT MATCHING YET (0x00530040): 857 bytes against 838. All of it matches but the
-// exit: the original jumps to the one epilogue after setting the state, VC6
-// copies ours there. Tried: else chains, early returns, gotos, a do loop, the
-// reason in a variable, and an inline helper for the failures.
+// Must not come first in this file: VC6 then gives it several exits instead of
+// one (docs/vc6-idioms.md).
 void MobileActor::StartPathTo(Vector3 kPoint) {   // 0x00530040
     if (m_pPursuit) ResumeCombat();
     else SaveStateToResume(this);

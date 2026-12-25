@@ -11,13 +11,24 @@
 #include <game/world_controller.h>
 #include <mw/common.h>
 
+// Passed by value to the functions that draw the fog of war.
+struct RenderedTexturePointer : public NiPointer<RenderedTexture> {
+    RenderedTexturePointer(RenderedTexture* pTexture) : NiPointer<RenderedTexture>(pTexture) {}
+    RenderedTexturePointer(const RenderedTexturePointer& spOther);   // 0x0049bc80 (folded)
+};
+
 class WorldControllerRenderTarget : public WorldControllerRenderCamera {
 public:
     // Copies a texture to memory; null for this target's own. MWSE names.
     D3DLockedRect* LockRenderTarget(NiPointer<RenderedTexture> spTexture);            // 0x0042f3f0
     void UnlockRenderTarget(D3DLockedRect* pLocked, bool bWriteBack);                 // 0x0042f620
     unsigned char GetFogOfWarPixel(NiPointer<RenderedTexture> spTexture, float fX, float fY);   // 0x0042fe20
-    // Working names from here on. Reads the picture back into m_spReadbackTexture.
+    // Working names from here on. Clears a fog texture and draws a white square
+    // for every bit that is set in puiSeen, a map of 16 by 16 places.
+    void DrawFogOfWar(RenderedTexturePointer spTexture, const unsigned int* puiSeen, bool bSmallSquares);   // 0x0042fc60
+    // fSize is in places; the square is centred on its place.
+    void DrawFogSquare(RenderedTexturePointer spTexture, short sX, short sY, float fSize);   // 0x0042fa50
+    // Reads the picture back into m_spReadbackTexture.
     void UpdateReadback(bool bSkip);                                                  // 0x0042f6f0
     void CopyToReadback(D3DLockedRect* pLocked);                                      // 0x0042f830
     NiPointer<RenderedTexture> CreateFogTexture();                                    // 0x0042f9d0

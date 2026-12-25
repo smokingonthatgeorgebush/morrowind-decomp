@@ -6184,14 +6184,6 @@
           "name": "?FindData@ListFlagSetter@@QAEPAXPAX@Z"
         },
         {
-          "address": "0x00458d70",
-          "name": "?Lock@MovieLock@@QAEXXZ"
-        },
-        {
-          "address": "0x00458da0",
-          "name": "?Unlock@MovieLock@@QAEXXZ"
-        },
-        {
           "address": "0x0050e020",
           "name": "?SetMatrix@MatrixHolder2C@@QAEXABVNiMatrix3@@@Z"
         }
@@ -118683,10 +118675,6 @@
       "module": "game",
       "functions": [
         {
-          "address": "0x0042f620",
-          "name": "?UnlockRenderTarget@WorldControllerRenderTarget@@QAEXPAUD3DLockedRect@@_N@Z"
-        },
-        {
           "address": "0x0042f6f0",
           "name": "?UpdateReadback@WorldControllerRenderTarget@@QAEX_N@Z"
         },
@@ -118847,6 +118835,14 @@
           "name": "?StopMovie@LoadScreenManager@@QAEX_N@Z"
         },
         {
+          "address": "0x00458d70",
+          "name": "?LockMovie@LoadScreenManager@@QAEXXZ"
+        },
+        {
+          "address": "0x00458da0",
+          "name": "?UnlockMovie@LoadScreenManager@@QAEXXZ"
+        },
+        {
           "address": "0x00459420",
           "name": "?SetSplashImage@LoadScreenManager@@QAEXPBD@Z"
         },
@@ -118951,6 +118947,58 @@
         {
           "address": "0x00492ce0",
           "name": "?GetActionTime@AnimationGroup@@QAEMH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_start_path.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052f540",
+          "name": "?TurnToFacing@MobileActor@@QAE_NM@Z"
+        },
+        {
+          "address": "0x00530040",
+          "name": "?StartPathTo@MobileActor@@QAEXUVector3@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/render_target_lock.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0042f3f0",
+          "name": "?LockRenderTarget@WorldControllerRenderTarget@@QAEPAUD3DLockedRect@@V?$NiPointer@VRenderedTexture@@@@@Z"
+        },
+        {
+          "address": "0x0042f620",
+          "name": "?UnlockRenderTarget@WorldControllerRenderTarget@@QAEXPAUD3DLockedRect@@_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/render_target_fog.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0042fc60",
+          "name": "?DrawFogOfWar@WorldControllerRenderTarget@@QAEXURenderedTexturePointer@@PBI_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/crime_event.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0051f250",
+          "name": "??0CrimeEvent@@QAE@XZ"
+        },
+        {
+          "address": "0x0051f3a0",
+          "name": "??0CrimeEvent@@QAE@ABV0@@Z"
         }
       ]
     },
@@ -121383,16 +121431,6 @@
         {
           "address": "0x0052e8b0",
           "name": "?UpdateCorpseFloatingUp@MobileActor@@QAEXXZ"
-        }
-      ]
-    },
-    {
-      "source": "src/game/mobile_actor_turning.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x0052f540",
-          "name": "?TurnToFacing@MobileActor@@QAE_NM@Z"
         }
       ]
     },
