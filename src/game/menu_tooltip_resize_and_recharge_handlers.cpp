@@ -1,8 +1,9 @@
 // The effect help tooltips of the enchanting and spellmaking menus, the help
-// menu's resize and the lockpick roll. Function names are working names.
+// menu's resize and the soul gem recharge roll. Function names are working names.
 #include <stdlib.h>
 #include <game/game.h>
 #include <game/mobile.h>
+#include <game/skill.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
 
@@ -117,22 +118,23 @@ bool UI_SizeHelpToCorner(Element* pElement) {   // 0x0063f8b0
 }
 
 int TES3_Rand(unsigned int uiSeed);         // 0x0047b3b0
-struct FatigueHolder {
-    float GetFatigueTerm();                     // 0x00527610: working name
-};
 
-float UI_RollLockpick() {                       // 0x0060ee80
-    float fSkill = g_pWorldController->GetMobilePlayer()->GetSkillValue(9);
-    float fLuck = g_pWorldController->GetMobilePlayer()->m_akAttributes[7].GetCurrent() * 0.1f;
+// The roll for recharging an enchanted item with a soul gem: 0 if it fails,
+// else the part of the soul's charge that goes into the item. Intelligence
+// adds up to 20. Luck adds up to 10, but above 100 it adds only 1, as in the
+// original.
+float UI_RollSoulGemRecharge() {                // 0x0060ee80
+    float fSkill = g_pWorldController->GetMobilePlayer()->GetSkillValue(SKILL_ENCHANT);
+    float fLuck = g_pWorldController->GetMobilePlayer()->m_akAttributes[ATTRIBUTE_LUCK].GetCurrent() * 0.1f;
     if (fLuck > 10.0f || fLuck < 1.0f) fLuck = 1.0f;
-    float fIntelligence = g_pWorldController->GetMobilePlayer()->m_akAttributes[1].GetCurrent() * 0.2f;
+    float fIntelligence = g_pWorldController->GetMobilePlayer()->m_akAttributes[ATTRIBUTE_INTELLIGENCE].GetCurrent() * 0.2f;
     if (fIntelligence > 20.0f) {
         fIntelligence = 20.0f;
     } else if (fIntelligence < 1.0f) {
         fIntelligence = 1.0f;
     }
     float fChance = (fIntelligence + fLuck + fSkill)
-        * ((FatigueHolder*)g_pWorldController->GetMobilePlayer())->GetFatigueTerm();
+        * g_pWorldController->GetMobilePlayer()->GetFatigueTerm();
     int iRoll = TES3_Rand(0) % 100;
     float fRoll = (float)iRoll;
     if (fRoll <= fChance) return fRoll / fChance;

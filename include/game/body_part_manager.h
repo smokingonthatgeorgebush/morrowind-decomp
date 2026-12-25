@@ -135,10 +135,6 @@ public:
     void ShowLight(BaseObject* pLight);                                           // 0x00473970
     // Only notes the light, for UpdateForReference to show. Working name.
     void SetCarriedLight(BaseObject* pLight);                                     // 0x00473930
-    // reference.cpp still calls them by these names.
-    void FUN_00473170(BaseObject* pWeapon);
-    void FUN_00473650(BaseObject* pShield, BodyPart* pPart);
-    void FUN_00473970(BaseObject* pLight);
     // Makes the models of what the layers hold; the outermost layer shows.
     void UpdateForReference(Reference* pReference);                               // 0x00473ea0
     // Where the weapon's own animation is: how far a bow is drawn. Working name.

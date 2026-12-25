@@ -1,11 +1,8 @@
 // How fast a fighting actor moves just now.
 #include <game/combat_session.h>
 
-// NOT MATCHING YET (0x00548d20): the original pushes ebx only after the null
-// check (139 bytes against 138); reordering the three flags did not move it.
 // The flying speed is worked out and then not used, as in the original.
-float GetCurrentMoveSpeed(MobileActor* pActor) {
-    if (!pActor) return 0.0f;
+static inline float CalculateCurrentSpeed(MobileActor* pActor) {
     bool bFlying = false;
     bool bSwimming = false;
     bool bRunning = false;
@@ -19,4 +16,9 @@ float GetCurrentMoveSpeed(MobileActor* pActor) {
     }
     if (bRunning) return pActor->CalculateRunSpeed();
     return pActor->CalculateWalkSpeed();
+}
+
+float GetCurrentMoveSpeed(MobileActor* pActor) {   // 0x00548d20
+    if (!pActor) return 0.0f;
+    return CalculateCurrentSpeed(pActor);
 }

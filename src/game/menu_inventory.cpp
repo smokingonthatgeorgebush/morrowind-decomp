@@ -58,7 +58,6 @@ void UI_UpdateArmorRating();                    // 0x005cdc30
 void UI_ReadyFirstAmmo();                       // 0x005d13b0
 void UI_EatIngredient(BaseObject* pItem, ItemData* pItemData, int iCount);   // 0x005d1b40: working name
 void UI_SetMultiFillBar(int iCurrent, int iMax, float fRed, float fGreen, float fBlue);   // 0x005f5410
-void FUN_00595350(Element* pElement);           // 0x00595350
 void UI_ShowRepairMenu(InventoryTile* pTile);   // 0x0060d580: with a repair tool's tile; working name
 bool UI_OpenRepairOrEnchant();                  // 0x005d07d0
 
@@ -533,7 +532,7 @@ bool UI_EquipInventoryTileToPlayer(InventoryTile* pTile, int iUnknown) {   // 0x
                         Element* pMessage = UI_FindMenu(g_idMenuMessage);
                         g_pEnchantTile = pTile;
                         if (pMessage) pMessage->SetProperty((Property)(unsigned short)g_idMenuMessage_on_result, (int)UI_OpenRepairOrEnchant, 0x20);
-                        FUN_00595350(pMessage);
+                        UI_BringMenuToFront(pMessage);
                         g_bUpdateInventoryImage = true;
                         return true;
                     }

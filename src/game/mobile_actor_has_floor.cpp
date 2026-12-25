@@ -24,9 +24,6 @@ struct StaticDirection : public NiPoint3 {
     ~StaticDirection() {}
 };
 
-// All 474 bytes match (0x00528440), but it is not in build/units.json: the
-// destructor stub of s_kDown (0x00528620, _$E8 here) has to be listed with it,
-// and src/game/small_templates.cpp already lists that address.
 // Looks down from the actor's height above the point for something to stand on,
 // then at the land itself. Over water only a swimmer has a floor, or a walker
 // that walks on water.

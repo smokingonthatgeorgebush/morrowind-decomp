@@ -94,7 +94,7 @@ void UI_MoveMenuToFront(Element* pElement) {
 }
 
 // Working name: brings the element's top-level menu to the front of its parent.
-void FUN_00595350(Element* pElement) {
+void UI_BringMenuToFront(Element* pElement) {
     Element* pTop = pElement->GetTopLevelParent();
     pTop->MoveToParent(pTop->m_pParent, 0);
 }
@@ -117,16 +117,16 @@ extern UI_ID g_idPartDragMenu_main;         // 0x007D7908
 extern UI_ID g_idPartNonDragMenu_main;      // 0x007D7E50
 extern UI_ID g_idPartScrollPane_outer_frame;   // 0x007D81C0
 
-Element* FUN_0063cc30(Element* pElement) {
+Element* UI_GetDragMenuMain(Element* pElement) {
     return pElement->FindChild(g_idPartDragMenu_main);
 }
 
-void FUN_00642850(Element* pElement) {
-    pElement->FindChild(g_idPartNonDragMenu_main);
+Element* UI_GetNonDragMenuMain(Element* pElement) {
+    return pElement->FindChild(g_idPartNonDragMenu_main);
 }
 
-void FUN_00649cc0(Element* pElement) {
-    pElement->FindChild(g_idPartScrollPane_outer_frame);
+Element* UI_GetScrollPaneFrame(Element* pElement) {
+    return pElement->FindChild(g_idPartScrollPane_outer_frame);
 }
 
 // Tear the help menu down: clear the request flag, find the 0x8105 menu,

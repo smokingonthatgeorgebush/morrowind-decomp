@@ -1,4 +1,5 @@
 // CombatSession: looking through the inventory.
+#include <game/anim_group.h>
 #include <game/combat_session.h>
 #include <game/actor.h>
 #include <game/alchemy.h>
@@ -39,7 +40,7 @@ bool CombatSession::CanUseLauncher(const EquipmentStack* pStack) {
     if (m_iSelectedAction == 2 || (m_iSelectedAction > 3 && m_iSelectedAction <= 5)) return false;
     if (pStack) {
         unsigned char ucGroup = g_aucWeaponTypeAnimationGroups[((Weapon*)pStack->m_pObject)->m_cWeaponType];
-        if (ucGroup >= 0x8C && ucGroup <= 0x8D) bResult = true;
+        if (ucGroup >= ANIM_GROUP_THROW_WEAPON && ucGroup <= ANIM_GROUP_WEAPON_ONE_HAND) bResult = true;
     }
     return bResult;
 }
