@@ -88,6 +88,11 @@ bool __cdecl UI_DeleteSpellClick(Element* pSource) {   // 0x005e6020
 
 // NOT MATCHING YET (0x00610170): 273 bytes against 276; the original pops the
 // menu creation's argument on its own and ours merges it into the next call's.
+// All 11 functions that create a menu and then call UI_RestoreSavedLayout pop it
+// early; the three that only call UI_RestoreSavedLayout have nothing to pop. No
+// effect: loops, switch, goto and try around the creation, a second local, a
+// conditional expression, inline helpers around either call, and other forms of
+// the test on UI_RestoreSavedLayout's result.
 void __cdecl UI_OpenRestMenu(int iMode) {   // 0x00610170
     if (g_pWorldController->m_pGvarCharGenState->m_fValue == 0.0f) g_iUnknown7D5BB8 = 1;
     if (g_iUnknown7D5BB8) {

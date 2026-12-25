@@ -2,8 +2,7 @@
 #include <game/ai_package.h>
 #include <game/combat_session.h>
 #include <game/iterated_list.h>
-#include <game/mobile.h>
-#include <game/reference.h>
+#include <game/mobile_active.h>
 #include <game/world_controller.h>
 
 void MobileActor::EndCombatWithPlayer() {
@@ -42,10 +41,7 @@ static inline MobileActor* FindActiveActor(IteratedList* pList) {
     IteratedList::Node* pSavedCursor = pList->m_pCursor;
     for (IteratedList::Node* pNode = pList->GetFirst(); pNode; pNode = pList->GetNext()) {
         MobileActor* pActor = (MobileActor*)pNode->m_pData;
-        if (!pActor) continue;
-        bool bActive = (pActor->m_uiActorFlags >> 2) & 1;
-        if (bActive && pActor->m_pReference && pActor->m_pReference->GetDisabled()) continue;
-        if (bActive) {
+        if (pActor && pActor->IsActiveInline()) {
             pList->m_pCursor = pSavedCursor;
             return pActor;
         }
@@ -54,13 +50,11 @@ static inline MobileActor* FindActiveActor(IteratedList* pList) {
     return 0;
 }
 
-// NOT MATCHING YET (0x00558720): 2 bytes short. Ours keeps a zero in ebx
-// from the start (for bForce = false and the zero arguments), which pushes
-// the search's active flag into a stack byte: the early-return "is active"
-// spill family, a dead end this cycle. The original only zeroes ebx for the
-// deletes, and compares the friend's +0x224 as an int. Tried: if, ternary and
-// comparison forms of the reused argument, a target-clearing helper, a
-// reference setter for the attack state, and an inline friend search.
+// NOT MATCHING YET (0x00558720): 3 bytes long. The original zeroes ebx for the
+// three deletes (cmp edi,ebx; mov [esi+1B8h],ebx), ours writes the zeros out;
+// and the friend search's two exits are laid out in another order. Tried: a
+// single exit from the search, the friend's +0x224 in a local or returned by a
+// helper, nested tests, and clearing the combat flag with SetActorFlags.
 // Leaves combat; with bForce false, an actor that finds a new target keeps
 // fighting. The argument is reused: past the target search it is "not the
 // player", which also decides whether the equipped constant effects go.

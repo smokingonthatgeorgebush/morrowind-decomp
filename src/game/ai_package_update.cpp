@@ -42,10 +42,6 @@ void AIPackageEscort::Update() {
 
 // Remembers where the followed actor went, one point every time it got 128
 // units farther than the distance to keep.
-// NOT MATCHING YET (0x00536030): 6 bytes long. The original calls the copy
-// constructor of the new list node (0x00653de0), ours inlines it. Tried
-// push_back, insert at the end with and without a count, both in helpers, the
-// distance through a getter and other orders of the branches.
 void AIPackageFollow::Update() {
     if (IsRunning() && !m_bDone) {
         if (IsDurationOver() && m_bDone) return;

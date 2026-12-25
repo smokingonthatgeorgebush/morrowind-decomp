@@ -2191,3 +2191,11 @@ With `m_pCollisions[i]` written out each time the two swap places
 argument: `Enter(IsInSimulation(p) && p->GetDisabled() ? false : IsInSimulation(p))`.
 An inline function returning the same thing stores the flag on the stack first
 (`MobileProjectile`'s copy constructor).
+
+## One load of a flags field for two inline tests
+
+`mov edx,[ecx+10h]; mov eax,edx; shr eax,2; ...; shr edx,10h` reads the field once
+for `IsActiveInline()` and the test after it. This needs the object in a local
+(`MobileActor* pMobile = pPlanner->m_pMobileActor;`) and the second test behind a
+getter; with the object read through its owner each time, the flag is spilled and
+the field loaded again (`ProcessManager::IsFighting`).

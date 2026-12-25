@@ -1,4 +1,4 @@
-// MobileActor's active test, for the callers that inline it.
+// The active test of mobile objects, for the callers that inline it.
 #ifndef GAME_MOBILE_ACTIVE_H
 #define GAME_MOBILE_ACTIVE_H
 
@@ -14,6 +14,12 @@ static inline bool IsInSimulation(const MobileObject* pMobile) {
 inline bool MobileActor::IsActiveInline() {
     if (IsInSimulation(this) && m_pReference && m_pReference->GetDisabled()) return false;
     return IsInSimulation(this);
+}
+
+// The same for any mobile object.
+static inline bool IsActive(const MobileObject* pMobile) {
+    if (IsInSimulation(pMobile) && pMobile->m_pReference && pMobile->m_pReference->GetDisabled()) return false;
+    return IsInSimulation(pMobile);
 }
 
 #endif // GAME_MOBILE_ACTIVE_H
