@@ -3,8 +3,7 @@
 #include <game/ai_planner.h>
 #include <game/crime_event.h>
 #include <game/mob_manager.h>
-#include <game/mobile.h>
-#include <game/reference.h>
+#include <game/mobile_active.h>
 #include <game/object_type.h>
 #include <ni/NiCollisionGroup.h>
 #include <ni/NiNode.h>
@@ -68,10 +67,6 @@ void ProcessManager::CheckPlayerDist() {
     m_kCriticalSection.Leave();
 }
 
-// NOT MATCHING YET (0x0056f810): the original keeps the inlined
-// MobileActor::IsActive flag in bl and the saved cursor on the stack; VC6
-// gives us ebx for the cursor and spills the flag (same issue as the spell
-// projectile collision handlers).
 bool ProcessManager::CheckIfCanRest() {
     m_kCriticalSection.Enter("ProcessManager::CheckIfCanRest");
     IteratedList::Node* pCursor = m_kAIPlanners.m_pCursor;
@@ -80,12 +75,7 @@ bool ProcessManager::CheckIfCanRest() {
         if (pPlanner) {
             MobileActor* pMobile = pPlanner->m_pMobileActor;
             if (pMobile) {
-                bool bActive = (pMobile->m_uiActorFlags >> 2) & 1;
-                if (bActive && pMobile->m_pReference) {
-                    bool bDisabled = (pMobile->m_pReference->m_uiObjectFlags >> 11) & 1;
-                    if (bDisabled) bActive = false;
-                }
-                if (bActive && !pPlanner->AllowRestingNear()) {
+                if (pMobile->IsActiveInline() && !pPlanner->AllowRestingNear()) {
                     m_kAIPlanners.m_pCursor = pCursor;
                     m_kCriticalSection.Leave();
                     return false;
@@ -98,48 +88,36 @@ bool ProcessManager::CheckIfCanRest() {
     return true;
 }
 
-// A copy of MobileActor::IsActive, which these loops inline.
-static inline bool IsMobileActive(MobileActor* pMobile) {
-    bool bActive = (pMobile->m_uiActorFlags >> 2) & 1;
-    if (bActive && pMobile->m_pReference) {
-        bool bDisabled = (pMobile->m_pReference->m_uiObjectFlags >> 11) & 1;
-        if (bDisabled) bActive = false;
-    }
-    return bActive;
-}
-
-// NOT MATCHING YET (0x0056f1d0): the inlined activity test, as in CheckIfCanRest.
 void ProcessManager::ResetConstantVelocities() {
     if (m_pMobilePlayer->m_pAIPlanner) m_pMobilePlayer->m_pAIPlanner->StopImpulse();
     m_kCriticalSection.Enter("ProcessManager::ResetConstantVelocities");
     for (IteratedList::Node* p = m_kAIPlanners.GetFirst(); p; p = m_kAIPlanners.GetNext()) {
         AIPlanner* pPlanner = (AIPlanner*)p->m_pData;
-        if (pPlanner && pPlanner->m_pMobileActor && IsMobileActive(pPlanner->m_pMobileActor)) pPlanner->StopImpulse();
+        if (pPlanner && pPlanner->m_pMobileActor && pPlanner->m_pMobileActor->IsActiveInline()) pPlanner->StopImpulse();
     }
     m_kCriticalSection.Leave();
 }
 
-// NOT MATCHING YET (0x0056f440): the inlined activity test, as in CheckIfCanRest.
 void ProcessManager::ResolveCollisions(float fDeltaTime) {
     if (m_pMobilePlayer->m_pAIPlanner) m_pMobilePlayer->m_pAIPlanner->ProcessCollisions(fDeltaTime);
     m_kCriticalSection.Enter("ProcessManager::ResolveCollisions");
     for (int i = 0; i < m_iActivePlannerCount; i++) {
         AIPlanner* pPlanner = m_apActivePlanners[i];
-        if (pPlanner && pPlanner->m_pMobileActor && IsMobileActive(pPlanner->m_pMobileActor)) {
+        if (pPlanner && pPlanner->m_pMobileActor && pPlanner->m_pMobileActor->IsActiveInline()) {
             pPlanner->ProcessCollisions(fDeltaTime);
         }
     }
     m_kCriticalSection.Leave();
 }
 
-// NOT MATCHING YET (0x0056f780): the inlined activity test, as in CheckIfCanRest.
 bool ProcessManager::IsFighting() {
     m_kCriticalSection.Enter("ProcessManager::IsFighting");
     IteratedList::Node* pCursor = m_kAIPlanners.m_pCursor;
     for (IteratedList::Node* p = m_kAIPlanners.GetFirst(); p; p = m_kAIPlanners.GetNext()) {
         AIPlanner* pPlanner = (AIPlanner*)p->m_pData;
-        if (pPlanner && pPlanner->m_pMobileActor && IsMobileActive(pPlanner->m_pMobileActor)
-            && pPlanner->m_pMobileActor->GetFlagInCombat()) {
+        if (!pPlanner) continue;
+        MobileActor* pMobile = pPlanner->m_pMobileActor;
+        if (pMobile && pMobile->IsActiveInline() && pMobile->GetFlagInCombat()) {
             m_kAIPlanners.m_pCursor = pCursor;
             m_kCriticalSection.Leave();
             return true;
@@ -150,40 +128,37 @@ bool ProcessManager::IsFighting() {
     return false;
 }
 
-// NOT MATCHING YET (0x0056f9e0): the inlined activity test, as in CheckIfCanRest.
 void ProcessManager::ResetMovement() {
     if (m_pMobilePlayer->m_pAIPlanner) m_pMobilePlayer->m_pAIPlanner->StopMovement();
     m_kCriticalSection.Enter("ProcessManager::ResetMovement");
     IteratedList::Node* pCursor = m_kAIPlanners.m_pCursor;
     for (IteratedList::Node* p = m_kAIPlanners.GetFirst(); p; p = m_kAIPlanners.GetNext()) {
         AIPlanner* pPlanner = (AIPlanner*)p->m_pData;
-        if (pPlanner && pPlanner->m_pMobileActor && IsMobileActive(pPlanner->m_pMobileActor)) pPlanner->StopMovement();
+        if (pPlanner && pPlanner->m_pMobileActor && pPlanner->m_pMobileActor->IsActiveInline()) pPlanner->StopMovement();
     }
     m_kAIPlanners.m_pCursor = pCursor;
     m_kCriticalSection.Leave();
 }
 
-// NOT MATCHING YET (0x0056fa80): the inlined activity test, as in CheckIfCanRest.
 void ProcessManager::ResetCollisionGroup() {
     if (m_pMobilePlayer->m_pAIPlanner) m_pMobilePlayer->m_pAIPlanner->ResetCollisionGroup();
     m_kCriticalSection.Enter("ProcessManager::ResetCollisionGroup");
     IteratedList::Node* pCursor = m_kAIPlanners.m_pCursor;
     for (IteratedList::Node* p = m_kAIPlanners.GetFirst(); p; p = m_kAIPlanners.GetNext()) {
         AIPlanner* pPlanner = (AIPlanner*)p->m_pData;
-        if (pPlanner && pPlanner->m_pMobileActor && IsMobileActive(pPlanner->m_pMobileActor)) pPlanner->ResetCollisionGroup();
+        if (pPlanner && pPlanner->m_pMobileActor && pPlanner->m_pMobileActor->IsActiveInline()) pPlanner->ResetCollisionGroup();
     }
     m_kAIPlanners.m_pCursor = pCursor;
     m_kCriticalSection.Leave();
 }
 
-// NOT MATCHING YET (0x00570ea0): the inlined activity test, as in CheckIfCanRest.
 void ProcessManager::ClampAllActors() {
     if (m_pMobilePlayer && m_pMobilePlayer->m_pAIPlanner) m_pMobilePlayer->m_pAIPlanner->ClearCollidingReference();
     m_kCriticalSection.Enter("ProcessManager::ClampAllActors");
     IteratedList::Node* pCursor = m_kAIPlanners.m_pCursor;
     for (IteratedList::Node* p = m_kAIPlanners.GetFirst(); p; p = m_kAIPlanners.GetNext()) {
         AIPlanner* pPlanner = (AIPlanner*)p->m_pData;
-        if (pPlanner && pPlanner->m_pMobileActor && IsMobileActive(pPlanner->m_pMobileActor)) pPlanner->ClearCollidingReference();
+        if (pPlanner && pPlanner->m_pMobileActor && pPlanner->m_pMobileActor->IsActiveInline()) pPlanner->ClearCollidingReference();
     }
     m_kAIPlanners.m_pCursor = pCursor;
     m_kCriticalSection.Leave();
@@ -228,12 +203,10 @@ void MobManager::RemoveAllMobs() {
     if (m_pProcessManager->m_pMobilePlayer) m_pProcessManager->m_pMobilePlayer->ResetCollisionGroup();
 }
 
-// NOT MATCHING YET (0x0056fb20): the inlined activity test spills its bool, as in
-// CheckIfCanRest.
 void ProcessManager::SinglecastMessage(CrimeEvent kEvent) {
     if (kEvent.m_pWitnesses->m_uiCount) {
         AIPlanner* pPlanner = (AIPlanner*)kEvent.m_pWitnesses->GetFirst()->m_pData;
-        if (pPlanner && pPlanner->m_pMobileActor && IsMobileActive(pPlanner->m_pMobileActor)) {
+        if (pPlanner && pPlanner->m_pMobileActor && pPlanner->m_pMobileActor->IsActiveInline()) {
             m_kCriticalSection.Enter("ProcessManager::SinglecastMessage");
             if (pPlanner == m_pMobilePlayer->m_pAIPlanner || m_kAIPlanners.Contains(pPlanner)) {
                 pPlanner->WitnessCrime(kEvent);
@@ -243,14 +216,12 @@ void ProcessManager::SinglecastMessage(CrimeEvent kEvent) {
     }
 }
 
-// NOT MATCHING YET (0x0056fbf0): the inlined activity test spills its bool, as in
-// CheckIfCanRest.
 void ProcessManager::MulticastMessage(CrimeEvent kEvent) {
     m_kCriticalSection.Enter("ProcessManager::MulticastMessage");
     IteratedList::Node* pCursor = m_kAIPlanners.m_pCursor;
     for (IteratedList::Node* p = m_kAIPlanners.GetFirst(); p; p = m_kAIPlanners.GetNext()) {
         AIPlanner* pPlanner = (AIPlanner*)p->m_pData;
-        if (pPlanner && pPlanner->m_pMobileActor && IsMobileActive(pPlanner->m_pMobileActor)
+        if (pPlanner && pPlanner->m_pMobileActor && pPlanner->m_pMobileActor->IsActiveInline()
             && kEvent.m_pWitnesses->Contains(pPlanner)) {
             pPlanner->WitnessCrime(kEvent);
         }

@@ -1,6 +1,7 @@
 // The projectile manager: steps, saves and clears the active projectiles.
 #include <game/data_handler.h>
 #include <game/mob_manager.h>
+#include <game/mobile_active.h>
 #include <game/object.h>
 #include <game/projectile_manager.h>
 #include <game/reference.h>
@@ -103,20 +104,13 @@ MobileProjectile* ProjectileManager::CreateProjectile(Object* pObject, MobileAct
     return new MobileProjectile(pReference, pFiringActor);
 }
 
-// NOT MATCHING YET (0x00575410): the inlined activity test spills its bool, as
-// in ProcessManager::CheckIfCanRest.
 void ProjectileManager::Update() {
     g_bUpdatingProjectiles = true;
     m_kCriticalSection.Enter("ProjectileManager::Update");
     for (IteratedList::Node* p = m_kActiveProjectiles.GetFirst(); p; p = m_kActiveProjectiles.GetNext()) {
         MobileProjectile* pProjectile = (MobileProjectile*)p->m_pData;
         if (pProjectile) {
-            bool bActive = (pProjectile->m_uiActorFlags >> 2) & 1;
-            if (bActive && pProjectile->m_pReference) {
-                bool bDisabled = (pProjectile->m_pReference->m_uiObjectFlags >> 11) & 1;
-                if (bDisabled) bActive = false;
-            }
-            if (bActive) pProjectile->UpdateVisuals();
+            if (IsActive(pProjectile)) pProjectile->UpdateVisuals();
             if (pProjectile->m_ucFlagExpire && p) {
                 g_pWorldController->m_pMobManager->RemoveMob(pProjectile->m_pReference);
                 if (!g_pWorldController->m_pMobManager->ContainsCollider(pProjectile->m_pReference->m_spSceneNode)) {

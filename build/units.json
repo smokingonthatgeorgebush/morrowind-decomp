@@ -2665,8 +2665,44 @@
           "name": "?RemoveProps@MobManager@@QAEXXZ"
         },
         {
+          "address": "0x0056f1d0",
+          "name": "?ResetConstantVelocities@ProcessManager@@QAEXXZ"
+        },
+        {
+          "address": "0x0056f440",
+          "name": "?ResolveCollisions@ProcessManager@@QAEXM@Z"
+        },
+        {
           "address": "0x0056f730",
           "name": "?CheckPlayerDist@ProcessManager@@QAEXXZ"
+        },
+        {
+          "address": "0x0056f780",
+          "name": "?IsFighting@ProcessManager@@QAE_NXZ"
+        },
+        {
+          "address": "0x0056f810",
+          "name": "?CheckIfCanRest@ProcessManager@@QAE_NXZ"
+        },
+        {
+          "address": "0x0056f9e0",
+          "name": "?ResetMovement@ProcessManager@@QAEXXZ"
+        },
+        {
+          "address": "0x0056fa80",
+          "name": "?ResetCollisionGroup@ProcessManager@@QAEXXZ"
+        },
+        {
+          "address": "0x0056fb20",
+          "name": "?SinglecastMessage@ProcessManager@@QAEXVCrimeEvent@@@Z"
+        },
+        {
+          "address": "0x0056fbf0",
+          "name": "?MulticastMessage@ProcessManager@@QAEXVCrimeEvent@@@Z"
+        },
+        {
+          "address": "0x00570ea0",
+          "name": "?ClampAllActors@ProcessManager@@QAEXXZ"
         },
         {
           "address": "0x00571110",
@@ -3007,6 +3043,18 @@
         {
           "address": "0x00573820",
           "name": "?OnObjectCollision@MobileProjectile@@UAE_NH_N@Z"
+        },
+        {
+          "address": "0x00574da0",
+          "name": "?OnWaterCollision@MobileSpellProjectile@@UAE_NH@Z"
+        },
+        {
+          "address": "0x00574e40",
+          "name": "?OnTerrainCollision@MobileSpellProjectile@@UAE_NH@Z"
+        },
+        {
+          "address": "0x00574eb0",
+          "name": "?OnObjectCollision@MobileSpellProjectile@@UAE_NH_N@Z"
         }
       ]
     },
@@ -3834,6 +3882,10 @@
         {
           "address": "0x005753a0",
           "name": "?ResolveCollisions@ProjectileManager@@QAEXM@Z"
+        },
+        {
+          "address": "0x00575410",
+          "name": "?Update@ProjectileManager@@QAEXXZ"
         },
         {
           "address": "0x005754f0",
@@ -119135,6 +119187,20 @@
       ]
     },
     {
+      "source": "src/game/process_manager_detection.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005704b0",
+          "name": "?CheckAlarmRadius@ProcessManager@@QAEXPAVMobileActor@@PAVIteratedList@@@Z"
+        },
+        {
+          "address": "0x00570960",
+          "name": "?DetectByActor@ProcessManager@@QAE_NPAVMobileActor@@0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
@@ -120853,6 +120919,10 @@
         {
           "address": "0x005357f0",
           "name": "?IsRunning@AIPackageFollow@@UAE_NXZ"
+        },
+        {
+          "address": "0x00536030",
+          "name": "?Update@AIPackageFollow@@UAEXXZ"
         },
         {
           "address": "0x005362b0",

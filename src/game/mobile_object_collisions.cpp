@@ -11,11 +11,6 @@ public:
     void FindCollisions(float fDeltaTime);     // 0x006fd740
 };
 
-static inline bool IsActive(const MobileObject* pMobile) {
-    if (IsInSimulation(pMobile) && pMobile->m_pReference && pMobile->m_pReference->GetDisabled()) return false;
-    return IsInSimulation(pMobile);
-}
-
 // An actor that stands still and does nothing can't run into anything.
 // m_ucUnknown98 is the animation group it plays.
 static inline bool NeedsCollisions(MobileActor* pActor) {

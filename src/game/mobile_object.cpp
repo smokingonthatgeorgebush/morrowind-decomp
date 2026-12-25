@@ -244,12 +244,6 @@ void MobileObject::UpdateConstantVelocity(const NiPoint3& kVelocity) {
     SetActorFlag8(!IsZeroPoint(GetWorldVelocity(pNode)));
 }
 
-// In the simulation, and not on a disabled reference.
-inline bool IsActiveAndEnabled(MobileObject* pMobile) {
-    if (IsInSimulation(pMobile) && pMobile->m_pReference && pMobile->m_pReference->GetDisabled()) return false;
-    return IsInSimulation(pMobile);
-}
-
 // NOT MATCHING YET (0x0055ffc0): 384 bytes against 388. Only the distance
 // differs: the original keeps z and y on the x87 stack across the square root
 // (fld st(0); fmul st,st(1)), ours multiplies them from memory. Tried: locals,
@@ -261,12 +255,12 @@ void MobileObject::EnterLeaveSimulationByDistance() {
         return;
     }
     if (this == (MobileObject*)g_pWorldController->GetMobilePlayer()) {
-        if (!IsActiveAndEnabled(this)) EnterLeaveSimulation(true);
+        if (!IsActive(this)) EnterLeaveSimulation(true);
         return;
     }
     Cell* pInterior = g_pDataHandler->m_pCurrentInteriorCell;
     if (pInterior && pInterior != m_pReference->GetCell()) {
-        if (IsActiveAndEnabled(this)) EnterLeaveSimulation(false);
+        if (IsActive(this)) EnterLeaveSimulation(false);
         return;
     }
     Reference* pPlayer = g_pWorldController->GetMobilePlayer()->m_pReference;
@@ -281,8 +275,8 @@ void MobileObject::EnterLeaveSimulationByDistance() {
     m_fSimulationDistance = fDistance;
     if (fLimit < 4912.0f) fLimit = 4912.0f;
     if (fDistance > fLimit) {
-        if (IsActiveAndEnabled(this)) EnterLeaveSimulation(false);
+        if (IsActive(this)) EnterLeaveSimulation(false);
     } else {
-        if (!IsActiveAndEnabled(this)) EnterLeaveSimulation(true);
+        if (!IsActive(this)) EnterLeaveSimulation(true);
     }
 }
