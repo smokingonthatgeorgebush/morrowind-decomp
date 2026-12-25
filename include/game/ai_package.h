@@ -151,6 +151,7 @@ public:
     void SetTargetFromObjectIfActive(PhysicalObject* pObject); // 0x005356e0: working name
     void SetStayPoint(const NiPoint3* pPoint);                  // 0x00535790: working name
     void SetDestinationCell(Cell* pCell);                       // 0x005357e0: working name
+    virtual bool IsRunning();                                   // 0x0C: 0x005357f0
     virtual void Finalize();                                    // 0x10: 0x00535610
 
     NiPoint3 m_kStayPoint;            // +0x3C: FLT_MAX x for none

@@ -2808,7 +2808,7 @@
         },
         {
           "address": "0x005567d0",
-          "name": "?IsAttackingOrCasting@MobileActor@@QAEHXZ"
+          "name": "?IsAttackingOrCasting@MobileActor@@QAE_NXZ"
         },
         {
           "address": "0x0052cb70",
@@ -118528,11 +118528,11 @@
       "functions": [
         {
           "address": "0x00554870",
-          "name": "?ConsiderWeaponHit@@YAXPAVMobileActor@@PAVNiNode@@0PAMM@Z"
+          "name": "?ConsiderWeaponHit@@YAXPAVMobileActor@@PAVNiNode@@0PAMUWorldPoint@@@Z"
         },
         {
           "address": "0x00554ba0",
-          "name": "?IsCloserTouchHit@@YA_NPAVMobileActor@@PAVNiNode@@0PAMM@Z"
+          "name": "?IsCloserTouchHit@@YA_NPAVMobileActor@@PAVNiNode@@0PAMUWorldPoint@@@Z"
         }
       ]
     },
@@ -119035,6 +119035,10 @@
         {
           "address": "0x005265a0",
           "name": "?TurnToPoint@MobileActor@@QAEXPAVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x00526db0",
+          "name": "?TurnToFace@MobileActor@@QAEXPAVNiPoint3@@@Z"
         }
       ]
     },
@@ -119069,6 +119073,64 @@
         {
           "address": "0x00554e50",
           "name": "?IsInStrikingRange@@YA_NPAVMobileActor@@0PAMH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_object_collisions.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00560ee0",
+          "name": "?GatherCollisions@MobileObject@@UAEXM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_simulation.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00522ae0",
+          "name": "?GatherCollisions@MobileActor@@UAEXM@Z"
+        },
+        {
+          "address": "0x00523700",
+          "name": "?Physics8@MobileActor@@UAEXM@Z"
+        },
+        {
+          "address": "0x00524960",
+          "name": "?EnterLeaveSimulation@MobileActor@@UAEX_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_pursuit.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052fa00",
+          "name": "?StartPursuit@MobileActor@@QAEXPAV1@_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_projectile_copy.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00572420",
+          "name": "??0MobileProjectile@@QAE@ABV0@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/combat_hit_detection.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00554960",
+          "name": "?CombatPhysicalHitDetection@@YAXPAVMobileActor@@@Z"
         }
       ]
     },
@@ -120789,12 +120851,20 @@
           "name": "?Update@AIPackageEscort@@UAEXXZ"
         },
         {
+          "address": "0x005357f0",
+          "name": "?IsRunning@AIPackageFollow@@UAE_NXZ"
+        },
+        {
           "address": "0x005362b0",
           "name": "?IsRunning@AIPackageActivate@@UAE_NXZ"
         },
         {
           "address": "0x00536480",
           "name": "?Update@AIPackageActivate@@UAEXXZ"
+        },
+        {
+          "address": "0x00536550",
+          "name": "?insert@?$list@UWorldPoint@@V?$allocator@UWorldPoint@@@std@@@std@@QAEXViterator@12@Vconst_iterator@12@1@Z"
         }
       ]
     },

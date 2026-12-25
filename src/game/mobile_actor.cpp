@@ -321,13 +321,12 @@ float MobileActor::GetWeaponSpeed() {
     return 1.0f;
 }
 
-int MobileActor::IsAttackingOrCasting() {
+bool MobileActor::IsAttackingOrCasting() {
     int iState = m_kActionData.m_ucAnimStateAttack;
-    if (iState == ATTACK_STATE_SWING_UP || iState == ATTACK_STATE_SWING_DOWN || iState == ATTACK_STATE_SWING_HIT
+    return iState == ATTACK_STATE_SWING_UP || iState == ATTACK_STATE_SWING_DOWN || iState == ATTACK_STATE_SWING_HIT
         || iState == ATTACK_STATE_SWING_FOLLOW_LIGHT || iState == ATTACK_STATE_SWING_FOLLOW_MEDIUM
         || iState == ATTACK_STATE_SWING_FOLLOW_HEAVY || iState == ATTACK_STATE_CASTING
-        || iState == ATTACK_STATE_CASTING_FOLLOW || iState == ATTACK_STATE_PICKING_PROBING) return 1;
-    return 0;
+        || iState == ATTACK_STATE_CASTING_FOLLOW || iState == ATTACK_STATE_PICKING_PROBING;
 }
 
 // Memberwise, skipping the padding.

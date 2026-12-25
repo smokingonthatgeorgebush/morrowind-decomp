@@ -4,6 +4,7 @@
 #define GAME_COMBAT_SESSION_H
 
 #include <game/mobile.h>
+#include <game/path_search.h>
 #include <list>
 
 class Spell;
@@ -37,9 +38,15 @@ float GetHeightDifference(const NiPoint3* pFirst, const NiPoint3* pSecond);   //
 float GetDistanceToActorBounds(MobileActor* pActor, MobileActor* pTarget, bool bKeepHeight);   // 0x0053add0
 // Whether the first actor can strike the second, and from how far.
 bool IsInStrikingRange(MobileActor* pActor, MobileActor* pTarget, float* pfRange, int iUnknown);   // 0x00554e50
-// How far a strike from a point reaches the target; 0 for not at all. Working
-// name.
-float GetHitDistance(MobileActor* pAttacker, MobileActor* pTarget, NiPoint3* pFrom, float* pfRange, NiPoint3* pAngle);   // 0x00554f20
+// How far a strike from a point in a direction reaches the target; 0 for not at
+// all. Working name.
+float GetHitDistance(MobileActor* pAttacker, MobileActor* pTarget, NiPoint3* pFrom, WorldPoint* pDirection, NiPoint3* pAngle);   // 0x00554f20
+// Makes the target the one the attacker hits if it is closer than *pfClosest.
+// Working names.
+void ConsiderWeaponHit(MobileActor* pAttacker, NiNode* pFrom, MobileActor* pTarget, float* pfClosest, WorldPoint kDirection);   // 0x00554870
+bool IsCloserTouchHit(MobileActor* pAttacker, NiNode* pFrom, MobileActor* pTarget, float* pfClosest, WorldPoint kDirection);   // 0x00554ba0
+// Finds the actor that a weapon swing hits.
+void CombatPhysicalHitDetection(MobileActor* pActor);            // 0x00554960
 // Whichever of the actor's speeds applies to how it is moving. Working name.
 float GetCurrentMoveSpeed(MobileActor* pActor);                  // 0x00548d20
 

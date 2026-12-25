@@ -22,7 +22,7 @@ public:
     ActorAnimationController();                  // 0x0053da30
     virtual ~ActorAnimationController();         // 0x0053dcb0
     // Working names.
-    virtual void VirtualSlot04();
+    virtual void VirtualSlot04(float fDeltaTime);
     virtual void VirtualSlot08();
     virtual void VirtualSlot0C();
     virtual void AttachModel(NiNode* pNode);     // 0x10: SetModelNode, or the player's

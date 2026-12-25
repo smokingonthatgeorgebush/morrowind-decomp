@@ -39,7 +39,7 @@ void MobileActor::ClearFields() {   // 0x0051fd20
     m_iUnknown230 = 1;
     memset(m_apMoreCollidingReferences, 0, sizeof(m_apMoreCollidingReferences));
     m_kLastGoodPosition = NiPoint3::ZERO;
-    m_acUnknown229[0] = 0;
+    m_ucFreeCorners = 0;
     m_fHoldBreathTime = -1.0f;
     m_uiActorFlags &= ~1;
     m_usMovementFlags = 0;

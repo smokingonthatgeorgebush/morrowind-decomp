@@ -2162,3 +2162,32 @@ inlined (`IsActiveInline`).
 `call GetNext; test eax,eax; je end; jmp top`, where a `for` ends in a single
 `jne top`, is `if (p) do { ... } while (p);` with a `return` inside
 (`GetFriendsState224`).
+
+## A point passed by value, written through `mov eax,esp`
+
+`sub esp,0Ch; mov eax,esp; mov [eax+4],edx; mov [eax],ecx` is a class with a copy
+constructor (`WorldPoint`). A plain `NiPoint3` is stored in order through the same
+register (`CombatPhysicalHitDetection`). If the callee was matched with a scalar
+last parameter that it only takes the address of, check its callers: it may be
+this point (`ConsiderWeaponHit`).
+
+## A `bool` function that sets all of `eax`
+
+`xor eax,eax` / `mov eax,1` in a function whose callers test only `al` is a single
+`return a || b || c;`. `if (...) return true; return false;` sets `al` alone
+(`IsAttackingOrCasting`).
+
+## Which of two loop counters comes first
+
+In a loop over pairs, `xor ecx,ecx` (the element's offset) after `mov edi,1` (the
+inner loop's start) and `add ecx,40h` before `inc edi` means that the outer
+element has a pointer of its own: `Collision* pCollision = &m_pCollisions[i];`.
+With `m_pCollisions[i]` written out each time the two swap places
+(`MobileActor::GatherCollisions`).
+
+## A flag passed on without a stack slot
+
+`and al,1; je L; ...; je L; xor al,al; L: push eax` is the test written in the
+argument: `Enter(IsInSimulation(p) && p->GetDisabled() ? false : IsInSimulation(p))`.
+An inline function returning the same thing stores the flag on the stack first
+(`MobileProjectile`'s copy constructor).

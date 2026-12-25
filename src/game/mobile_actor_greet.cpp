@@ -78,7 +78,7 @@ void MobileActor::UpdateAlarmed() {   // 0x00531a00
             return;
         }
         if (IsValidCombatTarget(pPlayer, 1)) {
-            StartPursuit(pPlayer, 1);
+            StartPursuit(pPlayer, true);
             return;
         }
     }

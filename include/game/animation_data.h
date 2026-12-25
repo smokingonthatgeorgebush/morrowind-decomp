@@ -69,7 +69,7 @@ public:
     // Poses the model after a group starts on the lower body, in step with the
     // upper body if that has the same one.
     void PoseLowerBody(unsigned char ucGroup, int iBodyPart, int iStartFlag);   // 0x00470d40
-    void Update(float fUnknown, float fDeltaTime, float fTiming, int iUnknown1, int iUnknown2);   // 0x0046c860
+    void Update(class Reference* pReference, float fDeltaTime, float fTiming, int iUnknown1, int iUnknown2);   // 0x0046c860
     void UpdateTextKeys(int iUnknown);       // 0x0046e970: working name
     bool HasAnimGroupLayer(unsigned char ucGroup);   // 0x00470a50: working name
 

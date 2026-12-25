@@ -8,7 +8,7 @@
 #include <game/ai_planner.h>
 #include <game/ai_position.h>
 #include <game/mob_manager.h>
-#include <game/mobile.h>
+#include <game/mobile_active.h>
 #include <game/reference.h>
 #include <game/world_controller.h>
 #include <ni/NiCollisionGroup.h>
@@ -246,16 +246,15 @@ void MobileObject::UpdateConstantVelocity(const NiPoint3& kVelocity) {
 
 // In the simulation, and not on a disabled reference.
 inline bool IsActiveAndEnabled(MobileObject* pMobile) {
-    bool bActive = (pMobile->m_uiActorFlags >> 2) & 1;
-    if (bActive && pMobile->m_pReference && pMobile->m_pReference->GetDisabled()) return false;
-    return bActive;
+    if (IsInSimulation(pMobile) && pMobile->m_pReference && pMobile->m_pReference->GetDisabled()) return false;
+    return IsInSimulation(pMobile);
 }
 
-// NOT MATCHING YET (0x0055ffc0): 408 bytes against 388. This is the
-// early-return "is active" spill family (a dead end this cycle): the
-// original keeps the active flag in al across the disabled test, ours spills
-// it to a stack byte (one more frame slot). Tried: three shapes of the
-// helper (return, assign, ternary, nested reference test).
+// NOT MATCHING YET (0x0055ffc0): 384 bytes against 388. Only the distance
+// differs: the original keeps z and y on the x87 stack across the square root
+// (fld st(0); fmul st,st(1)), ours multiplies them from memory. Tried: locals,
+// arrays, structs and by-value parameters for the difference, every order of
+// the sum, a running sum, and inline length and dot product helpers.
 void MobileObject::EnterLeaveSimulationByDistance() {
     if (!g_pWorldController->GetMobilePlayer()) {
         EnterLeaveSimulation(false);
@@ -271,10 +270,12 @@ void MobileObject::EnterLeaveSimulationByDistance() {
         return;
     }
     Reference* pPlayer = g_pWorldController->GetMobilePlayer()->m_pReference;
+    const NiPoint3* pTo = &pPlayer->m_kPosition;
+    const NiPoint3* pFrom = &m_pReference->m_kPosition;
     NiPoint3 kDiff;
-    kDiff.x = pPlayer->m_kPosition.x - m_pReference->m_kPosition.x;
-    kDiff.y = pPlayer->m_kPosition.y - m_pReference->m_kPosition.y;
-    kDiff.z = pPlayer->m_kPosition.z - m_pReference->m_kPosition.z;
+    kDiff.x = pTo->x - pFrom->x;
+    kDiff.y = pTo->y - pFrom->y;
+    kDiff.z = pTo->z - pFrom->z;
     float fLimit = g_pGame->m_fRenderDistance;
     float fDistance = sqrt(kDiff.y * kDiff.y + kDiff.z * kDiff.z + kDiff.x * kDiff.x);
     m_fSimulationDistance = fDistance;

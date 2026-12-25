@@ -21,7 +21,7 @@ void MobilePlayer::UpdateFirstPersonBody() {   // 0x005684e0
     NiNode* pBody = m_pFirstPersonReference->m_spSceneNode;
     float fFollow = 0.75f;
     NiPoint3 kPosition = *GetReferencePosition();
-    if ((unsigned char)IsAttackingOrCasting()) {
+    if (IsAttackingOrCasting()) {
         fFollow = 1.0f;
     } else if (!IsNearZero(m_fArmFollowTimer)) {
         m_fArmFollowTimer -= GetDeltaTime();

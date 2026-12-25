@@ -2,10 +2,12 @@
 #include <game/actor_animation_controller.h>
 #include <game/ai_package.h>
 #include <game/global_variable.h>
+#include <game/iterated_list.h>
 #include <game/mobile_active.h>
 #include <game/reference.h>
 #include <game/world_controller.h>
 
+bool CanReachActor(MobileActor* pActor, MobileActor* pTarget, float fDistance);   // 0x0053b830
 float __cdecl GetDistance(const NiPoint3* pFrom, const NiPoint3* pTo);   // 0x0053ad70
 
 // A negative duration is already over; zero never runs out.
@@ -109,4 +111,44 @@ bool AIPackageActivate::IsRunning() {
         return true;
     }
     return false;
+}
+
+// Makes the two friends, and takes over the path kept from a save game. Each
+// follower keeps 128 units further back than the one before it.
+bool AIPackageFollow::IsRunning() {   // 0x005357f0
+    if (m_bStarted || m_bDone) return true;
+    m_bFinalized = false;
+    if (!m_pOwningActor || !m_pOwningActor->IsActiveInline()) return false;
+    if (!m_pTargetActor || !m_pTargetActor->IsActiveInline()) {
+        m_bDone = true;
+        return false;
+    }
+    if (!m_pOwningActor->GetFriendlyActorList()->Contains(m_pTargetActor)) m_pTargetActor->AddFriendlyActor(m_pOwningActor);
+    bool bHasPath = false;
+    std::list<WorldPoint>* pSavedPath = (std::list<WorldPoint>*)m_pOwningActor->m_pList3A0;
+    if (pSavedPath) {
+        m_kPoints = *pSavedPath;
+        m_pOwningActor->SetList3A0(0);
+        bHasPath = true;
+    }
+    m_fDistance = 0.0f;
+    IteratedList* pFriends = m_pTargetActor->GetFriendlyActorList();
+    unsigned short usCount = pFriends->GetCount();
+    if (usCount > 2) {
+        unsigned short i;
+        for (i = 0; i < usCount; i++) {
+            IteratedList::Node* pFriend = pFriends->GetAt(i);
+            if (pFriend && pFriend->m_pData == m_pOwningActor) break;
+        }
+        m_fDistance = i * 128.0f;
+    }
+    if (!bHasPath && !CanReachActor(m_pOwningActor, m_pTargetActor, m_fDistance + 384.0f)) return m_bStarted;
+    m_pOwningActor->GetAnimationController()->StopTurning();
+    m_fStartGameHour = g_pWorldController->m_pGvarGameHour->GetFloatValue();
+    m_pOwningActor->m_sGreetDuration = 0;
+    m_kTargetPosition = *m_pTargetActor->GetReferencePosition();
+    m_kLastTargetPosition = m_kTargetPosition;
+    m_bMoving = true;
+    m_bStarted = true;
+    return true;
 }

@@ -1,5 +1,6 @@
 // TES3::MobileActor: what happens around a melee swing.
 #include <game/actor.h>
+#include <game/combat_session.h>
 #include <game/data_handler.h>
 #include <game/item_data.h>
 #include <game/mobile.h>
@@ -9,7 +10,6 @@
 #include <game/weapon.h>
 #include <game/world_controller.h>
 
-void CombatPhysicalHitDetection(MobileActor* pActor);                          // 0x00554960
 bool CombatHitRoll(MobileActor* pActor, int i1, int i2);          // 0x00555290
 bool CombatBlockRoll(MobileActor* pActor);                          // 0x005557f0
 void UI_SetMultiFillBar(int i1, int i2, float f1, float f2, float f3);   // 0x005f5410
