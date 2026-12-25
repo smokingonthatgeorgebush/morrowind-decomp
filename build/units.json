@@ -123607,6 +123607,15 @@
           "name": "?UI_BarterClickTile@@YA_NPAVElement@@HHH0@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/ui_property_names.cpp",
+      "functions": [
+        {
+          "address": "0x005788a0",
+          "name": "?UI_NameProperties@@YAXXZ"
+        }
+      ]
     }
   ]
 }
