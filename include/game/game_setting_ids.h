@@ -222,6 +222,8 @@ enum GameSettingID {
     GMST_fUnarmoredBase1 = 0x3E6,
     GMST_fUnarmoredBase2 = 0x3E7,
     GMST_fCombatDistance = 0x4B4,
+    GMST_fCombatAngleXY = 0x4B5,
+    GMST_fCombatAngleZ = 0x4B6,
     GMST_fCombatBlockLeftAngle = 0x4BB,
     GMST_fCombatBlockRightAngle = 0x4BC,
     GMST_fAIMeleeWeaponMult = 0x4C0,

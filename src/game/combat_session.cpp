@@ -95,15 +95,15 @@ void CombatSession::ConsiderTargetSpells() {
     MobileActor* pTarget = m_pActor->m_kActionData.m_pTarget;
     if (!pTarget) return;
     switch (m_iSelectedAction) {
-    case 7:
+    case COMBAT_ACTION_FLEE:
         WeighSpellsWithEffect(0x27);
-    case 2:
-    case 5:
+    case COMBAT_ACTION_MARKSMAN:
+    case COMBAT_ACTION_CAST_ON_TARGET:
         WeighSpellsWithEffect(0x28);
         break;
-    case 1:
-    case 3:
-    case 4:
+    case COMBAT_ACTION_MELEE:
+    case COMBAT_ACTION_HAND_TO_HAND:
+    case COMBAT_ACTION_CAST_ON_TOUCH:
         if (!((Actor*)m_pActor->m_pReference->m_pBaseObject)->CanFly() &&
             (pTarget->GetReferencePosition()->z > m_pActor->GetReferencePosition()->z + 128.0f ||
              pTarget->GetMovementBit(13)))
@@ -189,15 +189,15 @@ void CombatSession::ConsiderTargetPotions() {
     MobileActor* pTarget = m_pActor->m_kActionData.m_pTarget;
     if (!pTarget) return;
     switch (m_iSelectedAction) {
-    case 7:
+    case COMBAT_ACTION_FLEE:
         ChooseAlchemyWithEffect(0x27);
-    case 2:
-    case 5:
+    case COMBAT_ACTION_MARKSMAN:
+    case COMBAT_ACTION_CAST_ON_TARGET:
         ChooseAlchemyWithEffect(0x28);
         break;
-    case 1:
-    case 3:
-    case 4:
+    case COMBAT_ACTION_MELEE:
+    case COMBAT_ACTION_HAND_TO_HAND:
+    case COMBAT_ACTION_CAST_ON_TOUCH:
         // Unlike the spells, a flying target is enough on its own.
         if ((!((Actor*)m_pActor->m_pReference->m_pBaseObject)->CanFly() &&
              pTarget->GetReferencePosition()->z > m_pActor->GetReferencePosition()->z + 128.0f) ||

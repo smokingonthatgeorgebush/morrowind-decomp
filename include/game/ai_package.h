@@ -13,8 +13,9 @@ class Reference;
 class PhysicalObject;
 
 // The list's first point: one past its end, as the list goes round.
-inline NiPoint3& GetFirstPoint(std::list<WorldPoint>& rkPoints) {
-    std::list<WorldPoint>::iterator it = rkPoints.end();
+template <class T>
+inline NiPoint3& GetFirstPoint(std::list<T>& rkPoints) {
+    std::list<T>::iterator it = rkPoints.end();
     ++it;
     return *it;
 }

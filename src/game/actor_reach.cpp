@@ -36,9 +36,9 @@ bool CanReachActor(MobileActor* pActor, MobileActor* pTarget, float fRange) {   
     NiPoint3 kTo = *pTarget->GetReferencePosition();
     if (pActor->GetActorBit(16)) {
         if (IsInStrikingRange(pActor, pTarget, &fRange, 0)) {
-            CombatSession* pSession = (CombatSession*)pActor->m_pCombatSession;
+            CombatSession* pSession = pActor->m_pCombatSession;
             if (pSession) {
-                if (pSession->m_iSelectedAction == 5 || pSession->m_iSelectedAction == 2) {
+                if (pSession->m_iSelectedAction == COMBAT_ACTION_CAST_ON_TARGET || pSession->m_iSelectedAction == COMBAT_ACTION_MARKSMAN) {
                     bCanSee = CanSeeFeet(&kFrom, pActor, &kTo, pTarget);
                 } else {
                     bCanSee = CanSeeStanding(&kFrom, pActor, &kTo, pTarget);

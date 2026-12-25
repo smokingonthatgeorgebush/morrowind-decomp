@@ -33,32 +33,32 @@ void MobileActor::EndCombatWithPlayer() {
 }
 
 static inline void SetAnimStateAttack(ActionData& kData, int iState) { kData.m_ucAnimStateAttack = iState; }
-static inline int GetUnknown224(MobileActor* pActor) { return pActor->m_cUnknown224; }
 
-// The first actor in the list that is in the simulation and not disabled;
-// the list's cursor is left where it was.
-static inline MobileActor* FindActiveActor(IteratedList* pList) {
+static inline void ClearFlags(unsigned int& uiFlags, unsigned int uiMask) { uiFlags &= ~uiMask; }
+
+// The +0x224 state of the first actor in the list that is in the simulation
+// and not disabled, or -1; the list's cursor is left where it was.
+static inline int GetFirstActiveState(IteratedList* pList) {
     IteratedList::Node* pSavedCursor = pList->m_pCursor;
-    for (IteratedList::Node* pNode = pList->GetFirst(); pNode; pNode = pList->GetNext()) {
-        MobileActor* pActor = (MobileActor*)pNode->m_pData;
-        if (pActor && pActor->IsActiveInline()) {
-            pList->m_pCursor = pSavedCursor;
-            return pActor;
-        }
+    IteratedList::Node* pNode = pList->GetFirst();
+    if (pNode) {
+        do {
+            MobileActor* pActor = (MobileActor*)pNode->m_pData;
+            if (pActor && pActor->IsActiveInline()) {
+                pList->m_pCursor = pSavedCursor;
+                return pActor->m_cUnknown224;
+            }
+            pNode = pList->GetNext();
+        } while (pNode);
     }
     pList->m_pCursor = pSavedCursor;
-    return 0;
+    return -1;
 }
 
-// NOT MATCHING YET (0x00558720): 3 bytes long. The original zeroes ebx for the
-// three deletes (cmp edi,ebx; mov [esi+1B8h],ebx), ours writes the zeros out;
-// and the friend search's two exits are laid out in another order. Tried: a
-// single exit from the search, the friend's +0x224 in a local or returned by a
-// helper, nested tests, and clearing the combat flag with SetActorFlags.
 // Leaves combat; with bForce false, an actor that finds a new target keeps
 // fighting. The argument is reused: past the target search it is "not the
 // player", which also decides whether the equipped constant effects go.
-bool MobileActor::StopCombat(bool bForce) {
+bool MobileActor::StopCombat(bool bForce) {   // 0x00558720
     if (!bForce && PickNewTarget()) return false;
     bForce = false;
     if (m_cActorType != 2) bForce = true;
@@ -68,8 +68,7 @@ bool MobileActor::StopCombat(bool bForce) {
     }
     m_kActionData.SetTarget(0, 0);
     m_kActionData.SetHitTarget(0, 0);
-    MobileActor* pFriend = FindActiveActor(GetFriendlyActorList());
-    if (!pFriend || GetUnknown224(pFriend) != 2) m_cUnknown224 = -1;
+    if (GetFirstActiveState(GetFriendlyActorList()) != 2) m_cUnknown224 = -1;
     GetTargetActorList()->RemoveAll();
     if (m_pPursuit) {
         delete m_pPursuit;
@@ -80,14 +79,14 @@ bool MobileActor::StopCombat(bool bForce) {
         m_pPath = 0;
     }
     if (m_pCombatSession) {
-        delete (CombatSession*)m_pCombatSession;
+        delete m_pCombatSession;
         m_pCombatSession = 0;
     }
     if (bForce) {
         RemoveEquippedConstantEffectEnchs();
         m_cFriendlyFireHitCount = 0;
     }
-    m_uiActorFlags &= ~0x10000;
+    ClearFlags(m_uiActorFlags, 0x10000);
     if (m_kActionData.m_cAIBehaviorState != AI_BEHAVIOR_CORPSE_FLOATING_UP && m_kActionData.m_cAIBehaviorState != AI_BEHAVIOR_CORPSE_FALLING) m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
     if (!IsDyingOrDeadAnim() && !m_cUnknownC0) m_cUnknownC0 = 1;
     return true;

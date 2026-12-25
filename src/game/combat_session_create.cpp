@@ -20,7 +20,7 @@ CombatSession::CombatSession(MobileActor* pActor) {   // 0x00537120
     m_pBestPotion = 0;
     m_pBestSpell = 0;
     m_iUnknown14 = 0;
-    m_iSelectedAction = 0;
+    m_iSelectedAction = COMBAT_ACTION_UNDECIDED;
     m_fBestSpellWeight = 0.0f;
     m_fBestPotionWeight = 0.0f;
     m_bUnknown04 = false;
@@ -45,12 +45,12 @@ CombatSession::CombatSession(MobileActor* pActor) {   // 0x00537120
             m_pSelectedWeapon->m_pItemData = pReadied->m_pItemData;
             if (pStats->m_cWeaponType >= 9) {
                 FindAmmoFor(pStats);
-                SelectAction(2);
+                SelectAction(COMBAT_ACTION_MARKSMAN);
             } else {
-                SelectAction(1);
+                SelectAction(COMBAT_ACTION_MELEE);
             }
         } else {
-            SelectAction(3);
+            SelectAction(COMBAT_ACTION_HAND_TO_HAND);
         }
         SetHasEnchantedItems(0);
         SetHasSpells(0);

@@ -21,7 +21,7 @@ void MobileActor::StartPursuit(MobileActor* pTarget, bool bFindPath) {   // 0x00
         if (bFindPath) StartPathToActor(pTarget);
         if (m_kActionData.m_cAIBehaviorState == AI_BEHAVIOR_FLEE && bFindPath) return;
         if (!m_pPursuit) m_pPursuit = new PursuitData(this, pTarget, false, 200.0f);
-        if (m_pPursuit && !m_pPursuit->m_aucUnknown15[0]) {
+        if (m_pPursuit && !m_pPursuit->m_bFinished) {
             m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_5;
             return;
         }

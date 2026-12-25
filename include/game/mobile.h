@@ -65,24 +65,41 @@ MW_ASSERT_SIZE(Collision, 0x40);
 
 // A pursuit as a save game stores it. Working name.
 struct SavedPursuit {
-    unsigned char m_ucUnknown00;     // +0x00
+    bool m_bHasDestination;          // +0x00
     char m_pad01[3];
-    NiPoint3 m_kUnknown04;           // +0x04
+    NiPoint3 m_kDestination;         // +0x04
 };
 
-// What an actor holds while pursuing another. Working name and members.
+// What an actor holds while pursuing another: it walks straight to the places
+// where it noticed its quarry, one after the other. Working names.
 struct PursuitData {
-    PursuitData(MobileActor* pActor, MobileActor* pQuarry, bool bUnknown, float fDistance);   // 0x00576650
+    PursuitData(MobileActor* pActor, MobileActor* pQuarry, bool bMayUsePathGrid, float fSightRange);   // 0x00576650
     PursuitData(const SavedPursuit* pSaved, MobileActor* pActor);   // 0x005769c0
     ~PursuitData();                  // 0x00576910
-    std::list<NiPoint3> m_kPath;     // +0x00: the points to walk along
+    void Update();                   // 0x00576be0
+    void WalkToDestination();        // 0x00576de0
+
+    bool HasDestination() const { return m_bHasDestination; }
+    bool IsFinished() const { return m_bFinished; }
+    bool NeedsPathGrid() const { return m_bNeedsPathGrid; }
+    bool HasPathGrid() const { return m_bHasPathGrid; }
+    void SetHasDestination(bool bHas) { m_bHasDestination = bHas; }
+    void SetFinished(bool bFinished) { m_bFinished = bFinished; }
+    void SetNeedsPathGrid(bool bNeeds) { m_bNeedsPathGrid = bNeeds; }
+    void SetHasPathGrid(bool bHas) { m_bHasPathGrid = bHas; }
+
+    std::list<NiPoint3> m_kPath;     // +0x00: the points to walk to
     MobileActor* m_pActor;           // +0x0C
     MobileActor* m_pQuarry;          // +0x10
-    unsigned char m_ucUnknown14;     // +0x14
-    unsigned char m_aucUnknown15[4]; // +0x15
-    char m_pad19[0x28 - 0x19];
-    NiPoint3 m_kUnknown28;           // +0x28
-    char m_pad34[4];
+    bool m_bHasDestination;          // +0x14
+    bool m_bFinished;                // +0x15: caught up, or nowhere to go
+    bool m_bNeedsPathGrid;           // +0x16: can't walk straight there
+    bool m_bHasPathGrid;             // +0x17: the cell has one the actor may use
+    bool m_bMayUsePathGrid;          // +0x18
+    char m_pad19[3];
+    NiPoint3 m_kQuarryPosition;      // +0x1C: where the quarry was noticed last
+    NiPoint3 m_kDestination;         // +0x28: the point being walked to
+    float m_fSightRange;             // +0x34
 };
 MW_ASSERT_SIZE(PursuitData, 0x38);
 
@@ -695,6 +712,7 @@ public:
     void ApplyJumpFatigueCost();                               // 0x00527a60
     void UnreadyWeapon();                                      // 0x00528000
     bool IsWeaponAnimNotCreatureAttack();                      // 0x00528050
+    void SteerAlong(NiPoint3 kNormal);                         // 0x00548af0: working name
     float GetFacingOffsetByDegrees(float fValue);                          // 0x00528f40: working name
     bool GetBasePositionIsUnderwater();                        // 0x00529540
     void SetCurrentMagicFromSourceCombo(MagicSourceCombo kSource);   // 0x0052b220
@@ -736,6 +754,8 @@ public:
     void PickUpItem(Reference* pReference, int* piCount);      // 0x0052c010
     bool IsValidCombatTarget(MobileActor* pTarget, bool bMustDetect);  // 0x005588f0: working name
     void RetireMagic();                                        // 0x0052c990
+    // Picks a target and an action and carries it out, a step every frame.
+    void UpdateCombat();                                       // 0x00559120: working name
     bool StopCombat(bool bForce);                              // 0x00558720
     IteratedList* GetTargetActorList();                        // 0x00521b60: folded getter
     IteratedList* GetFriendlyActorList();                      // 0x00521b50: folded getter
@@ -825,7 +845,7 @@ public:
     CrimeEventList m_kCommittedCrimes;     // +0x1AC: a std::list of CrimeEvent
     PursuitData* m_pPursuit;               // +0x1B8
     class AIPath* m_pPath;                 // +0x1BC: working name
-    void* m_pCombatSession;                // +0x1C0
+    class CombatSession* m_pCombatSession; // +0x1C0
     ActiveMagicEffectList m_kActiveMagicEffects;   // +0x1C4
     int m_iUnknown1D0;                     // +0x1D0
     Collision m_kCollision1D4;             // +0x1D4

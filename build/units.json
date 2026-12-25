@@ -119477,6 +119477,100 @@
       ]
     },
     {
+      "source": "src/game/combat_session_hold_range.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00549a40",
+          "name": "?HoldRange@CombatSession@@QAEHPAVMobileActor@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/actor_heading.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00548c50",
+          "name": "?GetHeading@@YAMVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_steer.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00548af0",
+          "name": "?SteerAlong@MobileActor@@QAEXVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/line_of_sight_object.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053af90",
+          "name": "?IsLineBlockedByObject@@YA_NPAVNiAVObject@@PBVNiPoint3@@1M@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/combat_session_decide.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00538f00",
+          "name": "?DetermineNextAction@CombatSession@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/pursuit_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00576650",
+          "name": "??0PursuitData@@QAE@PAVMobileActor@@0_NM@Z"
+        },
+        {
+          "address": "0x00576be0",
+          "name": "?Update@PursuitData@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/pursuit_walk.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00576de0",
+          "name": "?WalkToDestination@PursuitData@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_combat_step.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00559120",
+          "name": "?UpdateCombat@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/line_of_sight_node.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053b190",
+          "name": "?IsLineBlocked@@YA_NPAVNiNode@@PBVNiPoint3@@1M@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
@@ -121851,6 +121945,10 @@
         {
           "address": "0x00531b60",
           "name": "?EndCombatWithPlayer@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x00558720",
+          "name": "?StopCombat@MobileActor@@QAE_N_N@Z"
         }
       ]
     },
@@ -123265,10 +123363,6 @@
         {
           "address": "0x0055ca30",
           "name": "?Find@KeySource@@QAE?AUKeyCursor@@HE@Z"
-        },
-        {
-          "address": "0x0053b190",
-          "name": "?SearchTree@@YA_NPAVSearchNode@@HHH@Z"
         },
         {
           "address": "0x004d32f0",

@@ -2338,3 +2338,48 @@ code with two terms may still be a 3D vector (`CombatBlockRoll`).
 Some copies of a `NiPoint3` call a three-float `operator=` at 0x0040a7e0. Use
 `CopyPoint` in `game/point_argument.h`; its pointer parameter also settles the
 registers around it (`MobileActor::StartCombat`, `CanReachActor`).
+
+## List members that are called although they are tiny
+
+When the original calls `begin()`, `erase` or `_Buynode` and ours inlines them,
+the class has accessors that used up the inline budget. Give it real ones
+(`HasDestination()`, `SetFinished(true)`) before trying anything else, and move
+a block that takes the next element into a small helper: calls nested in it get
+a smaller share. `GetFirstPoint(list)` instead of `front()` gives the
+`mov ecx,[eax+8]; add eax,8` that reads the element (`PursuitData::Update`).
+
+## A search with two exits at the end of the function
+
+A helper that searches a list, restores its cursor and returns *the value the
+caller tests*, not the element, lets VC6 fold the not-found case into the
+caller's branch. Written as `if (p) { do { ... } while (p); }` that exit moves
+behind the end of the function, where a `for` keeps it in line. It can also
+free the register that then holds zero (`MobileActor::StopCombat`).
+
+## A flag cleared in memory
+
+`and dword ptr [esi+10h],mask` where ours loads, masks and stores: clear it
+through a reference, `ClearFlags(m_uiFlags, 0x10000)` (`MobileActor::StopCombat`).
+
+## Casting accessor or typed field
+
+An inline `GetSession()` that only casts a `void*` field keeps VC6 from sharing
+the load and push that start two branches. Give the field its real type and use
+it directly (`MobileActor::UpdateCombat`).
+
+## Products and vectors in inline helpers
+
+- `h * 0.03125f * 0.85f` becomes one constant. When the original multiplies
+  twice, the first product comes from a helper that returns `(float)(...)`.
+- A type with a copy constructor (`WorldPoint kAxis = g_kAxis;`) loads all three
+  components before a dot product; a plain `NiPoint3` loads them one by one.
+- Normalising in a member function keeps a component on the x87 stack where a
+  function taking a reference reloads it (`GetHeading`).
+- `return p->IsKindOf(rtti) ? p : 0;` as its own helper, called after the null
+  test, gives `neg/sbb/and` (`IsLineBlockedByObject`).
+
+## Stopping early in the source shows in the stack slots
+
+An early `if (fReach >= 1000.0f) return 1;` instead of a wrapped block, and an
+output variable declared before the pointer it is computed from, settled all the
+slots of `CombatSession::HoldRange`.

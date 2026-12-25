@@ -51,21 +51,21 @@ void CombatSession::RecheckAction() {
     if (!m_iSelectedAction) return;
     EquipmentStack* pWeapon = m_pActor->m_pReadiedWeapon;
     switch (m_iSelectedAction) {
-    case 7:
+    case COMBAT_ACTION_FLEE:
         if (!m_pActor->m_iFlee) {
             MobileActor* pTarget = m_pActor->m_kActionData.m_pTarget;
-            if (pTarget && m_pActor->IsValidCombatTarget(pTarget, true)) m_iSelectedAction = 0;
+            if (pTarget && m_pActor->IsValidCombatTarget(pTarget, true)) m_iSelectedAction = COMBAT_ACTION_UNDECIDED;
         }
         break;
-    case 2:
-        if (pWeapon && !FindAmmoFor((WeaponStats*)&((Weapon*)pWeapon->m_pObject)->m_fWeight)) m_iSelectedAction = 0;
-    case 1:
-        if (!pWeapon) m_iSelectedAction = 0;
-        else if (pWeapon->m_pItemData && pWeapon->m_pItemData->m_iCondition <= 0) m_iSelectedAction = 0;
+    case COMBAT_ACTION_MARKSMAN:
+        if (pWeapon && !FindAmmoFor((WeaponStats*)&((Weapon*)pWeapon->m_pObject)->m_fWeight)) m_iSelectedAction = COMBAT_ACTION_UNDECIDED;
+    case COMBAT_ACTION_MELEE:
+        if (!pWeapon) m_iSelectedAction = COMBAT_ACTION_UNDECIDED;
+        else if (pWeapon->m_pItemData && pWeapon->m_pItemData->m_iCondition <= 0) m_iSelectedAction = COMBAT_ACTION_UNDECIDED;
         break;
-    case 5: {
+    case COMBAT_ACTION_CAST_ON_TARGET: {
         MobileActor* pTarget = m_pActor->m_kActionData.m_pTarget;
-        if (pTarget && pTarget->IsUnderwater(64.0f)) m_iSelectedAction = 0;
+        if (pTarget && pTarget->IsUnderwater(64.0f)) m_iSelectedAction = COMBAT_ACTION_UNDECIDED;
     }
     case 6:
         if (m_pActor->m_kActiveMagicEffects.m_uiCount) {
@@ -75,18 +75,18 @@ void CombatSession::RecheckAction() {
                  p != m_pActor->m_kActiveMagicEffects.m_pHead; p = p->m_pNext) {
                 kEffect.CopyFrom(p->m_kData);
                 if (kEffect.m_bIsIllegalSummon) {
-                    m_iSelectedAction = 0;
+                    m_iSelectedAction = COMBAT_ACTION_UNDECIDED;
                     break;
                 }
             }
         }
     case 4:
     case 8:
-        if (m_pActor->m_kMagicka.GetCurrent() == 0.0f || !m_pBestSpell) m_iSelectedAction = 0;
+        if (m_pActor->m_kMagicka.GetCurrent() == 0.0f || !m_pBestSpell) m_iSelectedAction = COMBAT_ACTION_UNDECIDED;
         break;
     case 9:
     case 10:
-        m_iSelectedAction = 0;
+        m_iSelectedAction = COMBAT_ACTION_UNDECIDED;
         break;
     }
 }

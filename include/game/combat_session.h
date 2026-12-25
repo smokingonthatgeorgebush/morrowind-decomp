@@ -90,6 +90,22 @@ struct CombatSpell {
     Spell* m_pSpell;
 };
 
+// What a session has its actor do until it decides again (values as MWSE's
+// documentation gives them for selectedAction).
+enum CombatAction {
+    COMBAT_ACTION_UNDECIDED = 0,
+    COMBAT_ACTION_MELEE = 1,
+    COMBAT_ACTION_MARKSMAN = 2,
+    COMBAT_ACTION_HAND_TO_HAND = 3,
+    COMBAT_ACTION_CAST_ON_TOUCH = 4,
+    COMBAT_ACTION_CAST_ON_TARGET = 5,
+    COMBAT_ACTION_SUMMON = 6,
+    COMBAT_ACTION_FLEE = 7,
+    COMBAT_ACTION_CAST_ON_SELF = 8,
+    COMBAT_ACTION_USE_POTION = 9,
+    COMBAT_ACTION_USE_ENCHANTED_ITEM = 10
+};
+
 class CombatSession {
 public:
     CombatSession(MobileActor* pActor);                              // 0x00537120
@@ -103,6 +119,9 @@ public:
     int ChooseAttackDirection();                                     // 0x005373b0
     // Adds the spells not already known.
     void AddSpells(std::list<CombatSpell>& kSpells, IteratedList* pSpells);   // 0x00538ae0
+    // Picks what to do next: potions, items and spells that help the actor
+    // first, then the best of weapon, attack spell and running away (MWSE).
+    void DetermineNextAction();                                      // 0x00538f00
     // Drops the selected action once it can no longer be done.
     void RecheckAction();                                            // 0x00539410
     // True for a thrown weapon, and for a launcher with ammunition in the
@@ -145,6 +164,7 @@ public:
     // One step of the chosen action (working names). Each returns nonzero
     // when the actor can carry on, zero while it is still getting ready.
     int Approach(MobileActor* pActor);                               // 0x00549940
+    int HoldRange(MobileActor* pActor);                        // 0x00549a40: working name
     int Dodge(MobileActor* pActor);                                  // 0x00549b80
     int Aim(MobileActor* pActor);                                    // 0x00549c70
     int CheckVerticalReach(MobileActor* pActor);                     // 0x00549ce0

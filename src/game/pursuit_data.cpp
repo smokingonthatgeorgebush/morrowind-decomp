@@ -2,12 +2,12 @@
 #include <game/mobile.h>
 
 PursuitData::PursuitData(const SavedPursuit* pSaved, MobileActor* pActor) {
-    m_aucUnknown15[0] = 0;
-    m_aucUnknown15[1] = 0;
-    m_aucUnknown15[2] = 0;
-    m_aucUnknown15[3] = 0;
-    m_kUnknown28 = pSaved->m_kUnknown04;
-    m_ucUnknown14 = pSaved->m_ucUnknown00;
+    m_bFinished = false;
+    m_bNeedsPathGrid = false;
+    m_bHasPathGrid = false;
+    m_bMayUsePathGrid = false;
+    m_kDestination = pSaved->m_kDestination;
+    m_bHasDestination = pSaved->m_bHasDestination;
     m_pActor = pActor;
     m_pQuarry = 0;
     m_kPath.clear();
@@ -17,5 +17,5 @@ PursuitData::~PursuitData() {
     m_kPath.clear();
     m_pActor = 0;
     m_pQuarry = 0;
-    m_ucUnknown14 = 0;
+    m_bHasDestination = false;
 }

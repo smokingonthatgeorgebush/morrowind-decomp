@@ -107,7 +107,7 @@ static inline bool HasTargetEffect(Spell* pSpell) {
 float MobileActor::GetAttackReach() {
     float fReach = 1.0f;
     int iAction = 0;
-    if (m_cActorType != 2 && m_pCombatSession) iAction = ((CombatSession*)m_pCombatSession)->m_iSelectedAction;
+    if (m_cActorType != 2 && m_pCombatSession) iAction = m_pCombatSession->m_iSelectedAction;
     bool bArmed = (m_pReadiedWeapon && m_pReadiedWeapon->m_pObject) || m_kCurrentSpell.m_pSpell;
     if (!bArmed && iAction != 5) {
         fReach = g_pWorldController->GetFloatGameSetting(GMST_fHandToHandReach);
