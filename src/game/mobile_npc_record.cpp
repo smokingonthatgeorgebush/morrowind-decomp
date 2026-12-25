@@ -15,7 +15,7 @@ MobileNPC::MobileNPC(Reference* pReference) : MobileActor(pReference) {
     m_bFlagForceRun = false;
     m_bFlagForceJump = false;
     m_bFlagForceMoveJump = false;
-    m_iObjectType = 'HCAM';
+    m_kObjectType.m_iType = 'HCAM';
     if (pReference) {
         MobileActor::SetReference((BaseObject*)pReference);
         if (((BaseObject*)pReference)->m_kObjectType.Get() == 'RFER') m_pNPCInstance = (Actor*)pReference->m_pBaseObject;

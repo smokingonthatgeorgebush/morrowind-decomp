@@ -85,12 +85,12 @@ struct PursuitData {
 };
 MW_ASSERT_SIZE(PursuitData, 0x38);
 
-// What +0x1BC of an actor refers to; only the actor it names is used. Working
-// name.
-struct UnknownActorRecord {
-    ~UnknownActorRecord();           // 0x005449f0 (folded with ~AIPath)
-    char m_pad00[0xB8];
-    MobileActor* m_pActor;           // +0xB8
+// The kind of mobile object, a four-character code like a record's; unlike
+// ObjectTypeTag's, its constructor and destructor are called. Working name.
+struct MobileTypeTag {
+    MobileTypeTag();     // 0x004ee8a0
+    ~MobileTypeTag();    // 0x006e9a00 (folded with every empty function)
+    int m_iType;
 };
 
 class MobileObject {
@@ -200,7 +200,7 @@ public:
     // actor is drowning.
     bool GetFlagBit25() { return (m_uiActorFlags >> 25) & 1; }
 
-    int m_iObjectType;                     // +0x04
+    MobileTypeTag m_kObjectType;           // +0x04
     unsigned short m_usMovementFlags;      // +0x08
     unsigned short m_usPrevMovementFlags;  // +0x0A
     int m_iUnknown0C;                      // +0x0C
@@ -310,6 +310,8 @@ struct ActionData {
     ActionData& operator=(const ActionData& kOther);   // 0x0052f690 (memberwise)
     void SetAIBehaviorState(signed char cState) { m_cAIBehaviorState = cState; }   // 0x0050f640 out of line
     void SetAnimStateAttack(unsigned char ucState);        // 0x0050f650
+    void SetPositionBeforeCombat(const NiPoint3& kPosition) { m_kLastPositionBeforeCombat = kPosition; }
+    void SetFacingBeforeCombat(short sFacing) { m_sRescaledFacingBeforeCombat = sFacing; }
     void SetAttackSwing(float fSwing) { m_fAttackSwing = fSwing; }
     void SetSwingTimer(float fTimer) { m_fSwingTimer = fTimer; }
     void SetPhysicalDamage(float fDamage) { m_fPhysicalDamage = fDamage; }
@@ -779,7 +781,7 @@ public:
     ActionData m_kActionBeforeCombat;      // +0x13C
     CrimeEventList m_kCommittedCrimes;     // +0x1AC: a std::list of CrimeEvent
     PursuitData* m_pPursuit;               // +0x1B8
-    UnknownActorRecord* m_pUnknown1BC;     // +0x1BC
+    class AIPath* m_pPath;                 // +0x1BC: working name
     void* m_pCombatSession;                // +0x1C0
     ActiveMagicEffectList m_kActiveMagicEffects;   // +0x1C4
     int m_iUnknown1D0;                     // +0x1D0

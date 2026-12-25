@@ -7,7 +7,7 @@
 MobileProjectile::MobileProjectile(Reference* pReference, MobileActor* pFiringActor)
     : MobileObject(pReference) {
     pReference->SetMobile(this);
-    m_iObjectType = 'JRPM';
+    m_kObjectType.m_iType = 'JRPM';
     JumpingFalling(false);
     m_uiActorFlags = m_uiActorFlags & ~8 | 0x30;
     m_fDamage = 0.0f;

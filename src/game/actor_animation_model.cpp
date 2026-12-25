@@ -13,9 +13,9 @@ void ActorAnimationController::SetModelNode(NiNode* pNode) {   // 0x00542150
         ((NodeProperties*)pNode)->Detach(PROPERTY_VERTEX_COLOR);
         ((NodeProperties*)pNode)->Detach(PROPERTY_ALPHA);
         ((NodeProperties*)pNode)->Detach(PROPERTY_MATERIAL);
-        ((NodeProperties*)pNode)->m_kProperties.Add((NiProperty*)m_pVertexColorProperty);
-        ((NodeProperties*)pNode)->m_kProperties.Add((NiProperty*)m_pAlphaProperty);
-        ((NodeProperties*)pNode)->m_kProperties.Add((NiProperty*)m_pMaterialProperty);
+        ((NodeProperties*)pNode)->m_kProperties.Add(m_spVertexColorProperty.m_pObject);
+        ((NodeProperties*)pNode)->m_kProperties.Add(m_spAlphaProperty.m_pObject);
+        ((NodeProperties*)pNode)->m_kProperties.Add(m_spMaterialProperty.m_pObject);
         pNode->UpdateProperties();
     }
 }

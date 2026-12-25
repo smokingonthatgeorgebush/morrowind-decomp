@@ -46,26 +46,26 @@ static inline void SetMaterialAlpha(NiMaterialProperty* pMaterial, float fAlpha)
 // 1.0 test, for both branches; VC6 saves ours in the second branch only (6
 // bytes).
 void ActorAnimationController::SetOpacity(float fOpacity) {
-    if (!m_pMaterialProperty || m_pMaterialProperty->m_fAlpha == fOpacity) return;
+    if (!GetMaterial() || GetMaterial()->m_fAlpha == fOpacity) return;
     AlphaPropertyFlags* pAlpha;
     AlphaPropertyFlags* pVertexColor;
     if (fOpacity >= 1.0f) {
         SetNodeAlpha(m_pMobileActor->m_pReference->m_spSceneNode, fOpacity);
-        pAlpha = (AlphaPropertyFlags*)m_pAlphaProperty;
+        pAlpha = (AlphaPropertyFlags*)m_spAlphaProperty.m_pObject;
         if (pAlpha) pAlpha->m_usFlags &= ~1;
-        pVertexColor = (AlphaPropertyFlags*)m_pVertexColorProperty;
+        pVertexColor = (AlphaPropertyFlags*)m_spVertexColorProperty.m_pObject;
         if (pVertexColor) pVertexColor->m_iUnknown18 = 2;
-        SetMaterialAlpha(m_pMaterialProperty, fOpacity);
+        SetMaterialAlpha(GetMaterial(), fOpacity);
     } else {
-        pAlpha = (AlphaPropertyFlags*)m_pAlphaProperty;
+        pAlpha = (AlphaPropertyFlags*)m_spAlphaProperty.m_pObject;
         if (pAlpha) pAlpha->m_usFlags |= 1;
-        pVertexColor = (AlphaPropertyFlags*)m_pVertexColorProperty;
+        pVertexColor = (AlphaPropertyFlags*)m_spVertexColorProperty.m_pObject;
         if (pVertexColor) pVertexColor->m_iUnknown18 = 0;
         if (fOpacity < 0.0f) fOpacity = 0.0f;
         SetNodeAlpha(m_pMobileActor->m_pReference->m_spSceneNode, fOpacity);
         if (m_pMobileActor == g_pWorldController->GetMobilePlayer()) {
             SetNodeAlpha(((MobilePlayer*)m_pMobileActor)->m_pFirstPersonReference->m_spSceneNode, fOpacity);
         }
-        SetMaterialAlpha(m_pMaterialProperty, fOpacity);
+        SetMaterialAlpha(GetMaterial(), fOpacity);
     }
 }

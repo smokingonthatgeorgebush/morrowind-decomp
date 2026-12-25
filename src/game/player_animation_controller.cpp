@@ -1,8 +1,31 @@
 // TES3::PlayerAnimationController: its overrides of the animation controller.
+#include <windows.h>
+#include <game/ni_pick.h>
 #include <game/actor_animation_controller.h>
 #include <game/animation_data.h>
 #include <game/mobile.h>
 #include <game/reference.h>
+
+PlayerAnimationController::PlayerAnimationController() {   // 0x00542290
+    ResetCamera();
+    int iUseDelta = GetPrivateProfileIntA("General", "UseAnimationDelta", 1, ".\\Morrowind.ini");
+    m_ucUseAnimationDelta = iUseDelta != 0;
+    m_pPickData = new NiPick;
+    m_pPickData->m_ePickType = NiPick::FIND_FIRST;
+    m_pPickData->m_eSortType = NiPick::SORT;
+    m_pPickData->m_eIntersectType = NiPick::TRIANGLE_INTERSECT;
+    m_pPickData->m_bFrontOnly = false;
+    m_pPickData->m_bReturnTexture = false;
+    m_pPickData->m_bReturnNormal = true;
+    m_pPickData->m_bReturnColor = false;
+    m_pPickData->m_bReturnSmoothNormal = false;
+    m_pPickData->m_bObserveAppCullFlag = true;
+}
+
+PlayerAnimationController::~PlayerAnimationController() {   // 0x005423f0
+    ResetCamera();
+    delete m_pPickData;
+}
 
 void PlayerAnimationController::ResetCamera() {
     m_bIs3rdPerson = false;

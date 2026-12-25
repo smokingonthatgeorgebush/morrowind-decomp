@@ -28,9 +28,9 @@ void MobileActor::ResumeAfterCast(int iType) {   // 0x00530390
         m_kActionData.m_pTarget = 0;
         m_cUnknownC0 = 1;
     }
-    if (m_pUnknown1BC) {
-        delete (AIPath*)m_pUnknown1BC;
-        m_pUnknown1BC = 0;
+    if (m_pPath) {
+        delete m_pPath;
+        m_pPath = 0;
     }
     MobileActor* pTarget = m_kActionData.m_pTarget;
     if (pTarget) {

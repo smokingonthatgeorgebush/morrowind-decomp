@@ -28,6 +28,6 @@ void ActorAnimationController::CastAnimationStateMachine() {
 }
 
 float ActorAnimationController::GetOpacity() {
-    if (m_pMaterialProperty) return m_pMaterialProperty->m_fAlpha;
+    if (GetMaterial()) return GetMaterial()->m_fAlpha;
     return 1.0f;
 }
