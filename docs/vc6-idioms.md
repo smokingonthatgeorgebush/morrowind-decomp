@@ -1628,3 +1628,20 @@ user-defined `operator=` and no copy constructor (`GetWindVelocity`).
 `f = atof(s) * -1.0f` multiplies by an eight-byte constant, because `atof`
 returns a double. A four-byte constant means the result was made a float
 first: `f = (float)atof(s) * -1.0f` (`LoadMoons`).
+
+## Parentheses around a float expression change the code
+
+`x = (p->f);` and `x = p->f;` can compile differently: the first loads the
+value on the FPU, the second copies it as an integer. Likewise
+`((float)floor(x))` can move the store that follows. Macros add such
+parentheses without one noticing, so when a clean version differs from its
+draft only in the order or kind of a few moves, compare the macro expansions
+(`UpdateSun`, `SetNightSkyAlpha`). In `CalcSunDamageScalar` it is the other
+way round: `h <= (a + b)` needs them, to add `a` and `b` in that order.
+
+## A division that uses up both operands
+
+When the original divides with `fdivp` and ours with `fdivr` and a later
+`fstp st(0)`, the dividend is a variable in ours. Write the complete formula in
+each branch: the compiler merges the identical ends, and nothing stays on the
+FPU stack (`UpdateSun`).

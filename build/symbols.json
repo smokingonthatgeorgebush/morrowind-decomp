@@ -3277,7 +3277,6 @@
     "?UpdateOffhand@MobileActor@@QAEXXZ": "0x0052d5b0",
     "?DetachEffectNode@CreatureInstance@@QAEXPAVReference@@@Z": "0x0049ee50",
     "?ModAlpha@Fader@@QAEXMM@Z": "0x004099c0",
-    "?CalcSunDamageScalar@WeatherController@@QAEMXZ": "0x00440630",
     "?CanonicalCopy@EquipmentStack@@SAPAU1@PAU1@@Z": "0x00465420",
     "?Remove@VFXManager@@QAEXPAVVisualEffect@@@Z": "0x00468d00",
     "?RemoveItemCount@Inventory@@QAEHPAVMobileActor@@PAVBaseObject@@PAVItemData@@H_N@Z": "0x00499550",
@@ -3519,9 +3518,13 @@
     "??0SkyLight@@QAE@XZ": "0x006d73f0",
     "?SetName@SkyLight@@QAEXPBD@Z": "0x006ea1a0",
     "?AttachAffectedNode@SkyLight@@QAEXPAVNiNode@@@Z": "0x006f3790",
-    "?SetCloudLayerAlpha@WeatherController@@QAEXPAVSkyShape@@M@Z": "0x0043d400",
     "??8WindVector@@QBE_NABU0@@Z": "0x00442270",
     "??0WindVector@@QAE@MMM@Z": "0x004057e0",
-    "??4WindVector@@QAEAAU0@ABU0@@Z": "0x0040a7e0"
+    "??4WindVector@@QAEAAU0@ABU0@@Z": "0x0040a7e0",
+    "??4SkyRootPoint@@QAEAAU0@ABU0@@Z": "0x0040a7e0",
+    "?IsPrecipitating@WeatherController@@QAE_NH@Z": "0x00452ae0",
+    "?SetAlpha@SkyVertexColor@@QAEXM@Z": "0x006ecfa0",
+    "?GetSunViewAngle@WeatherController@@QAEMXZ": "0x00452f30",
+    "?SetColor@GlareFader@@QAEXUVector3@@H@Z": "0x0040a230"
   }
 }
