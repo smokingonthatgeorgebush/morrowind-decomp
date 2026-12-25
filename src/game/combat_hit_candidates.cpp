@@ -13,13 +13,13 @@ static inline const NiPoint3& PositionOf(NiNode* pNode) { return NODE_TRANSFORM(
 
 // Makes the target the one hit if it is closer than *pfClosest. A script on it
 // that asks about the weapon is told.
-void ConsiderWeaponHit(MobileActor* pAttacker, NiNode* pFrom, MobileActor* pTarget, float* pfClosest, float fRange) {   // 0x00554870
+void ConsiderWeaponHit(MobileActor* pAttacker, NiNode* pFrom, MobileActor* pTarget, float* pfClosest, WorldPoint kDirection) {   // 0x00554870
     NiPoint3 kFrom;
     kFrom = PositionOf(pFrom);
     NiPoint3 kAngle;
     kAngle = NiPoint3::ZERO;
     float fDistance;
-    if ((fDistance = GetHitDistance(pAttacker, pTarget, &kFrom, &fRange, &kAngle)) != 0.0f && fDistance < *pfClosest) {
+    if ((fDistance = GetHitDistance(pAttacker, pTarget, &kFrom, &kDirection, &kAngle)) != 0.0f && fDistance < *pfClosest) {
         *pfClosest = fDistance;
         pAttacker->m_kActionData.SetHitTarget(pTarget, 0);
         pAttacker->m_kActionData.SetHitAngle(kAngle);
@@ -39,14 +39,14 @@ void ConsiderWeaponHit(MobileActor* pAttacker, NiNode* pFrom, MobileActor* pTarg
 }
 
 // The same test for a touch spell; only says whether the target is closer.
-bool IsCloserTouchHit(MobileActor* pAttacker, NiNode* pFrom, MobileActor* pTarget, float* pfClosest, float fRange) {   // 0x00554ba0
+bool IsCloserTouchHit(MobileActor* pAttacker, NiNode* pFrom, MobileActor* pTarget, float* pfClosest, WorldPoint kDirection) {   // 0x00554ba0
     bool bResult = false;
     NiPoint3 kFrom;
     kFrom = PositionOf(pFrom);
     NiPoint3 kAngle;
     kAngle = NiPoint3::ZERO;
     float fDistance;
-    if ((fDistance = GetHitDistance(pAttacker, pTarget, &kFrom, &fRange, &kAngle)) != 0.0f && fDistance < *pfClosest) {
+    if ((fDistance = GetHitDistance(pAttacker, pTarget, &kFrom, &kDirection, &kAngle)) != 0.0f && fDistance < *pfClosest) {
         *pfClosest = fDistance;
         bResult = true;
     }

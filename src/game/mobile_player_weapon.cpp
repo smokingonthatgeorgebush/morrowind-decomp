@@ -27,7 +27,7 @@ void MobilePlayer::OnWeaponEquip() {   // 0x0056a280
         pAnimation->StartGroupAt(ucGroup, 2, fTiming, 0);
         pAnimation->StartGroupAt(ucGroup, 2, fTiming, 1);
         pAnimation->StartGroupAt(ucGroup, 2, fTiming, 2);
-        pAnimation->Update(0.0f, GetDeltaTime(), fTiming, 0, 1);
+        pAnimation->Update(0, GetDeltaTime(), fTiming, 0, 1);
     }
 }
 

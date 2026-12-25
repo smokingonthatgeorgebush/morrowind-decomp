@@ -218,7 +218,10 @@ public:
     Sound* m_pSoundItemRepair;               // +0x328
     Cell* m_pStartingCell;                   // +0x32C
     float m_fDeadFloatScale;                 // +0x330
-    char m_pad334[4];
+    // Above zero, actors that stand still look for collisions too. A cell change
+    // adds two, a collision on the ground takes one off. Working name.
+    unsigned char m_ucForcedCollisions;      // +0x334
+    char m_pad335[3];
     IteratedList* m_pGlobalScripts;          // +0x338
     IteratedList* m_pAllMobileActors;        // +0x33C
     IteratedList* m_pRechargingItems;        // +0x340

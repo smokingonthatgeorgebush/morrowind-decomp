@@ -30,10 +30,10 @@ void MobileActor::TurnToPoint(NiPoint3* pPoint) {   // 0x005265a0
     if (ABS(fDegrees) > 1.0f) {
         m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_11;
         if (fDegrees > 15.0f) {
-            m_usMovementFlags |= 0x20;   // turning right
+            m_usMovementFlags |= MOVEMENT_TURN_RIGHT;
             MobileActor::SetFacing(GetFacing() + 15.0f * DEG_TO_RAD);
         } else if (fDegrees < -15.0f) {
-            m_usMovementFlags |= 0x10;   // turning left
+            m_usMovementFlags |= MOVEMENT_TURN_LEFT;
             MobileActor::SetFacing(GetFacing() - 15.0f * DEG_TO_RAD);
         } else {
             MobileActor::SetFacing(fDegrees * DEG_TO_RAD + GetFacing());
@@ -41,5 +41,22 @@ void MobileActor::TurnToPoint(NiPoint3* pPoint) {   // 0x005265a0
     } else {
         m_usMovementFlags = m_usPrevMovementFlags;
         m_kActionData.m_cAIBehaviorState = m_cPrevAIBehaviourState;
+    }
+}
+
+// The same turn, but without the turning animation. The dying and the dead
+// don't turn, nor does an actor whose wait at +0xC4 isn't over.
+void MobileActor::TurnToFace(NiPoint3* pPoint) {   // 0x00526db0
+    if (IsDyingOrDeadAnim()) return;
+    if (m_fUnknownC4 > 0.0f) return;
+    float fDegrees = GetViewToPointWithFacing(GetFacing(), pPoint);
+    if (ABS(fDegrees) > 1.0f) {
+        if (fDegrees > 15.0f) {
+            MobileActor::SetFacing(GetFacing() + 15.0f * DEG_TO_RAD);
+        } else if (fDegrees < -15.0f) {
+            MobileActor::SetFacing(GetFacing() - 15.0f * DEG_TO_RAD);
+        } else {
+            MobileActor::SetFacing(fDegrees * DEG_TO_RAD + GetFacing());
+        }
     }
 }

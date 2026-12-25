@@ -5,8 +5,8 @@
 #include <game/mobile.h>
 #include <game/reference.h>
 
-static inline bool IsInSimulation(const MobileActor* pActor) {
-    return (pActor->m_uiActorFlags >> 2) & 1;
+static inline bool IsInSimulation(const MobileObject* pMobile) {
+    return (pMobile->m_uiActorFlags >> 2) & 1;
 }
 
 // Reads the flag twice, through a getter each time: that is what the original

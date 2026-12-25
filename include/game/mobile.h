@@ -72,6 +72,7 @@ struct SavedPursuit {
 
 // What an actor holds while pursuing another. Working name and members.
 struct PursuitData {
+    PursuitData(MobileActor* pActor, MobileActor* pQuarry, bool bUnknown, float fDistance);   // 0x00576650
     PursuitData(const SavedPursuit* pSaved, MobileActor* pActor);   // 0x005769c0
     ~PursuitData();                  // 0x00576910
     std::list<NiPoint3> m_kPath;     // +0x00: the points to walk along
@@ -95,6 +96,7 @@ struct MobileTypeTag {
 
 class MobileObject {
 public:
+    MobileObject() { Initialize(); }
     MobileObject(Reference* pReference);                       // 0x0055e3e0
     virtual ~MobileObject();                                   // 0x00
     virtual void Save(TES3File* pFile);                        // 0x04
@@ -148,6 +150,8 @@ public:
     // Adds to the instant velocity, as Move and MoveWorld do for an actor.
     void UpdateInstantVelocity(const NiPoint3& kVelocity);     // 0x0055ea90
     void EnterLeaveSimulationByDistance();                     // 0x0055ffc0
+    // Finds what the next step hits in the land around; nothing indoors. Working name.
+    void CollideWithTerrain(float fDeltaTime);                 // 0x00560150
     // Lights the reference again once it has moved far enough, or for the first
     // time. Working name.
     void UpdateLighting();                                     // 0x005616a0
@@ -240,7 +244,28 @@ enum MobileActorFlag {
     MOBILE_FLAG_SPELL_READIED = 0x4000,
     MOBILE_FLAG_COMMANDED = 0x8000,   // working name: set and cleared by the Command effects
     MOBILE_FLAG_IN_COMBAT = 0x10000,
-    MOBILE_FLAG_ATTACKED = 0x20000
+    MOBILE_FLAG_ATTACKED = 0x20000,
+    MOBILE_FLAG_GROUND_COLLISION = 0x200000,
+    MOBILE_FLAG_PUSHED_ASIDE = 0x800000   // working name: Physics8 moves the actor to its free corners
+};
+
+// How a mobile moves (MWSE ActorMovement).
+enum MobileMovementFlag {
+    MOVEMENT_FORWARD = 0x1,
+    MOVEMENT_BACK = 0x2,
+    MOVEMENT_LEFT = 0x4,
+    MOVEMENT_RIGHT = 0x8,
+    MOVEMENT_ANY_DIRECTION = 0xF,
+    MOVEMENT_TURN_LEFT = 0x10,
+    MOVEMENT_TURN_RIGHT = 0x20,
+    MOVEMENT_WALKING = 0x100,
+    MOVEMENT_RUNNING = 0x200,
+    MOVEMENT_SNEAKING = 0x400,
+    MOVEMENT_SWIMMING = 0x800,
+    MOVEMENT_JUMPING = 0x1000,
+    MOVEMENT_FLYING = 0x2000,
+    MOVEMENT_FALLING = 0x4000,
+    MOVEMENT_SLIDING = 0x8000
 };
 
 // Indices into MobileActor::m_akAttributes (MWSE Attribute).
@@ -431,6 +456,17 @@ struct ActiveMagicEffectList {
     unsigned int m_uiCount;                  // +0x08
 };
 
+// Which corners around a blocked actor are free. Two together are a side.
+// Working names.
+enum ActorCorner {
+    ACTOR_CORNER_BACK_LEFT = 0x1,
+    ACTOR_CORNER_BACK_RIGHT = 0x2,
+    ACTOR_CORNER_FRONT_LEFT = 0x4,
+    ACTOR_CORNER_FRONT_RIGHT = 0x8,
+    ACTOR_CORNERS_ALL = 0xF,
+    ACTOR_CORNERS_MARK = 0x10   // added to the bits at times; taken off before they are used
+};
+
 // What a moving actor does about each thing it hits, by how it is moving (the
 // movement flag in the name). Several are the same code, which the linker
 // folded. Working names throughout.
@@ -485,6 +521,9 @@ public:
     virtual void JumpingFalling(bool bFalling);                // 0x50 (override): 0x005295d0
     virtual void WaterImpact(bool bEntering);                  // 0x6C (override): 0x00529880
     virtual void SetActorFlag40(bool bSet);                    // 0x78 (override): 0x00525200
+    virtual void Physics8(float fDeltaTime);                   // 0x08 (override): 0x00523700
+    virtual void GatherCollisions(float fDeltaTime);           // 0x14 (override): 0x00522ae0
+    virtual void EnterLeaveSimulation(bool bEnter);            // 0x70 (override): 0x00524960
     virtual void SetFacing(float fFacing);                     // 0x44 (override): 0x00524c50
     virtual NiMatrix3 GetOrientation();                        // 0x48 (override): 0x00524ca0
     bool IsActiveInline();   // IsActive as inlined by some callers: game/mobile_active.h
@@ -560,7 +599,7 @@ public:
     void UpdateAvoid();                                        // 0x00531f20
     void UpdateAlarmed();                                      // 0x00531a00
     float GetGreetRating(MobileActor* pTarget);                // 0x00530df0
-    void StartPursuit(MobileActor* pTarget, int iUnknown);     // 0x0052fa00
+    void StartPursuit(MobileActor* pTarget, bool bFindPath);   // 0x0052fa00
     // True once it is there, or cannot walk.
     bool WalkTo(NiPoint3* pPoint);                             // 0x00547e30
     void StartPathTo(struct Vector3 kPoint);                   // 0x00530040: plans a path; working name
@@ -631,6 +670,7 @@ public:
     // The signed angle in degrees from a facing to a point.
     float GetViewToPointWithFacing(float fFacing, NiPoint3* pPoint);   // 0x005264c0
     void TurnToPoint(NiPoint3* pPoint);                        // 0x005265a0: working name
+    void TurnToFace(NiPoint3* pPoint);                         // 0x00526db0: working name
     void ClearUnknown1B8();                                       // drops what +0x1B8 refers to
     float CalculateSwimSpeed();                                // 0x005270b0
     float CalculateFlySpeed();                                 // 0x005271f0
@@ -768,7 +808,7 @@ public:
     bool IsAffectedByAlchemy(Alchemy* pAlchemy);               // 0x0052d1a0
     bool IsDiseased();                                         // 0x0054db80
     float GetWeaponSpeed();                                    // 0x00556580
-    int IsAttackingOrCasting();                                // 0x005567d0
+    bool IsAttackingOrCasting();                               // 0x005567d0
 
     IteratedList m_kListTargetActors;      // +0x80
     IteratedList m_kListFriendlyActors;    // +0x94
@@ -795,7 +835,8 @@ public:
     char m_cUnknown226;                    // +0x226
     signed char m_cNextActionWeight;       // +0x227
     signed char m_cActorType;              // +0x228: 0 creature, 1 NPC, 2 player
-    char m_acUnknown229[3];                // +0x229
+    unsigned char m_ucFreeCorners;         // +0x229: ACTOR_CORNER_* bits; working name
+    char m_pad22A[2];
     float m_fLastGroundZ;                  // +0x22C
     int m_iUnknown230;                     // +0x230
     Reference* m_pCollidingReference;      // +0x234
@@ -1068,6 +1109,7 @@ MW_ASSERT_OFFSET(MobilePlayer, m_iInactivityTime, 0x688);
 
 class MobileProjectile : public MobileObject {
 public:
+    MobileProjectile(const MobileProjectile& kOther);          // 0x00572420
     MobileProjectile(Reference* pReference, MobileActor* pFiringActor);   // 0x00572340
     virtual ~MobileProjectile();                               // 0x00 (override): 0x00572600
     virtual void CreateSceneLight();                           // 0x94 (override): 0x00573fd0
