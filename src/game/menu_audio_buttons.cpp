@@ -128,10 +128,10 @@ bool UI_Audio3DButton() {
         Element* pButton = pMenu->FindChild(g_idMenuAudio_3DButton);
         if (g_pWorldController->m_pAudioController->GetUnknown18()) {
             g_pWorldController->m_pAudioController->SetUnknown18(0);
-            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(0x313));
+            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_s3dSoftware));
         } else {
             g_pWorldController->m_pAudioController->SetUnknown18(2);
-            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(0x312));
+            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_s3dHardware));
         }
         pMenu->PerformLayout(1);
     }

@@ -20,25 +20,20 @@ bool IsAboveWaterSurface(MobileActor* pActor) {
 }
 
 float GetWaterDepthAt(const NiPoint3* pPoint) {
-    float afHeight[2];
-    afHeight[0] = 0.0f;
+    float fLandHeight = 0.0f;
+    float fDepth = 0.0f;
     Cell* pCell = g_pDataHandler->m_pCurrentInteriorCell;
-    afHeight[1] = 0.0f;
     if (!pCell) {
-        g_pDataHandler->GetLandHeightAtPosition(pPoint, afHeight);
-        if (afHeight[0] < 0.0f) return (float)fabs(afHeight[0]);
+        g_pDataHandler->GetLandHeightAtPosition(pPoint, &fLandHeight);
+        if (fLandHeight < 0.0f) fDepth = (float)fabs(fLandHeight);
     } else if (pCell->m_uiCellFlags & 2) {
         float fLevel = GetCurrentWaterLevel();
-        if (fLevel > pPoint->z) return (float)fabs(fLevel - pPoint->z);
+        if (fLevel > pPoint->z) fDepth = (float)fabs(fLevel - pPoint->z);
     }
-    return afHeight[1];
+    return fDepth;
 }
 
-// NOT MATCHING YET (0x0053b580): the inlined GetWaterDepthAt keeps the default
-// depth on the x87 stack; ours stores it with an integer move (149 bytes against
-// 153). Tried a local, reversing the comparison and an if, and (retry) the
-// body inlined into a fDepth local with a shared fZero, in both comparison
-// orders (157 bytes).
 bool IsSwimmingDepthAt(MobileActor* pActor, const NiPoint3* pPoint) {
-    return GetWaterDepthAt(pPoint) > pActor->m_fHeight * 0.75f ? true : false;
+    float fDepth = GetWaterDepthAt(pPoint);
+    return fDepth > pActor->m_fHeight * 0.75f ? true : false;
 }

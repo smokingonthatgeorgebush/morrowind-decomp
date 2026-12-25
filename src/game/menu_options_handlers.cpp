@@ -56,9 +56,9 @@ bool UI_OptionsToLastPage() {
 
 bool UI_OptionsAskQuit() {
     g_pWorldController->m_pMenuController->PlayMenuClick();
-    UI_ShowQuestionBox((const char*)g_pWorldController->GetGameSettingValue(0x264),
-                 (const char*)g_pWorldController->GetGameSettingValue(0x44),
-                 (const char*)g_pWorldController->GetGameSettingValue(0x45), 0);
+    UI_ShowQuestionBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sMessage2),
+                 (const char*)g_pWorldController->GetGameSettingValue(GMST_sYes),
+                 (const char*)g_pWorldController->GetGameSettingValue(GMST_sNo), 0);
     Element* pMessage = UI_FindMenu(g_idMenuMessage);
     pMessage->SetProperty(g_idMenuMessage_on_result, (int)&UI_OptionsQuitConfirmEvent, 0x20);
     return true;

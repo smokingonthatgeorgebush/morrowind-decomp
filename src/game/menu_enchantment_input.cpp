@@ -8,7 +8,7 @@ extern UI_ID g_idMenuEnchantment_SpellName;     // 0x007d36a0
 extern UI_ID g_idMenuInput_text_input;          // 0x007d3724
 
 bool UI_ActivateOption(Element* pInput, int iB, int iC, int iD, Element* pSource);
-void FUN_005ecac0(int iArg, Element* pMenu);
+void UI_UpdateDetectMarkers(int iArg, Element* pMenu);
 
 // Gives the spell name field the text input focus.
 bool UI_EnchantmentFocusSpellName() {
@@ -26,8 +26,8 @@ bool UI_InputMenuTextEvent(Element* pOwner, int iB, int iC, int iD) {
 }
 
 void UI_UpdateMapAndMultiMenus(int iArg) {
-    FUN_005ecac0(iArg, UI_FindMenu(g_idMenuMap));
-    FUN_005ecac0(iArg, UI_FindMenu(g_idMenuMulti));
+    UI_UpdateDetectMarkers(iArg, UI_FindMenu(g_idMenuMap));
+    UI_UpdateDetectMarkers(iArg, UI_FindMenu(g_idMenuMulti));
 }
 
 bool IsSoulGem(BaseObject* pObject);   // 0x0049abe0

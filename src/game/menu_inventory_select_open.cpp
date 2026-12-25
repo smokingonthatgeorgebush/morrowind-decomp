@@ -71,7 +71,7 @@ void __cdecl TES3_UI_showInventorySelectMenu(void* pObject, void (*pfnPicked)(),
             }
             delete pOld;
         }
-        UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x352), 0, true);
+        UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sInventorySelectNoItems), 0, true);
         return;
     }
     pMenu->PerformLayout(1);

@@ -33,7 +33,7 @@ bool __cdecl UI_BuySpell(Element* pElement, int iEvent, int iData0, int iData1, 
             PropertyKey kSpell = *(PropertyKey*)&g_idMenuServiceSpells_Spell;
             Spell* pSpell = (Spell*)pSource->GetProperty(kSpell, 8, 0, 0).m_pPointer;
             if (pSpell) {
-                int iValue = (int)(g_pWorldController->GetFloatGameSetting(0x1D2) * pSpell->m_usMagickaCost);
+                int iValue = (int)(g_pWorldController->GetFloatGameSetting(GMST_fSpellValueMult) * pSpell->m_usMagickaCost);
                 unsigned int uiPrice = ((UI_Merchant*)pActor)->GetBuyPrice(iValue, 1);
                 if (uiPrice <= (unsigned int)g_pWorldController->GetMobilePlayer()->GetGoldHeld()) {
                     NPC* pNPC = ((NPCInstance*)g_pWorldController->GetMobilePlayer()->m_pNPCInstance)->m_pNPC;

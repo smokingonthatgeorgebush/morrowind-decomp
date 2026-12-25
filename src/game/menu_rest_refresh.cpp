@@ -36,7 +36,7 @@ void __cdecl UI_RefreshRestMenu(bool bRest) {   // 0x00610290
     pWait->SetProperty(UI_PROPERTY_Y_VISIBLE, bRest ? (int)UI_PROPERTY_FALSE : (int)UI_PROPERTY_TRUE, 0x10);
     pLabel->SetText((const char*)g_pWorldController->GetGameSettingValue(bRest ? 0x2E9 : 0x39));
     if (g_pWorldController->GetMobilePlayer()->m_uiActorFlags >> 10 & 1) {
-        pLabel->SetText((const char*)g_pWorldController->GetGameSettingValue(0x250));
+        pLabel->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sWerewolfRestMessage));
     }
     pMenu->PerformLayout(1);
     pMenu->TimingUpdate();

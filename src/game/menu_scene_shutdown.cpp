@@ -1,5 +1,5 @@
-// Releasing the two scene nodes a menu window draws into. Function names are
-// working names; the class layouts cover only what is used here.
+// Taking the race menu's preview head and hair out of its scene. Function names
+// are working names; the class layouts cover only what is used here.
 
 class NiRefObject {
 public:
@@ -41,29 +41,29 @@ public:
     virtual NiAVObjectPtr DetachChild(NiAVObject* pChild);   // slot 0x98
 };
 
-class SceneRenderer {
-public:
-    void FUN_004a1d80(int iA, int iB, int iC);      // 0x004a1d80
+struct AttachmentSource {
+    void Release(int iHandle, int iFirst, int iSecond);   // 0x004a1d80
 };
 
-extern NiAVObjectPtr g_spMenuSceneA;                // 0x007d580c: working name
-extern NiAVObjectPtr g_spMenuSceneB;                // 0x007d57f8: working name
-extern SceneRenderer* g_pMenuRendererA;             // 0x007d58b8: working name
-extern SceneRenderer* g_pMenuRendererB;             // 0x007d58b0: working name
+extern NiAVObjectPtr g_spRaceSexHead;               // 0x007d580c: working name
+extern NiAVObjectPtr g_spRaceSexHair;               // 0x007d57f8: working name
+extern AttachmentSource* g_pRaceSexHeadPart;        // 0x007d58b8: working name
+extern AttachmentSource* g_pRaceSexHairPart;        // 0x007d58b0: working name
 
 // NOT MATCHING YET (0x0060b5a0): 8 bytes short; the original releases the global node in
-// the same lea/dec form as the temporary, ours decrements it in memory.
-void ShutdownWindowsFirst() {   // 0x0060b5a0
-    if (g_spMenuSceneA.m_pObject && g_spMenuSceneA.m_pObject->m_pParent) g_spMenuSceneA.m_pObject->m_pParent->DetachChild(g_spMenuSceneA.m_pObject);
-    if (g_spMenuSceneB.m_pObject && g_spMenuSceneB.m_pObject->m_pParent) g_spMenuSceneB.m_pObject->m_pParent->DetachChild(g_spMenuSceneB.m_pObject);
-    g_spMenuSceneA.Clear();
-    if (g_pMenuRendererA) g_pMenuRendererA->FUN_004a1d80(0, 0, 0);
+// the same lea/dec form as the temporary, ours decrements it in memory. The
+// real NiPointer gives that form for temporaries only.
+void UI_RaceSexReleaseHead() {   // 0x0060b5a0: the hair hangs from the head
+    if (g_spRaceSexHead.m_pObject && g_spRaceSexHead.m_pObject->m_pParent) g_spRaceSexHead.m_pObject->m_pParent->DetachChild(g_spRaceSexHead.m_pObject);
+    if (g_spRaceSexHair.m_pObject && g_spRaceSexHair.m_pObject->m_pParent) g_spRaceSexHair.m_pObject->m_pParent->DetachChild(g_spRaceSexHair.m_pObject);
+    g_spRaceSexHead.Clear();
+    if (g_pRaceSexHeadPart) g_pRaceSexHeadPart->Release(0, 0, 0);
 }
 
 // NOT MATCHING YET (0x0060b670): 8 bytes short, the same release. Tried local copies,
 // a static release and a set method.
-void ShutdownWindowsSecond() {   // 0x0060b670
-    if (g_spMenuSceneB.m_pObject && g_spMenuSceneB.m_pObject->m_pParent) g_spMenuSceneB.m_pObject->m_pParent->DetachChild(g_spMenuSceneB.m_pObject);
-    g_spMenuSceneB.Clear();
-    if (g_pMenuRendererB) g_pMenuRendererB->FUN_004a1d80(0, 0, 0);
+void UI_RaceSexReleaseHair() {   // 0x0060b670
+    if (g_spRaceSexHair.m_pObject && g_spRaceSexHair.m_pObject->m_pParent) g_spRaceSexHair.m_pObject->m_pParent->DetachChild(g_spRaceSexHair.m_pObject);
+    g_spRaceSexHair.Clear();
+    if (g_pRaceSexHairPart) g_pRaceSexHairPart->Release(0, 0, 0);
 }

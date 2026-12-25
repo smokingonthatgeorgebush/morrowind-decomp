@@ -51,7 +51,7 @@ void DataHandler::WaitForBackgroundThread(int iMode, int iUnused) {
                 }
             }
         }
-        if (m_pNonDynamicData) UI_ShowLoadingMenu((const char*)g_pWorldController->GetGameSettingValue(0x255), 0.0f);
+        if (m_pNonDynamicData) UI_ShowLoadingMenu((const char*)g_pWorldController->GetGameSettingValue(GMST_sLoadingMessage3), 0.0f);
         m_acUnknownB524[0] = 1;
     }
     SetThreadPriority(m_hBackgroundThread, THREAD_PRIORITY_NORMAL);

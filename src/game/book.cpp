@@ -149,28 +149,15 @@ void Book::Copy(BaseObject* pFrom, int iUnused) {
     }
 }
 
-static inline void CollectMods(TES3File& kFile, StlList* pFiles) {
-    kFile.CollectActiveMods2(pFiles, false);
-}
-
-static inline bool Seek(TES3File& kFile, unsigned int uiOffset) {
-    return kFile.SetFilePointer(uiOffset);
-}
-
-// NOT MATCHING YET (0x004a2a90): 2 bytes differ: the original loads the text
-// offset into eax before SetFilePointer, ours into edx. Defining it after the
-// other Book functions, ending both success paths in one return and the two
-// inline helpers brought it from 408 bytes to the right 472. Tried other helper
-// shapes and locals for the offset.
 char* Book::LoadBookText() {
     delete g_pcBookTextCache;
     g_pcBookTextCache = 0;
     if (m_uiTextFileOffset && GetSourceMod()) {
         TES3File* pSource = GetSourceMod();
         TES3File kFile(pSource->m_szPath, pSource->m_szFileName, 0);
-        CollectMods(kFile, g_pDataHandler->m_pNonDynamicData->m_pGameFiles);
+        kFile.CollectActiveMods2(g_pDataHandler->GetNonDynamicData()->GetGameFiles(), false);
         if (!kFile.Reopen(0, false)) return 0;
-        if (!Seek(kFile, m_uiTextFileOffset)) {
+        if (!kFile.SetFilePointer(m_uiTextFileOffset)) {
             kFile.Close();
             return 0;
         }

@@ -48,7 +48,7 @@ void UI_BuildLoadMenu(Element* pMenu) {   // 0x005dce20
     PropertyValue kFlow;
     kFlow.m_iInteger = UI_PROPERTY_TOP_TO_BOTTOM;
     pList->SetProperty(UI_PROPERTY_FLOW, kFlow, 0x10);
-    pList->CreateLabel(g_idMenuLoad_savelabel, (const char*)g_pWorldController->GetGameSettingValue(0x57), 0, 0);
+    pList->CreateLabel(g_idMenuLoad_savelabel, (const char*)g_pWorldController->GetGameSettingValue(GMST_sLoadGame), 0, 0);
     pList->CreateWidget(g_idMenuLoad_SaveScroll, (int)UI_CreatePartHorizontalScrollPane, 0);
     Element* pFooter = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
     pFooter->m_fUnknown118 = 1.0f;
@@ -64,11 +64,11 @@ void UI_BuildLoadMenu(Element* pMenu) {   // 0x005dce20
     PropertyValue kBorder;
     kBorder.m_iInteger = 5;
     pOk->SetProperty(UI_PROPERTY_BORDER, kBorder, 1);
-    pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34));
+    pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sCancel));
 }
 
 void UI_BuildSaveMenu(Element* pMenu) {   // 0x00611350
-    sprintf(g_acUnknown7D5C44, (const char*)g_pWorldController->GetGameSettingValue(0x5A));
+    sprintf(g_acUnknown7D5C44, (const char*)g_pWorldController->GetGameSettingValue(GMST_sSaveGameFailed));
     pMenu->TimingUpdate();
     pMenu->CreateWidget(g_idMenuSave, (int)UI_CreatePartNonDragMenu, 1);
     pMenu->SetAutoWidth(false);
@@ -91,7 +91,7 @@ void UI_BuildSaveMenu(Element* pMenu) {   // 0x00611350
     PropertyValue kFlow;
     kFlow.m_iInteger = UI_PROPERTY_TOP_TO_BOTTOM;
     pList->SetProperty(UI_PROPERTY_FLOW, kFlow, 0x10);
-    pList->CreateLabel(g_idMenuSave_savelabel, (const char*)g_pWorldController->GetGameSettingValue(0x56), 0, 0);
+    pList->CreateLabel(g_idMenuSave_savelabel, (const char*)g_pWorldController->GetGameSettingValue(GMST_sSaveGame), 0, 0);
     pList->CreateWidget(g_idMenuSave_SaveScroll, (int)UI_CreatePartHorizontalScrollPane, 0);
     Element* pFooter = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
     pFooter->m_fUnknown118 = 1.0f;
@@ -107,5 +107,5 @@ void UI_BuildSaveMenu(Element* pMenu) {   // 0x00611350
     PropertyValue kBorder;
     kBorder.m_iInteger = 5;
     pCancel->SetProperty(UI_PROPERTY_BORDER, kBorder, 1);
-    pCancel->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34));
+    pCancel->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sCancel));
 }

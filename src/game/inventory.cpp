@@ -222,14 +222,11 @@ Apparatus* Inventory::FindBestApparatus(int iType) {
     return pBest;
 }
 
-// NOT MATCHING YET (0x0049b7f0): ours keeps the data pointer in a register
-// where the original reloads it, and loads pItemData earlier.
 void RemoveItemDataFromStack(ItemStack* pStack, ItemData* pItemData, bool bDelete) {
     if (pStack && pStack->m_pVariables && pItemData) {
-        ItemDataArray* pArray = pStack->m_pVariables;
-        for (int i = 0; i < (int)pArray->m_uiSize; i++) {
-            if (pArray->m_pData[i] == pItemData) {
-                pArray->RemoveAt(i);
+        for (int i = 0; i < (int)pStack->m_pVariables->m_uiSize; i++) {
+            if (pStack->m_pVariables->m_pData[i] == pItemData) {
+                pStack->m_pVariables->RemoveAt(i);
                 break;
             }
         }

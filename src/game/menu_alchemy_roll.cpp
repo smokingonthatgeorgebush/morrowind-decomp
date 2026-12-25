@@ -54,7 +54,7 @@ float TES3_alchemySkillRoll() {   // 0x0059d610
         float fQuality = 0.0f;
         Object* pObject = (Object*)pSlot->GetProperty(*(PropertyKey*)&g_idMenuAlchemy_object, 8, 0, 0).m_pPointer;
         if (pObject) fQuality = pObject->GetQuality();
-        fResult = g_pAlchemyGame->GetFloatGameSetting(0x412) * fQuality * fTotal;
+        fResult = g_pAlchemyGame->GetFloatGameSetting(GMST_fPotionStrengthMult) * fQuality * fTotal;
     }
     return fResult;
 }

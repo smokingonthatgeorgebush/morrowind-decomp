@@ -35,7 +35,7 @@ void MobilePlayer::UpdateHealthState() {
 }
 
 void MobilePlayer::ServeJailTime(int iDays) {
-    g_pDataHandler->FUN_0048f900();
+    g_pDataHandler->CancelBackgroundLoad();
     if (!iDays) iDays = 1;
     UpdateCrimeGoldGlobals();
     m_bInJail = true;
@@ -111,15 +111,15 @@ void MobilePlayer::OnDeath() {
     UI_UpdateFillBar(g_idMenuStat_health_fillbar, fCurrent, fBase);
     MobileActor::OnDeath();
     g_pWorldController->m_pMagicInstanceController->m_bFlagNoProcess = true;
-    g_pDataHandler->FUN_0048f900();
+    g_pDataHandler->CancelBackgroundLoad();
     TES3File* pLastGame = g_pDataHandler->m_pNonDynamicData->m_pLastLoadedOrSavedGame;
     if (pLastGame) {
         char* pcMessage = g_kThreadSafeStringBuffer.Get();
         char* pcName = g_kThreadSafeStringBuffer.GetSecondary();
         strcpy(pcName, pLastGame->m_szDescription);
-        sprintf(pcMessage, (const char*)g_pWorldController->GetGameSettingValue(0x262), pcName);
-        UI_ShowQuestionBox(pcMessage, (const char*)g_pWorldController->GetGameSettingValue(0x44),
-            (const char*)g_pWorldController->GetGameSettingValue(0x45), 0);
+        sprintf(pcMessage, (const char*)g_pWorldController->GetGameSettingValue(GMST_sLoadLastSaveMsg), pcName);
+        UI_ShowQuestionBox(pcMessage, (const char*)g_pWorldController->GetGameSettingValue(GMST_sYes),
+            (const char*)g_pWorldController->GetGameSettingValue(GMST_sNo), 0);
         Element* pMessage = UI_FindMenu(g_idMenuMessage);
         pMessage->SetProperty((Property)(unsigned short)g_idMenuMessage_on_result, (int)UI_OnDeathMessageAnswer, 0x20);
     } else {
@@ -128,15 +128,6 @@ void MobilePlayer::OnDeath() {
     }
 }
 
-// NOT MATCHING YET (0x0056bbe0): 1 byte short; only the specialization
-// update differs. The original loads the specialization index into ebx
-// before the game setting call and then does add eax,[array]; store eax.
-// Ours either takes the element's address first (lea) or loads it into ecx
-// and adds eax. Tried: +=, a local index, the call first or last in the sum,
-// a temporary for the bonus, a pointer to the element, the index read twice,
-// and an inline add helper (with the value, array and index in each argument
-// order), and the sum written out as bonus + element, with and without a
-// local index or bonus.
 void MobilePlayer::ProgressSkillLevelIfRequirementsMet(int iSkill) {
     int* piSkills = m_pNPCInstance->GetClass()->m_aiSkills;
     float fProgress = m_afSkillProgress[iSkill];
@@ -148,24 +139,25 @@ void MobilePlayer::ProgressSkillLevelIfRequirementsMet(int iSkill) {
     m_afSkillProgress[iSkill] = 0.0f;
     for (int i = 0; i < 5; i++, piSkills += 2) {
         if (iSkill == piSkills[1]) {
-            m_iLevelUpProgress += g_pWorldController->GetGameSettingValue(0x441);
-            m_aiLevelupPerAttributeCount[iAttribute] += g_pWorldController->GetGameSettingValue(0x443);
+            m_iLevelUpProgress += g_pWorldController->GetGameSettingValue(GMST_iLevelupMajorMult);
+            m_aiLevelupPerAttributeCount[iAttribute] += g_pWorldController->GetGameSettingValue(GMST_iLevelupMajorMultAttribute);
             goto specialization;
         }
         if (iSkill == piSkills[0]) {
-            m_iLevelUpProgress += g_pWorldController->GetGameSettingValue(0x442);
-            m_aiLevelupPerAttributeCount[iAttribute] += g_pWorldController->GetGameSettingValue(0x444);
+            m_iLevelUpProgress += g_pWorldController->GetGameSettingValue(GMST_iLevelupMinorMult);
+            m_aiLevelupPerAttributeCount[iAttribute] += g_pWorldController->GetGameSettingValue(GMST_iLevelupMinorMultAttribute);
             goto specialization;
         }
     }
-    m_aiLevelupPerAttributeCount[iAttribute] += g_pWorldController->GetGameSettingValue(0x445);
+    m_aiLevelupPerAttributeCount[iAttribute] += g_pWorldController->GetGameSettingValue(GMST_iLevelupMiscMultAttriubte);
 specialization:
-    m_aiLevelupPerSpecialization[pSkill->m_iSpecialization] += g_pWorldController->GetGameSettingValue(0x446);
+    m_aiLevelupPerSpecialization[pSkill->GetSpecialization()] =
+        m_aiLevelupPerSpecialization[pSkill->GetSpecialization()] + g_pWorldController->GetGameSettingValue(GMST_iLevelupSpecialization);
     ShowSkillRaisedNotification(iSkill, 0);
     AudioController* pAudio = g_pWorldController->m_pAudioController;
     g_pDataHandler->AddSoundById("skillraise", 0, 0, pAudio->m_ucVolumeEffects * pAudio->m_ucVolumeMaster / 250, 1.0f, 0);
     UI_UpdateStatsPane();
-    if (m_iLevelUpProgress >= g_pWorldController->GetGameSettingValue(0x440)) {
-        UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x2AA), 0, true);
+    if (m_iLevelUpProgress >= g_pWorldController->GetGameSettingValue(GMST_iLevelupTotal)) {
+        UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sLevelUpMsg), 0, true);
     }
 }

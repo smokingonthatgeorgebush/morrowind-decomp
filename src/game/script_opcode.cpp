@@ -1446,7 +1446,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     }
     case 0x10CA: {   // 0x00508826
         // Goodbye
-        sprintf(pcBuffer, "%s, 1", (const char*)g_pWorldController->GetGameSettingValue(0x43));
+        sprintf(pcBuffer, "%s, 1", (const char*)g_pWorldController->GetGameSettingValue(GMST_sGoodbye));
         UI_SelectDialogueMenuTopic(pcBuffer);
         break;
     }
@@ -1465,7 +1465,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             bAdded = pDialogue->AddToJournal(DAT_007cebb4, g_pWorldController->GetMobilePlayer());
         }
         if (bAdded && !UI_FindMenu(g_idMenuDialog)) {
-            UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x1E0), 0, true);
+            UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sJournalEntry), 0, true);
         }
         break;
     }
@@ -1582,9 +1582,9 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             UI_UpdateEncumbrance();
             if (!UI_FindMenu(g_idMenuDialog)) break;
             if (DAT_007cebb4 > 1) {
-                sprintf(pcBuffer, (const char*)g_pWorldController->GetGameSettingValue(0x23A), DAT_007cebb4, pItem->GetName());
+                sprintf(pcBuffer, (const char*)g_pWorldController->GetGameSettingValue(GMST_sNotifyMessage61), DAT_007cebb4, pItem->GetName());
             } else {
-                sprintf(pcBuffer, (const char*)g_pWorldController->GetGameSettingValue(0x239), pItem->GetName());
+                sprintf(pcBuffer, (const char*)g_pWorldController->GetGameSettingValue(GMST_sNotifyMessage60), pItem->GetName());
             }
             UI_ShowMessageBox(pcBuffer, 0, true);
         } else if (DAT_007cebec->GetPlacement()->m_pBaseObject->m_kObjectType.Get() == OBJECT_TYPE_NPC) {
@@ -1620,9 +1620,9 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         }
         if (UI_FindMenu(g_idMenuDialog)) {
             if (DAT_007cebb4 > 1) {
-                sprintf(pcBuffer, (const char*)g_pWorldController->GetGameSettingValue(0x23C), DAT_007cebb4, pItem->GetName());
+                sprintf(pcBuffer, (const char*)g_pWorldController->GetGameSettingValue(GMST_sNotifyMessage63), DAT_007cebb4, pItem->GetName());
             } else {
-                sprintf(pcBuffer, (const char*)g_pWorldController->GetGameSettingValue(0x23B), pItem->GetName());
+                sprintf(pcBuffer, (const char*)g_pWorldController->GetGameSettingValue(GMST_sNotifyMessage62), pItem->GetName());
             }
             UI_ShowMessageBox(pcBuffer, 0, true);
         }
@@ -1865,11 +1865,11 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x10E5: {   // 0x00509583
         // ShowRestMenu
         if (!g_pWorldController->m_pMobManager->GetProcessManager()->CheckIfCanRest()) {
-            UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x1FC), 0, true);
+            UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sNotifyMessage2), 0, true);
             break;
         }
         if (g_pWorldController->GetMobilePlayer()->GetBasePositionIsUnderwater()) {
-            UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x1FB), 0, true);
+            UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sNotifyMessage1), 0, true);
             break;
         }
         if (pItemData && pItemData->m_pOwner) {
@@ -1906,7 +1906,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
                 if (kCrime.m_pWitnesses->GetCount()) {
                     pPlayer->m_kCommittedCrimes.push_back(kCrime);
                 }
-                UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x23D), 0, true);
+                UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sNotifyMessage64), 0, true);
             } else {
                 UI_ShowRestMenu(true);
             }
@@ -2083,7 +2083,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     }
     case 0x10E9: {   // 0x00509f70
         // GoToJail
-        int iDays = g_pWorldController->GetMobilePlayer()->GetBounty() / g_pWorldController->GetGameSettingValue(0x474);
+        int iDays = g_pWorldController->GetMobilePlayer()->GetBounty() / g_pWorldController->GetGameSettingValue(GMST_iDaysinPrisonMod);
         g_pWorldController->GetMobilePlayer()->ServeJailTime(iDays);
         break;
     }
@@ -3604,7 +3604,7 @@ GetCollidingActorPrint:
     case 0x11B9: {   // 0x0050d4a7
         // SetWerewolfAcrobatics
         if (!pMobile) break;
-        pMobile->GetSkillStatistic(20)->SetCurrentCapped(g_pWorldController->GetFloatGameSetting(0x4E2), false);
+        pMobile->GetSkillStatistic(20)->SetCurrentCapped(g_pWorldController->GetFloatGameSetting(GMST_fWereWolfAcrobatics), false);
         if (pMobile == (MobileActor*)g_pWorldController->GetMobilePlayer()) UI_UpdateStatsPane();
         break;
     }

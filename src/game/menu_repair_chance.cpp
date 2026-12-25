@@ -24,7 +24,7 @@ int __cdecl UI_RollRepair() {   // 0x0060ecd0
         PropertyKey kObject = *(PropertyKey*)&g_idMenuRepair_Object;
         BaseObject* pItem = (BaseObject*)pMenu->GetProperty(kObject, 8, 0, 0).m_pPointer;
         if (pItem) {
-            float fMultiplier = g_pWorldController->GetFloatGameSetting(0x1D1);
+            float fMultiplier = g_pWorldController->GetFloatGameSetting(GMST_fRepairAmountMult);
             iAmount = (int)(pItem->GetQuality() * fMultiplier * fRoll);
         }
         if (iAmount < 1) {

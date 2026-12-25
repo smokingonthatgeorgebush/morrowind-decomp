@@ -37,9 +37,9 @@ void UI_SetMultiSneakIcon(const char* pcText) {
 bool UI_ConfirmEvent5F0C60(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSource);   // 0x005f0c60
 
 bool UI_AskConfirm5F0C00() {
-    UI_ShowQuestionBox((const char*)g_pWorldController->GetGameSettingValue(0x335),
-                       (const char*)g_pWorldController->GetGameSettingValue(0x44),
-                       (const char*)g_pWorldController->GetGameSettingValue(0x45), 0);
+    UI_ShowQuestionBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sDeleteNote),
+                       (const char*)g_pWorldController->GetGameSettingValue(GMST_sYes),
+                       (const char*)g_pWorldController->GetGameSettingValue(GMST_sNo), 0);
     Element* pMessage = UI_FindMenu(g_idMenuMessage);
     pMessage->SetProperty(g_idMenuMessage_on_result, (int)&UI_ConfirmEvent5F0C60, 0x20);
     return true;

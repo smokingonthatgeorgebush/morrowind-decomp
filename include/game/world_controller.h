@@ -2,6 +2,7 @@
 #ifndef GAME_WORLD_CONTROLLER_H
 #define GAME_WORLD_CONTROLLER_H
 
+#include <game/game_setting_ids.h>
 #include <mw/common.h>
 #include <ni/NiRefObject.h>
 
@@ -35,107 +36,6 @@ class Object;
 class Enchantment;
 class Reference;
 class NiNode;
-
-// Game setting (GMST) indices used by the decompiled code.
-enum GameSettingID {
-    GMST_sActorInCombat = 0x3D,           // "This character is in combat."
-    GMST_sKeyUsed = 0x1CE,                // "used to open lock."
-    GMST_fFatigueReturnBase = 0x3F0,
-    GMST_fFatigueReturnMult = 0x3F1,
-    GMST_fDispCrimeMod = 0x46D,
-    GMST_sWerewolfRefusal = 0x24E,        // "You cannot do this as a werewolf."
-    GMST_iCrimeThreshold = 0x498,
-    GMST_iFightDistanceBase = 0x49E,
-    GMST_fFightDistanceMultiplier = 0x49F,
-    GMST_fIdleChanceMultiplier = 0x4AA,
-    GMST_fAIMagicSpellMult = 0x4C2,
-    GMST_fAIRangeMagicSpellMult = 0x4C3,
-    GMST_fAIFleeHealthMult = 0x4C6,
-    GMST_fAIFleeFleeMult = 0x4C7,
-    GMST_iWereWolfLevelToAttack = 0x4DE,
-    GMST_iWereWolfFleeMod = 0x4E0,
-    GMST_fCrimeGoldDiscountMult = 0x49A,
-    GMST_fCrimeGoldTurnInMult = 0x49B,
-    GMST_iGreetDistanceMultiplier = 0x4A7,
-    GMST_fMagicSunBlockedMult = 0x5D7,
-    GMST_fCorpseClearDelay = 0x435,
-    GMST_fCorpseRespawnDelay = 0x436,
-    GMST_sNotifyMessage13 = 0x209,        // "Beast races can not wear full helmets."
-    GMST_sNotifyMessage14 = 0x20A,        // "Beast races can not wear boots."
-    GMST_sNotifyMessage15 = 0x20B,        // "Beast races can not wear shoes."
-    GMST_sNotifyMessage32 = 0x21D,        // "Only soul gems with a soul can be put in the soulgem slot."
-    GMST_sInventoryMessage1 = 0x277,      // "You can not equip objects whose health is less then one!"
-    GMST_sInventoryMessage2 = 0x278,      // "You can not repair items duing battle!"
-    GMST_sInventoryMessage3 = 0x279,      // "You can not make potions during battle!"
-    GMST_sInventoryMessage4 = 0x27A,      // "You can not read duing battle!"
-    GMST_sInventoryMessage5 = 0x27B,      // "You can not use soul gems duing battle!"
-    GMST_sInventoryMenu1 = 0x2A5,         // "You can't equip items being bartered!"
-    GMST_sDoYouWantTo = 0x325,
-    GMST_sRechargeEnchantment = 0x326,
-    GMST_sMakeEnchantment = 0x327,
-    GMST_sSkillHandtohand = 0x39A,
-    GMST_fMinWalkSpeedCreature = 0x3BB,
-    GMST_fMaxWalkSpeedCreature = 0x3BC,
-    GMST_fEncumberedMoveEffect = 0x3BD,
-    GMST_fBaseRunMultiplier = 0x3BE,
-    GMST_fAthleticsRunBonus = 0x3BF,
-    GMST_fSwimRunBase = 0x3C8,
-    GMST_fSwimRunAthleticsMult = 0x3CA,
-    GMST_fMinFlySpeed = 0x3CF,
-    GMST_fMaxFlySpeed = 0x3D0,
-    GMST_fLightMaxMod = 0x3E4,
-    GMST_fMedMaxMod = 0x3E5,
-    GMST_iBaseArmorSkill = 0x3E8,
-    GMST_fEncumbranceStrMult = 0x438,
-    GMST_fFatigueBase = 0x3EE,
-    GMST_fFatigueMult = 0x3EF,
-    GMST_fFatigueAttackBase = 0x3F3,
-    GMST_iLevelupTotal = 0x440,
-    GMST_fFatigueAttackMult = 0x3F4,
-    GMST_fWeaponFatigueMult = 0x3F5,
-    GMST_fFatigueBlockBase = 0x3F6,
-    GMST_fFatigueBlockMult = 0x3F7,
-    GMST_fWeaponFatigueBlockMult = 0x3F8,
-    GMST_fFatigueRunBase = 0x3F9,
-    GMST_fFatigueRunMult = 0x3FA,
-    GMST_fFatigueJumpBase = 0x3FB,
-    GMST_fFatigueJumpMult = 0x3FC,
-    GMST_fEffectCostMult = 0x40D,
-    GMST_fAudioMaxDistanceMult = 0x4D1,
-    GMST_fDifficultyMult = 0x4D4,
-    GMST_sKilledEssential = 0x2FD,
-    GMST_iVoiceHitOdds = 0x45E,
-    GMST_iPickMinChance = 0x465,
-    GMST_iPickMaxChance = 0x466,
-    GMST_fPickPocketMod = 0x4C8,
-    GMST_fSpecialSkillBonus = 0x489,
-    GMST_fMajorSkillBonus = 0x48A,
-    GMST_fMinorSkillBonus = 0x48B,
-    GMST_fMiscSkillBonus = 0x48C,
-    GMST_fWereWolfSilverWeaponDamageMult = 0x4D6,
-    GMST_sMagicTargetResistsWeapons = 0x5AC,
-    GMST_fSwimHeightScale = 0x3CB,
-    // By the names of the crimes they are used for.
-    GMST_iCrimeKilling = 0x493,
-    GMST_iCrimeAttack = 0x494,
-    GMST_fCrimeStealing = 0x495,
-    GMST_iCrimePickPocket = 0x496,
-    GMST_iCrimeTresspass = 0x497,
-    GMST_iWereWolfBounty = 0x4D7,
-    GMST_sCrimeMessage = 0x2FE,
-    GMST_fHoldBreathTime = 0x3CC,
-    GMST_fSuffocationDamage = 0x3CE,
-    // Working names: a creature's weapon damage per point of combat skill.
-    GMST_fCreatureWeaponDamageMinMult = 0x403,
-    GMST_fCreatureWeaponDamageMaxMult = 0x404,
-    GMST_sTeleportDisabled = 0x241,
-    GMST_sMagicBoundCuirassID = 0x5CD,
-    GMST_sMagicBoundHelmID = 0x5CE,
-    GMST_sMagicBoundBootsID = 0x5CF,
-    GMST_sMagicBoundShieldID = 0x5D0,
-    GMST_sMagicBoundLeftGauntletID = 0x5D1,
-    GMST_sMagicBoundRightGauntletID = 0x5D2
-};
 
 // An enchanted item regaining charge.
 struct RechargingItem {

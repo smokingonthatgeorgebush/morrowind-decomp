@@ -27,7 +27,7 @@ extern "C" float g_g007d2ed8;                   // 0x007d2ed8
 extern "C" float g_g007d2edc;                   // 0x007d2edc
 extern "C" float g_g007d2ee0;                   // 0x007d2ee0
 
-extern "C" void __cdecl FUN_0063b5e0(Element* pElement);   // 0x0063b5e0
+extern "C" void __cdecl UI_CreatePartDragMenu(Element* pElement);   // 0x0063b5e0
 Element* FUN_0063cc30(Element* pElement);       // 0x0063cc30
 extern "C" void UI_CreatePartHorizontalScrollPane();                 // 0x00648fd0
 void __cdecl FUN_005b29b0();                    // 0x005b29b0
@@ -48,11 +48,11 @@ void UI_SetupConsoleLayout(Element* pMenu) {    // 0x005b20e0
     g_bUnknown7B2CB4 = true;
     g_bUnknown7B2CB5 = true;
     pMenu->TimingUpdate();
-    FUN_0063b5e0(pMenu);
+    UI_CreatePartDragMenu(pMenu);
     PropertyKey kID;
     kID.m_id = g_idMenuConsole;
     pMenu->SetProperty(UI_PROPERTY_NAME, *(PropertyValue*)&kID, 0x10);
-    pMenu->SetText((const char*)g_pWorldController->GetGameSettingValue(0x280));
+    pMenu->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sConsoleTitle));
     SetIntProperty(pMenu, UI_PROPERTY_X_LOC, 20, 1);
     SetIntProperty(pMenu, UI_PROPERTY_Y_LOC, 250, 1);
     SetIntProperty(pMenu, UI_PROPERTY_WIDTH, 250, 1);

@@ -170,6 +170,7 @@ public:
     void Merge(DialogueInfo* pFrom, bool bArg2);   // 0x004aff10
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004af3f0
     bool LoadId();                     // 0x004b1a10
+    long GetFileOffset() { return m_lFileOffset; }
     // Records the first actor to give this response. Working name.
     void SetFirstHeardFrom(Actor* pActor);   // 0x004b2170
     // Credits the speaker and runs the response's result script. MWSE name.

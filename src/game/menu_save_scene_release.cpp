@@ -18,7 +18,7 @@ struct UI_SceneObject {
     NiNode* m_pParent;                              // +0x18
 };
 
-void DeleteWindows();                               // 0x0060b130
+void UI_RaceSexFreeParts();                               // 0x0060b130
 
 
 // NOT MATCHING YET (0x0060ad80): the original releases each global through
@@ -34,6 +34,6 @@ void __cdecl UI_ReleaseMenuScene(int iCreated) {   // 0x0060ad80
         g_spUnknown7D57D0 = 0;
         g_spUnknown7D58F4 = 0;
         g_kUnknownList7D5838.Clear();
-        DeleteWindows();
+        UI_RaceSexFreeParts();
     }
 }

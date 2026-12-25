@@ -21,7 +21,7 @@ void __cdecl UI_CreatePartNonDragMenu();                        // 0x00642550
 extern "C" void UI_CreatePartButton();                     // 0x00639420
 extern "C" void UI_CreatePartTextSelect();                     // 0x0064c180
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
-void __cdecl FUN_0061c0d0();                        // 0x0061c0d0
+void __cdecl UI_SetValuesAccept();                        // 0x0061c0d0
 bool __cdecl UI_CloseSetValues();   // 0x0061c830
 bool __cdecl TES3_UI_closeMenuSetValues(Element* pSource);   // 0x0061b870
 bool UI_SpecializationPick(int, int, int, int, Element*);// 0x0061fdd0
@@ -91,18 +91,18 @@ void UI_BuildSetValuesMenu(Element* pMenu) {   // 0x0061a690
     pFooter->m_iBorderAllSides = 2;
     pFooter->m_iBorderBottom = 0;
     Element* pOk = pFooter->CreateWidget(g_idMenuSetValues_OkButton, (int)UI_CreatePartButton, 0);
-    pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(0x1A));
-    pOk->SetProperty(UI_PROPERTY_CLICK, (int)FUN_0061c0d0, 0x20);
+    pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOK));
+    pOk->SetProperty(UI_PROPERTY_CLICK, (int)UI_SetValuesAccept, 0x20);
     pOk->m_iBorderAllSides = 0;
     pOk->m_iBorderRight = 2;
     Element* pDelete = pFooter->CreateWidget(g_idMenuSetValues_Deletebutton, (int)UI_CreatePartButton, 0);
-    pDelete->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34B));
+    pDelete->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sDelete));
     pDelete->SetProperty(UI_PROPERTY_CLICK, (int)UI_CloseSetValues, 0x20);
     pDelete->m_iBorderAllSides = 0;
     pDelete->m_iBorderRight = 2;
     Element* pCancel = pFooter->CreateWidget(g_idMenuSetValues_Cancelbutton, (int)UI_CreatePartButton, 0);
     pCancel->SetProperty(UI_PROPERTY_CLICK, (int)TES3_UI_closeMenuSetValues, 0x20);
-    pCancel->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34));
+    pCancel->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sCancel));
     pCancel->m_iBorderAllSides = 0;
 }
 
@@ -131,7 +131,7 @@ void UI_BuildSpecializationMenu(Element* pMenu) {   // 0x0061f490
     kCentre.m_fFloat = 0.5f;
     pHeader->SetProperty(UI_PROPERTY_ALIGN_X, kCentre, 2);
     pHeader->m_iBorderAllSides = 4;
-    Element* pTitle = pHeader->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(0x2F4), 0, 0);
+    Element* pTitle = pHeader->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(GMST_sSpecializationMenu1), 0, 0);
     pTitle->SetPaletteColour((UI_ID)UI_PROPERTY_HEADER_COLOR);
     Element* pList = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
     PropertyValue kListWidth;
@@ -160,6 +160,6 @@ void UI_BuildSpecializationMenu(Element* pMenu) {   // 0x0061f490
     pCancel->SetAutoHeight(true);
     pCancel->SetProperty(UI_PROPERTY_NAME, (int)"MenuSpecialization_Cancelbutton", 8);
     pCancel->SetProperty(UI_PROPERTY_CLICK, (int)UI_CloseSpecializationMenuHandler, 0x20);
-    pCancel->SetText((const char*)g_pWorldController->GetGameSettingValue(0x34));
+    pCancel->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sCancel));
     pMenu->PerformLayout(1);
 }

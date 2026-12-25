@@ -18,7 +18,7 @@ static inline void RefreshInventoryMenu() {
     const char* pcTitle;
     MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer();
     if (pPlayer->m_pReadiedWeapon) pcTitle = pPlayer->m_pReadiedWeapon->m_pObject->GetName();
-    else pcTitle = (const char*)g_pWorldController->GetGameSettingValue(0x39A);
+    else pcTitle = (const char*)g_pWorldController->GetGameSettingValue(GMST_sSkillHandtohand);
     Element* pMenu = UI_FindMenu(g_idMenuInventory);
     if (pMenu) {
         pMenu->TimingUpdate();

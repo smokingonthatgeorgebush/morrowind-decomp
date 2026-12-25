@@ -12,7 +12,7 @@ extern UI_ID g_idMenuTopic_scroll_pane;             // 0x007d75d0
 extern UI_ID g_idMenuTopic_last_width;              // 0x007d7640
 
 bool __cdecl UI_SaveMenuGeometry(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x0063d760
-void __cdecl FUN_00641730(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00641730
+void __cdecl UI_HyperTextReflow(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00641730
 
 static inline int GetPaneWidth(Element* pPane) {
     if (pPane->m_pParent && pPane->m_iWidth == UI_PROPERTY_INHERIT) return pPane->m_pParent->GetInheritedWidth();
@@ -35,7 +35,7 @@ bool __cdecl UI_DialogReflow(Element* pSource, int iA, int iB, int iC, Element* 
         kKey = *(PropertyKey*)&g_idMenuDialog_last_width;
         if (iWidth != (*pp)->GetProperty(kKey, 1, 0, 0).m_iInteger &&
             (*pp)->m_id == g_idMenuDialog_hyper) {
-            FUN_00641730(*pp, iA, iB, iC, *pp);
+            UI_HyperTextReflow(*pp, iA, iB, iC, *pp);
             (*pp)->SetProperty((Property)(unsigned short)g_idMenuDialog_last_width, iWidth, 1);
             bChanged = true;
         }
@@ -77,7 +77,7 @@ bool __cdecl UI_TopicListReflow(Element* pSource, int iEvent, int iB, int iC, El
     PropertyKey kWidth = *(PropertyKey*)&g_idMenuTopic_last_width;
     if (iWidth != pPane->GetProperty(kWidth, 1, 0, 0).m_iInteger) {
         for (Element** pp = pPane->m_vChildren.begin(); pp != pPane->m_vChildren.end(); pp++)
-            FUN_00641730(*pp, iEvent, iB, iC, *pp);
+            UI_HyperTextReflow(*pp, iEvent, iB, iC, *pp);
         pPane->SetProperty((Property)(unsigned short)g_idMenuTopic_last_width, iWidth, 1);
     }
     if ((short)iEvent == (short)UI_PROPERTY_UPDATE) {

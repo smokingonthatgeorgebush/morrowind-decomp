@@ -1,4 +1,4 @@
-// DialogueInfo::LoadId: reads a response's id back from its source file.
+// DialogueInfo: reading a response's id and text back from its source file.
 #include <stdlib.h>
 #include <game/data_handler.h>
 #include <game/dialogue.h>
@@ -6,8 +6,6 @@
 #include <game/tes3_file.h>
 #include <game/util.h>
 
-// NOT MATCHING YET (0x004b1a10): VC6 moves the new file into esi after the
-// master list call instead of before it (360 bytes against 359).
 bool DialogueInfo::LoadId() {
     m_pLoadLinkNode = new DialogueLoadLinkNode;
     m_pLoadLinkNode->m_pcName = (char*)malloc(32);
@@ -16,9 +14,10 @@ bool DialogueInfo::LoadId() {
         TES3File* pSource = GetSourceMod();
         TES3File* pFile = pSource;
         bool bOwnsFile = false;
-        if (!g_pDataHandler->m_pNonDynamicData->m_bIsSavingOrLoading) {
-            pFile = new TES3File(pSource->m_szPath, pSource->m_szFileName, 0);
-            pFile->CollectActiveMods2(g_pDataHandler->m_pNonDynamicData->m_pGameFiles, false);
+        if (!g_pDataHandler->GetNonDynamicData()->IsSavingOrLoading()) {
+            TES3File* pCopy = new TES3File(pSource->m_szPath, pSource->m_szFileName, 0);
+            pCopy->CollectActiveMods2(g_pDataHandler->m_pNonDynamicData->m_pGameFiles, false);
+            pFile = pCopy;
             bOwnsFile = true;
         }
         if (pFile->Reopen(0, false)) {
@@ -43,13 +42,6 @@ bool DialogueInfo::LoadId() {
 // Bit 13 of the flags: the response continues past its NAME. Working name.
 static inline bool GetFlag2000(BaseObject* pObject) { return (pObject->m_uiObjectFlags >> 13) & 1; }
 
-// NOT MATCHING YET (0x004b1b80): 2 bytes short. The flow, the switch and
-// the flag tests match; left are register choices (the original loads the
-// values it pushes into eax, ecx or edx where ours picks another) and the
-// topic list, which the original fetches before the deleted test. Tried:
-// if/else in both orders, the switch with a goto out of the NAME case, a
-// bool local and an inline for bit 13, and the list fetched before the
-// tests or through a NonDynamicData local.
 char* DialogueInfo::GetText() {
     if (g_pcHyperlinkText) delete g_pcHyperlinkText;
     g_pcHyperlinkText = 0;
@@ -58,9 +50,9 @@ char* DialogueInfo::GetText() {
     if (m_lFileOffset && GetSourceMod()) {
         TES3File* pSource = GetSourceMod();
         TES3File kFile(pSource->m_szPath, pSource->m_szFileName, 0);
-        kFile.CollectActiveMods2(g_pDataHandler->m_pNonDynamicData->m_pGameFiles, false);
+        kFile.CollectActiveMods2(g_pDataHandler->GetNonDynamicData()->m_pGameFiles, false);
         if (!kFile.Reopen(0, false)) return 0;
-        if (!kFile.SetFilePointer(m_lFileOffset)) {
+        if (!kFile.SetFilePointer(GetFileOffset())) {
             kFile.Close();
             return 0;
         }
@@ -83,12 +75,14 @@ char* DialogueInfo::GetText() {
                 g_pcHyperlinkText[uiSize] = 0;
                 kFile.ReadChunkData(g_pcHyperlinkText, 0);
                 if (m_ucType != DIALOGUE_VOICE && !GetMovedReference()
-                    && !g_pDataHandler->m_pNonDynamicData->m_bIsSavingOrLoading && !GetDeleted()) {
+                    && !g_pDataHandler->m_pNonDynamicData->IsSavingOrLoading()) {
                     IteratedList* pDialogues = g_pDataHandler->m_pNonDynamicData->m_pDialogues;
-                    for (IteratedList::Node* pNode = pDialogues->GetFirst(); pNode; pNode = pDialogues->GetNext()) {
-                        Dialogue* pDialogue = (Dialogue*)pNode->m_pData;
-                        if (!pDialogue->GetDeleted() && pDialogue->m_ucType != DIALOGUE_VOICE) {
-                            MarkTopicHyperlinks(pDialogue->m_pcName ? pDialogue->m_pcName : g_szEmptyString);
+                    if (!GetDeleted()) {
+                        for (IteratedList::Node* pNode = pDialogues->GetFirst(); pNode; pNode = pDialogues->GetNext()) {
+                            Dialogue* pDialogue = (Dialogue*)pNode->m_pData;
+                            if (!pDialogue->GetDeleted() && pDialogue->m_ucType != DIALOGUE_VOICE) {
+                                MarkTopicHyperlinks(pDialogue->m_pcName ? pDialogue->m_pcName : g_szEmptyString);
+                            }
                         }
                     }
                 }

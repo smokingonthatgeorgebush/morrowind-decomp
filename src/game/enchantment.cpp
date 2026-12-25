@@ -58,16 +58,16 @@ void Enchantment::CalculateAutoCost(int iUnused) {
         int iUses = 1;
         switch ((signed char)m_ucCastType) {
         case 0:
-            iUses = g_pDataHandler->GetGameSetting(1072)->m_lValue;
+            iUses = g_pDataHandler->GetGameSetting(GMST_iMagicItemChargeOnce)->m_lValue;
             break;
         case 1:
-            iUses = g_pDataHandler->GetGameSetting(1075)->m_lValue;
+            iUses = g_pDataHandler->GetGameSetting(GMST_iMagicItemChargeStrike)->m_lValue;
             break;
         case 2:
-            iUses = g_pDataHandler->GetGameSetting(1074)->m_lValue;
+            iUses = g_pDataHandler->GetGameSetting(GMST_iMagicItemChargeUse)->m_lValue;
             break;
         case 3:
-            iUses = g_pDataHandler->GetGameSetting(1073)->m_lValue;
+            iUses = g_pDataHandler->GetGameSetting(GMST_iMagicItemChargeConst)->m_lValue;
             break;
         }
         m_usMaxCharge *= iUses;

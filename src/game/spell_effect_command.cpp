@@ -102,13 +102,13 @@ void TriggerSpellBoundArmorEvent(MagicSourceInstance* pSource, float fDeltaTime,
             && ((MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject())->GetActorBase()
             && ((MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject())->GetActorBase()->GetRace()
             && ((MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject())->GetActorBase()->GetRace()->GetBeast()) {
-            bool bHelm = strcmp(pcItemID, (const char*)g_pWorldController->GetGameSettingValue(0x5CE)) == 0;
-            bool bBoots = strcmp(pcItemID, (const char*)g_pWorldController->GetGameSettingValue(0x5CF)) == 0;
+            bool bHelm = strcmp(pcItemID, (const char*)g_pWorldController->GetGameSettingValue(GMST_sMagicBoundHelmID)) == 0;
+            bool bBoots = strcmp(pcItemID, (const char*)g_pWorldController->GetGameSettingValue(GMST_sMagicBoundBootsID)) == 0;
             if (bHelm || bBoots) {
                 pInstance->m_iState = MAGIC_EFFECT_STATE_ENDING;
                 if (IsPlayer(pInstance->m_pTarget)) {
-                    if (bHelm) UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x209), 0, true);
-                    if (bBoots) UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x20A), 0, true);
+                    if (bHelm) UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sNotifyMessage13), 0, true);
+                    if (bBoots) UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sNotifyMessage14), 0, true);
                 }
                 return;
             }

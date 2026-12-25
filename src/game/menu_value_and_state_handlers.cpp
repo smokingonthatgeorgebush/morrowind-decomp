@@ -76,7 +76,7 @@ void UI_ListUnusedSkills() {                    // 0x0062cdf0
 
 extern UI_ID g_idPartParagraphInput_scroll_pane;               // 0x007d7f98
 extern UI_ID g_idPartParagraphInput_text_input;            // 0x007d7f60
-bool __cdecl FUN_00649360(Element* pElement, int iProperty, int iFirst, int iSecond, Element* pSource);   // 0x00649360
+bool __cdecl UI_ScrollPaneReflow(Element* pElement, int iProperty, int iFirst, int iSecond, Element* pSource);   // 0x00649360
 struct FocusMenu {
     char m_pad00[0x88];
     Element* m_pFocus;                          // +0x88
@@ -94,7 +94,7 @@ extern FocusGame* g_pFocusGame;                 // 0x007c67dc
 bool UI_ActivateOption(Element* pSource, int iKey, int iFirst, int iSecond, Element* pLast) {   // 0x00645090
     Element* pMenu = pSource->GetTopLevelParent();
     Element* pTarget = pSource->Get58(g_idPartParagraphInput_scroll_pane);
-    bool bHandled = FUN_00649360(pTarget, UI_PROPERTY_NULL, iFirst, iSecond, pTarget);
+    bool bHandled = UI_ScrollPaneReflow(pTarget, UI_PROPERTY_NULL, iFirst, iSecond, pTarget);
     if (bHandled && (short)iKey == (short)0x8044) {
         Element* pButton = pSource->Get58(g_idPartParagraphInput_text_input);
         PropertyValue kBusy;

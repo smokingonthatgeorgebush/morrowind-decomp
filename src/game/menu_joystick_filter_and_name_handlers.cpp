@@ -15,17 +15,17 @@ bool UI_ToggleJoystick(Element* pButton) {      // 0x005bce70
         Element* pMenu = pButton->GetTopLevelParent();
         pMenu->TimingUpdate();
         if (g_pWorldController->m_pInputController->m_iUnknown18F0 > 0) {
-            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(0x47));
+            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOff));
             WritePrivateProfileStringA("General", "Use Joystick", "0", ".\\Morrowind.ini");
             g_pWorldController->m_pInputController->SetUseJoystick(0);
         } else {
-            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(0x46));
+            pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOn));
             WritePrivateProfileStringA("General", "Use Joystick", "1", ".\\Morrowind.ini");
             g_pWorldController->m_pInputController->SetUseJoystick(1);
             if (g_pWorldController->m_pInputController->m_iUnknown18F0 == 0) {
-                pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(0x47));
+                pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOff));
                 WritePrivateProfileStringA("General", "Use Joystick", "0", ".\\Morrowind.ini");
-                UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x1DF), 0, true);
+                UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sJoystickNotFound), 0, true);
             }
         }
         UI_ShowRestartNotice();
@@ -81,7 +81,7 @@ void UI_OpenInputSaveMenu(Element* pEntry) {    // 0x005c8c60
     }
     PropertyKey kName = *(PropertyKey*)&g_idMenuInputSave_NameSpace;
     Element* pName = (Element*)pMenu->GetProperty(kName, 8, 0, 0).m_pPointer;
-    const char* pcNewEntry = (const char*)g_pWorldController->GetGameSettingValue(0x2EC);
+    const char* pcNewEntry = (const char*)g_pWorldController->GetGameSettingValue(GMST_sSaveMenu1);
     if (!_stricmp(pEntry->GetText(), pcNewEntry)) {
         pName->SetText("|");
     } else {

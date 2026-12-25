@@ -23,7 +23,7 @@ extern UI_ID g_idMenuMagic_Spell;                   // 0x007d431c
 extern int g_iUnknown7D5BB8;                        // 0x007d5bb8
 
 Element* __cdecl CreateSkillsMenu(UI_ID id);        // 0x00595400
-void __cdecl FUN_0060fc40(Element* pMenu);          // 0x0060fc40
+void __cdecl UI_BuildRestMenu(Element* pMenu);          // 0x0060fc40
 void __cdecl UI_RefreshRestMenu(int iMode);               // 0x00610290
 void UI_OnDeleteSpellAnswer();                      // 0x005e6170: working name
 
@@ -69,9 +69,9 @@ bool __cdecl UI_DeleteSpellClick(Element* pSource) {   // 0x005e6020
             if (pSpell) {
                 const char* pcName = pSpell->GetName();
                 char* pcText = g_kThreadSafeStringBuffer.Get();
-                sprintf(pcText, (const char*)g_pWorldController->GetGameSettingValue(0x33B), pcName);
-                UI_ShowQuestionBox(pcText, (const char*)g_pWorldController->GetGameSettingValue(0x44),
-                    (const char*)g_pWorldController->GetGameSettingValue(0x45), 0);
+                sprintf(pcText, (const char*)g_pWorldController->GetGameSettingValue(GMST_sQuestionDeleteSpell), pcName);
+                UI_ShowQuestionBox(pcText, (const char*)g_pWorldController->GetGameSettingValue(GMST_sYes),
+                    (const char*)g_pWorldController->GetGameSettingValue(GMST_sNo), 0);
                 Element* pMessage = UI_FindMenu(g_idMenuMessage);
                 pMenu->SetProperty((Property)(unsigned short)g_idMagicSelectedProperty, (int)pSource, 8);
                 pMessage->TimingUpdate();
@@ -80,7 +80,7 @@ bool __cdecl UI_DeleteSpellClick(Element* pSource) {   // 0x005e6020
                 pMessage->PerformLayout(1);
             }
         } else {
-            UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(0x33C), 0, true);
+            UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sDeleteSpellError), 0, true);
         }
     }
     return true;
@@ -97,7 +97,7 @@ void __cdecl UI_OpenRestMenu(int iMode) {   // 0x00610170
             if (!UI_RestoreSavedLayout(pMenu, g_idMenuRestWait, g_idMenuRestWait_hour_text, g_idMenuRestWait_scrollbar,
                     g_idMenuRestWait_rest_button, g_idMenuRestWait_wait_button, g_idMenuRestWait_cancel_button,
                     UI_PROPERTY_NULL))
-                FUN_0060fc40(pMenu);
+                UI_BuildRestMenu(pMenu);
         }
         UI_RequestMenuModeOn(g_idMenuRestWait);
         UI_RefreshRestMenu(iMode);
