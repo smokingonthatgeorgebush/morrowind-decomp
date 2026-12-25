@@ -20,7 +20,7 @@ int CombatSession::ReadyWeapon(MobileActor* pActor) {
 int CombatSession::DrinkPotion(MobileActor* pActor) {
     if (pActor->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_WAIT) pActor->m_kActionData.m_ucAnimStateAttack = ATTACK_STATE_IDLE;
     if (pActor->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_IDLE) {
-        ItemStack* pStack = ((CombatSession*)pActor->m_pCombatSession)->m_pBestPotion;
+        ItemStack* pStack = pActor->m_pCombatSession->m_pBestPotion;
         if (pStack->m_pVariables) pActor->UseItem(pStack->m_pObject, pStack->m_pVariables->m_pData[0]);
         else pActor->UseItem(pStack->m_pObject, 0);
         return 1;

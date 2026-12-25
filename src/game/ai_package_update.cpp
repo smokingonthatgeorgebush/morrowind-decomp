@@ -60,18 +60,22 @@ void AIPackageFollow::Update() {
     }
 }
 
-// NOT MATCHING YET (0x005349b0): the original calls list<NiPoint3>::erase
-// (0x005365c0); ours inlines it. pop_front, erase(begin()) and
-// inline_depth(1) all inline it.
+// NOT MATCHING YET (0x005349b0): 12 bytes, eax, ecx and edx rotated from the
+// read of the list on. Tried the path or its list in a local, other emptiness
+// tests, getters, and helpers for more or less of the block.
+static inline void TakeNextPoint(AIPackageTravel* pPackage) {
+    pPackage->m_kTargetPosition = GetFirstPoint(pPackage->m_pPath->m_kPoints);
+    pPackage->m_pPath->m_kPoints.pop_front();
+    pPackage->m_pOwningActor->m_kActionData.m_kWalkDestination = pPackage->m_kTargetPosition;
+    pPackage->m_bMoving = true;
+}
+
+static inline bool IsMoving(AIPackageTravel* pPackage) { return pPackage->m_bMoving; }
+
 void AIPackageTravel::Update() {
     if (IsRunning() && !m_bDone) {
-        if (!m_bMoving && m_pPath->m_kPoints.size()) {
-            m_kTargetPosition = m_pPath->m_kPoints.front();
-            m_pPath->m_kPoints.pop_front();
-            m_pOwningActor->m_kActionData.m_kWalkDestination = m_kTargetPosition;
-            m_bMoving = true;
-        }
-        if (!m_bDone && m_bMoving) WalkToTarget();
+        if (!IsMoving(this) && m_pPath->m_kPoints.size()) TakeNextPoint(this);
+        if (!m_bDone && IsMoving(this)) WalkToTarget();
     }
 }
 

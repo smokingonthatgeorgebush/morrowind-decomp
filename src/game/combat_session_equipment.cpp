@@ -129,7 +129,7 @@ float CombatSession::SelectWeapon() {   // 0x005375a0
 // pass; ours keeps both in registers. Tried: the
 // loop as a function and in place, early returns, other declaration orders.
 void CombatSession::SelectShield(const EquipmentStack* pWeapon) {   // 0x005379e0
-    if (m_iSelectedAction == 2 || (m_iSelectedAction > 3 && m_iSelectedAction <= 5)) return;
+    if (m_iSelectedAction == COMBAT_ACTION_MARKSMAN || (m_iSelectedAction > COMBAT_ACTION_HAND_TO_HAND && m_iSelectedAction <= COMBAT_ACTION_CAST_ON_TARGET)) return;
     if (!pWeapon) return;
     unsigned char ucGroup = g_aucWeaponTypeAnimationGroups[((Weapon*)pWeapon->m_pObject)->m_cWeaponType];
     if (ucGroup < ANIM_GROUP_THROW_WEAPON || ucGroup > ANIM_GROUP_WEAPON_ONE_HAND) return;

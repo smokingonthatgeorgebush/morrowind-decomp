@@ -14,7 +14,7 @@ extern float g_fSightLength;       // 0x007de9d4: working names; the length of t
 extern float g_fSightLengthInverse;   // 0x007de9d8
 
 // Whether something below the node blocks the line. Working name.
-bool IsLineBlocked(NiNode* pNode, const Vector3* pFrom, const Vector3* pLine, float fLength);   // 0x0053b190
+bool IsLineBlocked(NiNode* pNode, const NiPoint3* pFrom, const NiPoint3* pLine, float fLength);   // 0x0053b190
 
 struct Line3 : public Vector3 {
     Line3() {}
@@ -24,9 +24,9 @@ struct Line3 : public Vector3 {
 
 static inline bool IsLineBlockedInCell(Cell* pCell, const Vector3* pFrom, const Vector3* pLine, float fLength) {
     NiNode* pStatics = pCell->GetOrCreateStaticObjectsRoot();
-    if (IsLineBlocked(pStatics, pFrom, pLine, fLength)) return true;
+    if (IsLineBlocked(pStatics, (const NiPoint3*)pFrom, (const NiPoint3*)pLine, fLength)) return true;
     NiNode* pObjects = pCell->GetOrCreatePickObjectsRoot();
-    if (IsLineBlocked(pObjects, pFrom, pLine, fLength)) return true;
+    if (IsLineBlocked(pObjects, (const NiPoint3*)pFrom, (const NiPoint3*)pLine, fLength)) return true;
     return false;
 }
 

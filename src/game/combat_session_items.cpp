@@ -37,7 +37,7 @@ bool CombatSession::FindAmmoFor(const WeaponStats* pWeapon) {
 
 bool CombatSession::CanUseLauncher(const EquipmentStack* pStack) {
     bool bResult = false;
-    if (m_iSelectedAction == 2 || (m_iSelectedAction > 3 && m_iSelectedAction <= 5)) return false;
+    if (m_iSelectedAction == COMBAT_ACTION_MARKSMAN || (m_iSelectedAction > COMBAT_ACTION_HAND_TO_HAND && m_iSelectedAction <= COMBAT_ACTION_CAST_ON_TARGET)) return false;
     if (pStack) {
         unsigned char ucGroup = g_aucWeaponTypeAnimationGroups[((Weapon*)pStack->m_pObject)->m_cWeaponType];
         if (ucGroup >= ANIM_GROUP_THROW_WEAPON && ucGroup <= ANIM_GROUP_WEAPON_ONE_HAND) bResult = true;

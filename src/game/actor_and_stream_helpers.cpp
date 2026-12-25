@@ -115,31 +115,6 @@ KeyCursor KeySource::Find(int iKey, unsigned char ucKind) {
     return m_pHead;
 }
 
-class SceneModel {
-public:
-    virtual void V00();
-};
-bool __cdecl VisitChild(SceneModel* pChild, int iFirst, int iSecond, int iThird);   // 0x0053af90
-class SearchNode {
-public:
-    bool Overlaps(int iFirst, int iSecond, int iFlags);   // 0x006eb930
-    char m_pad00[0x94];
-    SearchNode** m_apChildren;                  // +0x94
-    int m_iField98;
-    unsigned int m_uiFilled;                    // +0x9C
-    SearchNode* GetAt(unsigned int i) { return m_uiFilled <= i ? 0 : m_apChildren[i]; }
-};
-
-bool SearchTree(SearchNode* pNode, int iFirst, int iSecond, int iThird) {   // 0x0053b190
-    if (pNode && pNode->Overlaps(iFirst, iSecond, 0)) {
-        int i = pNode->m_uiFilled;
-        while (i--) {
-            if (VisitChild((SceneModel*)pNode->GetAt(i), iFirst, iSecond, iThird)) return true;
-        }
-    }
-    return false;
-}
-
 struct DebugOptions {
     char m_pad00[0x24];
     unsigned char m_ucFlags;                    // +0x24
