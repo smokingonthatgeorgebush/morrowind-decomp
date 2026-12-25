@@ -118359,6 +118359,118 @@
       ]
     },
     {
+      "source": "src/game/mobile_actor_surface.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00526bb0",
+          "name": "?AdjustHeightTo@MobileActor@@QAE_NPBVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x00527410",
+          "name": "?SurfaceForAir@MobileActor@@QAE_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_fall.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005295d0",
+          "name": "?JumpingFalling@MobileActor@@UAEX_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_clear.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0051fd20",
+          "name": "?ClearFields@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/splash_controller.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0054b750",
+          "name": "??1SplashController@@QAE@XZ"
+        },
+        {
+          "address": "0x0054bac0",
+          "name": "?Spawn@SplashController@@QAEXPBVNiPoint3@@HH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/actor_animation_model.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00542150",
+          "name": "?SetModelNode@ActorAnimationController@@QAEXPAVNiNode@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/actor_animation_choice.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053ded0",
+          "name": "?PlayIdle@ActorAnimationController@@QAEXH_N@Z"
+        },
+        {
+          "address": "0x0053f120",
+          "name": "?OnActorDeath@ActorAnimationController@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_weapon_power.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00556660",
+          "name": "?CalculateWeaponDamage@MobileActor@@UAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_player_fine_thief.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0056b3a0",
+          "name": "?PayFineThief@MobilePlayer@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/disease_transfer.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0056be30",
+          "name": "?CheckDiseaseTransfer@@YAXPAVMobileActor@@0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_projectile_save.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00573e80",
+          "name": "?SaveProjectile@MobileProjectile@@QAEXPAX@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [

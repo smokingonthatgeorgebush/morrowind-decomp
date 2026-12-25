@@ -60,7 +60,7 @@ void AIPackageWander::ChooseIdle() {   // 0x00533be0
     if (iBestRoll) {
         m_pOwningActor->m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_IDLE;
         m_pOwningActor->m_kActionData.m_ucAnimStateAttack = ATTACK_STATE_WAIT;
-        m_pOwningActor->GetAnimationController()->PlayIdle(iBestIdle, 1);
+        m_pOwningActor->GetAnimationController()->PlayIdle(iBestIdle, true);
         m_bIdling = true;
     } else {
         if (m_pOwningActor->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_WAIT) {

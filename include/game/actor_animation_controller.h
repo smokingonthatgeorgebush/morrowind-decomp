@@ -50,9 +50,9 @@ public:
     float GetFacingTo(NiPoint3* pPoint);         // 0x0053efa0: working name, radians
     void OnActorDeath();                           // 0x0053f120: working name; called when its actor dies
     // Working names.
-    bool TurnToward(NiPoint3* pFrom, NiPoint3* pTo, bool bUnknown);   // 0x0053ed30
+    bool TurnToward(NiPoint3* pFrom, NiPoint3* pTo, bool bExact);   // 0x0053ed30
     // Plays idle iIdle (1 to 8). Working name.
-    void PlayIdle(int iIdle, int iUnknown);      // 0x0053ded0
+    void PlayIdle(int iIdle, bool bExact);       // 0x0053ded0
     void StopTurning();                          // 0x0053e020
     void ProcessActions(float fDeltaTime);       // 0x0053e070
     void UpdateSounds();                         // 0x0053e160

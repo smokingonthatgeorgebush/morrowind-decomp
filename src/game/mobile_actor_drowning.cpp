@@ -3,6 +3,7 @@
 #include <game/cell.h>
 #include <game/data_handler.h>
 #include <game/mobile.h>
+#include <game/mobile_actor_inline.h>
 #include <game/reference.h>
 #include <game/world_controller.h>
 
@@ -28,15 +29,6 @@ void MobileActor::UpdateHeldBreath(float fDeltaTime) {
 }
 
 float GetCurrentWaterLevel();   // 0x0051d760
-
-// MobileActor::GetCell, which the original inlines at the start.
-static inline Cell* FindCell(MobileActor* pActor) {
-    ReferenceList* pList = pActor->m_pReference->GetOwningCollection();
-    Cell* pCell = 0;
-    if (pList) pCell = pList->m_pCell;
-    if (!pCell && pActor == g_pWorldController->GetMobilePlayer()) pCell = g_pDataHandler->GetCurrentCell();
-    return pCell;
-}
 
 // False with the head under water, or knocked out in it, unless the actor has
 // water breathing or is a creature that swims.

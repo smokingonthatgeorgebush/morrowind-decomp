@@ -65,7 +65,7 @@ bool AIPackageTravel::WalkToTarget() {   // 0x00534740
 bool AIPackageEscort::WalkToTarget() {   // 0x00534b40
     float fBehind = GetDistanceToActorBounds(m_pOwningActor, m_pTargetActor, 1);
     if (fBehind > 384.0f) {
-        m_pOwningActor->GetAnimationController()->PlayIdle(2, 1);
+        m_pOwningActor->GetAnimationController()->PlayIdle(2, true);
         m_pOwningActor->m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_WAIT;
         return false;
     }

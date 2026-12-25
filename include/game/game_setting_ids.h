@@ -138,6 +138,10 @@ enum GameSettingID {
     GMST_fMinFlySpeed = 0x3CF,
     GMST_fMaxFlySpeed = 0x3D0,
     GMST_fFallDamageDistanceMin = 0x3D3,
+    GMST_fFallDistanceBase = 0x3D4,
+    GMST_fFallDistanceMult = 0x3D5,
+    GMST_fFallAcroBase = 0x3D6,
+    GMST_fFallAcroMult = 0x3D7,
     GMST_fLightMaxMod = 0x3E4,
     GMST_fMedMaxMod = 0x3E5,
     GMST_iBaseArmorSkill = 0x3E8,
@@ -224,6 +228,7 @@ enum GameSettingID {
     GMST_sMagicInvalidTarget = 0x5A9,
     GMST_sMagicLockSuccess = 0x5AA,
     GMST_sMagicTargetResistsWeapons = 0x5AC,
+    GMST_sMagicContractDisease = 0x5AD,
     GMST_fMagicDetectRefreshRate = 0x5AE,
     GMST_fMagicStartIconBlink = 0x5AF,
     GMST_sMagicBoundCuirassID = 0x5CD,
@@ -232,6 +237,7 @@ enum GameSettingID {
     GMST_sMagicBoundShieldID = 0x5D0,
     GMST_sMagicBoundLeftGauntletID = 0x5D1,
     GMST_sMagicBoundRightGauntletID = 0x5D2,
+    GMST_fDiseaseXferChance = 0x5D3,
     GMST_fMagicSunBlockedMult = 0x5D7,
 };
 

@@ -5,6 +5,7 @@
 #include <game/cell.h>
 #include <game/data_handler.h>
 #include <game/mobile.h>
+#include <game/mobile_actor_inline.h>
 #include <game/ni_pick.h>
 #include <game/reference.h>
 #include <game/water_controller.h>
@@ -14,15 +15,6 @@
 bool IsWalkableSlope(const NiPoint3* pNormal);   // 0x005539b0
 // What HasFloorAt found below the actor. Working name.
 extern NiPick g_kFloorPick;                      // 0x007cfbf0
-
-// MobileActor::GetCell, which the original inlines here.
-static inline Cell* FindCell(MobileActor* pActor) {
-    ReferenceList* pList = pActor->m_pReference->GetOwningCollection();
-    Cell* pCell = 0;
-    if (pList) pCell = pList->m_pCell;
-    if (!pCell && pActor == g_pWorldController->GetMobilePlayer()) pCell = g_pDataHandler->GetCurrentCell();
-    return pCell;
-}
 
 static inline bool IsInWater(MobileActor* pActor) {
     return FindCell(pActor) && (pActor->GetCell()->m_uiCellFlags & 2)

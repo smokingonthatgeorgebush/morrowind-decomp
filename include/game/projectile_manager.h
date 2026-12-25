@@ -22,7 +22,7 @@ public:
     void Update();                                 // 0x00575410
 
     IteratedList m_kActiveProjectiles;   // +0x00 (MobileProjectile*)
-    int m_iUnknown14;                    // +0x14
+    NiNode* m_pRootNode;                 // +0x14: working name; splashes hang here too
     CriticalSection m_kCriticalSection;  // +0x18
 };
 MW_ASSERT_OFFSET(ProjectileManager, m_kCriticalSection, 0x18);

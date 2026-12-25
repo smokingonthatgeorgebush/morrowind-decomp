@@ -71,6 +71,7 @@ class NonDynamicData {
 public:
     bool IsSavingOrLoading() { return m_bIsSavingOrLoading; }
     StlList* GetGameFiles() { return m_pGameFiles; }
+    MeshData* GetMeshData() { return m_pMeshData; }
     void DeleteObject(Object* pObject);                        // 0x004b8b20
     // Working name.
     Reference* CreateReference(Object* pObject, class NiPoint3* pPosition, class NiPoint3* pOrientation);   // 0x004c1320
@@ -293,6 +294,7 @@ class DataHandler {
 public:
     bool GetCellChanged();                     // 0x0050e4d0: m_bCellChanged
     void UpdateWater();                        // 0x0048a540: working name
+    NiNode* CloneNode(NiNode* pNode);          // 0x0048eb00: working name
     void CancelBackgroundLoad();               // 0x0048f900: working name
     void UpdateInteriorLighting(Cell* pCell);  // 0x0048a2d0: working name
     Sound* AddSoundById(const char* pcID, Reference* pReference, int iPlaybackFlags, unsigned char ucVolume, float fPitch, int iUnused);   // 0x0048bcb0
