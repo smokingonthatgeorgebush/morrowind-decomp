@@ -1495,7 +1495,7 @@ void Reference::Activate(Reference* pActivator, bool bUse) {
                                 pLabel->SetProperty((Property)(unsigned short)g_idMenuInventory_extra, MakePropertyValue(UI_PROPERTY_INHERIT), UI_PROPERTY_TYPE_PROPERTY);
                                 pLabel->SetProperty((Property)(unsigned short)g_idMenuInventory_Object, MakePropertyValue(UI_PROPERTY_INHERIT), UI_PROPERTY_TYPE_PROPERTY);
                                 pLabel->SetProperty((Property)(unsigned short)g_idMenuInventory_count, MakePropertyValue(UI_PROPERTY_INHERIT), UI_PROPERTY_TYPE_PROPERTY);
-                                pLabel->SetPaletteColour(UI_COLOUR_COUNT);
+                                pLabel->SetPaletteColour((UI_ID)UI_PROPERTY_COUNT_COLOR);
                             }
                             pMenu->PerformLayout(1);
                         }

@@ -146,7 +146,7 @@ static inline void RemoveDeferredCall() {
 }
 
 static inline void DeleteHelpMenu() {
-    Element* pHelp = UI_FindHelpLayerMenu(UI_ID_HELP_LAYER);
+    Element* pHelp = UI_FindHelpLayerMenu(UI_ID_CURSOR_ICON);
     if (pHelp) delete pHelp;
 }
 
@@ -211,7 +211,7 @@ static inline bool CoversFeet(Clothing* pClothing) {
         pTile->SetFlags(TILE_FLAGS_EQUIPPED); \
         pTile->SetElement(0); \
         UI_InventoryAddTile(1, pTile); \
-        UI_FindHelpLayerMenu(UI_ID_HELP_LAYER); \
+        UI_FindHelpLayerMenu(UI_ID_CURSOR_ICON); \
     }
 
 // Creates the item's data if it has none, and lists it in the player's stack.
@@ -268,7 +268,7 @@ bool UI_EquipInventoryTileToPlayer(InventoryTile* pTile, int iUnknown) {   // 0x
             ItemData* pItemData = pTile->GetItemData();
             bool bUpdateAnimation = false;
             bool bSplit = false;
-            UI_FindHelpLayerMenu(UI_ID_HELP_LAYER);
+            UI_FindHelpLayerMenu(UI_ID_CURSOR_ICON);
             switch (pItem->m_kObjectType.Get()) {
             case 'KCOL':   // LOCK: a lockpick
             case 'BORP':   // PROB: a probe
@@ -452,7 +452,7 @@ bool UI_EquipInventoryTileToPlayer(InventoryTile* pTile, int iUnknown) {   // 0x
                     pTile = g_pWorldController->m_pInventoryData->SplitTile(&pTile, 1);
                     pTile->SetElement(0);
                     pTile->SetFlags(TILE_FLAGS_EQUIPPED);
-                    UI_FindHelpLayerMenu(UI_ID_HELP_LAYER);
+                    UI_FindHelpLayerMenu(UI_ID_CURSOR_ICON);
                 }
                 if (UI_FindMenu(g_idMenuRepair)) {
                     g_bUpdateInventoryImage = true;
@@ -479,7 +479,7 @@ bool UI_EquipInventoryTileToPlayer(InventoryTile* pTile, int iUnknown) {   // 0x
                     return true;
                 }
                 UI_InventoryAddTile(1, pTile);
-                UI_FindHelpLayerMenu(UI_ID_HELP_LAYER);
+                UI_FindHelpLayerMenu(UI_ID_CURSOR_ICON);
                 RemoveDeferredCall();
                 UI_ShowAlchemyMenu();
                 g_bUpdateInventoryImage = true;

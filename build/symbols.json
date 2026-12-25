@@ -3514,6 +3514,7 @@
     "?PickUpItem@MobileActor@@QAEXPAVReference@@PAH@Z": "0x0052c010",
     "?insert@?$vector@PAVInventoryTile@@V?$allocator@PAVInventoryTile@@@std@@@std@@QAEXPAPAVInventoryTile@@IABQAV3@@Z": "0x004228a0",
     "?UI_AttachTileToCursor@@YAXPAVInventoryTile@@H@Z": "0x005d14f0",
-    "?GetActionWeightFight@MobileActor@@QAEMPAV1@@Z": "0x00530a20"
+    "?GetActionWeightFight@MobileActor@@QAEMPAV1@@Z": "0x00530a20",
+    "?UI_NameProperty@@YAXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@F@Z": "0x0057aee0"
   }
 }

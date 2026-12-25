@@ -9,6 +9,7 @@
 #include <vector>
 #include <mw/common.h>
 #include <game/ui_id.h>
+#include <game/ui_property.h>
 
 class BaseObject;
 class ItemData;
@@ -419,75 +420,9 @@ enum FontColorID {
     FONT_COLOR_NUM = 49                     // the number of colours (FONT_COLOR_COUNT is a colour)
 };
 
-// The palette properties (MWSE Property names), black and white and then one
-// per font colour.
-enum UIPaletteProperty {
-    UI_PROPERTY_BLACK_COLOR = -0x7F31,
-    UI_PROPERTY_WHITE_COLOR = -0x7F30,
-    UI_PROPERTY_NORMAL_COLOR = -0x7F2F,
-    UI_PROPERTY_NORMAL_OVER_COLOR = -0x7F2E,
-    UI_PROPERTY_NORMAL_PRESSED_COLOR = -0x7F2D,
-    UI_PROPERTY_ACTIVE_COLOR = -0x7F2C,
-    UI_PROPERTY_ACTIVE_OVER_COLOR = -0x7F2B,
-    UI_PROPERTY_ACTIVE_PRESSED_COLOR = -0x7F2A,
-    UI_PROPERTY_DISABLED_COLOR = -0x7F29,
-    UI_PROPERTY_DISABLED_OVER_COLOR = -0x7F28,
-    UI_PROPERTY_DISABLED_PRESSED_COLOR = -0x7F27,
-    UI_PROPERTY_LINK_COLOR = -0x7F26,
-    UI_PROPERTY_LINK_OVER_COLOR = -0x7F25,
-    UI_PROPERTY_LINK_PRESSED_COLOR = -0x7F24,
-    UI_PROPERTY_JOURNAL_LINK_COLOR = -0x7F23,
-    UI_PROPERTY_JOURNAL_LINK_OVER_COLOR = -0x7F22,
-    UI_PROPERTY_JOURNAL_LINK_PRESSED_COLOR = -0x7F21,
-    UI_PROPERTY_JOURNAL_TOPIC_COLOR = -0x7F20,
-    UI_PROPERTY_JOURNAL_TOPIC_OVER_COLOR = -0x7F1F,
-    UI_PROPERTY_JOURNAL_TOPIC_PRESSED_COLOR = -0x7F1E,
-    UI_PROPERTY_JOURNAL_FINISHED_QUEST_COLOR = -0x7F1D,
-    UI_PROPERTY_JOURNAL_FINISHED_QUEST_OVER_COLOR = -0x7F1C,
-    UI_PROPERTY_JOURNAL_FINISHED_QUEST_PRESSED_COLOR = -0x7F1B,
-    UI_PROPERTY_ANSWER_COLOR = -0x7F1A,
-    UI_PROPERTY_ANSWER_OVER_COLOR = -0x7F19,
-    UI_PROPERTY_ANSWER_PRESSED_COLOR = -0x7F18,
-    UI_PROPERTY_HEADER_COLOR = -0x7F17,
-    UI_PROPERTY_NOTIFY_COLOR = -0x7F16,
-    UI_PROPERTY_BIG_NORMAL_COLOR = -0x7F15,
-    UI_PROPERTY_BIG_NORMAL_OVER_COLOR = -0x7F14,
-    UI_PROPERTY_BIG_NORMAL_PRESSED_COLOR = -0x7F13,
-    UI_PROPERTY_BIG_LINK_COLOR = -0x7F12,
-    UI_PROPERTY_BIG_LINK_OVER_COLOR = -0x7F11,
-    UI_PROPERTY_BIG_LINK_PRESSED_COLOR = -0x7F10,
-    UI_PROPERTY_BIG_ANSWER_COLOR = -0x7F0F,
-    UI_PROPERTY_BIG_ANSWER_OVER_COLOR = -0x7F0E,
-    UI_PROPERTY_BIG_ANSWER_PRESSED_COLOR = -0x7F0D,
-    UI_PROPERTY_BIG_HEADER_COLOR = -0x7F0C,
-    UI_PROPERTY_BIG_NOTIFY_COLOR = -0x7F0B,
-    UI_PROPERTY_BACKGROUND_COLOR = -0x7F0A,
-    UI_PROPERTY_FOCUS_COLOR = -0x7F09,
-    UI_PROPERTY_HEALTH_NPC_COLOR = -0x7F08,
-    UI_PROPERTY_HEALTH_COLOR = -0x7F07,
-    UI_PROPERTY_MAGIC_COLOR = -0x7F06,
-    UI_PROPERTY_FATIGUE_COLOR = -0x7F05,
-    UI_PROPERTY_MISC_COLOR = -0x7F04,
-    UI_PROPERTY_WEAPON_FILL_COLOR = -0x7F03,
-    UI_PROPERTY_MAGIC_FILL_COLOR = -0x7F02,
-    UI_PROPERTY_POSITIVE_COLOR = -0x7F01,
-    UI_PROPERTY_NEGATIVE_COLOR = -0x7F00,
-    UI_PROPERTY_COUNT_COLOR = -0x7EFF,
-};
-
-// Fixed property ids (MWSE Property).
-const int UI_PROPERTY_TEXT_INHERIT = -0x7F98;
-const short UI_PROPERTY_TRUE = -0x7F43;     // MWSE boolean_true ("true" in the engine)
-const int UI_PROPERTY_HIDE = -0x7F4F;       // the hide event
-const int UI_PROPERTY_SHOW = -0x7F4E;       // the show event
-const int UI_EVENT_UPDATE = -0x7FBC;        // MWSE event_update
-const int UI_EVENT_DESTROY = -0x7FB9;       // MWSE event_destroy
-const int UI_PROPERTY_NULL = -0x7F4C;       // MWSE null
-// Properties by the names the game registers them under.
-const Property UI_PROPERTY_CLICK = (Property)0xFFFF8035;   // "click"
-const Property UI_PROPERTY_HELP = (Property)0xFFFF8063;    // "help"
-const int UI_PROPERTY_INHERIT = 0xFFFF80CD;                      // "inherit": ask the parent
-const UI_ID UI_COLOUR_COUNT = (UI_ID)0x8101;                  // "count_color"
+// Events are properties too (MWSE names).
+const int UI_EVENT_UPDATE = UI_PROPERTY_UPDATE;
+const int UI_EVENT_DESTROY = UI_PROPERTY_DESTROY;
 const int UI_PROPERTY_TYPE_PROPERTY = 0x10; // MWSE PropertyType::Property
 
 class Element;
@@ -497,10 +432,6 @@ typedef bool (__cdecl *UIEventCallback)(Element* pSource, int iEvent, int iData0
 // The text that means "none" when looking for inherited text.
 extern char g_acEmptyText[];                        // 0x007c6180
 
-// The help menu's fixed id (MWSE Property HelpMenu).
-const UI_ID UI_ID_HELP_MENU = -0x7EFB;
-// The id UI_FindHelpLayerMenu is called with (MWSE Property HelpLayerMenu).
-const UI_ID UI_ID_HELP_LAYER = -0x7EFA;
 
 // Hides the 3D cursor and every menu, and the help menu with its event.
 void HideCursor();                                  // 0x005966f0
@@ -725,9 +656,7 @@ bool UI_CtrlsMouseSensitivitySlider(Element* pOwner, int iEvent, int iData0, int
 bool UI_CtrlsHorzSensitivitySlider(Element* pOwner, int iEvent, int iData0, int iData1, Element* pSlider);    // 0x005bc790
 Element* UI_FindHelpLayerMenu(UI_ID id);
 extern UI_ID g_idPartHelpMenu_lifespan;        // 0x007d7b8c
-// A property set on a menu to remember which menu id hid or showed it (an
-// unnamed property in the original). Working name.
-const Property UI_PROPERTY_MENU_OWNER_ID = -0x7FA9;
+// UI_PROPERTY_FAMILY remembers which menu id hid or showed a menu.
 // Hides every shown menu except the multi menu and idKeep, remembering idKeep
 // in each; and the reverse (shows the menus that remember idKeep). Working names.
 void __stdcall UI_HideMenusExcept(UI_ID idKeep);          // 0x00596610
