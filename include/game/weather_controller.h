@@ -3,6 +3,7 @@
 #ifndef GAME_WEATHER_CONTROLLER_H
 #define GAME_WEATHER_CONTROLLER_H
 
+#include <math.h>
 #include <game/iterated_list.h>
 #include <ni/NiColor.h>
 #include <ni/NiRefObject.h>
@@ -23,14 +24,30 @@ struct Moon {
     void TurnWhite();                      // 0x00445770
     // From 0 at its rise to 1 at its set; 0 while it is down. Working name.
     float GetPathPosition(unsigned int uiDay, float fGameHour);   // 0x00446050
-    char m_pad00[0x14];
+    // The settings are those of the [Moons] section; iMoon is 0 for Masser
+    // and 1 for Secunda.
+    Moon(const char* pcTexture, float fSize, int iFadeInStart, int iFadeInFinish, int iFadeOutStart,
+         int iFadeOutFinish, float fAxisOffset, int iMoon, float fSpeed, float fDailyIncrement,
+         float fFadeStartAngle, float fFadeEndAngle, float fShadowEarlyFadeAngle,
+         WeatherController* pController);  // 0x004443b0
+    ~Moon();                               // 0x00444d00
+
+    NiPointer<NiNode> m_spRoot;            // +0x00: hangs from the sky root
+    // The constructor hangs the first two below the root, and one of the
+    // others below each.
+    NiPointer<NiNode> m_spNode04;          // +0x04
+    NiPointer<NiNode> m_spNode08;          // +0x08
+    NiPointer<NiNode> m_spNode0C;          // +0x0C
+    NiPointer<NiNode> m_spNode10;          // +0x10
     WeatherController* m_pController;      // +0x14
     char m_pad18[0x3C - 0x18];
     float m_fDailyIncrement;               // +0x3C: hours it rises later each day
     float m_fSpeed;                        // +0x40
     char m_pad44[0x4C - 0x44];
     int m_iPhase;                          // +0x4C: 0-7
+    char m_pad50[0x15C - 0x50];
 };
+MW_ASSERT_SIZE(Moon, 0x15C);
 
 // The weathers' colours: an NiColor with the arithmetic the blends need. Not
 // derived from it, which makes the compiler copy it differently.
@@ -83,6 +100,28 @@ struct WeatherVector {
         return *this;
     }
     WeatherVector operator*(float fScale) const { return WeatherVector(x * fScale, y * fScale, z * fScale); }
+    float x;
+    float y;
+    float z;
+};
+
+// The wind as GetWindVelocity blends it: the operations build their result in
+// an object of the caller's. Working name.
+struct WindVector {
+    WindVector() {}
+    WindVector(float fX, float fY, float fZ) { x = fX; y = fY; z = fZ; }
+    WindVector& operator=(const WindVector& kVector) {
+        x = kVector.x;
+        y = kVector.y;
+        z = kVector.z;
+        return *this;
+    }
+    bool operator==(const WindVector& kVector) const;   // 0x00442270
+    // The same, for the places that have it inlined.
+    bool Equals(const WindVector& kVector) const {
+        return x == kVector.x && y == kVector.y && z == kVector.z;
+    }
+    float Length() const { return (float)sqrt(x * x + y * y + z * z); }
     float x;
     float y;
     float z;
@@ -324,6 +363,18 @@ public:
     float GetPrecipitationTilt();                                    // 0x00442460
     WeatherVector* GetPrecipitationTiltAxis(WeatherVector* pkResult);   // 0x00442350
     float GetBlendedWindSpeed();           // 0x004422b0: working name
+    // The wind's velocity, blended between the current and next weather. Working name.
+    WindVector& GetWindVelocity(WindVector& kResult);   // 0x00441fe0
+    // Working names for the next six. How strong the sun's glare is at an
+    // hour: most at noon, none at night.
+    float GetSunGlareFade(float fGameHour);             // 0x00442570
+    // The sky dome's gradient, between two colours.
+    void SetSkyColors(NiColor kColor0, NiColor kColor1);   // 0x0043ba40
+    void SetCloudLayerAlpha(class SkyShape* pShape, float fAlpha);   // 0x0043d400
+    void CreateSkyLight();                 // 0x0043bb50
+    void LoadMoons();                      // 0x0043ce50
+    // Whether the camera is under water: starts or stops the underwater sound.
+    void UpdateUnderwater(float fCameraHeight, float fWaterLevel);   // 0x00440af0
     // Gives every vertex of a sky mesh the one colour. Working name.
     void SetSkyShapeColor(class SkyShape* pShape, NiColor kColor);   // 0x0043ef10
     // 0 to 4 for the phase step of a moon (0 and 1 both read Secunda's), -1 otherwise. Working name.

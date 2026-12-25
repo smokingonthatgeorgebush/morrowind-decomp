@@ -12,12 +12,18 @@ public:
     unsigned int m_uiColor;                        // +0x00
 };
 
+struct SkyTextureCoords {
+    float u;
+    float v;
+};
+
 struct SkyShapeData {
     char m_pad00[0x8];
     unsigned short m_usVertices;                   // +0x08
     char m_pad0A[0x24 - 0xA];
     SkyVertexColor* m_pColors;                     // +0x24
-    char m_pad28[0x30 - 0x28];
+    SkyTextureCoords* m_pTextureCoords;            // +0x28
+    char m_pad2C[0x30 - 0x2C];
     unsigned short m_usRevision;                   // +0x30: never 0
 
     void MarkAsChanged() {

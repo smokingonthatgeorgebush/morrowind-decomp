@@ -118883,6 +118883,10 @@
         {
           "address": "0x00446050",
           "name": "?GetPathPosition@Moon@@QAEMIM@Z"
+        },
+        {
+          "address": "0x00444d00",
+          "name": "??1Moon@@QAE@XZ"
         }
       ]
     },
@@ -123614,6 +123618,78 @@
         {
           "address": "0x005788a0",
           "name": "?UI_NameProperties@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_load_moons.cpp",
+      "functions": [
+        {
+          "address": "0x0043ce50",
+          "name": "?LoadMoons@WeatherController@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_sky_light.cpp",
+      "functions": [
+        {
+          "address": "0x0043bb50",
+          "name": "?CreateSkyLight@WeatherController@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_cloud_layer.cpp",
+      "functions": [
+        {
+          "address": "0x0043ed00",
+          "name": "?UpdateCloudLayer@WeatherController@@QAEXMPAXMM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_wind.cpp",
+      "functions": [
+        {
+          "address": "0x004420e0",
+          "name": "?GetWindSpeed@WeatherController@@QAEMXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_wind_velocity.cpp",
+      "functions": [
+        {
+          "address": "0x00441fe0",
+          "name": "?GetWindVelocity@WeatherController@@QAEAAUWindVector@@AAU2@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_sky_colors.cpp",
+      "functions": [
+        {
+          "address": "0x0043ba40",
+          "name": "?SetSkyColors@WeatherController@@QAEXVNiColor@@0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_underwater.cpp",
+      "functions": [
+        {
+          "address": "0x00440af0",
+          "name": "?UpdateUnderwater@WeatherController@@QAEXMM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_sun_glare.cpp",
+      "functions": [
+        {
+          "address": "0x00442570",
+          "name": "?GetSunGlareFade@WeatherController@@QAEMM@Z"
         }
       ]
     }

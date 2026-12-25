@@ -2264,7 +2264,6 @@
     "?UI_ShowInventoryFor@@YAXHHHHH@Z": "0x005d1a80",
     "?UI_ArrangeContentsMenu@@YAXPAVElement@@HHH0@Z": "0x005b7330",
     "?UI_UpdateAlchemyMenu@@YAXXZ": "0x0059d730",
-    "?UpdateCloudLayer@WeatherController@@QAEXMPAXMM@Z": "0x0043ed00",
     "?Assign@NiMatrix3@@QAEXABV1@@Z": "0x006e93d0",
     "?GetAdjustedRotation@Reference@@QAE?AVNiMatrix3@@ABV2@_N@Z": "0x004e86b0",
     "?g_aiMagicEffectNameSettings@@3PAHA": "0x0079454c",
@@ -3222,7 +3221,6 @@
     "?end@ActiveMagicEffectList@@QAE?AVActiveMagicEffectIterator@@XZ": "0x0050f430",
     "?ChangeWeather@Region@@QAEXH@Z": "0x004812f0",
     "?GetReferenceToThis@Object@@QAEPAVReference@@XZ": "0x0050e590",
-    "?GetWindSpeed@WeatherController@@QAEMXZ": "0x004420e0",
     "?RandomizeWeather@Region@@QAEXXZ": "0x004812a0",
     "?FadeOut@Fader@@QAEXMP6AXXZ@Z": "0x004092d0",
     "?GetIs3rdPerson@PlayerAnimationController@@QAE_NXZ": "0x0050fc50",
@@ -3515,6 +3513,15 @@
     "?insert@?$vector@PAVInventoryTile@@V?$allocator@PAVInventoryTile@@@std@@@std@@QAEXPAPAVInventoryTile@@IABQAV3@@Z": "0x004228a0",
     "?UI_AttachTileToCursor@@YAXPAVInventoryTile@@H@Z": "0x005d14f0",
     "?GetActionWeightFight@MobileActor@@QAEMPAV1@@Z": "0x00530a20",
-    "?UI_NameProperty@@YAXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@F@Z": "0x0057aee0"
+    "?UI_NameProperty@@YAXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@F@Z": "0x0057aee0",
+    "?g_kMoonScriptColor@@3UWeatherColor@@A": "0x007c7b30",
+    "??0Moon@@QAE@PBDMHHHHMHMMMMMPAVWeatherController@@@Z": "0x004443b0",
+    "??0SkyLight@@QAE@XZ": "0x006d73f0",
+    "?SetName@SkyLight@@QAEXPBD@Z": "0x006ea1a0",
+    "?AttachAffectedNode@SkyLight@@QAEXPAVNiNode@@@Z": "0x006f3790",
+    "?SetCloudLayerAlpha@WeatherController@@QAEXPAVSkyShape@@M@Z": "0x0043d400",
+    "??8WindVector@@QBE_NABU0@@Z": "0x00442270",
+    "??0WindVector@@QAE@MMM@Z": "0x004057e0",
+    "??4WindVector@@QAEAAU0@ABU0@@Z": "0x0040a7e0"
   }
 }

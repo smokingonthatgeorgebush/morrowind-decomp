@@ -1,6 +1,13 @@
-// Moon: where it is in the sky.
+// Moon: its end, and where it is in the sky.
 #include <math.h>
 #include <game/weather_controller.h>
+#include <ni/NiNode.h>
+
+Moon::~Moon() {   // 0x00444d00
+    m_spNode04 = 0;
+    m_spNode08 = 0;
+    m_spRoot = 0;
+}
 
 float Moon::GetPathPosition(unsigned int uiDay, float fGameHour) {   // 0x00446050
     float fPosition = 0.0f;

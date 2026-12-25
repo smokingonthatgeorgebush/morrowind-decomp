@@ -1615,3 +1615,16 @@ before rejecting those edits.
 `f(this, p->Virtual(), 100.0f, c)`, not a virtual with two arguments. Check
 the slot's known signature; the wrong reading differs only in which registers
 hold the vtable and the argument.
+
+## Vector operations that build their result in the caller's object
+
+When a chain of vector operations makes no copies between its steps, the
+operations take the result as a reference and run the constructor on it:
+`kResult.WindVector::WindVector(x, y, z); return kResult;`. The type has a
+user-defined `operator=` and no copy constructor (`GetWindVelocity`).
+
+## A constant multiplied as a float after `atof`
+
+`f = atof(s) * -1.0f` multiplies by an eight-byte constant, because `atof`
+returns a double. A four-byte constant means the result was made a float
+first: `f = (float)atof(s) * -1.0f` (`LoadMoons`).
