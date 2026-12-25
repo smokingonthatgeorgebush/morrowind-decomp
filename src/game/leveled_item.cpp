@@ -6,10 +6,11 @@
 #include <game/tes3_file.h>
 #include <game/data_handler.h>
 #include <game/debug.h>
+#include <game/object_type.h>
 
 LeveledItem::LeveledItem() {
     PhysicalObject::SetID(0);
-    m_kObjectType.m_iType = 0x4956454C;   // LEVI
+    m_kObjectType.m_iType = OBJECT_TYPE_LEVELED_ITEM;
     m_pItemList = new IteratedList;
     SetSharedStrings(true);
     m_iItemCount = 0;

@@ -1,6 +1,7 @@
 // Finds the reference a scene-graph node belongs to.
 #include <string.h>
 #include <game/reference.h>
+#include <game/object_type.h>
 
 // NetImmerse classes with the fields used here, which ni/ does not lay out yet.
 struct RTTIView {
@@ -50,7 +51,7 @@ Reference* __cdecl GetNodeReference(ReferenceSceneNode* pNode) {
         }
         if (pData) {
             Reference* pReference = pData->m_pReference;
-            if (pReference && pReference->m_pBaseObject && pReference->m_pBaseObject->m_kObjectType.Get() == 0x4F4D4D41 /* AMMO */) {
+            if (pReference && pReference->m_pBaseObject && pReference->m_pBaseObject->m_kObjectType.Get() == OBJECT_TYPE_AMMO) {
                 pNode = pNode->m_pParent;
                 pResult = GetNodeReference(pNode);
             }

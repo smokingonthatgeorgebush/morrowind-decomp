@@ -14,6 +14,7 @@
 #include <game/mobile.h>
 #include <game/player_bounty.h>
 #include <game/ui.h>
+#include <game/object_type.h>
 #include <ni/NiPoint3.h>
 
 // TES3::cellChange takes its two points by value.
@@ -62,14 +63,14 @@ void MobilePlayer::SetNightEye(float fNightEye) {
 
 void MobilePlayer::SetDetectionDistance(int iType, int iDistance) {
     switch (iType) {
-    case 0x48434E45:   // ENCH
+    case OBJECT_TYPE_ENCHANTMENT:
         m_iDetectEnchantmentDistance = iDistance > 0 ? iDistance : 0;
         break;
-    case 0x4B434F4C:   // LOCK
+    case OBJECT_TYPE_LOCKPICK:
         m_iDetectKeyDistance = iDistance > 0 ? iDistance : 0;
         break;
-    case 0x41455243:   // CREA
-    case 0x5F43504E:   // NPC_
+    case OBJECT_TYPE_CREATURE:
+    case OBJECT_TYPE_NPC:
         m_iDetectAnimalDistance = iDistance > 0 ? iDistance : 0;
         break;
     }

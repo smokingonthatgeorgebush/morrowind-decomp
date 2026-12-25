@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <game/tes3_file.h>
 #include <game/script.h>
+#include <game/object_type.h>
 
 Alchemy::Alchemy() {
     PhysicalObject::SetID(0);
@@ -20,7 +21,7 @@ Alchemy::Alchemy() {
     memset(&m_fWeight, 0, 0xCC);   // everything after the strings
     m_usFlags |= 1;                // auto-calculated value
     for (int i = 0; i < 8; i++) m_akEffects[i].m_sEffectID = -1;
-    m_kObjectType.m_iType = 0x48434C41;   // ALCH
+    m_kObjectType.m_iType = OBJECT_TYPE_ALCHEMY;
     SetSharedStrings(true);
 }
 

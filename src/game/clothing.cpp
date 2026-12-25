@@ -11,6 +11,7 @@
 #include <game/body_part.h>
 #include <game/debug.h>
 #include <game/string_buffer.h>
+#include <game/object_type.h>
 
 Clothing::Clothing() {
     m_pcModel = 0;
@@ -24,7 +25,7 @@ Clothing::Clothing() {
     memset(m_akParts, 0, sizeof(m_akParts));
     for (int i = 0; i < 7; i++) m_akParts[i].m_cPart = -1;
     memset(&m_cSlot, 0, 12);   // slot, weight, value, capacity
-    m_kObjectType.m_iType = 0x544F4C43;   // CLOT
+    m_kObjectType.m_iType = OBJECT_TYPE_CLOTHING;
     m_pEnchantment = 0;
     SetSharedStrings(true);
 }

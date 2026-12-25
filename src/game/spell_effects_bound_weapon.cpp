@@ -6,6 +6,7 @@
 #include <game/spell_effects.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
+#include <game/object_type.h>
 
 void UI_SetMultiFillBar(int i1, int i2, float f1, float f2, float f3);   // 0x005f5410
 
@@ -15,7 +16,7 @@ void UI_SetMultiFillBar(int i1, int i2, float f1, float f2, float f3);   // 0x00
 void RemoveBoundWeapon(MagicEffectInstance* pInstance) {
     MobileActor* pMobile = (MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject();
     int iType = pInstance->m_pTarget->m_pBaseObject->m_kObjectType.Get();
-    if (iType != 0x41455243 && iType != 0x5F43504E) return;   // CREA, NPC_
+    if (iType != OBJECT_TYPE_CREATURE && iType != OBJECT_TYPE_NPC) return;
     Actor* pActor = (Actor*)pInstance->m_pTarget->m_pBaseObject;
     EquipmentStack* pReadied = pMobile->m_pReadiedWeapon;
     bool bHoldsBound = false;

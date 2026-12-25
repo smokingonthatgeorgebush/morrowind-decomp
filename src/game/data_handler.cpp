@@ -8,10 +8,11 @@
 #include <game/animation_data.h>
 #include <game/debug.h>
 #include <game/reference.h>
+#include <game/object_type.h>
 #include <ni/NiWireframeProperty.h>
 
 Sound* DataHandler::AddSoundById(const char* pcID, Reference* pReference, int iPlaybackFlags, unsigned char ucVolume, float fPitch, int) {
-    if (pReference && pReference->m_kObjectType.Get() != 0x52464552 /* REFR */) {
+    if (pReference && pReference->m_kObjectType.Get() != OBJECT_TYPE_REFERENCE) {
         ReportWarning("Trying to AddTmpSound with invalid reference!");
         return 0;
     }

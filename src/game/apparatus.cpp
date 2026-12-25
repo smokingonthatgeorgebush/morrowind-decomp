@@ -6,6 +6,7 @@
 #include <game/script.h>
 #include <game/tes3_file.h>
 #include <game/record_script.h>
+#include <game/object_type.h>
 
 Apparatus::Apparatus() {
     memset(m_szModel, 0, sizeof(m_szModel));
@@ -13,7 +14,7 @@ Apparatus::Apparatus() {
     memset(m_szIcon, 0, sizeof(m_szIcon));
     memset(&m_iType, 0, 16);   // type, quality, weight, value
     m_pcScript = 0;
-    m_kObjectType.m_iType = 0x41505041;   // APPA
+    m_kObjectType.m_iType = OBJECT_TYPE_APPARATUS;
     SetSharedStrings(true);
 }
 

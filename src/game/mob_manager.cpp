@@ -5,6 +5,7 @@
 #include <game/mob_manager.h>
 #include <game/mobile.h>
 #include <game/reference.h>
+#include <game/object_type.h>
 #include <ni/NiCollisionGroup.h>
 #include <ni/NiNode.h>
 
@@ -43,8 +44,8 @@ void MobManager::RemoveMob(Reference* pReference) {
             pMobile->EnterLeaveSimulation(false);
             PhysicalObject* pBase = pReference->m_pBaseObject;
             switch (pBase->m_kObjectType.Get()) {
-            case 0x41455243:   // CREA
-            case 0x5F43504E:   // NPC_
+            case OBJECT_TYPE_CREATURE:
+            case OBJECT_TYPE_NPC:
                 m_pProcessManager->ForgetActor(pReference);
                 break;
             }

@@ -4,6 +4,7 @@
 #include <game/object.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
+#include <game/object_type.h>
 
 extern UI_ID g_idMenuBarter_ObjectContainer;        // 0x007d2710
 extern UI_ID g_idMenuBarter_Actor;                  // 0x007d27ec
@@ -44,13 +45,13 @@ void UI_OpenBarterMenu(Actor* pMerchant) {   // 0x005a3c00
     pMenu->PerformLayout(1);
     pMenu->TimingUpdate();
     pMenu->SetProperty((Property)(unsigned short)g_idMenuBarter_ObjectContainer, (int)pMerchant, 8);
-    if (pMerchant->m_kObjectType.Get() == 0x41455243) {
+    if (pMerchant->m_kObjectType.Get() == OBJECT_TYPE_CREATURE) {
         ((UI_CloneHolder*)pMerchant)->Restock();
         pMenu->SetProperty((Property)(unsigned short)g_idMenuBarter_Container, (int)&pMerchant->m_kInventory, 8);
-    } else if (pMerchant->m_kObjectType.Get() == 0x5F43504E) {
+    } else if (pMerchant->m_kObjectType.Get() == OBJECT_TYPE_NPC) {
         ((UI_CloneHolder*)pMerchant)->Restock();
         pMenu->SetProperty((Property)(unsigned short)g_idMenuBarter_Container, (int)&pMerchant->m_kInventory, 8);
-    } else if (pMerchant->m_kObjectType.Get() == 0x544E4F43) {
+    } else if (pMerchant->m_kObjectType.Get() == OBJECT_TYPE_CONTAINER) {
         ((UI_CloneHolder*)pMerchant)->Restock();
         pMenu->SetProperty((Property)(unsigned short)g_idMenuBarter_Container, (int)&pMerchant->m_kInventory, 8);
     }

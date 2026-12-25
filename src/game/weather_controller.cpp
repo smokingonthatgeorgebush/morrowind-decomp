@@ -17,7 +17,9 @@ void WeatherController::SetBackgroundToFog(NiPointer<NiRenderer> spRenderer) {
 // Packs the current fog colour (opaque) into the property.
 // NOT MATCHING YET (0x0043eb80): the original builds the packed colour in
 // eax and loads the property's vtable into edx when releasing the pointer;
-// ours swaps the two registers.
+// ours swaps the two registers. Tried: (m_kCurrentFogColor.r) in parentheses,
+// which fixes the registers but loads that component on the FPU; colour copies
+// by constructor, by value and by reference, and an inline packing function.
 void WeatherController::SetFogColour(NiPointer<NiFogProperty> spFog) {
     float fB = m_kCurrentFogColor.b;
     float fG = m_kCurrentFogColor.g;

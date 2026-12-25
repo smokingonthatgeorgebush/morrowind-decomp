@@ -2,16 +2,17 @@
 #include <game/actor.h>
 #include <game/object.h>
 #include <game/reference.h>
+#include <game/object_type.h>
 
 bool BaseObject::IsActorInstance() {
     switch (m_kObjectType.m_iType) {
-    case 0x43544E43:   // 'CNTC': container clone
-    case 0x4343504E:   // 'NPCC': NPC clone
-    case 0x43455243:   // 'CREC': creature clone
+    case OBJECT_TYPE_CONTAINER_CLONE:
+    case OBJECT_TYPE_NPC_CLONE:
+    case OBJECT_TYPE_CREATURE_CLONE:
         return true;
-    case 0x544E4F43:   // 'CONT'
-    case 0x5F43504E:   // 'NPC_'
-    case 0x41455243:   // 'CREA'
+    case OBJECT_TYPE_CONTAINER:
+    case OBJECT_TYPE_NPC:
+    case OBJECT_TYPE_CREATURE:
         unsigned int uiFlags = ((Actor*)this)->m_uiActorFlags;
         bool bResult = (unsigned char)(~uiFlags) >> 3 & 1;
         return bResult;
@@ -31,10 +32,10 @@ bool IsPlainWorldReference(Reference* pReference) {
     if (pReference && !pReference->GetBlocked()) {
         BaseObject* pBase = pReference->m_pBaseObject;
         switch (pBase->m_kObjectType.Get()) {
-        case 0x524F4F44:   // 'DOOR'
-        case 0x43544E43:   // 'CNTC'
-        case 0x49544341:   // 'ACTI'
-        case 0x54415453:   // 'STAT'
+        case OBJECT_TYPE_DOOR:
+        case OBJECT_TYPE_CONTAINER_CLONE:
+        case OBJECT_TYPE_ACTIVATOR:
+        case OBJECT_TYPE_STATIC:
             return true;
         }
     }

@@ -6,6 +6,7 @@
 #include <game/script.h>
 #include <game/tes3_file.h>
 #include <game/record_script.h>
+#include <game/object_type.h>
 
 Probe::Probe() {
     memset(m_szModel, 0, sizeof(m_szModel));
@@ -13,7 +14,7 @@ Probe::Probe() {
     memset(m_szIcon, 0, sizeof(m_szIcon));
     m_pcScript = 0;
     memset(&m_fWeight, 0, 16);   // weight, value, quality and condition
-    m_kObjectType.m_iType = 0x424F5250;   // PROB
+    m_kObjectType.m_iType = OBJECT_TYPE_PROBE;
     SetSharedStrings(true);
 }
 

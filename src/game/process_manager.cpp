@@ -7,6 +7,7 @@
 #include <game/mobile.h>
 #include <game/reference.h>
 #include <game/world_controller.h>
+#include <game/object_type.h>
 #include <ni/NiPoint3.h>
 
 float GetDistance(const NiPoint3* pFrom, const NiPoint3* pTo);   // 0x0053ad70
@@ -42,8 +43,8 @@ void ProcessManager::ForgetActor(Reference* pReference) {
         if (pActor) {
             Object* pBase = pReference->m_pBaseObject;
             switch (pBase->m_kObjectType.Get()) {
-            case 0x41455243:   // CREA
-            case 0x5F43504E:   // NPC_
+            case OBJECT_TYPE_CREATURE:
+            case OBJECT_TYPE_NPC:
                 if (pActor->m_cActorType != 2) {
                     pActor->SetCorpseHourstamp(g_pWorldController->m_pGvarDaysPassed->m_fValue * 24.0f
                         + g_pWorldController->m_pGvarGameHour->m_fValue);

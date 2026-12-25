@@ -18,6 +18,7 @@
 #include <game/body_part.h>
 #include <game/debug.h>
 #include <game/string_buffer.h>
+#include <game/object_type.h>
 
 Armor::Armor() {
     m_pcModel = 0;
@@ -31,7 +32,7 @@ Armor::Armor() {
     memset(m_akParts, 0, sizeof(m_akParts));
     for (int i = 0; i < 7; i++) m_akParts[i].m_cPart = -1;
     memset(&m_iSlot, 0, 24);   // slot to armour rating
-    m_kObjectType.m_iType = 0x4F4D5241;   // ARMO
+    m_kObjectType.m_iType = OBJECT_TYPE_ARMOR;
     m_pEnchantment = 0;
     SetSharedStrings(true);
 }

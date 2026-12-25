@@ -37,15 +37,17 @@ struct AlchemyGame {
 };
 extern AlchemyGame* g_pAlchemyGame;                 // 0x007c67dc
 
-// NOT MATCHING YET (0x0059d610): 8 bytes; the first multiply by 0.1 is scheduled one
-// instruction later than ours and the property key uses another register.
-// Retried with named PropertyKey locals: still differs.
+// NOT MATCHING YET (0x0059d610): 2 bytes; the property's result buffer goes
+// through ecx in the original and edx in ours. The parentheses around the first
+// GetCurrent() put its multiplication where the original has it. Tried for the
+// key: a named PropertyKey, a cast, PropertyValue and int results, and
+// the assignment inside the if.
 float TES3_alchemySkillRoll() {   // 0x0059d610
     Element* pMenu = UI_FindMenu(g_idMenuAlchemy);
     float fResult = -1.0f;
     if (pMenu) {
         float fSkill = g_pAlchemyGame->GetPlayer()->GetSkillValue(0x10);
-        float fSecond = g_pAlchemyGame->GetPlayer()->m_kSecond.GetCurrent() * 0.1f;
+        float fSecond = (g_pAlchemyGame->GetPlayer()->m_kSecond.GetCurrent()) * 0.1f;
         float fTotal = g_pAlchemyGame->GetPlayer()->m_kFirst.GetCurrent() * 0.1f + fSkill + fSecond;
         if (TES3_Rand(0) % 100 > fTotal) return -1.0f;
         Element* pSlot = pMenu->Get58(g_idMenuAlchemy_mortar_layout);

@@ -2,6 +2,7 @@
 #include <game/actor.h>
 #include <game/armor.h>
 #include <game/clothing.h>
+#include <game/object_type.h>
 
 void Actor::UnequipAllItems(MobileActor* pMobile) {
     if (pMobile) {
@@ -44,7 +45,7 @@ EquipmentStack* Actor::GetEquippedItem(BaseObject* pObject) {
 EquipmentStack* Actor::GetEquippedClothingBySlot(int iSlot) {
     for (IteratedList::Node* p = m_kEquipment.GetFirst(); p; p = m_kEquipment.GetNext()) {
         EquipmentStack* pStack = (EquipmentStack*)p->m_pData;
-        if (pStack->m_pObject->m_kObjectType.Get() == 0x544F4C43 /* CLOT */ && ((Clothing*)pStack->m_pObject)->m_cSlot == iSlot) return pStack;
+        if (pStack->m_pObject->m_kObjectType.Get() == OBJECT_TYPE_CLOTHING && ((Clothing*)pStack->m_pObject)->m_cSlot == iSlot) return pStack;
     }
     return 0;
 }
@@ -52,7 +53,7 @@ EquipmentStack* Actor::GetEquippedClothingBySlot(int iSlot) {
 EquipmentStack* Actor::GetEquippedArmorBySlot(int iSlot) {
     for (IteratedList::Node* p = m_kEquipment.GetFirst(); p; p = m_kEquipment.GetNext()) {
         EquipmentStack* pStack = (EquipmentStack*)p->m_pData;
-        if (pStack->m_pObject->m_kObjectType.Get() == 0x4F4D5241 /* ARMO */ && ((Armor*)pStack->m_pObject)->m_iSlot == iSlot) return pStack;
+        if (pStack->m_pObject->m_kObjectType.Get() == OBJECT_TYPE_ARMOR && ((Armor*)pStack->m_pObject)->m_iSlot == iSlot) return pStack;
     }
     return 0;
 }
@@ -61,7 +62,7 @@ EquipmentStack* Actor::GetEquippedWeapon() {
     for (IteratedList::Node* p = m_kEquipment.GetFirst(); p; p = m_kEquipment.GetNext()) {
         EquipmentStack* pStack = (EquipmentStack*)p->m_pData;
         unsigned int uiType = pStack->m_pObject->m_kObjectType.Get();
-        if (uiType == 0x424F5250 /* PROB */ || uiType == 0x4B434F4C /* LOCK */ || uiType == 0x50414557 /* WEAP */) return pStack;
+        if (uiType == OBJECT_TYPE_PROBE || uiType == OBJECT_TYPE_LOCKPICK || uiType == OBJECT_TYPE_WEAPON) return pStack;
     }
     return 0;
 }

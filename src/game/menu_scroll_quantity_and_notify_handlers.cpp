@@ -15,27 +15,27 @@
 #include <game/world_controller.h>
 
 extern UI_ID g_idMenuScroll;                    // 0x007d5e38
-extern int g_iUnknown7D5EF4;                    // 0x007d5ef4: the scroll's reference
+extern class Reference* g_pScrollReference;           // 0x007d5ef4: the scroll being read
 extern bool g_bUnknown7D5EF0;                   // 0x007d5ef0
 void __cdecl UI_ClearMagicLists();              // 0x005ad630
 bool CancelDeferredCall(int iA, int iB, int iC, int iD, int iE);   // 0x005d25b0
 
 bool UI_TakeScroll() {                          // 0x00613c90
     if (UI_FindMenu(g_idMenuScroll)) {
-        if (g_iUnknown7D5EF4) {
+        if (g_pScrollReference) {
             MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer();
-            ((Reference*)g_iUnknown7D5EF4)->Activate(pPlayer->m_pReference, 0);
+            g_pScrollReference->Activate(pPlayer->m_pReference, 0);
         }
         UI_FindMenu(g_idMenuInventory);
         CancelDeferredCall(0, 0, 0, 0, 0);
-        if (g_iUnknown7D5EF4 || g_bUnknown7D5EF0) {
+        if (g_pScrollReference || g_bUnknown7D5EF0) {
             UI_RequestMenuModeOff(g_idMenuScroll);
         }
-        g_iUnknown7D5EF4 = 0;
+        g_pScrollReference = 0;
         g_bUnknown7D5EF0 = false;
         Element* pMenu = UI_FindMenu(g_idMenuScroll);
         if (pMenu) delete pMenu;
-        g_iUnknown7D5EF4 = 0;
+        g_pScrollReference = 0;
         UI_ClearMagicLists();
         AudioController* pAudio = g_pWorldController->m_pAudioController;
         g_pDataHandler->AddSoundById("Scroll", 0, 0,

@@ -9,6 +9,7 @@
 #include <game/reference.h>
 #include <game/sound_generator.h>
 #include <game/static.h>
+#include <game/object_type.h>
 #include <ni/NiNode.h>
 
 // NiAVObject's parent node, which ni/NiAVObject.h does not lay out yet.
@@ -24,13 +25,13 @@ static inline bool HasActorFlag8(Object* pObject) {
 bool NonDynamicData::RevertObject(Object* pObject) {
     if (m_bIsSavingOrLoading) {
         switch (pObject->m_kObjectType.Get()) {
-        case 0x5F43504E /* NPC_ */:
-        case 0x41455243 /* CREA */:
-        case 0x544E4F43 /* CONT */:
+        case OBJECT_TYPE_NPC:
+        case OBJECT_TYPE_CREATURE:
+        case OBJECT_TYPE_CONTAINER:
             if (HasActorFlag8(pObject)) break;
-        case 0x4343504E /* NPCC */:
-        case 0x43455243 /* CREC */:
-        case 0x43544E43 /* CNTC */: {
+        case OBJECT_TYPE_NPC_CLONE:
+        case OBJECT_TYPE_CREATURE_CLONE:
+        case OBJECT_TYPE_CONTAINER_CLONE: {
             Actor* pActor = (Actor*)pObject;
             Reference* pReference = (Reference*)pActor->m_pReferenceToThis;
             if (pReference) {
@@ -42,15 +43,15 @@ bool NonDynamicData::RevertObject(Object* pObject) {
             }
             return true;
         }
-        case 0x50414557 /* WEAP */:
-        case 0x4F4D5241 /* ARMO */:
-        case 0x544F4C43 /* CLOT */:
+        case OBJECT_TYPE_WEAPON:
+        case OBJECT_TYPE_ARMOR:
+        case OBJECT_TYPE_CLOTHING:
             pObject->GetEnchantment();
             break;
-        case 0x4B4F4F42 /* BOOK */:
-        case 0x48434E45 /* ENCH */:
-        case 0x48434C41 /* ALCH */:
-        case 0x4C455053 /* SPEL */:
+        case OBJECT_TYPE_BOOK:
+        case OBJECT_TYPE_ENCHANTMENT:
+        case OBJECT_TYPE_ALCHEMY:
+        case OBJECT_TYPE_SPELL:
             break;
         default:
             return true;
@@ -100,7 +101,7 @@ bool NonDynamicData::AddReferenceToCell(Cell* pCell, Reference* pReference) {
 bool NonDynamicData::IsBuiltInObject(BaseObject* pObject) {
     int i;
     switch (pObject->m_kObjectType.Get()) {
-    case 0x54415453 /* STAT */:
+    case OBJECT_TYPE_STATIC:
         if (!_stricmp(pObject->GetObjectID(), "DoorMarker")) return true;
         if (!_stricmp(pObject->GetObjectID(), "TempleMarker")) return true;
         if (!_stricmp(pObject->GetObjectID(), "DivineMarker")) return true;
@@ -110,16 +111,16 @@ bool NonDynamicData::IsBuiltInObject(BaseObject* pObject) {
         if (!_stricmp(pObject->GetObjectID(), "VFX_DefaultHit")) return true;
         if (!_stricmp(pObject->GetObjectID(), "VFX_DefaultArea")) return true;
         break;
-    case 0x544E4F43 /* CONT */:
+    case OBJECT_TYPE_CONTAINER:
         if (!_stricmp(pObject->GetObjectID(), "LootBag")) return true;
         break;
-    case 0x524F4F44 /* DOOR */:
+    case OBJECT_TYPE_DOOR:
         if (!_stricmp(pObject->GetObjectID(), "PrisonMarker")) return true;
         break;
-    case 0x50414557 /* WEAP */:
+    case OBJECT_TYPE_WEAPON:
         if (!_stricmp(pObject->GetObjectID(), "VFX_DefaultBolt")) return true;
         break;
-    case 0x4353494D /* MISC */:
+    case OBJECT_TYPE_MISC_ITEM:
         for (i = 0; i < 5; i++) {
             if (!_stricmp(pObject->GetObjectID(), g_akGoldData[i].m_pcID)) return true;
         }
@@ -134,7 +135,7 @@ bool NonDynamicData::IsBuiltInObject(BaseObject* pObject) {
 Sound* NonDynamicData::GetCreatureSound(Creature* pCreature, int iType) {
     if (iType >= 8) return 0;
     if (pCreature) {
-        if (pCreature->m_kObjectType.Get() != 0x41455243 /* CREA */) {
+        if (pCreature->m_kObjectType.Get() != OBJECT_TYPE_CREATURE) {
             pCreature = 0;
         } else {
             if (pCreature->IsActorInstance()) pCreature = ((CreatureInstance*)pCreature)->m_pCreature;

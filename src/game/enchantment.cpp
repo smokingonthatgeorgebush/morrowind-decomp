@@ -7,6 +7,7 @@
 #include <game/book.h>
 #include <game/data_handler.h>
 #include <game/game_setting.h>
+#include <game/object_type.h>
 
 Enchantment::Enchantment() {
     m_pcObjectID = 0;
@@ -16,7 +17,7 @@ Enchantment::Enchantment() {
     memset(&m_ucCastType, 0, 0xCC);   // everything after the id
     m_usFlags |= 1;
     for (int i = 0; i < 8; i++) m_akEffects[i].m_sEffectID = -1;
-    m_kObjectType.m_iType = 0x48434E45;   // ENCH
+    m_kObjectType.m_iType = OBJECT_TYPE_ENCHANTMENT;
 }
 
 Enchantment::~Enchantment() {

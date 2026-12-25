@@ -12,6 +12,7 @@
 #include <game/spell_effects.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
+#include <game/object_type.h>
 
 void RemoveCreatedItem(MagicEffectInstance* pInstance, int iIndex) {
     MobileObject* pMobile = pInstance->m_pTarget->GetAttachedMobileObject();
@@ -31,11 +32,11 @@ void RemoveCreatedItem(MagicEffectInstance* pInstance, int iIndex) {
 bool EquipBoundWeapon(MagicEffectInstance* pInstance, const char* pcWeaponID) {
     NonDynamicData* pData = g_pDataHandler->m_pNonDynamicData;
     Weapon* pWeapon = (Weapon*)pData->ResolveObject(pcWeaponID);
-    if (pWeapon && pWeapon->m_kObjectType.Get() == 0x50414557) {   // WEAP
+    if (pWeapon && pWeapon->m_kObjectType.Get() == OBJECT_TYPE_WEAPON) {
         Actor* pActor = (Actor*)pInstance->m_pTarget->m_pBaseObject;
         MobileActor* pMobile = (MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject();
         int iType = pInstance->m_pTarget->m_pBaseObject->m_kObjectType.Get();
-        if (iType == 0x41455243 || iType == 0x5F43504E) {   // CREA, NPC_
+        if (iType == OBJECT_TYPE_CREATURE || iType == OBJECT_TYPE_NPC) {
             EquipmentStack* pReadied = pMobile->m_pReadiedWeapon;
             if (pReadied && pReadied->m_pObject) {
                 pInstance->m_pLastUsedWeapon = EquipmentStack::CanonicalCopy(pReadied);
@@ -181,7 +182,7 @@ void RemoveBoundArmor(MagicEffectInstance* pInstance) {
     if (!pInstance->m_apCreatedData[0]) return;
     pInstance->m_apCreatedData[0]->m_pObject->m_kObjectType.Get();
     int iType = pInstance->m_pTarget->m_pBaseObject->m_kObjectType.Get();
-    if (iType != 0x41455243 && iType != 0x5F43504E) return;   // CREA, NPC_
+    if (iType != OBJECT_TYPE_CREATURE && iType != OBJECT_TYPE_NPC) return;
     RemoveCreatedItem(pInstance, 0);
     RemoveCreatedItem(pInstance, 1);
     RestoreStack(pInstance, pMobile, pInstance->m_apStacks[2]);

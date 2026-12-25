@@ -10,6 +10,7 @@
 #include <game/string_buffer.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
+#include <game/object_type.h>
 
 extern "C" __declspec(dllimport) int __cdecl sprintf(char* pcBuffer, const char* pcFormat, ...);
 
@@ -269,7 +270,7 @@ bool UI_ConfirmItemQuantity() {                 // 0x005d3b60
         kRefr.m_id = g_idMenuInventorySelect_object_refr;
         Reference* pReference = (Reference*)pMenu->GetProperty(kRefr, 8, 0, 0).m_pPointer;
         if (pReference) {
-            if (((TaggedRecord*)pReference->m_pBaseObject)->m_kTag.GetCount() == 0x544E4F43) {
+            if (((TaggedRecord*)pReference->m_pBaseObject)->m_kTag.GetCount() == OBJECT_TYPE_CONTAINER) {
                 ((ContainerRecordView*)pReference->m_pBaseObject)->OnClose(pReference, 0);
             }
         }

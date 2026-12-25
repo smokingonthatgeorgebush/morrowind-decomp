@@ -9,6 +9,7 @@
 #include <game/script.h>
 #include <game/tes3_file.h>
 #include <game/record_script.h>
+#include <game/object_type.h>
 
 Misc::Misc() {
     m_pcModel = 0;
@@ -20,7 +21,7 @@ Misc::Misc() {
     m_pScript = 0;
     TES3_SetStringSlot(&m_pcIcon, 0);
     memset(&m_fWeight, 0, 12);   // weight, value, flags
-    m_kObjectType.m_iType = 0x4353494D;   // MISC
+    m_kObjectType.m_iType = OBJECT_TYPE_MISC_ITEM;
     SetSharedStrings(true);
 }
 
@@ -32,7 +33,7 @@ Misc::~Misc() {
 }
 
 int Misc_GetGoldStackCount(Misc* pMisc) {
-    if (pMisc->m_kObjectType.Get() == 0x4353494D /* MISC */) {
+    if (pMisc->m_kObjectType.Get() == OBJECT_TYPE_MISC_ITEM) {
         char* pcBuffer = g_kThreadSafeStringBuffer.Get();
         sprintf(pcBuffer, "%s", pMisc->GetObjectID());
         if (!_strnicmp(pcBuffer, "Gold_", 5)) {

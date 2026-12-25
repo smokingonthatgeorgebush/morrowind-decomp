@@ -11,6 +11,7 @@
 #include <game/game_setting.h>
 #include <game/container.h>
 #include <game/static.h>
+#include <game/object_type.h>
 
 void Cell::SetModified(bool bModified) {
     unsigned char* pucFlags = (unsigned char*)&m_uiCellFlags;
@@ -58,10 +59,10 @@ void Cell::SetGridY(int iY) {
 void Cell::InsertReference(Reference* pReference) {
     if (pReference && pReference->m_pBaseObject) {
         switch (pReference->m_pBaseObject->m_kObjectType.Get()) {
-        case 0x41455243:   // CREA
-        case 0x43455243:   // CREC
-        case 0x4343504E:   // NPCC
-        case 0x5F43504E:   // NPC_
+        case OBJECT_TYPE_CREATURE:
+        case OBJECT_TYPE_CREATURE_CLONE:
+        case OBJECT_TYPE_NPC_CLONE:
+        case OBJECT_TYPE_NPC:
             m_kActors.PushBack(pReference);
             break;
         default:

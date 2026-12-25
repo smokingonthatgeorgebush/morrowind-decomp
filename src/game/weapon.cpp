@@ -13,6 +13,7 @@
 #include <game/magic.h>
 #include <game/data_handler.h>
 #include <game/magic_effect.h>
+#include <game/object_type.h>
 
 Weapon::Weapon() {
     m_pcModel = 0;
@@ -24,7 +25,7 @@ Weapon::Weapon() {
     m_pScript = 0;
     TES3_SetStringSlot(&m_pcIcon, 0);
     memset(&m_fWeight, 0, 0x20);   // weight to the material flags
-    m_kObjectType.m_iType = 0x50414557;   // WEAP
+    m_kObjectType.m_iType = OBJECT_TYPE_WEAPON;
     m_pEnchantment = 0;
     SetSharedStrings(true);
 }

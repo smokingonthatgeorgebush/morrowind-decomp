@@ -13,6 +13,7 @@
 #include <game/script.h>
 #include <game/mobile.h>
 #include <game/reference.h>
+#include <game/object_type.h>
 
 DialogueInfo::DialogueInfo() {
     m_pLoadLinkNode = new DialogueLoadLinkNode;
@@ -401,7 +402,7 @@ void DialogueInfo::SetFirstHeardFrom(Actor* pActor) {
 void DialogueInfo::RunScript(Reference* pReference) {
     if (pReference && pReference->GetAttachedMobileObject()) {
         unsigned int uiType = pReference->m_pBaseObject->m_kObjectType.Get();
-        if (uiType == 0x41455243 || uiType == 0x5F43504E) {   // CREA, NPC_
+        if (uiType == OBJECT_TYPE_CREATURE || uiType == OBJECT_TYPE_NPC) {
             SetFirstHeardFrom((Actor*)pReference->m_pBaseObject);
         }
     }

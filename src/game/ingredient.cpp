@@ -7,6 +7,7 @@
 #include <game/tes3_file.h>
 #include <game/debug.h>
 #include <game/record_script.h>
+#include <game/object_type.h>
 
 Ingredient::Ingredient() {
     memset(m_szModel, 0, sizeof(m_szModel));
@@ -18,7 +19,7 @@ Ingredient::Ingredient() {
     for (i = 0; i < 4; i++) m_aiEffects[i] = -1;
     for (i = 0; i < 4; i++) m_aiEffectSkillIDs[i] = -1;
     for (i = 0; i < 4; i++) m_aiEffectAttributeIDs[i] = -1;
-    m_kObjectType.m_iType = 0x52474E49;   // INGR
+    m_kObjectType.m_iType = OBJECT_TYPE_INGREDIENT;
     SetSharedStrings(true);
 }
 

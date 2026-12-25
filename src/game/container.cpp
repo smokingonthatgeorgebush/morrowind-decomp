@@ -11,6 +11,7 @@
 #include <game/debug.h>
 #include <game/string_buffer.h>
 #include <game/reference.h>
+#include <game/object_type.h>
 
 Container::Container() {
     m_pcModel = 0;
@@ -21,7 +22,7 @@ Container::Container() {
     m_pcScript = 0;
     memset(&m_fCapacity, 0, sizeof(m_fCapacity));
     g_pcAnimGroupListName = "objCONT animGroup List";
-    m_kObjectType.m_iType = 0x544E4F43;   // CONT
+    m_kObjectType.m_iType = OBJECT_TYPE_CONTAINER;
     SetSharedStrings(true);
 }
 

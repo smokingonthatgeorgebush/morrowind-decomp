@@ -3,11 +3,12 @@
 #include <game/static.h>
 #include <game/tes3_file.h>
 #include <game/util.h>
+#include <game/object_type.h>
 
 Static::Static() {
     m_pcModel = 0;
     TES3_SetStringSlot(&m_pcModel, 0);
-    m_kObjectType.m_iType = 0x54415453;   // STAT
+    m_kObjectType.m_iType = OBJECT_TYPE_STATIC;
 }
 
 Static::~Static() {
