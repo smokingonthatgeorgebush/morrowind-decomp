@@ -1,6 +1,6 @@
 // WeatherController::SetSkyDomePosition: the sky follows the camera.
 #include <game/mobile.h>
-#include <game/sky_node.h>
+#include <game/node_transform.h>
 #include <game/vector3.h>
 #include <game/weather_controller.h>
 #include <game/world_controller.h>
@@ -35,15 +35,15 @@ struct SkyRootPoint {
 void WeatherController::SetSkyDomePosition(NiPoint3 kCamera) {   // 0x0043b8e0
     NiPoint3& kDome = *(NiPoint3*)m_afSkyDomePosition;
     kDome = kCamera;
-    *(SkyRootPoint*)&SKY_NODE(m_spSkyRoot)->m_kLocalPosition = *(SkyRootPoint*)&kDome;
+    *(SkyRootPoint*)&NODE_TRANSFORM(m_spSkyRoot)->m_kLocalPosition = *(SkyRootPoint*)&kDome;
     m_spSkyRoot->Update(0.0f, false, true);
-    *(SkyPoint*)&SKY_NODE(m_pSunGlare)->m_kLocalPosition =
-        *(SkyPoint*)&kCamera + *(SkyPoint*)&SKY_NODE(m_pSunVis)->m_kLocalPosition;
+    *(SkyPoint*)&NODE_TRANSFORM(m_pSunGlare)->m_kLocalPosition =
+        *(SkyPoint*)&kCamera + *(SkyPoint*)&NODE_TRANSFORM(m_pSunVis)->m_kLocalPosition;
     m_pSunGlare->Update(0.0f, false, true);
     if (g_pWorldController->GetMobilePlayer()) {
-        SKY_NODE(m_spAshCloud)->m_kLocalPosition = PLAYER_POSITION();
-        SKY_NODE(m_spBlightCloud)->m_kLocalPosition = PLAYER_POSITION();
-        SKY_NODE(m_spBlizzard)->m_kLocalPosition = PLAYER_POSITION();
+        NODE_TRANSFORM(m_spAshCloud)->m_kLocalPosition = PLAYER_POSITION();
+        NODE_TRANSFORM(m_spBlightCloud)->m_kLocalPosition = PLAYER_POSITION();
+        NODE_TRANSFORM(m_spBlizzard)->m_kLocalPosition = PLAYER_POSITION();
     }
     if (IsStormBlowing()) m_spStormRoot->Update(0.0f, false, true);
     if (IsPrecipitating(1)) m_spRainRoot->Update(0.0f, false, true);

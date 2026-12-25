@@ -17,6 +17,10 @@ public:
     float GetActionTiming(unsigned char ucGroup, int iUnknown);   // 0x00470a70
     void UpdateTextKeys(int iUnknown);   // 0x0046e970: working name
     AnimationData();                         // 0x0046b7a0
+    // Working names for the next two. Starts a group on one part of the body
+    // at a point of its timing.
+    void StartGroupAt(unsigned char ucGroup, int iAction, float fTiming, int iBodyPart);   // 0x00471a40
+    void Update(float fUnknown, float fDeltaTime, float fTiming, int iUnknown1, int iUnknown2);   // 0x0046c860
     // -1 stops lip movement.
     void SetLipsyncLevel(float fLevel);      // 0x004706a0
     // Poses the head at fPhase (0-1) of morph iMorph: 0 talking, 1 blinking.

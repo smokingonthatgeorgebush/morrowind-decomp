@@ -3067,7 +3067,6 @@
     "?ApplySourceTexture@WorldController@@QAEXPAVNiNode@@PAX@Z": "0x00410b90",
     "?ApplyEffectTexture@WorldController@@QAEXPAVNiNode@@PAX@Z": "0x00410a70",
     "?UpdateEffects@VFXManager@@QAEXM@Z": "0x004697e0",
-    "?AddMovedReference@MobManager@@QAEXPAVReference@@H@Z": "0x00563a20",
     "?CellChangeToName@@YAXUVector3@@0PBD@Z": "0x0045c970",
     "?CenterOnCell@@YAXPBDPAVCell@@@Z": "0x0045d2d0",
     "?GetBaseObject@Reference@@QAEPAVPhysicalObject@@XZ": "0x0050f580",
@@ -3523,6 +3522,21 @@
     "?IsPrecipitating@WeatherController@@QAE_NH@Z": "0x00452ae0",
     "?SetAlpha@SkyVertexColor@@QAEXM@Z": "0x006ecfa0",
     "?GetSunViewAngle@WeatherController@@QAEMXZ": "0x00452f30",
-    "?SetColor@GlareFader@@QAEXUVector3@@H@Z": "0x0040a230"
+    "?SetColor@GlareFader@@QAEXUVector3@@H@Z": "0x0040a230",
+    "?FillProcessLists@ProcessManager@@QAEXM@Z": "0x00571190",
+    "?CalculateMovement@ProcessManager@@QAEXM@Z": "0x0056f250",
+    "?UpdateCollisionData@MobCollisionGroup@@QAEXXZ": "0x006fd710",
+    "?FindCollisions@MobCollisionGroup@@QAEXM@Z": "0x006fd740",
+    "?ResolveCollisions@ProcessManager@@QAEXM@Z": "0x0056f440",
+    "?DoNothing@ProcessManager@@QAEXXZ": "0x006e9a00",
+    "?Update@ProcessManager@@QAEXXZ": "0x0056f4d0",
+    "?Update@ProjectileManager@@QAEXXZ": "0x00575410",
+    "?ResetMovement@ProcessManager@@QAEXXZ": "0x0056f9e0",
+    "?SetFlagRecursive@@YAXPAVNiNode@@H@Z": "0x00405600",
+    "?SetAttachedPosition@PropReference@@QAEPAVNiPoint3@@PAV2@UPropPoint@@@Z": "0x004e59f0",
+    "?g_pcWeaponBoneName@@3PBDB": "0x007894f8",
+    "?GetDisposition@MobileNPC@@UAEHXZ": "0x0054dc80",
+    "?StartGroupAt@AnimationData@@QAEXEHMH@Z": "0x00471a40",
+    "?Update@AnimationData@@QAEXMMMHH@Z": "0x0046c860"
   }
 }

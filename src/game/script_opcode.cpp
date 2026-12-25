@@ -519,7 +519,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         }
         if (IsPlainWorldReference(DAT_007cebec)) {
             pSceneNode->SetVelocity(*pSceneNode->GetVelocity() + kVelocity);
-            g_pWorldController->m_pMobManager->AddMovedReference(DAT_007cebec, (unsigned char)DAT_007cebdd);
+            g_pWorldController->m_pMobManager->AddProp(DAT_007cebec, (unsigned char)DAT_007cebdd);
         } else {
             pSceneNode->SetLocalTranslate(g_kScriptParamPosition);
             if (!DAT_007cebec || !DAT_007cebec->GetAttachedAnimationData()) {
@@ -549,7 +549,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         }
         if (DAT_007cebec && IsPlainWorldReference(DAT_007cebec)) {
             pSceneNode->SetVelocity(*pSceneNode->GetVelocity() + (const NiPoint3&)kVelocity);
-            g_pWorldController->m_pMobManager->AddMovedReference(DAT_007cebec, (unsigned char)DAT_007cebdd);
+            g_pWorldController->m_pMobManager->AddProp(DAT_007cebec, (unsigned char)DAT_007cebdd);
         } else {
             pSceneNode->SetLocalTranslate(g_kScriptParamPosition);
             if (!DAT_007cebec || !DAT_007cebec->GetAttachedAnimationData()) {
@@ -584,7 +584,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             pSceneNode->Update(0.0f, false, true);
         }
         if (DAT_007cebec && IsPlainWorldReference(DAT_007cebec)) {
-            g_pWorldController->m_pMobManager->AddMovedReference(DAT_007cebec, (unsigned char)DAT_007cebdd);
+            g_pWorldController->m_pMobManager->AddProp(DAT_007cebec, (unsigned char)DAT_007cebdd);
         }
         break;
     }
@@ -610,7 +610,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             pSceneNode->Update(0.0f, false, true);
         }
         if (DAT_007cebec && IsPlainWorldReference(DAT_007cebec)) {
-            g_pWorldController->m_pMobManager->AddMovedReference(DAT_007cebec, (unsigned char)DAT_007cebdd);
+            g_pWorldController->m_pMobManager->AddProp(DAT_007cebec, (unsigned char)DAT_007cebdd);
         }
         break;
     }

@@ -5,7 +5,6 @@
 #include <game/object.h>
 #include <game/iterated_list.h>
 
-// A weapon's record data from the weight on, as a getter returns it.
 // MWSE's WeaponType.
 enum WeaponType {
     WEAPON_TYPE_SHORT_BLADE_ONE_HAND = 0,
@@ -24,10 +23,23 @@ enum WeaponType {
     WEAPON_TYPE_BOLT = 13
 };
 
+// A weapon from its weight on, as its WPDT record holds it and a getter
+// returns it.
 struct WeaponData {
     float m_fWeight;                     // +0x00
     int m_iValue;                        // +0x04
     signed char m_cWeaponType;           // +0x08
+    char m_pad09;
+    unsigned short m_usMaxCondition;     // +0x0A
+    float m_fSpeed;                      // +0x0C
+    float m_fReach;                      // +0x10
+    unsigned short m_usEnchantCapacity;  // +0x14
+    unsigned char m_ucChopMin;           // +0x16
+    unsigned char m_ucChopMax;           // +0x17
+    unsigned char m_ucSlashMin;          // +0x18
+    unsigned char m_ucSlashMax;          // +0x19
+    unsigned char m_ucThrustMin;         // +0x1A
+    unsigned char m_ucThrustMax;         // +0x1B
 };
 
 class Weapon : public PhysicalObject {

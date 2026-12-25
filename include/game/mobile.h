@@ -886,6 +886,13 @@ public:
     // Readies the weapon and lowers the spell. Working name.
     void SetWeaponReady();                                     // 0x0056a100
     virtual void OnDeath();                                    // 0xB8 (override): 0x0056a120 (MWSE)
+    virtual void OnWeaponEquip();                              // 0xF0 (override): 0x0056a280
+    virtual void ResolveArrowBone();                           // 0xFC (override): 0x0056a360
+    // Worse with a price on the player's head or a weapon in hand.
+    virtual int GetDisposition();                              // 0x10C (override): 0x00568850
+    // The attack that does the most damage with the readied weapon (1 slash,
+    // 2 chop, 3 thrust); a random one with bare hands. Working name.
+    int GetBestAttackType();                                   // 0x0056b630
     // Working names for the next four.
     AnimationData* GetActiveAnimationData();                   // 0x00568740
     void ReleaseThrownWeapon();                                // 0x0056a320
