@@ -207,6 +207,10 @@
           "name": "??0AnimationData@@QAE@XZ"
         },
         {
+          "address": "0x0046b950",
+          "name": "?SetActorNode@AnimationData@@QAE_NPAUKeyframeDefinition@@PAVNiNode@@_NH@Z"
+        },
+        {
           "address": "0x004706a0",
           "name": "?SetLipsyncLevel@AnimationData@@QAEXM@Z"
         },
@@ -5951,7 +5955,7 @@
         },
         {
           "address": "0x00492ae0",
-          "name": "?SetEntryFirst@Entry20Table@@QAEXIH@Z"
+          "name": "?SetSoundFrame@AnimationGroup@@QAEXIH@Z"
         },
         {
           "address": "0x004d3760",
@@ -6009,7 +6013,7 @@
         },
         {
           "address": "0x00492c50",
-          "name": "?GetEntry@Entry20Table@@QAEPAHI@Z"
+          "name": "?GetSoundGenKey@AnimationGroup@@QAEPAUSoundGenKey@1@I@Z"
         },
         {
           "address": "0x00493490",
@@ -6047,11 +6051,11 @@
         },
         {
           "address": "0x00492b00",
-          "name": "?SetEntryInt@Entry20Table@@QAEXIH@Z"
+          "name": "?SetSound@AnimationGroup@@QAEXIPAVSound@@@Z"
         },
         {
           "address": "0x00492b50",
-          "name": "?SetEntryFloat@Entry20Table@@QAEXIM@Z"
+          "name": "?SetSoundPitch@AnimationGroup@@QAEXIM@Z"
         },
         {
           "address": "0x004c2760",
@@ -118875,6 +118879,82 @@
       ]
     },
     {
+      "source": "src/game/animation_data_setup.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0046b830",
+          "name": "??1AnimationData@@QAE@XZ"
+        },
+        {
+          "address": "0x0046ba30",
+          "name": "?SetLayerKeyframes@AnimationData@@QAE_NPAUKeyframeDefinition@@H_N@Z"
+        },
+        {
+          "address": "0x004708d0",
+          "name": "?MergeAnimGroups@AnimationData@@QAEXPAVAnimationGroup@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/animation_data_play.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00470a70",
+          "name": "?GetActionTiming@AnimationData@@QAEMEH@Z"
+        },
+        {
+          "address": "0x00470ae0",
+          "name": "?PlayAnimationGroupForIndex@AnimationData@@QAEXEHHH@Z"
+        },
+        {
+          "address": "0x00471a40",
+          "name": "?StartGroupAt@AnimationData@@QAEXEHMH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/animation_data_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00470320",
+          "name": "?UpdateMovementDelta@AnimationData@@QAEXMPAVNiPoint3@@_N@Z"
+        },
+        {
+          "address": "0x00470400",
+          "name": "?GetMovementDelta@AnimationData@@QAE_NPAVNiPoint3@@_N1@Z"
+        },
+        {
+          "address": "0x00470700",
+          "name": "?SetHeadMorphPhase@AnimationData@@QAEXHM@Z"
+        },
+        {
+          "address": "0x00470780",
+          "name": "?UpdateHeadMorph@AnimationData@@QAEXXZ"
+        },
+        {
+          "address": "0x00470d40",
+          "name": "?PoseLowerBody@AnimationData@@QAEXEHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/animation_group.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00492b70",
+          "name": "?CalculateTimes@AnimationGroup@@QAEXXZ"
+        },
+        {
+          "address": "0x00492ce0",
+          "name": "?GetActionTime@AnimationGroup@@QAEMH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
@@ -121064,7 +121144,7 @@
         },
         {
           "address": "0x0053eed0",
-          "name": "?GetMovementDelta@ActorAnimationController@@QAEPAVNiPoint3@@PAV2@@Z"
+          "name": "?GetMovementDelta@ActorAnimationController@@QAEXPAVNiPoint3@@@Z"
         },
         {
           "address": "0x0053ef10",

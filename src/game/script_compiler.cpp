@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
+#include <game/anim_group.h>
 #include <game/data_handler.h>
 #include <game/debug.h>
 #include <game/game_setting.h>
@@ -18,7 +19,6 @@
 extern UI_ID g_idMenuConsole;               // 0x007d2ecc
 extern UI_ID g_idMenuConsole_current_ref;   // 0x007d2f7c: property with the selected object
 
-extern const char* g_apcAnimationGroupNames[];   // 0x0078a970: 150 names (working name)
 extern Script* g_pRunningScript;                 // 0x007cec14: working name
 
 ScriptCompiler::ScriptCompiler() {

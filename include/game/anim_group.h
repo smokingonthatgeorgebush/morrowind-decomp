@@ -25,8 +25,21 @@ enum {
     ANIM_GROUP_SWIM_DEATH_KNOCK_OUT = 0x28
 };
 
-// What kind of attack each group is. Working names.
-enum { ATTACK_KIND_CREATURE = 2, ATTACK_KIND_PROJECTILE = 3, ATTACK_KIND_MELEE = 7 };
+// What kind of attack each group is, if it is one. Working names, from the
+// groups that have them.
+enum {
+    ATTACK_KIND_NONE_ONCE = 0,     // hits, deaths and knock-downs
+    ATTACK_KIND_NONE = 1,          // idles, movement and turning
+    ATTACK_KIND_CREATURE = 2,
+    ATTACK_KIND_PROJECTILE = 3,
+    ATTACK_KIND_SHIELD = 4,
+    ATTACK_KIND_PICK_PROBE = 5,
+    ATTACK_KIND_SPELL = 6,
+    ATTACK_KIND_MELEE = 7
+};
 extern int g_aiAnimGroupAttackKind[];   // 0x0078b0a8
+
+enum { ANIM_GROUP_COUNT = 150, ANIM_GROUP_NO_GROUP = 0xFF };
+extern const char* g_apcAnimationGroupNames[];   // 0x0078a970
 
 #endif // GAME_ANIM_GROUP_H
