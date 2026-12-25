@@ -1,7 +1,6 @@
 // Attaching scene graph objects to, and detaching them from, their parents.
 // Class and member names are working names unless a header already has the
 // class.
-#include <game/iterated_list.h>
 #include <game/splash_controller.h>
 #include <ni/NiNode.h>
 
@@ -174,37 +173,5 @@ void LightGrid::Refresh(ReferenceLight* pReference) {
                 }
             }
         }
-    }
-}
-
-struct DetachTarget {
-    void Detach(void* pNode);                   // 0x004f1670
-};
-class DetachQueue {
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
-    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14();
-    virtual void V15(); virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23(); virtual void V24();
-    virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29();
-    virtual void Update(int iFlags);            // 0x78
-    void DetachAll(IteratedList* pList);        // 0x0055ed70
-    char m_pad04[0x5C];
-    void* m_pNode;                              // +0x60
-};
-
-void DetachQueue::DetachAll(IteratedList* pList) {
-    if (m_pNode && pList) {
-        IteratedList::Node* pSaved = pList->m_pCursor;
-        for (IteratedList::Node* p = pList->GetFirst(); p; p = pList->GetNext()) {
-            DetachTarget* pTarget = (DetachTarget*)p->m_pData;
-            if (pTarget && m_pNode) {
-                pTarget->Detach(m_pNode);
-                Update(0);
-            }
-        }
-        pList->m_pCursor = pSaved;
-        Update(0);
     }
 }

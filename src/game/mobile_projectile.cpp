@@ -10,7 +10,7 @@
 bool MobileProjectile::OnWaterCollision(int iCollision) {
     Collision* pCollision = &m_pCollisions[iCollision];
     CastAreaEnchantment(pCollision);
-    g_pDataHandler->m_pWaterController->CreateRipple(pCollision->m_afObjectPosition[0], pCollision->m_afObjectPosition[1], 1.0f, 1.0f, false);
+    g_pDataHandler->m_pWaterController->CreateRipple(pCollision->m_kObjectPosition.x, pCollision->m_kObjectPosition.y, 1.0f, 1.0f, false);
     EnterLeaveSimulation(false);
     m_ucFlagExpire = true;
     return true;
@@ -36,7 +36,7 @@ bool MobileSpellProjectile::OnWaterCollision(int iCollision) {
     MagicSourceInstance* pInstance = g_pWorldController->m_pMagicInstanceController->GetInstanceFromSerial(m_uiSpellInstanceSerial);
     Collision* pCollision = &m_pCollisions[iCollision];
     if (pInstance) pInstance->ProjectileHit(pCollision);
-    g_pDataHandler->m_pWaterController->CreateRipple(pCollision->m_afObjectPosition[0], pCollision->m_afObjectPosition[1], 1.0f, 1.0f, false);
+    g_pDataHandler->m_pWaterController->CreateRipple(pCollision->m_kObjectPosition.x, pCollision->m_kObjectPosition.y, 1.0f, 1.0f, false);
     EnterLeaveSimulation(false);
     m_ucFlagExpire = true;
     return true;

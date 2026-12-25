@@ -26,6 +26,7 @@ class Dialogue;
 class TES3File;
 class NiNode;
 class NiPointLight;
+class LightColor;
 class AIPlanner;
 class Cell;
 class NiCollisionGroup;
@@ -42,22 +43,39 @@ struct LightData {
     float m_fDimmer;           // +0x08: working name
 };
 
+// A direction stored as three shorts, 32767 for 1.
+struct PackedNormal {
+    PackedNormal() {}
+    PackedNormal& operator=(const PackedNormal& kOther);       // 0x00553b60
+
+    void Unpack(NiPoint3& kNormal) const {
+        kNormal.x = m_sX * (1.0f / 32767.0f);
+        kNormal.y = m_sY * (1.0f / 32767.0f);
+        kNormal.z = m_sZ * (1.0f / 32767.0f);
+    }
+
+    short m_sX;
+    short m_sY;
+    short m_sZ;
+};
+
 // One collision result (0x40 bytes); a mobile keeps an array of 30.
 struct Collision {
     bool m_bValid;                    // +0x00
     float m_fTime;                    // +0x04
-    float m_afPoint[3];               // +0x08
-    float m_afObjectPosition[3];      // +0x14
-    float m_afVelocity[3];            // +0x20
+    NiPoint3 m_kPoint;                // +0x08
+    NiPoint3 m_kObjectPosition;       // +0x14
+    NiPoint3 m_kVelocity;             // +0x20
     NiPointer<NiNode> m_spColliderRoot;   // +0x2C
     Reference* m_pColliderRef;        // +0x30
     NiPointer<NiNode> m_spNode34;     // +0x34
-    short m_asQuantizedNormal[3];     // +0x38
+    PackedNormal m_kNormal;           // +0x38
     unsigned char m_ucCollisionType;  // +0x3E
     unsigned char m_ucProcessingState;// +0x3F
 
     Collision();                                               // 0x00405350
     ~Collision();                                              // 0x00405550
+    Collision(const Collision& kOther);                        // 0x00405450
     Collision& operator=(const Collision& kOther);             // 0x00554710
     // Working name.
     void SetNormal(const class NiPoint3& kNormal);             // 0x00562d60
@@ -114,22 +132,28 @@ struct PursuitData {
 };
 MW_ASSERT_SIZE(PursuitData, 0x38);
 
-// The kind of mobile object, a four-character code like a record's; unlike
-// ObjectTypeTag's, its constructor and destructor are called. Working name.
+struct MobileType {
+    int m_iType;   // a four-character code like a record's
+};
+
+// The kind of mobile object. Unlike ObjectTypeTag's, its constructor and
+// destructor are called. It is a base class: only a base's destructor gets its
+// address with a check for null, as ~MobileObject has it. Working names.
 struct MobileTypeTag {
     MobileTypeTag();     // 0x004ee8a0
     ~MobileTypeTag();    // 0x006e9a00 (folded with every empty function)
-    int m_iType;
+
+    MobileType m_kObjectType;              // +0x04 of a MobileObject
 };
 
-class MobileObject {
+class MobileObject : public MobileTypeTag {
 public:
     MobileObject() { Initialize(); }
     MobileObject(Reference* pReference);                       // 0x0055e3e0
     virtual ~MobileObject();                                   // 0x00
     virtual void Save(TES3File* pFile);                        // 0x04
     virtual void Physics8(float fDeltaTime);                   // 0x08
-    virtual void PhysicsC();                                   // 0x0C
+    virtual void PhysicsC();                                   // 0x0C: 0x0055edd0
     virtual void ProcessMovement(float fDeltaTime);            // 0x10: 0x0055ef10
     virtual void GatherCollisions(float fDeltaTime);           // 0x14
     virtual void ResolveCollisions();                          // 0x18
@@ -141,7 +165,7 @@ public:
     virtual void ClearUseAirPhysicsFlag();                     // 0x30
     virtual void SetCollisionActive();                         // 0x34
     virtual void ClearCollisionActive();                       // 0x38
-    virtual void SetupCollision();                             // 0x3C
+    virtual void SetupCollision();                             // 0x3C: 0x0055fa20
     virtual void SetPosition(float* pPosition);                // 0x40
     virtual void SetFacing(float fFacing);                     // 0x44: 0x0055fe70
     virtual NiMatrix3 GetOrientation();                        // 0x48
@@ -167,6 +191,7 @@ public:
     // Working names. Of several movement flags the one that counts.
     unsigned int GetPrimaryMovementFlag(unsigned int uiFlags);   // 0x00561e80
     void ClearMovementFlags();                                 // 0x00561a20: actors keep the top five
+    class Point3 GetNearestBoxSide(const NiPoint3& kCentre, const NiPoint3& kPoint);   // 0x00561a40
     void SetCell(Cell* pCell);                                 // 0x0055ff20: working name
     void Initialize();                                         // 0x0055e690: working name
     void GetCellCoordinates(int* piX, int* piY);               // 0x00561660: working name
@@ -182,6 +207,8 @@ public:
     void CollideWithTerrain(float fDeltaTime);                 // 0x00560150
     // The same for the surface of the water. Working name.
     void CollideWithWater(float fDeltaTime);                   // 0x00560be0
+    // What every collision found goes through. Working name.
+    void HandleCollision(Collision* pCollision);               // 0x0055f6b0
     // Lights the reference again once it has moved far enough, or for the first
     // time. Working name.
     void UpdateLighting();                                     // 0x005616a0
@@ -190,11 +217,13 @@ public:
 
     void SetLightEffectDiffuseCol(float fRed, float fGreen, float fBlue);   // 0x00562350
     void SetLightEffectFalloff(unsigned int uiRadius);         // 0x00562490
-    // Sets the light effect's colour, creating the light when there is none. Working name.
-    void SetLightEffectColor(NiColor kColor);                  // 0x005623c0
+    void SetLightEffectDiffuseCol(LightColor kColor);          // 0x00562350: the same seen as taking a colour
+    // Adds a colour to the light effect's, creating the light when there is none.
+    // Working name.
+    void SetLightEffectColor(LightColor kColor);                  // 0x005623c0
     void RemoveLight();                                        // 0x00562510
     void ResetCollisionGroup();   // 0x0055ecb0
-    void Update0055edd0();        // 0x0055edd0: purpose unknown
+    void AddCollisionReferences(IteratedList* pReferences);   // 0x0055ed70: working name
     float GetFacing();                                         // 0x0055ff00: the reference's z rotation, 0 without one
     // Moves the reference to a point, refusing (with a warning) a NaN or
     // infinite x.
@@ -232,7 +261,7 @@ public:
     // actor is drowning.
     bool GetFlagBit25() { return (m_uiActorFlags >> 25) & 1; }
 
-    MobileTypeTag m_kObjectType;           // +0x04
+    // +0x04: MobileTypeTag
     unsigned short m_usMovementFlags;      // +0x08
     unsigned short m_usPrevMovementFlags;  // +0x0A
     int m_iUnknown0C;                      // +0x0C
@@ -267,6 +296,7 @@ enum MobileActorFlag {
     MOBILE_FLAG_ACTIVE_IN_SIMULATION = 0x4,
     MOBILE_FLAG_AFFECTED_BY_GRAVITY = 0x10,
     MOBILE_FLAG_COLLISION_ACTIVE = 0x20,
+    MOBILE_FLAG_USES_UNION_BV = 0x100,
     MOBILE_FLAG_WEREWOLF = 0x400,
     MOBILE_FLAG_UNDERWATER = 0x800,
     MOBILE_FLAG_TALKED_TO = 0x1000,
@@ -277,6 +307,7 @@ enum MobileActorFlag {
     MOBILE_FLAG_ATTACKED = 0x20000,
     MOBILE_FLAG_GROUND_COLLISION = 0x200000,
     MOBILE_FLAG_PUSHED_ASIDE = 0x800000,   // working name: Physics8 moves the actor to its free corners
+    MOBILE_FLAG_CRITTABLE = 0x8000000,   // unaware of its attacker (MWSE IsCrittable)
     // Whether the actor has noticed the sneaking player (MWSE PCHidden, PCDetected).
     MOBILE_FLAG_PLAYER_HIDDEN = 0x20000000,
     MOBILE_FLAG_PLAYER_DETECTED = 0x40000000
@@ -1197,10 +1228,12 @@ public:
     virtual ~MobileProjectile();                               // 0x00 (override): 0x00572600
     virtual void GatherCollisions(float fDeltaTime);           // 0x14 (override): 0x005735e0
     virtual void UpdateVisuals();                              // 0x1C (override): 0x005731c0
+    virtual void SetupCollision();                             // 0x3C (override): 0x00572670
     virtual void CreateSceneLight();                           // 0x94 (override): 0x00573fd0
     virtual void InitStats(float fSwing, float fDamage);       // 0x98
     virtual void InitPhysics(float fSwing, float fDamage);     // 0x9C: 0x005733e0
     virtual void SerializeExtraData(char* pcRecord);           // 0xA0
+    virtual void OnActorCollision(int iCollision);             // 0x80 (override): 0x00573860
     virtual bool OnObjectCollision(int iCollision, bool b);    // 0x84 (overrides)
     virtual bool OnTerrainCollision(int iCollision);           // 0x88 (overrides)
     virtual bool OnWaterCollision(int iCollision);             // 0x8C (overrides)

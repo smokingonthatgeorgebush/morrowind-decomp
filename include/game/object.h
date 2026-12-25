@@ -116,7 +116,8 @@ public:
     virtual int VirtualSlot12C();
     virtual bool SaveStolenFlags(TES3File* pFile);         // 0x130
     virtual bool LoadMesh();                               // 0x134
-    virtual void ApplyCollisionMode(NiNode* pNode, int i1, int i2);   // 0x138
+    // How a scene is tested for collisions; pGroup may be null. Working name.
+    virtual void ApplyCollisionMode(NiNode* pNode, int iMode, class NiCollisionGroup* pGroup);   // 0x138
     virtual NiNode* CloneNewModelWithBodyParts(Reference* pReference); // 0x13C
     virtual bool ReloadBaseModel(const char* pcPath);      // 0x140
     // ReloadBaseModel(GetModelPath()); folded with Reference::ReloadModelFromBase.
@@ -170,10 +171,18 @@ public:
     bool IsProjectile();                            // weapons only
     bool IsMagicBoltObject();                       // 0x004f2840: working name
     virtual bool LoadMesh();                        // 0x004f1380 (slot 0x134)
+    virtual bool ReloadBaseModel(const char* pcPath);   // 0x004f1850 (slot 0x140)
     void SetOwningCollection(ReferenceList* pList); // 0x004f0fc0
     // m_pReferenceToThis, or 0 for instances and actors that are cloned.
     // Working name.
     void* GetUniqueReference();                     // 0x004f10d0
+    // Sets up what the object's model collides as and, given one, adds that to a
+    // collision group. Working name.
+    void AddToCollisionGroup(class NiCollisionGroup* pGroup);   // 0x004f1670
+    // Reads the notes for the game in the model ("MRK", "NC", "RCN") and finds
+    // its collision root. True for an editor marker, which is never collided
+    // with. Working name.
+    bool ReadModelNotes(NiNode* pNode);             // 0x004f14d0
     Reference* GetReferenceToThis();                // 0x0050e590: m_pReferenceToThis
     Object* GetNextInList();                        // 0x006b6890 (folded): m_pNextInCollection
 

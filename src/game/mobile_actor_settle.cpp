@@ -27,7 +27,7 @@ void MobileActor::UpdateSettling() {   // 0x005239c0
             m_iUnknown230 = 0;
         }
     } else {
-        Update0055edd0();
+        MobileObject::PhysicsC();
         if (m_iUnknown230) {
             HandleMovementCollision(true);
             if (!GetActorBit(21) && m_iUnknown230 <= 3 && !IsMovementBit(m_usMovementFlags, 15)) {

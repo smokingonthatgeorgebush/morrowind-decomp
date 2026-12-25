@@ -1,35 +1,22 @@
 // Light: the light an actor carries while it holds one.
 #include <game/light.h>
+#include <game/light_color.h>
 #include <game/mobile.h>
-#include <ni/NiColor.h>
 #include <ni/NiPointLight.h>
 
-static inline NiColor operator-(const NiColor& kColor) {
-    NiColor kResult;
-    kResult.r = -kColor.r;
-    kResult.g = -kColor.g;
-    kResult.b = -kColor.b;
-    return kResult;
-}
+#define LIGHT_FLAG_NEGATIVE 4   // takes light away
 
-// NOT MATCHING YET (0x004d3580): 228 bytes against 220. The colour reads
-// match (red and green as bytes, blue from the whole word), but the original
-// keeps red on the FPU stack until the call and negates it there, copying only
-// green and blue through the negated temporary; ours stores red with them.
-// Tried: plain component negation, a MakeColor temporary, unary minus, red
-// computed last, the colour built in one expression, bitfields, a packed word.
-void Light::SetupInternalLight(MobileActor* pMobile) {
-    NiColor kColor;
-    kColor.r = m_aucColor[0] * (1.0f / 255.0f);
-    kColor.g = m_aucColor[1] * (1.0f / 255.0f);
-    kColor.b = (int)((m_uiColor >> 16) & 0xFF) * (1.0f / 255.0f);
-    if (m_uiFlags & 4) {
-        kColor = -kColor;
-    }
+// A record's colour, 0x00BBGGRR, as three floats from 0 to 1.
+#define COLOR_GREEN(uiColor) ((unsigned char)((unsigned short)(uiColor) >> 8))
+#define COLOR_BLUE(uiColor) ((int)(((uiColor) >> 16) & 0xFF))
+
+void Light::SetupInternalLight(MobileActor* pMobile) {   // 0x004d3580
+    LightColor kColor(m_aucColor[0] * (1.0f / 255.0f), COLOR_GREEN(m_uiColor) * (1.0f / 255.0f), COLOR_BLUE(m_uiColor) * (1.0f / 255.0f));
+    if (m_uiFlags & LIGHT_FLAG_NEGATIVE) kColor = -kColor;
     pMobile->SetLightEffectColor(kColor);
     LightData* pData = pMobile->m_pLightMagicEffectData;
     if (pData) {
-        NiPointLight* pLight = pData->m_spLight.m_pObject;
+        NiPointLight* pLight = pData->m_spLight;
         if ((unsigned int)m_iRadius > pData->m_uiRadius) pMobile->SetLightEffectFalloff(m_iRadius);
         pLight->m_fDimmer = 1.0f;
         pLight->m_uiRevisionID++;

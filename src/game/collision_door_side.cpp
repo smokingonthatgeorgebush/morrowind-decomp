@@ -3,6 +3,8 @@
 #include <game/mobile.h>
 #include <game/ni_matrix.h>
 #include <game/node_transform.h>
+#include <game/point3.h>
+#include <game/point_argument.h>
 #include <game/reference.h>
 #include <game/vector3.h>
 #include <ni/NiNode.h>
@@ -36,7 +38,11 @@ static inline void Unitize(NiPoint3& kPoint) {
 static inline float GetAngle(const NiPoint3& kDirection) {
     float fCosine = g_kUnitX.x * kDirection.x + g_kUnitX.y * kDirection.y + g_kUnitX.z * kDirection.z;
     float fAngle = (float)acos(fCosine);
-    if (kDirection.y * kDirection.x < 0.0f ? fCosine >= 0.0f : fCosine < 0.0f) fAngle = -fAngle;
+    if (kDirection.y * kDirection.x >= 0.0f) {
+        if (fCosine < 0.0f) fAngle = -fAngle;
+    } else {
+        if (fCosine >= 0.0f) fAngle = -fAngle;
+    }
     if (fAngle < 0.0f) fAngle += 2.0f * PI;
     return fAngle;
 }
@@ -44,28 +50,29 @@ static inline float GetAngle(const NiPoint3& kDirection) {
 // The hinge is the corner of the bounding box at the model's origin, and the
 // door runs from there to the other one. A door with its origin elsewhere is
 // taken to run towards the side the point is on.
-// NOT MATCHING YET (0x00551df0): the original calls NiPoint3's three-float
-// constructor (0x004057e0) five times and inlines the first three Normalize;
-// the constructor out of line gives its frame exactly (1156 of 1174 bytes). What
-// is left then is the y * y of the lengths and which copies are calls.
+// NOT MATCHING YET (0x00551df0): right size, frame and calls. What is left is
+// which operand the FPU loads first in three places: y * y in GetLength2D (the
+// original loads y once and duplicates it), the dot product in GetAngle (the
+// constant first) and the scaling in Unitize (the inverse first).
 bool CollisionResolver::IsInFrontOfDoor(Reference* pDoor, Vector3 kPoint, NiPoint3* pNormal) {   // 0x00551df0
-    NiPoint3 kMin;
+    Point3 kMin;
     pDoor->GetBoundingBoxMin(&kMin);
-    NiPoint3 kMax;
+    Point3 kMax;
     pDoor->GetBoundingBoxMax(&kMax);
-    NiPoint3 kDirection = g_kHeadingAxis;
+    Point3 kDirection;
+    kDirection = g_kHeadingAxis;
     kMax.z = 0.0f;
     kMin.z = 0.0f;
     NiMatrix3 kRotation;
     if (GetLength2D(kMax) < HINGE_DISTANCE) {
-        NiPoint3 kEdge(kMin.x - kMax.x, kMin.y - kMax.y, 0.0f);
+        Point3 kEdge(kMin.x - kMax.x, kMin.y - kMax.y, 0.0f);
         kDirection = kEdge;
     } else if (GetLength2D(kMin) < HINGE_DISTANCE) {
-        NiPoint3 kEdge(kMax.x - kMin.x, kMax.y - kMin.y, 0.0f);
+        Point3 kEdge(kMax.x - kMin.x, kMax.y - kMin.y, 0.0f);
         kDirection = kEdge;
     } else {
         const NiPoint3& kPosition = NODE_TRANSFORM(pDoor->m_spSceneNode)->GetLocalPosition();
-        NiPoint3 kToPoint(kPoint.x - kPosition.x, kPoint.y - kPosition.y, kPoint.z - kPosition.z);
+        Point3 kToPoint(kPoint.x - kPosition.x, kPoint.y - kPosition.y, kPoint.z - kPosition.z);
         kToPoint.z = 0.0f;
         Unitize(kToPoint);
         kRotation.FromEulerAnglesXYZ(0.0f, 0.0f, pDoor->m_kOrientation.z);
@@ -74,9 +81,11 @@ bool CollisionResolver::IsInFrontOfDoor(Reference* pDoor, Vector3 kPoint, NiPoin
         Unitize(kToPoint);
         float fAngle = GetAngle(kToPoint);
         if (fAngle < 1.25f * PI && fAngle > 0.25f * PI) {
-            kDirection = NiPoint3(kMin.x - kMax.x, kMin.y - kMax.y, kMin.z - kMax.z);
+            Point3 kEdge(kMin.x - kMax.x, kMin.y - kMax.y, kMin.z - kMax.z);
+            kDirection = kEdge;
         } else {
-            kDirection = NiPoint3(kMax.x - kMin.x, kMax.y - kMin.y, kMax.z - kMin.z);
+            Point3 kEdge(kMax.x - kMin.x, kMax.y - kMin.y, kMax.z - kMin.z);
+            kDirection = kEdge;
         }
     }
     kDirection.z = 0.0f;
@@ -89,7 +98,7 @@ bool CollisionResolver::IsInFrontOfDoor(Reference* pDoor, Vector3 kPoint, NiPoin
         *pNormal = kRotation * *pNormal;
     }
     kRotation = NODE_TRANSFORM(pDoor->m_spSceneNode)->GetLocalRotation();
-    kDirection = kRotation * kDirection;
+    CopyPoint(&kDirection, &(NiPoint3&)(kRotation * kDirection));
     ((Vector3&)kDirection).Normalize();
     Plane kPlane(kDirection, NODE_TRANSFORM(pDoor->m_spSceneNode)->GetLocalPosition());
     return kPlane.ClassifyPoint(&kPoint) == 1;

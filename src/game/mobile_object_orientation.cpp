@@ -4,6 +4,7 @@
 #include <game/mobile.h>
 #include <game/ni_matrix.h>
 #include <game/ni_pick.h>
+#include <game/pointer_assign.h>
 #include <game/node_transform.h>
 #include <game/reference.h>
 #include <game/vector3.h>
@@ -15,10 +16,6 @@ NiMatrix3 MobileObject::GetOrientation() {   // 0x00561920
     return NODE_TRANSFORM(m_pReference->m_spSceneNode)->GetLocalRotation();
 }
 
-// NOT MATCHING YET (0x005617e0): everything matches except the first assignment
-// to g_kMobPick.m_spRoot, which the original makes by calling NiPointer's
-// operator= (0x00471b00) while it inlines the last one. Tried: setters, and the
-// pick or the whole branch in inline helpers.
 // How high the ground, or pCollider if there is one, is under the object, and its
 // normal there. fRise is how far above the feet to look from.
 bool MobileObject::FindDropPointOnCollider(float fRise, NiNode* pCollider, float* pfHeight, float* pNormal) {   // 0x005617e0
@@ -37,7 +34,7 @@ bool MobileObject::FindDropPointOnCollider(float fRise, NiNode* pCollider, float
         Vector3 kOrigin(*pPosition);
         kOrigin.z += fRise;
         NiPoint3 kDown(0.0f, 0.0f, -1.0f);
-        g_kMobPick.m_spRoot = pCollider;
+        AssignPointer(g_kMobPick.m_spRoot, pCollider);
         if (g_kMobPick.PickObjects((NiPoint3&)kOrigin, kDown, false, 0.0f)) {
             NiPickRecord* pHit = g_kMobPick.m_kResults.m_ppBase[0];
             NiNode* pParent = ((NodeTransform*)pHit->m_pObject)->GetParent();
