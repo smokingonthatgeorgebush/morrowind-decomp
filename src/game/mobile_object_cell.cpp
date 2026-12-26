@@ -27,7 +27,7 @@ void MobileObject::SetCell(Cell* pCell) {   // 0x0055ff20
                 NiNode* pNode = m_pReference->m_spSceneNode;
                 pCell->GetOrCreatePickObjectsRoot()->AttachChild(pNode, true);
             } else {
-                m_pReference->ResetVisualNode(false);
+                m_pReference->ResetVisualNode(0);
             }
         }
         pCell->AddReference(m_pReference);

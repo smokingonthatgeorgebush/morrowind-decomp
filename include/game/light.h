@@ -18,6 +18,10 @@ public:
     Light();                           // 0x004d1ba0
     virtual ~Light();                  // 0x004d1c90
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004d1fc0
+    virtual bool LoadMesh();           // 0x134 (override): 0x004d2440
+    virtual NiNode* CloneNewModelWithBodyParts(Reference* pReference);   // 0x13C (override): 0x004d22d0
+    // Puts the light that this record describes on a model. Working name.
+    void AttachLightToModel(Reference* pReference, NiNode* pModel);      // 0x004d27e0
 
     // An empty method, folded with AudioController::Unknown402eb0; called
     // with the reference's orientation when a light is attached to a cell.

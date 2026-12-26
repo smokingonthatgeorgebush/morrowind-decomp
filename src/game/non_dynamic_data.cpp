@@ -1327,13 +1327,13 @@ void NonDynamicData::ClearBaseSkeleton(NiNode* pSkeleton) {
     }
 }
 
-void NonDynamicData::ClearBaseAnimation(void* pAnimation) {
+void NonDynamicData::ClearBaseAnimation(KeyframeDefinition* pAnimation) {
     if (!pAnimation) return;
     for (int iSex = 0; iSex < 2; iSex++) {
         for (int iFirstPerson = 0; iFirstPerson < 2; iFirstPerson++) {
             if (m_apBaseAnimations[iSex * 2 + iFirstPerson] == pAnimation) {
                 DebugTrace("Clearing Anim Sequence for baseanim '%s'.", GetBaseAnimationFile(iSex, iFirstPerson));
-                m_pMeshData->ReleaseAnimation(m_apBaseAnimations[iSex * 2 + iFirstPerson]);
+                m_pMeshData->ReleaseKeyframes(m_apBaseAnimations[iSex * 2 + iFirstPerson]);
                 m_apBaseAnimations[iSex * 2 + iFirstPerson] = 0;
                 memset(m_apBaseAnimationGroups[iSex * 2 + iFirstPerson], 0, sizeof(m_apBaseAnimationGroups[0]));
                 return;
@@ -1343,7 +1343,7 @@ void NonDynamicData::ClearBaseAnimation(void* pAnimation) {
     for (int i = 0; i < 3; i++) {
         if (m_apBaseBeastAnimations[i] == pAnimation) {
             DebugTrace("Clearing Anim Sequence for baseanim '%s'.", GetBaseBeastAnimationFile(i));
-            m_pMeshData->ReleaseAnimation(m_apBaseBeastAnimations[i]);
+            m_pMeshData->ReleaseKeyframes(m_apBaseBeastAnimations[i]);
             m_apBaseBeastAnimations[i] = 0;
             memset(m_apBaseBeastAnimationGroups[i], 0, sizeof(m_apBaseBeastAnimationGroups[0]));
         }

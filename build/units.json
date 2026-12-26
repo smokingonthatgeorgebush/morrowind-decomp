@@ -3567,7 +3567,7 @@
         },
         {
           "address": "0x004c2fa0",
-          "name": "?ClearBaseAnimation@NonDynamicData@@QAEXPAX@Z"
+          "name": "?ClearBaseAnimation@NonDynamicData@@QAEXPAUKeyframeDefinition@@@Z"
         }
       ],
       "data": {
@@ -3747,7 +3747,7 @@
         },
         {
           "address": "0x004da5e0",
-          "name": "?IsGuard@NPC@@QAE_NXZ"
+          "name": "?IsGuard@NPC@@UAE_NXZ"
         },
         {
           "address": "0x004dae30",
@@ -3818,14 +3818,6 @@
         {
           "address": "0x004f0fc0",
           "name": "?SetOwningCollection@Object@@QAEXPAVReferenceList@@@Z"
-        },
-        {
-          "address": "0x004f1380",
-          "name": "?LoadMesh@Object@@UAE_NXZ"
-        },
-        {
-          "address": "0x004eef50",
-          "name": "??1PhysicalObject@@UAE@XZ"
         },
         {
           "address": "0x004ee8d0",
@@ -4281,7 +4273,7 @@
         },
         {
           "address": "0x004e8ab0",
-          "name": "?ReleaseClone@Reference@@UAEXH@Z"
+          "name": "?ReleaseClone@Reference@@UAEXPAV1@@Z"
         },
         {
           "address": "0x004e4a10",
@@ -7979,10 +7971,6 @@
       "source": "src/game/object_type_checks.cpp",
       "module": "game",
       "functions": [
-        {
-          "address": "0x004f0ff0",
-          "name": "?IsActorInstance@BaseObject@@QAE_NXZ"
-        },
         {
           "address": "0x004f7210",
           "name": "?IsPlainWorldReference@@YA_NPAVReference@@@Z"
@@ -119911,8 +119899,112 @@
           "name": "?AddToCollisionGroup@Object@@QAEXPAVNiCollisionGroup@@@Z"
         },
         {
+          "address": "0x004f17f0",
+          "name": "?ApplyCollisionMode@Object@@UAEXPAVNiNode@@HPAVNiCollisionGroup@@@Z"
+        },
+        {
           "address": "0x004f1850",
-          "name": "?ReloadBaseModel@Object@@UAE_NPBD@Z"
+          "name": "?ReloadScene@Object@@UAE_NPBD@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/object_models.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004a1e10",
+          "name": "?ResetVisualNode@BodyPart@@UAEXPAVNiNode@@@Z"
+        },
+        {
+          "address": "0x004edcd0",
+          "name": "??1KeyframeDefinition@@QAE@XZ"
+        },
+        {
+          "address": "0x004ee720",
+          "name": "?ReleaseKeyframes@MeshData@@QAE_NPAUKeyframeDefinition@@@Z"
+        },
+        {
+          "address": "0x004eef50",
+          "name": "??1PhysicalObject@@UAE@XZ"
+        },
+        {
+          "address": "0x004eefc0",
+          "name": "?UpdateBoundingBox@PhysicalObject@@QAEXXZ"
+        },
+        {
+          "address": "0x004efd70",
+          "name": "?ReloadBaseModel@PhysicalObject@@UAE_NPBD@Z"
+        },
+        {
+          "address": "0x004f02c0",
+          "name": "?ReleaseModelAnimation@SceneObject@@QAEXXZ"
+        },
+        {
+          "address": "0x004f0400",
+          "name": "?LoadMesh@SceneObject@@UAE_NXZ"
+        },
+        {
+          "address": "0x004f0600",
+          "name": "?ReloadBaseModel@SceneObject@@UAE_NPBD@Z"
+        },
+        {
+          "address": "0x004f0790",
+          "name": "?LoadKeyframes@SceneObject@@UAE_NXZ"
+        },
+        {
+          "address": "0x004f0a90",
+          "name": "?ResetVisualNode@SceneObject@@UAEXPAVNiNode@@@Z"
+        },
+        {
+          "address": "0x004f0ff0",
+          "name": "?IsActorInstance@BaseObject@@QAE_NXZ"
+        },
+        {
+          "address": "0x004f1230",
+          "name": "?ResetVisualNode@Object@@UAEXPAVNiNode@@@Z"
+        },
+        {
+          "address": "0x004f1380",
+          "name": "?LoadMesh@Object@@UAE_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/npc_model.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004d80c0",
+          "name": "?CloneNewModelWithBodyParts@NPC@@UAEPAVNiNode@@PAVReference@@@Z"
+        },
+        {
+          "address": "0x004da0f0",
+          "name": "?CloneNewModelWithBodyParts@NPCInstance@@UAEPAVNiNode@@PAVReference@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/light_model.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004d22d0",
+          "name": "?CloneNewModelWithBodyParts@Light@@UAEPAVNiNode@@PAVReference@@@Z"
+        },
+        {
+          "address": "0x004d2440",
+          "name": "?LoadMesh@Light@@UAE_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/leveled_creature_model.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004cfa90",
+          "name": "?CloneNewModelWithBodyParts@LeveledCreature@@UAEPAVNiNode@@PAVReference@@@Z"
         }
       ]
     },
@@ -121450,7 +121542,7 @@
         },
         {
           "address": "0x0052d770",
-          "name": "?GetBaseSlot164@MobileActor@@QAE_NXZ"
+          "name": "?IsGuard@MobileActor@@QAE_NXZ"
         },
         {
           "address": "0x00532120",
@@ -123521,10 +123613,6 @@
           "name": "??0OwnedWindow@@QAE@HPAX@Z"
         },
         {
-          "address": "0x004edcd0",
-          "name": "?Destroy@PartSet@@QAEXXZ"
-        },
-        {
           "address": "0x005d2560",
           "name": "?QueueDeferredCall@@YA_NXZ"
         },
@@ -123653,20 +123741,12 @@
           "name": "?Remove@SplashController@@QAEXPAUSplash@@@Z"
         },
         {
-          "address": "0x004a1e10",
-          "name": "?SetMarker@MarkerHolder@@QAEXPAX@Z"
-        },
-        {
           "address": "0x0051bb10",
           "name": "?AttachTo@NodeOwner@@QAEXPAVNiNode@@@Z"
         },
         {
           "address": "0x0055ba30",
           "name": "?Destroy@PayloadPointer@@QAEXXZ"
-        },
-        {
-          "address": "0x004f17f0",
-          "name": "?MarkStatic@WorldModel@@QAEXPAVVisualRoot@@HH@Z"
         },
         {
           "address": "0x004c8af0",

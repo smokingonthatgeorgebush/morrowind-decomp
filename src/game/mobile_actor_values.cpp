@@ -23,10 +23,10 @@ void* MobileActor::GetBaseAIPackageConfig() {
     return 0;
 }
 
-bool MobileActor::GetBaseSlot164() {
+bool MobileActor::IsGuard() {
     if (m_pReference) {
         Actor* pBase = (Actor*)m_pReference->m_pBaseObject;
-        if (pBase && pBase->VirtualSlot164()) return true;
+        if (pBase && pBase->IsGuard()) return true;
     }
     return false;
 }

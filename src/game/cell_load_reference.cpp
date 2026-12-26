@@ -361,7 +361,7 @@ bool __cdecl Cell::LoadReference(Reference* pReference, TES3File* pFile, bool bM
                 pLeveled = new Reference;
                 bNew = true;
             } else if (pLeveled->m_spSceneNode) {
-                pLeveled->ResetVisualNode(false);
+                pLeveled->ResetVisualNode(0);
             }
             pLeveled->SetObjectModified(true);
             int iNextTag;

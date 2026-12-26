@@ -11,6 +11,8 @@ public:
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a1670
     virtual bool LoadObjectSpecific(TES3File* pFile);   // 0x04 (override): 0x004a1500
 
+    virtual void ResetVisualNode(NiNode* pNode);        // 0x11C (override): 0x004a1e10
+
     // The model for one side of a reference's body (BODY_SIDE_*), whose skeleton
     // is under pSkeleton. Sets *piSkinned if it is skinned. Working name.
     NiNode* CreateNode(Reference* pReference, int* piSkinned, int iSide, NiNode* pSkeleton);   // 0x004a1760

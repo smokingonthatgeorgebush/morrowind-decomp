@@ -37,7 +37,7 @@ struct NPCStats;
 class NPC : public Actor {
 public:
     NPC();                             // 0x004d5980
-    bool IsGuard();                    // 0x004da5e0
+    virtual bool IsGuard();            // 0x164 (override): 0x004da5e0
     NPCStats* GetStats();              // 0x0050f930: (NPCStats*)&m_sLevel
     virtual const char* GetRaceID();                          // 0x54 (override): 0x004d5ca0
     virtual const char* GetClassID();                         // 0x58 (override): 0x004d5cc0
@@ -56,6 +56,7 @@ public:
     virtual const char* GetModelPath();                       // 0x48 (override): 0x004d5df0
     virtual int ModDisposition(int iDelta);                   // 0x80 (override): 0x004d5d20
     virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x004d7120
+    virtual NiNode* CloneNewModelWithBodyParts(Reference* pReference);   // 0x13C (override): 0x004d80c0
     void AutoCalculate();                                     // 0x004d78f0: working name
     void ResolveLinkedObjects();                              // 0x004d7060: working name
     int CalculateDisposition(bool bClamp);                    // 0x004da330 (MWSE)
@@ -122,6 +123,7 @@ public:
     virtual void SetReputation(int iReputation);              // 0x88 (override): 0x004db010
     virtual void ModReputation(int iDelta);                   // 0x90 (override): 0x004db030
     virtual void SetDurability(int iDurability);              // 0xA4 (override): 0x004daf70
+    virtual NiNode* CloneNewModelWithBodyParts(Reference* pReference);   // 0x13C (override): 0x004da0f0
 
     NPC* m_pNPC;                        // +0x6C: the base record
     short m_sDisposition;               // +0x70

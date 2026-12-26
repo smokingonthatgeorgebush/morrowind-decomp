@@ -22,6 +22,7 @@ enum ObjectType {
     OBJECT_TYPE_INGREDIENT = 0x52474E49,                // INGR
     OBJECT_TYPE_LEVELED_CREATURE = 0x4356454C,          // LEVC
     OBJECT_TYPE_LEVELED_ITEM = 0x4956454C,              // LEVI
+    OBJECT_TYPE_LAND = 0x444E414C,                      // LAND
     OBJECT_TYPE_LIGHT = 0x4847494C,                     // LIGH
     OBJECT_TYPE_LOCKPICK = 0x4B434F4C,                  // LOCK
     OBJECT_TYPE_MAGIC_EFFECT = 0x4645474D,              // MGEF

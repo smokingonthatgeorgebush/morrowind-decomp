@@ -102,7 +102,7 @@ void BodyPartManager::RemoveActiveBodyPart(int iLayer, int iIndex, bool bSetOver
             m_aakActiveBodyParts[iLayer][iIndex].m_pBodyPart->ReleaseNode(m_pReference,
                 g_aiAttachNodeSides[g_aiBodyPartAttachNodes[iIndex]], m_aakActiveBodyParts[iLayer][iIndex].m_iSkinned);
         } else {
-            m_aakActiveBodyParts[iLayer][iIndex].m_pBodyPart->ReleaseClone((int)m_pReference);
+            m_aakActiveBodyParts[iLayer][iIndex].m_pBodyPart->ReleaseClone(m_pReference);
         }
         m_aakActiveBodyParts[iLayer][iIndex].m_pNode = 0;
     }

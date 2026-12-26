@@ -868,7 +868,7 @@ public:
     // Working names for those below.
     void* GetBaseAIPackageConfig();                            // 0x0052d310
     bool IsCorpseExpired(float fHour);                         // 0x0052d280
-    bool GetBaseSlot164();                                     // 0x0052d770
+    bool IsGuard();                                            // 0x0052d770
     void CalculateWidth();                                     // 0x0055a4b0
     void CalculateHeight();                                    // 0x0055a4e0
     void ModFight(int iDelta);                                 // 0x0054dcb0

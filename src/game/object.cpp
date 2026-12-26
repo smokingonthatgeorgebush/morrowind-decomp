@@ -57,22 +57,6 @@ bool BaseObject::WriteFileHeader(TES3File* pFile) {
     return true;
 }
 
-bool Object::LoadMesh() {
-    char szPath[MAX_PATH];
-    sprintf(szPath, "%s\\%s", "Meshes", GetModelPath());
-    MeshData* pMeshData = g_pDataHandler->m_pNonDynamicData->m_pMeshData;
-    m_spSceneNode = pMeshData->LoadMesh(szPath);
-    return m_spSceneNode != 0;
-}
-
-PhysicalObject::~PhysicalObject() {
-    TES3_SetStringSlot(&m_pcObjectID, 0);
-    if (m_pBoundingBox) {
-        operator delete(m_pBoundingBox);
-        m_pBoundingBox = 0;
-    }
-}
-
 BaseObject::BaseObject() {
     m_uiObjectFlags = 0;
     m_pSourceMod = 0;

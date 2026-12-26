@@ -26,6 +26,7 @@
 #include <game/string_buffer.h>
 #include <game/static.h>
 #include <game/ni_matrix.h>
+#include <game/node_transform.h>
 #include <game/race.h>
 #include <game/actor.h>
 #include <game/armor.h>
@@ -957,11 +958,62 @@ NiMatrix3 Reference::GetAdjustedRotation(const NiMatrix3& kRotation, bool bInver
     return kResult;
 }
 
-void Reference::ReleaseClone(int iUnused) {
+void Reference::ReleaseClone(Reference* pReference) {
     DetachWeaponNodes(true);
     UpdateShield();
     RemoveBodyPartManagerAttachment();
-    Object::ReleaseClone(iUnused);
+    Object::ReleaseClone(pReference);
+}
+
+// NOT MATCHING YET (0x004e8810): the size matches; 3 bytes differ. The two jumps
+// past RemoveSound go to the exit right after it in the original, and to the last
+// exit here. Tried: early returns, else/switch/goto forms, inline helpers, other
+// places in the file.
+// Shows another model where the present one is. With none, what belongs to the
+// model goes too: the animations, what is carried and the lights.
+void Reference::ResetVisualNode(NiNode* pNode) {   // 0x004e8810
+    NiPoint3 kPosition;
+    NiMatrix3 kRotation;
+    kPosition = NiPoint3::ZERO;
+    NiNode* pParent = 0;
+    Attachment* pAnimation = GetAttachment(ATTACHMENT_ANIMATION);
+    if (m_spSceneNode) {
+        m_spSceneNode->DestroyWorldVertices();
+        pParent = NODE_TRANSFORM(m_spSceneNode)->GetParent();
+        if (pParent) {
+            pParent->DetachChild(m_spSceneNode);
+            kPosition = NODE_TRANSFORM(m_spSceneNode)->GetLocalPosition();
+            kRotation = NODE_TRANSFORM(m_spSceneNode)->GetLocalRotation();
+        }
+        if (!pNode) {
+            if (pAnimation) {
+                if (!g_pDataHandler->m_pNonDynamicData->IsSavingOrLoading()) UpdateAnimationStateAttachment();
+                if (GetAttachedMobileObject() && g_pWorldController->m_pMobManager) g_pWorldController->m_pMobManager->RemoveMob(this);
+                DetachWeaponNodes(true);
+                UpdateShield();
+                RemoveAnimationDataAttachment();
+                RemoveBodyPartManagerAttachment();
+                m_kPosition = NODE_TRANSFORM(m_spSceneNode)->GetLocalPosition();
+            }
+            if (m_pBaseObject) m_pBaseObject->ReleaseClone(this);
+        }
+        m_spSceneNode = 0;
+        Attachment* pLight = GetAttachment(ATTACHMENT_LIGHT);
+        if (pLight) ((LightAttachmentData*)pLight->m_pData)->m_spLight = 0;
+    }
+    m_spSceneNode = pNode;
+    if (!pNode) {
+        m_spSceneCollisionRoot = 0;
+        UI_RefreshConsoleForReference(this);
+        if (g_pDataHandler && m_pBaseObject->GetSound()) g_pDataHandler->RemoveSound(m_pBaseObject->GetSound(), this);
+    } else if (pParent) {
+        NODE_TRANSFORM(pNode)->SetLocalPosition(kPosition);
+        NODE_TRANSFORM(pNode)->SetLocalRotation(kRotation);
+        pParent->AttachChild(pNode, true);
+        pNode->UpdateProperties();
+        pNode->UpdateEffects();
+        pNode->Update(0.0f, false, true);
+    }
 }
 
 void Reference::RemoveTravelDestinationAttachment() {
@@ -998,7 +1050,7 @@ bool Reference::ReloadModelFromBase() {
 void Reference::Delete() {
     SetObjectModified(true);
     SetDeleted(true);
-    ResetVisualNode(false);
+    ResetVisualNode(0);
     ClearAttachedItemData();
 }
 
@@ -1016,7 +1068,7 @@ void Reference::SetPlacement(ReferencePlacement* pPlacement) {
     if (pOwn != pPlacement) {
         if (m_pBaseObject) {
             m_pBaseObject->VirtualSlot12C();
-            if (m_spSceneNode) ResetVisualNode(false);
+            if (m_spSceneNode) ResetVisualNode(0);
         }
         if (pPlacement) {
             m_pBaseObject = pPlacement->m_pBaseObject;
@@ -1501,7 +1553,7 @@ void Reference::Activate(Reference* pActivator, bool bUse) {
             } else {
                 SetObjectModified(true);
                 SetDeleted(true);
-                ResetVisualNode(false);
+                ResetVisualNode(0);
                 ClearAttachedItemData();
             }
             return;

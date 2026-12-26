@@ -14,7 +14,7 @@ float __cdecl GetDistance(const NiPoint3* pFrom, const NiPoint3* pTo);   // 0x00
 float MobileActor::GetFightBonusForBounty(MobileActor* pTarget) {   // 0x00531870
     if (m_cActorType && IsNotKnockedDownOrOut() && !GetFlagWerewolf()) {
         float fAlarm = (float)m_iAlarm;
-        if (fAlarm != 0.0f && GetBaseSlot164() && pTarget == g_pWorldController->GetMobilePlayer()
+        if (fAlarm != 0.0f && IsGuard() && pTarget == g_pWorldController->GetMobilePlayer()
             && pTarget->IsNotKnockedDownOrOut() && !pTarget->m_aiEffectAttributes[EFFECT_ATTRIBUTE_INVISIBILITY]
             && pTarget->m_aiEffectAttributes[EFFECT_ATTRIBUTE_CHAMELEON] < 75) {
             int iBounty = g_pWorldController->GetMobilePlayer()->m_pBounty->GetValueByName("bounty");

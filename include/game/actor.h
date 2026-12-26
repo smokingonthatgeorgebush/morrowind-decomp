@@ -249,14 +249,13 @@ public:
     void CopyFromBaseActor(Actor* pBase, int i);                             // takes on the base record's data
     // Actor flag bit 3. Working name.
     bool GetCloneShared() { return (m_uiActorFlags >> 3) & 1; }
-    virtual void VirtualSlot148();
     virtual Actor* GetBaseActor();                                       // 0x14C: working name
     virtual void AddItem(BaseObject* pItem, int iCount, int iUnknown);   // 0x150: working name
     virtual int GetBaseBarterGold();                                     // 0x154: working name
     virtual void VirtualSlot158();
     virtual void InitializeReference(Reference* pReference);             // 0x15C: working name
     virtual void OnCloseInventory(Reference* pReference, int iUnknown);   // 0x160 (MWSE onCloseInventory)
-    virtual bool VirtualSlot164();
+    virtual bool IsGuard();                                              // 0x164: NPCs only
     // Creature's answers come from its record flags; NPCs swim and walk.
     virtual bool CanSwim();                                              // 0x168: working name
     virtual bool CanWalk();                                              // 0x16C: working name

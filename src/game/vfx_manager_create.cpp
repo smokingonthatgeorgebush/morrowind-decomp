@@ -47,7 +47,7 @@ VisualEffect* VFXManager::CreateEffect(unsigned int uiSourceSerial, PhysicalObje
     pEffect->m_uiSerial = ++g_uiVfxSerial;
     if (!pEffect->m_uiSerial) pEffect->m_uiSerial = ++g_uiVfxSerial;
 
-    NiNode* pModel = pEffectObject->CloneModelForReference(0, 1);
+    NiNode* pModel = pEffectObject->CloneModelForReference(0, true);
     pEffect->m_spNode = CastToNode(pModel);
     ZBufferProperty* pZBuffer = new ZBufferProperty;
     pZBuffer->SetTesting(true);

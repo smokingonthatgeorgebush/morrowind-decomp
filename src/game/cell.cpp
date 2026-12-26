@@ -413,7 +413,7 @@ Reference* Cell::CreateLootBag(Reference* pReference) {
         pBag->SetObjectModified(true);
         pBag->m_pBaseObject->SetObjectModified(true);
         InsertReference(pBag);
-        pBag->ResetVisualNode(false);
+        pBag->ResetVisualNode(0);
     }
     return pBag;
 }

@@ -59,6 +59,8 @@ MW_ASSERT_SIZE(KeyframeManager, 0x78);
 
 // The animations of a .kf file (MWSE).
 struct KeyframeDefinition {
+    ~KeyframeDefinition();                         // 0x004edcd0
+
     const char* m_pcName;                          // +0x00
     // Lower body, upper body and left arm; only the first, with everything in
     // it, before AnimationData::SplitSequence.

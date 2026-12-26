@@ -54,7 +54,7 @@ void MobileActor::Resurrect(bool bResetPosition) {
         }
         Cell* pCell = m_pReference->GetCell();
         if (pCell) {
-            m_pReference->ResetVisualNode(false);
+            m_pReference->ResetVisualNode(0);
             NiNode* pNode = m_pReference->GetSceneGraphNode();
             if (pNode) {
                 NiNode* pRoot = pCell->GetOrCreatePickObjectsRoot();
