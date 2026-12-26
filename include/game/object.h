@@ -21,7 +21,13 @@ class Reference;
 class IteratedList;
 class ReferenceList;
 class Inventory;
-class ActorAnimationController;
+struct KeyframeDefinition;
+struct BoundingBox;
+
+// Bits of BaseObject::m_uiObjectFlags. Working names.
+#define OBJECT_FLAG_BLOCKED 0x10
+#define OBJECT_FLAG_HAS_AVOID_NODE 0x4000
+#define OBJECT_FLAG_NO_COLLISION 0x8000
 
 // The type tag at +0x04 is read through a one-line getter that the linker
 // folded with every other "return the first field" function (0x004ee8b0).
@@ -99,17 +105,20 @@ public:
     virtual void VirtualSlotF0();
     // A copy of the model to show for a reference (null when there is none).
     // Working name.
-    virtual NiNode* CloneModelForReference(Reference* pReference, int iUnknown);   // 0xF4: 0x004ef8d0
-    virtual void ReleaseClone(int iUnused);                // 0xF8: 0x004f1120 (the argument is passed on, never read)
+    virtual NiNode* CloneModelForReference(Reference* pReference, bool bOwnGeometry);   // 0xF4: 0x004f1110
+    virtual void ReleaseClone(Reference* pReference);     // 0xF8: 0x004f1120 (never reads pReference)
     virtual void SetModelPath(const char* pcPath);         // 0xFC
     virtual void VirtualSlot100();
     virtual void VirtualSlot104();
     virtual bool IsLocationMarker();                       // 0x108
     virtual void SetName(const char* pcName);              // 0x10C
     virtual void ReevaluateEquipment();                    // 0x110
-    virtual void VirtualSlot114();
+    // Loads the model again and gives its scene pcName as a name. Every class has
+    // Object's version and nothing in the game calls it. Working name.
+    virtual bool ReloadScene(const char* pcName);          // 0x114
     virtual void VirtualSlot118();
-    virtual void ResetVisualNode(bool bUnknown);           // 0x11C
+    // Shows another model instead of the present one, or none.
+    virtual void ResetVisualNode(NiNode* pNode);           // 0x11C
     virtual float GetScale();                              // 0x120
     virtual void SetScale(float fScale, bool bClamp);      // 0x124
     virtual void VirtualSlot128();
@@ -130,12 +139,15 @@ public:
     bool GetModified() { return (m_uiObjectFlags >> 1) & 1; }
     bool GetFromMaster() { return m_uiObjectFlags & 1; }
     bool GetBlocked() { return (m_uiObjectFlags >> 4) & 1; }
+    bool GetNoCollision() { return (m_uiObjectFlags >> 15) & 1; }
     bool GetMovedReference() { return (m_uiObjectFlags >> 6) & 1; }
     bool GetPersistent() { return (m_uiObjectFlags >> 10) & 1; }
     // True for actor and container instances, and for base ones without actor
     // flag 8. Working name.
     bool IsActorInstance();                         // 0x004f0ff0
     void SetSharedStrings(bool bShared);            // 0x004eed40
+    void SetBlocked(bool bBlocked);                        // 0x004eec20
+    void SetNoCollision(bool bNoCollision);                // 0x004eec40: working name
     void SetFlag01(bool bSet);                             // 0x004eec00: working name
     void SetDeleted(bool bDeleted);                        // 0x004eec70
     void SetFlag100(bool bSet);                            // 0x004eed60
@@ -171,7 +183,10 @@ public:
     bool IsProjectile();                            // weapons only
     bool IsMagicBoltObject();                       // 0x004f2840: working name
     virtual bool LoadMesh();                        // 0x004f1380 (slot 0x134)
-    virtual bool ReloadBaseModel(const char* pcPath);   // 0x004f1850 (slot 0x140)
+    // Only for the kinds of object that block the way; not lights that can be carried.
+    virtual void ApplyCollisionMode(NiNode* pNode, int iMode, class NiCollisionGroup* pGroup);   // 0x004f17f0 (slot 0x138)
+    virtual bool ReloadScene(const char* pcName);   // 0x004f1850 (slot 0x114)
+    virtual void ResetVisualNode(NiNode* pNode);    // 0x004f1230 (slot 0x11C)
     void SetOwningCollection(ReferenceList* pList); // 0x004f0fc0
     // m_pReferenceToThis, or 0 for instances and actors that are cloned.
     // Working name.
@@ -188,7 +203,10 @@ public:
 
     NiPointer<NiNode> m_spSceneNode;                // +0x10
     ReferenceList* m_pOwningCollection;             // +0x14
-    void* m_pReferenceToThis;                       // +0x18
+    union {
+        void* m_pReferenceToThis;                   // +0x18: of an actor or container instance
+        int m_iReferenceCount;                      // +0x18: other objects count the references that show them
+    };
     Object* m_pPreviousInCollection;                // +0x1C
     Object* m_pNextInCollection;                    // +0x20
     NiPointer<NiNode> m_spSceneCollisionRoot;       // +0x24
@@ -203,6 +221,12 @@ public:
     virtual ~PhysicalObject();                      // 0x004eef50
     virtual const char* GetObjectID();              // 0x20: 0x004ef8c0 ("" without an id; folded_virtuals.cpp)
     virtual void SetID(const char* pcID);           // 0x28: 0x004ef880
+    // The model itself for the first reference and a clone for the others. With
+    // bOwnGeometry it is a copy that shares no vertices.
+    virtual NiNode* CloneModelForReference(Reference* pReference, bool bOwnGeometry);   // 0x004ef8d0 (slot 0xF4)
+    virtual bool ReloadBaseModel(const char* pcPath);   // 0x004efd70 (slot 0x140)
+    // Measures the model again, unless the box is set and not empty. Working name.
+    void UpdateBoundingBox();                       // 0x004eefc0
     NiPoint3* GetBoundingBoxMin(NiPoint3* pResult); // 0x004ef7b0: working name
     NiPoint3* GetBoundingBoxMax(NiPoint3* pResult); // 0x004ef7f0: working name
     // The same two functions, for use in expressions.
@@ -214,7 +238,7 @@ public:
     // The mobile simulating this object (the player's for the player ids).
     class MobileObject* GetMobile();                // 0x00494e70
 
-    void* m_pBoundingBox;                           // +0x28
+    BoundingBox* m_pBoundingBox;                    // +0x28: null for an object without a model
     char* m_pcObjectID;                             // +0x2C
 };
 MW_ASSERT_OFFSET(PhysicalObject, m_pBoundingBox, 0x28);
@@ -229,10 +253,15 @@ public:
     SceneObject();                                  // 0x004f0070
     void ReleaseModelAnimation();                            // drops the loaded model's animation
     virtual ~SceneObject();                         // 0x004f0140
+    virtual void ResetVisualNode(NiNode* pNode);    // 0x004f0a90 (slot 0x11C)
+    virtual bool LoadMesh();                        // 0x004f0400 (slot 0x134)
+    virtual bool ReloadBaseModel(const char* pcPath);   // 0x004f0600 (slot 0x140)
+    // Loads the animations that come with the model. Working name.
+    virtual bool LoadKeyframes();                   // 0x148: 0x004f0790
 
-    ActorAnimationController* m_pAnimationController;   // +0x30
+    KeyframeDefinition* m_pKeyframes;               // +0x30: the .kf file loaded with the model
 };
-MW_ASSERT_OFFSET(SceneObject, m_pAnimationController, 0x30);
+MW_ASSERT_OFFSET(SceneObject, m_pKeyframes, 0x30);
 MW_ASSERT_SIZE(SceneObject, 0x34);
 
 // The record tags with a display name each. Working names.

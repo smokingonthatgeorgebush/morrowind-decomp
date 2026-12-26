@@ -36,7 +36,7 @@ void MobileActor::StopFleeing(int iFailure) {   // 0x00530390
     if (pTarget) {
         if (IsValidCombatTarget(pTarget, 1)) {
             if (GetFlagInCombat()) m_kActionData.SetAIBehaviorState(AI_BEHAVIOR_ATTACK);
-            if (GetActorBit(20) && GetBaseSlot164()) m_kActionData.SetAIBehaviorState(AI_BEHAVIOR_ALARMED);
+            if (GetActorBit(20) && IsGuard()) m_kActionData.SetAIBehaviorState(AI_BEHAVIOR_ALARMED);
         } else if (!GetFlagInCombat()) {
             StartCombat(pTarget);
         } else {

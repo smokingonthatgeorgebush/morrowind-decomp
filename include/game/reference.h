@@ -198,8 +198,9 @@ public:
     virtual ~Reference();                           // 0x004e45c0
     // A modified reference also marks its cell modified.
     virtual void SetObjectModified(bool bModified); // 0x14 (override): 0x004e5a40
+    virtual void ResetVisualNode(NiNode* pNode);    // 0x11C (override): 0x004e8810
     // Also drops the actor's body parts and shield first. Working name.
-    virtual void ReleaseClone(int iUnused);         // 0xF8 (override): 0x004e8ab0
+    virtual void ReleaseClone(Reference* pReference);         // 0xF8 (override): 0x004e8ab0
     // Takes down the offhand model: clears the torch (and its sound) and the
     // readied shield, removes the shield body part and the light attachment.
     void UpdateShield();                            // 0x004e9390: working name
@@ -239,6 +240,7 @@ public:
     // state attachment, for activators and for busy actors. Working name.
     void UpdateAnimationStateAttachment();          // 0x004e4da0
     Attachment* SetAttachedBodyPartManager(BodyPartManager* pManager);    // 0x004e4fb0
+    void AttachBodyPartManager(BodyPartManager* pManager);                // 0x004e50e0: the same, without a result
     Attachment* SetAttachedLockData(LockData* pLock);                     // 0x004e5190
     Attachment* SetLeveledBaseReference(Reference* pReference);           // 0x004e5240
     void ClearAttachedItemData();                                         // 0x004e7870: does not delete it

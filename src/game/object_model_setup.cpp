@@ -1,18 +1,17 @@
 // Loading an object's model again and preparing it for collisions.
 #include <string.h>
 #include <game/data_handler.h>
+#include <game/light.h>
 #include <game/node_cast.h>
 #include <game/node_children.h>
 #include <game/node_properties.h>
 #include <game/node_transform.h>
 #include <game/object.h>
+#include <game/object_type.h>
 #include <game/pointer_assign.h>
 #include <ni/NiClasses.h>
 #include <ni/NiCollisionGroup.h>
 
-#define OBJECT_FLAG_BLOCKED 0x10
-#define OBJECT_FLAG_HAS_AVOID_NODE 0x4000
-#define OBJECT_FLAG_NO_COLLISION 0x8000
 #define PROPERTY_WIREFRAME 6
 
 // The extra data of a scene object that holds a text; ni/ does not declare its
@@ -108,11 +107,31 @@ void Object::AddToCollisionGroup(NiCollisionGroup* pGroup) {   // 0x004f1670
     ApplyCollisionMode(AsNode(m_spSceneNode), 1, pGroup);
 }
 
-// The new model gets the path as its name.
-bool Object::ReloadBaseModel(const char* pcPath) {   // 0x004f1850
+// Sets a flag on a scene object and everything under it. Working name.
+void SetFlagOnAll(class WalkObject* pObject);   // 0x00405680
+
+void Object::ApplyCollisionMode(NiNode* pNode, int iMode, NiCollisionGroup* pGroup) {   // 0x004f17f0
+    switch (m_kObjectType.m_iType) {
+    case OBJECT_TYPE_LIGHT:
+        if (!(((Light*)this)->m_uiFlags & 2)) break;
+        return;   // it can be carried
+    case OBJECT_TYPE_ACTIVATOR:
+    case OBJECT_TYPE_STATIC:
+    case OBJECT_TYPE_DOOR:
+    case OBJECT_TYPE_LAND:
+    case OBJECT_TYPE_CONTAINER:
+        break;
+    default:
+        return;
+    }
+    pNode->UpdateWorldVertices();
+    SetFlagOnAll((WalkObject*)pNode);
+}
+
+bool Object::ReloadScene(const char* pcName) {   // 0x004f1850
     LoadMesh();
     AddToCollisionGroup(0);
-    NODE_PROPERTIES(m_spSceneNode)->SetName(pcPath);
+    NODE_PROPERTIES(m_spSceneNode)->SetName(pcName);
     m_spSceneNode->UpdateProperties();
     m_spSceneNode->UpdateEffects();
     m_spSceneNode->Update(0.0f, false, true);

@@ -88,7 +88,7 @@ bool CreatureInstance::AttachLight(Reference* pReference) {   // 0x0049ec70
 void CreatureInstance::DetachWeapon(Reference* pReference) {   // 0x0049edd0
     if (m_spWeaponNode) {
         if (NODE_TRANSFORM(m_spWeaponNode)->GetParent()) NODE_TRANSFORM(m_spWeaponNode)->GetParent()->DetachChild(m_spWeaponNode);
-        m_pWeapon->ReleaseClone((int)pReference);
+        m_pWeapon->ReleaseClone(pReference);
         m_pWeapon = 0;
         m_spWeaponNode = 0;
     }
@@ -106,7 +106,7 @@ void CreatureInstance::DetachShield(Reference* pReference) {   // 0x0049ee50
 void CreatureInstance::DetachLight(Reference* pReference) {   // 0x0049eed0
     if (m_spLightNode) {
         if (NODE_TRANSFORM(m_spLightNode)->GetParent()) NODE_TRANSFORM(m_spLightNode)->GetParent()->DetachChild(m_spLightNode);
-        m_pLight->ReleaseClone((int)pReference);
+        m_pLight->ReleaseClone(pReference);
         m_pLight = 0;
         m_spLightNode = 0;
     }

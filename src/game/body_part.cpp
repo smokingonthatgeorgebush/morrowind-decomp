@@ -14,6 +14,7 @@
 #include <game/object_type.h>
 #include <ni/NiNode.h>
 #include <game/body_part_nodes.h>
+#include <game/node_effects.h>
 #include <game/data_handler.h>
 #include <game/empty_node.h>
 #include <game/node_cast.h>
@@ -107,7 +108,7 @@ bool BodyPart::LoadObjectSpecific(TES3File* pFile) {
 // The left side shows a mirrored copy, which stays unless the model is skinned.
 void BodyPart::ReleaseNode(Reference* pReference, int iSide, int iSkinned) {   // 0x004a1d80
     if (iSide != BODY_SIDE_NONE && iSide != BODY_SIDE_RIGHT && !iSkinned) return;
-    BaseObject::ReleaseClone((int)pReference);
+    BaseObject::ReleaseClone(pReference);
     if (m_spMirroredNode) {
         NiNode* pParent = NODE_TRANSFORM(m_spMirroredNode)->m_pParent;
         if (pParent) pParent->DetachChild(m_spMirroredNode);
@@ -125,16 +126,6 @@ public:
     MirroredNode(NiNode* pModel);      // 0x00476010
 };
 
-struct DynamicEffectLink {
-    void* m_pEffect;                   // +0x00
-    DynamicEffectLink* m_pNext;        // +0x04
-};
-struct NodeEffects {
-    char m_pad00[0xA8];
-    DynamicEffectLink m_kEffects;      // +0xA8
-};
-void SetNodeEffectColor(NiNode* pNode, const unsigned long* puiColor);   // 0x0047bf50
-extern const unsigned long g_uiNoGlow;                                   // 0x007de814: black
 extern const char* const g_apcBodyPartShapeNames[];                      // 0x0079267c: "Head", "Hair", ...
 
 static inline NiNode* CastToNode(NiNode* pObject) {
@@ -151,18 +142,6 @@ static inline bool ReplaceBone(SkinInstance* pSkin, NiNode* pRoot, unsigned int 
     return true;
 }
 
-static inline DynamicEffectLink* FindEffect(DynamicEffectLink* pLink, void* pEffect) {
-    for (; pLink; pLink = pLink->m_pNext) {
-        if (pLink->m_pEffect == pEffect) return pLink;
-    }
-    return 0;
-}
-
-static inline void ClearGlowColor(NiNode* pNode) {
-    unsigned long uiColor = g_uiNoGlow;
-    SetNodeEffectColor(pNode, &uiColor);
-}
-
 // The model to hang on an attach node: a clone of the record's model, or of its
 // mirror image for the left side. A skinned model is taken apart instead: its
 // shapes move below a new node beside the skeleton and use the skeleton's bones.
@@ -171,10 +150,10 @@ NiNode* BodyPart::CreateNode(Reference* pReference, int* piSkinned, int iSide, N
     NiPointer<NiNode> spOld;
     char* pcName = g_kThreadSafeStringBuffer.Get();
     char* pcNumber = g_kThreadSafeStringBuffer.GetSecondary();
-    if (!m_spSceneNode) pNode = BaseObject::CloneModelForReference(pReference, 0);
+    if (!m_spSceneNode) pNode = PhysicalObject::CloneModelForReference(pReference, false);
     if (!m_spSceneNode) return 0;
     *piSkinned = HasSkinnedGeometry(CastToNode(m_spSceneNode));
-    if ((*piSkinned || iSide != BODY_SIDE_LEFT) && !pNode) pNode = BaseObject::CloneModelForReference(pReference, 0);
+    if ((*piSkinned || iSide != BODY_SIDE_LEFT) && !pNode) pNode = PhysicalObject::CloneModelForReference(pReference, false);
 
     if (*piSkinned && pSkeleton) {
         // Its shapes go below a new node next to the skeleton, and use the

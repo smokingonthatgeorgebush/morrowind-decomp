@@ -50,7 +50,7 @@ float MobileActor::GetGreetRating(MobileActor* pTarget) {   // 0x00530df0
 // Confronts the player about the bounty: walks up and talks, or goes after the
 // player. With the bounty gone it lets it be.
 void MobileActor::UpdateAlarmed() {   // 0x00531a00
-    if (GetBaseSlot164()) {
+    if (IsGuard()) {
         MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer();
         if (pPlayer->m_bBountySuspended && pPlayer->GetBounty() > 0
             && g_pWorldController->m_pGvarCharGenState->m_fValue == -1.0f) {

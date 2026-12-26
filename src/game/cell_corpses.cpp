@@ -35,12 +35,12 @@ int Cell::UpdateCorpses() {
         MobileActor* pMobile = (MobileActor*)pReference->GetAttachedMobileObject();
         switch (GetCorpseState(pMobile, fHours, false)) {
         case CORPSE_RESPAWN:
-            pReference->ResetVisualNode(false);
+            pReference->ResetVisualNode(0);
             pMobile->Resurrect(true);
             iCount++;
             break;
         case CORPSE_CLEAR:
-            pReference->ResetVisualNode(false);
+            pReference->ResetVisualNode(0);
             pReference->SetDeleted(true);
             iCount++;
             break;
@@ -56,7 +56,7 @@ int Cell::UpdateCorpses() {
                 MobileActor* pMobile = (MobileActor*)pMoved->m_pReference->GetAttachedMobileObject();
                 switch (GetCorpseState(pMobile, fHours, false)) {
                 case CORPSE_RESPAWN:
-                    pMoved->m_pReference->ResetVisualNode(false);
+                    pMoved->m_pReference->ResetVisualNode(0);
                     pMobile->Resurrect(true);
                     iCount++;
                     break;
@@ -80,10 +80,10 @@ int Cell::UpdateCorpses() {
                     Reference* pSpawned = pReference->GetLeveledBaseReference();
                     if (pSpawned) {
                         if (!GetCorpseState((MobileActor*)pSpawned->GetAttachedMobileObject(), fHours, true)) continue;
-                        pSpawned->ResetVisualNode(false);
+                        pSpawned->ResetVisualNode(0);
                         pSpawned->SetDeleted(true);
                     }
-                    pReference->ResetVisualNode(false);
+                    pReference->ResetVisualNode(0);
                     pReference->SetLeveledBaseReference(0, true);
                     iCount++;
                 }

@@ -1,26 +1,5 @@
-// Destructor, constructor and update helpers for a few small classes. Class and
+// A constructor and update helpers for a few small classes. Class and
 // member names are working names unless a header already has the class.
-#include <new>
-
-struct OwnedPart { ~OwnedPart(); };             // 0x0070f720
-struct PartChain;
-void DeleteChain(PartChain* pChain);            // 0x004c3ae0
-
-class PartSet {
-public:
-    void Destroy();                             // 0x004edcd0
-    char* m_pcName;                             // +0x00
-    OwnedPart* m_apParts[3];                    // +0x04
-    PartChain* m_pChain;                        // +0x10
-};
-
-void PartSet::Destroy() {
-    operator delete(m_pcName);
-    unsigned int i = 3;
-    while (i-- > 0) delete m_apParts[i];
-    DeleteChain(m_pChain);
-}
-
 class BaseWindow {
 public:
     BaseWindow(int iHandle);                    // 0x006b33a0

@@ -49,7 +49,13 @@ public:
     NiNode* LoadMesh(const char* pcPath);   // 0x004ee0a0
     // Working names: give back what was loaded.
     void ReleaseMesh(NiNode* pNode);        // 0x004ee5b0
-    void ReleaseAnimation(void* pAnimation);   // 0x004ee720
+    KeyframeDefinition* LoadKeyframes(const char* pcPath, const char* pcName);   // 0x004ee200
+    bool ReleaseKeyframes(KeyframeDefinition* pKeyframes);   // 0x004ee720: false for null
+
+    bool ForgetKeyframes(const char* pcPath) { return m_pKeyframes->RemoveAt(pcPath); }
+
+    NiTMapBase<const char*, MeshHolder*>* m_pMeshes;             // +0x00
+    NiTMapBase<const char*, KeyframeDefinition*>* m_pKeyframes;  // +0x04: of .kf files
 };
 
 // MWSE ObjectMapContainer: a NetImmerse hash map from id to object.
@@ -75,6 +81,10 @@ public:
     void DeleteObject(Object* pObject);                        // 0x004b8b20
     // Working name.
     Reference* CreateReference(Object* pObject, class NiPoint3* pPosition, class NiPoint3* pOrientation);   // 0x004c1320
+    // A new reference, or pExisting set up again, with its model loaded; with
+    // bAddToCell it is put in the cell at the position. Working name.
+    Reference* CreateReferenceWithModel(BaseObject* pObject, const class NiPoint3& kPosition, const NiPoint3& kOrientation,
+                                        bool bAddToCell, Reference* pExisting);   // 0x004c1570
     BaseObject* ResolveObject(const char* pcID);               // 0x004b8b60
     // The object with this ID, if any. Working name.
     BaseObject* FindObjectByID(const char* pcID);              // 0x004b9a80
@@ -163,7 +173,7 @@ public:
     Cell* FindExteriorExit(Cell* pCell, NiPoint3* pPosition);  // 0x004b9200
     // Forgets a base animation skeleton, or a base animation and its groups.
     void ClearBaseSkeleton(NiNode* pSkeleton);                 // 0x004c2e30
-    void ClearBaseAnimation(void* pAnimation);                 // 0x004c2fa0
+    void ClearBaseAnimation(KeyframeDefinition* pAnimation);   // 0x004c2fa0
     // Makes nothing belong to the save game that is being loaded or saved.
     void DetachSaveGame();                                     // 0x004c7be0
     // Warns about objects whose model is missing or has its textures inside.
@@ -207,10 +217,10 @@ public:
     StlList* m_pLights;                            // +0x9DB8
     void* m_apBaseAnimationGroups[4][150];         // +0x9DBC
     NiPointer<NiNode> m_aspBaseSkeletons[4];       // +0xA71C
-    void* m_apBaseAnimations[4];                   // +0xA72C
+    KeyframeDefinition* m_apBaseAnimations[4];     // +0xA72C
     void* m_apBaseBeastAnimationGroups[3][150];    // +0xA73C
     NiPointer<NiNode> m_aspBaseBeastSkeletons[3];  // +0xAE44
-    void* m_apBaseBeastAnimations[3];              // +0xAE50
+    KeyframeDefinition* m_apBaseBeastAnimations[3]; // +0xAE50
     NiPointer<NiWireframeProperty> m_spCollisionWireframeProperty;   // +0xAE5C
     StlList* m_pGameFiles;                         // +0xAE60: TES3File
     TES3File* m_apActiveMods[256];                 // +0xAE64
@@ -297,6 +307,8 @@ public:
     bool GetCellChanged();                     // 0x0050e4d0: m_bCellChanged
     void UpdateWater();                        // 0x0048a540: working name
     NiNode* CloneNode(NiNode* pNode);          // 0x0048eb00: working name
+    // A clone with geometry of its own; null for null. Working name.
+    NiNode* CopyNode(NiNode* pNode);           // 0x0048e930
     void CancelBackgroundLoad();               // 0x0048f900: working name
     void UpdateInteriorLighting(Cell* pCell);  // 0x0048a2d0: working name
     Sound* AddSoundById(const char* pcID, Reference* pReference, int iPlaybackFlags, unsigned char ucVolume, float fPitch, int iUnused);   // 0x0048bcb0

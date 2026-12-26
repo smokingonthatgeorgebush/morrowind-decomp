@@ -19,7 +19,7 @@ NiNode* Creature::CloneNewModelWithBodyParts(Reference* pReference) {   // 0x004
         pReference->SetAttachedOrientation(pSource->GetPlacement()->m_kOrientation);
     }
     if (pInstance) return pInstance->CloneNewModelWithBodyParts(pReference);
-    NiNode* pNode = PhysicalObject::CloneModelForReference(pReference, 0);
+    NiNode* pNode = PhysicalObject::CloneModelForReference(pReference, false);
     DetachBoundingBox(pNode, false);
     return pNode;
 }

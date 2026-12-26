@@ -2507,3 +2507,26 @@ return 0;`), even where the caller knows that the pointer is not null (0x004f14d
 When only `esi` and `edi` are swapped between `this` and a smart pointer's object,
 read the pointer into a local once, test the local and pass it on, but read the
 member again further down (0x004f1670).
+
+## Lessons from loading and cloning models
+
+- A helper that gives a yes or no from a flag, `if (flag) return false; return true;`,
+  matches as a function of its own and inlined in a test. A computed bool only
+  matches as a function of its own (`BaseObject::IsActorInstance`, 0x004f0ff0).
+- `MeshData* p = a->b->c; p->F(m_x)` and `a->b->c->F(m_x)` load `m_x` and the
+  pointer in opposite orders (0x004f02c0).
+- Two path buffers of the same size on the stack are often one of the function's
+  own and one of a base version that it calls and that is inlined (0x004f0400).
+- How far a chain of helpers is inlined depends on every wrapper in it. A one-line
+  method around the hash map's removal made the rest of `ReleaseKeyframes` go
+  inline as in the original.
+- `if (p) { ...; return true; } return false;` and an early `return false` put the
+  two exits in different places (0x004ee720).
+- A constant kept in a register across two compares of a field, where the original
+  uses it directly, can mean the field is read through an inline getter.
+- A case that falls through to `default` decides the order of the blocks, so try
+  it before you reorder the cases.
+- Assign to the parameter (`pReference = 0`) if the original has no second copy of
+  it.
+- An object that is made in one branch and also returned: make it in a variable of
+  its own, use it, and then assign it to the result. Zero then stays in a register.

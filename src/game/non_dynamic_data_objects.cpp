@@ -69,7 +69,7 @@ int NonDynamicData::ReleaseCellObjects(Cell* pCell) {
     for (int i = 0; i < 2; i++) {
         ReferenceList* pList = GetReferenceList(pCell, i);
         if (pList) {
-            for (Reference* p = pList->GetHead(); p; p = pList->GetNext(p)) p->ResetVisualNode(false);
+            for (Reference* p = pList->GetHead(); p; p = pList->GetNext(p)) p->ResetVisualNode(0);
         }
     }
     PathGrid* pGrid = pCell->GetPathGrid();

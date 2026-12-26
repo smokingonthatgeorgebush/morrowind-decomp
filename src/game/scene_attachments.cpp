@@ -20,22 +20,6 @@ void SplashController::Remove(Splash* pSplash) {
     delete pSplash;
 }
 
-class MarkerHolder {
-public:
-    void Notify(void* pValue);                  // 0x004f1230
-    void SetMarker(void* pValue);               // 0x004a1e10
-    char m_pad00[0x3C];
-    NiPointer<NiAVObject> m_spMarker;           // +0x3C
-};
-
-void MarkerHolder::SetMarker(void* pValue) {
-    Notify(pValue);
-    if (!pValue && m_spMarker.m_pObject) {
-        if (ParentOf(m_spMarker.m_pObject)) ParentOf(m_spMarker.m_pObject)->DetachChild(m_spMarker.m_pObject);
-        m_spMarker = 0;
-    }
-}
-
 class NodeOwner {
 public:
     void AttachTo(NiNode* pParent);             // 0x0051bb10
@@ -58,43 +42,6 @@ struct PayloadPointer {
 
 void PayloadPointer::Destroy() {
     delete m_pPayload;
-}
-
-void SetFlagOnAll(class WalkObject* pObject);   // 0x00405680
-
-class VisualRoot {
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
-    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14();
-    virtual void Prepare();                     // 0x3C
-};
-
-class WorldModel {
-public:
-    void MarkStatic(VisualRoot* pRoot, int iFirst, int iSecond);   // 0x004f17f0
-    int m_iField00;
-    int m_iType;                                // +0x04
-    char m_pad08[0x64];
-    unsigned char m_ucLightFlags;               // +0x6C
-};
-
-void WorldModel::MarkStatic(VisualRoot* pRoot, int iFirst, int iSecond) {
-    switch (m_iType) {
-    case 'HGIL':
-        if (!(m_ucLightFlags & 2)) break;
-        return;
-    case 'ITCA':
-    case 'TATS':
-    case 'ROOD':
-    case 'DNAL':
-    case 'TNOC':
-        break;
-    default:
-        return;
-    }
-    pRoot->Prepare();
-    SetFlagOnAll((WalkObject*)pRoot);
 }
 
 struct CellInterior {
