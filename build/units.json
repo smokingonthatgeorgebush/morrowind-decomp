@@ -119797,8 +119797,122 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x005617e0",
+          "name": "?FindDropPointOnCollider@MobileObject@@UAE_NMPAVNiNode@@PAM1@Z"
+        },
+        {
           "address": "0x00561920",
           "name": "?GetOrientation@MobileObject@@UAE?AVNiMatrix3@@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_object_bounds.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00561a40",
+          "name": "?GetNearestBoxSide@MobileObject@@QAE?AVPoint3@@ABVNiPoint3@@0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_object_physics.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0055ed70",
+          "name": "?AddCollisionReferences@MobileObject@@QAEXPAVIteratedList@@@Z"
+        },
+        {
+          "address": "0x0055edd0",
+          "name": "?PhysicsC@MobileObject@@UAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_object_light_color.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005623c0",
+          "name": "?SetLightEffectColor@MobileObject@@QAEXVLightColor@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/light_internal.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004d3580",
+          "name": "?SetupInternalLight@Light@@QAEXPAVMobileActor@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_object_setup_collision.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0055fa20",
+          "name": "?SetupCollision@MobileObject@@UAEXXZ"
+        },
+        {
+          "address": "0x00572670",
+          "name": "?SetupCollision@MobileProjectile@@UAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_object_destroy.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0055e490",
+          "name": "??1MobileObject@@UAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_object_water_collision.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00560be0",
+          "name": "?CollideWithWater@MobileObject@@QAEXM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_object_handle_collision.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0055f6b0",
+          "name": "?HandleCollision@MobileObject@@QAEXPAUCollision@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/object_model_setup.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f1400",
+          "name": "?RemoveEditorMarkers@@YAXPAVNiAVObject@@@Z"
+        },
+        {
+          "address": "0x004f14d0",
+          "name": "?ReadModelNotes@Object@@QAE_NPAVNiNode@@@Z"
+        },
+        {
+          "address": "0x004f1670",
+          "name": "?AddToCollisionGroup@Object@@QAEXPAVNiCollisionGroup@@@Z"
+        },
+        {
+          "address": "0x004f1850",
+          "name": "?ReloadBaseModel@Object@@UAE_NPBD@Z"
         }
       ]
     },
@@ -123445,10 +123559,6 @@
           "name": "?AppendWideString@@YAXPAPAGPBD@Z"
         },
         {
-          "address": "0x004f1850",
-          "name": "?Rebuild@NodeOwner@@QAE_NPAX@Z"
-        },
-        {
           "address": "0x004f3240",
           "name": "?SetNumber@NumberedNodes@@QAEXH@Z"
         },
@@ -123565,10 +123675,6 @@
         {
           "address": "0x00485bc0",
           "name": "?Refresh@LightGrid@@QAEXPAUReferenceLight@@@Z"
-        },
-        {
-          "address": "0x0055ed70",
-          "name": "?DetachAll@DetachQueue@@QAEXPAVIteratedList@@@Z"
         }
       ]
     },

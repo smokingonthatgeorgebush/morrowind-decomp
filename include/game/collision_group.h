@@ -8,6 +8,7 @@
 class CollisionGroup : public NiCollisionGroup {
 public:
     CollisionGroup();        // 0x006fd310
+    ~CollisionGroup();       // 0x006fd390
 
     char m_acData[0x30];     // +0x00: not mapped yet
 };

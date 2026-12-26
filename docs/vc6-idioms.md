@@ -2464,3 +2464,46 @@ The same sum in a free function, returning `float`, or on a vector built by its
 constructor each give other code (`Vector3::GetLength`; found by
 `MobileProjectile::UpdateVisuals`, it also solved
 `EnterLeaveSimulationByDistance`).
+
+## A small colour or point class with its own copy
+
+A class of floats with a memberwise copy constructor keeps its first member on
+the FPU stack and moves the others through integer registers; one that VC6 copies
+by itself moves all of them alike. `LightColor` (light_color.h) needed the first
+form for 0x005623c0 and 0x004d3580, where a plain `NiColor` is always a few
+instructions off. An `operator+` that fills a named local and returns it was part
+of the same match.
+
+## Point constructors that stay calls
+
+The files of the mobile objects and their collisions call NiPoint3's three-float
+constructor (0x004057e0) and copy constructor (0x0040a7e0) and only inline the
+assignment. Use `Point3` (point3.h) there. `Point3::Set` is the constructor called
+on a point that exists already.
+
+## A base class after the vtable
+
+A destructor that takes `lea ecx,[this+4]` through a null check destroys a base
+class that has no virtual functions, not a member: a member's address needs no
+check. `~MobileObject` (0x0055e490) does it for `MobileTypeTag`.
+
+## Copies of one struct that are inlined to different depths
+
+A struct copied three times in a function can be inlined in full once and have
+calls for its points in the other places (0x0055f6b0). The copies are then not
+written alike: the two with calls go through a helper (`SetCollision(this, i, k)`),
+the third is direct. Helpers that come later count as well: the function matched
+only with the counter's `++` in one of its own. Sweep the helpers with an empty
+inline function first to learn how many are missing, then find real ones.
+
+## A cast that tests twice
+
+`and eax,edi` followed by `test eax,eax` instead of the flags of the `and` means the
+cast helper has a null check of its own (`if (p) return p->IsKindOf(..) ? p : 0;
+return 0;`), even where the caller knows that the pointer is not null (0x004f14d0).
+
+## `this` and the first pointer in each other's registers
+
+When only `esi` and `edi` are swapped between `this` and a smart pointer's object,
+read the pointer into a local once, test the local and pass it on, but read the
+member again further down (0x004f1670).

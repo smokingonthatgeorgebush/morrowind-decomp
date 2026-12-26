@@ -69,7 +69,7 @@ void ActionData::SetHitAngle(const NiPoint3& kAngle) {
 }
 
 void Collision::SetNormal(const NiPoint3& kNormal) {
-    m_asQuantizedNormal[0] = (short)(kNormal.x * 32767.0f);
-    m_asQuantizedNormal[1] = (short)(kNormal.y * 32767.0f);
-    m_asQuantizedNormal[2] = (short)(kNormal.z * 32767.0f);
+    m_kNormal.m_sX = (short)(kNormal.x * 32767.0f);
+    m_kNormal.m_sY = (short)(kNormal.y * 32767.0f);
+    m_kNormal.m_sZ = (short)(kNormal.z * 32767.0f);
 }
