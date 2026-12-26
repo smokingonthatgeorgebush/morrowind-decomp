@@ -15,3 +15,11 @@ bool ActiveMagicEffectList::RemoveBySerial(unsigned int uiSerial, unsigned char 
     }
     return false;
 }
+
+ActiveMagicEffectIterator ActiveMagicEffectList::FindBySerial(unsigned int uiSerial, unsigned char ucEffectIndex) {
+    if (!m_uiCount) return end();
+    for (ActiveMagicEffectNode* pNode = m_pHead->m_pNext; pNode != m_pHead; pNode = pNode->m_pNext) {
+        if (pNode->m_kData.m_uiMagicInstanceSerial == uiSerial && pNode->m_kData.m_ucMagicInstanceEffectIndex == ucEffectIndex) return pNode;
+    }
+    return end();
+}

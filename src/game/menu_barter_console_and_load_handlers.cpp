@@ -134,7 +134,7 @@ bool UI_ToggleConsole() {                       // 0x005b2d90
     }
     bool bShow = !pMenu->m_bVisibleAtLastUpdate;
     if (bShow) {
-        g_pWorldController->m_pMenuController->m_uiGameplayFlags &= ~0x4000;
+        g_pWorldController->m_pMenuController->m_uiGameplayFlags &= ~GAMEPLAY_FLAG_MENUS_DISABLED;
         pMenu->ShowWithEvent(true);
         g_pWorldController->m_pMenuController->m_pMenuInputController->m_pTextInputFocus = pMenu;
         if (!g_pWorldController->m_bFlagMenuMode) {

@@ -5,7 +5,7 @@
 #include <game/water_controller.h>
 
 void WaterController::CreateRippleNode(NiNode* pParent) {   // 0x0051d2f0
-    if (!m_bUnknown04 && !m_spRippleNode) {
+    if (!m_bUsePixelShader && !m_spRippleNode) {
         m_spRippleNode = new EmptyNode;
         AlphaProperty* pAlpha = new AlphaProperty;
         pAlpha->SetBlending(true);

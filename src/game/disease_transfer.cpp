@@ -42,7 +42,7 @@ void CheckDiseaseTransfer(MobileActor* pCarrier, MobileActor* pVictim) {   // 0x
                     fSusceptibility = 1.0f - pVictim->m_aiEffectAttributes[EFFECT_ATTRIBUTE_RESIST_CORPRUS] * 0.01f;
                 int iRoll = TES3_Rand(0) % 10000;
                 int iNeed = (int)(g_pWorldController->GetFloatGameSetting(GMST_fDiseaseXferChance) * fSusceptibility * 100.0f);
-                if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & 0x40000) {
+                if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_SHOW_MAGIC_STATS) {
                     const char* pcAnswer = iRoll < iNeed ? "Yes" : "No";
                     char* pcText = g_kThreadSafeStringBuffer.Get();
                     sprintf(pcText, "Check Disease Transfer: Chance: %f Resist: %f Need: %d Roll: %d Transfer? %s",

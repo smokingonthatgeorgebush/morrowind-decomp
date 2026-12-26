@@ -58,7 +58,7 @@ bool WorldController::IsGlobalScriptRunning(Script* pScript) {
 // The two calls (with the reference, or with 0) are merged into one call
 // with a branch for its first argument.
 void WorldController::ProcessGlobalScripts() {
-    if (!(g_pWorldController->m_pMenuController->m_uiGameplayFlags & 0x400000)) {
+    if (!(g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_SCRIPTS_DISABLED)) {
         for (IteratedList::Node* p = m_pGlobalScripts->GetFirst(); p; p = m_pGlobalScripts->GetNext()) {
             GlobalScript* pGlobal = (GlobalScript*)p->m_pData;
             if (pGlobal->m_pReference) pGlobal->m_pScript->Execute(pGlobal->m_pReference, 0, 0, 0);

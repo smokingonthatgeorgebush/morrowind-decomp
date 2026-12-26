@@ -86,6 +86,8 @@ void UnsummonCreature(MagicSourceInstance* pSource, MagicEffectInstance* pInstan
 void TriggerSpellSummonEvent(MagicSourceInstance* pSource, float fDeltaTime, MagicEffectInstance* pInstance,
                              int iEffectIndex, const char* pcCreatureID);   // 0x00466950
 
+// Its projectile, if any, is on its way (MWSE).
+const int MAGIC_EFFECT_STATE_CAST = 1;
 // Setting an instance to this state ends it. Working name.
 const int MAGIC_EFFECT_STATE_RETIRED = 7;
 // A one-shot effect that has done its work. Working name.

@@ -32,7 +32,7 @@ void WeatherController::SetFogColour(NiPointer<NiFogProperty> spFog) {
 }
 
 void WeatherController::EnableSky() {
-    g_pWorldController->m_pMenuController->m_uiGameplayFlags &= ~0x20;
+    g_pWorldController->m_pMenuController->m_uiGameplayFlags &= ~GAMEPLAY_FLAG_SKY_DISABLED;
     m_spSkyRoot->SetAppCulled(false);
     m_spRainRoot->SetAppCulled(false);
     m_spSnowRoot->SetAppCulled(false);
@@ -43,7 +43,7 @@ void WeatherController::EnableSky() {
 
 // Also hides the water's sky reflection.
 void WeatherController::DisableSky() {
-    g_pWorldController->m_pMenuController->m_uiGameplayFlags |= 0x20;
+    g_pWorldController->m_pMenuController->m_uiGameplayFlags |= GAMEPLAY_FLAG_SKY_DISABLED;
     m_spSkyRoot->SetAppCulled(true);
     m_spRainRoot->SetAppCulled(true);
     m_spSnowRoot->SetAppCulled(true);

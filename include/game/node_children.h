@@ -3,7 +3,7 @@
 #ifndef GAME_NODE_CHILDREN_H
 #define GAME_NODE_CHILDREN_H
 
-#include <ni/NiAVObject.h>
+#include <ni/NiNode.h>
 
 struct ChildArray {
     unsigned int GetSize() const { return m_uiSize; }
@@ -28,6 +28,13 @@ struct NodeChildren {
 
     char m_pad00[0x90];
     ChildArray m_kChildren;            // +0x90
+};
+
+#define NODE_CHILDREN(pNode) ((NodeChildren*)(NiNode*)(pNode))
+
+// The virtual function after NiNode::DetachChild, which leaves a free slot.
+struct DetachingNode : public NiNode {
+    virtual NiPointer<NiAVObject> DetachChildAt(unsigned int i);   // 0x9C
 };
 
 #endif // GAME_NODE_CHILDREN_H

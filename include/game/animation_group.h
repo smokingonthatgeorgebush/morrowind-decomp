@@ -41,4 +41,7 @@ public:
 MW_ASSERT_OFFSET(AnimationGroup, m_pSoundGenKeys, 0x28);
 MW_ASSERT_SIZE(AnimationGroup, 0x2C);
 
+// Deletes a list of them. Working name.
+void DeleteAnimationGroups(AnimationGroup* pGroups);   // 0x004c3ae0
+
 #endif // GAME_ANIMATION_GROUP_H

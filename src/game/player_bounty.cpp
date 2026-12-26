@@ -32,3 +32,7 @@ void PlayerBounty::AddBountyForCrime(std::string& kCrime, int iValue) {
     else if (kCrime == "werewolf") iBounty = g_pWorldController->GetGameSettingValue(GMST_iWereWolfBounty);
     ModBountyValue(iBounty);
 }
+
+PlayerBounty::~PlayerBounty() {   // 0x0055ba30
+    delete m_pData;
+}

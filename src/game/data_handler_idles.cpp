@@ -4,23 +4,11 @@
 #include <game/data_handler.h>
 #include <game/reference.h>
 #include <game/world_controller.h>
+#include <game/node_effects.h>
 #include <ni/NiDynamicEffect.h>
 #include <ni/NiLight.h>
 #include <ni/NiNode.h>
 
-// A node's list of the dynamic effects that light it (+0xA8), which
-// ni/NiNode.h does not declare yet.
-struct EffectListItem {
-    NiDynamicEffect* m_pEffect;   // +0x00
-    EffectListItem* m_pNext;      // +0x04
-};
-class EffectNode {
-public:
-    void DetachAllEffects();                        // 0x006c92c0
-    void DetachEffect(NiDynamicEffect* pEffect);    // 0x006c9220
-    char m_pad00[0xA8];
-    EffectListItem m_kEffects;                      // +0xA8
-};
 static inline ReferenceList* GetReferenceList(Cell* pCell, int iList) {
     switch (iList) {
     case 0: return &pCell->m_kPersistentRefs;
@@ -111,10 +99,10 @@ void DataHandler::UpdateAllLights() {
 void DataHandler::UpdateLightingForReference(Reference* pReference) {
     NiNode* pNode = pReference->m_spSceneNode;
     if (!pNode) return;
-    EffectNode* pEffects = (EffectNode*)pNode;
+    NodeEffects* pEffects = (NodeEffects*)pNode;
     NiDynamicEffect* pKept = g_pWorldController->m_pKeptLight;
-    EffectListItem* pList = &pEffects->m_kEffects;
-    EffectListItem* pItem;
+    DynamicEffectLink* pList = &pEffects->m_kEffects;
+    DynamicEffectLink* pItem;
     for (pItem = pList; pItem; pItem = pItem->m_pNext) {
         if (pItem->m_pEffect == pKept) break;
     }

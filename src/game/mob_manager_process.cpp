@@ -1,4 +1,5 @@
 // MobManager: a step of the simulation, and the end of it.
+#include <game/collision_group.h>
 #include <game/critical_section.h>
 #include <game/iterated_list.h>
 #include <game/mob_manager.h>
@@ -10,13 +11,6 @@
 
 // Members of NiCollisionGroup its own header does not declare yet. Working
 // names, after the NiAVObject functions they call on every collider.
-class MobCollisionGroup : public NiCollisionGroup {
-public:
-    ~MobCollisionGroup();                      // 0x006fd390
-    void UpdateCollisionData();                // 0x006fd710
-    void FindCollisions(float fDeltaTime);     // 0x006fd740
-};
-
 // MobManager::RemoveProps, which the original inlines into both functions.
 static inline void RemoveAllProps(MobManager* pManager) {
     pManager->m_kCriticalSectionProps.Enter("MobManager::RemoveProps");
@@ -40,8 +34,8 @@ void MobManager::ProcessMobs(float fDeltaTime) {
         m_pProjectileManager->CalculateMovement();
         if (g_pWorldController->m_bCollisionEnabled && m_bMobCollisionActive) {
             m_kCriticalSectionMobs.Enter("MobManager::ProcessMobs(pMovingCollisions)");
-            ((MobCollisionGroup*)m_pMobCollisionGroup)->UpdateCollisionData();
-            ((MobCollisionGroup*)m_pMobCollisionGroup)->FindCollisions(fDeltaTime);
+            ((CollisionGroup*)m_pMobCollisionGroup)->UpdateCollisionData();
+            ((CollisionGroup*)m_pMobCollisionGroup)->FindCollisions(fDeltaTime);
             m_kCriticalSectionMobs.Leave();
         }
         m_pProcessManager->ResolveCollisions(fDeltaTime);
@@ -66,6 +60,6 @@ MobManager::~MobManager() {
     delete m_pProjectileManager;
     m_pProjectileManager = 0;
     RemoveAllProps(this);
-    delete (MobCollisionGroup*)m_pMobCollisionGroup;
+    delete (CollisionGroup*)m_pMobCollisionGroup;
     m_pMobCollisionGroup = 0;
 }

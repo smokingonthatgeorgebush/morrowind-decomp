@@ -1,15 +1,11 @@
 // MobileObject: looking for what the next step runs into.
+#include <game/collision_group.h>
 #include <game/actor_animation_controller.h>
 #include <game/ai_behavior.h>
 #include <game/attack_state.h>
 #include <game/mobile_active.h>
 #include <game/world_controller.h>
 #include <ni/NiNode.h>
-
-class MobCollisionGroup {
-public:
-    void FindCollisions(float fDeltaTime);     // 0x006fd740
-};
 
 // An actor that stands still and does nothing can't run into anything.
 // m_ucUnknown98 is the animation group it plays.
@@ -35,7 +31,7 @@ void MobileObject::GatherCollisions(float fDeltaTime) {   // 0x00560ee0
             || (IsActor() && NeedsCollisions((MobileActor*)this))) {
             m_pReference->m_spSceneNode->Update(0.0f, false, false);
             CollideWithTerrain(m_fCollisionDeltaTime);
-            ((MobCollisionGroup*)m_pCollisionGroup)->FindCollisions(m_fCollisionDeltaTime);
+            ((CollisionGroup*)m_pCollisionGroup)->FindCollisions(m_fCollisionDeltaTime);
         } else {
             IsActor();
         }

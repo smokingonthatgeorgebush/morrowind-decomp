@@ -5,11 +5,6 @@
 #include <game/reference.h>
 #include <ni/NiPointLight.h>
 
-// Attaches a light to a reference's nodes. With bit 0 of ucFlags clear,
-// creatures and NPCs are skipped. Working name.
-void AttachLightToReference(NiLight* pLight, Reference* pReference, int iRadius, unsigned char ucFlags,
-                            int iUnknown);   // 0x004d32f0
-
 void DataHandler::LightReferenceFrom(Reference* pTarget, Reference* pSource) {
     if (pSource->GetDeleted() || pSource->GetDisabled()) return;
     if (pSource->GetAttachedLightData() && !pSource->GetDeleted()) {

@@ -77,6 +77,8 @@ Object::Object() {
 // becomes a call to the folded NiPointer operator= (0x00471b00), while ours
 // inlines it. Routing a store through the inlined SetOwningCollection or a
 // fresh ObjectTypeTag tips the budget too far (Object() is then not inlined).
+// One to three extra inline steps in any of the three constructors make NiPointer's
+// DecRefCount the call instead.
 PhysicalObject::PhysicalObject() {
     m_pBoundingBox = 0;
     m_pcObjectID = 0;

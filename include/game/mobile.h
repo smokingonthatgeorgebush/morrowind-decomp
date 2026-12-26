@@ -218,6 +218,7 @@ public:
     void SetLightEffectDiffuseCol(float fRed, float fGreen, float fBlue);   // 0x00562350
     void SetLightEffectFalloff(unsigned int uiRadius);         // 0x00562490
     void SetLightEffectDiffuseCol(LightColor kColor);          // 0x00562350: the same seen as taking a colour
+    LightColor GetLightEffectDiffuseCol();                     // 0x0051a8a0: black without a light; working name
     // Adds a colour to the light effect's, creating the light when there is none.
     // Working name.
     void SetLightEffectColor(LightColor kColor);                  // 0x005623c0
@@ -518,6 +519,8 @@ public:
 };
 struct ActiveMagicEffectList {
     bool RemoveBySerial(unsigned int uiSerial, unsigned char ucEffectIndex);   // 0x0055c9d0
+    // end() when there is none. Working name.
+    ActiveMagicEffectIterator FindBySerial(unsigned int uiSerial, unsigned char ucEffectIndex);   // 0x0055ca30
     ActiveMagicEffectIterator begin() { return ActiveMagicEffectIterator(m_pHead->m_pNext); }   // 0x0058d240 out of line
     ActiveMagicEffectIterator end() { return ActiveMagicEffectIterator(m_pHead); }               // 0x0050f430 out of line
 
@@ -615,6 +618,7 @@ public:
     virtual void SetReference(BaseObject* pObject);            // 0x4C (override): 0x005218f0
     virtual void JumpingFalling(bool bFalling);                // 0x50 (override): 0x005295d0
     virtual void WaterImpact(bool bEntering);                  // 0x6C (override): 0x00529880
+    virtual void SetPosition(float* pPosition);                // 0x40 (override): 0x00524c40
     virtual void SetActorFlag40(bool bSet);                    // 0x78 (override): 0x00525200
     virtual void Physics8(float fDeltaTime);                   // 0x08 (override): 0x00523700
     virtual void GatherCollisions(float fDeltaTime);           // 0x14 (override): 0x00522ae0
@@ -1094,6 +1098,7 @@ public:
     virtual ~MobilePlayer();                                   // 0x005662f0 (MWSE)
     // Readies the weapon and lowers the spell. Working name.
     void SetWeaponReady();                                     // 0x0056a100
+    virtual void SetPosition(float* pPosition);                // 0x40 (override): 0x00568700: the camera moves too
     virtual void OnDeath();                                    // 0xB8 (override): 0x0056a120 (MWSE)
     virtual void OnWeaponEquip();                              // 0xF0 (override): 0x0056a280
     virtual void ResolveArrowBone();                           // 0xFC (override): 0x0056a360

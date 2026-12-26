@@ -9,8 +9,6 @@
 #include <game/world_controller.h>
 #include <ni/NiLight.h>
 
-void __cdecl AttachLightToNode(NiAVObject* pLight, void* pNode, int iRadius, int iFlags, int iUnknown);   // 0x004d2c20
-
 static inline Attachment* FindAttachment(Reference* pReference, int iType) {
     for (Attachment* p = pReference->m_pAttachments; p; p = p->m_pNext) {
         if (p->m_iType == iType) return p;
@@ -36,7 +34,7 @@ void Reference::AttachDynamicLightToCell(Cell* pCell) {   // 0x004eb7b0
             AudioController* pAudio = g_pWorldController->m_pAudioController;
             g_pDataHandler->AddSound(m_pBaseObject->GetSound(), this, 1, pAudio->m_ucVolumeMaster * pAudio->m_ucVolumeEffects / 250, 1.0f, false, 0);
         }
-        ((Light*)m_pBaseObject)->AttachToNode(((LightAttachmentData*)pLight->m_pData)->m_spLight, pCell, 0);
+        ((Light*)m_pBaseObject)->AttachToCell(((LightAttachmentData*)pLight->m_pData)->m_spLight, pCell, 0);
         return;
     }
     Attachment* pActor = FindAttachment(this, ATTACHMENT_ACTOR_DATA);
@@ -51,10 +49,10 @@ void Reference::AttachDynamicLightToCell(Cell* pCell) {   // 0x004eb7b0
                     AudioController* pAudio = g_pWorldController->m_pAudioController;
                     g_pDataHandler->AddSound(pTorch->m_pObject->GetSound(), pReference, 1, pAudio->m_ucVolumeMaster * pAudio->m_ucVolumeEffects / 250, 1.0f, false, 0);
                 }
-                ((Light*)pTorch->m_pObject)->AttachToNode(((LightAttachmentData*)pLight->m_pData)->m_spLight, pCell, 1);
+                ((Light*)pTorch->m_pObject)->AttachToCell(((LightAttachmentData*)pLight->m_pData)->m_spLight, pCell, 1);
                 return;
             }
         }
     }
-    AttachLightToNode(((LightAttachmentData*)pLight->m_pData)->m_spLight, pCell, 0x200, 0, 0);
+    AttachLightToCell(((LightAttachmentData*)pLight->m_pData)->m_spLight, pCell, 0x200, 0, 0);
 }

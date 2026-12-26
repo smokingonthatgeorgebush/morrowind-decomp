@@ -28,8 +28,6 @@
 #include <ni/NiCollisionGroup.h>
 #include <ni/NiNode.h>
 
-void DeleteAnimationGroups(AnimationGroup* pGroups);   // 0x004c3ae0
-
 // Whether a model has an animation file, and the path of one of the two files
 // that such a model is split into ("X" goes before the file name). Working names.
 bool HasKeyframeFile(const char* pcModelPath);         // 0x0047d640

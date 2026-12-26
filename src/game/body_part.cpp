@@ -4,11 +4,11 @@
 // does too.
 #include <windows.h>
 #include <game/tes3_file.h>
-#include <stdio.h>
 #include <string.h>
 #include <game/body_part.h>
 #include <game/body_part_manager.h>
 #include <game/util.h>
+#include <stdio.h>
 #include <game/debug.h>
 #include <game/node_transform.h>
 #include <game/object_type.h>
