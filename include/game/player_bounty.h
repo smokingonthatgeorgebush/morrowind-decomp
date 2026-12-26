@@ -10,6 +10,7 @@
 class BountyData {
 public:
     BountyData(int iDefault, int iCapacity);          // 0x0055d170
+    ~BountyData();                                    // 0x0055c0e0
     // The default when there is none by that name.
     int GetValue(std::string& kName);                 // 0x0055d220
     void SetValue(std::string& kName, int iValue);    // 0x0055d300

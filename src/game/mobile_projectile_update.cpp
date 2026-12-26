@@ -1,4 +1,5 @@
 // MobileProjectile and MobileSpellProjectile: one step of their flight.
+#include <game/collision_group.h>
 #include <game/game.h>
 #include <game/magic_instance.h>
 #include <game/mob_manager.h>
@@ -13,11 +14,6 @@
 #include <game/vector3.h>
 #include <game/world_controller.h>
 #include <ni/NiNode.h>
-
-class MobCollisionGroup {
-public:
-    void FindCollisions(float fDeltaTime);     // 0x006fd740
-};
 
 // Sets or clears flag 0x10 of every NiBSAnimationNode under pObject. Working
 // name.
@@ -101,7 +97,7 @@ void MobileProjectile::GatherCollisions(float fDeltaTime) {   // 0x005735e0
         UpdateVisuals();
         CollideWithTerrain(m_fCollisionDeltaTime);
         CollideWithWater(m_fCollisionDeltaTime);
-        ((MobCollisionGroup*)m_pCollisionGroup)->FindCollisions(m_fCollisionDeltaTime);
+        ((CollisionGroup*)m_pCollisionGroup)->FindCollisions(m_fCollisionDeltaTime);
     }
 }
 

@@ -91,7 +91,7 @@ bool CombatHitRoll(MobileActor* pAttacker, int bThrown, unsigned int* puiMagicSe
         fDefence += Min(g_pWorldController->GetFloatGameSetting(GMST_fCombatInvisoMult) * GetEffect(pTarget, EFFECT_ATTRIBUTE_INVISIBILITY), 100.0f);
     }
     int iChance = FloatToInt(fAttack - fDefence);
-    if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & 1) {
+    if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_SHOW_COMBAT_STATS) {
         char* pcBuffer = g_kThreadSafeStringBuffer.Get();
         sprintf(pcBuffer, "Attack Chance %d%%, for %s to hit %s", iChance,
             pAttacker->m_pReference->m_pBaseObject->GetObjectID(), pAttacker->m_kActionData.m_pHitTarget->m_pReference->m_pBaseObject->GetObjectID());
@@ -221,7 +221,7 @@ bool CombatBlockRoll(MobileActor* pAttacker) {   // 0x005557f0
     } else if (iChance > iMaxChance) {
         iChance = iMaxChance;
     }
-    if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & 1) {
+    if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_SHOW_COMBAT_STATS) {
         char* pcBuffer = g_kThreadSafeStringBuffer.Get();
         sprintf(pcBuffer, "Block Chance %d %s hit %s", iChance,
             pAttacker->m_pReference->m_pBaseObject->GetObjectID(), pTarget->m_pReference->m_pBaseObject->GetObjectID());

@@ -85,6 +85,10 @@
         {
           "address": "0x0055c9d0",
           "name": "?RemoveBySerial@ActiveMagicEffectList@@QAE_NIE@Z"
+        },
+        {
+          "address": "0x0055ca30",
+          "name": "?FindBySerial@ActiveMagicEffectList@@QAE?AVActiveMagicEffectIterator@@IE@Z"
         }
       ]
     },
@@ -134,6 +138,10 @@
       "source": "src/game/actor_animation_controller.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x0053de70",
+          "name": "?SetMobileActor@ActorAnimationController@@QAEXPAVMobileActor@@@Z"
+        },
         {
           "address": "0x00541c30",
           "name": "?CastAnimationStateMachine@ActorAnimationController@@QAEXXZ"
@@ -2161,6 +2169,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0055c0e0",
+          "name": "??1BountyData@@QAE@XZ"
+        },
+        {
           "address": "0x0055d170",
           "name": "??0BountyData@@QAE@HH@Z"
         },
@@ -2182,6 +2194,10 @@
       "source": "src/game/player_bounty.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x0055ba30",
+          "name": "??1PlayerBounty@@QAE@XZ"
+        },
         {
           "address": "0x0055ba50",
           "name": "?RecordCrime@PlayerBounty@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HH@Z"
@@ -119823,6 +119839,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0051a8a0",
+          "name": "?GetLightEffectDiffuseCol@MobileObject@@QAE?AVLightColor@@XZ"
+        },
+        {
           "address": "0x005623c0",
           "name": "?SetLightEffectColor@MobileObject@@QAEXVLightColor@@@Z"
         }
@@ -120005,6 +120025,142 @@
         {
           "address": "0x004cfa90",
           "name": "?CloneNewModelWithBodyParts@LeveledCreature@@UAEPAVNiNode@@PAVReference@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/landscape_point.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ccfb0",
+          "name": "?GetTextureAt@Landscape@@QAEPAVLandTexture@@PBULandPoint@@@Z"
+        },
+        {
+          "address": "0x004cd000",
+          "name": "?GetShapeAtPosition@Landscape@@QAEPAVNiTriShape@@PBVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x004cd060",
+          "name": "?GetHeightAtPosition@Landscape@@QAE_NPBVNiPoint3@@PAM@Z"
+        },
+        {
+          "address": "0x004cd420",
+          "name": "?BlendTextureAtPosition@Landscape@@QAEXPBVNiPoint3@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/path_grid_node.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f30c0",
+          "name": "??1PathGridNode@@QAE@XZ"
+        },
+        {
+          "address": "0x004f31a0",
+          "name": "?Hide@PathGridNode@@QAEXXZ"
+        },
+        {
+          "address": "0x004f3240",
+          "name": "?SetNodeName@PathGridNode@@QAEXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/non_dynamic_data_moved_reference.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c8af0",
+          "name": "?FindCellOfMovedReference@NonDynamicData@@QAEPAVCell@@PAVReference@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/data_handler_water.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00484740",
+          "name": "?DeleteWaterController@DataHandler@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/archive_file.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00494250",
+          "name": "?Read@TES3ArchiveFile@@UAEHPAXI@Z"
+        },
+        {
+          "address": "0x004942d0",
+          "name": "?Seek@TES3ArchiveFile@@UAEXIH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/light_attach.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004d2bf0",
+          "name": "?AttachToCell@Light@@QAEXPAVNiLight@@PAVCell@@H@Z"
+        },
+        {
+          "address": "0x004d32f0",
+          "name": "?AttachLightToReference@@YAXPAVNiLight@@PAVReference@@HEH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/animation_group_delete.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c3ae0",
+          "name": "?DeleteAnimationGroups@@YAXPAVAnimationGroup@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/data_handler_copy_node.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0048e930",
+          "name": "?CopyNode@DataHandler@@QAEPAVNiNode@@PAV2@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_player_position.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00568700",
+          "name": "?SetPosition@MobilePlayer@@UAEXPAM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/water_controller_delete.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0051c480",
+          "name": "??_ERipple@WaterController@@QAEPAXI@Z"
+        },
+        {
+          "address": "0x0051c4e0",
+          "name": "??1Ripple@WaterController@@QAE@XZ"
+        },
+        {
+          "address": "0x0051e170",
+          "name": "?DeleteSurfaceTiles@WaterController@@QAEXXZ"
         }
       ]
     },
@@ -123471,18 +123627,6 @@
         {
           "address": "0x0060b130",
           "name": "?UI_RaceSexFreeParts@@YAXXZ"
-        },
-        {
-          "address": "0x004f30c0",
-          "name": "?Clear@DataListOwner@@QAEXXZ"
-        },
-        {
-          "address": "0x004c3ae0",
-          "name": "?DeleteChain@@YAXPAUChainedObject@@@Z"
-        },
-        {
-          "address": "0x00484740",
-          "name": "?DeleteRecord@RecordOwner@@QAEXXZ"
         }
       ]
     },
@@ -123523,16 +123667,8 @@
           "name": "?Release@SampleBuffers@@QAEXXZ"
         },
         {
-          "address": "0x004d2bf0",
-          "name": "?Forward@StateForwarder@@QAEXHHH@Z"
-        },
-        {
           "address": "0x00539ce0",
           "name": "?Set@PackedSettings@@QAEXABU1@@Z"
-        },
-        {
-          "address": "0x0048e930",
-          "name": "?DetachAndRelease@DetachHelper@@QAEPAXPAUNodeSource@@@Z"
         },
         {
           "address": "0x00430610",
@@ -123627,32 +123763,12 @@
       "module": "game",
       "functions": [
         {
-          "address": "0x004cd000",
-          "name": "?GetItem@RecordTable@@QAEPAXPBD@Z"
-        },
-        {
-          "address": "0x004cd060",
-          "name": "?ApplyByName@RecordTable@@QAE_NPBDH@Z"
-        },
-        {
-          "address": "0x004cd420",
-          "name": "?RevertByName@RecordTable@@QAEXPBDH@Z"
-        },
-        {
           "address": "0x0050fc90",
           "name": "?IsTypeTwoOrThree@TypedOwner@@QAEHXZ"
         },
         {
           "address": "0x004f7070",
           "name": "?AppendWideString@@YAXPAPAGPBD@Z"
-        },
-        {
-          "address": "0x004f3240",
-          "name": "?SetNumber@NumberedNodes@@QAEXH@Z"
-        },
-        {
-          "address": "0x0053de70",
-          "name": "?SetShape@ShapeHolder@@QAEXPAUShapeNode@@@Z"
         }
       ]
     },
@@ -123737,55 +123853,23 @@
       "module": "game",
       "functions": [
         {
-          "address": "0x0054bc10",
-          "name": "?Remove@SplashController@@QAEXPAUSplash@@@Z"
+          "address": "0x00485bc0",
+          "name": "?UpdateLightOfMobile@DataHandler@@QAEXPAVMobileObject@@@Z"
         },
         {
           "address": "0x0051bb10",
-          "name": "?AttachTo@NodeOwner@@QAEXPAVNiNode@@@Z"
+          "name": "?AttachTo@WaterController@@QAEXPAVNiNode@@@Z"
         },
         {
-          "address": "0x0055ba30",
-          "name": "?Destroy@PayloadPointer@@QAEXXZ"
-        },
-        {
-          "address": "0x004c8af0",
-          "name": "?FindCellOf@CellSearch@@QAEPAUCellInterior@@PAUReferenceView@@@Z"
-        },
-        {
-          "address": "0x00485bc0",
-          "name": "?Refresh@LightGrid@@QAEXPAUReferenceLight@@@Z"
+          "address": "0x0054bc10",
+          "name": "?Remove@SplashController@@QAEXPAUSplash@@@Z"
         }
       ]
     },
     {
-      "source": "src/game/actor_and_stream_helpers.cpp",
+      "source": "src/game/pointer_array.cpp",
       "module": "game",
       "functions": [
-        {
-          "address": "0x00494250",
-          "name": "?Read@LockedStream@@QAEHPAXH@Z"
-        },
-        {
-          "address": "0x004942d0",
-          "name": "?SetPosition@LockedStream@@QAEXHH@Z"
-        },
-        {
-          "address": "0x00516d00",
-          "name": "?ReleaseSlots@SlotUser@@QAEXXZ"
-        },
-        {
-          "address": "0x0055ca30",
-          "name": "?Find@KeySource@@QAE?AUKeyCursor@@HE@Z"
-        },
-        {
-          "address": "0x004d32f0",
-          "name": "?LinkIfAllowed@@YAXPAXPAULinkReference@@HEH@Z"
-        },
-        {
-          "address": "0x00568700",
-          "name": "?MoveTo@PlayerMover@@QAEXH@Z"
-        },
         {
           "address": "0x0047c5a0",
           "name": "?SetSize@PointerArray@@QAEXI@Z"
@@ -125395,6 +125479,10 @@
         {
           "address": "0x00512b10",
           "name": "?LoadMagicVFX@@YAXXZ"
+        },
+        {
+          "address": "0x00516d00",
+          "name": "?ReleaseProjectile@MagicSourceInstance@@QAEXXZ"
         }
       ]
     },
@@ -125492,7 +125580,7 @@
       "functions": [
         {
           "address": "0x004e8390",
-          "name": "?AddCollideeToGroup@Reference@@QAEXPAVNiAVObject@@HPAVNiCollisionGroupCollidees@@@Z"
+          "name": "?ApplyCollisionMode@Reference@@UAEXPAVNiNode@@HPAVNiCollisionGroup@@@Z"
         }
       ]
     },

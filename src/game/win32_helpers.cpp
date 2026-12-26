@@ -151,21 +151,6 @@ void SampleBuffers::Release() {
     m_iKind = 4;
 }
 
-void __cdecl ForwardWithState(int iFirst, int iSecond, int iState, int iOther, int iThird);   // 0x004d2c20
-
-class StateForwarder {
-public:
-    void Forward(int iFirst, int iSecond, int iThird);   // 0x004d2bf0
-    char m_pad00[0x64];
-    int m_iState;                               // +0x64
-    char m_pad68[4];
-    int m_iOther;                               // +0x6C
-};
-
-void StateForwarder::Forward(int iFirst, int iSecond, int iThird) {
-    ForwardWithState(iFirst, iSecond, m_iState, m_iOther, iThird);
-}
-
 struct PackedSettings {
     void Set(const PackedSettings& kOther);     // 0x00539ce0
     int m_iField0;
@@ -187,25 +172,6 @@ void PackedSettings::Set(const PackedSettings& kOther) {
     m_sFieldA = kOther.m_sFieldA;
     m_sFieldC = kOther.m_sFieldC;
     m_cFieldE = kOther.m_cFieldE;
-}
-
-struct NodeSource {
-    void* Detach();                             // 0x006e9910
-};
-void __cdecl ReleaseDetached(void* pNode);      // 0x0048e960
-
-class DetachHelper {
-public:
-    void* DetachAndRelease(NodeSource* pSource);   // 0x0048e930
-};
-
-void* DetachHelper::DetachAndRelease(NodeSource* pSource) {
-    void* pNode = 0;
-    if (pSource) {
-        pNode = pSource->Detach();
-        ReleaseDetached(pNode);
-    }
-    return pNode;
 }
 
 struct SharedReceiver {

@@ -6,6 +6,7 @@
 #include <game/reference.h>
 #include <game/vfx_manager.h>
 #include <game/world_controller.h>
+#include <game/sound.h>
 #include <game/spell_effects.h>
 #include <game/static.h>
 
@@ -64,4 +65,18 @@ void LoadMagicVFX() {
     if (!g_pVFXReflect) ReportWarning("'VFX_Reflect' object is not defined. No visual will be displayed when a spell is reflected.");
     g_pVFXAbsorb = (Static*)g_pDataHandler->m_pNonDynamicData->ResolveObject("VFX_Absorb");
     if (!g_pVFXAbsorb) ReportWarning("'VFX_Absorb' object is not defined. No visual will be displayed when a spell is absorbed.");
+}
+
+// The projectile's light and sounds end with it.
+void MagicSourceInstance::ReleaseProjectile() {   // 0x00516d00
+    if (m_pMagicProjectile && m_pMagicProjectile->m_pReference) m_pMagicProjectile->RemoveLight();
+    for (int i = 0; i < 8; i++) {
+        if (m_apSoundEffects[i]) {
+            if (m_apSoundEffects[i]->IsPlaying()) m_apSoundEffects[i]->Stop();
+            g_pDataHandler->RemoveSound(m_apSoundEffects[i], m_pMagicProjectile->m_pReference);
+        }
+        m_apSoundEffects[i] = 0;
+    }
+    m_pMagicProjectile = 0;
+    if (m_kStateBlock.m_iState == MAGIC_EFFECT_STATE_CAST) m_kStateBlock.m_iState = MAGIC_EFFECT_STATE_RETIRED;
 }

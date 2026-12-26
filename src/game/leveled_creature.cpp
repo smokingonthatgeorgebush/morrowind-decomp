@@ -223,7 +223,7 @@ BaseObject* LeveledCreature::Resolve() {
         int iRand = TES3_Rand(0);
         int iRoll = iRand % 100;
         if (iRoll < m_cChanceForNothing) {
-            if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & 0x1000000) {
+            if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_FULL_HELP) {
                 ConsolePrintf(g_pWorldController, "ILC '%s' - rand %i, shift %i/%i -NO CREA-", GetObjectID(), iRand, iRoll, 100);
             }
             return 0;
@@ -255,18 +255,18 @@ BaseObject* LeveledCreature::Resolve() {
         int iShift = iRand % iCount;
         BaseObject* pObject = ((LeveledListNode*)m_pItemList->GetAt(iStart + iShift)->m_pData)->m_pObject;
         if (pObject && pObject->m_kObjectType.Get() == 'CVEL') {
-            if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & 0x1000000) {
+            if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_FULL_HELP) {
                 ConsolePrintf(g_pWorldController, "ILC '%s'- '%s' recalc", GetObjectID(), pObject->GetObjectID());
             }
             pResult = ((LeveledCreature*)pObject)->Resolve();
         } else {
             pResult = pObject;
-            if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & 0x1000000) {
+            if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_FULL_HELP) {
                 ConsolePrintf(g_pWorldController, "ILC '%s'- rand %i, shift %i/%i -%s-", GetObjectID(), iRand, iShift, iCount, pObject->GetObjectID());
             }
         }
     } else {
-        if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & 0x1000000) {
+        if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_FULL_HELP) {
             ConsolePrintf(g_pWorldController, "ILC '%s' failed level check. -NO CREA-", GetObjectID());
         }
     }

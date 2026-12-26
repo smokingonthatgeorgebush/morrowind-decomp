@@ -15,7 +15,7 @@ bool MobileActor::CountsHitAsHostile(MobileActor* pAttacker) {
 
 void MobileActor::TakeDamage(float fDamage, bool bIsPlayerAttack) {
     if (IsDyingOrDeadAnim()) return;
-    if (m_cActorType == 2 && (g_pWorldController->m_pMenuController->m_uiGameplayFlags & 4)) return;
+    if (m_cActorType == 2 && (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_GOD_MODE)) return;
     HitStunTestAndReportCrime(fDamage, ApplyHealthDamage(fDamage, bIsPlayerAttack, true, true));
 }
 

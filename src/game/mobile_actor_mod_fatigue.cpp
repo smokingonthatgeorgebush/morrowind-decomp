@@ -13,7 +13,7 @@ void MobileActor::ModFatigue(float fDelta, bool bCapped) {   // 0x00527680
     } else if (-fDelta < 0.001f) {
         return;
     }
-    if (m_cActorType == 2 && (g_pWorldController->m_pMenuController->m_uiGameplayFlags & 4)) return;
+    if (m_cActorType == 2 && (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_GOD_MODE)) return;
     m_kFatigue.ModCurrentWithCaps(fDelta, bCapped, false, false);
     if (!bCapped && m_kFatigue.GetCurrent() <= 0.0f && !IsDyingOrDeadAnim() && m_kActionData.m_ucAnimStateAttack != ATTACK_STATE_KNOCKED_OUT
         && !(m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_READY && m_kActionData.m_ucAnimGroupCurrentAction == 0x23)) {

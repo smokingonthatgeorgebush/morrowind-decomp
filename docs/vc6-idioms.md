@@ -2530,3 +2530,18 @@ member again further down (0x004f1670).
   it.
 - An object that is made in one branch and also returned: make it in a variable of
   its own, use it, and then assign it to the result. Zero then stays in a register.
+
+## Lessons from replacing made-up classes
+
+- Taking a list out into a local (`IteratedList* pTextures = a->b->m_pTextures;
+  pTextures->GetAt(i)`) loads the global before the index is pushed. The chained
+  form came out one byte short (`Landscape::GetTextureAt`, 0x004ccfb0).
+- A colour returned by value needs a class with a copy constructor. A plain struct
+  of three floats used one register too many
+  (`MobileObject::GetLightEffectDiffuseCol`, 0x0051a8a0).
+- In a loop over an array of smart pointers, read the element into a plain pointer
+  once, test that and pass it on; assign zero to the element itself
+  (`WaterController::DeleteSurfaceTiles`, 0x0051e170).
+- `delete[]` on objects with a destructor is inlined while the budget lasts. A call
+  to the vector deleting destructor (`push 3`) means that it ran out there, for
+  example because the `delete[]` is in an inline helper.

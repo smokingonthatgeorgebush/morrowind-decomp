@@ -6,10 +6,6 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-// A bit of MenuController::m_uiGameplayFlags: while it is set, actors only
-// stand and wait. Working name.
-enum { GAMEPLAY_ACTORS_WAIT = 0x8 };
-
 static inline Actor* GetActorObject(MobileActor* pActor) { return (Actor*)pActor->m_pReference->m_pBaseObject; }
 
 // A corpse that falls or floats up still moves. For the player this is only
@@ -22,7 +18,7 @@ void MobileActor::UpdateBehavior() {   // 0x00521ce0
     }
     if (!IsActiveInline()) return;
     if (!GetActorObject(this)->CanSwim() && !GetActorObject(this)->CanWalk() && !GetActorObject(this)->CanFly()) return;
-    if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_ACTORS_WAIT) {
+    if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_AI_DISABLED) {
         m_kActionData.m_ucAnimStateAttack = ATTACK_STATE_WAIT;
         ClearMovementFlags();
         if (!GetActorBit(9)) SetInstantVelocity(NiPoint3::ZERO);

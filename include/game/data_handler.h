@@ -171,6 +171,7 @@ public:
     // The first exterior cell the doors of pCell lead to, through other
     // interiors when needed, and the position of the way out.
     Cell* FindExteriorExit(Cell* pCell, NiPoint3* pPosition);  // 0x004b9200
+    Cell* FindCellOfMovedReference(Reference* pReference);     // 0x004c8af0: working name
     // Forgets a base animation skeleton, or a base animation and its groups.
     void ClearBaseSkeleton(NiNode* pSkeleton);                 // 0x004c2e30
     void ClearBaseAnimation(KeyframeDefinition* pAnimation);   // 0x004c2fa0
@@ -403,6 +404,7 @@ public:
     void UpdateLightingForReference(Reference* pReference);      // 0x00485e40
     // Works out again what the light a mobile carries falls on. Working name.
     void UpdateLightOfMobile(MobileObject* pMobile);             // 0x00485bc0
+    void DeleteWaterController();                                // 0x00484740: working name
     // Finishes placing a reference in a loaded cell: culls it when disabled,
     // keeps the interior's lowest point and updates its scene. Working name.
     void SetupReferenceInCell(Reference* pReference);            // 0x00485fe0

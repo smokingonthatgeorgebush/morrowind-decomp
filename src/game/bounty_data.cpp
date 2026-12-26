@@ -62,3 +62,8 @@ void BountyData::Grow() {
     m_piValues = piValues;
     m_iCapacity += GROW_BY;
 }
+
+BountyData::~BountyData() {   // 0x0055c0e0
+    delete[] m_piValues;
+    delete[] m_pkNames;
+}

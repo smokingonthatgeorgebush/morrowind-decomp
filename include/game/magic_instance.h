@@ -31,6 +31,7 @@ public:
     // enchantment's charge cost) goes to the absorbing actor's magicka.
     void OnAbsorbedMagic(MobileActor* pMobile);  // 0x00519900
     void Retire();                               // 0x005127e0 (MWSE retire)
+    void ReleaseProjectile();                    // 0x00516d00: working name; it is about to be deleted
     void Process(float fDeltaTime);              // 0x00514380 (MWSE process)
     // The magnitude of effect iIndex's first instance; 0 for an effect
     // without one. MWSE name.
@@ -54,7 +55,10 @@ public:
     // Per effect: the time since a detect effect last refreshed its map
     // markers. Working name.
     float m_afDetectTimers[8];              // +0xC4
+    char m_acMagicID[32];                   // +0xE4 (MWSE)
+    Sound* m_apSoundEffects[8];             // +0x104: one per effect (MWSE)
 };
+MW_ASSERT_OFFSET(MagicSourceInstance, m_apSoundEffects, 0x104);
 MW_ASSERT_OFFSET(MagicSourceInstance, m_afDetectTimers, 0xC4);
 MW_ASSERT_OFFSET(MagicSourceInstance, m_kSourceCombo, 0xA0);
 MW_ASSERT_OFFSET(MagicSourceInstance, m_uiSerialNumber, 0xA8);

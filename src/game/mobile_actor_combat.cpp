@@ -63,7 +63,7 @@ void MobileActor::ApplyPhysicalHit(MobileActor* pAttacker, MobileActor* pDefende
     bool bHasWeapon = pWeapon || pProjectile;
     bool bPlayerAttacks = pAttacker->m_cActorType == 2;
     if (!IsDeadOrDying(pDefender) && fFinalDamage > 0.001f &&
-        !(pDefender->m_cActorType == 2 && (g_pWorldController->m_pMenuController->m_uiGameplayFlags & 4))) {
+        !(pDefender->m_cActorType == 2 && (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_GOD_MODE))) {
         float fArmored = pDefender->ApplyArmorRating(fFinalDamage, fSwing, bHasWeapon);
         pDefender->HitStunTestAndReportCrime(fFinalDamage, pDefender->ApplyHealthDamage(fArmored, bPlayerAttacks, true, false));
     }
@@ -95,7 +95,7 @@ void MobileActor::ApplyPhysicalHit(MobileActor* pAttacker, MobileActor* pDefende
             g_pWorldController->GetMobilePlayer()->ExerciseSkill(SKILL_HAND_TO_HAND, fProgress);
         }
     }
-    if ((g_pWorldController->m_pMenuController->m_uiGameplayFlags & 1) && pAttacker) {   // combat stats on the console
+    if ((g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_SHOW_COMBAT_STATS) && pAttacker) {   // combat stats on the console
         float fScale = 0.0f;
         if (pDefender->m_cActorType == 2) {
             if (g_pWorldController->m_fDifficulty > 0.0f) {
@@ -127,7 +127,7 @@ static inline unsigned char HitSoundVolume(float fSwingVolume) {
 
 bool MobileActor::ApplyHealthDamage(float fDamage, bool bIsPlayerAttack, bool bScaleWithDifficulty, bool bDoNotChangeHealth) {
     bool bKilled = false;
-    if (m_cActorType == 2 && (g_pWorldController->m_pMenuController->m_uiGameplayFlags & 4)) return false;   // god mode
+    if (m_cActorType == 2 && (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_GOD_MODE)) return false;   // god mode
     if (!bDoNotChangeHealth) {
         if (bScaleWithDifficulty) {
             float fScale = 0.0f;

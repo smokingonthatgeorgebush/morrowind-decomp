@@ -5,13 +5,15 @@
 #include <game/iterated_list.h>
 #include <game/object.h>
 
+class Cell;
 class MobileActor;
+class NiLight;
 
 class Light : public SceneObject {
 public:
     void SetupInternalLight(MobileActor* pMobile);   // 0x004d3580 (MWSE name)
     // Lights the cell with this record's radius and flags. Working name.
-    void AttachToNode(class NiLight* pLight, class Cell* pCell, int iUnknown);   // 0x004d2bf0
+    void AttachToCell(NiLight* pLight, Cell* pCell, int iUnknown);   // 0x004d2bf0
     virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004d2120
     virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x004d1d30
     virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x04 (override): 0x004d1dc0
@@ -45,5 +47,10 @@ public:
 };
 MW_ASSERT_OFFSET(Light, m_kStolenList, 0x34);
 MW_ASSERT_SIZE(Light, 0x74);
+
+// The light and the scene nodes it reaches are attached to each other. For a
+// reference, creatures and NPCs are skipped with bit 0 of iFlags clear. Working names.
+void AttachLightToCell(NiLight* pLight, Cell* pCell, int iRadius, int iFlags, int iUnknown);                         // 0x004d2c20
+void AttachLightToReference(NiLight* pLight, Reference* pReference, int iRadius, unsigned char ucFlags, int iUnknown);   // 0x004d32f0
 
 #endif // GAME_LIGHT_H

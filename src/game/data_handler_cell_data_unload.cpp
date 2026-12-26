@@ -1,16 +1,11 @@
 // ExteriorCellData: taking a cell out of the 3x3 grid.
 #include <game/cell.h>
 #include <game/data_handler.h>
+#include <game/node_effects.h>
 #include <game/reference.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
 #include <ni/NiNode.h>
-
-// NiNode's effect list call, which ni/NiNode.h does not declare yet.
-class EffectNode {
-public:
-    void DetachAllEffects();   // 0x006c92c0
-};
 
 static inline ReferenceList* GetSoundList(Cell* pCell, int iList) {
     switch (iList) {
@@ -54,11 +49,11 @@ void ExteriorCellData::Unload() {
             g_pDataHandler->MoveExteriorCellToBufferEnd(m_pCell);
             NiNode* pStatics = m_pCell->GetOrCreateStaticObjectsRoot();
             if (m_pCell->GetPathGrid() && g_pWorldController->m_pMenuController
-                && (g_pWorldController->m_pMenuController->m_uiGameplayFlags & 0x800000))
+                && (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_SHOW_PATH_GRID))
                 m_pCell->GetPathGrid()->Hide();
             NiNode* pPicks = m_pCell->GetOrCreatePickObjectsRoot();
-            ((EffectNode*)pStatics)->DetachAllEffects();
-            if (pPicks) ((EffectNode*)pPicks)->DetachAllEffects();
+            ((NodeEffects*)pStatics)->DetachAllEffects();
+            if (pPicks) ((NodeEffects*)pPicks)->DetachAllEffects();
             g_pDataHandler->m_pWorldObjectRoot->DetachChild(pStatics);
             if (pPicks && g_pDataHandler->m_pWorldPickObjectRoot) g_pDataHandler->m_pWorldPickObjectRoot->DetachChild(pPicks);
         }

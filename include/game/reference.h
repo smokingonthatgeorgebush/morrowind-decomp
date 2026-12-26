@@ -53,7 +53,7 @@ struct LightAttachmentData {
 
 // Working names: a light's radius, and lighting what is under a node.
 float GetLightRadius(NiLight* pLight);              // 0x004d1b80
-void AttachLightToNodes(NiLight* pLight, NiNode* pNode, int iRadius, int i1, int i2, int i3);   // 0x004d2f40
+void AttachLightToNodes(NiLight* pLight, NiNode* pNode, int iRadius, unsigned char ucFlags, int i1, int i2);   // 0x004d2f40
 // Removes a dynamic light from the nodes it affects.
 void DetachAffectedNodes(NiLight* pLight);
 
@@ -326,7 +326,7 @@ public:
     void RemoveLightAttachment();                           // 0x004eba30 (also inlined)
     void SetAttachedDynamicLight(NiLight* pLight);          // 0x004eb690: working name
     void AttachDynamicLightToCell(Cell* pCell);             // 0x004eb7b0: working name
-    void AddCollideeToGroup(class NiAVObject* pObject, int iUnused, class NiCollisionGroupCollidees* pGroup);   // 0x004e8390: working name
+    virtual void ApplyCollisionMode(NiNode* pNode, int iMode, class NiCollisionGroup* pGroup);   // 0x138 (override): 0x004e8390
     void ClearActionFlag(unsigned int uiFlag);
     void SetActionFlag(unsigned int uiFlag);
     bool TestActionFlag(unsigned int uiFlag);

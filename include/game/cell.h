@@ -69,6 +69,31 @@ struct HeightRange {
     float m_fMax;   // +0x04
 };
 
+class LandTexture;
+
+// Where a point of the world is in the land of its cell: in which of the 4x4
+// squares, in which of that one's 16x16 fields, and between which vertices.
+// Working name.
+struct LandPoint {
+    float m_fInCellX;                  // +0x00
+    float m_fInCellY;                  // +0x04
+    float m_fSquareCentreX;            // +0x08: from the middle of the square
+    float m_fSquareCentreY;            // +0x0C
+    int m_iSquareX;                    // +0x10
+    int m_iSquareY;                    // +0x14
+    int m_iSquare;                     // +0x18: 0 to 15
+    float m_fInFieldX;                 // +0x1C: from the corner of the field
+    float m_fInFieldY;                 // +0x20
+    int m_iFieldX;                     // +0x24
+    int m_iFieldY;                     // +0x28
+    int m_iShape;                      // +0x2C: each square has 4x4 shapes, with a texture each
+    char m_pad30[0x10];
+    int m_aiVertices[3];               // +0x40: of the triangle, for GetVertex
+    bool m_bOddField;                  // +0x4C: odd fields are split along the other diagonal
+    bool m_bUpperTriangle;             // +0x4D
+};
+MW_ASSERT_SIZE(LandPoint, 0x50);
+
 class Landscape : public BaseObject {
 public:
     Landscape();                                              // 0x004c9ff0
@@ -83,13 +108,27 @@ public:
     bool GetNormalAtPosition(const NiPoint3* pPoint, NiPoint3* pNormal);   // 0x004ccc30
     // The land mesh under a point of this cell. Working name.
     NiTriShape* GetShapeAtPosition(const NiPoint3* pPoint);   // 0x004cd000
+    // Finds a point; false if it is outside this cell. Working name.
+    bool FindPoint(LandPoint* pResult, const NiPoint3* pPoint, int iUnknown);   // 0x004cc750
+    // The same for a point that has been found.
+    bool GetHeightAt(const LandPoint* pPoint, float* pfHeight);   // 0x004cd0a0: working name
+    // The texture there; null for none, or one that is deleted. Working name.
+    LandTexture* GetTextureAt(const LandPoint* pPoint);           // 0x004ccfb0
+    // Sets up the texture coordinates and the blending with the textures of the
+    // neighbours. Working names.
+    void BlendTextureAtPosition(const NiPoint3* pPoint, int iUnknown);   // 0x004cd420
+    void BlendTextureAt(const LandPoint* pPoint, int iUnknown);          // 0x004cd460
     // A vertex of one of the 4x4 squares, 17x17 each. Working name.
     void GetVertex(int iSquare, int iVertex, NiPoint3* pVertex);   // 0x004ca9e0
     HeightRange GetHeightRange();                             // 0x004cd220: working name
 
     NiNode* m_pSceneNode;              // +0x10 (MWSE sceneNode)
     unsigned int m_uiDataFlags;        // +0x14: which parts the record held (bits 0-2 the land itself)
-    char m_pad18[0x218];
+    unsigned int m_uiFileOffset;       // +0x18 (MWSE)
+    NiNode** m_apSquareNodes;          // +0x1C: one for each square, with its shapes (MWSE landNodes)
+    char m_pad20[0x0C];
+    short m_aasTextures[16][16];       // +0x2C: by square and shape, in NonDynamicData::m_pLandTextures; -1 for none
+    char m_pad22C[4];
     int m_iGridX;                      // +0x230
     int m_iGridY;                      // +0x234
     HeightRange m_kHeightRange;        // +0x238: FLT_MAX, -FLT_MAX until asked for
@@ -177,11 +216,21 @@ struct MapNote {
     int m_iUnknown08;                  // +0x08
     char* m_pcText;                    // +0x0C
 };
-// A point of a path grid (MWSE PathGrid::Node; only its destructor declared).
+// A point of a path grid (MWSE PathGrid::Node). Working names.
 struct PathGridNode {
     ~PathGridNode();                                  // 0x004f30c0
+    void Hide();                                      // 0x004f31a0: takes its scene node away
+    void SetNodeName(int iIndex);                     // 0x004f3240: names the scene nodes, for the editor
     // Relative to the cell. Working name.
     class NiPoint3 GetPosition() const;               // 0x004f3120
+
+    int m_iX;                          // +0x00
+    int m_iY;                          // +0x04
+    int m_iZ;                          // +0x08
+    IteratedList* m_pConnections;      // +0x0C: a pointer to a node in each
+    class PathGrid* m_pPathGrid;       // +0x10
+    int m_iUnknown14;                  // +0x14
+    NiNode* m_pSceneNode;              // +0x18: while the grid is shown
 };
 
 class PathGrid : public BaseObject {

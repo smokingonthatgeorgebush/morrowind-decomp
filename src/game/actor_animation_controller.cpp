@@ -1,8 +1,18 @@
 // TES3::ActorAnimationController: an actor's animation state machines.
 #include <game/actor_animation_controller.h>
 #include <game/mobile.h>
+#include <game/node_transform.h>
+#include <game/reference.h>
 #include <game/world_controller.h>
 #include <ni/NiMaterialProperty.h>
+
+void ActorAnimationController::SetMobileActor(MobileActor* pActor) {
+    if (pActor) {
+        m_pMobileActor = pActor;
+        m_pAnimationData = pActor->GetAnimationAttachment();
+        m_kRotation = NODE_TRANSFORM(m_pMobileActor->m_pReference->GetSceneGraphNode())->GetLocalRotation();
+    }
+}
 
 void ActorAnimationController::CastAnimationStateMachine() {
     MobileActor* pActor = m_pMobileActor;

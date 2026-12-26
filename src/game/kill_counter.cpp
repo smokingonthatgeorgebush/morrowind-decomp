@@ -53,7 +53,7 @@ void KillCounter::RecordKill(MobileActor* pVictim) {
     // Of these, the people killed as a werewolf.
     if (pVictim->m_cActorType == 1 && g_pWorldController->GetMobilePlayer()->GetFlagWerewolf()) m_iWerewolfKills++;
     // The console's ToggleKillStats.
-    if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & 0x100000) {
+    if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_SHOW_KILL_STATS) {
         char* pcBuffer = g_kThreadSafeStringBuffer.Get();
         sprintf(pcBuffer, "%s killed, total kills %d, werewolf kills %d.", pActor->GetObjectID(), m_iTotalKills, m_iWerewolfKills);
         UI_PrintConsoleLine(pcBuffer, false);
