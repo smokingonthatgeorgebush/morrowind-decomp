@@ -1,0 +1,122 @@
+[
+  {
+    "date": "2026-11-30",
+    "matched_functions": 17469,
+    "matched_bytes": 390984
+  },
+  {
+    "date": "2026-12-01",
+    "matched_functions": 17822,
+    "matched_bytes": 421677
+  },
+  {
+    "date": "2026-12-02",
+    "matched_functions": 18374,
+    "matched_bytes": 437374
+  },
+  {
+    "date": "2026-12-03",
+    "matched_functions": 18854,
+    "matched_bytes": 451680
+  },
+  {
+    "date": "2026-12-04",
+    "matched_functions": 18903,
+    "matched_bytes": 455520
+  },
+  {
+    "date": "2026-12-05",
+    "matched_functions": 21277,
+    "matched_bytes": 484287
+  },
+  {
+    "date": "2026-12-06",
+    "matched_functions": 21451,
+    "matched_bytes": 526059
+  },
+  {
+    "date": "2026-12-07",
+    "matched_functions": 21746,
+    "matched_bytes": 579070
+  },
+  {
+    "date": "2026-12-08",
+    "matched_functions": 22183,
+    "matched_bytes": 640566
+  },
+  {
+    "date": "2026-12-09",
+    "matched_functions": 22210,
+    "matched_bytes": 643995
+  },
+  {
+    "date": "2026-12-12",
+    "matched_functions": 22414,
+    "matched_bytes": 669024
+  },
+  {
+    "date": "2026-12-15",
+    "matched_functions": 22516,
+    "matched_bytes": 677081
+  },
+  {
+    "date": "2026-12-16",
+    "matched_functions": 22850,
+    "matched_bytes": 702962
+  },
+  {
+    "date": "2026-12-18",
+    "matched_functions": 23264,
+    "matched_bytes": 786727
+  },
+  {
+    "date": "2026-12-21",
+    "matched_functions": 23271,
+    "matched_bytes": 788143
+  },
+  {
+    "date": "2026-12-22",
+    "matched_functions": 23311,
+    "matched_bytes": 833690
+  },
+  {
+    "date": "2026-12-23",
+    "matched_functions": 23372,
+    "matched_bytes": 857502
+  },
+  {
+    "date": "2026-12-24",
+    "matched_functions": 23420,
+    "matched_bytes": 922594
+  },
+  {
+    "date": "2026-12-25",
+    "matched_functions": 23686,
+    "matched_bytes": 1067446
+  },
+  {
+    "date": "2026-12-26",
+    "matched_functions": 23845,
+    "matched_bytes": 1134297
+  },
+  {
+    "date": "2026-12-28",
+    "matched_functions": 23955,
+    "matched_bytes": 1194106
+  },
+  {
+    "date": "2026-12-29",
+    "matched_functions": 24447,
+    "matched_bytes": 1623595
+  },
+  {
+    "date": "2026-12-30",
+    "matched_functions": 24466,
+    "matched_bytes": 1645644
+  },
+  {
+    "date": "2026-12-31",
+    "matched_functions": 24613,
+    "matched_bytes": 1724948
+  }
+]
