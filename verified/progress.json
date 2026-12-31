@@ -1,0 +1,165 @@
+{
+  "generated": "2026-12-31T09:17:52Z",
+  "target": "Morrowind.exe 1.6.1820",
+  "total": {
+    "functions": 31108,
+    "bytes": 3210241
+  },
+  "matched": {
+    "functions": 24567,
+    "bytes": 1710385
+  },
+  "units": 2331,
+  "by_section": [
+    {
+      "section": ".text",
+      "functions": 30941,
+      "bytes": 3152251,
+      "matched_functions": 24554,
+      "matched_bytes": 1710326
+    },
+    {
+      "section": "TAKEOUT_",
+      "functions": 167,
+      "bytes": 57990,
+      "matched_functions": 13,
+      "matched_bytes": 59
+    }
+  ],
+  "by_module": [
+    {
+      "module": "game",
+      "functions": 21779,
+      "bytes": 1628026
+    },
+    {
+      "module": "libjpeg",
+      "functions": 174,
+      "bytes": 41214
+    },
+    {
+      "module": "library",
+      "functions": 2339,
+      "bytes": 20866
+    },
+    {
+      "module": "libpng",
+      "functions": 57,
+      "bytes": 9583
+    },
+    {
+      "module": "zlib",
+      "functions": 21,
+      "bytes": 7556
+    },
+    {
+      "module": "d3dx",
+      "functions": 121,
+      "bytes": 2666
+    },
+    {
+      "module": "netimmerse",
+      "functions": 76,
+      "bytes": 474
+    }
+  ],
+  "by_kind": [
+    {
+      "kind": "hand-written",
+      "functions": 3676,
+      "bytes": 1231376
+    },
+    {
+      "kind": "initialisers",
+      "functions": 17232,
+      "bytes": 379148
+    },
+    {
+      "kind": "libjpeg",
+      "functions": 171,
+      "bytes": 38056
+    },
+    {
+      "kind": "generated",
+      "functions": 1136,
+      "bytes": 19714
+    },
+    {
+      "kind": "asm-matched",
+      "functions": 2065,
+      "bytes": 18399
+    },
+    {
+      "kind": "libpng",
+      "functions": 57,
+      "bytes": 9583
+    },
+    {
+      "kind": "zlib",
+      "functions": 21,
+      "bytes": 7556
+    },
+    {
+      "kind": "vendor",
+      "functions": 3,
+      "bytes": 3158
+    },
+    {
+      "kind": "d3dx-support",
+      "functions": 124,
+      "bytes": 2699
+    },
+    {
+      "kind": "netimmerse",
+      "functions": 82,
+      "bytes": 696
+    }
+  ],
+  "wip": [
+    {
+      "address": "0x00493b20",
+      "file": "src/game/archive.cpp",
+      "note": "the comparison of two hashes gives -1, 0 or 1 in"
+    },
+    {
+      "address": "0x00693f00",
+      "file": "src/game/critical_section.cpp",
+      "note": "the original reuses the argument slot and"
+    },
+    {
+      "address": "0x0048a180",
+      "file": "src/game/data_handler_exterior.cpp",
+      "note": "moves a cell to the end of the used part of the"
+    },
+    {
+      "address": "0x004ab360",
+      "file": "src/game/enchantment.cpp",
+      "note": "131 bytes for 136; the original keeps two"
+    },
+    {
+      "address": "0x00636210",
+      "file": "src/game/menu_dialog_event_checks.cpp",
+      "note": "a topic-menu event filter, same shape as the filters"
+    },
+    {
+      "address": "0x006095f0",
+      "file": "src/game/menu_open_variants.cpp",
+      "note": ", 0x00609640, 0x00609690, 0x006096e0,"
+    },
+    {
+      "address": "0x004edd20",
+      "file": "src/game/mesh_data_cache.cpp",
+      "note": "the constructor of the map's base class,"
+    },
+    {
+      "address": "0x004e5410",
+      "file": "src/game/reference.cpp",
+      "note": "the scalar deleting destructor of ItemData"
+    },
+    {
+      "address": "0x004fce50",
+      "file": "src/game/script_line.cpp",
+      "note": "306 bytes against 307. The original keeps"
+    }
+  ]
+}
