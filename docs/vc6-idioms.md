@@ -4958,3 +4958,21 @@ The function does the same colour blend eight times, with small colour operators
   between the sky and the fog half: the fog has its own `kChange`, and declaring that calls the empty constructor.
 - **A plain `float` with the lowest slot, used in every block,** was declared once before the first block. Declared in
   each block it took a slot further up.
+
+## A float passed to a setter: in a helper or written directly
+
+`SetProperty(id, FloatValue(x), 2)` loads the id before it stores `x`:
+
+```asm
+call  UI_GetColorRed
+xor   ecx, ecx
+mov   cx, word ptr [g_idPartFillbar_red]
+add   esp, 4
+fstp  dword ptr [esp+1Ch]
+```
+
+The same line inside an inline helper that takes the float as a parameter
+(`SetFloat(pBar, id, x)`) stores `x` first and loads the id after it. One
+function can use both: `UI_BuildStatReviewMenu` (0x0062af20) goes through the
+helper for the bars' values and writes the colours directly. A second helper
+around the three colour lines leaves `FloatValue` calls in the code.

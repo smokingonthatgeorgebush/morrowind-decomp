@@ -219,6 +219,16 @@
       ]
     },
     {
+      "source": "src/game/menu_stat_review_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0062af20",
+          "name": "?UI_BuildStatReviewMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_video_build.cpp",
       "module": "game",
       "functions": [
