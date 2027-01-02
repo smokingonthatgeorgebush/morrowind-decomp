@@ -75,6 +75,16 @@
       ]
     },
     {
+      "source": "src/game/menu_contents_put.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005b5d00",
+          "name": "?UI_PutItemInContents@@YAPAVInventoryTile@@HPAV1@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_level_up_build.cpp",
       "module": "game",
       "functions": [
