@@ -30,13 +30,6 @@ static inline bool GetHasMoved(Reference* pReference) {
     return (pReference->m_uiObjectFlags >> 8) & 1;
 }
 
-// Puts the animation that UpdateAnimationStateAttachment kept back, and
-// removes the attachment. Working name.
-class SavedReference : public Reference {
-public:
-    void ApplyAnimationStateAttachment();                   // 0x004e6220
-};
-
 void ReferenceLoader::InitializeReferences(ReferenceList* pList, Cell* pCell, bool bShown) {   // 0x004c6690
     for (Reference* pReference = pList->GetHead(); pReference; pReference = pList->GetNext(pReference)) {
         g_pDataHandler->IncrementLoadedRecords(1);
@@ -64,7 +57,7 @@ void ReferenceLoader::InitializeReferences(ReferenceList* pList, Cell* pCell, bo
                             g_pDataHandler->AttachReferenceToCellRoots(pReference, pStatics, pPicks, 0);
                         }
                     } else if (pReference->GetAttachedAnimationStateAttachment()) {
-                        ((SavedReference*)pReference)->ApplyAnimationStateAttachment();
+                        pReference->SetupAnimation();
                     }
                     NiNode* pNode = pReference->m_spSceneNode;
                     NiPoint3* pPosition = pReference->GetPositionFromAttachment();

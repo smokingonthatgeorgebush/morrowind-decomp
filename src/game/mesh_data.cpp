@@ -90,7 +90,7 @@ MeshHolder::MeshHolder(const char* pcPath) {   // 0x004ed6c0
 
 KeyframeDefinition::KeyframeDefinition(const char* pcPath, const char* pcName) {   // 0x004edbf0
     m_usReferenceCount = 0;
-    m_usGroupCount = 0;
+    m_sGroupCount = 0;
     m_pAnimationGroups = 0;
     char szPath[MAX_PATH];
     GetSplitModelPath(pcPath, "KF", szPath, false);
@@ -100,7 +100,7 @@ KeyframeDefinition::KeyframeDefinition(const char* pcPath, const char* pcName) {
     m_apSequences[0] = LoadKeyframeSequence(szPath, pcName, 0);
     if (m_apSequences[0]) {
         m_usReferenceCount++;
-        m_usGroupCount = CreateAnimationGroups(m_apSequences[0], pcPath, &m_pAnimationGroups);
+        m_sGroupCount = CreateAnimationGroups(m_apSequences[0], pcPath, &m_pAnimationGroups);
     } else {
         ReportWarning("Could not create KeyframeManager Sequence for \"%s\".\r\n", m_pcName);
     }

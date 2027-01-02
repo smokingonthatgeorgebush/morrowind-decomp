@@ -96,13 +96,13 @@ void DataHandler::SetDynamicLightingForReference(Reference* pReference) {
         AttachLightToNodes(pLight, pNode, (int)fRadius, 1, 0, 0);
     }
     if (m_pCurrentInteriorCell) {
-        pReference->UpdateLightingInCell(m_pCurrentInteriorCell);
+        pReference->AttachDynamicLightToCell(m_pCurrentInteriorCell);
     } else {
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
                 ExteriorCellData* pData = m_apExteriorCellData[i * 3 + j];
                 if (pData && pData->m_iLoadingState == 1 && pData->m_pCell) {
-                    pReference->UpdateLightingInCell(pData->m_pCell);
+                    pReference->AttachDynamicLightToCell(pData->m_pCell);
                 }
             }
         }
