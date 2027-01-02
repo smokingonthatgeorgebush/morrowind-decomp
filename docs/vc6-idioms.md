@@ -4838,3 +4838,17 @@ The end of a string's constructor shows whether calls follow it. With a
 `mov ebp,[ebp+4]; add ebp,eax; mov byte ptr [ebp],0`, and the vector's loop calls
 `_Tidy(true)` for each string. With inline calls after it in the source, even empty ones,
 it ends in `mov byte ptr [ecx+eax],0` or calls `_Eos`.
+## An address computed before the next call comes from an accessor
+
+In `UI_BuildStatMenu` (0x006241c0) two statistics of the player are compared:
+
+```
+call GetMobilePlayer
+lea  ebx, [eax+26Ch]      ; the address of the first statistic
+call GetMobilePlayer      ; only then the second player
+```
+
+With `GetMobilePlayer()->m_akAttributes[2].GetCurrent()` VC6 keeps the player and
+adds the offset later. The original calls inline accessors that return a pointer,
+`GetMobilePlayer()->GetAttribute(2)->GetCurrent()`. The same accessors decide whether
+a member's address is made with one `lea ecx, [eax+2B4h]` or with `mov` and `add`.
