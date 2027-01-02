@@ -147,6 +147,12 @@ public:
     const char* GetBaseAnimationFile(int iSex, int iFirstPerson);   // 0x004c2720
     NiNode* GetBaseSkeleton(int iSex, int iFirstPerson);       // 0x004c2760: null for iSex -1; working name
     NiNode* GetBaseBeastSkeleton(int iFirstPerson);            // 0x004c2780: working name
+    // Working names. iIndex is 0, 1 in first person, or 2 for the additions
+    // of the Argonians.
+    KeyframeDefinition* GetBaseAnimation(int iSex, int iFirstPerson);     // 0x004c2790
+    class AnimationGroup* GetBaseAnimationGroups(int iSex, int iFirstPerson);   // 0x004c26d0
+    KeyframeDefinition* GetBaseBeastAnimation(int iIndex);                // 0x004c27b0
+    class AnimationGroup* GetBaseBeastAnimationGroups(int iIndex);              // 0x004c2700
     // Reads the next record of pFile and adds or merges what it holds; 0 on
     // an error. With bCheck the plain records skip the merge. Each object
     // loaded is also put in pLoadedList when there is one. The name is from

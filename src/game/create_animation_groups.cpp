@@ -106,7 +106,7 @@ int CreateAnimationGroups(KeyframeSequence* pSequence, const char* pcPath, Anima
     g_bSuppressWarningDialog = true;
     if (pSequence && pSequence->m_pTextKeys) {
         unsigned int uiKeyCount = pSequence->m_pTextKeys->m_uiKeyCount;
-        TextKey* pKeys = pSequence->m_pTextKeys->m_pKeys;
+        NiTextKey* pKeys = pSequence->m_pTextKeys->m_pKeys;
         for (unsigned int uiKey = 0; uiKey < uiKeyCount; uiKey++) {
             float fTime = pKeys[uiKey].m_fTime;
             char* pcNote = pKeys[uiKey].m_pcText;

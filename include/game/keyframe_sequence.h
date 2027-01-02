@@ -22,7 +22,7 @@ template <class T> struct SequenceArray {
 };
 
 // A note at a time of an animation, such as "Idle: Loop Start" or "Sound: ...".
-struct TextKey {
+struct NiTextKey {
     float m_fTime;                                 // +0x00: in seconds
     char* m_pcText;                                // +0x04: may have several lines
 };
@@ -34,7 +34,7 @@ struct TextKeyData {
 
     char m_pad04[0x14 - 4];
     unsigned int m_uiKeyCount;                     // +0x14
-    TextKey* m_pKeys;                              // +0x18
+    NiTextKey* m_pKeys;                              // +0x18
 };
 
 class KeyframeSequence {
@@ -94,7 +94,7 @@ struct KeyframeDefinition {
     // it, before AnimationData::SplitSequence.
     KeyframeSequence* m_apSequences[3];            // +0x04
     AnimationGroup* m_pAnimationGroups;            // +0x10: linked by m_pNextGroup
-    unsigned short m_usGroupCount;                 // +0x14
+    short m_sGroupCount;                           // +0x14
     unsigned short m_usReferenceCount;             // +0x16
 };
 MW_ASSERT_SIZE(KeyframeDefinition, 0x18);

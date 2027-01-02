@@ -48,6 +48,9 @@
 #include <game/sound.h>
 #include <game/tes3_file.h>
 #include <game/vector3.h>
+#include <game/keyframe_sequence.h>
+#include <game/node_cast.h>
+#include <game/skill.h>
 #include <list>
 #include <math.h>
 
@@ -1558,5 +1561,215 @@ void Reference::Activate(Reference* pActivator, bool bUse) {
         }
         SetActionFlag(ACTION_FLAG_ON_ACTIVATE);
         SetActionReference(pActivator);
+    }
+}
+
+// The shared animations belong to the records.
+static inline NonDynamicData* GetSharedRecords() { return g_pDataHandler->GetNonDynamicData(); }
+
+struct AnimationAttachment : public Attachment {
+    AnimationAttachment(AnimationData* pAnimation) throw() {
+        m_iType = ATTACHMENT_ANIMATION;
+        m_pNext = 0;
+        m_pData = pAnimation;
+    }
+};
+
+// Attaches pAnimation in place of the animation data the reference has.
+static inline Attachment* SetAttachedAnimationData(Reference* pReference, AnimationData* pAnimation) {
+    Attachment* p = pReference->GetAttachment(ATTACHMENT_ANIMATION);
+    if (p) {
+        delete (AnimationData*)p->m_pData;
+        p->m_pData = pAnimation;
+        return p;
+    }
+    p = new AnimationAttachment(pAnimation);
+    pReference->AppendAttachment(p);
+    return p;
+}
+
+#define ANIMATION_DATA(pAttachment) ((AnimationData*)(pAttachment)->m_pData)
+
+static inline KeyframeDefinition* GetKeyframes(SceneObject* pObject) { return pObject->m_pKeyframes; }
+
+static inline int GetGroupCount(SceneObject* pObject) {
+    return pObject->m_pKeyframes ? pObject->m_pKeyframes->m_sGroupCount : 0;
+}
+
+static inline AnimationGroup* GetAnimationGroups(SceneObject* pObject) {
+    return pObject->m_pKeyframes ? pObject->m_pKeyframes->m_pAnimationGroups : 0;
+}
+
+static inline bool GetFemale(Actor* pActor) { return pActor->m_uiActorFlags & 1; }
+
+// Gives the reference new animation data: the keyframes of its own record, or
+// those that people and the beast races share. The jumps and getters in the
+// branch of the NPCs matter, see "Lessons from setting up animations" in docs/vc6-idioms.md.
+void Reference::SetupAnimation() {
+    RemoveAnimationDataAttachment();
+    NiNode* pModel = AsNode(GetSceneGraphNode());
+    Attachment* pAttachment = 0;
+    int iFirstPerson = 0;
+    Attachment* pBodyParts = GetAttachment(ATTACHMENT_BODY_PART_MANAGER);
+    if (!pModel || GetDeleted()) return;
+
+    NPCInstance* pNPC = (NPCInstance*)m_pBaseObject;
+    CreatureInstance* pCreature = (CreatureInstance*)m_pBaseObject;
+    MobileObject* pMobile = GetAttachedMobileObject();
+    MobileActor* pActor = 0;
+    if (pMobile && pMobile->IsActor()) pActor = (MobileActor*)pMobile;
+    switch (m_pBaseObject->m_kObjectType.Get()) {
+    case OBJECT_TYPE_ACTIVATOR:
+    case OBJECT_TYPE_CONTAINER:
+    case OBJECT_TYPE_DOOR:
+    case OBJECT_TYPE_LIGHT: {
+        SceneObject* pObject = (SceneObject*)m_pBaseObject;
+        if (GetGroupCount(pObject)) {
+            pAttachment = SetAttachedAnimationData(this, new AnimationData);
+            if (ANIMATION_DATA(pAttachment)->SetActorNode(GetKeyframes(pObject), pModel, false, ANIM_LAYER_SPECIAL)) {
+                ANIMATION_DATA(pAttachment)->MergeAnimGroups(GetAnimationGroups(pObject), ANIM_LAYER_SPECIAL);
+            }
+        }
+        break;
+    }
+    case OBJECT_TYPE_CREATURE: {
+        if (pCreature->m_uiActorFlags & CREATURE_FLAG_BIPED) {
+            pAttachment = SetAttachedAnimationData(this, new AnimationData);
+            if (ANIMATION_DATA(pAttachment)->SetActorNode(GetKeyframes(pCreature), pModel, true, ANIM_LAYER_SPECIAL)) {
+                if (GetSharedRecords()->GetBaseSkeleton(0, 0)) {
+                    if (ANIMATION_DATA(pAttachment)->SetLayerKeyframes(GetSharedRecords()->GetBaseAnimation(0, 0), ANIM_LAYER_MALE_BASE, true)) {
+                        ANIMATION_DATA(pAttachment)->MergeAnimGroups(GetSharedRecords()->GetBaseAnimationGroups(0, 0), ANIM_LAYER_MALE_BASE);
+                    }
+                }
+                ANIMATION_DATA(pAttachment)->MergeAnimGroups(GetAnimationGroups(pCreature), ANIM_LAYER_SPECIAL);
+            }
+            pCreature->AttachShield(this);
+            pCreature->AttachWeapon(this);
+            if (pActor) pActor->UpdateOffhand();
+        } else if (GetGroupCount(pCreature)) {
+            pAttachment = SetAttachedAnimationData(this, new AnimationData);
+            if (ANIMATION_DATA(pAttachment)->SetActorNode(GetKeyframes(pCreature), pModel, false, ANIM_LAYER_SPECIAL)) {
+                ANIMATION_DATA(pAttachment)->MergeAnimGroups(GetAnimationGroups(pCreature), ANIM_LAYER_SPECIAL);
+            }
+            pCreature->AttachShield(this);
+            pCreature->AttachWeapon(this);
+        } else {
+            ReportWarning("Creature \"%s\" has no animation groups.\r\nMorrowind will crash!\r\n", m_pBaseObject->GetObjectID());
+        }
+        // A bow or crossbow stands still at the start of its animation.
+        EquipmentStack* pStack = pCreature->GetEquippedWeapon();
+        if (pStack) {
+            int iWeaponType = ((Weapon*)pStack->m_pObject)->m_cWeaponType;
+            if (pAttachment && g_aiWeaponTypeSkills[iWeaponType] == SKILL_MARKSMAN
+                && ANIMATION_DATA(pAttachment)->HasAnimGroupLayer(g_aucWeaponTypeAnimationGroups[iWeaponType])) {
+                float fPhase = ANIMATION_DATA(pAttachment)->GetActionTiming(g_aucWeaponTypeAnimationGroups[iWeaponType], 0);
+                SetControllerPhase(pCreature->m_spWeaponNode, fPhase);
+            }
+        }
+        break;
+    }
+    case OBJECT_TYPE_NPC: {
+        if (!pBodyParts) break;
+        bool bBeast = pNPC->GetRace()->GetBeast();
+        if (pActor && pActor->GetFlagWerewolf()) bBeast = true;
+        if (!_stricmp(pNPC->GetObjectID(), "Player1stPerson")) iFirstPerson = 1;
+        if (pNPC->m_pKeyframes || GetSharedRecords()->GetBaseAnimation(0, iFirstPerson)) {
+            const char* pcModel = pNPC->GetModelPath();
+            const char* pcMale = GetSharedRecords()->GetBaseAnimationFile(0, iFirstPerson);
+            const char* pcFemale = GetSharedRecords()->GetBaseAnimationFile(1, iFirstPerson);
+            // Those whose body is not one of the shared models have keyframes of their own.
+            if (iFirstPerson == 1) {
+                if (pActor->GetFlagWerewolf()) goto own_keyframes;
+                goto shared_keyframes;
+            }
+            if ((pcMale && pcModel && !_stricmp(pcMale, pcModel)) ||
+                (pcFemale && pcModel && !_stricmp(pcFemale, pcModel)) ||
+                (pcModel && !_stricmp(pcModel, "base_animKnA.nif"))) goto shared_keyframes;
+            else goto own_keyframes;
+
+        own_keyframes:
+            ((BodyPartManager*)pBodyParts->m_pData)->RemoveAllLayers();
+            pAttachment = SetAttachedAnimationData(this, new AnimationData);
+            if (ANIMATION_DATA(pAttachment)->SetActorNode(GetKeyframes(pNPC), pModel, true, ANIM_LAYER_SPECIAL)) {
+                if (bBeast) {
+                    if (GetSharedRecords()->GetBaseBeastSkeleton(0)) {
+                        if (ANIMATION_DATA(pAttachment)->SetLayerKeyframes(GetSharedRecords()->GetBaseBeastAnimation(0), ANIM_LAYER_MALE_BASE, true)) {
+                            ANIMATION_DATA(pAttachment)->MergeAnimGroups(GetSharedRecords()->GetBaseBeastAnimationGroups(0), ANIM_LAYER_MALE_BASE);
+                        }
+                    }
+                    if (!_stricmp("Argonian", pNPC->GetRace()->GetObjectID())) {
+                        if (ANIMATION_DATA(pAttachment)->SetLayerKeyframes(GetSharedRecords()->GetBaseBeastAnimation(2), ANIM_LAYER_FEMALE_BASE, true)) {
+                            ANIMATION_DATA(pAttachment)->MergeAnimGroups(GetSharedRecords()->GetBaseBeastAnimationGroups(2), ANIM_LAYER_FEMALE_BASE);
+                        }
+                    }
+                } else {
+                    if (GetSharedRecords()->GetBaseSkeleton(0, iFirstPerson)) {
+                        if (ANIMATION_DATA(pAttachment)->SetLayerKeyframes(GetSharedRecords()->GetBaseAnimation(0, iFirstPerson), ANIM_LAYER_MALE_BASE, true)) {
+                            ANIMATION_DATA(pAttachment)->MergeAnimGroups(GetSharedRecords()->GetBaseAnimationGroups(0, iFirstPerson), ANIM_LAYER_MALE_BASE);
+                        }
+                    }
+                    if (GetSharedRecords()->GetBaseSkeleton(1, iFirstPerson) && GetFemale(pNPC)) {
+                        if (ANIMATION_DATA(pAttachment)->SetLayerKeyframes(GetSharedRecords()->GetBaseAnimation(1, iFirstPerson), ANIM_LAYER_FEMALE_BASE, true)) {
+                            ANIMATION_DATA(pAttachment)->MergeAnimGroups(GetSharedRecords()->GetBaseAnimationGroups(1, iFirstPerson), ANIM_LAYER_FEMALE_BASE);
+                        }
+                    }
+                }
+                ANIMATION_DATA(pAttachment)->MergeAnimGroups(GetAnimationGroups(pNPC), ANIM_LAYER_SPECIAL);
+            }
+            goto done;
+
+        shared_keyframes:
+            ((BodyPartManager*)pBodyParts->m_pData)->RemoveAllLayers();
+            pAttachment = SetAttachedAnimationData(this, new AnimationData);
+            if (bBeast) {
+                if (iFirstPerson == 1) {
+                    if (ANIMATION_DATA(pAttachment)->SetActorNode(GetSharedRecords()->GetBaseBeastAnimation(1), pModel, true, ANIM_LAYER_FEMALE_BASE)) {
+                        if (ANIMATION_DATA(pAttachment)->SetLayerKeyframes(GetSharedRecords()->GetBaseAnimation(0, 1), ANIM_LAYER_MALE_BASE, true)) {
+                            ANIMATION_DATA(pAttachment)->MergeAnimGroups(GetSharedRecords()->GetBaseAnimationGroups(0, 1), ANIM_LAYER_MALE_BASE);
+                        }
+                        ANIMATION_DATA(pAttachment)->MergeAnimGroups(GetSharedRecords()->GetBaseBeastAnimationGroups(1), ANIM_LAYER_FEMALE_BASE);
+                    }
+                } else {
+                    if (GetSharedRecords()->GetBaseBeastSkeleton(0)) {
+                        if (ANIMATION_DATA(pAttachment)->SetActorNode(GetSharedRecords()->GetBaseBeastAnimation(0), pModel, true, ANIM_LAYER_MALE_BASE)) {
+                            ANIMATION_DATA(pAttachment)->MergeAnimGroups(GetSharedRecords()->GetBaseBeastAnimationGroups(0), ANIM_LAYER_MALE_BASE);
+                        }
+                    }
+                    if (!_stricmp("Argonian", pNPC->GetRace()->GetObjectID())) {
+                        if (ANIMATION_DATA(pAttachment)->SetLayerKeyframes(GetSharedRecords()->GetBaseBeastAnimation(2), ANIM_LAYER_FEMALE_BASE, true)) {
+                            ANIMATION_DATA(pAttachment)->MergeAnimGroups(GetSharedRecords()->GetBaseBeastAnimationGroups(2), ANIM_LAYER_FEMALE_BASE);
+                        }
+                    }
+                }
+            } else {
+                if (ANIMATION_DATA(pAttachment)->SetActorNode(GetSharedRecords()->GetBaseAnimation(0, iFirstPerson), pModel, true, ANIM_LAYER_MALE_BASE)) {
+                    ANIMATION_DATA(pAttachment)->MergeAnimGroups(GetSharedRecords()->GetBaseAnimationGroups(0, iFirstPerson), ANIM_LAYER_MALE_BASE);
+                    if (GetSharedRecords()->GetBaseSkeleton(1, iFirstPerson) && GetFemale(pNPC)) {
+                        if (ANIMATION_DATA(pAttachment)->SetLayerKeyframes(GetSharedRecords()->GetBaseAnimation(1, iFirstPerson), ANIM_LAYER_FEMALE_BASE, true)) {
+                            ANIMATION_DATA(pAttachment)->MergeAnimGroups(GetSharedRecords()->GetBaseAnimationGroups(1, iFirstPerson), ANIM_LAYER_FEMALE_BASE);
+                        }
+                    }
+                }
+            }
+        done: ;
+        }
+        if (pAttachment) {
+            ANIMATION_DATA(pAttachment)->Update(this, 0.0f, -1.0f, 0.0f, true);
+            UpdateBipedParts();
+        } else {
+            ReportWarning("Animation problem with npc \"%s\".\r\nMorrowind will crash!\r\n", m_pBaseObject->GetObjectID());
+        }
+        break;
+    }
+    }
+
+    AnimationStateAttachment* pState = (AnimationStateAttachment*)GetAttachment(ATTACHMENT_ANIMATION_STATE);
+    if (pState && pAttachment) {
+        ANIMATION_DATA(pAttachment)->m_ucNextAnimGroup = 0xFF;
+        ANIMATION_DATA(pAttachment)->StartGroupAt(pState->m_cAnimGroup, -1, pState->m_fTiming, ANIM_PART_LOWER_BODY);
+        ANIMATION_DATA(pAttachment)->StartGroupAt(pState->m_cAnimGroup, -1, pState->m_fTiming, ANIM_PART_UPPER_BODY);
+        ANIMATION_DATA(pAttachment)->StartGroupAt(pState->m_cAnimGroup, -1, pState->m_fTiming, ANIM_PART_LEFT_ARM);
+        m_spSceneNode->Update(pState->m_fTiming, true, true);
+        RemoveAnimationStateAttachment();
     }
 }

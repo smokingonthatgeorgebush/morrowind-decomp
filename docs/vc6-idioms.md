@@ -4838,3 +4838,80 @@ The end of a string's constructor shows whether calls follow it. With a
 `mov ebp,[ebp+4]; add ebp,eax; mov byte ptr [ebp],0`, and the vector's loop calls
 `_Tidy(true)` for each string. With inline calls after it in the source, even empty ones,
 it ends in `mov byte ptr [ecx+eax],0` or calls `_Eos`.
+## An address computed before the next call comes from an accessor
+
+In `UI_BuildStatMenu` (0x006241c0) two statistics of the player are compared:
+
+```
+call GetMobilePlayer
+lea  ebx, [eax+26Ch]      ; the address of the first statistic
+call GetMobilePlayer      ; only then the second player
+```
+
+With `GetMobilePlayer()->m_akAttributes[2].GetCurrent()` VC6 keeps the player and
+adds the offset later. The original calls inline accessors that return a pointer,
+`GetMobilePlayer()->GetAttribute(2)->GetCurrent()`. The same accessors decide whether
+a member's address is made with one `lea ecx, [eax+2B4h]` or with `mov` and `add`.
+## A parameter loaded at the entry, long before its first use, was copied
+
+`UI_BuildBarterMenu` (0x005a2f00) loads its parameter into `esi` in the fourth
+instruction and uses it 80 instructions later. Used directly, the parameter stays
+in its stack slot until then, other values take `esi`, and VC6 cannot reuse the slot
+for temporaries, so the frame grows by one slot. `Element* pMenu = pExisting;` as the
+first statement gives the early load, the registers and the frame.
+
+## Lessons from the race and sex menu (`UI_BuildRaceSexMenu`, 0x00609890)
+
+- **A late local that goes to a slot of its own, while the original puts it in an
+  earlier one (here the parameter's)**, is the same variable as an earlier local
+  that was spilled there. One `pButton` holds the arrows beside the head and the
+  OK button; with a second variable for OK, its slot and those of the string
+  temporaries after it change places.
+- **Three strings built at different depths**, each later one expanded further, are
+  decided by the inline calls between them, not only by those ahead of the first.
+  Here one is needed between the texts of the Back and OK buttons, an inline getter
+  for the setting's text, and a few after the list of races, the setters for the
+  proportional size.
+
+## Lessons from the repair menu (`UI_ShowRepairMenu`, 0x0060d580)
+
+- **The order of neighbouring reloads follows the order in which the variables were numbered.** At the end of a
+  block VC6 reloads the variables it had put on the stack, lowest internal number first. Constants and addresses
+  get the first numbers. The ones that are not worth a register give theirs back, and the named variables take
+  those in the order in which they first appear. Variables of inlined functions come after all of them.
+- So when three `mov reg, [esp+x]` at the end of a loop are right except for their order, look at where the
+  variable that is reloaded too early gets its value. Here `pStacks` had to come after `j`. Setting it with
+  `pStacks = player->GetItemStacks(); pStacks->GetFirst();` gave it an early number. An inline helper that does
+  both and returns its own local gave it a late one, with the same instructions.
+- The numbers that are given back depend on symbol numbers modulo 64, so one more or one fewer declaration
+  before the function can swap the same reloads. Settle the source first, then the includes.
+
+## Lessons from setting up animations (`Reference::SetupAnimation`, 0x004e6220)
+
+- **A pointer that is loaded again at each use, where the original loads it once
+  and keeps it:** in a large function (100 blocks or more) a variable that does
+  not fit in a register for its whole life is split by regions. VC6 walks the
+  blocks and lets each join the region of a block that jumps to it, and it puts
+  reloads on the border between two regions. So the order of the jumps into a
+  branch decides which region the branch joins. These two lines are the same
+  condition and give the same jumps, but not the same registers:
+
+  ```cpp
+  if (a || b || c) goto shared;              // falls into own: three loads
+  own: ...
+
+  if (a || b || c) goto shared;
+  else goto own;                             // one load, kept to the end
+  own: ...
+  ```
+
+  With the single load came the right stack slots, because a variable with fewer
+  loads ranks lower in the frame. When slots and one register differ together,
+  solve the register first.
+- **A warning at the end that two tests reach**, one directly and one through
+  `test ptr, ptr; je`, is the `else` of the second test: the first `if` has no
+  `else` and leaves the pointer null.
+- **Two arms of an `if` that begin with the same load** have it moved in front of
+  the jump only if both arms chose the same scratch register. Each inline getter
+  that returns the value moves that choice on by one, so `GetKeyframes(p)` in
+  place of `p->m_pKeyframes` earlier in the branch decides whether the loads join.

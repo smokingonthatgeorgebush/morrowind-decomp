@@ -15,7 +15,6 @@
 #include <game/npc.h>
 #include <game/object_type.h>
 #include <game/reference.h>
-#include <game/region.h>   // its declarations keep the compiler's load order
 #include <game/spell_effects.h>
 #include <game/ui.h>
 #include <game/world_controller.h>

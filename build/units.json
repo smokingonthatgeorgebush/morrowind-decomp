@@ -35,6 +35,16 @@
       ]
     },
     {
+      "source": "src/game/menu_barter_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a2f00",
+          "name": "?UI_BuildBarterMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/map_texture_shift.cpp",
       "module": "game",
       "functions": [
@@ -115,6 +125,26 @@
         {
           "address": "0x005eefe0",
           "name": "?UI_MapDragStep@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_race_sex_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00609890",
+          "name": "?UI_BuildRaceSexMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_stat_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006241c0",
+          "name": "?UI_BuildStatMenu@@YAXPAVElement@@@Z"
         }
       ]
     },
@@ -239,6 +269,16 @@
         {
           "address": "0x005fb660",
           "name": "?UI_BuildOptionsMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_repair_show.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0060d580",
+          "name": "?UI_ShowRepairMenu@@YAXPAVInventoryTile@@@Z"
         }
       ]
     },
@@ -5944,6 +5984,10 @@
         {
           "address": "0x004e5a70",
           "name": "?GetBaseObjectID@Reference@@QAEPBDXZ"
+        },
+        {
+          "address": "0x004e6220",
+          "name": "?SetupAnimation@Reference@@QAEXXZ"
         },
         {
           "address": "0x004e6ff0",
