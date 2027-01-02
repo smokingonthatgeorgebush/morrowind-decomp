@@ -419,6 +419,36 @@
       ]
     },
     {
+      "source": "src/game/ui_element_model.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0057b880",
+          "name": "?UpdateModelContent@Element@@QAE_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_element_rect.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0057d170",
+          "name": "?UpdateRectContent@Element@@QAE_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_element_text_content.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0057c3e0",
+          "name": "?UpdateTextContent@Element@@QAE_NPAVNiAVObject@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/weather_controller_constructor.cpp",
       "module": "game",
       "functions": [
@@ -130304,7 +130334,7 @@
         },
         {
           "address": "0x0040b190",
-          "name": "?GetTextExtent@Font@@QAEXPBDPAM1HH_N@Z"
+          "name": "?GetTextExtent@Font@@QAEXPBDPAM1HM_N@Z"
         },
         {
           "address": "0x00728036",

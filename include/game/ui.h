@@ -154,9 +154,10 @@ public:
     // part (see ui_parts.h).
     Element* CreateWidget(UI_ID id, void (__cdecl *pfnInitialize)(Element*), bool bReplace);   // 0x00588140
     // One for each kind of content. Working names.
-    void UpdateModelContent();                       // 0x0057b880
-    void UpdateTextContent(int iUnknown);            // 0x0057c3e0
-    void UpdateRectContent();                        // 0x0057d170
+    bool UpdateModelContent();                       // 0x0057b880
+    // pText, if given, is the text already drawn. False without a node for it.
+    bool UpdateTextContent(NiAVObject* pText);       // 0x0057c3e0
+    bool UpdateRectContent();                        // 0x0057d170
     bool UpdateImageContent();                       // 0x0057dca0: false without a texture
     bool LoadTexture();                              // 0x0057ed20: working name; of the file name
     void ReattachChildNodes(Element* pElement);      // 0x005837e0
