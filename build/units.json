@@ -128344,6 +128344,20 @@
       ]
     },
     {
+      "source": "src/game/menu_controller_initialize.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00593ac0",
+          "name": "??0MenuController@@QAE@XZ"
+        },
+        {
+          "address": "0x00593b90",
+          "name": "?Initialize@MenuController@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_controls_and_hud_handlers.cpp",
       "module": "game",
       "functions": [

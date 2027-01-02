@@ -4508,6 +4508,23 @@ neither how many copies the source has nor the order they were written in.
   uses in a block times the number of variables and repeated constants in that block. Here a local for the
   render target before `InitPicking()` raised the inventory camera above the font material, and all
   registers fell into place.
+## Lessons from MenuController::Initialize (0x00593b90)
+
+- **`mov ecx, offset "text"; test ecx, ecx; jne`** on a literal is an inlined function that calls
+  itself for a null argument. `UI_RegisterID` is `if (!pcName) return UI_RegisterID(" ");` followed by
+  the lookup: VC6 expands it once and leaves the inner call, and turns the recursion into a loop in the
+  function's own body.
+- **The object is loaded before such a name is registered** when the whole call is in an inline
+  helper (`CreateNif(pParent, pcName, pcPath)`). Written out, the object is loaded last.
+- **Two small inline functions, one inside the argument of the other,** (`SetElementID(pElement,
+  GetUnnamedID())`) give the copy of a 16-bit value another scratch register than one helper or none.
+- **A smart pointer assigned from another smart pointer** compares and stores through the source's
+  address and reads it again after the release (`cmp ecx, [esi+8]` ... `mov eax, [esi+8]`). Assigned from a
+  plain pointer, the new value is in a register all the way. `NiPointer` has no such assignment in
+  `ni/NiRefObject.h` yet, so VC6 copies the pointer without counting: the missing code is the clue.
+- **Repeated code that is written out 49 times** in the original was not an inline function: that would
+  have run out of its inlining budget and become a call.
+
 ## Lessons from the shadow volume's mesh (`ShadowVolume::FillMesh`, 0x00436f80)
 
 - A stack slot that is written once per group and read many times can be a

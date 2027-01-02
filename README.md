@@ -18,8 +18,8 @@ The groundwork is done: the compilers and flags are confirmed, the executable is
 | Target | `Morrowind.exe` 1.6.1820 (GOTY), x86, linked with Visual C++ 6.0 |
 | Functions found | 31,109 (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE) |
 | Code in scope | 3,210,229 bytes |
-| Source files found | 1,173 original `src/tu/` blocks; 2,380 units in the recipe |
-| Game code hand-written | **3,793 functions, 1,335,869 bytes (41.61%)** — hand-decompiled game C++ in `src/game/` only, up to the 34,930-byte `Script::executeScriptOpCode`; third-party libraries and NetImmerse are separate rows |
+| Source files found | 1,173 original `src/tu/` blocks; 2,381 units in the recipe |
+| Game code hand-written | **3,795 functions, 1,339,978 bytes (41.74%)** — hand-decompiled game C++ in `src/game/` only, up to the 34,930-byte `Script::executeScriptOpCode`; third-party libraries and NetImmerse are separate rows |
 | Generated C++ wrappers | **1,136 functions, 19,714 bytes (0.61%)** — template-generated getters/setters/constructors from the repository generators |
 | Asm-matched thunks/routines | **830 functions, 7,347 bytes (0.23%)** — exact naked-asm bodies for tiny wrappers and library/CRT thunks; byte-correct, but not high-level decompilation |
 | Vendor MMX routines | **3 functions, 3,158 bytes (0.10%)** — Intel MMX code (Microsoft D3DX build), sourced via nanoFramework (MIT); not hand-written and not counted in the library row below |
@@ -31,7 +31,7 @@ The groundwork is done: the compilers and flags are confirmed, the executable is
 | Static initialisers | **17,448 functions, 380,228 bytes (11.84%)** — the original compiler-generated `NI_REGISTER_LOADER` / RTTI / `<iostream>` boilerplate in `src/tu/` |
 | Exception cleanup | **1,017 functions, 9,962 bytes (0.31%)** — unwind funclets and frame handlers VC6 generates for matched C++ functions; not counted as hand-written |
 | NetImmerse hand-written | **84 functions, 706 bytes (0.02%)** — engine code under `src/ni/`; not counted as game code |
-| Matched in total | **24,707 functions, 1,820,211 bytes (56.7%)** in 2,380 source files |
+| Matched in total | **24,709 functions, 1,824,320 bytes (56.8%)** in 2,381 source files |
 <!-- status-table:end -->
 
 The total is intentionally broken out: “hand-written” means reconstructed **game** C++ logic; third-party libraries, D3DX8 support code (generated/asm), NetImmerse, generated wrappers and asm-matched bodies are kept in separate rows so they do not inflate the game-code number. Classification is by address first: anything in the statically linked D3DX8 region is third-party whatever file it lives in. The top-level category rows add up exactly to “Matched in total”; the `↳` zlib, libjpeg and libpng rows are detail lines inside the third-party row, not extra bytes.
