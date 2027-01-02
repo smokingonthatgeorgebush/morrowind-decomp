@@ -2426,7 +2426,7 @@
     "?UI_ShowInventoryFor@@YAXHHHHH@Z": "0x005d1a80",
     "?UI_ArrangeContentsMenu@@YAXPAVElement@@HHH0@Z": "0x005b7330",
     "?UI_ReportContentsTheft@@YAXXZ": "0x005b7c50",
-    "?UI_BuildCreateClassMenu@@YAXPAVElement@@@Z": "0x005b8d40",
+    "?UI_CreateClassDone@@YA_NPAVElement@@@Z": "0x005b9f50",
     "?UI_CreateClassOk@@YAXXZ": "0x005ba260",
     "?UI_UpdateAlchemyMenu@@YAXXZ": "0x0059d730",
     "?Assign@NiMatrix3@@QAEXABV1@@Z": "0x006e93d0",

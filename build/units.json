@@ -35,6 +35,16 @@
       ]
     },
     {
+      "source": "src/game/menu_create_class_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005b8d40",
+          "name": "?UI_BuildCreateClassMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_alchemy_brew.cpp",
       "module": "game",
       "functions": [

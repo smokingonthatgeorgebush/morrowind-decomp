@@ -3142,6 +3142,12 @@ member again further down (0x004f1670).
   function's own code, so moving code into helpers both lowers it and uses it. In
   `DropObjectRayTests` moving two pieces (the box and the corner bits) was enough.
   Dummy calls to an inline function, as a probe, show how much is missing.
+- **A `std::string` constructor that is a call at first and inlined near the end** is the same
+  budget. In `UI_BuildCreateClassMenu` the 20-odd texts call it and the last four buttons do not.
+  Empty inline calls as a probe showed that some 25 were missing after the last text and as many
+  before the buttons. Writing the two kinds of property as setters (`SetNumber`, `SetHandler`) and
+  the menu input as a getter gave exactly that. Try every combination of such helpers at once:
+  each alone is far off.
 - **Inline vector operators that return the result they were given** can be nested
   like the original's expression. One more local reference in such a helper changes
   the numbers of all temporaries after it, and with them which of two equal stack
