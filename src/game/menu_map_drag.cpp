@@ -5,6 +5,7 @@
 #include <string.h>
 #include <game/cell.h>
 #include <game/data_handler.h>
+#include <game/map_texture_manager.h>   // its declarations keep the compiler's load order
 #include <game/menu_frame_calls.h>
 #include <game/mouse_controller.h>
 #include <game/ui_element_dimensions.h>

@@ -4423,7 +4423,7 @@ the menu had 135 and the frame 132, and the original has the frame first. What t
 
 ## Lessons from the archive search (`TES3Archive::FindFile`, 0x00493b20)
 
-- **A three-way comparison result that is tested again after the inlined code** (-1,   or 1 in a
+- **A three-way comparison result that is tested again after the inlined code** (-1, 0 or 1 in a
   register, then `test`) can be a field of a small struct. Written to a plain `int`, VC6 jumps straight
   from the inlined comparison to the right branch. Written to `kProbe.iOrder`, next to the index it
   belongs to, the value survives and is tested again.
@@ -4958,3 +4958,26 @@ The function does the same colour blend eight times, with small colour operators
   between the sky and the fog half: the fog has its own `kChange`, and declaring that calls the empty constructor.
 - **A plain `float` with the lowest slot, used in every block,** was declared once before the first block. Declared in
   each block it took a slot further up.
+
+## Lessons from loading a cell (`Cell::LoadObjectSpecific`, 0x004dcbb0)
+
+One loop over the subrecords of a cell, with a switch that has a case of 1,500 bytes.
+
+- **`continue` and `break` at the end of a case can give different registers in the whole function.** In a
+  `do { switch ... } while (...)` both go to the loop's test and the jumps look the same. In a function of 100 blocks or
+  more VC6 splits the variables that got no register by regions, and a block joins the region of the first block before it
+  that fits. `continue` makes the long case come earlier in that list. Here it decided the registers of every other case.
+- **The order of the cases in the source decides which stack slots are shared.** The code of a case can be in the right
+  place and its locals in the wrong slot. Moving one small case (`INTV`) in front of the long one (`FRMR`) put every
+  slot right.
+- **The same wrong register in many places below one point (`ecx` for `eax`, `edx` for `ecx`)** is one temporary too few
+  or too many above it. VC6 hands out `eax`, `ecx`, `edx` in turn, and a value in a local of its own does not take a turn
+  the way an expression does. A local for the record's flags, one for the result of `malloc` before the `strcpy`, and one
+  for the load index before `(uiLoadIndex << 24) + uiID` each fixed everything up to the next such place.
+- **`add edi, 4` in front of or behind the `mov ecx, 8` of a `memcpy`** depends on the size. A plain
+  `unsigned int uiSize = sizeof(...)` passed to `memcpy` moves it, a `const` one does not.
+- **`if (a != b && !c) ... else if (a == b && !c) ... else ...` needs no `goto`.** When `a` and `b` are both locals VC6
+  drops the second comparison and jumps into the last branch. If `b` is read from memory in the condition it compares
+  twice.
+- **Statements that end both branches of an `if`** (`SetObjectModified(true)` here) were written once after it. Written in
+  both branches VC6 merges them again, but the blocks and so the regions differ.
