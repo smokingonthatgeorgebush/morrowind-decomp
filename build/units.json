@@ -99,6 +99,16 @@
       ]
     },
     {
+      "source": "src/game/menu_set_values_show.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0061a9c0",
+          "name": "?UI_ShowSetValuesMenu@@YAXPAXPAVElement@@HH_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_options_build.cpp",
       "module": "game",
       "functions": [

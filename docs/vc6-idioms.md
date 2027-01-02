@@ -4655,3 +4655,12 @@ neither how many copies the source has nor the order they were written in.
 - NetImmerse code, `CriticalSection` included, was built with the Processor
   Pack and without `/G6`. Give its units `"compiler": "vc6pp"` and flags
   without `/G6` in `build/units.json`.
+## Lessons from the effect values window (`UI_ShowSetValuesMenu`, 0x0061a9c0)
+
+- **Where `fmul` stands shows whether the product is computed inside an inline function.** In
+  `SetProperty(id, FloatValue(pEffect->m_fSize * 100.0f), 2)` VC6 puts the `fmul` right after the `fld`. With the
+  multiplication inside the helper, `PercentValue(pEffect->m_fSize)`, the load of the other argument comes between
+  the two, as in the original.
+- **`mov eax, [eax*4 + table]` where the draft uses a second register** is an `int` local for the table's value:
+  `int iName = g_aiMagicEffectNameSettings[i]; GetGameSettingValue(iName)`. The register that is saved this way
+  shifts the choice of scratch registers for the rest of the function.

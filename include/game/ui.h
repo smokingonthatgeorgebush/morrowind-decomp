@@ -665,7 +665,7 @@ extern Element* g_pUIHelpRoot;   // 0x007d1c74
 Element* UI_FindMenu(UI_ID id);                // 0x00595370
 // Opens the Set Values menu (spellmaking and enchanting) for an effect,
 // with its skill or attribute. Working name.
-void UI_ShowSetValuesMenu(void* pEffect, Element* pBrick, int iSkill, int iAttribute, int iFlag);   // 0x0061a9c0
+void UI_ShowSetValuesMenu(void* pEffect, Element* pBrick, int iSkill, int iAttribute, bool bExisting);   // 0x0061a9c0
 Element* UI_CreateMenu(UI_ID id);
 // Matches children of a menu by name to the listed ids; the list ends with
 // UI_PROPERTY_NULL. False when one of them is missing. Working name. The ids after
