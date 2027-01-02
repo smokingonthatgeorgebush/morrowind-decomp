@@ -15,7 +15,7 @@ public:
 };
 
 InventoryTile* UI_MoveContentsTile(InventoryTile* pTile, int iCount, Element* pElement, int iTakeAll);   // 0x005b4d70
-void UI_PutItemInContents(int iA, int iB);                  // 0x005b5d00
+InventoryTile* UI_PutItemInContents(int iUnused, InventoryTile* pTile);   // 0x005b5d00
 void UI_UpdateContentsEncumbrance();                // 0x005b7830
 
 // Moves the clicked tile's item (all of it with the modifier for a stack,

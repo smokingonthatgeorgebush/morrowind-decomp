@@ -3288,7 +3288,6 @@
     "?MenuInventory_Rebuild@@YA_NPAVElement@@HHH0@Z": "0x005d1ad0",
     "?UI_BarterOnUpdateOffer@@YA_NPAVElement@@HHH0@Z": "0x005a4180",
     "?UI_UpdateContentsMenuTiles@@YAXXZ": "0x005b67e0",
-    "?UI_PutItemInContents@@YAXHH@Z": "0x005b5d00",
     "?UI_TakeAllContents@@YAXHHHHH@Z": "0x005b7040",
     "?UI_MoveBarterTile@@YAXPAVInventoryTile@@HPAVElement@@@Z": "0x005a4310",
     "?SetLink@UI_LinkHolder@@QAEXFPAVElement@@@Z": "0x00642400",
