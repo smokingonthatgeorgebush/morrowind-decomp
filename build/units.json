@@ -187,6 +187,10 @@
         {
           "address": "0x0045c860",
           "name": "?calculate_pcm_samples@SynthesisFilter@@QAEXPAVObuffer@@@Z"
+        },
+        {
+          "address": "0x0045c8c0",
+          "name": "??0Obuffer@@QAE@XZ"
         }
       ]
     },
