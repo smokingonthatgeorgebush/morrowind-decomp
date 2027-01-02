@@ -2848,7 +2848,6 @@
     "?g_idPartScrollPane@@3FA": "0x007d8134",
     "?g_idPartScrollPaneHor@@3FA": "0x007d8214",
     "?g_idPartScrollPaneVert@@3FA": "0x007d8228",
-    "?UI_StatPaneHelpEvent@@YA_NPAVElement@@HHH0@Z": "0x00627d70",
     "?UpdateStatsScrollPane@@YAXPAVElement@@HHH0@Z": "0x00649870",
     "?UI_BuildEnchantmentMenu@@YAXPAVElement@@@Z": "0x005c18d0",
     "?UI_EnchantmentMenuUpdate@@YAXXZ": "0x005c2a30",
