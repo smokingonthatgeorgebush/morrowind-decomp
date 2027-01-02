@@ -123,6 +123,30 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00643060",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00643080",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006430a0",
+          "name": "_$E34"
+        },
+        {
+          "address": "0x006430c0",
+          "name": "_$E37"
+        },
+        {
+          "address": "0x006430e0",
+          "name": "_$E40"
+        },
+        {
+          "address": "0x00643100",
+          "name": "_$E43"
+        },
+        {
           "address": "0x00643130",
           "name": "?UI_CreatePartParagraphInput@@YAXPAVElement@@@Z"
         },
