@@ -2537,6 +2537,27 @@ it; its contents do not matter. A helper that is only ever inlined does not
 count (`LoadScreenManager::Render`; `MobileActor::StartPathTo` matches this way
 too).
 
+The static initialisers of a file are functions too. `UI_ParagraphInputKey`
+(0x00644420) alone in a file had two endings merged in the other direction; with
+the file's six `UI_DEFINE_ID`s before it, it matches.
+
+## A "something changed" flag decides which endings merge
+
+`UI_ParagraphInputKey` handles each key in one `else if` chain and then updates
+the text. With an early `return` in the last `else`, VC6 had one exit more and
+merged equal endings of other branches into the wrong copy. The original has
+`bool bChanged = true;` before the chain, `bChanged = false;` in the last `else`
+and the update inside `if (bChanged)`. The flag leaves no trace in the code:
+VC6 follows its value along each branch.
+
+## Which `find` in a loop is inlined tells `for` from `while`
+
+VC6 inlines calls in the order of the source. In `for (...; i = s.find(x, i + 1))`
+the step comes before the body, in a `while` loop after it. When a loop has the
+`find` of its step inlined and the `find` of its body called, and the budget for
+inlining runs out around there, it is a `while` loop with the step last
+(`UI_ParagraphInputSetText`, 0x00643780).
+
 ## A register saved after the early return
 
 VC6 can save a register only below an early `return`, but a second `return`
