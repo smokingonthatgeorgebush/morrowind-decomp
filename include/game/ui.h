@@ -593,9 +593,13 @@ enum GameplayFlag {
     GAMEPLAY_FLAG_FOG_OF_WAR_DISABLED = 0x2000000
 };
 
+class ElementLists;
+class ScriptCompiler;
+
 class MenuController {
 public:
     MenuController();                               // 0x00593ac0
+    void Initialize();                              // 0x00593b90: working name
     // Working names for these three.
     void UpdateViewSize();                          // 0x00596c50: after a change of resolution
     NiPointer<NiNode> GetMainNode();                // 0x00412820 (folded)
@@ -619,11 +623,13 @@ public:
 
     Element* m_pMainRoot;                   // +0x00
     Element* m_pHelpRoot;                   // +0x04
-    void* m_pMainNode;                      // +0x08
-    void* m_pHelpNode;                      // +0x0C
+    NiPointer<NiNode> m_spMainNode;         // +0x08
+    NiPointer<NiNode> m_spHelpNode;         // +0x0C
     MenuInputController* m_pMenuInputController;   // +0x10
-    char m_pad14[0x20 - 0x14];
-    void* m_pScriptCompiler;                // +0x20
+    int m_iUnknown14;                       // +0x14
+    ElementLists* m_pElementLists;          // +0x18
+    char m_pad1C[4];
+    ScriptCompiler* m_pScriptCompiler;      // +0x20
     unsigned int m_uiGameplayFlags;         // +0x24
     float m_fHelpDelay;                     // +0x28
     bool m_bFlagClearHelpMenu;              // +0x2C
@@ -633,13 +639,19 @@ public:
     bool m_bStatsMenuEnabled;               // +0x35
     bool m_bMagicMenuEnabled;               // +0x36
     bool m_bMapMenuEnabled;                 // +0x37
-    char m_pad38[2];
+    bool m_bUnknown38;                      // +0x38
+    bool m_bUnknown39;                      // +0x39: true at the start
     bool m_bUnknown3A;                      // +0x3A
     char m_pad3B;
     UI_ID m_idMenuModeRequest;              // +0x3C: the menu that asked for menu mode
     char m_pad3E[2];
     FontColor m_akFontColors[FONT_COLOR_NUM];   // +0x40
-    char m_pad28C[0x2A4 - 0x28C];
+    void* m_pUnknown28C;                    // +0x28C
+    void* m_pUnknown290;                    // +0x290
+    int m_iUnknown294;                      // +0x294: 16 at the start
+    int m_iUnknown298;                      // +0x298
+    float m_fUnknown29C;                    // +0x29C
+    bool m_bUnknown2A0;                     // +0x2A0
 };
 MW_ASSERT_OFFSET(MenuController, m_akFontColors, 0x40);
 MW_ASSERT_SIZE(MenuController, 0x2A4);

@@ -35,6 +35,26 @@
       ]
     },
     {
+      "source": "src/game/menu_level_up_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d90a0",
+          "name": "?UI_BuildLevelUpMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_create_class_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005b8d40",
+          "name": "?UI_BuildCreateClassMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_alchemy_brew.cpp",
       "module": "game",
       "functions": [
@@ -75,6 +95,36 @@
         {
           "address": "0x005eefe0",
           "name": "?UI_MapDragStep@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_options_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005fb660",
+          "name": "?UI_BuildOptionsMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_stat_pane_help.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00627d70",
+          "name": "?UI_StatPaneHelpEvent@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_multi_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f3180",
+          "name": "?UI_BuildMultiMenu@@YAXPAVElement@@@Z"
         }
       ]
     },
@@ -135,6 +185,32 @@
         {
           "address": "0x00436f80",
           "name": "?FillMesh@ShadowVolume@@QAEXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/synthesis_filter.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0045a910",
+          "name": "??0SynthesisFilter@@QAE@M@Z"
+        },
+        {
+          "address": "0x0045a980",
+          "name": "?compute_new_v@SynthesisFilter@@AAEXXZ"
+        },
+        {
+          "address": "0x0045b860",
+          "name": "?compute_pcm_samples@SynthesisFilter@@AAEXPAVObuffer@@@Z"
+        },
+        {
+          "address": "0x0045c860",
+          "name": "?calculate_pcm_samples@SynthesisFilter@@QAEXPAVObuffer@@@Z"
+        },
+        {
+          "address": "0x0045c8c0",
+          "name": "??0Obuffer@@QAE@XZ"
         }
       ]
     },
@@ -9356,10 +9432,6 @@
           "name": "?FreeBuffers@TwoBuffers@@QAEXXZ"
         },
         {
-          "address": "0x0045c8c0",
-          "name": "??0BigBuffer@@QAE@XZ"
-        },
-        {
           "address": "0x004a9960",
           "name": "?FreeStringIfOwned@StringOwner@@QAEXXZ"
         }
@@ -10663,7 +10735,7 @@
         }
       ],
       "data": {
-        "_g_spOptionsBackground": "0x007d4f48"
+        "_g_spVersionText": "0x007d4f48"
       }
     },
     {
@@ -128321,6 +128393,20 @@
         {
           "address": "0x006265c0",
           "name": "?UI_CollectMiscSkills@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_controller_initialize.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00593ac0",
+          "name": "??0MenuController@@QAE@XZ"
+        },
+        {
+          "address": "0x00593b90",
+          "name": "?Initialize@MenuController@@QAEXXZ"
         }
       ]
     },

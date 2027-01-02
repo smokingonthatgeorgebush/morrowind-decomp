@@ -244,7 +244,7 @@ public:
     bool m_bFlagLevitationDisabled;          // +0x0E1
     bool m_bUseBestAttack;                   // +0x0E2
     bool m_bQuickSaveWhenResting;            // +0x0E3
-    char m_pad0E4[0xE7 - 0xE4];
+    bool m_abFlagUnknownE4[0xE7 - 0xE4];     // +0x0E4: [2] is set when the player picks the quick start
     bool m_bShaderWaterReflectsTerrain;      // +0x0E7
     float m_fMouseSensitivity;               // +0x0E8
     float m_fHorzSensitivity;                // +0x0EC

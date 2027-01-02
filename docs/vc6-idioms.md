@@ -3142,6 +3142,12 @@ member again further down (0x004f1670).
   function's own code, so moving code into helpers both lowers it and uses it. In
   `DropObjectRayTests` moving two pieces (the box and the corner bits) was enough.
   Dummy calls to an inline function, as a probe, show how much is missing.
+- **A `std::string` constructor that is a call at first and inlined near the end** is the same
+  budget. In `UI_BuildCreateClassMenu` the 20-odd texts call it and the last four buttons do not.
+  Empty inline calls as a probe showed that some 25 were missing after the last text and as many
+  before the buttons. Writing the two kinds of property as setters (`SetNumber`, `SetHandler`) and
+  the menu input as a getter gave exactly that. Try every combination of such helpers at once:
+  each alone is far off.
 - **Inline vector operators that return the result they were given** can be nested
   like the original's expression. One more local reference in such a helper changes
   the numbers of all temporaries after it, and with them which of two equal stack
@@ -3625,6 +3631,9 @@ everywhere, so look at the structure with registers and slots masked first.
 - **Step to the next node on both ways out of a loop body.** `if (!changed) { p = Next(p);
   continue; } ...; p = Next(p);` is merged into the same code as a `for`, but the node is used
   more often and gets its register first (the cells in `WriteRecords`).
+- **One variable for the parts that play the same role** (`pBorder` for every bordered frame in
+  `UI_BuildMultiMenu`), when the code is right but the stack slots are not. A variable keeps one slot
+  for its whole life; with a variable per frame, each got a slot of its own or an argument's.
 - **One variable for a value that is computed again and again** (`iPercent` for the loading bar)
   gets the first stack slot; a new one in each inline copy goes behind the others.
 - **The depth of an inline getter decides the order of a long sum.** `GetGlobalCount(this)`, which
@@ -4471,6 +4480,35 @@ neither how many copies the source has nor the order they were written in.
   equal while they differ.
 - A float member that is copied with `fld`/`fstp` instead of through an integer
   register was passed to an inline function as a `float`.
+
+## Lessons from the stats pane's tooltips (`UI_StatPaneHelpEvent`, 0x00627d70)
+
+- **A counter that is reloaded at the top of the loop** has a path into the loop top where it is not
+  in a register. `if (x == -1) break;` and `if (x != -1) { ... }` have the same instructions, and only
+  the target of the `je` differs: with `break` it leaves the loop, without it it goes to the `inc`.
+  The second form keeps the counter in `eax` across the back edge, and the start value is made with
+  `xor eax, eax` instead of being stored as a constant. Follow the jump before choosing the form.
+- **The step to the records as an inline getter** (`GetRecords()->GetSkill(iSkill)`, with `GetRecords`
+  returning `g_pDataHandler->m_pNonDynamicData`) lowers the index's priority for a register compared
+  with the written-out call. A helper that also makes the `GetSkill` call does the same, but is
+  evaluated before the other arguments: `push 0; push 0; push ebp; call GetSkill` rules it out.
+- **A key read into a local of an inline getter** (`PropertyKey kKey = ...; return
+  pElement->GetProperty(kKey, ...)`) moves the scratch registers on by one compared with passing the
+  key directly.
+## Lessons from the MP3 decoder's synthesis filter (0x0045a910-0x0045c8bd)
+
+- **The order of the terms in a long floating-point sum is VC6's, not the source's.** It sorts the
+  terms by its internal numbers, and every earlier temporary in the function shifts those. Rewriting
+  the sum changes nothing. What comes before it does: a loop variable declared in each `for` instead of
+  once for all of them, or `position++; position %= 1152;` instead of `position = (position + 1) %
+  1152;`. When one copy of a repeated block matches and the others do not, look for a wrong number of
+  temporaries in the block.
+- **The same holds for which operand of an addition is loaded first.** Here all sixteen sums load the
+  later sample first once the array is read through a local pointer (`const real* s = samples;`).
+- **A value left on the x87 stack for a long time** is easy to read as the wrong variable. `fxch; fchs;
+  fstp [a]; fstp [b]` stores two different values, `-p[0]` and `p[1]`. Count what is on the stack before
+  taking it for one value used twice.
+
 ## Lessons from Game::Initialize (0x00417880)
 
 - **A scene member that must be loaded before the object its child is attached to** is a smart pointer in the
@@ -4483,6 +4521,23 @@ neither how many copies the source has nor the order they were written in.
   uses in a block times the number of variables and repeated constants in that block. Here a local for the
   render target before `InitPicking()` raised the inventory camera above the font material, and all
   registers fell into place.
+## Lessons from MenuController::Initialize (0x00593b90)
+
+- **`mov ecx, offset "text"; test ecx, ecx; jne`** on a literal is an inlined function that calls
+  itself for a null argument. `UI_RegisterID` is `if (!pcName) return UI_RegisterID(" ");` followed by
+  the lookup: VC6 expands it once and leaves the inner call, and turns the recursion into a loop in the
+  function's own body.
+- **The object is loaded before such a name is registered** when the whole call is in an inline
+  helper (`CreateNif(pParent, pcName, pcPath)`). Written out, the object is loaded last.
+- **Two small inline functions, one inside the argument of the other,** (`SetElementID(pElement,
+  GetUnnamedID())`) give the copy of a 16-bit value another scratch register than one helper or none.
+- **A smart pointer assigned from another smart pointer** compares and stores through the source's
+  address and reads it again after the release (`cmp ecx, [esi+8]` ... `mov eax, [esi+8]`). Assigned from a
+  plain pointer, the new value is in a register all the way. `NiPointer` has no such assignment in
+  `ni/NiRefObject.h` yet, so VC6 copies the pointer without counting: the missing code is the clue.
+- **Repeated code that is written out 49 times** in the original was not an inline function: that would
+  have run out of its inlining budget and become a call.
+
 ## Lessons from the shadow volume's mesh (`ShadowVolume::FillMesh`, 0x00436f80)
 
 - A stack slot that is written once per group and read many times can be a
@@ -4565,6 +4620,27 @@ neither how many copies the source has nor the order they were written in.
   call. With a constant both forms count the same. Converting the sites one by
   one shows which form each of them needs: here the red part takes the local,
   green and blue take `FloatValue`.
+## Lessons from the level up menu (`UI_BuildLevelUpMenu`, 0x005d90a0)
+
+- **Two conditions that lead to one block are not always `a || b`.** `if (a) { X } else if (b) { X }` gives the
+  same instructions and jumps, because VC6 merges the two copies of `X`. The scratch registers tell them apart:
+  with `||` the loads for `b` continue the rotation (`eax`, `ecx`, then `edx`), with the repeated block they
+  do not (`ecx` again), and everything after the merge is shifted too.
+- **`lea ecx, [ebx + eax + 254h]` and `[eax + ebx + 254h]`** have the same size, so only the byte check shows the
+  difference. For `m_akAttributes[i]` of the player, putting the player in a local variable before each read gave
+  the original's order. There is no fixed rule: the menu's second list has the same source and the other order.
+- **A constant kept in a stack slot over a loop** (`mov [esp+18h], 2` before it, `mov eax, [esp+18h]` inside)
+  is not a variable. VC6 moves a few constants out of a loop by itself, and which ones depends on the helpers
+  that are inlined there. Fix the calls around it instead of adding a variable.
+## Lessons from the options menu (`UI_BuildOptionsMenu`, 0x005fb660)
+
+- **The place of the test tells how a choice between two constants was written.** `dec eax; mov [w], 78h; jne;
+  mov [w], 0F8h` is a `switch` with one `case` and a `default`. With `int w = 120;` before the `switch` the
+  store comes before the `dec`. With a local for the tested value it is `cmp eax, 1`. With `if`/`else` or `?:`
+  there is no jump (`neg`, `sbb`, `and`, `add`).
+- `push ebp; mov ebp, esp` in a function without exception handling means that an inline function with
+  `__asm` was expanded in it. Here it is `FloatToInt` in `PackedColor`'s constructor. The locals are then
+  addressed from `ebp`, and the parameter's own slot is reused for later locals.
 ## A jump that passes an argument is the Processor Pack (`CriticalSection::Enter`, 0x00693f00)
 
 - `mov [esp+4],ecx; jmp [import]` is a call with an argument, turned into a

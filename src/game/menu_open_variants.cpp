@@ -59,22 +59,20 @@ void UI_TraceInventoryMenu(Element* pMenu) {
     g_kPlayerWeapons.RemoveAll();
 }
 
-// The options background is released at exit by the compiler-generated
-// destructor for this file-local pointer (0x005fa950).
-static NiPointer<NiRefObject> g_spOptionsBackground;    // 0x007d4f48
+// The game's version in the corner of the screen while the options menu is open.
+// The compiler-generated destructor for this pointer (0x005fa950) releases it at exit.
+static NiPointer<NiRefObject> g_spVersionText;          // 0x007d4f48
 
-extern "C" int g_g007c6cb0;                              // the renderer
+extern "C" int g_g007c6cb0;                              // the node that text on the screen is under
 extern UI_ID g_idMenuOptions;                            // 0x007d4f10
 extern UI_ID g_idMenuOptions_was_in_menu_mode;           // 0x007d4fb4
 extern UI_ID g_idMenuSwimFillBar;                        // 0x007d71d0
-extern bool g_bOptionsSavedWBuffer;                      // 0x007d4fe4: working name
+extern bool g_bScreenTextWasHidden;                      // 0x007d4fe4: working name
 extern bool g_bOptionsHidMenus;                          // 0x007d5004: working name
 
-// The renderer as far as it is used here: slot 20 is NiRenderer's
-// SetUseWBuffer, and slot 38 shows a picture behind the scene and returns the
-// one shown before. NiRenderer.h would renumber g_spOptionsBackground's
+// NiNode as far as it is used here. NiNode.h would renumber g_spVersionText's
 // initializer.
-class BackgroundRenderer {
+class ScreenTextNode {
 public:
     virtual void VirtualSlot00();
     virtual void VirtualSlot04();
@@ -96,7 +94,7 @@ public:
     virtual void VirtualSlot44();
     virtual void VirtualSlot48();
     virtual void VirtualSlot4C();
-    virtual void SetUseWBuffer(bool bUse);                                  // 0x50
+    virtual void SetAppCulled(bool bCulled);                                // 0x50
     virtual void VirtualSlot54();
     virtual void VirtualSlot58();
     virtual void VirtualSlot5C();
@@ -114,7 +112,7 @@ public:
     virtual void VirtualSlot8C();
     virtual void VirtualSlot90();
     virtual void VirtualSlot94();
-    virtual NiPointer<NiRefObject> SetBackground(NiRefObject* pTexture);    // 0x98: working name
+    virtual NiPointer<NiRefObject> DetachChild(NiRefObject* pChild);        // 0x98
 };
 
 class MenuModes {
@@ -123,7 +121,7 @@ public:
 };
 
 // Only the menu controller is needed here; world_controller.h would renumber
-// the initializer of g_spOptionsBackground.
+// the initializer of g_spVersionText.
 struct OptionsGame {
     char m_pad000[0x2E4];
     MenuModes* m_pMenuController;    // +0x2E4
@@ -131,10 +129,10 @@ struct OptionsGame {
 extern OptionsGame* g_pOptionsGame;    // 0x007c67dc
 
 bool __cdecl UI_DetachOptionsBackground(Element* pMenu) {   // 0x005fcb30
-    if (g_spOptionsBackground) {
-        ((BackgroundRenderer*)g_g007c6cb0)->SetBackground(g_spOptionsBackground);
-        ((BackgroundRenderer*)g_g007c6cb0)->SetUseWBuffer(g_bOptionsSavedWBuffer);
-        g_spOptionsBackground = 0;
+    if (g_spVersionText) {
+        ((ScreenTextNode*)g_g007c6cb0)->DetachChild(g_spVersionText);
+        ((ScreenTextNode*)g_g007c6cb0)->SetAppCulled(g_bScreenTextWasHidden);
+        g_spVersionText = 0;
     }
     if (pMenu) {
         PropertyKey kKey = *(PropertyKey*)&g_idMenuOptions_was_in_menu_mode;

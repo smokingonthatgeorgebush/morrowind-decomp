@@ -37,7 +37,7 @@ bool UI_VideoConfirmEvent(Element* pElement, int iEvent, int iA, int iB, Element
             g_pGame->ChangeResolution(g_pWorldController->m_iViewWidth,
                 g_pWorldController->m_iViewHeight, g_pWorldController->m_iBitDepth);
             if (!((g_pWorldController->m_pRenderer->GetCapabilityFlags() & 0x80) > 0)) {
-                g_pWorldController->m_pad0E4[0] = 0;
+                g_pWorldController->m_abFlagUnknownE4[0] = 0;
                 g_pWorldController->m_pShadowManager->SetUseRealtimeShadows(false);
             }
             if (g_pWorldController->m_pRenderer) g_pWorldController->m_pRenderer->SetRenderTarget(0);
