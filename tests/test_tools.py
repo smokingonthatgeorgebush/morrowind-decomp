@@ -21,6 +21,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -292,6 +293,18 @@ class RecipeCompilerTests(unittest.TestCase):
         units = load_units(path)
         self.assertEqual([u.compiler for u in units], ["vc6", "vc71"])
         self.assertEqual(units[1].flags, ["/O2", "/Os"])
+
+    def test_processor_pack_has_its_own_folder(self):
+        from mwtools.msvc import Toolchain, ToolchainMissing
+        root = Path(self.tmp.name) / "VC98"
+        (root / "Bin").mkdir(parents=True)
+        (root / "Bin" / "CL.EXE").touch()
+        with mock.patch.dict(os.environ, {"MW_MSVC_ROOT_VC6PP": str(root)}):
+            self.assertEqual(Toolchain.locate("vc6pp").vc98, root)
+        with mock.patch.dict(os.environ, {"MW_MSVC_ROOT": str(root)}):
+            os.environ.pop("MW_MSVC_ROOT_VC6PP", None)
+            with self.assertRaisesRegex(ToolchainMissing, "MW_MSVC_ROOT_VC6PP"):
+                Toolchain.locate("vc6pp")
 
     def test_unknown_compiler_is_rejected(self):
         from mwtools.msvc import Toolchain, ToolchainMissing
