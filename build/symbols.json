@@ -77,7 +77,6 @@
     "?UI_UpdateStatsPane@@YAXXZ": "0x006266d0",
     "?AddStackTile@InventoryData@@QAEPAVInventoryTile@@PAUItemStack@@HPAVInventory@@HHPAV2@@Z": "0x00632500",
     "_DirectSoundCreate@12": "0x00667356",
-    "?Enter@CriticalSection@@QAEXPBD@Z": "0x00693f00",
     "?CreateDefaultFileStream@@YAPAVFileStream@@PBDHI@Z": "0x00693f80",
     "?CreateObject@RootCollisionNode@@SAPAVNiObject@@XZ": "0x006a2d30",
     "?FindRootCollisionNode@@YAPAVNiNode@@PAVNiAVObject@@@Z": "0x006a3080",

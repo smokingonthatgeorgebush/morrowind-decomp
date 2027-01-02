@@ -5,7 +5,21 @@
 `Morrowind.exe` 1.6.1820 was linked with linker version 6.0 and imports the VC6 runtime DLLs (`MSVCRT.dll`, `MSVCP60.dll`). Byte-identical output needs the same compiler.
 
 The game code matches with **VC6 Service Pack 5** (`CL.EXE` 12.00.8804, `C2.DLL` 12.0.8966) and **`/O2 /Ob2 /G6 /GX /MD`**: `/Ob2` (inline any suitable function) and `/G6` (Pentium Pro scheduling) were confirmed by the Statistic class, where both change the generated code. Third-party libraries were built differently: most linked libjpeg units match **Visual C++ .NET 2002 (VC7.0, 13.00.9466)**, zlib 1.1.3 matches **Visual C++ .NET 2003 (VC7.1, 13.10.3077)** exactly (see [zlib.md](zlib.md) and [libjpeg.md](libjpeg.md)).
-The exe carries no Rich header, so the compiler build cannot be read from the file.
+NetImmerse was built with Service Pack 5 plus the **Visual C++ 6.0 Processor Pack** (`C2.DLL` 13.00.9044), without `/G6` (see [below](#the-processor-pack-for-netimmerse)).
+
+### The Rich header
+
+Disc copies of `Morrowind.exe` carry a Rich header, which counts the objects each compiler built. None was found in the Steam copy, which is wrapped in Steam's DRM stub. The main C++ compilers in the disc versions:
+
+| Stamp | Compiler | Game 1.2 / 1.3 / 1.6 | Construction Set 1.2 / 1.3 / 1.6 |
+|---|---|---|---|
+| `0x0b` / 8966 | VC6 Service Pack 5 | 204 / 206 / 206 | 67 / 68 / 68 |
+| `0x31` / 9044 | VC6 Service Pack 5 + Processor Pack | 225 / 225 / 225 | 223 / 223 / 223 |
+| `0x1d` / 9178 | earlier VC7 build | 67 / 67 / 67 | 0 / 0 / 0 |
+| `0x1d` / 9466 | VC7.0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| `0x60` / 3077 | VC7.1 | 0 / 0 / 0 | 0 / 0 / 0 |
+
+The header does not say which object a function came from. The VC7.0 and VC7.1 units in this project are byte-identical, but the original objects carry neither stamp.
 
 ### Why Service Pack 5
 
@@ -75,6 +89,31 @@ VC6 release, VC6 SP5, the VC6 Processor Pack, Watcom 10/11 and Borland C++
 5.5 were tried and all fail for zlib, most visibly on the 901-byte
 `huft_build`, which uses a calling convention VC6 never emits. See
 [zlib.md](zlib.md) and [libjpeg.md](libjpeg.md) for the per-file flags.
+
+## The Processor Pack for NetImmerse
+
+The Processor Pack is a Microsoft add-on for Visual C++ 6.0 Service Pack 5. It
+replaces the code generator, `C2.DLL`, with version 13.00.9044. NetImmerse
+(about `0x00693ec0`-`0x00727530`) was built with it and without `/G6`:
+
+- A last call that passes arguments can become a jump. Plain VC6 never
+  does this. See `CriticalSection::Enter` in [vc6-idioms.md](vc6-idioms.md).
+- After `fnstsw ax`, Service Pack 5 tests a float comparison with
+  `test ah,40h`, or with `test ah,1` or `test ah,41h` and `je`. The Processor
+  Pack uses `test ah,5` or `test ah,44h`, and without `/G6` also
+  `and eax,100h` or `and eax,4100h`. NetImmerse has none of the first kind and
+  the game code has none of the second.
+
+Units built with it carry `"compiler": "vc6pp"` and their own flags without
+`/G6` in `build/units.json`. Make a copy of the Service Pack 5 folder, apply
+the Processor Pack (`vcpp5.exe`) to the copy, and point the tools at it:
+
+```sh
+export MW_MSVC_ROOT_VC6PP="$HOME/vc6pp/VC98"   # folder containing Bin/CL.EXE
+```
+
+Keep the plain Service Pack 5 folder for game code. The Processor Pack is
+proprietary and is not distributed here.
 
 ## Visual C++ .NET 2002 for libjpeg
 
