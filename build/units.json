@@ -35,6 +35,16 @@
       ]
     },
     {
+      "source": "src/game/data_handler_update_sounds.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0048b000",
+          "name": "?UpdateSounds@DataHandler@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_barter_build.cpp",
       "module": "game",
       "functions": [
@@ -273,6 +283,16 @@
       ]
     },
     {
+      "source": "src/game/menu_repair_click.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0060e260",
+          "name": "?UI_RepairClickItem@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_repair_show.cpp",
       "module": "game",
       "functions": [
@@ -419,6 +439,16 @@
         {
           "address": "0x00584850",
           "name": "?PlaceChildren@Element@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_sky_fog_colors.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0043e000",
+          "name": "?UpdateSkyAndFogColors@WeatherController@@QAEXM@Z"
         }
       ]
     },
