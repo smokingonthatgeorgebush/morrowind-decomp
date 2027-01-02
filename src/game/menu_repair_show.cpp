@@ -15,6 +15,7 @@
 #include <game/ui_element_layout.h>
 #include <game/ui_parts.h>
 #include <game/world_controller.h>
+#include <game/data_handler.h>   // its declarations keep the compiler's load order
 
 extern UI_ID g_idMenuRepair;                  // 0x007d596c
 extern UI_ID g_idMenuRepair_ListNumber;       // 0x007d59bc

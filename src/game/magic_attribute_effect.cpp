@@ -3,7 +3,7 @@
 #include <typeinfo.h>
 // With this header first among the game headers, VC6 looks up the target
 // before the player in the health bar comparisons.
-#include <game/dialogue.h>   // its declarations keep the compiler's load order
+#include <game/sound.h>   // its declarations keep the compiler's load order
 #include <game/world_controller.h>
 #include <game/alchemy.h>
 #include <game/magic_effect.h>
