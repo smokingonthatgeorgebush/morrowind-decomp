@@ -139,6 +139,16 @@
       ]
     },
     {
+      "source": "src/game/menu_map_notes.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e99c0",
+          "name": "?UI_UpdateMapNotes@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_race_sex_build.cpp",
       "module": "game",
       "functions": [
