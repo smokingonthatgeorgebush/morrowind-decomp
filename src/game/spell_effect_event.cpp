@@ -1,6 +1,7 @@
 // SpellEffectEvent: one frame of a magic effect that changes a value of its target.
 #include <stdio.h>
 #include <stdlib.h>
+#include <game/growing_array.h>   // its declarations keep the compiler's load order
 #include <game/world_controller.h>
 #include <game/actor.h>
 #include <game/alchemy.h>

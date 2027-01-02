@@ -4664,3 +4664,26 @@ neither how many copies the source has nor the order they were written in.
 - **`mov eax, [eax*4 + table]` where the draft uses a second register** is an `int` local for the table's value:
   `int iName = g_aiMagicEffectNameSettings[i]; GetGameSettingValue(iName)`. The register that is saved this way
   shifts the choice of scratch registers for the rest of the function.
+## Lessons from an element's image (`Element::UpdateImageContent`, 0x0057dca0)
+
+- **Where a saved register is reloaded tells where an inlined function takes its
+  variable.** The original had `mov ebx,[ebp-14h]` where ours kept the node in
+  `edi`, and that one choice moved constants and import addresses in other
+  registers far above and below. In the original `mov edi,esi` stood *before* the
+  call in the inlined `GetFilename`: `Element* p = this;` comes first and the
+  `for` loop has no initialiser of its own. The two forms compile to the same
+  bytes as a function of their own, so a match there doesn't say which is right.
+- **Real members schedule differently from a struct laid over a pad.** Six `int`
+  members in the header fixed the order of loads and stores that
+  `((Box*)p->m_pad09C)->m_iMinX` got wrong.
+- **A getter inside a getter keeps the intermediate pointer's own register**:
+  `GetTexturePoints(GetData(pShape))` loads the data again for each use, as the
+  original does.
+- **Getters for some reads and not for others** decide the last scratch registers.
+  With `GetMaxY(this) - m_iNodeMinY` the minimum is loaded first, into `ecx`; with
+  both as members the maximum is. Try each operand on its own.
+- **Write the loop test the way the bounds check has it.** `GetSize() > i` in the
+  loop head lets VC6 see that `GetAt`'s `size <= i` is settled, and jump past it.
+- **A wrong boundary in `build/function_index.json` hides most of a function.** This
+  one was listed as two. A piece that starts without a prologue belongs to the one
+  before it.

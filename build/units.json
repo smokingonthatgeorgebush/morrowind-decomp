@@ -8984,6 +8984,16 @@
       ]
     },
     {
+      "source": "src/game/ui_element_image.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0057dca0",
+          "name": "?UpdateImageContent@Element@@QAE_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_element_inherited.cpp",
       "module": "game",
       "functions": [

@@ -7,21 +7,6 @@
 #include <stdlib.h>
 #include <game/ui.h>
 
-// The box of an element's scene node, relative to the element (MWSE nodeMinX to
-// nodeMaxY). ui.h still has it as m_pad09C.
-struct ElementNodeBox {
-    int m_iMinX;   // +0x9C
-    int m_iMaxX;   // +0xA0
-    int m_iMinY;   // +0xA4
-    int m_iMaxY;   // +0xA8
-    int m_iCachedOffsetX;   // +0xAC: working names
-    int m_iCachedOffsetY;   // +0xB0
-};
-
-static inline const ElementNodeBox& GetNodeBox(const Element* pElement) {
-    return *(const ElementNodeBox*)pElement->m_pad09C;
-}
-
 // How an element places its scene node. ui.h still has it as m_pad138.
 struct ElementNodePlace {
     Property m_eScale;   // +0x138: UI_PROPERTY_SCALE

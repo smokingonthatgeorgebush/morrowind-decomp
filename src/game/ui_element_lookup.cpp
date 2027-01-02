@@ -102,22 +102,22 @@ bool Element::GetMemberProperty(Property eProperty, unsigned char ucType, Elemen
             pValue->m_iInteger = m_iCachedOffsetY;
             break;
         case UI_PROPERTY_NODE_MIN_X:
-            pValue->m_iInteger = GetNodeBox(this).m_iMinX;
+            pValue->m_iInteger = m_iNodeMinX;
             break;
         case UI_PROPERTY_NODE_MAX_X:
-            pValue->m_iInteger = GetNodeBox(this).m_iMaxX;
+            pValue->m_iInteger = m_iNodeMaxX;
             break;
         case UI_PROPERTY_NODE_MIN_Y:
-            pValue->m_iInteger = GetNodeBox(this).m_iMinY;
+            pValue->m_iInteger = m_iNodeMinY;
             break;
         case UI_PROPERTY_NODE_MAX_Y:
-            pValue->m_iInteger = GetNodeBox(this).m_iMaxY;
+            pValue->m_iInteger = m_iNodeMaxY;
             break;
         case UI_PROPERTY_CACHED_NODE_OFFSET_X:
-            pValue->m_iInteger = GetNodeBox(this).m_iCachedOffsetX;
+            pValue->m_iInteger = m_iNodeOffsetX;
             break;
         case UI_PROPERTY_CACHED_NODE_OFFSET_Y:
-            pValue->m_iInteger = GetNodeBox(this).m_iCachedOffsetY;
+            pValue->m_iInteger = m_iNodeOffsetY;
             break;
         // The members for the sides have MWSE's names, which are not the engine's.
         case UI_PROPERTY_BORDER:

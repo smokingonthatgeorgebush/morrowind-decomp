@@ -19,14 +19,13 @@ struct ElementPairVector : public std::vector<Pair> {
 namespace {
 
 static inline void ResetNodeBounds(Element& kElement) {
-    ElementNodeBox& kBox = *reinterpret_cast<ElementNodeBox*>(kElement.m_pad09C);
-    int* piLimits = reinterpret_cast<int*>(kElement.m_pad09C);
-    kBox.m_iMinX = INT_MIN;
+    int* piLimits = &kElement.m_iNodeMinX;
+    kElement.m_iNodeMinX = INT_MIN;
     piLimits[1] = INT_MAX;
-    kBox.m_iMinY = INT_MIN;
+    kElement.m_iNodeMinY = INT_MIN;
     piLimits[3] = INT_MAX;
-    kBox.m_iCachedOffsetX = 0;
-    kBox.m_iCachedOffsetY = 0;
+    kElement.m_iNodeOffsetX = 0;
+    kElement.m_iNodeOffsetY = 0;
 }
 
 } // namespace
