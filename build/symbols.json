@@ -2793,7 +2793,6 @@
     "?FUN_00595270@@YAXH@Z": "0x00595270",
     "?FUN_0061db40@@YAXXZ": "0x0061db40",
     "?UI_ApplyClassInput@@YAXHHHHH@Z": "0x005c7fc0",
-    "?UI_BuildStatMenuLayout@@YAXPAVElement@@@Z": "0x00624dc0",
     "?UI_ShowStatAttributeHelp@@YA_NHHHHPAVElement@@@Z": "0x00627a40",
     "?UI_ShowStatCharacterHelp@@YA_NHHHHPAVElement@@@Z": "0x006273d0",
     "?UI_LayoutStatMenu@@YAXXZ": "0x00628de0",
