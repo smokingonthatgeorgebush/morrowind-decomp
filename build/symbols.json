@@ -3856,6 +3856,7 @@
     "?AttachAffectedNode@SkyLight@@QAEXPAVNiNode@@@Z": "0x006f3790",
     "??8WindVector@@QBE_NABU0@@Z": "0x00442270",
     "??0WindVector@@QAE@MMM@Z": "0x004057e0",
+    "??4WeatherColor@@QAEAAU0@ABU0@@Z": "0x0040a7e0",
     "??4WindVector@@QAEAAU0@ABU0@@Z": "0x0040a7e0",
     "??4SkyRootPoint@@QAEAAU0@ABU0@@Z": "0x0040a7e0",
     "?IsPrecipitating@WeatherController@@QAE_NH@Z": "0x00452ae0",

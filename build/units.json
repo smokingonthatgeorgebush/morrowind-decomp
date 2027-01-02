@@ -309,6 +309,16 @@
       ]
     },
     {
+      "source": "src/game/weather_sky_fog_colors.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0043e000",
+          "name": "?UpdateSkyAndFogColors@WeatherController@@QAEXM@Z"
+        }
+      ]
+    },
+    {
       "source": "src/ni/ni_point3.cpp",
       "module": "game",
       "functions": [

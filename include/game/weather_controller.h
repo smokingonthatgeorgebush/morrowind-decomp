@@ -91,6 +91,13 @@ struct WeatherColor {
         kResult.b *= fScale;
         return kResult;
     }
+    WeatherColor operator-(const WeatherColor& kOther) const {
+        WeatherColor kResult(*this);
+        kResult.r -= kOther.r;
+        kResult.g -= kOther.g;
+        kResult.b -= kOther.b;
+        return kResult;
+    }
     WeatherColor operator+(const WeatherColor& kOther) const {
         WeatherColor kResult(*this);
         kResult.r += kOther.r;
@@ -388,6 +395,8 @@ public:
     float GetSunGlareFade(float fGameHour);             // 0x00442570
     // The sky dome's gradient, between two colours.
     void SetSkyColors(WeatherColor kColor0, WeatherColor kColor1);   // 0x0043ba40
+    // The colours of the sky and the fog at an hour.
+    void UpdateSkyAndFogColors(float fGameHour);             // 0x0043e000
     void SetCloudLayerAlpha(class SkyShape* pShape, float fAlpha);   // 0x0043d400
     void CreateSkyLight();                 // 0x0043bb50
     void LoadMoons();                      // 0x0043ce50
