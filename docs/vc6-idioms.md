@@ -4940,3 +4940,21 @@ first statement gives the early load, the registers and the frame.
   Which loop gets which depends on how many inlined getters and locals come before it, so get everything
   else right first and then look at the getters.
 - `push` of an address in `.bss` where `""` is expected, and not the program's shared empty string, is a named variable.
+
+## Lessons from the sky and fog colours (`WeatherController`, 0x0043e000)
+
+The function does the same colour blend eight times, with small colour operators that return by value.
+
+- **The stack slots of the temporaries show where a statement ended.** VC6 gives every temporary of one statement its
+  own slot and uses the slots again in the next statement. The original needs five colour slots. Written as
+  `a + (b - a) * f` in one statement the blend needs eight. Three statements (`kChange = b - a; kChange *= f;
+  kColor = a + kChange;`) need five. Compare the frame size first, then list the slots passed to each call.
+- **A result that is multiplied from one slot into another** (`fld [3c]; fmul; fstp [30]`) is an assignment to a
+  variable declared earlier, followed by `*=`. Declaring the variable with the difference multiplies in place.
+- **The order of the calls in `b() - a()` depends on what is around it.** Alone it calls `a` first, and so does
+  `f * (b() - a())`. `(b() - a()) * f` calls `b` first. None of the ways to write the operators changed that.
+- **Where the copies turn into calls counts the inline calls.** A constructor inside an operator gets a share of the
+  budget, and each inline call later in the function lowers that share. Here it took exactly one more inline call
+  between the sky and the fog half: the fog has its own `kChange`, and declaring that calls the empty constructor.
+- **A plain `float` with the lowest slot, used in every block,** was declared once before the first block. Declared in
+  each block it took a slot further up.
