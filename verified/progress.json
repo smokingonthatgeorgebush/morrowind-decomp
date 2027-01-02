@@ -1,0 +1,135 @@
+{
+  "generated": "2027-01-02T13:13:20Z",
+  "target": "Morrowind.exe 1.6.1820",
+  "total": {
+    "functions": 31108,
+    "bytes": 3210230
+  },
+  "matched": {
+    "functions": 24740,
+    "bytes": 1911551
+  },
+  "units": 2401,
+  "by_section": [
+    {
+      "section": ".text",
+      "functions": 30941,
+      "bytes": 3152240,
+      "matched_functions": 24727,
+      "matched_bytes": 1911492
+    },
+    {
+      "section": "TAKEOUT_",
+      "functions": 167,
+      "bytes": 57990,
+      "matched_functions": 13,
+      "matched_bytes": 59
+    }
+  ],
+  "by_module": [
+    {
+      "module": "game",
+      "functions": 23161,
+      "bytes": 1834891
+    },
+    {
+      "module": "libjpeg",
+      "functions": 175,
+      "bytes": 41394
+    },
+    {
+      "module": "libpng",
+      "functions": 80,
+      "bytes": 14741
+    },
+    {
+      "module": "library",
+      "functions": 1104,
+      "bytes": 9819
+    },
+    {
+      "module": "zlib",
+      "functions": 21,
+      "bytes": 7556
+    },
+    {
+      "module": "d3dx",
+      "functions": 121,
+      "bytes": 2666
+    },
+    {
+      "module": "netimmerse",
+      "functions": 76,
+      "bytes": 474
+    },
+    {
+      "module": "ni",
+      "functions": 2,
+      "bytes": 10
+    }
+  ],
+  "by_kind": [
+    {
+      "kind": "hand-written",
+      "functions": 3832,
+      "bytes": 1427329
+    },
+    {
+      "kind": "initialisers",
+      "functions": 17442,
+      "bytes": 380108
+    },
+    {
+      "kind": "libjpeg",
+      "functions": 172,
+      "bytes": 38236
+    },
+    {
+      "kind": "generated",
+      "functions": 1136,
+      "bytes": 19714
+    },
+    {
+      "kind": "libpng",
+      "functions": 80,
+      "bytes": 14741
+    },
+    {
+      "kind": "eh-cleanup",
+      "functions": 1017,
+      "bytes": 9962
+    },
+    {
+      "kind": "zlib",
+      "functions": 21,
+      "bytes": 7556
+    },
+    {
+      "kind": "asm-matched",
+      "functions": 830,
+      "bytes": 7347
+    },
+    {
+      "kind": "vendor",
+      "functions": 3,
+      "bytes": 3158
+    },
+    {
+      "kind": "d3dx-support",
+      "functions": 123,
+      "bytes": 2694
+    },
+    {
+      "kind": "netimmerse",
+      "functions": 84,
+      "bytes": 706
+    }
+  ],
+  "wip": [
+    {
+      "address": "0x00636210",
+      "file": "src/game/menu_dialog_event_checks.cpp",
+      "note": "a topic-menu event filter, same shape as the filters"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "name": "smokingonthatgeorgebush",
+    "login": "smokingonthatgeorgebush",
+    "avatar": "https://avatars.githubusercontent.com/u/360541823?s=56",
+    "functions": 24228,
+    "bytes": 1357262,
+    "with": [
+      {
+        "name": "Claude Opus 5.5",
+        "bytes": 501563
+      },
+      {
+        "name": "Claude Opus 5.6",
+        "bytes": 286038
+      },
+      {
+        "name": "Claude Sonnet 5.5",
+        "bytes": 246315
+      },
+      {
+        "name": "Claude Code",
+        "bytes": 219404
+      },
+      {
+        "name": "Claude Sonnet 5.6",
+        "bytes": 27758
+      },
+      {
+        "name": "DeepSeek Flash",
+        "bytes": 11314
+      },
+      {
+        "name": "Claude Opus 5",
+        "bytes": 2752
+      },
+      {
+        "name": "DeepSeek V4 Pro",
+        "bytes": 210
+      }
+    ]
+  },
+  {
+    "name": "Artificial-Sweetener",
+    "login": "Artificial-Sweetener",
+    "avatar": "https://avatars.githubusercontent.com/u/191551626?s=56",
+    "functions": 512,
+    "bytes": 554289,
+    "with": [
+      {
+        "name": "GPT-6.3 Astra",
+        "bytes": 374324
+      },
+      {
+        "name": "Claude Opus 5.6",
+        "bytes": 322763
+      },
+      {
+        "name": "GPT-6.2 Sol",
+        "bytes": 226458
+      },
+      {
+        "name": "Claude Fable 5.2",
+        "bytes": 11645
+      }
+    ]
+  }
+]
