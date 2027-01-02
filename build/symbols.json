@@ -2770,7 +2770,6 @@
     "?SetNodeEffectColorVoid@@YAXPAVNiNode@@PBK@Z": "0x0047bf50",
     "?ApplyNodeGlowTexture@@YAXPAVNiNode@@PAVSourceTexture@@PAV?$NiTMapBase@PAXPAX@@@Z": "0x0047bce0",
     "??_7?$NiTMapBase@PAXPAX@@6B@": "0x00747758",
-    "?DisplayObjectTooltip@MenuInputController@@QAEXPAX0H@Z": "0x00590d90",
     "?erase@?$vector@UFrameCall@@V?$allocator@UFrameCall@@@std@@@std@@QAEPAUFrameCall@@PAU3@@Z": "0x00593000",
     "?GetCursor@MouseController@@QAE?AV?$NiPointer@VNiNode@@@@H@Z": "0x004773d0",
     "?GetCursorRoot@MouseController@@QAE?AV?$NiPointer@VNiNode@@@@XZ": "0x004090e0",

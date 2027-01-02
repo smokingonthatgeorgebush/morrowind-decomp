@@ -4958,3 +4958,17 @@ The function does the same colour blend eight times, with small colour operators
   between the sky and the fog half: the fog has its own `kChange`, and declaring that calls the empty constructor.
 - **A plain `float` with the lowest slot, used in every block,** was declared once before the first block. Declared in
   each block it took a slot further up.
+
+## A check written in both branches decides two stack slots (`DisplayObjectTooltip`, 0x00590d90)
+
+Everything in this function matched except two locals, `pMobile` and `pTitle`, which had each other's stack slot.
+
+- **Count how often each variable is used in memory, including code that disappears later.** VC6 gives out slots in
+  the order of these counts, and a tie goes to the variable that reaches the count first. The original shows three
+  uses of each variable, yet only four counted uses of `pMobile` give its slots.
+- **The fourth use is a check that stands in both branches of an `if`.** The werewolf check is called at the end of
+  the branch for objects in the world and again in the `else`. VC6 counts both copies, hands out the slots, and then
+  merges the copies, so nothing in the code shows the second one. One call after the `if` gives the swapped slots.
+- **Both copies have to compile to the same instructions, or they stay apart.** The branch for the world had the
+  address of the object's type in a register already, and its copy of the check used that. Reading the object through
+  a reference in that branch made VC6 work the address out again, as in the other branch.

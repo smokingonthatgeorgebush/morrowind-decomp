@@ -139,6 +139,16 @@
       ]
     },
     {
+      "source": "src/game/menu_object_tooltip.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00590d90",
+          "name": "?DisplayObjectTooltip@MenuInputController@@QAEXPAX0H@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_race_sex_build.cpp",
       "module": "game",
       "functions": [
