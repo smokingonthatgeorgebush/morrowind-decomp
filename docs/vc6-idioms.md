@@ -4915,3 +4915,13 @@ first statement gives the early load, the registers and the frame.
   the jump only if both arms chose the same scratch register. Each inline getter
   that returns the value moves that choice on by one, so `GetKeyframes(p)` in
   place of `p->m_pKeyframes` earlier in the branch decides whether the loads join.
+## Lessons from clicking an item to repair (`UI_RepairClickItem`, 0x0060e260)
+
+- **`fild [max]; fcomp [charge]` can come from `charge >= max`.** With an `unsigned short` on one side VC6
+  converts that side first whichever way the comparison is written, so the jump does not show the order. The
+  integer loads do. `if (pData->m_fCharge >= pEnchantment->m_usMaxCharge)` loads the pointers to `m_fCharge`
+  before the `mov cx, [max]`, and `max <= charge` loads them after it. This needs the enchantment in a local or
+  the limit from an inline getter. With `pObject->GetEnchantment()->m_usMaxCharge` inside the comparison the
+  charge is read before the call.
+- **Two locals with each other's stack slot can be one variable too many.** Three tile lookups that follow each
+  other used one `pTile`. Giving the later ones their own names swapped the slots of the tile and the player.

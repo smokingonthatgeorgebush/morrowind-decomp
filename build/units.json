@@ -273,6 +273,16 @@
       ]
     },
     {
+      "source": "src/game/menu_repair_click.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0060e260",
+          "name": "?UI_RepairClickItem@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_repair_show.cpp",
       "module": "game",
       "functions": [
