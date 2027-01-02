@@ -58,7 +58,8 @@ struct SoundBuffer {
     DWORD m_dwSize;                       // +0x24: buffer size in bytes
     char m_unknown28[4];
     WAVEFORMATEX* m_pFormat;              // +0x2C
-    char m_unknown30[0x14];
+    char m_unknown30[0x10];
+    unsigned int m_uiFlags40;             // +0x40: bit 0 = moves the mouth of who it plays on
     void* m_pData;                        // +0x44
     long m_lVolumeOffset;                 // +0x48: subtracted from the volume, in hundredths of dB
     unsigned char m_ucVolume;             // +0x4C: 0-255
