@@ -2747,7 +2747,6 @@
     "?g_bMessageKeepMenuMode@@3_NA": "0x007d49e8",
     "?UI_ConfirmEvent5F0C60@@YA_NPAVElement@@HHH0@Z": "0x005f0c60",
     "?UI_BuildAudioMenu@@YAXPAVElement@@@Z": "0x005a10d0",
-    "?UI_BuildPrefsMenu@@YAXPAVElement@@@Z": "0x00600fd0",
     "?UI_BuildControlsMenu@@YAXPAVElement@@@Z": "0x005bb9f0",
     "?UI_BuildVideoMenu@@YAXPAVElement@@@Z": "0x006372a0",
     "?UI_ShowClassChoiceMenu@@YAXXZ": "0x005b0870",

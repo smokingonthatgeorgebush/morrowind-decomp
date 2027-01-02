@@ -119,6 +119,16 @@
       ]
     },
     {
+      "source": "src/game/menu_prefs_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00600fd0",
+          "name": "?UI_BuildPrefsMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_world_pointer.cpp",
       "module": "game",
       "functions": [
