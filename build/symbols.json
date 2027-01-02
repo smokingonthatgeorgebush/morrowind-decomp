@@ -2817,6 +2817,7 @@
     "?UI_BuildInputMenu@@YAXPAVElement@@@Z": "0x005c7bf0",
     "?FUN_0061f490@@YAXPAVElement@@@Z": "0x0061f490",
     "?UI_SetUpQuickMenu@@YAXPAVElement@@@Z": "0x00606600",
+    "?UI_QuickKeyHelp@@YA_NPAVElement@@HHH0@Z": "0x00607bc0",
     "?g_iQuickSlotPending@@3HA": "0x007b9ce8",
     "?SetIcon@Alchemy@@QAEXPBD@Z": "0x004d3660",
     "?UI_RefreshAlchemyMenu@@YAXXZ": "0x0059e120",

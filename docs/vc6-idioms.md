@@ -4763,3 +4763,12 @@ inline calls are still to come.
 
   The reverse also happens: `(fDelay / 2.0f) * 100.0f` in one expression has
   the step, and a local for the first half removes it.
+## Lessons from the quick keys menu (`UI_BuildQuickMenu`, 0x006067b0)
+
+- **The same constant stored to two members, with the next call's `push`
+  between the stores,** comes from two inline setters
+  (`SetWidthProportional(pMenu, -1.0f); SetHeightProportional(pMenu, -1.0f);`).
+  Two plain assignments, a chained one or one setter for both keep the stores
+  together after the `push`.
+- **A parameter that is loaded before the first call although it is first
+  tested after it** was copied to a local at the top of the function.
