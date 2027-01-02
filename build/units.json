@@ -169,6 +169,28 @@
       ]
     },
     {
+      "source": "src/game/synthesis_filter.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0045a910",
+          "name": "??0SynthesisFilter@@QAE@M@Z"
+        },
+        {
+          "address": "0x0045a980",
+          "name": "?compute_new_v@SynthesisFilter@@AAEXXZ"
+        },
+        {
+          "address": "0x0045b860",
+          "name": "?compute_pcm_samples@SynthesisFilter@@AAEXPAVObuffer@@@Z"
+        },
+        {
+          "address": "0x0045c860",
+          "name": "?calculate_pcm_samples@SynthesisFilter@@QAEXPAVObuffer@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/weather_controller_constructor.cpp",
       "module": "game",
       "functions": [
@@ -9384,10 +9406,6 @@
         {
           "address": "0x004277d0",
           "name": "?FreeBuffers@TwoBuffers@@QAEXXZ"
-        },
-        {
-          "address": "0x0045c8c0",
-          "name": "??0BigBuffer@@QAE@XZ"
         },
         {
           "address": "0x004a9960",

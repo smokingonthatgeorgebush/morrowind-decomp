@@ -31,14 +31,3 @@ void TwoBuffers::FreeBuffers() {
     }
     if (m_pcSecond) delete m_pcSecond;
 }
-
-struct BigBuffer {
-    int m_iUsed;                                // +0x00
-    char* m_pcData;                             // +0x04
-    BigBuffer();                                // 0x0045c8c0
-};
-
-BigBuffer::BigBuffer() {
-    m_pcData = (char*)operator new(0x900);
-    m_iUsed = 0;
-}

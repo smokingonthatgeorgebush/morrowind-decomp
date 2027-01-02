@@ -4495,6 +4495,19 @@ neither how many copies the source has nor the order they were written in.
 - **A key read into a local of an inline getter** (`PropertyKey kKey = ...; return
   pElement->GetProperty(kKey, ...)`) moves the scratch registers on by one compared with passing the
   key directly.
+## Lessons from the MP3 decoder's synthesis filter (0x0045a910-0x0045c8bd)
+
+- **The order of the terms in a long floating-point sum is VC6's, not the source's.** It sorts the
+  terms by its internal numbers, and every earlier temporary in the function shifts those. Rewriting
+  the sum changes nothing. What comes before it does: a loop variable declared in each `for` instead of
+  once for all of them, or `position++; position %= 1152;` instead of `position = (position + 1) %
+  1152;`. When one copy of a repeated block matches and the others do not, look for a wrong number of
+  temporaries in the block.
+- **The same holds for which operand of an addition is loaded first.** Here all sixteen sums load the
+  later sample first once the array is read through a local pointer (`const real* s = samples;`).
+- **A value left on the x87 stack for a long time** is easy to read as the wrong variable. `fxch; fchs;
+  fstp [a]; fstp [b]` stores two different values, `-p[0]` and `p[1]`. Count what is on the stack before
+  taking it for one value used twice.
 
 ## Lessons from Game::Initialize (0x00417880)
 
