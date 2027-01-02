@@ -219,6 +219,16 @@
       ]
     },
     {
+      "source": "src/game/script_resolve_references.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004fdb00",
+          "name": "?ResolveReferences@Script@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_variable_type.cpp",
       "module": "game",
       "functions": [
