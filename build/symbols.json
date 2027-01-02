@@ -3028,7 +3028,6 @@
     "?GetSettingText@RestSettings@@QAEPBDH@Z": "0x0040f930",
     "?ShowMessage@@YAPAXPBD0_N@Z": "0x005f90c0",
     "?PlayMenuClick@MenuController@@QAEXXZ": "0x005984c0",
-    "?UI_UpdateMapMarkers@@YA_NPAVElement@@H@Z": "0x005ebca0",
     "??1OwnedPayload@@QAE@XZ": "0x0055c0e0",
     "?GetFirst@CellMap@@QAEPAUCellEntry@@XZ": "0x004f1ab0",
     "?FindReference@CellInterior@@QAEPAXPAX@Z": "0x004dc440",
@@ -3293,7 +3292,6 @@
     "?UI_MoveBarterTile@@YAXPAVInventoryTile@@HPAVElement@@@Z": "0x005a4310",
     "?SetLink@UI_LinkHolder@@QAEXFPAVElement@@@Z": "0x00642400",
     "?Split@UI_TileSplitter@@QAEPAVInventoryTile@@PAPAV2@H@Z": "0x00632ae0",
-    "?UI_MapUpdateCells@@YA_NPAVElement@@@Z": "0x005ec250",
     "?UI_MapUpdatePlayer@@YA_NPAVElement@@@Z": "0x005eb8c0",
     "?IsPointInside@UI_HitTest@@QAE_NPAH0HHHHH@Z": "0x00586ba0",
     "?UI_ScrollStepForward@@YA_NPAVElement@@HHH0@Z": "0x00649bb0",
@@ -4078,6 +4076,12 @@
     "?g_uiStartTime@@3IA": "0x007c6dfc",
     "_?s_bQuickSavePending@?EI@??UpdateFrame@Game@@QAEXXZ@4_NA": "0x007c6edc",
     "_?s_bQuickSaveNameRead@?EI@??UpdateFrame@Game@@QAEXXZ@4_NA": "0x007c6ed4",
-    "_?s_acQuickSaveName@?EI@??UpdateFrame@Game@@QAEXXZ@4PADA": "0x007c6e60"
+    "_?s_acQuickSaveName@?EI@??UpdateFrame@Game@@QAEXXZ@4PADA": "0x007c6e60",
+    "?Assign@MarkerRotation@@QAEXABVNiMatrix3@@@Z": "0x006e93d0",
+    "?g_pMapInterior@@3PAVCell@@A": "0x007d479c",
+    "?g_kMapExitPosition@@3VNiPoint3@@A": "0x007d4610",
+    "?g_pMapExit@@3PAVCell@@A": "0x007d47a0",
+    "?AdjustMapPosition@@YAXPAMH@Z": "0x005ed190",
+    "??D@YA?AVNiPoint3@@ABV0@ABVNiMatrix3@@@Z": "0x006e8290"
   }
 }
