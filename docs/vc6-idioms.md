@@ -3484,6 +3484,14 @@ Also there:
   (`CreateDefaultSquares`, 0x004cbc50).
 - **Three products stored before three sums** are a colour of their own, a local in
   each branch (`Landscape::DrawOnWorldMap`, 0x004ce800).
+- **A compare with memory where you get `mov ecx, [x]; cmp edi, ecx`** can come from calls that two branches end
+  with. In `Landscape::BlendTextureAt` (0x004cd460) the last `if`/`else` sets four vertices in each branch and three of
+  them are the same. With those three written once after it, VC6 keeps `pNorthWest` in `ecx` from an earlier test to
+  this one. Written out in both branches the code is the same size, but each test reads the stack.
+- **`NiPoint3 kLand; kLand = node->GetWorldPosition();`** copies x and y through integer registers and leaves z on the
+  FPU stack. `NiPoint3 kLand = ...` copies all three through a pointer.
+- A local for the mesh data (`pData = pShape->m_pData; pColors = pData->m_pColors;`) set the registers of the three
+  texture lookups after it.
 
 ## Lessons from MagicSourceInstance::Process
 
