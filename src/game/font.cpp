@@ -28,7 +28,7 @@ Font::~Font() {
     delete m_pcName;
 }
 
-void Font::GetTextExtent(const char* pcText, float* pfWidth, float* pfHeight, int iMaxLines, int iUnused, bool bUseFontSize) {
+void Font::GetTextExtent(const char* pcText, float* pfWidth, float* pfHeight, int iMaxLines, float fUnusedWidth, bool bUseFontSize) {
     *pfWidth = 0;
     *pfHeight = 0;
     if (bUseFontSize) *pfHeight = m_fLineHeight - m_pData->m_fFontSize;
