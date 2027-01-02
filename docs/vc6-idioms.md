@@ -4655,3 +4655,16 @@ neither how many copies the source has nor the order they were written in.
 - NetImmerse code, `CriticalSection` included, was built with the Processor
   Pack and without `/G6`. Give its units `"compiler": "vc6pp"` and flags
   without `/G6` in `build/units.json`.
+
+## Lessons from the repair menu (`UI_ShowRepairMenu`, 0x0060d580)
+
+- **The order of neighbouring reloads follows the order in which the variables were numbered.** At the end of a
+  block VC6 reloads the variables it had put on the stack, lowest internal number first. Constants and addresses
+  get the first numbers. The ones that are not worth a register give theirs back, and the named variables take
+  those in the order in which they first appear. Variables of inlined functions come after all of them.
+- So when three `mov reg, [esp+x]` at the end of a loop are right except for their order, look at where the
+  variable that is reloaded too early gets its value. Here `pStacks` had to come after `j`. Setting it with
+  `pStacks = player->GetItemStacks(); pStacks->GetFirst();` gave it an early number. An inline helper that does
+  both and returns its own local gave it a late one, with the same instructions.
+- The numbers that are given back depend on symbol numbers modulo 64, so one more or one fewer declaration
+  before the function can swap the same reloads. Settle the source first, then the includes.
