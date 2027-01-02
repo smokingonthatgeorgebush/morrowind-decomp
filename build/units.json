@@ -79,6 +79,16 @@
       ]
     },
     {
+      "source": "src/game/menu_multi_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f3180",
+          "name": "?UI_BuildMultiMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_stat_review_layout.cpp",
       "module": "game",
       "functions": [

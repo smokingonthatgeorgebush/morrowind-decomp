@@ -3625,6 +3625,9 @@ everywhere, so look at the structure with registers and slots masked first.
 - **Step to the next node on both ways out of a loop body.** `if (!changed) { p = Next(p);
   continue; } ...; p = Next(p);` is merged into the same code as a `for`, but the node is used
   more often and gets its register first (the cells in `WriteRecords`).
+- **One variable for the parts that play the same role** (`pBorder` for every bordered frame in
+  `UI_BuildMultiMenu`), when the code is right but the stack slots are not. A variable keeps one slot
+  for its whole life; with a variable per frame, each got a slot of its own or an argument's.
 - **One variable for a value that is computed again and again** (`iPercent` for the loading bar)
   gets the first stack slot; a new one in each inline copy goes behind the others.
 - **The depth of an inline getter decides the order of a long sum.** `GetGlobalCount(this)`, which
