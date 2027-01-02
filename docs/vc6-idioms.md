@@ -4668,3 +4668,14 @@ neither how many copies the source has nor the order they were written in.
   both and returns its own local gave it a late one, with the same instructions.
 - The numbers that are given back depend on symbol numbers modulo 64, so one more or one fewer declaration
   before the function can swap the same reloads. Settle the source first, then the includes.
+
+## Lessons from clicking an item to repair (`UI_RepairClickItem`, 0x0060e260)
+
+- **`fild [max]; fcomp [charge]` can come from `charge >= max`.** With an `unsigned short` on one side VC6
+  converts that side first whichever way the comparison is written, so the jump does not show the order. The
+  integer loads do. `if (pData->m_fCharge >= pEnchantment->m_usMaxCharge)` loads the pointers to `m_fCharge`
+  before the `mov cx, [max]`, and `max <= charge` loads them after it. This needs the enchantment in a local or
+  the limit from an inline getter. With `pObject->GetEnchantment()->m_usMaxCharge` inside the comparison the
+  charge is read before the call.
+- **Two locals with each other's stack slot can be one variable too many.** Three tile lookups that follow each
+  other used one `pTile`. Giving the later ones their own names swapped the slots of the tile and the player.
