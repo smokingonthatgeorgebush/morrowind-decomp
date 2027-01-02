@@ -4480,6 +4480,22 @@ neither how many copies the source has nor the order they were written in.
   equal while they differ.
 - A float member that is copied with `fld`/`fstp` instead of through an integer
   register was passed to an inline function as a `float`.
+
+## Lessons from the stats pane's tooltips (`UI_StatPaneHelpEvent`, 0x00627d70)
+
+- **A counter that is reloaded at the top of the loop** has a path into the loop top where it is not
+  in a register. `if (x == -1) break;` and `if (x != -1) { ... }` have the same instructions, and only
+  the target of the `je` differs: with `break` it leaves the loop, without it it goes to the `inc`.
+  The second form keeps the counter in `eax` across the back edge, and the start value is made with
+  `xor eax, eax` instead of being stored as a constant. Follow the jump before choosing the form.
+- **The step to the records as an inline getter** (`GetRecords()->GetSkill(iSkill)`, with `GetRecords`
+  returning `g_pDataHandler->m_pNonDynamicData`) lowers the index's priority for a register compared
+  with the written-out call. A helper that also makes the `GetSkill` call does the same, but is
+  evaluated before the other arguments: `push 0; push 0; push ebp; call GetSkill` rules it out.
+- **A key read into a local of an inline getter** (`PropertyKey kKey = ...; return
+  pElement->GetProperty(kKey, ...)`) moves the scratch registers on by one compared with passing the
+  key directly.
+
 ## Lessons from Game::Initialize (0x00417880)
 
 - **A scene member that must be loaded before the object its child is attached to** is a smart pointer in the
