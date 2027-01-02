@@ -3262,7 +3262,6 @@
     "?g_pClassGame@@3PAUClassGame@@A": "0x007c67dc",
     "?GetSettingText@ClassGame@@QAEPBDH@Z": "0x0040f930",
     "?UI_ChooseClassOk@@YAXXZ": "0x005aee90",
-    "?UI_ChooseClassSelect@@YAXPAVElement@@HHH0@Z": "0x005aef40",
     "?g_bUnknown7BA890@@3_NA": "0x007ba890",
     "?UI_DialogResize@@YAXXZ": "0x005bfdf0",
     "?UI_DialogReflow@@YAXXZ": "0x005bfcc0",

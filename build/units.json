@@ -75,6 +75,16 @@
       ]
     },
     {
+      "source": "src/game/menu_choose_class_select.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005aef40",
+          "name": "?UI_ChooseClassSelect@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_level_up_build.cpp",
       "module": "game",
       "functions": [

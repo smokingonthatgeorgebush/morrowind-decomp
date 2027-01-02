@@ -14,7 +14,7 @@ extern ClassGame* g_pClassGame;                     // 0x007c67dc
 
 Element* __cdecl CreateSkillsMenu(UI_ID id);        // 0x00595400
 void __cdecl UI_BuildChooseClassMenu(Element* pMenu);          // 0x005ae740
-void __cdecl UI_ChooseClassSelect(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x005aef40
+bool __cdecl UI_ChooseClassSelect(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x005aef40
 void __cdecl UI_SetPartSelectState4(Element*, bool);   // 0x0064cb20
 void UI_ChooseClassScroll();                        // 0x00649bb0: working name
 void UI_ChooseClassKey();                           // 0x00727b50: working name
