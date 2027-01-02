@@ -219,6 +219,16 @@
       ]
     },
     {
+      "source": "src/game/menu_stat_review_spells.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0062cf50",
+          "name": "?UI_ListStatReviewSpells@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_video_build.cpp",
       "module": "game",
       "functions": [

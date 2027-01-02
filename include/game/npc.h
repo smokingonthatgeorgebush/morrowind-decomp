@@ -59,6 +59,7 @@ public:
     const char* GetHeadID();                                  // 0x004d5c40
     const char* GetHairID();                                  // 0x004d5c70
     void FreeAIPackages();                                    // 0x004d7310
+    IteratedList* GetSpells();                                // 0x004d5ed0: the list in m_kSpellList
     void AddSpell(Spell* pSpell);                             // 0x004d7720
     void SetRaceID(const char* pcID);                         // 0x004d7750
     void SetClassID(const char* pcID);                        // 0x004d77d0

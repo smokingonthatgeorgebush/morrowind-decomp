@@ -639,6 +639,18 @@ instruction:
 Work out the change that is needed from the blocks first. Then choose the
 helpers that give it.
 
+A repeated constant competes for the registers too, with the same kind of
+score: `mov [eax+0B8h], 0Ah` in a loop gains P per use, and the constant
+loses P in every block it lives through. In `UI_ListStatReviewSpells`
+(0x0062cf50) nine labels get a left border of 10. The constant scored 37 and
+the menu pointer less, so 10 took `ebp` and the menu was read from the stack
+each time. The original has it the other way around. The uses of the menu are
+in the long block before the loops, so one more counted value there helps the
+menu and does nothing for the constant:
+`static inline IteratedList* GetSpells(NPC* pNPC) { return pNPC->GetSpells(); }`
+in place of a direct call is enough. Giving the same constant a different
+value in each part of a draft shows quickly that only this choice is wrong.
+
 ## Two counters that are always equal
 
 An effect's place in the array and the number of effects are the same

@@ -11,11 +11,6 @@
 #include <game/ui_parts.h>
 #include <game/world_controller.h>
 
-class UI_SpellHolder {
-public:
-    IteratedList* GetSpells();                      // 0x004d5ed0: working name
-};
-
 bool __cdecl UI_EnchantEffectClick(Element* pElement, int iA, int iB, int iC, Element* pSource);      // 0x005c2e50: working name
 bool __cdecl UI_EnchantEffectHelp(Element* pElement, int iA, int iB, int iC, Element* pSource);       // 0x005c6650: working name
 bool __cdecl UI_SpellmakingEffectClick(Element* pElement, int iA, int iB, int iC, Element* pSource);  // 0x00621990: working name
@@ -80,7 +75,7 @@ void Name() { \
 
 FILL_EFFECT_LIST(UI_FillEnchantingEffects, g_idMenuEnchantment, g_idMenuEnchantment_EffectsScroll,
                  g_idMenuEnchantment_Effect, 0x400,
-                 ((UI_SpellHolder*)((NPCInstance*)g_pWorldController->GetMobilePlayer()->m_pNPCInstance)->m_pNPC)->GetSpells(), UI_EnchantEffectClick, UI_EnchantEffectHelp,
+                 ((NPCInstance*)g_pWorldController->GetMobilePlayer()->m_pNPCInstance)->m_pNPC->GetSpells(), UI_EnchantEffectClick, UI_EnchantEffectHelp,
                  UI_SortEnchantingMenu)   // 0x005c3500
 FILL_EFFECT_LIST(UI_FillSpellmakingEffects, g_idMenuSpellmaking, g_idMenuSpellmaking_EffectsScroll,
                  g_idMenuSpellmaking_Effect, 0x200,
