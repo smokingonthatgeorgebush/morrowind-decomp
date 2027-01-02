@@ -4925,3 +4925,18 @@ first statement gives the early load, the registers and the frame.
   charge is read before the call.
 - **Two locals with each other's stack slot can be one variable too many.** Three tile lookups that follow each
   other used one `pTile`. Giving the later ones their own names swapped the slots of the tile and the player.
+## Lessons from updating the sounds (`DataHandler::UpdateSounds`, 0x0048b000)
+
+- **A variable that gets no register at all, where the original keeps it in one for half a loop,** can depend on
+  how a condition is nested. In a long function VC6 splits such variables by regions, and a block joins the region
+  of one of the blocks that jump to it. `if (a && !b && p->buffer) { buffer = p->buffer; ... }` put the code after
+  it in the first test's region. `if (a && !b) { buffer = p->buffer; if (buffer) ... }` has the same tests and
+  jumps, but the code after it joins the last one's. That gave every other variable in the loop its register back.
+- **One `push` too late before a byte argument** (`xor ecx, ecx; mov cl, [eax+51h]; push eax` instead of
+  `push eax` first) was a wrong parameter type. The callee takes an `unsigned char`, not an `int`. Other callers
+  matched with either type, so a callee's declaration is worth a second look even when it is already in use.
+- **`fld [height]; mov edx, [esi+4]; fmul [k]`** has `GetHeight()`. With `m_fHeight` the `fmul` follows the `fld`.
+- **Two orders for the same inlined distance,** x squared first or last, came from one function in three loops.
+  Which loop gets which depends on how many inlined getters and locals come before it, so get everything
+  else right first and then look at the getters.
+- `push` of an address in `.bss` where `""` is expected, and not the program's shared empty string, is a named variable.

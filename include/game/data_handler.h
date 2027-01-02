@@ -444,7 +444,7 @@ public:
     // only counts, mode 2 does not count. Working name.
     void AttachReferenceToCellRoots(Reference* pReference, NiNode* pStaticRoot, NiNode* pPickRoot, int iMode);   // 0x00486330
     // MWSE addTemporySound.
-    void AddTemporarySound(const char* pcPath, Reference* pReference, int iPlaybackFlags, int iVolume,
+    void AddTemporarySound(const char* pcPath, Reference* pReference, int iPlaybackFlags, unsigned char ucVolume,
                            float fPitch, bool bIsVoiceover, Sound* pSound);   // 0x0048c2b0
     void UpdateCollisionGroupsForActiveCells(bool bForce);       // 0x00488950
     // Puts a cell list's references into the collision grid. Working name.

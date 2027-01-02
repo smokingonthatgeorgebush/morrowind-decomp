@@ -35,6 +35,16 @@
       ]
     },
     {
+      "source": "src/game/data_handler_update_sounds.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0048b000",
+          "name": "?UpdateSounds@DataHandler@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_barter_build.cpp",
       "module": "game",
       "functions": [
