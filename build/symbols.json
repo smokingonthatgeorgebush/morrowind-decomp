@@ -3197,8 +3197,6 @@
     "??_7?$StringMap@PAUKeyframeDefinition@@@@6B@": "0x0074a288",
     "?SetOwner@OwnedElement@@QAEXPAVElement@@@Z": "0x0057b850",
     "?UpdateModelContent@Element@@QAEXXZ": "0x0057b880",
-    "?UpdateTextContent@Element@@QAEXH@Z": "0x0057c3e0",
-    "?UpdateRectContent@Element@@QAEXXZ": "0x0057d170",
     "?LoadTexture@Element@@QAE_NXZ": "0x0057ed20",
     "?erase@?$vector@UNodeVertex@@V?$allocator@UNodeVertex@@@std@@@std@@QAEPAUNodeVertex@@PAU3@0@Z": "0x0065a3a0",
     "?erase@?$vector@UNodeTexturePoint@@V?$allocator@UNodeTexturePoint@@@std@@@std@@QAEPAUNodeTexturePoint@@PAU3@0@Z": "0x0058aaa0",
