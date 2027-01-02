@@ -119,6 +119,80 @@
       ]
     },
     {
+      "source": "src/game/menu_stat_pane.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006266d0",
+          "name": "?UI_UpdateStatsPane@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_paragraph_input.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00643060",
+          "name": "_$E28"
+        },
+        {
+          "address": "0x00643080",
+          "name": "_$E31"
+        },
+        {
+          "address": "0x006430a0",
+          "name": "_$E34"
+        },
+        {
+          "address": "0x006430c0",
+          "name": "_$E37"
+        },
+        {
+          "address": "0x006430e0",
+          "name": "_$E40"
+        },
+        {
+          "address": "0x00643100",
+          "name": "_$E43"
+        },
+        {
+          "address": "0x00643130",
+          "name": "?UI_CreatePartParagraphInput@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x006435b0",
+          "name": "?UI_GetInputText@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVElement@@@Z"
+        },
+        {
+          "address": "0x00643780",
+          "name": "?UI_ParagraphInputSetText@@YAXPAVElement@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+        },
+        {
+          "address": "0x00643d40",
+          "name": "?UI_ParagraphInputEnter@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x00644420",
+          "name": "?UI_ParagraphInputKey@@YA_NPAVElement@@HHHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_video_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006372a0",
+          "name": "?UI_BuildVideoMenu@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x00638330",
+          "name": "?HasWaterRendererCapability@@YA_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_quick_build.cpp",
       "module": "game",
       "functions": [
@@ -86263,36 +86337,6 @@
         "_s_iNiAlphaAccumulatorLoader": "0x007d7ea8",
         "_s_iNiTriShapeLoader": "0x007d7eac"
       }
-    },
-    {
-      "source": "src/tu/tu_00643060.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x00643060",
-          "name": "_$E2"
-        },
-        {
-          "address": "0x00643080",
-          "name": "_$E5"
-        },
-        {
-          "address": "0x006430a0",
-          "name": "_$E8"
-        },
-        {
-          "address": "0x006430c0",
-          "name": "_$E11"
-        },
-        {
-          "address": "0x006430e0",
-          "name": "_$E14"
-        },
-        {
-          "address": "0x00643100",
-          "name": "_$E17"
-        }
-      ]
     },
     {
       "source": "src/tu/tu_00645150.cpp",

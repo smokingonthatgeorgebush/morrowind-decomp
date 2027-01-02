@@ -2537,6 +2537,27 @@ it; its contents do not matter. A helper that is only ever inlined does not
 count (`LoadScreenManager::Render`; `MobileActor::StartPathTo` matches this way
 too).
 
+The static initialisers of a file are functions too. `UI_ParagraphInputKey`
+(0x00644420) alone in a file had two endings merged in the other direction; with
+the file's six `UI_DEFINE_ID`s before it, it matches.
+
+## A "something changed" flag decides which endings merge
+
+`UI_ParagraphInputKey` handles each key in one `else if` chain and then updates
+the text. With an early `return` in the last `else`, VC6 had one exit more and
+merged equal endings of other branches into the wrong copy. The original has
+`bool bChanged = true;` before the chain, `bChanged = false;` in the last `else`
+and the update inside `if (bChanged)`. The flag leaves no trace in the code:
+VC6 follows its value along each branch.
+
+## Which `find` in a loop is inlined tells `for` from `while`
+
+VC6 inlines calls in the order of the source. In `for (...; i = s.find(x, i + 1))`
+the step comes before the body, in a `while` loop after it. When a loop has the
+`find` of its step inlined and the `find` of its body called, and the budget for
+inlining runs out around there, it is a `while` loop with the step last
+(`UI_ParagraphInputSetText`, 0x00643780).
+
 ## A register saved after the early return
 
 VC6 can save a register only below an early `return`, but a second `return`
@@ -4796,3 +4817,24 @@ Try the includes before reshaping the source: none of four source reshapes of
 - Blocks of a `switch` with equal code and equal registers are merged without a trace. Splitting off
   `case`s can therefore seem to help (one split left a single instruction different here). Before you keep
   such a copy, check if one move of the whole block explains the same differences.
+## Measuring how much inlined code is missing
+
+When a long function matches up to a certain inlined call and is inlined too deeply
+after it, the source has too few or too small inline helpers. Measure both before
+guessing at names:
+
+1. Put N calls of an empty `static inline void Probe() {}` ahead of the place and try
+   every N. This changes only the number of sites that share the budget.
+2. If no N fits, give the probe a body that disappears, `if (i) { ... }` called with 0,
+   and vary its length. This spends budget without adding code.
+
+Then replace the probes with helpers the code would really have. `UI_BuildVideoMenu`
+(0x006372a0) needed about eleven sites of a certain total size ahead of its OK button
+and none after it. The helpers for the row under each slider, for the proportional
+width and for the flow direction add up to that.
+
+The end of a string's constructor shows whether calls follow it. With a
+`std::vector<std::string>` still to be destroyed, the last inlined constructor ends in
+`mov ebp,[ebp+4]; add ebp,eax; mov byte ptr [ebp],0`, and the vector's loop calls
+`_Tidy(true)` for each string. With inline calls after it in the source, even empty ones,
+it ends in `mov byte ptr [ecx+eax],0` or calls `_Eos`.
