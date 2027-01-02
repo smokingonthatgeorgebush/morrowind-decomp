@@ -4715,3 +4715,25 @@ neither how many copies the source has nor the order they were written in.
 - A smart pointer's `operator=` that calls its base class's `operator=` is one
   inline level deeper than one with its own body, and VC6 then calls it
   instead of inlining it.
+## When early smart pointers are called and later ones are inlined
+
+In `MenuInputController::UpdateWorldPointer` (0x0058f810) the first two
+assignments to one smart pointer call `operator=` (0x00471b00), the third is
+inlined but calls `DecRefCount`, and a one-line getter near the end is a call.
+No cast is needed for that. It comes from the nested share: every assignment goes
+through an inline setter, and the share of the first ones is small because many
+inline calls are still to come.
+
+- **Count what is missing with a probe.** Add `iSum = Fill(iSum);` N times near the
+  end, where `Fill` is an inline function that adds 1, and try every N. The function
+  matched with exactly 28. Then replace the probes with getters for fields the code
+  reads anyway, one group at a time, until N is 0.
+- **Integers from an inline getter, not floats.** `(int)p->m_fCursorX` inside the
+  getter keeps the original's order of loads around `__ftol`; a getter that returns
+  the float stores it first.
+- **A real `cmp` of a variable that can only hold two known constants.** VC6 works out
+  `int i = -1; if (c) i = 3; if (i == -1) i = 4;` beforehand and leaves `neg/sbb/add`.
+  Testing it through a `const int&` to the variable keeps the compare.
+- **`break` that skips a check after the loop.** `if (!pNode && ...)` after the loop is
+  tested again on the way out of a `break`. With a `bool` set before the `break` and
+  tested after the loop, VC6 jumps straight past it and the `bool` disappears.

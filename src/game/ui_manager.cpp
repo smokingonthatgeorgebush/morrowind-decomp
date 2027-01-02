@@ -144,7 +144,7 @@ void UI_ClearAndHideHelpMenu() {
     if (!pMenu) return;
     if (!pMenu->m_bVisibleAtLastUpdate) return;
     Element* pChild = pMenu->FindChild(g_idPartHelpMenu_main);
-    g_pWorldController->m_pMenuController->m_pMenuInputController->m_iUnknownA8 = 0;
+    g_pWorldController->m_pMenuController->m_pMenuInputController->m_pTooltipReference = 0;
     if (!pChild) return;
     if (pChild->m_vChildren.begin() == pChild->m_vChildren.end()) return;
     pMenu->TimingUpdate();

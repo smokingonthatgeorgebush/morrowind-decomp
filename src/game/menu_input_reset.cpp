@@ -16,7 +16,7 @@ void MenuInputController::Reset() {
     m_pTextInputFocus = 0;
     m_iRepeatKeyCode = 0;
     m_fRepeatKeyTimer = 0;
-    m_iUnknownA8 = 0;
+    m_pTooltipReference = 0;
     m_iModifierKeys = 0;
     m_ePickType = FIND_FIRST;
     m_eSortType = SORT;

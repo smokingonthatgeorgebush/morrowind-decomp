@@ -478,13 +478,13 @@ public:
     bool m_bChargenRaceSexDone;             // +0xA3
     bool m_bChargenBirthsignDone;           // +0xA4
     char m_padA5[3];
-    int m_iUnknownA8;                       // +0xA8
+    Reference* m_pTooltipReference;         // +0xA8: the one under the pointer in the world
 };
 MW_ASSERT_OFFSET(MenuInputController, m_iModifierKeys, 0x9C);
 MW_ASSERT_OFFSET(MenuInputController, m_pMenuController, 0x38);
 MW_ASSERT_OFFSET(MenuInputController, m_iRepeatKeyCode, 0x5C);
 MW_ASSERT_OFFSET(MenuInputController, m_pTextInputFocus, 0x88);
-MW_ASSERT_OFFSET(MenuInputController, m_iUnknownA8, 0xA8);
+MW_ASSERT_OFFSET(MenuInputController, m_pTooltipReference, 0xA8);
 
 // A UI colour as 0-255 components (MWSE FontColor).
 struct FontColor {
