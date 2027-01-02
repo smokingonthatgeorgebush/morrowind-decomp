@@ -419,6 +419,16 @@
       ]
     },
     {
+      "source": "src/game/ui_element_model.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0057b880",
+          "name": "?UpdateModelContent@Element@@QAE_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_element_rect.cpp",
       "module": "game",
       "functions": [

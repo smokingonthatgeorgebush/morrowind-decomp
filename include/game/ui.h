@@ -154,7 +154,7 @@ public:
     // part (see ui_parts.h).
     Element* CreateWidget(UI_ID id, void (__cdecl *pfnInitialize)(Element*), bool bReplace);   // 0x00588140
     // One for each kind of content. Working names.
-    void UpdateModelContent();                       // 0x0057b880
+    bool UpdateModelContent();                       // 0x0057b880
     // pText, if given, is the text already drawn. False without a node for it.
     bool UpdateTextContent(NiAVObject* pText);       // 0x0057c3e0
     bool UpdateRectContent();                        // 0x0057d170

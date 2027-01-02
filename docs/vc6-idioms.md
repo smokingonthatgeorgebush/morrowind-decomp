@@ -4977,3 +4977,9 @@ The function does the same colour blend eight times, with small colour operators
   position of the node with a call. `ResetLocalPosition(pNode)` gives that call. Empty inline calls around it did not.
 - **The order of the two registers in an address can depend on the code before the loop.** `[edi+edx]` instead of
   `[edx+edi]` in the corner loop came from the rounding cast in the centre, more than a hundred instructions earlier.
+- **Two neighbouring reloads in the wrong order** (`mov edi,[i]` before `mov ebp,[node]`) **can depend on an inline
+  getter elsewhere.** VC6 reloads at the end of a block in ascending order of an internal number. A variable that is
+  split gets the number that was handed back last, and each value an inline function returns changes which one that
+  is. In `UpdateModelContent` (0x0057b880) it took `GetMaxX(this) - m_iNodeMinX` instead of `GetMaxX(this) -
+  GetMinX(this)` for both the new width and the new height, far below the reloads. Changing one of the two was not
+  enough, so try such getters in pairs.
