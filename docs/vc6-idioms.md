@@ -4703,3 +4703,15 @@ neither how many copies the source has nor the order they were written in.
 - Four nearly equal blocks can be four copies in the source. Here an inline
   function for them used up the inlining budget, and one copy reads
   `pTile->GetItem()` where the others use the local.
+## Lessons from `MapTextureManager::ShiftCells` (0x0041e100)
+
+- **Counters declared at the top of a function, `int i = 0; int j = 0;`, are
+  not the same as the counters of each `for`**, even when every loop sets them
+  again. Counters declared in the loops get a stack slot of their own per
+  loop. Shared counters keep one slot for the whole function.
+- **The dead `= 0` counts as well.** It leaves no instruction, but without it
+  VC6 inlined one call fewer in the last loop. Try it when everything matches
+  except the last inlined call.
+- A smart pointer's `operator=` that calls its base class's `operator=` is one
+  inline level deeper than one with its own body, and VC6 then calls it
+  instead of inlining it.

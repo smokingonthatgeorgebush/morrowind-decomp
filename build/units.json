@@ -35,6 +35,16 @@
       ]
     },
     {
+      "source": "src/game/map_texture_shift.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0041e100",
+          "name": "?ShiftCells@MapTextureManager@@QAEXFF@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_alchemy_place.cpp",
       "module": "game",
       "functions": [
