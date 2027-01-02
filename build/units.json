@@ -419,6 +419,16 @@
       ]
     },
     {
+      "source": "src/game/water_simulation_initialize.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00650800",
+          "name": "?Initialize@WaterSimulation@@UAEJPAUDirect3DDevice@@PAUNiRenderState@@HHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/weather_controller_constructor.cpp",
       "module": "game",
       "functions": [
