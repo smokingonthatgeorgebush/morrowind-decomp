@@ -353,6 +353,16 @@
       ]
     },
     {
+      "source": "src/game/script_replace_globals.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004fe910",
+          "name": "?ReplaceGlobalsInData@Script@@QAEXH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_resolve_references.cpp",
       "module": "game",
       "functions": [
