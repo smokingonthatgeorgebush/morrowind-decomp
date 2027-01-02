@@ -4958,3 +4958,21 @@ The function does the same colour blend eight times, with small colour operators
   between the sky and the fog half: the fog has its own `kChange`, and declaring that calls the empty constructor.
 - **A plain `float` with the lowest slot, used in every block,** was declared once before the first block. Declared in
   each block it took a slot further up.
+
+## Two equal endings that stay apart (`WaterSimulation::Initialize`, 0x00650800)
+
+The function starts with two checks that log an error, free a string and return `E_FAIL`. The original keeps both
+endings in full. Ours joined them, 42 bytes short, for every way of writing the checks.
+
+- **The number of variables in the function decides it.** VC6 joins two endings when their estimated size is above
+  20 bytes. In the first function of a file, the estimate for storing the exception state (`mov [state], -1`) is 7
+  bytes or 10, and with 10 the sum is exactly 20 and the endings stay apart. The 10 comes from a running number that
+  VC6 stores where the offset belongs. It starts at the number of variables, so about 20 more of them, far away from
+  the checks, keep the endings apart.
+- **Only some variables count.** A local that is set once and passed on counts, even when only a constant is left of
+  it in the code. Parameters of inline functions that receive a constant, unused locals and empty inline functions
+  do not. Here the sizes of the view, the scale, the clear values and the buffer's size and flags have names.
+- **An array element that is loaded late was read with a variable index.** `m_apSurfaces[2]` is loaded ahead of the
+  stores to the members around it. `m_apSurfaces[m_iNext]`, right after `m_iNext = 2`, gives the same address but is
+  loaded behind all of them, because VC6 no longer knows that it is a different member.
+- **A local declared outside the `if` that uses it** (`pVertex`) gets another stack slot than one declared inside.

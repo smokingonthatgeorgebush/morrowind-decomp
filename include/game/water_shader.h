@@ -4,8 +4,10 @@
 #define GAME_WATER_SHADER_H
 
 #include <stddef.h>
+#include <string>
 #include <vector>
 #include <game/d3d8_view.h>
+#include <game/d3dx_math.h>
 #include <game/water_controller.h>
 #include <ni/NiClasses.h>
 
@@ -34,10 +36,15 @@ MW_ASSERT_SIZE(WaterRippleSample, 0xC);
 // One field of the wave simulation, drawn into a texture.
 class WaterSimulation {
 public:
-    virtual void Unknown00();
-    virtual void Unknown04();
+    // Working names. The size is in cells; strTexture is the file with the first state.
+    virtual long Initialize(Direct3DDevice* pDevice, NiRenderState* pRenderState, int iWidth, int iHeight,
+                            std::string strTexture);     // slot 0x00: 0x00650800
+    virtual void Free();                                 // slot 0x04: 0x00651320
     virtual void Unknown08();
     virtual void Refresh();                              // slot 0x0C
+    virtual void Unknown10();
+    virtual long LoadShader(const std::string& strPath, const unsigned long* pulDeclaration, unsigned long ulUsage,
+                            int eType, unsigned long* pulShader);   // slot 0x14: 0x00650680
 
     ~WaterSimulation();                                  // 0x0064ffe0
     void operator delete(void* pBlock) { FreeCoupler(pBlock); }
@@ -48,19 +55,54 @@ public:
     void SetSimulationMode(int iMode);                     // 0x00653bd0
     int GetCurrent();                                    // 0x00653490
     void SetPair(int iFirst, int iSecond);               // 0x00652160
+    // Working names.
+    std::string GetShaderPath(const std::string& strFile);   // 0x00650520
+    void LoadTexture(Direct3DTexture** ppTexture, std::string strFile);   // 0x006500c0
+    void ReleaseTextures();                              // 0x00650360: the two that were loaded
+    void CreateTargets(int iWidth, int iHeight);         // 0x00651510
+    void SetTexelOffsets(int iWidth, int iHeight);       // 0x006536e0
+    long LoadVertexShader(const char* pcFile, std::vector<unsigned long>& vDeclaration, unsigned long* pulShader);
+    void LoadTextures();
 
-    char m_pad04[0x14 - 4];
+    char m_pad04[0x0C - 4];
+    int m_iWidth;                                        // +0x0C
+    int m_iHeight;                                       // +0x10
     float m_fUnknown14;                                  // +0x14
-    char m_pad18[0xA2 - 0x18];
+    float m_fUnknown18;                                  // +0x18
+    float m_fUnknown1C;                                  // +0x1C
+    D3DXMatrix m_kWorldViewProjection;                   // +0x20
+    D3DXMatrix m_kUnknown60;                             // +0x60
+    bool m_bUnknownA0;                                   // +0xA0
+    bool m_bUnknownA1;                                   // +0xA1
     bool m_bUnknownA2;                                   // +0xA2
-    char m_padA3[0xA5 - 0xA3];
+    bool m_bUnknownA3;                                   // +0xA3
+    bool m_bUnknownA4;                                   // +0xA4
     bool m_bUnknownA5;                                   // +0xA5
-    char m_padA6;
+    bool m_bUnknownA6;                                   // +0xA6
     bool m_bUnknownA7;                                   // +0xA7
-    char m_padA8[0x238 - 0xA8];
+    bool m_bUnknownA8;                                   // +0xA8
+    int m_iUnknownAC;                                    // +0xAC
+    int m_iUnknownB0;                                    // +0xB0
+    char m_padB4[0x1F4 - 0xB4];
+    unsigned long m_ulClearFlags;                        // +0x1F4
+    int m_iUnknown1F8;                                   // +0x1F8
+    int m_iUnknown1FC;                                   // +0x1FC
+    std::string m_strTexture;                            // +0x200
+    NiRenderState* m_pRenderState;                       // +0x210
+    Direct3DDevice* m_pDevice;                           // +0x214
+    char m_pad218[0x21C - 0x218];
+    Direct3DTexture* m_pDropletTexture;                  // +0x21C
+    Direct3DTexture* m_pFirstTexture;                    // +0x220
+    unsigned long m_ulVertexShader;                      // +0x224
+    unsigned long m_ulCombineShader;                     // +0x228
+    unsigned long m_ulStep1Shader;                       // +0x22C
+    unsigned long m_ulStep2Shader;                       // +0x230
+    unsigned long m_ulBumpMapShader;                     // +0x234
     int m_iUnknown238;                                   // +0x238
     int m_iSimulationMode;                                 // +0x23C
-    char m_pad240[0x24C - 0x240];
+    bool m_bUnknown240;                                  // +0x240
+    int m_iUnknown244;                                   // +0x244
+    int m_iUnknown248;                                   // +0x248
     float m_fUnknown24C;                                 // +0x24C
     float m_fUnknown250;                                 // +0x250
     float m_fParameter;                                  // +0x254
@@ -68,8 +110,21 @@ public:
     float m_fUnknown25C;                                 // +0x25C
     float m_fUnknown260;                                 // +0x260
     std::vector<WaterRippleSample> m_kQueuedRipples;      // +0x264
+    std::vector<WaterRippleSample> m_kUnknown274;        // +0x274
+    Direct3DVertexBuffer* m_pQuad;                       // +0x284
+    Direct3DSurface* m_pScreenTarget;                    // +0x288: what was drawn to before
+    Direct3DSurface* m_pScreenDepth;                     // +0x28C
+    Direct3DTexture* m_apTextures[4];                    // +0x290
+    Direct3DSurface* m_apSurfaces[4];                    // +0x2A0
+    Direct3DTexture* m_pCurrentTexture;                  // +0x2B0
+    int m_iUnknown2B4;                                   // +0x2B4: indices of the four
+    int m_iCurrent;                                      // +0x2B8
+    int m_iUnknown2BC;                                   // +0x2BC
+    int m_iUnknown2C0;                                   // +0x2C0
 };
+MW_ASSERT_OFFSET(WaterSimulation, m_ulClearFlags, 0x1F4);
 MW_ASSERT_OFFSET(WaterSimulation, m_kQueuedRipples, 0x264);
+MW_ASSERT_OFFSET(WaterSimulation, m_iUnknown2C0, 0x2C0);
 
 // The object that runs the simulation on the card. Named by the string its
 // destructor logs.
