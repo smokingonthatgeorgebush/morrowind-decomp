@@ -23,8 +23,8 @@ void DataHandler::UpdateCellLighting(Cell* pCell, Cell* pFrom) {
         ReferenceList* pList = GetReferenceList(pCell, i);
         if (pList) {
             for (Reference* pReference = pList->GetHead(); pReference; pReference = pList->GetNext(pReference)) {
-                if (pFrom) pReference->UpdateLightingInCell(pFrom);
-                else pReference->UpdateLightingInCell(pCell);
+                if (pFrom) pReference->AttachDynamicLightToCell(pFrom);
+                else pReference->AttachDynamicLightToCell(pCell);
             }
         }
     }

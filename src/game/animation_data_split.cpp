@@ -72,7 +72,7 @@ static inline void SetTime(float& fTime, float fValue) {
     fTime = fValue;
 }
 
-static inline const char* GetText(const TextKey& k) { return k.m_pcText; }
+static inline const char* GetText(const NiTextKey& k) { return k.m_pcText; }
 
 static __forceinline bool IsGeometry(NiAVObject* pChild) {
     for (const NiRTTI* pType = pChild->GetRTTI(); pType; pType = ((const NodeCastRtti*)pType)->m_pBase) {
@@ -106,7 +106,7 @@ void AnimationData::SetHeadNode(NiNode* pHead) {   // 0x004704b0
 
     TextKeyData* pTextKeys = IsKindOf(pData, &NiTextKeyExtraData::m_RTTI) ? pData : 0;
     unsigned int uiKeyCount = pTextKeys->m_uiKeyCount;
-    TextKey* pKeys = pTextKeys->m_pKeys;
+    NiTextKey* pKeys = pTextKeys->m_pKeys;
     for (int iMorph = 0; iMorph < 2; iMorph++) {
         for (int iEnd = 0; iEnd < 2; iEnd++) {
             for (unsigned int i = 0; i < uiKeyCount; i++) {

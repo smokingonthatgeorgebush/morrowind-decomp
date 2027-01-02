@@ -226,7 +226,9 @@ public:
     Reference* GetActionReference();                // 0x004e5650
     Reference* GetLeveledBaseReference();           // 0x004e7ee0: actors placed by a leveled list
     void DetachDynamicLightFromAffectedNodes();     // 0x004eba00
-    void UpdateLightingInCell(Cell* pCell);         // 0x004eb7b0: working name
+    // New animation data from the record's own keyframes or the shared ones, and the
+    // state that UpdateAnimationStateAttachment kept. Working name.
+    void SetupAnimation();                          // 0x004e6220
     // An NPC's rotation scaled by its race's weight and height (divided by
     // them with bInverse); the player's first-person reference is left as is.
     NiMatrix3 GetAdjustedRotation(const NiMatrix3& kRotation, bool bInverse);   // 0x004e86b0: working name

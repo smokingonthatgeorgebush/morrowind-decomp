@@ -4885,3 +4885,33 @@ first statement gives the early load, the registers and the frame.
   both and returns its own local gave it a late one, with the same instructions.
 - The numbers that are given back depend on symbol numbers modulo 64, so one more or one fewer declaration
   before the function can swap the same reloads. Settle the source first, then the includes.
+
+## Lessons from setting up animations (`Reference::SetupAnimation`, 0x004e6220)
+
+- **A pointer that is loaded again at each use, where the original loads it once
+  and keeps it:** in a large function (100 blocks or more) a variable that does
+  not fit in a register for its whole life is split by regions. VC6 walks the
+  blocks and lets each join the region of a block that jumps to it, and it puts
+  reloads on the border between two regions. So the order of the jumps into a
+  branch decides which region the branch joins. These two lines are the same
+  condition and give the same jumps, but not the same registers:
+
+  ```cpp
+  if (a || b || c) goto shared;              // falls into own: three loads
+  own: ...
+
+  if (a || b || c) goto shared;
+  else goto own;                             // one load, kept to the end
+  own: ...
+  ```
+
+  With the single load came the right stack slots, because a variable with fewer
+  loads ranks lower in the frame. When slots and one register differ together,
+  solve the register first.
+- **A warning at the end that two tests reach**, one directly and one through
+  `test ptr, ptr; je`, is the `else` of the second test: the first `if` has no
+  `else` and leaves the pointer null.
+- **Two arms of an `if` that begin with the same load** have it moved in front of
+  the jump only if both arms chose the same scratch register. Each inline getter
+  that returns the value moves that choice on by one, so `GetKeyframes(p)` in
+  place of `p->m_pKeyframes` earlier in the branch decides whether the loads join.

@@ -4,6 +4,7 @@
 #include <game/actor.h>
 #include <game/actor_animation_controller.h>
 #include <game/cell.h>
+#include <game/creature.h>   // its declarations keep the compiler's load order
 #include <game/data_loader.h>
 #include <game/debug.h>
 #include <game/dialogue.h>

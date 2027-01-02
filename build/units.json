@@ -5986,6 +5986,10 @@
           "name": "?GetBaseObjectID@Reference@@QAEPBDXZ"
         },
         {
+          "address": "0x004e6220",
+          "name": "?SetupAnimation@Reference@@QAEXXZ"
+        },
+        {
           "address": "0x004e6ff0",
           "name": "?GetItemDataScript@Reference@@QAEPAXXZ"
         },
