@@ -419,6 +419,16 @@
       ]
     },
     {
+      "source": "src/game/ui_element_text_content.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0057c3e0",
+          "name": "?UpdateTextContent@Element@@QAE_NPAVNiAVObject@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/weather_controller_constructor.cpp",
       "module": "game",
       "functions": [
@@ -130304,7 +130314,7 @@
         },
         {
           "address": "0x0040b190",
-          "name": "?GetTextExtent@Font@@QAEXPBDPAM1HH_N@Z"
+          "name": "?GetTextExtent@Font@@QAEXPBDPAM1HM_N@Z"
         },
         {
           "address": "0x00728036",

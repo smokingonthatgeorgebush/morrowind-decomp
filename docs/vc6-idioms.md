@@ -4958,3 +4958,17 @@ The function does the same colour blend eight times, with small colour operators
   between the sky and the fog half: the fog has its own `kChange`, and declaring that calls the empty constructor.
 - **A plain `float` with the lowest slot, used in every block,** was declared once before the first block. Declared in
   each block it took a slot further up.
+
+## Lessons from the text of a UI element (`Element::UpdateTextContent`, 0x0057c3e0)
+
+- **A cast to `float` inside a longer expression can move a store without adding an instruction.** The original has
+  `mov [edi+34h], ecx` after the `fiadd`, not before it. That was `(float)((max - min) * 0.5f) + min`. A `float`
+  variable or an inline function that returns `float` gives a real store or another order. The same expression for
+  the other axis, three lines later, has no cast.
+- **The arguments of `push_back(Point(u, v))` are evaluated in another order than with a named `Point`.** The sibling
+  `UpdateImageContent` has the same loop with named points, so functions copied from each other still need a check here.
+- **A `push_back` that calls `insert` too early or too late can depend on the code far below it.** This one needed
+  about fifteen more direct inline calls after the loop. Those were the size and font getters and one setter for each
+  of the element's flags at the end. Calls inside other inline functions did not count.
+- **A round constant such as `0x4F000000` in an `int` argument can be a `float`.** It is `(float)INT_MAX`. The callee
+  does not use the parameter, so its own match could not show the type.

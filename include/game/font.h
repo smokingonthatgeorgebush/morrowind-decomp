@@ -36,7 +36,7 @@ public:
     // Measures pcText, up to iMaxLines lines (negative for all). Width is the
     // widest line; height adds a line for each newline (and one to start,
     // when bUseFontSize). MWSE name.
-    void GetTextExtent(const char* pcText, float* pfWidth, float* pfHeight, int iMaxLines, int iUnused, bool bUseFontSize);   // 0x0040b190
+    void GetTextExtent(const char* pcText, float* pfWidth, float* pfHeight, int iMaxLines, float fUnusedWidth, bool bUseFontSize);   // 0x0040b190
 
     // Turns newlines, and the last space before each line grows past
     // uiMaxWidth, into cBreak, skipping '@' and '#' when bSkipMarkup.
