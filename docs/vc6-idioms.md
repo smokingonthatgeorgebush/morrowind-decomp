@@ -4783,3 +4783,16 @@ file has a use for (or the load-order include it already had, swapped for a
 different header) restores it; for the last two `action_data_copy.h` does.
 Try the includes before reshaping the source: none of four source reshapes of
 `IsCellNearStart` worked, while a single include did.
+## Lessons from `Script::ResolveReferences` (0x004fdb00)
+
+- **A case can be somewhere else in the source than in the compiled code.** When a block ends in a jump to
+  another block that nothing falls into, VC6 moves that block up behind the jump, after it has assigned the
+  registers. `SetPCFacRep` looks as if it falls through into the other faction commands. In the source it is
+  `iOffset += 4; goto ResolveFaction;` and the faction commands come much later, before `SetFactionReaction`.
+- **The scratch registers tell where the block was.** VC6 hands out `eax`, `ecx` and `edx` in turn, block by
+  block in source order. Write down for each `case` the register it starts with and the one it ends with. In a
+  matching order every start follows the end before it. A block that breaks the chain where it stands, and
+  closes a gap where a later `case` starts one register too far, belongs in that gap.
+- Blocks of a `switch` with equal code and equal registers are merged without a trace. Splitting off
+  `case`s can therefore seem to help (one split left a single instruction different here). Before you keep
+  such a copy, check if one move of the whole block explains the same differences.

@@ -99,6 +99,9 @@ public:
     void ResetEventsAndVars();                                       // 0x004ff450
     // 's', 'l' or 'f' and the index of the local, or 0.
     char GetLocalVarIndexAndType(const char* pcName, int* piIndex);  // 0x0050e7b0
+    // Replaces the names of variables in the operand text of an instruction. The name is from its error
+    // message; the operands before the text may hold zero bytes, which are marked for it.
+    void ReplaceGlobalsInData(int iOperandSize);                     // 0x004fe910
     // Replaces the names of objects in the machine code by the objects. Working name.
     void ResolveReferences();                                        // 0x004fdb00
     // Adds a line to the beta comment file named in Morrowind.ini. Working name.
