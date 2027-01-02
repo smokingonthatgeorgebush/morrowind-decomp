@@ -273,6 +273,16 @@
       ]
     },
     {
+      "source": "src/game/menu_repair_show.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0060d580",
+          "name": "?UI_ShowRepairMenu@@YAXPAVInventoryTile@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_stat_pane_help.cpp",
       "module": "game",
       "functions": [

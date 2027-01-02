@@ -2865,7 +2865,7 @@
     "?g_bOnlyFindSplitModels@@3HA": "0x007c93cc",
     "?g_bAlwaysSplitModels@@3_NA": "0x007c93c8",
     "?g_iNewestSplitTime@@3HA": "0x007c9390",
-    "?UI_ShowRepairMenu@@YAXPAVInventoryTile@@@Z": "0x0060d580",
+    "?UI_RepairClickItem@@YA_NPAVElement@@HHH0@Z": "0x0060e260",
     "?g_bDeletingPendingEffect@@3_NA": "0x007d5764",
     "?UI_ShowScrollMenu@@YAXPBD@Z": "0x006138a0",
     "?UI_EatIngredient@@YAXPAVBaseObject@@PAVItemData@@H@Z": "0x005d1b40",
