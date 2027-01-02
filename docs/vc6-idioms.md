@@ -4772,3 +4772,14 @@ inline calls are still to come.
   together after the `push`.
 - **A parameter that is loaded before the first call although it is first
   tested after it** was copied to a local at the top of the function.
+
+### Load-order includes move again when a header changes
+
+Register ranking in a function with an inlined helper follows the front-end
+size of the unit. A change to `ui.h` (new member names, a bool return) flipped
+two reloads at a join in `AttributeSpellEffect`, `SpellEffectEvent` and
+`LoadSaveGameRecords`: every one of them previously matched. One include the
+file has a use for (or the load-order include it already had, swapped for a
+different header) restores it; for the last two `action_data_copy.h` does.
+Try the includes before reshaping the source: none of four source reshapes of
+`IsCellNearStart` worked, while a single include did.

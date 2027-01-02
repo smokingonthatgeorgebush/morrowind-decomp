@@ -22,6 +22,7 @@
 #include <game/ui.h>
 #include <game/util.h>
 #include <game/vfx_manager.h>
+#include <game/action_data_copy.h>   // its declarations keep the compiler's load order
 
 void UpdateActiveMagicEffectIcons();   // 0x005e2480
 
