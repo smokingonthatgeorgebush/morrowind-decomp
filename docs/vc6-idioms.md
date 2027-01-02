@@ -4972,3 +4972,8 @@ The function does the same colour blend eight times, with small colour operators
   of the element's flags at the end. Calls inside other inline functions did not count.
 - **A round constant such as `0x4F000000` in an `int` argument can be a `float`.** It is `(float)INT_MAX`. The callee
   does not use the parameter, so its own match could not show the type.
+- **A `NiPoint3(0.0f, 0.0f, 0.0f)` that stays a call while others in the same function are inlined is inside another
+  inline function.** `UpdateRectContent` (0x0057d170) writes its vertices with inlined constructors and then resets the
+  position of the node with a call. `ResetLocalPosition(pNode)` gives that call. Empty inline calls around it did not.
+- **The order of the two registers in an address can depend on the code before the loop.** `[edi+edx]` instead of
+  `[edx+edi]` in the corner loop came from the rounding cast in the centre, more than a hundred instructions earlier.

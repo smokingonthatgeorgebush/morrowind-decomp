@@ -117,6 +117,8 @@ static inline void SetLocalPosition(NiAVObject* pObject, const NiPoint3& kPositi
     CopyPoint((NiPoint3*)((char*)pObject + 0x30), &kPosition);
 }
 
+static inline void ResetLocalPosition(NiAVObject* pObject) { SetLocalPosition(pObject, NiPoint3(0.0f, 0.0f, 0.0f)); }
+
 static inline int GetMinX(Element* pElement) { return pElement->m_iNodeMinX; }
 static inline int GetMaxX(Element* pElement) { return pElement->m_iNodeMaxX; }
 static inline int GetMaxY(Element* pElement) { return pElement->m_iNodeMaxY; }
