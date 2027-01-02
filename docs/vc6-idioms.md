@@ -4859,3 +4859,16 @@ instruction and uses it 80 instructions later. Used directly, the parameter stay
 in its stack slot until then, other values take `esi`, and VC6 cannot reuse the slot
 for temporaries, so the frame grows by one slot. `Element* pMenu = pExisting;` as the
 first statement gives the early load, the registers and the frame.
+
+## Lessons from the race and sex menu (`UI_BuildRaceSexMenu`, 0x00609890)
+
+- **A late local that goes to a slot of its own, while the original puts it in an
+  earlier one (here the parameter's)**, is the same variable as an earlier local
+  that was spilled there. One `pButton` holds the arrows beside the head and the
+  OK button; with a second variable for OK, its slot and those of the string
+  temporaries after it change places.
+- **Three strings built at different depths**, each later one expanded further, are
+  decided by the inline calls between them, not only by those ahead of the first.
+  Here one is needed between the texts of the Back and OK buttons, an inline getter
+  for the setting's text, and a few after the list of races, the setters for the
+  proportional size.

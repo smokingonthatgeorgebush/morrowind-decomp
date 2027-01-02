@@ -129,6 +129,16 @@
       ]
     },
     {
+      "source": "src/game/menu_race_sex_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00609890",
+          "name": "?UI_BuildRaceSexMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_stat_build.cpp",
       "module": "game",
       "functions": [
