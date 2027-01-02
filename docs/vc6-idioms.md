@@ -4632,3 +4632,12 @@ neither how many copies the source has nor the order they were written in.
 - **A constant kept in a stack slot over a loop** (`mov [esp+18h], 2` before it, `mov eax, [esp+18h]` inside)
   is not a variable. VC6 moves a few constants out of a loop by itself, and which ones depends on the helpers
   that are inlined there. Fix the calls around it instead of adding a variable.
+## Lessons from the options menu (`UI_BuildOptionsMenu`, 0x005fb660)
+
+- **The place of the test tells how a choice between two constants was written.** `dec eax; mov [w], 78h; jne;
+  mov [w], 0F8h` is a `switch` with one `case` and a `default`. With `int w = 120;` before the `switch` the
+  store comes before the `dec`. With a local for the tested value it is `cmp eax, 1`. With `if`/`else` or `?:`
+  there is no jump (`neg`, `sbb`, `and`, `add`).
+- `push ebp; mov ebp, esp` in a function without exception handling means that an inline function with
+  `__asm` was expanded in it. Here it is `FloatToInt` in `PackedColor`'s constructor. The locals are then
+  addressed from `ebp`, and the parameter's own slot is reused for later locals.

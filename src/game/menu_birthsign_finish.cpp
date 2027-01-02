@@ -33,7 +33,7 @@ bool __cdecl UI_FinishBirthSignMenu(int iA, int iB, int iC, int iD, int iE) {   
         g_pWorldController->m_pMenuController->m_pMenuInputController->m_bChargenBirthsignDone = true;
     }
     UI_RequestMenuModeOff(g_idMenuBirthSign);
-    if (g_pWorldController->m_pad0E4[2]) {
+    if (g_pWorldController->m_abFlagUnknownE4[2]) {
         Vector3 kPosition(-10198.942f, -71534.18f, 232.0f);
         Vector3 kOrientation = NiPoint3::ZERO;
         kOrientation.z = 0.7853982f;
