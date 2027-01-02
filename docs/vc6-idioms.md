@@ -4620,3 +4620,15 @@ neither how many copies the source has nor the order they were written in.
   call. With a constant both forms count the same. Converting the sites one by
   one shows which form each of them needs: here the red part takes the local,
   green and blue take `FloatValue`.
+## Lessons from the level up menu (`UI_BuildLevelUpMenu`, 0x005d90a0)
+
+- **Two conditions that lead to one block are not always `a || b`.** `if (a) { X } else if (b) { X }` gives the
+  same instructions and jumps, because VC6 merges the two copies of `X`. The scratch registers tell them apart:
+  with `||` the loads for `b` continue the rotation (`eax`, `ecx`, then `edx`), with the repeated block they
+  do not (`ecx` again), and everything after the merge is shifted too.
+- **`lea ecx, [ebx + eax + 254h]` and `[eax + ebx + 254h]`** have the same size, so only the byte check shows the
+  difference. For `m_akAttributes[i]` of the player, putting the player in a local variable before each read gave
+  the original's order. There is no fixed rule: the menu's second list has the same source and the other order.
+- **A constant kept in a stack slot over a loop** (`mov [esp+18h], 2` before it, `mov eax, [esp+18h]` inside)
+  is not a variable. VC6 moves a few constants out of a loop by itself, and which ones depends on the helpers
+  that are inlined there. Fix the calls around it instead of adding a variable.

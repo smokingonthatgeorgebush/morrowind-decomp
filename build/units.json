@@ -35,6 +35,16 @@
       ]
     },
     {
+      "source": "src/game/menu_level_up_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d90a0",
+          "name": "?UI_BuildLevelUpMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_create_class_build.cpp",
       "module": "game",
       "functions": [
