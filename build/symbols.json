@@ -2788,7 +2788,7 @@
     "?UI_ExpireNotifications@@YAXHH@Z": "0x005f9390",
     "?UI_SelectInventoryTile@@YAXPAVInventoryTile@@HPAVElement@@@Z": "0x005cbae0",
     "?UI_OnCharacterImageClick@@YA_NPAVElement@@HHH0@Z": "0x005cb740",
-    "?UI_AlchemyPlaceItem@@YAXHHHPAVElement@@@Z": "0x0059ac20",
+    "?UI_AlchemySlotClick@@YA_NHHHHPAVElement@@@Z": "0x00599b00",
     "?FUN_0060bcb0@@YAXXZ": "0x0060bcb0",
     "?FUN_005aaa20@@YAXXZ": "0x005aaa20",
     "?UI_LayOutBookText@@YAXHH@Z": "0x005aca60",

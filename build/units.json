@@ -35,6 +35,16 @@
       ]
     },
     {
+      "source": "src/game/menu_alchemy_place.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0059ac20",
+          "name": "?UI_AlchemyPlaceItem@@YAPAVInventoryTile@@HPAV1@HPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_level_up_build.cpp",
       "module": "game",
       "functions": [

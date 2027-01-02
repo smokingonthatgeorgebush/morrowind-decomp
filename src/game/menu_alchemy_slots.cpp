@@ -4,7 +4,7 @@
 #include <game/inventory_data.h>
 
 void UI_SelectInventoryTile(InventoryTile* pTile, int iA, Element* pElement);   // 0x005cbae0
-void UI_AlchemyPlaceItem(int iA, int iB, int iC, Element* pSlot);            // 0x0059ac20
+InventoryTile* UI_AlchemyPlaceItem(int iA, InventoryTile* pTile, int iCount, Element* pSlot);   // 0x0059ac20
 
 extern UI_ID g_idMenuAlchemy_calcinator_slot;   // 0x007d2298
 extern UI_ID g_idMenuAlchemy_mortar_slot;       // 0x007d221c

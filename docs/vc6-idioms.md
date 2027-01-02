@@ -4687,3 +4687,19 @@ neither how many copies the source has nor the order they were written in.
 - **A wrong boundary in `build/function_index.json` hides most of a function.** This
   one was listed as two. A piece that starts without a prologue belongs to the one
   before it.
+## Lessons from `UI_AlchemyPlaceItem` (0x0059ac20)
+
+- **A `test`/`jne` to the very next instruction is an `if` whose body sets a
+  variable to the value it already has.** After `pTile = ...;` the line
+  `if (!pTile) pTile = 0;` keeps the test and loses the store. An empty body,
+  `pTile = pTile` and `pTile ? pTile : 0` leave nothing behind.
+- **A property read through an inline getter (`GetInt(pMenu, key)`) gives a
+  different register order from the same read written out**, because the key is
+  a parameter of its own. One such read moved every scratch register up to the
+  end of the function: 1,362 differing bytes became 25.
+- **A constant store that comes before a load it does not depend on** was made
+  by an inline setter (`SetTileType(pTile, 4)`). Written as a plain
+  assignment, VC6 moves the load ahead of it.
+- Four nearly equal blocks can be four copies in the source. Here an inline
+  function for them used up the inlining budget, and one copy reads
+  `pTile->GetItem()` where the others use the local.
