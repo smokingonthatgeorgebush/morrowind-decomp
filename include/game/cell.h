@@ -319,6 +319,7 @@ class Cell : public BaseObject {
 public:
     Cell();                                                   // 0x004db500
     virtual ~Cell();                                          // 0x004db660
+    virtual bool LoadObjectSpecific(TES3File* pFile);         // 0x04 (override): 0x004dcbb0
     // Working names.
     bool GetFlag10();                                         // 0x004de030
     void SetFlag10(bool bSet);                                // 0x004de040

@@ -25,6 +25,16 @@
       ]
     },
     {
+      "source": "src/game/cell_load_record.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004dcbb0",
+          "name": "?LoadObjectSpecific@Cell@@UAE_NPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/data_handler_cell_thread_loader.cpp",
       "module": "game",
       "functions": [
