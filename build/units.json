@@ -119,6 +119,20 @@
       ]
     },
     {
+      "source": "src/game/menu_video_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006372a0",
+          "name": "?UI_BuildVideoMenu@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x00638330",
+          "name": "?HasWaterRendererCapability@@YA_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_quick_build.cpp",
       "module": "game",
       "functions": [

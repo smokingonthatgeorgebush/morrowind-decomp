@@ -4796,3 +4796,24 @@ Try the includes before reshaping the source: none of four source reshapes of
 - Blocks of a `switch` with equal code and equal registers are merged without a trace. Splitting off
   `case`s can therefore seem to help (one split left a single instruction different here). Before you keep
   such a copy, check if one move of the whole block explains the same differences.
+## Measuring how much inlined code is missing
+
+When a long function matches up to a certain inlined call and is inlined too deeply
+after it, the source has too few or too small inline helpers. Measure both before
+guessing at names:
+
+1. Put N calls of an empty `static inline void Probe() {}` ahead of the place and try
+   every N. This changes only the number of sites that share the budget.
+2. If no N fits, give the probe a body that disappears, `if (i) { ... }` called with 0,
+   and vary its length. This spends budget without adding code.
+
+Then replace the probes with helpers the code would really have. `UI_BuildVideoMenu`
+(0x006372a0) needed about eleven sites of a certain total size ahead of its OK button
+and none after it. The helpers for the row under each slider, for the proportional
+width and for the flow direction add up to that.
+
+The end of a string's constructor shows whether calls follow it. With a
+`std::vector<std::string>` still to be destroyed, the last inlined constructor ends in
+`mov ebp,[ebp+4]; add ebp,eax; mov byte ptr [ebp],0`, and the vector's loop calls
+`_Tidy(true)` for each string. With inline calls after it in the source, even empty ones,
+it ends in `mov byte ptr [ecx+eax],0` or calls `_Eos`.
