@@ -127,7 +127,7 @@ static inline void SetShadowCount(int iCount) {
 }
 
 static inline void TurnShadowsOff() {
-    g_pWorldController->m_pad0E4[0] = 0;
+    g_pWorldController->m_abFlagUnknownE4[0] = 0;
     g_pWorldController->m_bShadows = 0;
     GetShadowManager()->SetUseRealtimeShadows(false);
 }
