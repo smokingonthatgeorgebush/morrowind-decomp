@@ -4852,3 +4852,10 @@ With `GetMobilePlayer()->m_akAttributes[2].GetCurrent()` VC6 keeps the player an
 adds the offset later. The original calls inline accessors that return a pointer,
 `GetMobilePlayer()->GetAttribute(2)->GetCurrent()`. The same accessors decide whether
 a member's address is made with one `lea ecx, [eax+2B4h]` or with `mov` and `add`.
+## A parameter loaded at the entry, long before its first use, was copied
+
+`UI_BuildBarterMenu` (0x005a2f00) loads its parameter into `esi` in the fourth
+instruction and uses it 80 instructions later. Used directly, the parameter stays
+in its stack slot until then, other values take `esi`, and VC6 cannot reuse the slot
+for temporaries, so the frame grows by one slot. `Element* pMenu = pExisting;` as the
+first statement gives the early load, the registers and the frame.

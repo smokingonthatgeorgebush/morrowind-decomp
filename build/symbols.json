@@ -2925,7 +2925,7 @@
     "?g_iUnknown7D8D9C@@3HA": "0x007d8d9c",
     "?m_RTTI@AvoidNode@@2VNiRTTI@@B": "0x007dd794",
     "?AdjustLoopingSoundsVolume@@YAXXZ": "0x005a1e10",
-    "?UI_BuildBarterMenu@@YAXPAVElement@@@Z": "0x005a2f00",
+    "?UI_MakeBarterOffer@@YA_NXZ": "0x005a6f90",
     "?BuildSkillTooltip@@YAXH@Z": "0x006297f0",
     "?UpdateTextSelectColorForState@@YAXPAVElement@@FHH0@Z": "0x0064cb60",
     "?SetConsoleReference@@YAXPAX@Z": "0x005b2f00",
