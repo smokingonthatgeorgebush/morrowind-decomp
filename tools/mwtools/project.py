@@ -56,7 +56,7 @@ class Unit:
     module: str = "game"
     functions: list[FunctionEntry] = field(default_factory=list)
     data: dict[str, int] = field(default_factory=dict)   # file-local (static) data: name -> address
-    compiler: str = "vc6"                                # "vc6" or "vc71"
+    compiler: str = "vc6"                                # a key of msvc.COMPILER_ENV
 
     @property
     def obj_path(self) -> Path:
