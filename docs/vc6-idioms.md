@@ -4958,3 +4958,33 @@ The function does the same colour blend eight times, with small colour operators
   between the sky and the fog half: the fog has its own `kChange`, and declaring that calls the empty constructor.
 - **A plain `float` with the lowest slot, used in every block,** was declared once before the first block. Declared in
   each block it took a slot further up.
+
+## Lessons from the map menu (`UI_UpdateMapNotes`, 0x005e99c0)
+
+A very long function can have every instruction and every stack slot right and still turn `[eax+ecx+4]` into
+`[ecx+eax+4]`. The cause is how many symbols the function has, not how that line is written. The rules below were
+read from the compiler's back end (C2.DLL of SP5).
+
+- **Operands of a sum are sorted by a key, largest first.** A subexpression with more registers comes before a plain
+  variable. Between two plain variables the key is a hash of the compiler's symbol number: the low 10 bits for a
+  variable the optimizer made (the running offset of `v[i]`), the low 11 bits for an ordinary temporary. When a
+  number passes a multiple of 1,024 the order turns around. Here the row's offset had to be just past 0x1000 and the
+  column's just below it, so the source was about 90 symbols short.
+- **What adds symbols:** named locals, and the locals and temporaries of inlined functions. Declarations without
+  code don't. A struct that is declared and then assigned (`PropertyValue kValue; kValue = ValueOf(x);`) adds about
+  seven, a plain local one or two. A small inline helper used thirty times is therefore the place to look. Try each
+  way to write its body before touching the loop.
+- **A statement also raises the inlining budget.** Dummy variables moved the numbers too, but they let one more
+  `basic_string::assign` inline further down.
+- **Fields of one object are told apart only while there is room.** VC6 stops giving fields their own entry when
+  variables plus fields reach 1,024. After that a store to `p->a` also discards a known `p->b`, and the end of the
+  function loads values again (`mov eax,[edi+20h]` where the original has `mov eax,ecx`). Named locals use up this
+  room, struct temporaries hardly do.
+- **Sixteen wrong stack slots came from variables shared too much or too little:** one end iterator per loop, but one
+  `pRow` for the loop that builds the pictures and the one that sets the fog of war.
+- **`continue` or a nested `if` decides the registers after a loop body** in functions of 100 or more blocks. A block
+  joins the register region of the first jump to it that still has a free register, and `continue` comes first.
+- **A property key copied into a local first** (`kKey = *(PropertyKey*)&g_id; p->GetProperty(kKey, ...)`) doesn't take
+  a turn of `eax`, `ecx`, `edx`. Passed directly it does, and every later scratch register moves by one.
+- **`++it, i++` in a `for`** gives `add ebx, 4` before `inc ebp`. The other order gives the other.
+- **`first = v.begin(); it = first;`** before a loop that erases keeps `it + 1` from becoming a variable of its own.

@@ -165,6 +165,17 @@ public:
         ms_ucUnknown46B = 0;
         ms_iCount++;
     }
+    TextureMap(Texture* pTexture, unsigned int uiTextureCoords, ClampMode eClampMode, FilterMode eFilterMode) {   // 0x004ceec0 out of line
+        m_spTexture = pTexture;
+        m_eClampMode = eClampMode;
+        m_eFilterMode = eFilterMode;
+        m_uiTextureCoords = uiTextureCoords;
+        ms_sPS2L = 0;
+        ms_sPS2K = -75;
+        ms_ucUnknown46A = 0;
+        ms_ucUnknown46B = 0;
+        ms_iCount++;
+    }
     virtual ~TextureMap();
 
     NiPointer<Texture> m_spTexture;                        // +0x04
