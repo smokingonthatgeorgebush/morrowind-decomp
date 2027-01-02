@@ -4469,6 +4469,14 @@ neither how many copies the source has nor the order they were written in.
   zero register; reading the global gave the original `mov [x], 0`.
 - **A float returned through a local** is copied as an integer. Returned
   directly from the member it goes through the floating-point stack.
+
+Two more from `Script::ReplaceGlobalsInData` (0x004fe910), which reads the same bytes:
+
+- **`add edx, ebx; lea eax, [edx+ecx]; movsx edx, [eax]`** in a loop is `code[start + i]` written out at each
+  use. With the address in a pointer first, VC6 reads `[eax+ebx]` and adds the start afterwards.
+- **`test al, al` before a loop that counts down in `ecx`** is `for (; cCount; cCount--)` on the `char` itself.
+  An `int` copy of it is widened before the test.
+
 ## Lessons from `ScriptCompiler::GetVariableType` (0x004fc090)
 
 - **Shared code in the assembly is often repeated code in the source.** The
