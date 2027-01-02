@@ -4655,3 +4655,131 @@ neither how many copies the source has nor the order they were written in.
 - NetImmerse code, `CriticalSection` included, was built with the Processor
   Pack and without `/G6`. Give its units `"compiler": "vc6pp"` and flags
   without `/G6` in `build/units.json`.
+## Lessons from the effect values window (`UI_ShowSetValuesMenu`, 0x0061a9c0)
+
+- **Where `fmul` stands shows whether the product is computed inside an inline function.** In
+  `SetProperty(id, FloatValue(pEffect->m_fSize * 100.0f), 2)` VC6 puts the `fmul` right after the `fld`. With the
+  multiplication inside the helper, `PercentValue(pEffect->m_fSize)`, the load of the other argument comes between
+  the two, as in the original.
+- **`mov eax, [eax*4 + table]` where the draft uses a second register** is an `int` local for the table's value:
+  `int iName = g_aiMagicEffectNameSettings[i]; GetGameSettingValue(iName)`. The register that is saved this way
+  shifts the choice of scratch registers for the rest of the function.
+## Lessons from an element's image (`Element::UpdateImageContent`, 0x0057dca0)
+
+- **Where a saved register is reloaded tells where an inlined function takes its
+  variable.** The original had `mov ebx,[ebp-14h]` where ours kept the node in
+  `edi`, and that one choice moved constants and import addresses in other
+  registers far above and below. In the original `mov edi,esi` stood *before* the
+  call in the inlined `GetFilename`: `Element* p = this;` comes first and the
+  `for` loop has no initialiser of its own. The two forms compile to the same
+  bytes as a function of their own, so a match there doesn't say which is right.
+- **Real members schedule differently from a struct laid over a pad.** Six `int`
+  members in the header fixed the order of loads and stores that
+  `((Box*)p->m_pad09C)->m_iMinX` got wrong.
+- **A getter inside a getter keeps the intermediate pointer's own register**:
+  `GetTexturePoints(GetData(pShape))` loads the data again for each use, as the
+  original does.
+- **Getters for some reads and not for others** decide the last scratch registers.
+  With `GetMaxY(this) - m_iNodeMinY` the minimum is loaded first, into `ecx`; with
+  both as members the maximum is. Try each operand on its own.
+- **Write the loop test the way the bounds check has it.** `GetSize() > i` in the
+  loop head lets VC6 see that `GetAt`'s `size <= i` is settled, and jump past it.
+- **A wrong boundary in `build/function_index.json` hides most of a function.** This
+  one was listed as two. A piece that starts without a prologue belongs to the one
+  before it.
+## Lessons from `UI_AlchemyPlaceItem` (0x0059ac20)
+
+- **A `test`/`jne` to the very next instruction is an `if` whose body sets a
+  variable to the value it already has.** After `pTile = ...;` the line
+  `if (!pTile) pTile = 0;` keeps the test and loses the store. An empty body,
+  `pTile = pTile` and `pTile ? pTile : 0` leave nothing behind.
+- **A property read through an inline getter (`GetInt(pMenu, key)`) gives a
+  different register order from the same read written out**, because the key is
+  a parameter of its own. One such read moved every scratch register up to the
+  end of the function: 1,362 differing bytes became 25.
+- **A constant store that comes before a load it does not depend on** was made
+  by an inline setter (`SetTileType(pTile, 4)`). Written as a plain
+  assignment, VC6 moves the load ahead of it.
+- Four nearly equal blocks can be four copies in the source. Here an inline
+  function for them used up the inlining budget, and one copy reads
+  `pTile->GetItem()` where the others use the local.
+## Lessons from `MapTextureManager::ShiftCells` (0x0041e100)
+
+- **Counters declared at the top of a function, `int i = 0; int j = 0;`, are
+  not the same as the counters of each `for`**, even when every loop sets them
+  again. Counters declared in the loops get a stack slot of their own per
+  loop. Shared counters keep one slot for the whole function.
+- **The dead `= 0` counts as well.** It leaves no instruction, but without it
+  VC6 inlined one call fewer in the last loop. Try it when everything matches
+  except the last inlined call.
+- A smart pointer's `operator=` that calls its base class's `operator=` is one
+  inline level deeper than one with its own body, and VC6 then calls it
+  instead of inlining it.
+## When early smart pointers are called and later ones are inlined
+
+In `MenuInputController::UpdateWorldPointer` (0x0058f810) the first two
+assignments to one smart pointer call `operator=` (0x00471b00), the third is
+inlined but calls `DecRefCount`, and a one-line getter near the end is a call.
+No cast is needed for that. It comes from the nested share: every assignment goes
+through an inline setter, and the share of the first ones is small because many
+inline calls are still to come.
+
+- **Count what is missing with a probe.** Add `iSum = Fill(iSum);` N times near the
+  end, where `Fill` is an inline function that adds 1, and try every N. The function
+  matched with exactly 28. Then replace the probes with getters for fields the code
+  reads anyway, one group at a time, until N is 0.
+- **Integers from an inline getter, not floats.** `(int)p->m_fCursorX` inside the
+  getter keeps the original's order of loads around `__ftol`; a getter that returns
+  the float stores it first.
+- **A real `cmp` of a variable that can only hold two known constants.** VC6 works out
+  `int i = -1; if (c) i = 3; if (i == -1) i = 4;` beforehand and leaves `neg/sbb/add`.
+  Testing it through a `const int&` to the variable keeps the compare.
+- **`break` that skips a check after the loop.** `if (!pNode && ...)` after the loop is
+  tested again on the way out of a `break`. With a `bool` set before the `break` and
+  tested after the loop, VC6 jumps straight past it and the `bool` disappears.
+## Lessons from the preferences menu (`UI_BuildPrefsMenu`, 0x00600fd0)
+
+- **In a long straight stretch VC6 reorders 81 instructions at a time.** Its
+  last pass takes a block without jumps in groups of 81 instructions, counted
+  from the start of the block. A `push`/`mov` pair that is split by the end of
+  a group stays in the order it was written. So one `push 0x20; push fn; xor;
+  mov cx` among many `xor; mov cx; push 0x20; push fn` is not a different
+  statement: it marks the end of a group.
+- **Two or more such places that are wrong together mean one instruction too
+  many or too few before them**, even when every instruction is there. To
+  measure it, add `n` plain stores at the start of the block and try each `n`.
+  The `n` that puts the places right gives the difference: 81 less the
+  instructions added, including the load of the stored constant.
+- **The invisible one is a rounding step.** `(f + 1.0f) * 90.0f` written in
+  one expression keeps a step between `fadd` and `fmul` that emits nothing but
+  is counted. An inline function that returns the sum has no such step:
+
+  ```cpp
+  static inline float DifficultyAboveMinimum() {
+      return g_pWorldController->m_fDifficulty + 1.0f;
+  }
+  (int)(DifficultyAboveMinimum() * 90.0f)
+  ```
+
+  The reverse also happens: `(fDelay / 2.0f) * 100.0f` in one expression has
+  the step, and a local for the first half removes it.
+## Lessons from the quick keys menu (`UI_BuildQuickMenu`, 0x006067b0)
+
+- **The same constant stored to two members, with the next call's `push`
+  between the stores,** comes from two inline setters
+  (`SetWidthProportional(pMenu, -1.0f); SetHeightProportional(pMenu, -1.0f);`).
+  Two plain assignments, a chained one or one setter for both keep the stores
+  together after the `push`.
+- **A parameter that is loaded before the first call although it is first
+  tested after it** was copied to a local at the top of the function.
+
+### Load-order includes move again when a header changes
+
+Register ranking in a function with an inlined helper follows the front-end
+size of the unit. A change to `ui.h` (new member names, a bool return) flipped
+two reloads at a join in `AttributeSpellEffect`, `SpellEffectEvent` and
+`LoadSaveGameRecords`: every one of them previously matched. One include the
+file has a use for (or the load-order include it already had, swapped for a
+different header) restores it; for the last two `action_data_copy.h` does.
+Try the includes before reshaping the source: none of four source reshapes of
+`IsCellNearStart` worked, while a single include did.

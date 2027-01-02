@@ -30,6 +30,7 @@
 #include <game/vector3.h>
 #include <game/world_controller.h>
 #include <ni/NiNode.h>
+#include <game/action_data_copy.h>   // its declarations keep the compiler's load order
 
 enum SaveGameSetting {
     GMST_sLoadingMessage4 = 0x256,

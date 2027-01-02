@@ -35,6 +35,26 @@
       ]
     },
     {
+      "source": "src/game/map_texture_shift.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0041e100",
+          "name": "?ShiftCells@MapTextureManager@@QAEXFF@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_alchemy_place.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0059ac20",
+          "name": "?UI_AlchemyPlaceItem@@YAPAVInventoryTile@@HPAV1@HPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_level_up_build.cpp",
       "module": "game",
       "functions": [
@@ -95,6 +115,46 @@
         {
           "address": "0x005eefe0",
           "name": "?UI_MapDragStep@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_quick_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006067b0",
+          "name": "?UI_BuildQuickMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_prefs_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00600fd0",
+          "name": "?UI_BuildPrefsMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_world_pointer.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0058f810",
+          "name": "?UpdateWorldPointer@MenuInputController@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_set_values_show.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0061a9c0",
+          "name": "?UI_ShowSetValuesMenu@@YAXPAXPAVElement@@HH_N@Z"
         }
       ]
     },
@@ -8970,6 +9030,16 @@
         {
           "address": "0x0058a780",
           "name": "?GetMaxHeight@Element@@QAEHXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_element_image.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0057dca0",
+          "name": "?UpdateImageContent@Element@@QAE_NXZ"
         }
       ]
     },

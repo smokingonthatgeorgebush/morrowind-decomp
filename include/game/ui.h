@@ -157,7 +157,8 @@ public:
     void UpdateModelContent();                       // 0x0057b880
     void UpdateTextContent(int iUnknown);            // 0x0057c3e0
     void UpdateRectContent();                        // 0x0057d170
-    void UpdateImageContent();                       // 0x0057dca0
+    bool UpdateImageContent();                       // 0x0057dca0: false without a texture
+    bool LoadTexture();                              // 0x0057ed20: working name; of the file name
     void ReattachChildNodes(Element* pElement);      // 0x005837e0
     void SetMenuID(UI_ID id);                      // 0x00589680: working name; makes this a menu with the given id
     void ReattachToParent(Element* pParent);
@@ -288,7 +289,12 @@ public:
     char m_pad090[4];
     int m_iCachedOffsetX;                           // +0x094: moves with m_iPositionX
     int m_iCachedOffsetY;                           // +0x098: moves with m_iPositionY
-    char m_pad09C[0xB4 - 0x9C];
+    int m_iNodeMinX;                                // +0x09C: the box of the scene node, relative to the element
+    int m_iNodeMaxX;                                // +0x0A0
+    int m_iNodeMinY;                                // +0x0A4
+    int m_iNodeMaxY;                                // +0x0A8
+    int m_iNodeOffsetX;                             // +0x0AC: its middle (working names)
+    int m_iNodeOffsetY;                             // +0x0B0
     int m_iBorderAllSides;                          // +0x0B4: MWSE's names for these ten
     int m_iBorderLeft;                              // +0x0B8
     int m_iBorderRight;                             // +0x0BC
@@ -472,13 +478,13 @@ public:
     bool m_bChargenRaceSexDone;             // +0xA3
     bool m_bChargenBirthsignDone;           // +0xA4
     char m_padA5[3];
-    int m_iUnknownA8;                       // +0xA8
+    Reference* m_pTooltipReference;         // +0xA8: the one under the pointer in the world
 };
 MW_ASSERT_OFFSET(MenuInputController, m_iModifierKeys, 0x9C);
 MW_ASSERT_OFFSET(MenuInputController, m_pMenuController, 0x38);
 MW_ASSERT_OFFSET(MenuInputController, m_iRepeatKeyCode, 0x5C);
 MW_ASSERT_OFFSET(MenuInputController, m_pTextInputFocus, 0x88);
-MW_ASSERT_OFFSET(MenuInputController, m_iUnknownA8, 0xA8);
+MW_ASSERT_OFFSET(MenuInputController, m_pTooltipReference, 0xA8);
 
 // A UI colour as 0-255 components (MWSE FontColor).
 struct FontColor {
@@ -665,7 +671,7 @@ extern Element* g_pUIHelpRoot;   // 0x007d1c74
 Element* UI_FindMenu(UI_ID id);                // 0x00595370
 // Opens the Set Values menu (spellmaking and enchanting) for an effect,
 // with its skill or attribute. Working name.
-void UI_ShowSetValuesMenu(void* pEffect, Element* pBrick, int iSkill, int iAttribute, int iFlag);   // 0x0061a9c0
+void UI_ShowSetValuesMenu(void* pEffect, Element* pBrick, int iSkill, int iAttribute, bool bExisting);   // 0x0061a9c0
 Element* UI_CreateMenu(UI_ID id);
 // Matches children of a menu by name to the listed ids; the list ends with
 // UI_PROPERTY_NULL. False when one of them is missing. Working name. The ids after

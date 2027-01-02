@@ -43,9 +43,8 @@ void Element::UpdateClipRect() {   // 0x00586c80
         Clamp(iMinY, iClipMinY, iClipMaxY);
         Clamp(iMaxX, iClipMinX, iClipMaxX);
         Clamp(iMaxY, iClipMinY, iClipMaxY);
-        const ElementNodeBox& kBox = GetNodeBox(this);
-        if (iLeft != iMinX || kBox.m_iMaxX - kBox.m_iMinX + iLeft != iMaxX
-            || kBox.m_iMinY - kBox.m_iMaxY + iTop != iMinY || iTop != iMaxY) m_bFlagVisibilityChanged = true;
+        if (iLeft != iMinX || m_iNodeMaxX - m_iNodeMinX + iLeft != iMaxX
+            || m_iNodeMinY - m_iNodeMaxY + iTop != iMinY || iTop != iMaxY) m_bFlagVisibilityChanged = true;
         iMinX = iLeft + PaddingLeft(this);
         iMaxX = iLeft + GetResolvedWidth() - PaddingRight(this);
         iMinY = iTop - GetResolvedHeight() + PaddingBottom(this);
@@ -84,8 +83,8 @@ bool Element::CheckMouseEventInElement(int iX, int iY) {   // 0x00587730
     int iLeft = pElement->m_iAbsoluteX;
     int iTop = pElement->m_iAbsoluteY;
     if (pElement->m_bHitTestNodeBox) {
-        iLeft += GetNodeBox(pElement).m_iMinX;
-        iTop -= GetNodeBox(pElement).m_iMinY;
+        iLeft += pElement->m_iNodeMinX;
+        iTop -= pElement->m_iNodeMinY;
     }
     int iRight = iLeft + pElement->GetResolvedWidth();
     int iBottom = iTop - pElement->GetResolvedHeight();
