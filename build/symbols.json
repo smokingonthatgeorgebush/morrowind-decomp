@@ -2990,7 +2990,6 @@
     "?FindActor@WornObject@@QAEPAXXZ": "0x004e50c0",
     "?UI_UpdateWorldTooltip@@YA_NPAVElement@@HHH0@Z": "0x005d2400",
     "?FindMenuElement@@YAHG@Z": "0x00595370",
-    "?BlendTextureAt@Landscape@@QAEXPBULandPoint@@PAPAV1@@Z": "0x004cd460",
     "?GetType@TypedObject@@QAEHXZ": "0x006b6e20",
     "?GetState@MoviePlayer@@QAEHXZ": "0x006b6e20",
     "?SetName@NamedNode@@QAEXPBD@Z": "0x006ea1a0",

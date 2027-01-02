@@ -45,6 +45,16 @@
       ]
     },
     {
+      "source": "src/game/landscape_blend_at.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004cd460",
+          "name": "?BlendTextureAt@Landscape@@QAEXPBULandPoint@@PAPAV1@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_barter_build.cpp",
       "module": "game",
       "functions": [
