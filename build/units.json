@@ -132088,6 +132088,46 @@
           "name": "?CopyMembers@NiTriBasedGeom@@QAEXPAVNiObject@@@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_map_update_cells.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005ec250",
+          "name": "?UI_MapUpdateCells@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_map_markers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005ebca0",
+          "name": "?UI_UpdateMapMarkers@@YA_NPAVElement@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_map_hover_local.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005ed850",
+          "name": "?UI_OnMapHoverLocal@@YA_NPAVElement@@FHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_map_hover_world.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005ed310",
+          "name": "?UI_OnMapHoverWorld@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
     }
   ]
 }
